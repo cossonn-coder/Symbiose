@@ -34,7 +34,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_atelier_materiaux.md` — tore iso, variantes, couture (porte de décision) | **FAIT 2026-11-26 — porte PASSE** (non commité) |
-| ② | `02_bibliotheque_materiaux.md` — ~10 géométries × 7 paliers | à faire |
+| ② | `02_bibliotheque_materiaux.md` — ~10 géométries × 7 paliers | **FAIT 2026-11-27** (non commité) — 11 géométries |
 | ③ | `03_tapis_sol.md` — shader du tapis + carte des champs | à faire |
 | ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | à faire |
 | ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | à faire |
@@ -94,5 +94,80 @@ Golden `bce813af…` INTACT ; aucun C# touché ; LDC 154 / 125 / 31.
 
 **Points F5** : aucun (outillage seul, rien de branché à la vue).
 
+### ② Bibliothèque des matériaux — FAIT 2026-11-27
+**Fait** : 10 recettes neuves `tools/splat/recettes/tapis_{terre_fine,sable_gravier,herbe_rase,paille,brf,
+aiguilles,feuilles_mortes,neige,craquele,flanc}.js` (+ terre motteuse du ①, NON recuite) ; `lib/tapis.js`
+(fond à octaves, repère d'objet, seuils de hauteur → ton, grain) ; `lib/flanc.js` (mur vu de face) ;
+`cuire_tapis.js` : `rec.pasMaxCm`, `res` passé à `sol` en 6ᵉ argument, branche `flanc: true`, planche de
+contrôle à TOUS les paliers (recadrée 1920×1080 au-delà) ; `lib/tore.js` : `repliquer(…, unAxe)`.
+Sorties : `assets/splats/tapis_<géométrie>_x{0_5…32}.png` (+ `.import`) et `tapis.json` (11 géométries) ;
+planches 3×3 : `mesures/02_planches/controle_tapis_*_x*.png` (70 PNG, 8,2 Mo). README : 1 ligne.
+Golden `bce813af…` INTACT ; aucun C# touché. LDC max 163 (`cuire_tapis.js`), `lib/flanc.js` 92, recettes 10-32.
+
+**Écarts au kickoff (à lire par ③ ④)** :
+- **Aucune fusion** : les 11 géométries se distinguent à l'œil sur les planches ≥ ×8.
+- **Flanc ≠ tore** : bande vue DE FACE à 0,39·z px/cm (la projection oblique du jeu, cisaillement ôté),
+  période 1 m en longueur (×0,5 : 2 périodes, 39 px), hauteur 40 cm, 1 variante. Image = DEUX bandes
+  empilées, mêmes tons, orientations différentes : rangées [0, h/2) = face SUD (bord bas-GAUCHE du
+  losange), [h/2, h) = face EST (bord bas-DROIT) ; rangée 0 = arête du dessus, colonne 0 = abscisse 0 le
+  long du bord (écran vers la droite). **Le ③ cisaille** (½ rangée par colonne : sur la face gauche l'arête
+  descend vers la droite, sur la face droite elle monte). `tapis.json` : `hauteur_cm`, `faces`, `origine_px` [0, 0].
+- **`pasMaxCm` = 0,4** pour herbe, paille, BRF, aiguilles, feuilles (au pas commun de 0,8 cm un brin
+  n'était qu'une tache dès ×4) : ×0,5→×16 partagent UNE sculpture, ×32 au pas 0,2.
+- **Ton 0 des tapis épais** (paillis, litière, herbe) = fond des jours entre brins, pas le sol : la
+  palette du matériau le teinte. Sa part MONTE à ×32 (paille 43 %, herbe 56 %, aiguilles 39 % [n=1
+  cuisson]) — le pas fin rend les brins à leur minceur. **Au ③** : vérifier que le seuil E6 « quantité
+  > 1 − hauteur » ne troue pas un paillis épais à ×32.
+- **Craquelé** : fentes en V de 2,4 cm sur 0,7 cm (pente ≤ 1,5). En marche ou plus raides, des texels
+  VIDES (terrain sans échantillon sur paroi raide) : 144 à ×8 et 73 604 à ×32 → 0 [n=1 cuisson finale].
+  Graines des 2 anneaux de bord du tore FIXES (sinon fentes fantômes dans le fondu commun → variante).
+- **Feuilles mortes** : 800 feuilles/m², limbe échantillonné à 1,5 pas — à 1 500/m² et 1 pas, une
+  variante ne finissait pas en 30 min [VM chargée, n=1]. Contours repris des recettes feuille_{ovale,
+  lobee,coeur,dentee,lanceolee} (`spec.moitie`) via `lib/limbe.js`. Tons hauts (×4 : 4/10/18/41/27 % — seuils réglés sur une cuisson d'essai, non recuits faute de temps).
+- Réutilisations : herbe = limbe de `feuille_ruban` (lib/limbe.js, gouttière) ; aiguilles = tube de
+  `feuille_aiguille` couché ; feuilles mortes = contours du jardin.
+
+**Mesures** (tableau : couture par palier ×0,5/×1/×2/×4/×8/×16/×32 ; tons ×4 en % du ton 0 au 4 ; poids
+PNG des 7 paliers ; temps mural des tâches [VM, charge 3-16 (uptime), n=1 par tâche, tâches en parallèle]) :
+
+| géométrie | couture (texels) | vides | tons ×4 % | Ko | tâches (s) |
+|---|---|---|---|---|---|
+| terre fine | 0/0/0/0/0/0/0 | 0 | 2/19/49/26/4 | 455 | 284 · 87 · 339 |
+| sable / gravier | 0/0/0/0/0/0/14 | 0 | 2/35/51/8/5 | 586 | 283 · 86 · 338 |
+| neige | 0/0/0/0/0/0/0 | 0 | 0/11/42/42/5 | 297 | 275 · 87 · 302 |
+| craquelé | 0/0/0/0/0/0/0 | 0 | 8/14/39/34/5 | 658 | 131 · 45 · 173 |
+| flanc | 0/0/0/0/0/0/0 | 0 | 1/22/48/23/7 (face sud) | 276 | 13 · 14 · 49 |
+| herbe rase | 4/30/2/5/45/91/102 | 0 | 21/26/28/18/7 | 1 585 | 2 031 · 1 276 |
+| paille | 2/16/0/8/5/19/74 | 0 | 11/26/44/19/1 | 1 818 | 1 541 · 942 |
+| BRF | 0/2/0/0/5/12/17 | 0 | 5/21/42/30/2 | 1 453 | 1 997 · 1 696 |
+| aiguilles | 0/4/0/0/2/2/49 | 0 | 4/15/39/40/2 | 2 035 | 1 787 · 1 146 |
+| feuilles mortes | 0/0/0/0/1/2/14 | 0 | 4/10/18/41/27 | 1 163 | 2 535 · 1 764 |
+| *(terre motteuse ①)* | *0 partout* | *0* | *6/19/45/24/6* | *419* | *non recuite* |
+- **Couture** : 0 sur les matériaux à surface continue (terre fine, craquelé, neige, flanc ; sable : 14
+  à ×32 seul). Non nulle sur les matériaux DENSES de brins/copeaux : ≤ 102 texels sur
+  1,27 M à ×32 (≤ 0,008 %) [n=1 cuisson]. Lecture : **plancher du rendu** (①) — deux splats quasi
+  coplanaires (brins qui se touchent, les deux moitiés d'un limbe) échangent leur propriétaire entre
+  une copie et l'original ; les texels fautifs sont isolés ou en paquets de ≤ 4 contigus, jamais une
+  ligne de joint, et diffèrent d'un ton ou d'un cran d'orientation ; la cellule elle-même se pave sans
+  joint visible (raccord des colonnes vérifié à l'œil, feuilles ×8). **Écart entre variantes** : 0 partout ; vides : 0 partout.
+- **Déterminisme** : neige ×16 et flanc ×16 recuits → PNG et `tapis.json` identiques à l'octet [n=2].
+- **Temps total** : 6 087 s murales ≈ 1 h 41 [VM, charge 3-16 (uptime), 2 à 8 tâches en parallèle ; compte
+  une première cuisson des feuilles abandonnée et deux recuissons du craquelé]. Tâche la plus longue :
+  feuilles mortes ×0,5-×16 (4 sculptures de ~5-6 min, 2 535 s). Matériau à brins ≈ 25-40 min murales,
+  matériau de terre ≈ 5 min [n=1 par tâche]. Sculpture ×32 la plus lourde : feuilles 1,9 M splats, 19 min.
+- **Poids git** : assets ② = 10,1 Mo (10 géométries × 7 paliers) [n=1 cuisson] → `assets/splats/` 78 Mo
+  (alerte 200 Mo). Matériaux à brins 1,2-2 Mo chacun (×32 = 0,7-1,3 Mo), terres 0,3-0,7 Mo.
+  Planches de contrôle : 70 PNG, 8,2 Mo (×16/×32 recadrées 1920×1080).
+- `/tmp` (tmpfs 5,7 Go) a SATURÉ pendant la cuisson : caches JSON du tapis (~17 Mo par cellule ×32) +
+  4,2 Go d'un AUTRE dossier de session Claude (`/tmp/claude-1000/…/6235938d…`, non touché) → à purger par
+  Nico ; mes caches effacés. Pour une recuisson : `--cache` hors /tmp ou purger entre lots.
+
+**Points F5** : aucun (rien de branché). À juger au ③ sur capture : BRF lisible à partir de ×8
+seulement (×1-×4 = grain) ; herbe rase = grain à ×1-×4, touffes à ×16 ; neige : répétition de 1 m
+visible à ×8 (2 variantes) ; feuilles mortes : tons hauts.
+
 ## §REPRISE
-① FAIT (porte PASSE, non commité — commit `feat(tapis①) : …` par l'orchestrateur). Prochain : ② (`02_bibliotheque_materiaux.md`) ; ⑤⑥⑦ possibles. Lire d'abord le compte rendu ① (variante par case monde, cellule 39×39 à ×0,5, ton = hauteur cuite).
+① FAIT (porte PASSE). ② FAIT (non commité — commit `feat(tapis②) : …` par l'orchestrateur). Prochain :
+③ (`03_tapis_sol.md`) ; ⑤⑥⑦ possibles. Lire d'abord les comptes rendus ① (variante par case monde,
+cellule 39×39 à ×0,5, ton = hauteur cuite) et ② (flanc = 2 bandes vues de face à cisailler, ton 0 des
+tapis épais, `tapis.json` = 11 géométries).

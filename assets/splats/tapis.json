@@ -194,6 +194,1981 @@
      "ton_moyen": 2.024
     }
    }
+  },
+  "craquele": {
+   "recette": "tapis_craquele",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_craquele_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      51,
+      2215,
+      6354,
+      3432,
+      116
+     ],
+     "ton_moyen": 2.111
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_craquele_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      16274,
+      26828,
+      76648,
+      65222,
+      9716
+     ],
+     "ton_moyen": 2.13
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_craquele_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      427,
+      3905,
+      1741,
+      11
+     ],
+     "ton_moyen": 2.22
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_craquele_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      2254,
+      9030,
+      21006,
+      14960,
+      1422
+     ],
+     "ton_moyen": 2.088
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_craquele_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      55028,
+      39056,
+      145532,
+      128690,
+      21070
+     ],
+     "ton_moyen": 2.056
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "tapis_craquele_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      141632,
+      69086,
+      282758,
+      247288,
+      37988
+     ],
+     "ton_moyen": 1.963
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_craquele_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      636802,
+      274144,
+      1111660,
+      955876,
+      136526
+     ],
+     "ton_moyen": 1.898
+    }
+   }
+  },
+  "sable_gravier": {
+   "recette": "tapis_sable_gravier",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_sable_gravier_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      13,
+      3833,
+      7408,
+      872,
+      42
+     ],
+     "ton_moyen": 1.761
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_sable_gravier_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      3282,
+      67831,
+      99629,
+      14876,
+      9070
+     ],
+     "ton_moyen": 1.787
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_sable_gravier_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      1217,
+      4674,
+      193,
+      0
+     ],
+     "ton_moyen": 1.832
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_sable_gravier_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      582,
+      17358,
+      25930,
+      3790,
+      1012
+     ],
+     "ton_moyen": 1.739
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_sable_gravier_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      10566,
+      152494,
+      184916,
+      16708,
+      24692
+     ],
+     "ton_moyen": 1.724
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "tapis_sable_gravier_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      22198,
+      314122,
+      376328,
+      31368,
+      34736
+     ],
+     "ton_moyen": 1.669
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_sable_gravier_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 14,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      92554,
+      1287800,
+      1531669,
+      95905,
+      107080
+     ],
+     "ton_moyen": 1.627
+    }
+   }
+  },
+  "terre_fine": {
+   "recette": "tapis_terre_fine",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_fine_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      136,
+      2429,
+      6335,
+      2932,
+      336
+     ],
+     "ton_moyen": 2.074
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_fine_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      4478,
+      37650,
+      94456,
+      50186,
+      7918
+     ],
+     "ton_moyen": 2.1
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_fine_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      15,
+      1068,
+      3422,
+      1501,
+      78
+     ],
+     "ton_moyen": 2.092
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_fine_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      1060,
+      9874,
+      24340,
+      11766,
+      1632
+     ],
+     "ton_moyen": 2.062
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_fine_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      15042,
+      85850,
+      181652,
+      91662,
+      15170
+     ],
+     "ton_moyen": 2.016
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "tapis_terre_fine_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      19958,
+      161076,
+      373282,
+      189946,
+      34490
+     ],
+     "ton_moyen": 2.074
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_terre_fine_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      83466,
+      654690,
+      1493138,
+      747850,
+      135864
+     ],
+     "ton_moyen": 2.064
+    }
+   }
+  },
+  "neige": {
+   "recette": "tapis_neige",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_neige_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      16,
+      1222,
+      5209,
+      5207,
+      514
+     ],
+     "ton_moyen": 2.409
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_neige_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      600,
+      20814,
+      82710,
+      81760,
+      8804
+     ],
+     "ton_moyen": 2.397
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_neige_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      6,
+      584,
+      2639,
+      2652,
+      203
+     ],
+     "ton_moyen": 2.405
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_neige_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      98,
+      5090,
+      20874,
+      20472,
+      2138
+     ],
+     "ton_moyen": 2.4
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_neige_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      2932,
+      52202,
+      174022,
+      145486,
+      14734
+     ],
+     "ton_moyen": 2.3
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "tapis_neige_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      1592,
+      110224,
+      381794,
+      241388,
+      43754
+     ],
+     "ton_moyen": 2.277
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_neige_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      4910,
+      439714,
+      1530446,
+      966524,
+      173414
+     ],
+     "ton_moyen": 2.277
+    }
+   }
+  },
+  "flanc": {
+   "recette": "tapis_flanc",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_flanc_x1.png",
+     "cellule_px": [
+      39,
+      32
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 320,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      111,
+      315,
+      168,
+      30
+     ],
+     "ton_moyen": 2.188
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_flanc_x4.png",
+     "cellule_px": [
+      156,
+      126
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5040,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      97,
+      2125,
+      4693,
+      2213,
+      700
+     ],
+     "ton_moyen": 2.132
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_flanc_x0_5.png",
+     "cellule_px": [
+      39,
+      16
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 160,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      29,
+      130,
+      140,
+      13
+     ],
+     "ton_moyen": 2.439
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_flanc_x2.png",
+     "cellule_px": [
+      78,
+      64
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 1280,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      8,
+      554,
+      1251,
+      538,
+      145
+     ],
+     "ton_moyen": 2.103
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_flanc_x8.png",
+     "cellule_px": [
+      312,
+      250
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 19500,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      672,
+      9401,
+      18000,
+      8199,
+      2728
+     ],
+     "ton_moyen": 2.075
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "tapis_flanc_x16.png",
+     "cellule_px": [
+      624,
+      500
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 78000,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      5339,
+      43242,
+      70752,
+      27888,
+      8779
+     ],
+     "ton_moyen": 1.946
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_flanc_x32.png",
+     "cellule_px": [
+      1248,
+      1000
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 312000,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      27501,
+      187403,
+      279928,
+      99233,
+      29935
+     ],
+     "ton_moyen": 1.867
+    }
+   }
+  },
+  "paille": {
+   "recette": "tapis_paille",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_paille_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      79,
+      3002,
+      8184,
+      903,
+      0
+     ],
+     "ton_moyen": 1.815
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_paille_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 16,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      20462,
+      50041,
+      86608,
+      36149,
+      1428
+     ],
+     "ton_moyen": 1.733
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_paille_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      281,
+      5106,
+      697,
+      0
+     ],
+     "ton_moyen": 2.068
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_paille_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 8,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      3090,
+      16342,
+      24169,
+      5041,
+      30
+     ],
+     "ton_moyen": 1.642
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_paille_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 5,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      75903,
+      95018,
+      135053,
+      79666,
+      3736
+     ],
+     "ton_moyen": 1.59
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_paille_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 19,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      174532,
+      191551,
+      259147,
+      146890,
+      6632
+     ],
+     "ton_moyen": 1.511
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_paille_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 74,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      1083105,
+      699582,
+      849726,
+      463383,
+      19212
+     ],
+     "ton_moyen": 1.241
+    }
+   }
+  },
+  "herbe_rase": {
+   "recette": "tapis_herbe_rase",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_herbe_rase_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 4,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      221,
+      3151,
+      6549,
+      2221,
+      26
+     ],
+     "ton_moyen": 1.892
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_herbe_rase_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 30,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      40990,
+      50749,
+      54867,
+      34677,
+      13405
+     ],
+     "ton_moyen": 1.634
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_herbe_rase_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      61,
+      2263,
+      3743,
+      17
+     ],
+     "ton_moyen": 2.611
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_herbe_rase_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 5,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      6857,
+      16606,
+      16913,
+      7583,
+      713
+     ],
+     "ton_moyen": 1.562
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_herbe_rase_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 45,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      123652,
+      75696,
+      89191,
+      62724,
+      38113
+     ],
+     "ton_moyen": 1.527
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_herbe_rase_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 91,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      271328,
+      153163,
+      171459,
+      114677,
+      68125
+     ],
+     "ton_moyen": 1.429
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_herbe_rase_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 102,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      1759718,
+      545102,
+      446628,
+      239135,
+      124425
+     ],
+     "ton_moyen": 0.852
+    }
+   }
+  },
+  "brf": {
+   "recette": "tapis_brf",
+   "paliers": {
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_brf_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      15,
+      1171,
+      8529,
+      2448,
+      5
+     ],
+     "ton_moyen": 2.103
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_brf_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      9088,
+      40980,
+      81982,
+      57910,
+      4728
+     ],
+     "ton_moyen": 2.042
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_brf_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      18,
+      4343,
+      1723,
+      0
+     ],
+     "ton_moyen": 2.28
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_brf_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      1180,
+      10724,
+      25278,
+      11196,
+      294
+     ],
+     "ton_moyen": 1.973
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_brf_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 5,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      32630,
+      92588,
+      144141,
+      108454,
+      11563
+     ],
+     "ton_moyen": 1.933
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_brf_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 12,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      79728,
+      190326,
+      277790,
+      208706,
+      22202
+     ],
+     "ton_moyen": 1.876
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_brf_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 17,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      566920,
+      618524,
+      907175,
+      930657,
+      91732
+     ],
+     "ton_moyen": 1.795
+    }
+   }
+  },
+  "aiguilles": {
+   "recette": "tapis_aiguilles",
+   "paliers": {
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_aiguilles_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      4,
+      2990,
+      3090,
+      0
+     ],
+     "ton_moyen": 2.507
+    },
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_aiguilles_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 4,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      1,
+      455,
+      8007,
+      3704,
+      1
+     ],
+     "ton_moyen": 2.267
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_aiguilles_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      620,
+      7528,
+      26314,
+      14090,
+      120
+     ],
+     "ton_moyen": 2.114
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_aiguilles_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      7888,
+      30134,
+      75124,
+      77048,
+      4494
+     ],
+     "ton_moyen": 2.206
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_aiguilles_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      40540,
+      67314,
+      119332,
+      149242,
+      12948
+     ],
+     "ton_moyen": 2.069
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_aiguilles_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      101098,
+      139598,
+      233876,
+      280428,
+      23752
+     ],
+     "ton_moyen": 1.982
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_aiguilles_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 49,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      993504,
+      547738,
+      736190,
+      780510,
+      57066
+     ],
+     "ton_moyen": 1.473
+    }
+   }
+  },
+  "feuilles_mortes": {
+   "recette": "tapis_feuilles_mortes",
+   "paliers": {
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_feuilles_mortes_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      51422,
+      99924,
+      137394,
+      282276,
+      207736
+     ],
+     "ton_moyen": 2.636
+    },
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_feuilles_mortes_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      79,
+      788,
+      4341,
+      876
+     ],
+     "ton_moyen": 2.988
+    },
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_feuilles_mortes_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      84,
+      797,
+      2422,
+      7120,
+      1745
+     ],
+     "ton_moyen": 2.793
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_feuilles_mortes_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      1384,
+      4905,
+      9781,
+      23736,
+      8866
+     ],
+     "ton_moyen": 2.694
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_feuilles_mortes_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 1,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      8540,
+      19806,
+      34202,
+      79140,
+      53000
+     ],
+     "ton_moyen": 2.761
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_feuilles_mortes_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      23658,
+      47343,
+      66899,
+      144273,
+      107203
+     ],
+     "ton_moyen": 2.678
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_feuilles_mortes_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 14,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      381082,
+      530030,
+      603316,
+      1105427,
+      495153
+     ],
+     "ton_moyen": 2.258
+    }
+   }
   }
  }
 }
