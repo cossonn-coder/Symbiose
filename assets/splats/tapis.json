@@ -1,0 +1,199 @@
+{
+ "format": "R = niveau kit ; G = 128 | ton << 4 | orientation (ton = hauteur) ; A = posé. Variantes côte à côte ; origine_px = point monde (0, 0) du tore dans la cellule ; période en cm monde ; variante = hash de la case monde (floor(x/P), floor(y/P)), joints sur les bords du carré monde.",
+ "geometries": {
+  "terre_motteuse": {
+   "recette": "tapis_terre_motteuse",
+   "paliers": {
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_motteuse_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      128,
+      1150,
+      3010,
+      1706,
+      90
+     ],
+     "ton_moyen": 2.079
+    },
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_motteuse_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      528,
+      2437,
+      5669,
+      3046,
+      488
+     ],
+     "ton_moyen": 2.043
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_motteuse_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      2806,
+      9652,
+      22240,
+      11362,
+      2612
+     ],
+     "ton_moyen": 2.027
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_motteuse_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      11528,
+      37654,
+      87194,
+      45932,
+      12380
+     ],
+     "ton_moyen": 2.051
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "tapis_terre_motteuse_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      25088,
+      74764,
+      169472,
+      97408,
+      22644
+     ],
+     "ton_moyen": 2.046
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "tapis_terre_motteuse_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      47862,
+      149808,
+      345320,
+      195344,
+      40418
+     ],
+     "ton_moyen": 2.039
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "tapis_terre_motteuse_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      202262,
+      604132,
+      1380424,
+      772822,
+      155368
+     ],
+     "ton_moyen": 2.024
+    }
+   }
+  }
+ }
+}
