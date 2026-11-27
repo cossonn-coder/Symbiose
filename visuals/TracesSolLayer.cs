@@ -60,8 +60,14 @@ namespace Symbiose
 			public override void _Draw()
 			{
 				_lot.Vider();
+				// SOL & MÉTÉO ⑤ : reliefs en pièces splat, aplats dans la palette (TracesSolMotifs.Splats.cs).
+				var jeu = WorldView.CurrentZoom >= MinZoom ? TracesSolMotifs.JeuDuPalier() : null;
+				Material = jeu != null ? PiecesSol.Materiau : null;
+				_lot.Encodeur = jeu != null ? PiecesSol.EncoderAplat : null;
+				TracesSolMotifs.Jeu = jeu;
 				if (WorldView.CurrentZoom >= MinZoom) Peindre();
-				_lot.Dessiner(this);
+				TracesSolMotifs.Jeu = null;
+				_lot.Dessiner(this, jeu?.Tex);
 			}
 
 			private Vector2 Point(int r, int c, float xCm, float yCm) =>
@@ -98,6 +104,8 @@ namespace Symbiose
 		private Func<string, int, int, float> _relief;
 		private Vector2 _cleVue = new(float.NaN, 0f);   // orientation (projection de l'origine)
 		private bool _zoomOk;
+		private int _versionSplats = -1;   // SOL & MÉTÉO ⑤ : interrupteur, LUT (PiecesSol.Tic)
+		private float _palierVu;           // ⑤ : les pièces dépendent du palier
 
 		/// <summary>Recalage relief (px vers le haut) d'un plot — WorldView.ReliefRiseAtPlot.</summary>
 		public void Init(Func<string, int, int, float> relief) => _relief = relief;
@@ -193,7 +201,10 @@ namespace Symbiose
 			// Pivot de vue (D35) ou palier franchi : toutes les tuiles se redessinent.
 			Vector2 cle = WorldView.WorldToScreen(0f, 0f);
 			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
-			if (cle == _cleVue && zoomOk == _zoomOk) return;
+			int v = PiecesSol.Tic();
+			if (cle == _cleVue && zoomOk == _zoomOk && v == _versionSplats && _palierVu == WorldView.CurrentZoom) return;
+			_versionSplats = v;
+			_palierVu = WorldView.CurrentZoom;
 			_cleVue = cle;
 			_zoomOk = zoomOk;
 			foreach (var t in _tuiles.Values) t.QueueRedraw();

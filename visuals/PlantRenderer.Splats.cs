@@ -264,7 +264,7 @@ namespace Symbiose
 		// d'orientation 0 (WorldView.ScreenToWorld) — la direction vue par la caméra, quelle
 		// que soit la rotation D35 — puis l'angle trigo vu du dessus (0 = est, 90 = nord,
 		// convention de tools/splat/lib/iso.js).
-		private static int LacetEcran(Vector2 s, int lacets)
+		internal static int LacetEcran(Vector2 s, int lacets)   // SOL & MÉTÉO ⑤ : aussi PiecesSol
 		{
 			if (lacets <= 1) return 0;
 			float x = s.X / (2f * WorldView.PxPerCmX) + s.Y / (2f * WorldView.PxPerCmY);

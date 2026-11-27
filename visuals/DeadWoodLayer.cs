@@ -130,7 +130,7 @@ namespace Symbiose
 		{
 			if (!Visible) return;
 			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
-			if (zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
+			if (SplatsChanges() | zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
 			{
 				_lastZoomOk = zoomOk;
 				_margeVersion = MargeVue.Version;
@@ -141,8 +141,10 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			_lot.Vider();
+			PiecesSol.Jeu jeu = null;
 			if (_pieces.Count > 0 && WorldView.CurrentZoom >= MinZoom)
 			{
+				jeu = JeuSplats();   // SOL & MÉTÉO ⑤ : pièces splat (DeadWoodLayer.Splats.cs)
 				Rect2 vis = MargeVue.CadreCouche(CullMarginPx);
 				// Un trait ne descend jamais sous 1 px du SubViewport (lisible).
 				float px1 = 1f / WorldView.CurrentZoom;
@@ -150,12 +152,13 @@ namespace Symbiose
 				{
 					Vector2 centre = WorldView.WorldToScreen(p.Cx, p.Cy);
 					if (!vis.HasPoint(centre)) continue;
+					if (PoserBois(jeu, p, centre)) continue;
 					if (p.Diam >= DiamSouche) Souche(p, centre, px1);
 					else if (p.Diam >= DiamBranche) Branche(p, centre, px1);
 					else Brindilles(p, centre, px1);
 				}
 			}
-			_lot.Dessiner(this);
+			_lot.Dessiner(this, jeu?.Tex);
 		}
 
 		// Vecteur ÉCRAN d'un déplacement MONDE de `cm` selon l'angle `ang` (la

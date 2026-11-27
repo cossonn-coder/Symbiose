@@ -228,7 +228,7 @@ namespace Symbiose
 			// (zoom franchit MinZoom) et au ré-ancrage, qu'un changement de palier
 			// déclenche aussi (la taille du cadre change) — sinon le canvas dort.
 			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
-			if (zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
+			if (SplatsChanges() | zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
 			{
 				_lastZoomOk = zoomOk;
 				_margeVersion = MargeVue.Version;   // pan/zoom : cadre ré-ancré
@@ -245,6 +245,7 @@ namespace Symbiose
 			// Culling (T4) : cadre de marge COMMUN et stable (world/MargeVue.cs),
 			// + notre marge d'objet ; redessiné au ré-ancrage (pan/zoom), pas par frame.
 			Rect2 vis = MargeVue.CadreCouche(CullMarginPx);
+			if (DessinerSplats(vis)) return;   // SOL & MÉTÉO ⑤ : pièces splat (LeafLitterLayer.Splats.cs)
 			DessinerSemis(vis);
 			if (WorldView.CurrentZoom >= ZoomSilhouette) DessinerSilhouettes(vis);
 		}

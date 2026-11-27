@@ -78,6 +78,11 @@ const CLASSES = {
   gousse: { nominalCm: 15, k: [1] },
   chaton: { nominalCm: 6, k: [1] },
   panicule_fetuque: { nominalCm: 2.5, k: [1] },   // RELIQUATS ④ : taille fixe dans la vue
+  // SOL & MÉTÉO ⑤ : bois mort au sol — longueur de la branche, diamètre de la souche,
+  // emprise du tas de miettes (cm), d'après DeadWoodLayer (20-45 cm, Ø 10-30 cm).
+  sol_branche: { nominalCm: 30, k: [0.71, 1, 1.41] },
+  sol_souche: { nominalCm: 20, k: [0.71, 1, 1.41] },
+  sol_fragments: { nominalCm: 20, k: [0.5, 1, 1.41] },
 };
 
 // Taille vue d'une classe k = 1 rapportée à la taille sculptée (√2 pour un organe rond).

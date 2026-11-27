@@ -139,7 +139,7 @@ namespace Symbiose
 			if (!Visible) return;
 			// Inerte : ne redessiner qu'au basculement de LOD et au ré-ancrage du cadre.
 			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
-			if (zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
+			if (SplatsChanges() | zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
 			{
 				_lastZoomOk = zoomOk;
 				_margeVersion = MargeVue.Version;
@@ -152,6 +152,7 @@ namespace Symbiose
 			_lot.Vider();
 			if (_patches.Count == 0 || WorldView.CurrentZoom < MinZoom) return;
 			Rect2 vis = MargeVue.CadreCouche(CullMarginPx);
+			var jeu = JeuSplats();   // SOL & MÉTÉO ⑤ : pièces splat (StrawLitterLayer.Splats.cs)
 			bool tige = WorldView.CurrentZoom >= ZoomTige;
 			int max = tige ? MaxTiges : MaxGrains;
 			// Base projetée de la vue : la tige pivote avec elle sans glisser (D35).
@@ -173,6 +174,7 @@ namespace Symbiose
 					// Tige couchée : angle et longueur tirés du hash, trait fin. Un liseré
 					// plus sombre décalé d'un demi-trait donne le relief d'un brin rond.
 					float a = (h >> 18 & 0xff) * (Mathf.Tau / 256f);
+					if (PoserTige(jeu, c, a, h, col)) continue;
 					float demi = TigeDemiMinCm + TigeDemiSpanCm * ((h >> 26) / 63f);
 					Vector2 d = (bx * Mathf.Cos(a) + by * Mathf.Sin(a)) * demi;
 					Vector2 ombre = new(0f, TigeLargePx * 0.5f);
@@ -180,7 +182,7 @@ namespace Symbiose
 					_lot.Ligne(c - d, c + d, col, TigeLargePx);
 				}
 			}
-			_lot.Dessiner(this);
+			_lot.Dessiner(this, jeu?.Tex);
 		}
 	}
 }

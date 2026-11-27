@@ -16,7 +16,7 @@ using Godot;
 
 namespace Symbiose
 {
-	internal static class TracesSolMotifs
+	internal static partial class TracesSolMotifs
 	{
 		// Demi-côté utile d'un plot (cm) : on reste DANS le losange (plot = 50 cm).
 		private const float DemiPlotCm = 22f;
@@ -98,6 +98,7 @@ namespace Symbiose
 			for (int i = 0; i < 11; i++)
 			{
 				Vector2 p = c + Off(d.Pm(DemiPlotCm - 4f), d.Pm(DemiPlotCm - 4f));
+				if (Motte(lot, p, Palette16.SolMotte, a, ref d)) continue;   // SOL & MÉTÉO ⑤ (.Splats.cs)
 				Px(lot, p, A(Palette16.SolHumus, a), 2f);
 				Px(lot, p + new Vector2(0f, -1f), A(Palette16.SolMotte, a), 2f);
 			}
@@ -112,8 +113,9 @@ namespace Symbiose
 				float y = k * 8f;
 				lot.Ligne(c + Off(-DemiPlotCm + 3f, y), c + Off(DemiPlotCm - 3f, y),
 					A(Palette16.SolSombre, 0.85f * a), 1f);
-				lot.Ligne(c + Off(-DemiPlotCm + 3f, y + 2.5f), c + Off(DemiPlotCm - 3f, y + 2.5f),
-					A(Palette16.SolAmeubli, 0.8f * a), 1f);
+				if (!Crete(lot, c + Off(0f, y + 2.5f), a, k))   // SOL & MÉTÉO ⑤ (.Splats.cs)
+					lot.Ligne(c + Off(-DemiPlotCm + 3f, y + 2.5f), c + Off(DemiPlotCm - 3f, y + 2.5f),
+						A(Palette16.SolAmeubli, 0.8f * a), 1f);
 			}
 		}
 
@@ -130,6 +132,7 @@ namespace Symbiose
 				W(13f, 2f), W(9f, 4f), W(2f, 4.5f), W(1f, 0f) }, botte);
 			lot.PolygoneConvexe(new[] { W(-13f, -3.5f), W(-5f, -3.8f), W(-5f, 3.8f),
 				W(-13f, 3.5f), W(-14f, 0f) }, botte);
+			if (Empreinte(lot, c, ang, a)) return;   // SOL & MÉTÉO ⑤ : bourrelet + crampons (.Splats.cs)
 			Color crampon = A(Palette16.SolMotte, 0.8f * a);
 			for (int i = 0; i < 3; i++)
 				lot.Ligne(W(4f + 3.5f * i, -3f), W(4f + 3.5f * i, 3f), crampon, 1f);
@@ -167,6 +170,7 @@ namespace Symbiose
 			{
 				float ang = i * Mathf.Tau / 24f + d.Pm(0.12f), r = DemiPlotCm * (0.8f + 0.18f * d.Suivant());
 				Vector2 p = c + Off(Mathf.Cos(ang) * r, Mathf.Sin(ang) * r);
+				if (Motte(lot, p, i % 2 == 0 ? Palette16.SolAmeubli : Palette16.SolMotte, a, ref d)) continue;   // ⑤
 				Px(lot, p + new Vector2(0f, 1f), A(Palette16.SolHumus, 0.8f * a), 2f);
 				Px(lot, p, A(i % 2 == 0 ? Palette16.SolAmeubli : Palette16.SolMotte, a), 2f);
 			}

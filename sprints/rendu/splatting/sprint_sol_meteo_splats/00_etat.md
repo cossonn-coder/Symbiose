@@ -37,7 +37,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | ② | `02_bibliotheque_materiaux.md` — ~10 géométries × 7 paliers | **FAIT 2026-11-27** (non commité) — 11 géométries |
 | ③ | `03_tapis_sol.md` — shader du tapis + carte des champs | **FAIT 2026-11-27** (non commité) |
 | ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | **FAIT 2026-11-27** (non commité) |
-| ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | à faire |
+| ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | **FAIT 2026-11-27** (non commité) |
 | ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | à faire |
 | ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | à faire |
 | ⑧ | `08_poc_x64.md` — chanvre ×64 sur son sol, capture + mesures | à faire |
@@ -259,8 +259,63 @@ ciel (dégagé ↔ couvert) ; ronds de pluie (taille, cadence) ; craquelé qui n
 sans mousse ; marais trop/pas assez sombre (tourbe = terre tirée à 55 % vers `241d16`) ; joint de
 variante sous l'eau à ×32.
 
+### ⑤ Objets épars au sol — FAIT 2026-11-27
+**Fait** : 8 recettes neuves `tools/splat/recettes/sol_{tige,brindille,branche,souche,fragments,motte,sillon,empreinte}.js`
+(fabrique `sol.js`, sur le patron de `lisiere.js` ; classes du bois dans `lib/classes.js` ; 1 ligne au README) →
+`assets/splats/sol_*` (152 fichiers, 5,3 Mo). Feuille morte = `feuille_ovale` du jardin (classe 100, à plat), rien
+recuit. Vue : `visuals/PiecesSol.cs` (atlas par couche et par palier, copié octet pour octet des planches ; texel
+(0, 0) = code « plat » pour les aplats ; pose calée au px interne ; lacet depuis l'angle MONDE) + shader
+`visuals/objets_sol.gdshader` (code dans la texture, n° de palette dans la couleur de sommet, soleil réel) ;
+adaptateurs `LeafLitterLayer.Splats.cs`, `StrawLitterLayer.Splats.cs`, `DeadWoodLayer.Splats.cs`,
+`TracesSolMotifs.Splats.cs`. Retouches : les 4 couches (un appel + redessin sur `PiecesSol.Tic`), `TracesSolMotifs`
+(partial, 4 branches), `TracesSolLayer` (matériau de la tuile, redessin au changement de palier), `PlantRenderer.LacetEcran`
+`private` → `internal`, `BudgetCuisson` (+ `PiecesSol.Octets`). Golden `bce813af…` INTACT ; build 0 avertissement.
+LDC : PiecesSol 202, adaptateurs 31-65, couches 127-202, `sol.js` 98.
+
+**Écarts au kickoff** :
+- **Aplats gardés, dans la palette** : ce qu'une trace POSE (voile de bêche, auréole, semelle, sillon sombre, voile
+  de compost) reste un aplat, encodé par `LotTriangles.Encodeur` → même lot, même palette indexée. Seuls les
+  RELIEFS deviennent des pièces (motte, crête de raie, bourrelet + crampons). Craquelé : au tapis (④).
+- **Un lot par couche tenu sans atlas commun** : chaque couche a SON atlas (jeu) par palier ; un seul palier vit.
+- **Silhouettes ×16 (`DrawLitterLeaf`) et grain ×1-×2 des feuilles tus** quand les pièces sont là : la feuille
+  cuite se lit de ×1 (≈ 3,5 px) à ×32, semée au nombre `MaxFeuilles` (40) à tous les paliers. Tiges : grain sous
+  ×4 (aplat encodé), pièce dès ×4. Bois : ombre portée 1 px supprimée (la pièce a son modelé).
+- **Stade = palette** (+ couche `mousse` dès le stade 1,6, section `coeur` de la souche) ; miettes = pièce
+  `sol_fragments` (classe selon la taille). Masse → classe de taille (branche 20-45 cm, souche Ø ≤ 30 cm).
+- **Souche recuite** : le fût en `tige` (bouts arrondis) donnait un tonneau qui couvrait sa section (couche
+  `coeur` vide sur les 360 pièces) → fût tourné `S.lathe` (dessus plat), 0 vide.
+- **Une seule variante dès ×16** : l'atlas ×32 du bois faisait 2048 × 26 504 px (> limite GPU 16 384, 217 Mo) ;
+  avec la variante 0 seule : 2043 × 9 685 (≈ 79 Mo). Atlas > 16 384 px → refus + ancien dessin (garde-fou).
+- **Coût de construction** : `Image.GetData()` appelé par pièce copiait toute la planche → 22 s à ×32 ; lu une fois
+  par planche → 1,4 s [VM, charge ~3-11 (uptime), n=1].
+- Pièce absente → ancien dessin (couche entière pour feuilles/tiges/traces, la pièce de bois seule pour le bois).
+
+**Mesures** :
+- **Cuisson** : 8 recettes en parallèle (7 processus + motte seule) ≈ 30 min murales ; la plus longue = branche
+  1 781 s, souche recuite seule 1 834 s [VM, charge 3-12 (uptime), n=1 par recette]. 0 pièce vide sauf 1
+  (`sol_fragments`) ; planches de contrôle `mesures/05_planches/controle_sol_*.png` (8).
+- **Poids git** : 5,3 Mo (152 fichiers `assets/splats/sol_*`) [n=1 cuisson] → `assets/splats/` 83 Mo.
+- **Construction d'un atlas au changement de palier** (journal `[PiecesSol]`) : ×1-×8 ≤ 0,5 s ; ×16 bois 2,8 s
+  (avant le correctif GetData) ; ×32 bois 1,4 s, feuilles 0,14 s [VM chargée, n=1 par palier] → **à-coup** au
+  premier passage à ×32 (s'ajoute à celui du tapis).
+- **Draw calls** (×8, monde full s40, avec − sans les 4 couches `-x`) : **après 3, avant 2** [n=1, VM ; un envoi par
+  couche + tuiles de traces, comme avant]. Les totaux 568/74 incluent toutes les pièces splat (OFF coupe tout).
+- Captures `mesures/05_*.png` (16) : automne sous les arbres avant/après ×1/×4/×16/×32 (monde full `-w 30`,
+  c 1500,1560), bois + tiges du potager fané avant/après ×8/×32 (c 1560,1500), traces de gestes avant/après ×8
+  (banc `sol_canvas -w 0`), sol_canvas ×4 avant/après. Lisibilité : feuilles en vrais limbes à plat ✓, tiges à nœud
+  ✓, tas de brindilles/branches en volume ✓, crêtes de grelinette et empreintes en relief ✓. Non capturés : une
+  souche et le stade moussu à l'œil (aucun plot du monde full cadré n'en portait), mottes de bêche.
+- Ligne diagonale fine vue à ×8 sur `sol_canvas` : présente aussi couche `TracesSol` masquée → artefact du tapis
+  (③/④), pas du ⑤ — à regarder au ⑨.
+
+**Points F5** : orientations quantifiées à 45° (8 lacets) — un tas de tiges peut paraître « quadrillé » ; feuilles
+mortes assez sombres/olive (palette `TonsSemis` sur une feuille cuite à tons 0-2) ; densité de feuilles à ×1 ;
+à-coup ×16/×32 ; souche et mousse jamais vues en capture ; empreinte (bourrelet + crampons) lisible ou non ;
+crêtes de grelinette peut-être trop claires.
+
 ## §REPRISE
-①②③ FAITS (commités). ④ FAIT (non commité — commit `feat(tapis④) : eau, marais, craquelé au tapis du sol`
-par l'orchestrateur ; fichiers neufs `visuals/TapisSol.Eau.cs`, `visuals/tapis_eau.gdshaderinc`, captures
-`mesures/04_*`). Prochain : ⑤⑥⑦ possibles, ⑧ après ②③. Lire le compte rendu ④ (carte_e pleine : R/G/B/A
-pris ; seul carte_q.A reste libre ; aucun banc de flaque hors mare).
+①②③④ FAITS (commités). ⑤ FAIT (non commité — commit `feat(tapis⑤) : objets épars au sol en pièces splat` par
+l'orchestrateur ; fichiers neufs `visuals/PiecesSol.cs`, `visuals/objets_sol.gdshader`, `visuals/*Layer.Splats.cs`,
+`visuals/TracesSolMotifs.Splats.cs`, `tools/splat/recettes/sol*.js`, `assets/splats/sol_*`, captures `mesures/05_*`).
+Prochain : ⑥ (météo) / ⑦ (écorce bas) / ⑧ (POC ×64). Lire le compte rendu ⑤ (PiecesSol réutilisable pour des pièces
+au sol ; une variante dès ×16 ; à-coup de construction à ×32).
