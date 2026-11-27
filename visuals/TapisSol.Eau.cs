@@ -1,0 +1,156 @@
+// SYMBIOSE — TapisSol.Eau.cs (partial de TapisSol, sprint SOL & MÉTÉO EN SPLATS ④)
+// Ce que l'EAU fait au tapis du sol : une 3ᵉ carte par tuile, `carte_e` (1 texel par
+// plot, FILTRÉE comme carte_q → bords organiques avec le seuil par hauteur du shader) :
+//   · R = FLAQUE  (lame normalisée du bloc `eau_surface`, plots hors mare) ;
+//   · G = MARAIS  (`marais_memory`) → palette TOURBE sur la terre, creux d'abord ;
+//   · B = SEC     (plots craquelés, hystérésis DÉJÀ appliquée par TracesSolLayer) ;
+//   · A = BERGE   (plot marécageux voisin d'une mare) → palette VASE.
+// La MARE elle-même reste peinte par `eau_mare.gdshader` (PuddleLayer) : eau permanente,
+// au-dessus du tapis. Le ciel (nébulosité) et la pluie arrivent en uniforms partagés.
+//
+// 📖 Pédagogie : on ne RECALCULE aucune hydrologie. PuddleLayer et TracesSolLayer ont
+// déjà lu et classé les blocs (mare / flaque / berge, craquelé avec sa marge
+// d'hystérésis) ; ils nous tendent leurs listes et on les range dans une image. Comme
+// carte_q, l'image n'est renvoyée au GPU que si ses octets changent.
+//
+// Planchers de présence (philo #5, une flaque naissante se voit) : une valeur exportée
+// commence au plancher, puis croît avec la quantité. Avec le seuil « creux d'abord » du
+// shader, un plancher de 0,3 remplit les tons 0-1 (≈ 24 % des pixels de terre, ①).
+// Déterministe, purement visuel : golden non concerné.
+
+using System.Collections.Generic;
+using Godot;
+
+namespace Symbiose
+{
+	public partial class TapisSol
+	{
+		private const float PlancherFlaque = 0.3f, PlancherMarais = 0.3f, PlancherSec = 0.35f;
+		// Tourbe : la terre de la tuile tirée vers le brun-noir du voile de marais
+		// (PuddleLayer.TourbeColor) ; sol sec : la même terre éclaircie (poussière).
+		private static readonly Color Tourbe = new("241d16");
+		private const float PartTourbe = 0.55f, EclatSec = 0.18f;
+
+		private bool _saleEau;
+		private float _pluie = -1f, _cielClair = -1f;
+		private int _ecrituresEau;
+
+		private sealed partial class Tuile
+		{
+			public float[] Lame, Marais, Sec, Berge;
+			public byte[] E;
+			public ImageTexture TexE;
+		}
+
+		private static void AssurerEau(Tuile t)
+		{
+			if (t.Lame != null) return;
+			int n = t.Rows * t.Cols;
+			t.Lame = new float[n]; t.Marais = new float[n]; t.Sec = new float[n]; t.Berge = new float[n];
+		}
+
+		/// <summary>Plots mouillés hors mare, déjà classés par PuddleLayer : (tuile, r, c,
+		/// lame 0..1, marais 0..1, berge). Un plot peut venir deux fois (flaque ET marais).</summary>
+		public void SetEau(IEnumerable<(string Tile, int R, int C, float Lame, float Marais, bool Berge)> plots)
+		{
+			foreach (var t in _tuiles.Values)
+			{
+				AssurerEau(t);
+				System.Array.Clear(t.Lame); System.Array.Clear(t.Marais); System.Array.Clear(t.Berge);
+			}
+			foreach (var p in plots)
+			{
+				if (!Plot(p.Tile, p.R, p.C, out var t, out int i)) continue;
+				if (p.Lame > 0f) t.Lame[i] = Mathf.Max(t.Lame[i], Presence(p.Lame, PlancherFlaque));
+				if (p.Marais > 0f) t.Marais[i] = Mathf.Max(t.Marais[i], Presence(p.Marais, PlancherMarais));
+				if (p.Berge) t.Berge[i] = 1f;
+			}
+			_saleEau = true;
+		}
+
+		/// <summary>Plots craquelés (sécheresse 0..1) tels que TracesSolLayer les garde.</summary>
+		public void SetSec(IEnumerable<(string Tile, int R, int C, float Sec)> plots)
+		{
+			foreach (var t in _tuiles.Values) { AssurerEau(t); System.Array.Clear(t.Sec); }
+			foreach (var p in plots)
+				if (Plot(p.Tile, p.R, p.C, out var t, out int i)) t.Sec[i] = Presence(p.Sec, PlancherSec);
+			_saleEau = true;
+		}
+
+		/// <summary>Nébulosité du bloc `weather` : un ciel dégagé se reflète dans l'eau.</summary>
+		public void SetCiel(float nebulosite)
+		{
+			float clair = 1f - Mathf.Clamp(nebulosite, 0f, 1f);
+			if (clair == _cielClair) return;
+			_cielClair = clair;
+			Partout("ciel_clair", clair);
+		}
+
+		// Chaque image : la pluie (même lecture que le feuillage mouillé) → ronds d'impact.
+		private void MajCiel()
+		{
+			float pluie = MeteoPlantes.Pluie;
+			if (pluie == _pluie) return;
+			_pluie = pluie;
+			Partout("pluie", pluie);
+		}
+
+		private bool Plot(string id, int r, int c, out Tuile t, out int i)
+		{
+			i = -1;
+			if (!_tuiles.TryGetValue(id, out t) || r < 0 || r >= t.Rows || c < 0 || c >= t.Cols) return false;
+			AssurerEau(t);
+			i = r * t.Cols + c;
+			return true;
+		}
+
+		private static float Presence(float v, float plancher) =>
+			plancher + (1f - plancher) * Mathf.Clamp(v, 0f, 1f);
+
+		// Palettes de l'eau : par tuile (dérivées de son sol) et partagées (rampes exactes).
+		private void PoserPalettesEau()
+		{
+			Partout("pal_eau", PaletteIndexee.PaletteNommee("eau_mare"));
+			Partout("pal_vase", PaletteIndexee.PaletteNommee("vase"));
+			if (_cielClair >= 0f) Partout("ciel_clair", _cielClair);   // tuile neuve : ciel et pluie reposés
+			_pluie = -1f;
+			foreach (var t in _tuiles.Values)
+			{
+				Color sol = WorldView.CouleurSol(t.Sol);
+				t.Mat.SetShaderParameter("pal_tourbe", PaletteIndexee.Palette(sol.Lerp(Tourbe, PartTourbe)));
+				t.Mat.SetShaderParameter("pal_sec", PaletteIndexee.Palette(sol.Lightened(EclatSec)));
+			}
+		}
+
+		// Réécrit les cartes d'eau dont les octets ont changé (toujours posées une fois).
+		private void EcrireCartesEau()
+		{
+			_saleEau = false;
+			int n = 0, nL = 0, nM = 0, nS = 0, nB = 0;
+			foreach (var t in _tuiles.Values)
+			{
+				AssurerEau(t);
+				int np = t.Rows * t.Cols;
+				var e = new byte[np * 4];
+				for (int i = 0; i < np; i++)
+				{
+					if (t.Lame[i] > 0f) nL++;
+					if (t.Marais[i] > 0f) nM++;
+					if (t.Sec[i] > 0f) nS++;
+					if (t.Berge[i] > 0f) nB++;
+					e[i * 4] = Octet(t.Lame[i]); e[i * 4 + 1] = Octet(t.Marais[i]);
+					e[i * 4 + 2] = Octet(t.Sec[i]); e[i * 4 + 3] = Octet(t.Berge[i]);
+				}
+				if (t.TexE != null && Egaux(e, t.E)) continue;
+				t.E = e;
+				t.TexE = Envoyer(t.TexE, e, t.Cols, t.Rows);
+				t.Mat.SetShaderParameter("carte_e", t.TexE);
+				n++;
+			}
+			if (n > 0 && _ecrituresEau++ < 6)
+				GD.Print($"[TapisSol] cartes d'eau réécrites : {n}/{_tuiles.Count} tuiles"
+					+ $" (plots : flaque {nL}, marais {nM}, sec {nS}, berge {nB}).");
+		}
+
+	}
+}

@@ -36,7 +36,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | ① | `01_atelier_materiaux.md` — tore iso, variantes, couture (porte de décision) | **FAIT 2026-11-26 — porte PASSE** (non commité) |
 | ② | `02_bibliotheque_materiaux.md` — ~10 géométries × 7 paliers | **FAIT 2026-11-27** (non commité) — 11 géométries |
 | ③ | `03_tapis_sol.md` — shader du tapis + carte des champs | **FAIT 2026-11-27** (non commité) |
-| ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | à faire |
+| ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | **FAIT 2026-11-27** (non commité) |
 | ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | à faire |
 | ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | à faire |
 | ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | à faire |
@@ -211,8 +211,56 @@ les creux (teinte bleutée de `lisiere_neige`) ; soleil qui tourne sur le grain 
 palier** (journal `[TapisSol] matériaux ×N : … prêts en … ms`) ; litière peut-être trop présente
 (plancher 0,25) ; flanc assombri d'un ton ; FPS ×4 au PC (référence ≥ 21).
 
+### ④ Eau, marais, mare, craquelé — FAIT 2026-11-27
+**Fait** : 3ᵉ carte par tuile `carte_e` (filtrée : R flaque · G marais · B sec · A berge) dans
+`visuals/TapisSol.Eau.cs` (partial neuf : `SetEau`, `SetSec`, `SetCiel`, pluie, palettes sol sec /
+tourbe par tuile + `eau_mare` / `vase` nommées, réécriture seulement si les octets changent) ; shader :
+`visuals/tapis_eau.gdshaderinc` (neuf, `#include` dans `tapis_sol.gdshader`) → ordre terre → craquelé →
+marais/berge → tapis vert → litière → paillis → **eau** → neige. Retouches : `TapisSol.cs` (Tuile partial,
+3 appels, `mat_craquele`), `TapisMateriaux.Geometries` (+ craquelé), `PuddleLayer` (`PlotsAuSol` ;
+flaque/marais/berge muets si tapis actif, **mare inchangée** au-dessus), `TracesSolLayer` (`PlotsSecs`,
+`Redessiner` ; craquelé muet si tapis actif, traces de gestes inchangées), relais `Snapshot`/`SolCanvas`/
+`Meteo` (nébulosité), Maj+F11 redessine flaques et craquelé. Éclaboussures : inchangées, au-dessus (vu).
+Golden `bce813af…` INTACT ; build 0 avertissement. LDC : TapisSol 219, TapisSol.Eau 114, PuddleLayer 152,
+TracesSolLayer 146 ; shader 161 lignes + include 77.
+
+**Écarts au kickoff** :
+- **Pas de recalcul** : la carte prend les listes DÉJÀ classées (PuddleLayer : mare / flaque / berge ;
+  TracesSolLayer : craquelé avec son hystérésis) → aucune règle dupliquée.
+- Seuils : eau, marais, berge = **creux d'abord** (`q > h` du dessus, comme la neige) ; craquelé = seuil E6
+  du ③. Planchers : flaque 0,3 (tons 0-1 = creux seuls), marais 0,3, sec 0,35.
+- Pixel d'eau PLAT (orientation 8, pas de soleil) : ton 1-2 selon la profondeur, +1 sous ciel dégagé
+  (nébulosité < 0,5), traits de reflet au hash (∝ ciel clair), **liseré** = texel de TERRE au nord plus
+  haut que la lame (approximation : la rive sur un paillis se lit sur la terre dessous), ronds de pluie
+  sur grille monde 12 cm (hash ; seule horloge du shader = TIME, vue seule).
+- **Berge** : palette vase sur la géométrie terre ; la mousse en points de l'ancienne berge est perdue.
+- **Fuite du filtrage** : une flaque d'un plot mord les creux les plus bas des voisins (≤ ~½ plot) —
+  bord organique voulu, mais une flaque n'est plus calée sur SON plot.
+- **Aucun banc ne fait de flaque** hors mare : `pluie_continue` (monde full, 20 sem.) = **1 plot** en
+  flaque (lame 0,11) ; tourbière = mare entière ; asphyxie / pluie_thermique / effondrement = 0. La
+  « flaque qui monte » n'a donc pas été capturée en dynamique → **F5** (ou banc à créer, hors sprint).
+
+**Mesures** [VM llvmpipe, charge 4,1-6,5 (uptime), n=1 capture de 3 images par cas] :
+- Captures `mesures/04_*.png` (9) : flaque avant/après ×8, après ×32 et ×0,5 ; tourbière avant/après ×4,
+  après ×2 ; craquelé avant/après ×4 (banc `sol_canvas`). Lisibilité : flaque dans les creux avec liseré et
+  ronds ✓ (×8, ×32), mare inchangée + berge vase ✓, craquelé à bords organiques ✓ ; flaque d'un plot
+  invisible à ×0,5 (comme avant) ; cycle sec → craquelé → retour NON capturé (hystérésis inchangée, C#).
+- Draw calls : ④ n'ajoute **aucun nœud ni matériau** (même maille, même shader, PuddleLayer garde 1 lot) ;
+  relevés `[perf]` avec − sans splats : 73/59 (flaque ×8), 64/60 (tourbière ×4), 55/56 (craquelé ×4) [OFF
+  coupe aussi plantes et lisière, comme au ③]. ms/image non lisibles [3 images, gels de cuisson, VM
+  chargée] → rapport C du PC.
+- Cartes d'eau : 2-8 tuiles réécrites à l'arrivée (journal `[TapisSol] cartes d'eau réécrites`, comptes
+  flaque/marais/sec/berge).
+- Artefact vu à ×32 : bord de flaque en escalier rectiligne sur un **joint de variante** (case monde 1 m,
+  fond différent de part et d'autre) — structure du ③ que l'eau révèle.
+
+**Points F5** : flaque qui naît dans les creux puis s'étend (pluie prolongée réelle) ; reflet qui suit le
+ciel (dégagé ↔ couvert) ; ronds de pluie (taille, cadence) ; craquelé qui ne clignote pas ; berge vase
+sans mousse ; marais trop/pas assez sombre (tourbe = terre tirée à 55 % vers `241d16`) ; joint de
+variante sous l'eau à ×32.
+
 ## §REPRISE
-①② FAITS (commités). ③ FAIT (non commité — commit `feat(tapis③) : …` par l'orchestrateur). Prochain : ④
-(`04_eau_sec.md` : eau/marais/craquelé s'insèrent dans `tapis_sol.gdshader` entre terre et neige ; seul
-le canal A de carte_q est libre, carte_c est pleine → une 3ᵉ carte probable) ; ⑤⑥⑦ possibles. Lire le compte rendu ③ (seuil E6 réel, planchers, flanc −1 ton,
-coût propre du tapis à lire au rapport C du PC).
+①②③ FAITS (commités). ④ FAIT (non commité — commit `feat(tapis④) : eau, marais, craquelé au tapis du sol`
+par l'orchestrateur ; fichiers neufs `visuals/TapisSol.Eau.cs`, `visuals/tapis_eau.gdshaderinc`, captures
+`mesures/04_*`). Prochain : ⑤⑥⑦ possibles, ⑧ après ②③. Lire le compte rendu ④ (carte_e pleine : R/G/B/A
+pris ; seul carte_q.A reste libre ; aucun banc de flaque hors mare).

@@ -71,6 +71,8 @@ namespace Symbiose
 			private void Peindre()
 			{
 				// Le craquelé d'abord (c'est l'état du sol), les gestes par-dessus.
+				// SOL EN SPLATS ④ : le tapis du sol le peint (PlotsSecs) quand il est actif.
+				if (!TapisSol.Actif)
 				foreach (var kv in Secs)
 				{
 					var (r, c) = kv.Key;
@@ -171,6 +173,19 @@ namespace Symbiose
 					.Append(Mathf.RoundToInt(t.Relief?.Invoke(t.Id, rc.Item1, rc.Item2) ?? 0f)).Append(';');
 			}
 			return sig.ToString();
+		}
+
+		/// <summary>SOL EN SPLATS ④ : plots craquelés (hystérésis appliquée) pour le tapis.</summary>
+		public IEnumerable<(string Tile, int R, int C, float Sec)> PlotsSecs()
+		{
+			foreach (var (id, t) in _tuiles)
+				foreach (var kv in t.Secs) yield return (id, kv.Key.Item1, kv.Key.Item2, kv.Value);
+		}
+
+		/// <summary>Maj+F11 : le craquelé change de peintre → toutes les tuiles se redessinent.</summary>
+		public void Redessiner()
+		{
+			foreach (var t in _tuiles.Values) t.QueueRedraw();
 		}
 
 		public override void _Process(double delta)

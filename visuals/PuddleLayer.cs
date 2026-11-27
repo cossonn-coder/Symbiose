@@ -161,6 +161,15 @@ namespace Symbiose
 			TileId = tileId, R = r, C = c,
 		};
 
+		/// <summary>SOL EN SPLATS ④ : plots mouillés HORS mare, déjà classés, pour la carte
+		/// d'eau du tapis : (tuile, r, c, lame 0..1, marais 0..1, berge).</summary>
+		public IEnumerable<(string Tile, int R, int C, float Lame, float Marais, bool Berge)> PlotsAuSol()
+		{
+			foreach (var w in _flaques) yield return (w.TileId, w.R, w.C, w.Depth, 0f, false);
+			foreach (var w in _marais) yield return (w.TileId, w.R, w.C, 0f, w.Depth, false);
+			foreach (var w in _berge) yield return (w.TileId, w.R, w.C, 0f, w.Depth, true);
+		}
+
 		public override void _Process(double delta)
 		{
 			if (!Visible) return;
@@ -194,11 +203,16 @@ namespace Symbiose
 			// Culling (T4) : cadre de marge COMMUN et stable (world/MargeVue.cs),
 			// + notre marge d'objet ; redessiné au ré-ancrage (pan/zoom), pas par frame.
 			Rect2 vis = MargeVue.CadreCouche(CullMarginPx);
-			// Marais SOUS la flaque (le milieu d'abord, l'eau ensuite).
-			foreach (var w in _marais) DrawWet(w, vis);
-			// Berge (⑤) au rang du voile (c'est du milieu), mare au rang de l'eau.
-			foreach (var w in _berge) DrawBerge(w, vis);
-			foreach (var w in _flaques) DrawWet(w, vis);
+			// SOL EN SPLATS ④ : flaque, marais et berge sont peints par le tapis du sol
+			// (PlotsAuSol) ; la mare (eau permanente) reste ici, au-dessus.
+			if (!TapisSol.Actif)
+			{
+				// Marais SOUS la flaque (le milieu d'abord, l'eau ensuite).
+				foreach (var w in _marais) DrawWet(w, vis);
+				// Berge (⑤) au rang du voile (c'est du milieu), mare au rang de l'eau.
+				foreach (var w in _berge) DrawBerge(w, vis);
+				foreach (var w in _flaques) DrawWet(w, vis);
+			}
 			foreach (var w in _mare) DrawMare(w, vis);
 		}
 

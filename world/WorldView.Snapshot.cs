@@ -389,6 +389,7 @@ namespace Symbiose
 					snap.ContainsKey("marais")
 						? snap["marais"].AsGodotDictionary() : null,
 					_origins);
+			if (_puddleLayer != null) _tapisSol?.SetEau(_puddleLayer.PlotsAuSol());   // SOL EN SPLATS ④
 
 			if (snap.ContainsKey("litiere"))
 				ApplyLitiere(snap["litiere"].AsGodotDictionary());

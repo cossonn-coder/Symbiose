@@ -1,4 +1,4 @@
-// SYMBIOSE — tapis_sol.gdshader (sprint SOL & MÉTÉO EN SPLATS ③)
+// SYMBIOSE — tapis_sol.gdshader (sprint SOL & MÉTÉO EN SPLATS ③, eau ④)
 // Le DESSUS des plots peint par un TAPIS DE MATÉRIAUX pavables (cuits par
 // tools/splat/cuire_tapis.js, un jeu par palier de zoom) mêlés par la CARTE DES
 // CHAMPS de la tuile (TapisSol.cs) et un SEUIL PAR HAUTEUR (conception E6).
@@ -6,8 +6,8 @@
 // 📖 Pédagogie (analogie embarqué) : chaque matériau est une ROM de motifs
 // périodiques ; la carte des champs est un petit registre par plot (combien de
 // couverture, de litière, de paillis). Le shader, pixel par pixel, empile les
-// couches comme on superpose des calques : terre → tapis vert → litière fine →
-// paillis → neige. Une couche « gagne » le pixel quand sa quantité dépasse
+// couches comme on superpose des calques : terre → craquelé → marais/berge →
+// tapis vert → litière fine → paillis → eau → neige (④ : tapis_eau.gdshaderinc). Une couche « gagne » le pixel quand sa quantité dépasse
 // 1 − la hauteur moyenne (sa bosse et celle du dessous) : un peu de paillis ne
 // paraît que sur les bosses, beaucoup couvre tout → bords organiques, jamais de
 // losange. La neige, elle, remplit d'abord les CREUX (neige > hauteur du dessous).
@@ -19,7 +19,7 @@
 //
 // UV des sommets du DESSUS = coordonnées MONDE (cm, non tournées) ; celles d'un
 // FLANC = (−1 face gauche | −2 face droite, profondeur sous l'arête en px ×1).
-// Déterministe (hash, aucune horloge), purement visuel : golden non concerné.
+// Déterministe (hash ; seule horloge : les ronds de pluie ④), purement visuel : golden non concerné.
 
 shader_type canvas_item;
 
@@ -89,6 +89,8 @@ ivec2 texel_tore(vec2 monde) {
 
 int octet_code(vec4 t) { return int(round(t.g * 255.0)); }
 
+#include "res://visuals/tapis_eau.gdshaderinc"
+
 void fragment() {
 	int code;
 	int pal;
@@ -112,6 +114,8 @@ void fragment() {
 		code = octet_code(texelFetch(mat_terre, t, 0));
 		pal = pal_terre;
 		float h = float((code >> 4) & 7) / 4.0;
+		vec4 e = texture(carte_e, plot / taille_plots);
+		sous_couches(e, t, code, pal, h);   // ④ : craquelé, marais, berge
 		// Couvertures, bas → haut : chaque couche mord le dessous par ses bosses.
 		for (int k = 0; k < 3; k++) {
 			float qq = k == 0 ? q.r : (k == 1 ? q.g : q.b);
@@ -129,6 +133,13 @@ void fragment() {
 			int cm = octet_code(m);
 			float hs = float((cm >> 4) & 7) / 4.0;
 			if (qq >= 0.999 || qq > 1.0 - 0.5 * (h + hs)) { code = cm; pal = p; h = hs; }
+		}
+		// ④ Eau : la lame remplit les creux du dessus (liseré mesuré sur la TERRE au nord).
+		if (est_eau(e.r, h)) {
+			float hn = hauteur(octet_code(texelFetch(mat_terre, voisin_nord(t, cellule), 0)));
+			code = code_eau(e.r, h, hn, monde, v_ecran * z_mat, TIME, z_mat);
+			pal = pal_eau;
+			h = e.r;
 		}
 		// Neige : remplit les creux d'abord (manteau mince = creux seuls).
 		if (neige > 0.02 && (neige >= 0.98 || neige > h)) {

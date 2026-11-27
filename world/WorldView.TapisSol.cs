@@ -53,6 +53,8 @@ namespace Symbiose
 			_litterLayer?.QueueRedraw();
 			_mulchLayer?.QueueRedraw();
 			_snowLayer?.QueueRedraw();
+			_puddleLayer?.QueueRedraw();   // ④ : flaque, marais, berge
+			_tracesSol?.Redessiner();      // ④ : craquelé
 			GD.Print($"[TapisSol] Maj+F11 → sol {(TapisSol.Actif ? "en tapis de matériaux" : "ancien (SolTexture + couches)")}.");
 		}
 

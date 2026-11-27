@@ -53,6 +53,7 @@ namespace Symbiose
 			_lastWeather = weather;
 			weather = DefileOverride(CaptureMeteoOverride(weather));   // bancs (T4, T5)
 			_weatherLayer?.SetWeather(weather);
+			_tapisSol?.SetCiel(weather.ContainsKey("nebulosite") ? (float)weather["nebulosite"].AsDouble() : 0f);   // reflet (④)
 			_decorLayer?.SetMeteo(weather);   // la lisière montre le temps (AUTOMNE ⑥)
 			MeteoPlantes.SetWeather(weather.ContainsKey("kind") ? weather["kind"].AsString() : "",
 				weather.ContainsKey("intensity") ? (float)weather["intensity"].AsDouble() : 0f);

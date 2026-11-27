@@ -5,7 +5,8 @@
 //   · `couverture` + l'agrégat des petites plantes (WorldView.Tapis.cs) → tapis vert ;
 //   · `litiere` (tissu dominant, masse) → litière fine ;
 //   · `paillage` (profondeur, nature) → paillis de sa géométrie ;
-//   · `temperature[tile].snow` (un scalaire par tuile) → neige (uniform).
+//   · `temperature[tile].snow` (un scalaire par tuile) → neige (uniform) ;
+//   · ④ eau, marais, berge, sol sec → 3ᵉ carte `carte_e` (TapisSol.Eau.cs).
 //
 // 📖 La carte = DEUX petites images d'1 texel par plot :
 //   · carte_q (filtrée) : quantités 0..1 (R couverture, G litière, B paillis). Le
@@ -42,7 +43,7 @@ namespace Symbiose
 		// Quantité plancher d'une présence : même une trace se lit (philo #5), sur les bosses.
 		private const float PlancherLitiere = 0.25f, PlancherPaillis = 0.3f, PlancherPetites = 0.55f;
 
-		private sealed class Tuile
+		private sealed partial class Tuile
 		{
 			public string Sol;
 			public Vector2 Origine;
@@ -83,6 +84,7 @@ namespace Symbiose
 			t.Mat.SetShaderParameter("taille_plots", new Vector2(cols, rows));
 			_tuiles[id] = t;
 			_version = -1; _sale = true; _palettesSales = true;   // textures, palettes, cartes à poser
+			_saleEau = true;   // ④ : carte de l'eau posée même vide (sinon l'échantillonneur lit du blanc)
 			return t.Mat;
 		}
 
@@ -175,6 +177,8 @@ namespace Symbiose
 			if (!float.IsNaN(s.X) && !s.IsEqualApprox(_soleil)) { _soleil = s; Partout("soleil", s); }
 			if (_orient != WorldView.OrientationVue) { _orient = WorldView.OrientationVue; Partout("orientation", _orient); }
 			if (_sale) EcrireCartes();
+			MajCiel();                          // ④ : pluie (ronds d'impact)
+			if (_saleEau) EcrireCartesEau();    // ④ : flaque, marais, sec, berge
 		}
 
 		private void Partout(string nom, Variant v)
@@ -196,7 +200,7 @@ namespace Symbiose
 			Partout("lut", PaletteIndexee.Lut);
 			foreach (var (u, g) in new[] { ("mat_herbe", "herbe_rase"), ("mat_litiere", "feuilles_mortes"),
 				("mat_paille", "paille"), ("mat_brf", "brf"), ("mat_aiguilles", "aiguilles"),
-				("mat_neige", "neige"), ("mat_flanc", "flanc") })
+				("mat_neige", "neige"), ("mat_flanc", "flanc"), ("mat_craquele", "craquele") })
 				Partout(u, j.Tex[g]);
 			foreach (var t in _tuiles.Values) t.Mat.SetShaderParameter("mat_terre", j.Tex[GeometrieSol(t.Sol)]);
 		}
@@ -224,6 +228,7 @@ namespace Symbiose
 			Partout("pal_neige", neige);
 			foreach (var t in _tuiles.Values)
 				t.Mat.SetShaderParameter("pal_terre", PaletteIndexee.Palette(WorldView.CouleurSol(t.Sol)));
+			PoserPalettesEau();   // ④ : sol sec, tourbe, vase, eau
 		}
 
 		// Réécrit les cartes dont les octets ont changé (mesuré : DerniereMs).

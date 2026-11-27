@@ -24,11 +24,11 @@ namespace Symbiose
 	{
 		private const string Dossier = "res://assets/splats/";
 
-		/// <summary>Géométries lues par la vue (③) ; craquelé = ④.</summary>
+		/// <summary>Géométries lues par la vue (③ ; craquelé depuis ④).</summary>
 		public static readonly string[] Geometries =
 		{
 			"terre_fine", "terre_motteuse", "sable_gravier", "herbe_rase", "feuilles_mortes",
-			"paille", "brf", "aiguilles", "neige", "flanc",
+			"paille", "brf", "aiguilles", "neige", "flanc", "craquele",
 		};
 
 		/// <summary>Un jeu de matériaux d'un palier : textures + géométrie de la cellule
