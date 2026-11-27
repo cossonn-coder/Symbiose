@@ -11,6 +11,9 @@
 // Plante sans essence : écorce « Generique » sur le bois franchement lignifié ; une tige tendre
 // n'a pas d'écorce. Le squelette garde son bois mort uni (Tube.cs).
 //
+// PALIERS BAS (sprint SOL & MÉTÉO ⑦) : sous ×4, la bande cuite au palier courant (×0,5/×1/×2),
+// jamais la ×4 réduite ; un âge trop étroit pour être cuit à ce palier garde les stries.
+//
 // Pinceau (codes de palette) et repli (dessin direct, littéral) passent par le même appel : la
 // texture porte les deux moitiés, seul le rectangle lu change.
 //

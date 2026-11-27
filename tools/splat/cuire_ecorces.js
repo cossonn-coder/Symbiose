@@ -22,6 +22,12 @@
 // (recettes/limbe_graminee.js : limbes des graminées, même contrat de bande) → planches
 // `<jeu>_x<z>.png` + `<jeu>.json`. Le pas du sculpteur peut venir de la recette (`pasPx32`).
 //
+// PALIERS BAS (sprint SOL & MÉTÉO ⑦, décision E3) : les écorces sont aussi cuites à ×0,5/×1/×2,
+// chacune à SON pixel natif (E7 : jamais la bande ×4 réduite → sel). Une bande plus étroite que
+// LARGEUR_MIN texels n'aurait pas de motif lisible (1-2 px = un trait), une bande presque sans
+// marque ou presque toute marquée (MARQUES_MIN/MAX) non plus : elles ne sont pas cuites, la vue garde le ruban lissé + stries.
+// Les limbes restent à ×4 → ×32.
+//
 // Usage : node tools/splat/cuire_ecorces.js [--jeu J] [--controle DOSSIER] [--cache DOSSIER]
 //   --liste : les noms de bandes ; --seulement Essence_age --cache D : une bande, mise en cache
 //   (parallèle : `node tools/splat/cuire_ecorces.js --liste | xargs -P 6 -I{} node
@@ -46,13 +52,23 @@ const LIMBE = require('./recettes/limbe_graminee');
 // Le jeu de bandes : recettes, âges (manifeste), préfixe des fichiers.
 function jeu(nom) {
   if (nom === 'limbes')
-    return { nom, ages: LIMBE.AGES, tonCouche: LIMBE.TONS_COUCHE, recs: Object.keys(LIMBE.LIMBES).map(LIMBE.bande) };
-  return { nom: 'ecorces', ages: ECORCE.AGES,
+    return { nom, ages: LIMBE.AGES, tonCouche: LIMBE.TONS_COUCHE, paliers: PALIERS, recs: Object.keys(LIMBE.LIMBES).map(LIMBE.bande) };
+  return { nom: 'ecorces', ages: ECORCE.AGES, paliers: [...PALIERS_BAS, ...PALIERS],
     recs: Object.keys(ECORCE.ESSENCES).flatMap(e => ECORCE.AGES.map((_, a) => ECORCE.bande(e, a))) };
 }
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [4, 8, 16, 32];                 // la vue pose le tube à partir de ×4 (① : bas paliers non migrés)
+const PALIERS = [4, 8, 16, 32];                 // paliers hauts (écorces et limbes)
+const PALIERS_BAS = [0.5, 1, 2];                // ⑦ : écorces seules
+const LARGEUR_MIN = 4;                          // ⑦ : texels en travers sous lesquels une bande basse n'est pas cuite
+// ⑦ : part de texels MARQUÉS (ton ≠ base) sous laquelle une bande basse n'est pas cuite. Mesuré : à
+// ×0,5-×2 les marques fines disparaissent (36 bandes basses sur 65 sans aucune marque, 7 à 0,2-3,5 %) ; une
+// bande muette posée remplacerait les stries procédurales par un fût uni.
+const MARQUES_MIN = 0.05;
+// ⑦ : part au-dessus de laquelle une bande basse n'est plus un motif mais un aplat moucheté. Mesuré
+// (captures ×1 de la lisière) : le tronc du bouleau (76-81 % marqués à ×0,5-×2) devenait un fût gris
+// tacheté et perdait ses lenticelles ; seule bande au-delà de 33 %. Non cuite → lenticelles d'avant.
+const MARQUES_MAX = 0.5;
 const PX_CM = 0.39;                             // WorldView.PxPerCmX (px internes, ×1)
 const CM = 0.1, FOV = (38 * Math.PI) / 180;     // 1 unité ink = 10 cm ; FOV de vendor/ink/cli/render.js
 const PAS_PX32 = 2.5;                           // pas du sculpteur ≈ 2,5 px à ×32 (1,5 : 920 k splats, 54 s le tronc)
@@ -156,7 +172,7 @@ function photographier(L, mo, rec, tons, z) {
 }
 
 // Les photos d'une bande (4 paliers), depuis le cache si présent.
-function cuireBande(L, tons, rec, cache) {
+function cuireBande(L, tons, rec, cache, paliers) {
   const f = cache && path.join(cache, rec.nom + '.json');
   if (f && fs.existsSync(f)) {
     const c = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -166,9 +182,10 @@ function cuireBande(L, tons, rec, cache) {
   const mo = monde(L, rec);
   const tSculpt = Number(process.hrtime.bigint() - t) / 1e6;
   const photos = [], ligne = [];
-  for (const z of PALIERS) {
+  for (const z of paliers) {
     t = process.hrtime.bigint();
     const p = photographier(L, mo, rec, tons, z);
+    if (z < 4 && p.w < LARGEUR_MIN) { ligne.push(`×${z} ${p.w} texels : non cuite`); continue; }
     photos.push({ ...p, palier: z });
     ligne.push(`×${z} ${p.w}×${p.h} couture ${p.couture}/${p.coutureSur} tons ${p.hist.join('/')} (${(Number(process.hrtime.bigint() - t) / 1e6).toFixed(0)} ms)`);
   }
@@ -184,11 +201,13 @@ function principal() {
   const o = options(process.argv.slice(2));
   const J = jeu(o.jeu), recs = J.recs;
   if (o.liste) { for (const r of recs) console.log(r.nom); return; }
-  const L = ink.load(), tons = tableTons(J.tonCouche), pieces = [], bandes = [];
+  const L = ink.load(), tons = tableTons(J.tonCouche), pieces = [], bandes = [], muettes = [];
   const t0 = process.hrtime.bigint();
   for (const rec of recs) {
     if (o.seulement && o.seulement !== rec.nom) continue;
-    for (const p of cuireBande(L, tons, rec, o.cache)) {
+    for (const p of cuireBande(L, tons, rec, o.cache, J.paliers)) {
+      const marques = p.w * p.h - p.vides - p.hist[2];             // ton de base = transparent
+      if (p.palier < 4 && (marques < MARQUES_MIN * p.w * p.h || marques > MARQUES_MAX * p.w * p.h)) { muettes.push(`${rec.nom} ×${p.palier} (${marques})`); continue; }
       pieces.push({ ...p, attache: [0, 0], planche: planche.nomPalier(p.palier), inclinaison: 0, variante: 0, lacet: 0 });
       bandes.push({ essence: rec.essence, age: rec.age, palier: p.palier, d_cm: rec.dCm, periode_cm: rec.periodeCm, couture_texels: p.couture, couture_sur: p.coutureSur });
     }
@@ -198,6 +217,7 @@ function principal() {
   const ordre = pieces.map((_, k) => k).sort((a, b) => pieces[a].palier - pieces[b].palier || a - b);
   pieces.splice(0, pieces.length, ...ordre.map(k => pieces[k]));
   bandes.splice(0, bandes.length, ...ordre.map(k => bandes[k]));
+  if (muettes.length) console.log(`bandes basses sans motif (trop peu ou trop de marques), non cuites : ${muettes.join(', ')}`);
   const { planches, entrees } = planche.ranger(pieces);
   const dossier = path.join(RACINE, 'assets', 'splats'), noms = {};
   if (!o.seulement) {
@@ -215,16 +235,16 @@ function principal() {
     };
     fs.writeFileSync(path.join(dossier, `${J.nom}.json`), JSON.stringify(manifeste, null, 1) + '\n');
   }
-  if (o.controle) ecrireControle(path.resolve(RACINE, o.controle), pieces, bandes, J.nom);
+  if (o.controle) ecrireControle(path.resolve(RACINE, o.controle), pieces, bandes, J.nom, Number(o.palier || 16));
   console.log(`total ${(Number(process.hrtime.bigint() - t0) / 1e6).toFixed(0)} ms`);
 }
 
 // Planche de contrôle : une COLONNE par essence, les 3 âges empilés (tronc, branche, rameau)
-// au ×16, chaque bande répétée 2 fois en hauteur → la couture se juge à l'œil au milieu. Tons
+// au ×16 (ou `--palier Z`), chaque bande répétée 2 fois en hauteur → la couture se juge à l'œil au milieu. Tons
 // sur une rampe brune témoin ; base = ton 2 (la vue la rend transparente sur le tube éclairé).
 const RAMPE = [[0x2a, 0x1e, 0x16], [0x4e, 0x3a, 0x2a], [0x86, 0x6c, 0x52], [0xc8, 0xb0, 0x90], [0xf0, 0xe4, 0xc8]];
-function ecrireControle(dossier, pieces, bandes, nom) {
-  const Z = 16, MARGE = 6, cols = new Map();
+function ecrireControle(dossier, pieces, bandes, nom, Z) {
+  const MARGE = 6, cols = new Map();
   pieces.forEach((p, i) => {
     if (p.palier !== Z) return;
     const e = bandes[i].essence;
@@ -249,7 +269,7 @@ function ecrireControle(dossier, pieces, bandes, nom) {
     x += Math.max(...l.map(p => p.w)) + MARGE;
   }
   fs.mkdirSync(dossier, { recursive: true });
-  const f = path.join(dossier, `controle_${nom}.png`);
+  const f = path.join(dossier, Z === 16 ? `controle_${nom}.png` : `controle_${nom}_${planche.nomPalier(Z)}.png`);
   png.write(f, W, H, rgb);
   console.log(`  ${path.relative(RACINE, f)} ${W}×${H} (colonnes : ${[...cols.keys()].join(', ')})`);
 }

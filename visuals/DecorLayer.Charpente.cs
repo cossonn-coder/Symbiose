@@ -17,6 +17,10 @@
 // mailles par palier). Recopier quelques bandes (≈ 0,1 Mo) dans l'atlas existant, c'est comme
 // regrouper deux tables dans la même page mémoire pour ne faire qu'un accès DMA.
 //
+// PALIERS BAS (sprint SOL & MÉTÉO ⑦, E3) : l'atlas du décor porte la bande de CHAQUE palier
+// ×0,5/×1/×2/×4 (une maille par palier, chacune lit la bande cuite à son pixel natif) ; la règle
+// `EcorceReductionMax` ne sert plus que de garde-fou (fût plus étroit que le diamètre de cuisson).
+//
 // Classes shader (DecorLayer.Saison.cs) inchangées : le fût reste inerte, les charpentières
 // « sans saison » (neige et givre s'y posent). Tout reste dans l'ellipse de l'enveloppe
 // (`DansCouronne`, Branches.cs) : la courbe d'une charpentière reste dans le triangle de ses trois
@@ -34,6 +38,8 @@ namespace Symbiose
 		// d'un pixel en lisière, n'aurait jamais la largeur de se lire (EcorceMinPx).
 		private static readonly int[] AgesLisiere = { Ecorces.Branche, Ecorces.Tronc };
 		private const int PalierEcorces = 4;         // la maille la plus fine est ×4 (③ : paliers hauts)
+		// ⑦ : paliers des mailles (×0,5 → ×4), ×4 rangé EN PREMIER (cases ×4 inchangées pour l'atlas haut).
+		private static readonly float[] PaliersLisiere = { PalierEcorces, 0.5f, 1f, 2f };
 		private const float EcorceMinPx = 4f;        // largeur interne sous laquelle la bande ne se lit plus (= jardin)
 		private const int TraversMax = 3;            // bandes côte à côte au plus sur un fût large
 		// Texels de bande par px interne au-delà desquels la bande, échantillonnée au plus proche,
@@ -45,8 +51,9 @@ namespace Symbiose
 		private const float FlecheFut = 0.18f;       // flèche latérale du fût (× demi-largeur), au hash
 
 		// Une bande recopiée : rectangle dans l'atlas du décor, période et diamètre de cuisson (cm).
+		// Clé : (essence, âge, palier).
 		private readonly record struct BandeDecor(Rect2I Rect, float PeriodeCm, float DCm);
-		private static readonly Dictionary<(string, int), BandeDecor> _bandesDecor = new();
+		private static readonly Dictionary<(string, int, float), BandeDecor> _bandesDecor = new();
 		private static readonly List<(Rect2I r, byte[] codes, long src)> _codesEcorces = new();
 		private static readonly System.Func<int, bool> Toujours = _ => true;
 
@@ -59,26 +66,29 @@ namespace Symbiose
 
 		/// <summary>Range les bandes d'écorce des essences de la lisière à la suite des étagères du
 		/// kit (`x`, `y`, `hRang` de AssurerKitDecor) et les ajoute aux codes de l'atlas. Bande
-		/// absente (planche non cuite) : l'essence garde son fuseau uni.</summary>
+		/// absente (planche non cuite, bande trop étroite à ce palier) : stries procédurales.
+		/// Palier en boucle externe : une planche lue une fois (BandesCuites garde un palier).</summary>
 		private static void RangerEcorces(ref int x, ref int y, ref int hRang)
 		{
 			_bandesDecor.Clear();
 			_codesEcorces.Clear();
-			foreach (var sil in Silhouettes.Values)
-				foreach (int age in AgesLisiere)
-				{
-					if (_bandesDecor.ContainsKey((sil.Bois, age))
-						|| !Ecorces.CodesBruts(sil.Bois, age, PalierEcorces, out byte[] codes, out Vector2I s, out float per, out float d))
-						continue;
-					if (x + s.X > AtlasW) { x = 0; y += hRang; hRang = 0; }
-					var r = new Rect2I(x, y, s.X, s.Y);
-					int classe = age == Ecorces.Tronc ? ClasseInerte : ClasseSansSaison;
-					_codesEcorces.Add((r, codes, SourceCouleur(sil.Ecorce) | (long)classe << DecalageClasse));
-					_bandesDecor[(sil.Bois, age)] = new BandeDecor(r, per, d);
-					x += s.X + 1;
-					hRang = Mathf.Max(hRang, s.Y + 1);
-				}
+			foreach (float z in PaliersLisiere)
+				foreach (var sil in Silhouettes.Values)
+					foreach (int age in AgesLisiere)
+					{
+						if (_bandesDecor.ContainsKey((sil.Bois, age, z))
+							|| !Ecorces.CodesBruts(sil.Bois, age, z, out byte[] codes, out Vector2I s, out float per, out float d))
+							continue;
+						if (x + s.X > AtlasW) { x = 0; y += hRang; hRang = 0; }
+						var r = new Rect2I(x, y, s.X, s.Y);
+						int classe = age == Ecorces.Tronc ? ClasseInerte : ClasseSansSaison;
+						_codesEcorces.Add((r, codes, SourceCouleur(sil.Ecorce) | (long)classe << DecalageClasse));
+						_bandesDecor[(sil.Bois, age, z)] = new BandeDecor(r, per, d);
+						x += s.X + 1;
+						hRang = Mathf.Max(hRang, s.Y + 1);
+					}
 			_kitCodes.AddRange(_codesEcorces);
+			GD.Print($"[DecorLayer] écorces de lisière : {_bandesDecor.Count} bandes rangées (×0,5 → ×4).");
 		}
 
 		/// <summary>Maj+F11 : la géométrie du bois change avec la source du kit.</summary>
@@ -152,7 +162,9 @@ namespace Symbiose
 			Vector2[] nrm = RubanTexture.Normales(pts);
 			int mi = pts.Length / 2;
 			float largeurPx = 2f * demi[mi] * ZoomConstr;
-			bool bande = _bandesDecor.TryGetValue((bois, age), out var b) && largeurPx >= EcorceMinPx;
+			// ⑦ : la bande du palier construit (×0,5 → ×4 ; au-delà, la maille ×4 et l'atlas haut).
+			float z = Mathf.Min(ZoomConstr, PalierEcorces);
+			bool bande = _bandesDecor.TryGetValue((bois, age, z), out var b) && largeurPx >= EcorceMinPx;
 			// Fût large : plusieurs bandes côte à côte, chacune à l'échelle de sa cuisson (diamètre
 			// `DCm`), chacune décalée en hauteur — un rhytidome ne se répète pas d'une colonne à l'autre.
 			// Jamais plus de colonnes que la réduction ne permet (sinon un fût étroit tournerait au sel).

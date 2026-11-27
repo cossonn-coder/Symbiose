@@ -277,9 +277,9 @@ namespace Symbiose
 			{
 				Vector3 tip = s.Base + s.Dir * s.LengthCm;
 				float w = Mathf.Max(min, Mathf.Round(s.ThicknessCm * WorldView.PxPerCmX * WoodWidthFactor));
-				DrawLine(Iso(s.Base.X - c.X, s.Base.Y - c.Y, s.Base.Z * zf),
-						 Iso(tip.X - c.X, tip.Y - c.Y, tip.Z * zf),
-						 Lit(mort ? col : AvecEcorce(col, s)), w, antialiased: false);   // code indexé au pinceau (③)
+				Vector2 a = Iso(s.Base.X - c.X, s.Base.Y - c.Y, s.Base.Z * zf), b = Iso(tip.X - c.X, tip.Y - c.Y, tip.Z * zf);
+				DrawLine(a, b, Lit(mort ? col : AvecEcorce(col, s)), w, antialiased: false);   // code indexé au pinceau (③)
+				if (!mort) EcorceSegmentBas(s, a, b, w, AvecEcorce(col, s), Lignification(s));   // ⑦ : écorce cuite au palier
 			}
 		}
 

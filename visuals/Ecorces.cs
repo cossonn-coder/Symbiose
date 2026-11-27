@@ -1,6 +1,6 @@
 // SYMBIOSE — Ecorces.cs (sprint BOIS & ARBRES ② — écorces cuites)
 // Le CHARGEUR des bandes d'écorce cuites par tools/splat/cuire_ecorces.js : 13 essences (les 12
-// arbres + « Generique ») × 3 âges (rameau, branche, tronc) × 4 paliers (×4 → ×32), rangées
+// arbres + « Generique ») × 3 âges (rameau, branche, tronc) × 7 paliers (×0,5 → ×32 ; ⑦ : paliers bas), rangées
 // dans une planche par palier (`assets/splats/ecorces_x<z>.png`) + `ecorces.json`.
 //
 // Une bande = un cylindre sculpté photographié de face, PÉRIODIQUE en hauteur (la période en
@@ -32,7 +32,7 @@ namespace Symbiose
 			_jeu.Trouver(essence, age, zoom, out b);
 
 		/// <summary>LISIÈRE ② : codes bruts d'une bande, pour la recopier dans l'atlas du décor.</summary>
-		public static bool CodesBruts(string essence, int age, int palier, out byte[] codes, out Godot.Vector2I taille,
+		public static bool CodesBruts(string essence, int age, float palier, out byte[] codes, out Godot.Vector2I taille,
 			out float periodeCm, out float dCm) =>
 			_jeu.CodesBruts(essence, age, palier, out codes, out taille, out periodeCm, out dCm);
 	}

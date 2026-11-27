@@ -107,8 +107,11 @@ namespace Symbiose
 			{
 				Vector3 tip = s.Base + s.Dir * s.LengthCm;
 				float w = Mathf.Max(1f / z, Mathf.Round(s.ThicknessCm * WorldView.PxPerCmX * WoodWidthFactor));
-				DrawLine(Iso(s.Base.X - c.X, s.Base.Y - c.Y, s.Base.Z),
-						 Iso(tip.X - c.X, tip.Y - c.Y, tip.Z), Lit(AvecEcorce(WoodRamp(LigVue(s, houppier)), s)), w, antialiased: false);
+				Vector2 a = Iso(s.Base.X - c.X, s.Base.Y - c.Y, s.Base.Z), b = Iso(tip.X - c.X, tip.Y - c.Y, tip.Z);
+				float lig = LigVue(s, houppier);
+				Color col = AvecEcorce(WoodRamp(lig), s);
+				DrawLine(a, b, Lit(col), w, antialiased: false);
+				EcorceSegmentBas(s, a, b, w, col, lig);   // ⑦ : écorce cuite au palier (PlantRenderer.EcorceBas.cs)
 				if (houppier) DrawBoutTendre(s, c);
 			}
 		}

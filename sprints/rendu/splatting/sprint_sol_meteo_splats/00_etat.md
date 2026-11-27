@@ -39,7 +39,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | **FAIT 2026-11-27** (non commité) |
 | ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | **FAIT 2026-11-27** (non commité) |
 | ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | **FAIT 2026-11-27** (non commité) |
-| ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | à faire |
+| ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | **FAIT 2026-11-27** (non commité) |
 | ⑧ | `08_poc_x64.md` — chanvre ×64 sur son sol, capture + mesures | à faire |
 | ⑨ | `09_revue_f5.md` — revue, liste F5 (e), clôture | à faire |
 Ordre : ①→②→③→④ ; ⑤⑥⑦ après ① ; ⑧ après ②③ ; ⑨ en dernier.
@@ -353,9 +353,53 @@ LeafFallLayer 181 (+ .Splats 26), Eclaboussures 113, `meteo.js` 63.
 distincte de la pluie (billes de 6 px à ×2 — assez ?) ; inclinaison qui suit le vent et son sens ; couronnes au sol (taille,
 fréquence) ; chute de feuilles à ×16 (feuille de 9 cm = ~110 px, réelle) ; pas de différence de FPS sensible en averse.
 
+### ⑦ Écorce sous ×4 — FAIT 2026-11-27
+**Fait** : `tools/splat/cuire_ecorces.js` cuit aussi les écorces à ×0,5/×1/×2 (pixel natif, `PALIERS_BAS`, limbes
+inchangés à ×4-×32 ; option `--palier Z` pour la planche de contrôle) → `assets/splats/ecorces_x{0_5,1,2}.png`
+(+ `.import`) et `ecorces.json` complété. Vue : `BandesCuites` (paliers lus du manifeste, clés flottantes « x0_5 »,
+sous ×4 la bande du palier EXACT ou rien — jamais la ×4 réduite, E7 ; octets de planche lus UNE fois par palier
+dans `CodesBruts`, piège `GetData` du ⑤) ; `Ecorces.CodesBruts(…, float)` ; lisière `DecorLayer.Charpente.cs`
+(`_bandesDecor` clé (essence, âge, palier), `RangerEcorces` range ×4 PUIS ×0,5/×1/×2 — cases ×4 inchangées ;
+`Ruban` lit la bande du palier construit ; journal `[DecorLayer] écorces de lisière : N bandes rangées`) ;
+`DecorLayer.Hauts.cs` (bande haute = cases ×4 seules) ; **jardin** : `visuals/PlantRenderer.EcorceBas.cs` (neuf).
+Golden `bce813af…` INTACT ; build 0 avertissement. LDC : cuire_ecorces 205, Charpente 153, BandesCuites 114, EcorceBas 31.
+
+**Écarts au kickoff** :
+- **Prémisse fausse (jardin)** : sous ×4 le jardin ne dessine PAS le tube (`DrawPalierBas` : traits droits unis,
+  `DrawTigesAssemblees` / `DrawBoisNu`) — il n'y avait aucun « repli » à remplacer. Ajouté : sur chaque trait
+  ≥ `EcorceMinPx` (4 px internes), un ruban de 2 points calé sur le trait reçoit la bande du palier (même pinceau
+  `PeindreEcorceCuite`, longueur d'arc et phase de l'axe `BoisAxes`). 2 appels d'une ligne (Assemblee, Paliers).
+- **Seuils fixés à la mesure** (cuisson) : largeur < 4 texels → non cuite (tous les rameaux, les branches à ×0,5) ;
+  marques < 5 % → non cuite (36 bandes basses sur 65 sans AUCUNE marque : fissures fines fondues ; 7 à 0,2-3,5 %) ;
+  marques > 50 % → non cuite = **tronc du bouleau** (76-81 %) : posé, il faisait un fût gris moucheté (capture ×1,
+  `07_lisiere_x1_bouleau_avant_bande_stries.png`, panneau du milieu) → le fût garde blanc + stries + lenticelles
+  d'avant (point 3 du kickoff). Lenticelles cuites gardées sur la BRANCHE du bouleau (×1, ×2).
+- **Bilan** : 19 bandes basses cuites [n=1 cuisson] — ×0,5 : chêne ; ×1 : 7 troncs (pommier, cerisier, noyer, chêne,
+  charme, aulne, saule) + branche bouleau ; ×2 : 8 troncs (+ noisetier) + branches cerisier et bouleau. **Hêtre,
+  figuier, sapin, générique : aucune** (motif trop fin) → stries/trait uni comme avant (sapin ×2 : 0 px changé).
+- `EcorceReductionMax` = garde-fou seul (fût plus étroit que le diamètre de cuisson).
+
+**Mesures** :
+- **Déterminisme** : `ecorces_x4/x8/x16/x32.png` recuits **identiques à l'octet** (sha256) et entrées ×4+ du manifeste
+  identiques [n=1 recuisson complète].
+- **Cuisson** : 39 bandes en parallèle (`--liste | xargs -P 10`) 4 min 36 murales [VM, charge 2,3-7,2 (uptime), n=1].
+- **Poids git** : +1,8 Ko (3 planches : 90 / 384 / 1 335 o) [n=1]. Atlas du décor ×4 : + ≤ 26 rangées × 512 texels
+  ≈ ≤ 53 Ko, atlas haut ×32 ≈ ≤ 3,4 Mo de plus [calculé, non mesuré au journal].
+- **Captures** `mesures/07_*` (avant = HEAD par stash, après) [VM llvmpipe, n=1 capture de 3 images par cas] :
+  jardin `houppiers_25` ×0,5/×1 (centre) et ×2 (bouleau 725,1725 ; chêne 1725,325 ; sapin 1775,1025), lisière
+  `full -B -c 1000,-300 -w 6` ×0,5/×1/×2. Pixels changés (avant→après) : jardin ×0,5 752, ×1 10 912, bouleau ×2 8 780,
+  chêne ×2 15 069, sapin ×2 0 ; lisière ×0,5 1 364, ×1 16 744, ×2 102 235. Lecture : troncs du jardin crevassés
+  (chêne ×2), branches de bouleau à lenticelles (×1) ; lisière ×2 : fûts bruns striés au lieu d'unis, bouleau
+  blanc à stries + lenticelles au lieu du gris moucheté (bande ×4 réduite 2× d'avant ⑦). Planches de contrôle
+  `07_controle_ecorces_x{1,2}.png`.
+
+**Points F5** : écorce visible dès ×0,5-×1 au jardin (gros troncs) et en lisière ; joints entre segments du jardin
+(chaque segment = son ruban, motifs qui se chevauchent aux nœuds — vu au chêne ×2) ; bouleau : fût blanc sans bande
+sous ×4 (voulu) mais tacheté sombre dès ×4 (bande ②, inchangée) → saut au passage ×2→×4 ; hêtre/figuier/sapin
+toujours sans écorce cuite sous ×4.
+
 ## §REPRISE
-①②③④⑤ FAITS (commités). ⑥ FAIT (non commité — commit `feat(tapis⑥) : pluie, grêle, neige, couronnes et chute de feuilles
-en pièces cuites` par l'orchestrateur ; fichiers neufs `visuals/WeatherLayer.Pieces.cs`, `visuals/LeafFallLayer.Splats.cs`,
-`tools/splat/recettes/meteo*.js`, `assets/splats/meteo_*`, captures `mesures/06_*` + `mesures/06_planches/`).
-Prochain : ⑦ (écorce bas) / ⑧ (POC ×64). `PiecesSol.Poser` accepte désormais `texelsParUnite` (pièce plafonnée) et
-`miroir` ; `PalierLisible` = plancher ≥ 3 texels.
+①→⑥ FAITS (commités). ⑦ FAIT (non commité — commit `feat(tapis⑦) : écorces cuites à ×0,5/×1/×2 au jardin et en
+lisière` par l'orchestrateur ; fichiers neufs `visuals/PlantRenderer.EcorceBas.cs`, `assets/splats/ecorces_x{0_5,1,2}.png`
+(+ `.import`), captures `mesures/07_*`). Prochain : ⑧ (POC ×64) puis ⑨. Recuire les écorces : `node tools/splat/cuire_ecorces.js
+--liste | xargs -P 10 -I{} node tools/splat/cuire_ecorces.js --seulement {} --cache D` puis sans `--seulement`.

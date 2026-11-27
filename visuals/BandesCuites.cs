@@ -1,8 +1,11 @@
 // SYMBIOSE — BandesCuites.cs (sprint BOIS & ARBRES ③ — chargeur commun des bandes de tons)
 // Le CHARGEUR d'un jeu de BANDES PÉRIODIQUES cuites par tools/splat/cuire_ecorces.js : les
 // écorces (②, `ecorces.json`) et les limbes des graminées (③, `limbes.json`). Extrait d'Ecorces.cs
-// au ③ : même code, un jeu par instance. Une bande = (nom, âge) × palier (×4 → ×32), rangée dans
-// une planche par palier (`<jeu>_x<z>.png`) ; sa période en cm est dans le manifeste.
+// au ③ : même code, un jeu par instance. Une bande = (nom, âge) × palier, rangée dans une planche
+// par palier (`<jeu>_x<z>.png`) ; sa période en cm est dans le manifeste. Paliers servis = ceux
+// du manifeste : ×4 → ×32 pour les limbes, ×0,5 → ×32 pour les écorces (sprint SOL & MÉTÉO ⑦).
+// Sous ×4, JAMAIS de bande d'un autre palier (E7 : une bande réduite tourne au sel) : la bande
+// du palier exact, ou rien (une bande trop étroite pour se lire n'est pas cuite).
 //
 // Les bandes ne portent que des TONS (marques), en orientation « plate ». Le ton de base (2) est
 // rendu TRANSPARENT : la bande se pose PAR-DESSUS une pièce déjà teinte et modelée (tube, brin).
@@ -29,8 +32,8 @@ namespace Symbiose
 {
 	internal sealed class BandesCuites
 	{
-		private static readonly int[] Paliers = { 4, 8, 16, 32 };
 		private const int RangeesBlanches = 2;
+		private const float PalierHaut = 4f;   // au-dessus : le plus grand palier cuit ≤ zoom (comme avant ⑦)
 
 		/// <summary>Une bande prête à plaquer : texture du palier, rectangle des CODES et du
 		/// LITTÉRAL (texels), période en cm.</summary>
@@ -40,9 +43,10 @@ namespace Symbiose
 
 		private readonly string _manifeste;
 		private readonly string[] _ages;
-		private Dictionary<(string Nom, int Age, int Palier), Brute> _bandes;
-		private Dictionary<int, string> _fichiers;
-		private int _palier = -1;
+		private Dictionary<(string Nom, int Age, float Palier), Brute> _bandes;
+		private Dictionary<float, string> _fichiers;
+		private float[] _paliers;   // paliers du manifeste, croissants
+		private float _palier = -1f;
 		private ImageTexture _tex;
 		private int _hPlanche;
 
@@ -54,14 +58,16 @@ namespace Symbiose
 			_ages = ages;
 		}
 
-		/// <summary>La bande `nom` × `age` au palier servi pour `zoom` (le plus grand ≤ zoom,
-		/// ×4 au moins). Faux si elle n'est pas cuite (manifeste ou planche absents).</summary>
+		/// <summary>La bande `nom` × `age` au palier servi pour `zoom` (le plus grand palier cuit
+		/// ≤ zoom, le plus petit à défaut — ×4 pour les limbes). Sous ×4 : le palier exact seulement.
+		/// Faux si elle n'est pas cuite (manifeste, planche ou bande de ce palier absents).</summary>
 		public bool Trouver(string nom, int age, float zoom, out Bande b)
 		{
 			b = default;
 			if (!Manifeste()) return false;
-			int z = Paliers[0];
-			foreach (int p in Paliers) if (p <= zoom + 1e-3f) z = p;
+			float z = _paliers[0];
+			foreach (float p in _paliers) if (p <= zoom + 1e-3f) z = p;
+			if (z < PalierHaut && Mathf.Abs(z - zoom) > 1e-3f) return false;   // palier bas absent : pas de réduction
 			if (!_bandes.TryGetValue((nom, age, z), out var br) || !Charger(z)) return false;
 			var r = new Rect2(br.Rect.Position + new Vector2I(0, RangeesBlanches), br.Rect.Size);
 			b = new Bande(_tex, r, new Rect2(r.Position + new Vector2(0f, _hPlanche), r.Size), br.PeriodeCm);
@@ -69,21 +75,29 @@ namespace Symbiose
 		}
 
 		// Planche brute gardée pour CodesBruts (un palier ; relue au changement).
-		private Image _imgBrute;
-		private int _palierBrute = -1;
+		// Octets lus UNE fois par planche (⑤ : `GetData()` recopie toute l'image à chaque appel).
+		private byte[] _srcBrute;
+		private int _wBrute;
+		private float _palierBrute = -1f;
 
 		/// <summary>LISIÈRE ② : les CODES bruts de la bande `nom` × `age` au palier `z` (un octet de
 		/// palette par texel, rangée par rangée ; ton de base et vide → 0 = transparent), sa taille, sa
 		/// période et son diamètre de cuisson (cm) — pour la RECOPIER dans un autre atlas (décor de
 		/// lisière, DecorLayer.Charpente.cs). Faux si elle n'est pas cuite.</summary>
-		public bool CodesBruts(string nom, int age, int z, out byte[] codes, out Vector2I taille, out float periodeCm, out float dCm)
+		public bool CodesBruts(string nom, int age, float z, out byte[] codes, out Vector2I taille, out float periodeCm, out float dCm)
 		{
 			codes = null; taille = default; periodeCm = dCm = 0f;
 			if (!Manifeste() || !_bandes.TryGetValue((nom, age, z), out var br) || !_fichiers.TryGetValue(z, out string f)) return false;
-			if (_palierBrute != z) { _imgBrute = SplatPlanches.LireImage(SplatPlanches.Dossier + f); _palierBrute = z; }
-			if (_imgBrute == null) return false;
-			byte[] src = _imgBrute.GetData();
-			int w = _imgBrute.GetWidth();
+			if (_palierBrute != z)
+			{
+				var img = SplatPlanches.LireImage(SplatPlanches.Dossier + f);
+				_srcBrute = img?.GetData();
+				_wBrute = img?.GetWidth() ?? 0;
+				_palierBrute = z;
+			}
+			if (_srcBrute == null) return false;
+			byte[] src = _srcBrute;
+			int w = _wBrute;
 			taille = br.Rect.Size;
 			codes = new byte[taille.X * taille.Y];
 			for (int py = 0; py < taille.Y; py++)
@@ -105,14 +119,17 @@ namespace Symbiose
 			string chemin = SplatPlanches.Dossier + _manifeste;
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[BandesCuites] manifeste absent : {chemin}"); return false; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
+			// Clé « x0_5 » → 0,5 (le point du nombre est un « _ » dans les noms de fichiers).
 			foreach (var (k, v) in m["planches"].AsGodotDictionary())
-				_fichiers[Mathf.RoundToInt(k.AsString().TrimStart('x').ToFloat())] = v.AsString();
+				_fichiers[float.Parse(k.AsString().TrimStart('x').Replace('_', '.'), System.Globalization.CultureInfo.InvariantCulture)] = v.AsString();
+			_paliers = new List<float>(_fichiers.Keys).ToArray();
+			System.Array.Sort(_paliers);
 			foreach (var v in m["bandes"].AsGodotArray())
 			{
 				var d = v.AsGodotDictionary();
 				int[] rect = d["rect"].AsInt32Array();
 				int age = System.Array.IndexOf(_ages, d["age"].AsString());
-				_bandes[(d["essence"].AsString(), age, d["palier"].AsInt32())] =
+				_bandes[(d["essence"].AsString(), age, d["palier"].AsSingle())] =
 					new Brute(new Rect2I(rect[0], rect[1], rect[2], rect[3]), d["periode_cm"].AsSingle(),
 							  d.TryGetValue("d_cm", out var dc) ? dc.AsSingle() : 0f);
 			}
@@ -121,7 +138,7 @@ namespace Symbiose
 
 		// Texture du palier `z` : blanc, codes, littéral (cf. en-tête). Un seul palier gardé : au
 		// changement de zoom, l'ancien est libéré (mémoïsé tant que le palier tient).
-		private bool Charger(int z)
+		private bool Charger(float z)
 		{
 			if (_palier == z) return _tex != null;
 			_palier = z;

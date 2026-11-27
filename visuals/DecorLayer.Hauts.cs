@@ -198,8 +198,8 @@ namespace Symbiose
 		{
 			codes = null; s = default;
 			if (_bandesHautes.TryGetValue((r4, k), out var deja)) { (codes, s) = deja; return codes != null; }
-			foreach (var ((bois, age), b) in _bandesDecor)
-				if (b.Rect == r4 && Ecorces.CodesBruts(bois, age, 4 * k, out codes, out s, out _, out _)) break;
+			foreach (var ((bois, age, z), b) in _bandesDecor)   // ⑦ : seules les cases ×4 ont une bande haute
+				if (z == PalierEcorces && b.Rect == r4 && Ecorces.CodesBruts(bois, age, 4 * k, out codes, out s, out _, out _)) break;
 			_bandesHautes[(r4, k)] = (codes, s);
 			return codes != null;
 		}
