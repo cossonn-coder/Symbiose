@@ -34,6 +34,7 @@ namespace Symbiose
 		// Dès ce palier, une seule variante par vue : à ×32 les trois variantes du bois mort
 		// faisaient un atlas de 2048 × 26 504 px (217 Mo, au-delà de la limite GPU) [n=1 mesure].
 		private const float PalierUneVariante = 16f;
+		private const int TexelsLisibles = 3;   // ⑥ : plancher de lisibilité d'une pièce de météo
 		// Code du texel des aplats : 128 | ton de base << 4 | orientation « plat ».
 		private static readonly byte CodePlat = PaletteIndexee.OctetB(PaletteIndexee.TonBase, PaletteIndexee.OrientPlat);
 
@@ -153,15 +154,34 @@ namespace Symbiose
 			Mathf.Max(0, System.Array.IndexOf(j.Recettes[recette].Couches, nom));
 
 		/// <summary>Pose la pièce `cle`, attache en `centre` (px canvas), dans le lot ; false si
-		/// elle n'existe pas ou est vide à ce palier.</summary>
-		internal static bool Poser(LotTriangles lot, Jeu j, Cle cle, Vector2 centre, Color code)
+		/// elle n'existe pas ou est vide à ce palier. ⑥ : `texelsParUnite` = texels de pièce
+		/// par unité du nœud (défaut : le palier du jeu ; une pièce plafonnée à ×8 vue à ×32
+		/// passe le zoom courant, la vitre météo 1 / px écran par texel) ; `miroir` = retournée
+		/// gauche-droite (goutte sous un vent inverse).</summary>
+		internal static bool Poser(LotTriangles lot, Jeu j, Cle cle, Vector2 centre, Color code,
+			float texelsParUnite = 0f, bool miroir = false)
 		{
 			if (!j.Pieces.TryGetValue(cle, out var p) || p.R.Size.X <= 0) return false;
-			float z = j.Palier;
-			Vector2 coin = ((centre * z) - (Vector2)p.A).Round() / z;
-			lot.Quad(new Rect2(coin, (Vector2)p.R.Size / z),
-				new Rect2((Vector2)p.R.Position / j.Taille, (Vector2)p.R.Size / j.Taille), code);
+			float z = texelsParUnite > 0f ? texelsParUnite : j.Palier;
+			Vector2 a = miroir ? new Vector2(p.R.Size.X - p.A.X, p.A.Y) : (Vector2)p.A;
+			Vector2 coin = ((centre * z) - a).Round() / z;
+			var uv = new Rect2((Vector2)p.R.Position / j.Taille, (Vector2)p.R.Size / j.Taille);
+			if (miroir) uv = new Rect2(uv.Position.X + uv.Size.X, uv.Position.Y, -uv.Size.X, uv.Size.Y);
+			lot.Quad(new Rect2(coin, (Vector2)p.R.Size / z), uv, code);
 			return true;
+		}
+
+		/// <summary>⑥ : plus petit palier où une pièce de la recette se LIT (≥ TexelsLisibles
+		/// texels de long : à ×0,5 une goutte réelle n'est qu'un point de 1 texel, la pluie
+		/// disparaissait de l'écran) — son plancher ; +∞ si le manifeste manque.</summary>
+		internal static float PalierLisible(string recette)
+		{
+			var m = ManifesteDe(recette);
+			if (m == null) return float.PositiveInfinity;
+			int min = int.MaxValue;
+			foreach (var e in m.Entrees)
+				if (Mathf.Max(e.R.Size.X, e.R.Size.Y) >= TexelsLisibles) min = Mathf.Min(min, e.P2);
+			return min == int.MaxValue ? float.PositiveInfinity : min / 2f;
 		}
 
 		// --- Construction ---------------------------------------------------------------

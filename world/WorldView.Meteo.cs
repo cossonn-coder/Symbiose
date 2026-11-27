@@ -22,11 +22,16 @@ namespace Symbiose
 		// — par-dessus sol/ombre/manteau, sous vie macro (5) et plantes (10). Cachée
 		// par défaut, allumée à F7. Lit `temperature[tile].t_sol` du snapshot.
 		private SoilTempOverlay _soilTempOverlay;
+		/// <summary>⑥ : px écran par texel de pièce splat (2 en jeu), lu par la vitre météo.</summary>
+		internal static float PxVitreParTexel { get; private set; } = 2f;
 
 		// Crée les couches météo (appelé en _Ready, avant BuildHud pour l'ordre Z
 		// du CanvasLayer ambiance, et après _origins pour le manteau / la heatmap).
 		private void BuildMeteoLayers()
 		{
+			// ⑥ : px ÉCRAN par texel de pièce (agrandissement du SubViewport × caméra de mesure)
+			// — la vitre météo pose ses pièces cuites à ce grain, celui du monde pixel-art.
+			PxVitreParTexel = GetNode<SubViewportContainer>("WorldViewport").StretchShrink * EchelleCamera;
 			// Ambiance = CanvasLayer plein écran → reste dans le viewport PRINCIPAL
 			// (AddChild, pas AddWorld) : un voile de pluie/nuages full-résolution
 			// sur tout l'écran, au-dessus du monde pixellisé et sous le HUD.

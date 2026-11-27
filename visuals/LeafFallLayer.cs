@@ -156,6 +156,7 @@ namespace Symbiose
 		{
 			_lot.Vider();
 			float z = WorldView.CurrentZoom;
+			PreparerPieces(z);   // ⑥ : pièces cuites (LeafFallLayer.Splats.cs) ou ancien dessin
 			if (z >= MinZoom)
 			{
 				Rect2 vis = (GetCanvasTransform().AffineInverse()
@@ -164,7 +165,7 @@ namespace Symbiose
 					if (e.Fondu > 0f) DessinerEmetteur(e, vis, z >= ZoomFeuille);
 			}
 			_dessinVide = _lot.Sommets == 0;
-			_lot.Dessiner(this);
+			_lot.Dessiner(this, _jeu?.Tex);
 		}
 
 		private void DessinerEmetteur(Emetteur e, Rect2 vis, bool feuille)
@@ -197,6 +198,7 @@ namespace Symbiose
 				Color col = e.Tons[(hc >> 24) % (uint)e.Tons.Length];
 				// La feuille naît dans la couronne et se fond dans le tapis.
 				col.A = e.Fondu * Mathf.Min(1f, Mathf.Min(v, 1f - v) * 10f);
+				if (PoserFeuille(p, osc, col, hc)) continue;
 				if (feuille) Feuille(p, osc, col);
 				else _lot.Grain(p, GrainPx, col);
 			}

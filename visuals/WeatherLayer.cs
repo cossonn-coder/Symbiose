@@ -1,4 +1,5 @@
-// SYMBIOSE — WeatherLayer.cs (tronçon ⑨, vue pure)
+// SYMBIOSE — WeatherLayer.cs (tronçon ⑨, vue pure ; précipitations en pièces cuites :
+// WeatherLayer.Pieces.cs, SOL & MÉTÉO EN SPLATS ⑥)
 // L'AMBIANCE MÉTÉO GLOBALE « devant la vitre » : nébulosité (ciel qui
 // s'assombrit), précipitations (pluie/neige/grêle), stries de vent (tempête) et
 // flashs d'orage. Alimentée en LECTURE SEULE par le bloc `weather` du snapshot
@@ -191,13 +192,18 @@ namespace Symbiose
 			}
 
 			float intNorm = _intensity / 3f;
-			switch (_mode)
-			{
-				case Precip.Rain:  DrawRain(w, h, intNorm); DrawSplashes(w, h); break;
-				case Precip.Snow:  DrawSnow(w, h, intNorm); break;
-				case Precip.Hail:  DrawHail(w, h, intNorm); break;
-				case Precip.Storm: DrawStorm(w, h, intNorm); break;
-			}
+			// ⑥ : précipitations en pièces cuites (WeatherLayer.Pieces.cs), peintes par l'enfant
+			// `PiecesVitre` ; sans jeu (Maj+F11, pièce absente, tempête) : l'ancien dessin.
+			bool pieces = PreparerPieces();
+			_pieces?.QueueRedraw();
+			if (!pieces)
+				switch (_mode)
+				{
+					case Precip.Rain:  DrawRain(w, h, intNorm); DrawSplashes(w, h); break;
+					case Precip.Snow:  DrawSnow(w, h, intNorm); break;
+					case Precip.Hail:  DrawHail(w, h, intNorm); break;
+					case Precip.Storm: DrawStorm(w, h, intNorm); break;
+				}
 
 			if (_flash > 0.01f)
 				DrawRect(full, new Color(1f, 1f, 1f, _flash * 0.5f));
@@ -227,6 +233,7 @@ namespace Symbiose
 				uint hp = Hash((uint)i * 7919u + (uint)Mathf.FloorToInt(cyc) * 104729u);
 				var c = new Vector2(Mathf.Floor((hp & 0xffff) / 65536f * w / 2f) * 2f,
 									Mathf.Floor(((hp >> 16) & 0xffff) / 65536f * h / 2f) * 2f);
+				if (_jeu != null) { UneCouronne(c, u); continue; }   // ⑥ : couronne cuite
 				if (u < 0.15f) { DrawRect(new Rect2(c, px), SplashColor); continue; }
 				DrawRect(new Rect2(c + new Vector2(-4f, -2f), px), SplashColor);
 				DrawRect(new Rect2(c + new Vector2(4f, -2f), px), SplashColor);
@@ -245,8 +252,7 @@ namespace Symbiose
 				float sp = speed * (0.7f + 0.6f * ph);
 				float y = Mathf.PosMod(ph * h + _t * sp, h + len);
 				float x = Mathf.PosMod(x0 + _windDxPx * _t, w);
-				DrawLine(new Vector2(x, y),
-						 new Vector2(x - _slantPx, y - len), RainColor, 1.5f);
+				Strie(new Vector2(x, y), new Vector2(x - _slantPx, y - len), RainColor, 1.5f, false);
 			}
 		}
 
@@ -263,7 +269,7 @@ namespace Symbiose
 				// Dérive sinusoïdale latérale (le flocon ne tombe pas droit) + le vent.
 				float x = Mathf.PosMod(x0 + Mathf.Sin(_t * 0.6f + ph * Mathf.Tau) * 18f
 									   + 0.3f * _windDxPx * _t, w);
-				DrawCircle(new Vector2(x, y), 2.2f + 1.2f * ph, SnowColor);
+				UnFlocon(new Vector2(x, y), 2.2f + 1.2f * ph, hsh);
 			}
 		}
 
@@ -279,8 +285,7 @@ namespace Symbiose
 				float sp = speed * (0.8f + 0.4f * ph);
 				float y = Mathf.PosMod(ph * h + _t * sp, h + len);
 				float x = Mathf.PosMod(x0 + _windDxPx * _t, w);
-				DrawLine(new Vector2(x, y),
-						 new Vector2(x - _slantPx, y - len), HailColor, 2.5f);
+				Strie(new Vector2(x, y), new Vector2(x - _slantPx, y - len), HailColor, 2.5f, true);
 			}
 		}
 

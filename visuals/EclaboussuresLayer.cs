@@ -11,6 +11,13 @@
 // (`MaxGouttes`) et un seul lot (un envoi GPU) par image, quelle que soit l'averse.
 // Les gouttes ne tombent que dans le cadre visible et sur une tuile (pas sur la
 // maison ni les chemins hors jardin) : `ScreenToWorld` ramène le point au sol.
+//
+// SOL & MÉTÉO EN SPLATS ⑥ : la goutte est la COURONNE CUITE (tools/splat/recettes/
+// meteo.js, 4 temps : impact, couronne qui monte, gouttelettes, onde), posée par
+// PiecesSol à sa taille réelle au palier, PLAFONNÉE à ×8 (décision E2) : à ×16-×32 la
+// pièce ×8 garde son grain (1 texel = 1 px interne) ; sous ×2 (plancher : 3 texels) la
+// pièce ×2 sert. Interrupteur Maj+F11 ou pièce
+// absente → les trois temps en points d'avant.
 
 using System;
 using System.Collections.Generic;
@@ -29,6 +36,10 @@ namespace Symbiose
 		private readonly LotTriangles _lot = new();
 		private float _t;
 		private bool _actif;
+		private const string Couronne = "meteo_couronne";
+		private static readonly string[] Recettes = { Couronne };
+		private PiecesSol.Jeu _jeu;   // jeu de l'image ; null = ancien dessin
+		private int _pal;
 
 		/// <summary>Tuiles du jardin (rectangles MONDE en cm) + recalage relief.</summary>
 		public void Init(IEnumerable<(string Id, Rect2 Monde)> tuiles, Func<string, int, int, float> relief)
@@ -49,8 +60,10 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			_lot.Vider();
+			_jeu = _actif ? JeuCouronne() : null;
+			Material = _jeu != null ? PiecesSol.Materiau : null;
 			if (_actif) Peindre();
-			_lot.Dessiner(this);
+			_lot.Dessiner(this, _jeu?.Tex);
 		}
 
 		private void Peindre()
@@ -88,10 +101,30 @@ namespace Symbiose
 			return false;
 		}
 
+		// ⑥ : jeu de la couronne au palier min(zoom, 8), pas sous son plancher (null = ancien dessin).
+		private PiecesSol.Jeu JeuCouronne()
+		{
+			PiecesSol.Tic();
+			float p = Mathf.Clamp(WorldView.CurrentZoom, PiecesSol.PalierLisible(Couronne), 8f);
+			if (float.IsInfinity(p)) return null;
+			var jeu = PiecesSol.JeuDe("eclaboussures", Recettes, p);
+			if (jeu == null || !jeu.A(Couronne)) return null;
+			_pal = PaletteIndexee.Palette(Palette16.Eclaboussure);
+			return jeu;
+		}
+
 		// Trois temps : la goutte touche (un point), la couronne gicle (deux grains qui
-		// montent), l'onde s'étale (deux grains écartés, pâlissants).
+		// montent), l'onde s'étale (deux grains écartés, pâlissants). ⑥ : quatre poses cuites.
 		private void Goutte(Vector2 p, float u)
 		{
+			if (_jeu != null)
+			{
+				int pose = u < 0.2f ? 0 : u < 0.45f ? 1 : u < 0.7f ? 2 : 3;
+				float a = u < 0.7f ? 0.9f : 0.9f * (1f - u) / 0.3f;
+				PiecesSol.Poser(_lot, _jeu, new PiecesSol.Cle(Couronne, 100, 0, 0, pose), p,
+					PiecesSol.Code(_pal, a), WorldView.CurrentZoom);
+				return;
+			}
 			Color col = Palette16.Eclaboussure;
 			if (u < 0.3f)
 			{

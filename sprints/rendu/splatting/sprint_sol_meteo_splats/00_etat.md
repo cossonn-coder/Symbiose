@@ -38,7 +38,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | ③ | `03_tapis_sol.md` — shader du tapis + carte des champs | **FAIT 2026-11-27** (non commité) |
 | ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | **FAIT 2026-11-27** (non commité) |
 | ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | **FAIT 2026-11-27** (non commité) |
-| ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | à faire |
+| ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | **FAIT 2026-11-27** (non commité) |
 | ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | à faire |
 | ⑧ | `08_poc_x64.md` — chanvre ×64 sur son sol, capture + mesures | à faire |
 | ⑨ | `09_revue_f5.md` — revue, liste F5 (e), clôture | à faire |
@@ -313,9 +313,49 @@ mortes assez sombres/olive (palette `TonsSemis` sur une feuille cuite à tons 0-
 à-coup ×16/×32 ; souche et mousse jamais vues en capture ; empreinte (bourrelet + crampons) lisible ou non ;
 crêtes de grelinette peut-être trop claires.
 
+### ⑥ Météo en pièces cuites — FAIT 2026-11-27
+**Fait** : fabrique `tools/splat/recettes/meteo.js` + `meteo_{goutte,flocon,grelon,couronne}.js` (1 ligne au README) →
+`assets/splats/meteo_*` (44 fichiers dont 20 `.import`, 184 Ko), cuites ×0,5→×8, 1 lacet, inclinaison 0. Vue :
+`visuals/WeatherLayer.Pieces.cs` (partial de `WeatherSky` + enfant `PiecesVitre` : un lot, matériau `objets_sol`) ;
+`WeatherLayer.cs` (pluie/grêle/neige/éclaboussures écran passent par `Strie`/`UnFlocon`/`UneCouronne` ; ancien dessin
+si pas de jeu) ; `EclaboussuresLayer.cs` (couronne 4 poses au sol) ; `LeafFallLayer.Splats.cs` (partial neuf) + 3 lignes
+dans `LeafFallLayer.cs` ; `PiecesSol.Poser(…, texelsParUnite, miroir)` + `PalierLisible` ; `WorldView.PxVitreParTexel`
+(`WorldView.Meteo.cs`) ; `LeafLitterLayer.Splats.cs` : 2 constantes `private` → `internal`. Stries de tempête, flash, voile :
+inchangés. Golden `bce813af…` INTACT ; build 0 avertissement. LDC : WeatherLayer 231, .Pieces 101, PiecesSol 215,
+LeafFallLayer 181 (+ .Splats 26), Eclaboussures 113, `meteo.js` 63.
+
+**Écarts au kickoff** :
+- **La variante est une POSE** choisie par la vue (jamais au hash) : goutte 0/1/2 = 6°/18°/35° sous le vent (choix par
+  |slant|/16 px : < 0,3 / < 0,7 / au-delà) ; flocon 4 poses (bascule + spin), déphasage tiré d'AUTRES bits du hash que la
+  hauteur (sinon une rangée de flocons tournait d'un bloc, vu ×8) ; couronne 4 temps. Vent inverse = **pièce retournée en
+  miroir** (UV inversées) : la lumière des orientations n'est pas retournée (codes à plat, écart ≤ 1 ton).
+- **Plancher de lisibilité** (non prévu) : à ×0,5 une goutte RÉELLE fait 1 texel → la pluie disparaissait (capture). Une
+  pièce sert à partir du palier où elle fait **≥ 3 texels** (`PalierLisible`) : goutte, flocon, couronne ×2 ; grêlon ×4.
+  Plafond ×8 au-dessus (E2). La vitre pose la pièce à 1 texel = `PxVitreParTexel` px écran (2 en jeu, grain du monde).
+- **Grêlon** = 2 couches (`bille` palette glace, `reflet` palette blanche). Tempête : stries de vent, pas de pièce.
+- **Feuilles en chute** = le jeu `litiere_feuilles` du ⑤ (aucun atlas de plus), taille réelle à tous les paliers (pas de
+  plafond : une feuille n'est pas de la météo) ; le retournement (largeur ∝ cos) devient une ROTATION de lacet.
+- Deux nœuds (voile aplat + pièces indexées) : un nœud n'a qu'un matériau. Les pièces passent devant le flash d'orage.
+
+**Mesures** [VM llvmpipe, charge 3,1-7,6 (uptime)] :
+- **Cuisson** : 4 recettes en parallèle ≈ 2 s murales ; 0 vide sauf grêlon ×0,5 (2), ×1-×2 reflet (2), couronne ×0,5
+  impact (1) [n=1]. Tailles ×8 : goutte 7×20 à 17×17, flocon 11×5-11, grêlon 7×7, couronne 7×5-15×9 texels.
+  **Déterminisme** : goutte + flocon recuits → 22 fichiers identiques à l'octet [n=2].
+- **Captures** `mesures/06_*.png` (21) : pluie avant/après ×0,5, après ×2/×8/×32, avant ×8/×32 (non gardée), vent est/ouest
+  ×8 (miroir ✓), orage ×8, grêle après ×2/×8/×32 + avant ×8, neige après ×2/×8/×32 + avant ×8, chute de feuilles avant/après
+  ×4 + après ×16 (monde full `-w 25 -T 2`). Planches `mesures/06_planches/` (4). Lisibilité : pluie en stries à tête ronde,
+  grêle en billes (distincte ✓), flocons en étoiles qui tournoient, couronnes au sol, ×32 = même taille qu'à ×8 (jardin non masqué).
+- **ms/image en averse** (pluie ×4, smoke) : 306 ms médiane avec la météo, 300 ms couche `Weather` masquée [n=19-20 relevés
+  [perf] Movie Maker, VM llvmpipe charge 5-7,6 → écart dans le bruit] ; draw calls 50 vs 48 (+2 : voile + lot de pièces).
+  Atlas : 50×13 à 88×20 px, construits en < 1 ms [n=1 par jeu] — pas d'à-coup.
+
+**Points F5** : pluie lisible sans masquer le jardin à ×32 ; flocons qui tournoient (cadence 2,5 poses/s) ; grêle
+distincte de la pluie (billes de 6 px à ×2 — assez ?) ; inclinaison qui suit le vent et son sens ; couronnes au sol (taille,
+fréquence) ; chute de feuilles à ×16 (feuille de 9 cm = ~110 px, réelle) ; pas de différence de FPS sensible en averse.
+
 ## §REPRISE
-①②③④ FAITS (commités). ⑤ FAIT (non commité — commit `feat(tapis⑤) : objets épars au sol en pièces splat` par
-l'orchestrateur ; fichiers neufs `visuals/PiecesSol.cs`, `visuals/objets_sol.gdshader`, `visuals/*Layer.Splats.cs`,
-`visuals/TracesSolMotifs.Splats.cs`, `tools/splat/recettes/sol*.js`, `assets/splats/sol_*`, captures `mesures/05_*`).
-Prochain : ⑥ (météo) / ⑦ (écorce bas) / ⑧ (POC ×64). Lire le compte rendu ⑤ (PiecesSol réutilisable pour des pièces
-au sol ; une variante dès ×16 ; à-coup de construction à ×32).
+①②③④⑤ FAITS (commités). ⑥ FAIT (non commité — commit `feat(tapis⑥) : pluie, grêle, neige, couronnes et chute de feuilles
+en pièces cuites` par l'orchestrateur ; fichiers neufs `visuals/WeatherLayer.Pieces.cs`, `visuals/LeafFallLayer.Splats.cs`,
+`tools/splat/recettes/meteo*.js`, `assets/splats/meteo_*`, captures `mesures/06_*` + `mesures/06_planches/`).
+Prochain : ⑦ (écorce bas) / ⑧ (POC ×64). `PiecesSol.Poser` accepte désormais `texelsParUnite` (pièce plafonnée) et
+`miroir` ; `PalierLisible` = plancher ≥ 3 texels.

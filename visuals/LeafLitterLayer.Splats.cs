@@ -16,9 +16,9 @@ namespace Symbiose
 {
 	public partial class LeafLitterLayer
 	{
-		private const string RecetteFeuille = "feuille_ovale";
+		internal const string RecetteFeuille = "feuille_ovale";   // ⑥ : partagée avec LeafFallLayer
 		// Classe 100 (9 cm) seule : une feuille de litière, sans charger la planche ×32 de 18 cm.
-		private static readonly string[] RecettesFeuilles = { RecetteFeuille + ":100" };
+		internal static readonly string[] RecettesFeuilles = { RecetteFeuille + ":100" };
 		private int _versionSplats = -1;
 
 		/// <summary>Tapis en pièces splat (true) ; false = interrupteur coupé ou pièce absente,
