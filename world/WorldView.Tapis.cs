@@ -66,6 +66,7 @@ namespace Symbiose
 					Mathf.Clamp(total / (PlotCm * PlotCm), 0f, 1f), teinte));
 			}
 			_couvertureLayer.SetPetites(_tapisPetites, _origins);
+			_tapisSol?.SetPetites(_tapisPetites);   // même agrégat, peint par le tapis du sol (③)
 		}
 	}
 }

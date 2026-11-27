@@ -35,6 +35,8 @@ namespace Symbiose
 		// est tapissé », pas un signal UI criard. Un poil désaturé pour rester sous le
 		// bois des plantes qui poussent par-dessus.
 		private static readonly Color TapisColor = new Color("5a8f3c");
+		/// <summary>Vert du couvre-sol, relu par le tapis du sol (SOL EN SPLATS ③).</summary>
+		internal static Color CouleurTapis => TapisColor;
 
 		// LOD : le tapis est un détail de sol qu'on lit en s'approchant (comme la
 		// litière) — invisible en vue d'ensemble. Un palier réglable au F5.
@@ -152,7 +154,7 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			_lot.Vider();
-			Peindre();
+			if (!TapisSol.Actif) Peindre();   // SOL EN SPLATS ③ : le tapis du sol peint le vert
 			_lot.Dessiner(this);
 		}
 

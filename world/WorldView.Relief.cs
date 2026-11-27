@@ -58,6 +58,7 @@ namespace Symbiose
 			public readonly Color Flanc;
 			public readonly List<ReliefPlot> Plots = new();
 			public float[] Rises;
+			public Vector2 Origine;   // coin monde (cm) de la tuile : UV du tapis (SOL EN SPLATS ③)
 			public SolTuile(MeshInstance2D noeud, Color flanc) { Noeud = noeud; Flanc = flanc; }
 		}
 
@@ -80,16 +81,18 @@ namespace Symbiose
 		// Crée le nœud d'une tuile de sol (maillage vide, rempli par UpdateRelief)
 		// et l'enregistre. L'ordre d'appel = l'ordre des tuiles = l'ordre de
 		// peinture d'avant (les tuiles étaient déjà posées l'une après l'autre).
-		private SolTuile RegisterSolTuile(Node2D ground, string soilName, Texture2D tex)
+		private SolTuile RegisterSolTuile(Node2D ground, string soilName, Texture2D tex,
+										  string tileId, Vector2 origine, int rows, int cols)
 		{
 			var noeud = new MeshInstance2D
 			{
 				Texture = tex,
 				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-				Material = SolMateriau.Materiau,   // flanc uni / damier exact (cf. SolMateriau)
+				// flanc uni / damier exact (cf. SolMateriau), ou tapis de matériaux (③)
+				Material = MateriauSol(tileId, soilName, origine, rows, cols),
 			};
 			ground.AddChild(noeud);
-			var tuile = new SolTuile(noeud, SoilColor(soilName).Darkened(0.4f));
+			var tuile = new SolTuile(noeud, SoilColor(soilName).Darkened(0.4f)) { Origine = origine };
 			_solTuiles.Add(tuile);
 			return tuile;
 		}
@@ -189,7 +192,7 @@ namespace Symbiose
 					float rise = EpaisseurPxAt(p.Tile, p.R, p.C);
 					if (rise != tuile.Rises[i]) { tuile.Rises[i] = rise; change = true; }
 				}
-				if (change) tuile.Noeud.Mesh = MaillageTuile(tuile);
+				if (change) tuile.Noeud.Mesh = TapisSol.Actif ? MaillageTuileTapis(tuile) : MaillageTuile(tuile);
 			}
 		}
 

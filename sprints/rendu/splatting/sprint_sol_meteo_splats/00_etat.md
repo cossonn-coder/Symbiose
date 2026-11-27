@@ -35,7 +35,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 |---|---|---|
 | ① | `01_atelier_materiaux.md` — tore iso, variantes, couture (porte de décision) | **FAIT 2026-11-26 — porte PASSE** (non commité) |
 | ② | `02_bibliotheque_materiaux.md` — ~10 géométries × 7 paliers | **FAIT 2026-11-27** (non commité) — 11 géométries |
-| ③ | `03_tapis_sol.md` — shader du tapis + carte des champs | à faire |
+| ③ | `03_tapis_sol.md` — shader du tapis + carte des champs | **FAIT 2026-11-27** (non commité) |
 | ④ | `04_eau_sec.md` — flaques, marais, mare, craquelé, éclaboussures au sol | à faire |
 | ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | à faire |
 | ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | à faire |
@@ -166,8 +166,53 @@ PNG des 7 paliers ; temps mural des tâches [VM, charge 3-16 (uptime), n=1 par t
 seulement (×1-×4 = grain) ; herbe rase = grain à ×1-×4, touffes à ×16 ; neige : répétition de 1 m
 visible à ×8 (2 variantes) ; feuilles mortes : tons hauts.
 
+### ③ Tapis du sol — FAIT 2026-11-27
+**Fait** : `visuals/tapis_sol.gdshader` (tore au pixel natif, variante au hash de la case monde, couches
+terre → tapis vert → litière fine → paillis → neige, LUT + soleil recopiés de `palette_indexee`) ;
+`visuals/TapisSol.cs` (Node : carte des champs par tuile = `carte_q` filtrée R couverture+petites / G litière
+/ B paillis + `carte_c` au plus proche RG palette du tapis vert / B tissu / A nature ; réécrite seulement si
+ses octets changent ; un ShaderMaterial par tuile) ; `visuals/TapisMateriaux.cs` (jeu du palier courant seul,
+décodage PNG en tâche de fond, repli = jeu d'avant, compté dans `BudgetCuisson`) ;
+`world/WorldView.TapisSol.cs` (losange exact du plot, UV = coins MONDE ; flanc = 2 quads, UV = face +
+profondeur ; Maj+F11 → `RebuildWorld`). Retouches d'une ligne : `SolMaillage.AjouterQuad`, `Relief.cs`
+(matériau + maillage selon le mode, `SolTuile.Origine`), `Monde.cs`, relais snapshot (`Luxuriance`, `Compost`,
+`Paillage`, `Meteo`, `Tapis`), `Controls.cs` (Maj+F11), `BudgetCuisson` (ligne « tapis »), couches
+Couverture/Litter/Mulch/Snow muettes quand le tapis est actif (données gardées) + 2 accesseurs de teinte.
+Golden `bce813af…` INTACT ; build 0 avertissement. LDC : TapisSol 215, TapisMateriaux 126, partial 58.
+
+**Écarts au kickoff** :
+- **Seuil E6** : une couverture paraît où `q > 1 − (h_dessous + h_sienne)/2` (sa bosse ET celle du
+  dessous ; `q ≥ 0,999` = plein) — la règle « 1 − h du dessous » seule ignorait le ton 0 des tapis épais
+  (② : pas de trou dans un paillis plein à ×32). Neige : `neige > h_dessous` (creux d'abord).
+- Planchers de présence (une trace se lit, philo #5) : litière 0,25, paillis 0,3, petites plantes 0,55.
+- **Flanc un ton plus sombre** (`decalage −1`) : sans lui, au ×1 les marches du relief D57 disparaissaient
+  (capture). Le damier ±5 % et le bombé « sud » de `SolTexture` disparaissent (prévu §3.2).
+- Géométrie par sol (E5) : terre → terre motteuse, sable → sable/gravier, argile → terre fine ;
+  palette = `Palette16.Sol*` dérivée. Litière fine = géométrie feuilles mortes, palette du tissu dominant.
+  Neige = palette nommée `lisiere_neige`.
+- Perdu sous le tapis : l'animation « chute de brins » du paillis posé (MulchLayer) — à reprendre si F5.
+
+**Mesures** [VM llvmpipe, charge 3,1-6 (uptime), n=1 run de 8 relevés par cas] :
+- Réécriture des cartes (8 tuiles, 1 188 plots) : 1,8-2,5 ms ; 10,3 ms une fois [n=6 snapshots, VM chargée].
+- Draw calls du sol (avec − sans nœud `Ground`) : **avant 4, après 7** à ×4. Le total 122 → 257 n'est PAS
+  le tapis : `SYMBIOSE_SPLATS=0` coupe aussi les splats des plantes et de la lisière (seul interrupteur prévu).
+- ms/image ×4 : 115 → 162 ; ×0,5 : 144 → 215 [mêmes réserves : inclut toutes les pièces splat, gels de
+  cuisson 7 vs 0] → le coût propre du fragment du tapis reste à lire au **rapport C du PC**.
+- Matériaux résidents : 10 planches du palier ; ×32 ≈ 10 × 12,5 Mo ≈ 120 Mo [calculé] ; ligne « tapis »
+  du rapport perf (touche C) donne le mesuré.
+- Captures `mesures/03_*.png` (10) : avant/après ×1 et ×4, ×0,5, ×8, ×32, ×2 orientations 0 et 1, hiver ×2.
+  Lisibilité (philo #5) : sol nu/tapissé ✓ (trèfle en taches à bords organiques), litière ✓ (plus présente
+  qu'avant : 802-928 plots en portent), paillis ✓ (paille à ×4), neige dans les creux ✓, relief ✓ (flanc
+  assombri), rotation ✓ (grain attaché à la case monde). Non capturés : chaque nature de paillis isolée
+  (le monde full n'a que 28 plots paillés), 4 saisons complètes (été, printemps, hiver seulement).
+
+**Points F5** : bords organiques sol nu ↔ tapis ; nature du paillis reconnaissable à ×1 ; neige mince dans
+les creux (teinte bleutée de `lisiere_neige`) ; soleil qui tourne sur le grain ; **à-coup au changement de
+palier** (journal `[TapisSol] matériaux ×N : … prêts en … ms`) ; litière peut-être trop présente
+(plancher 0,25) ; flanc assombri d'un ton ; FPS ×4 au PC (référence ≥ 21).
+
 ## §REPRISE
-① FAIT (porte PASSE). ② FAIT (non commité — commit `feat(tapis②) : …` par l'orchestrateur). Prochain :
-③ (`03_tapis_sol.md`) ; ⑤⑥⑦ possibles. Lire d'abord les comptes rendus ① (variante par case monde,
-cellule 39×39 à ×0,5, ton = hauteur cuite) et ② (flanc = 2 bandes vues de face à cisailler, ton 0 des
-tapis épais, `tapis.json` = 11 géométries).
+①② FAITS (commités). ③ FAIT (non commité — commit `feat(tapis③) : …` par l'orchestrateur). Prochain : ④
+(`04_eau_sec.md` : eau/marais/craquelé s'insèrent dans `tapis_sol.gdshader` entre terre et neige ; seul
+le canal A de carte_q est libre, carte_c est pleine → une 3ᵉ carte probable) ; ⑤⑥⑦ possibles. Lire le compte rendu ③ (seuil E6 réel, planchers, flanc −1 ton,
+coût propre du tapis à lire au rapport C du PC).

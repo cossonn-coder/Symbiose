@@ -140,7 +140,7 @@ namespace Symbiose
 		{
 			_lot.Vider();
 			_anime = false;
-			Peindre();
+			if (!TapisSol.Actif) Peindre();   // SOL EN SPLATS ③ : le paillis est peint par le tapis
 			_lot.Dessiner(this);
 		}
 

@@ -88,6 +88,7 @@ namespace Symbiose
 		private void ApplyLitiere(GDict litiere)
 		{
 			_litterLayer?.SetLitiere(litiere, _origins);
+			_tapisSol?.SetLitiere(litiere);   // litière fine du tapis (SOL EN SPLATS ③)
 			_deadWoodLayer?.SetLitiere(litiere, _origins);
 			_leafLitterLayer?.SetLitiere(litiere, _origins);
 			_strawLitterLayer?.SetLitiere(litiere, _origins);

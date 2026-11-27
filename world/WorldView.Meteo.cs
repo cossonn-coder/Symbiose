@@ -66,6 +66,7 @@ namespace Symbiose
 		private void ApplySnow(GDict temperature)
 		{
 			_snowLayer?.SetSnow(temperature, _origins);
+			_tapisSol?.SetNeige(temperature);   // neige du tapis du sol (SOL EN SPLATS ③)
 			_decorLayer?.SetManteau(temperature);   // AUTOMNE ⑥
 		}
 

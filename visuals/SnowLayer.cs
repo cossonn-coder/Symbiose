@@ -77,6 +77,7 @@ namespace Symbiose
 
 		public override void _Draw()
 		{
+			if (TapisSol.Actif) return;   // SOL EN SPLATS ③ : la neige est peinte par le tapis
 			foreach (var t in _tiles)
 			{
 				float x1 = t.Ox + t.Cols * WorldView.PlotCm;

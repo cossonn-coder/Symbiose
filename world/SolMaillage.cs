@@ -76,6 +76,15 @@ namespace Symbiose
 				Ajouter(coin + q * taille, q, damier);
 		}
 
+		/// <summary>Quad convexe a-b-c-d (2 triangles a-b-c, a-c-d) aux UV libres :
+		/// losange et flancs du tapis du sol (WorldView.TapisSol.cs, SOL EN SPLATS ③).</summary>
+		public void AjouterQuad(Vector2 a, Vector2 b, Vector2 c, Vector2 d,
+								Vector2 ua, Vector2 ub, Vector2 uc, Vector2 ud, Color couleur)
+		{
+			Ajouter(a, ua, couleur); Ajouter(b, ub, couleur); Ajouter(c, uc, couleur);
+			Ajouter(a, ua, couleur); Ajouter(c, uc, couleur); Ajouter(d, ud, couleur);
+		}
+
 		private void Ajouter(Vector2 p, Vector2 uv, Color c)
 		{
 			_sommets.Add(p);

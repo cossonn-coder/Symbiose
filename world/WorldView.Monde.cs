@@ -62,7 +62,7 @@ namespace Symbiose
 				ImageTexture tex = GroundTexture(soilName);
 				// D106 T2 : UN nœud-maillage par tuile (flancs + dessus de tous
 				// ses plots en un seul lot GPU, cf. SolMaillage / Relief.cs).
-				var tuile = RegisterSolTuile(ground, soilName, tex);
+				var tuile = RegisterSolTuile(ground, soilName, tex, tileId, new Vector2(ox, oy), rows, cols);
 
 				for (int r = 0; r < rows; r++)
 					for (int c = 0; c < cols; c++)

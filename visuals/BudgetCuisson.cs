@@ -46,7 +46,8 @@ namespace Symbiose
 		public const long BudgetOctets = 1L << 30;
 
 		/// <summary>Mémoire de précuisson courante (pages + planches), octets.</summary>
-		public static long Courant => AtlasPages.TotalBytes + SplatPlanches.OctetsCharges + DecorLayer.OctetsHauts;
+		public static long Courant => AtlasPages.TotalBytes + SplatPlanches.OctetsCharges + DecorLayer.OctetsHauts
+			+ TapisMateriaux.Octets;   // SOL EN SPLATS ③ : matériaux du tapis du palier affiché
 
 		/// <summary>Images évincées pour faire place / replis journalisés (cumuls).</summary>
 		public static long Evictions, ReplisTotal;
@@ -135,7 +136,7 @@ namespace Symbiose
 		public static string Ligne() =>
 			$"précuisson {Courant / 1048576.0:F0}/{BudgetOctets / 1048576} Mo "
 			+ $"(pages {AtlasPages.TotalBytes / 1048576.0:F0}, planches {SplatPlanches.OctetsCharges / 1048576.0:F0}, "
-			+ $"lisière {DecorLayer.OctetsHauts / 1048576.0:F0}) "
+			+ $"lisière {DecorLayer.OctetsHauts / 1048576.0:F0}, tapis {TapisMateriaux.Octets / 1048576.0:F0}) "
 			+ $"· {Replis} plante(s) en repli{EspecesEnRepli()} · {Evictions} évincée(s)"
 			+ $" · pinceau max {BakeQueue.PinceauMaxMs:F1} ms ({BakeQueue.PinceauMaxEspece})";
 

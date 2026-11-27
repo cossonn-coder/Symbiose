@@ -34,6 +34,9 @@ namespace Symbiose
 			["bois"]    = new Color("6e4a2e"),   // brun — bois mort / BRF
 		};
 		private static readonly Color TissuInconnu = new Color("8a8a6a");
+		/// <summary>Teinte d'un tissu, relue par le tapis du sol (SOL EN SPLATS ③).</summary>
+		internal static Color CouleurTissu(string tissu) =>
+			TissuColor.TryGetValue(tissu, out var c) ? c : TissuInconnu;
 
 		// LOD : invisible en vue d'ensemble (la litière est un détail de sol qu'on
 		// lit en s'approchant). Un palier SOUS la vie macro (4) — la nécromasse au
@@ -138,7 +141,7 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			_lot.Vider();
-			Peindre();
+			if (!TapisSol.Actif) Peindre();   // SOL EN SPLATS ③ : litière fine peinte par le tapis
 			_lot.Dessiner(this);
 		}
 

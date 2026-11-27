@@ -68,6 +68,7 @@ namespace Symbiose
 		private void ApplyCouverture(GDict couverture)
 		{
 			_couvertureLayer?.SetCouverture(couverture, _origins);
+			_tapisSol?.SetCouverture(couverture);   // tapis du sol (SOL EN SPLATS ③)
 		}
 
 		// Applique le bloc `allelopathie` (lecture tolérante : un snapshot pré-0.5.29

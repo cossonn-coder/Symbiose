@@ -30,6 +30,7 @@ namespace Symbiose
 		private void ApplyPaillage(GDict paillage)
 		{
 			_mulchLayer?.SetPaillage(paillage, _origins, ReliefRiseAtPlot);   // posé sur le relief (③)
+			_tapisSol?.SetPaillage(paillage);   // paillis du tapis du sol (SOL EN SPLATS ③)
 		}
 	}
 }
