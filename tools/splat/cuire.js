@@ -309,6 +309,8 @@ function principal() {
     lacets: o.lacets, inclinaisons_deg: o.inclinaisons, variantes: recette.variantes,
     ...(o.echelles ? { echelles: o.echelles } : {}),
     ...(recette.vue ? { vue: recette.vue } : {}), ...(recette.notes ? { notes: recette.notes } : {}),
+    // FAUNE ① : la variante est une POSE (table nom → index), teintes par couche, longueur lue dans la vue.
+    ...(recette.poses ? { poses: recette.poses, teintes: recette.teintes, longueur_cm: recette.longueur_cm } : {}),
     ...(o.details ? { couches: details.DETAILS[recette.nom].couches, base: recette.nom }
       : recette.couches ? { couches: recette.couches } : {}),
     ...(CLASSES[recette.nom] && !recette.tailles ? { classes: classesDe(recette.nom).map(c => ({ echelle: c.k, taille_cm: c.tailleCm })),

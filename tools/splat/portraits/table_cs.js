@@ -206,7 +206,7 @@ function lireTable() {
   };
 }
 
-module.exports = { lireTable, jetons };
+module.exports = { lireTable, jetons, dictionnaires };
 
 if (require.main === module) {
   const t = lireTable();

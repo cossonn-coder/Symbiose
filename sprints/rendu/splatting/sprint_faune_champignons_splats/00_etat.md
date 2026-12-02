@@ -40,7 +40,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 ## Tronçons (golden `bce813af…` intact partout)
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_atelier_faune.md` — outil + 3 témoins (coccinelle, merle, abeille), **porte de décision** | à faire |
+| ① | `01_atelier_faune.md` — outil + 3 témoins (coccinelle, merle, abeille), **porte de décision** | **FAIT 2026-12-02, porte PASSE** (non commité) |
 | ② | `02_invertebres_butineurs.md` — 13 espèces + pollen (lombric : portrait seul) | à faire |
 | ③ | `03_vertebres.md` — 7 espèces | à faire |
 | ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | à faire |
@@ -53,8 +53,41 @@ Piège vérifié au code : `PiecesSol.Construire` ne garde que la variante 0 dè
 les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais retirer une pose).
 
 ## Comptes rendus
-(à remplir par chaque tronçon : fait, écarts au kickoff, mesures avec leurs limites entre crochets, points F5)
+### ① Atelier faune + 3 témoins — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, aucun C#)
+- **Fait** : fabrique `tools/splat/recettes/faune.js` (repère du corps de FauneSilhouettes, longueur LUE dans
+  `MacroLife.Especes` / `ForagerLayer.Guilds` via `table_cs.dictionnaires`, désormais exporté ; couleurs lues dans
+  `FauneSilhouettes`) ; recettes `faune_coccinelle` (repos/alerte), `faune_merle` (repos/alerte), `faune_abeille`
+  (vol_a/vol_b/pose) ; 8 lacets, inclinaison 0, paliers où la bête fait ≥ 3 px (coccinelle ×16-×32, merle ×0,5-×32,
+  abeille ×1-×32). Manifeste : `poses` (nom → variante), `teintes` (couche → [indice de couleur FauneSilhouettes, ton],
+  −1 = dôme), `longueur_cm` (1 ligne ajoutée à `cuire.js`). Planche `tools/splat/controle_faune.js` (poses × 8 lacets
+  par palier, icône actuelle découpée dans la capture `-K` à gauche, rampe témoin) → `mesures/cf_*.png`. README : 1 ligne.
+  Atlas livrés dans `assets/splats/faune_{coccinelle,merle,abeille}*`. Deux cuissons = mêmes octets (sha256 vérifié, coccinelle).
+- **Écarts au kickoff / décisions** : (a) les couches portent la langue `PartieFaune` `[couleur, ton]` ; les parties à ton
+  fixe (taches, pattes, yeux = ton 0, membranes = ton 3-4) sont des couches à part (`sombre`, `ailes`, `oeil`) — la vue ⑤
+  pose le ton fixe, pas le soleil. (b) Membranes de la coccinelle en alerte : aucune couleur dans sa table → ton 4 de la
+  rampe rouge (à juger au F5). (c) **Taille** : la cuisson suit la vraie projection iso (comme les plantes) : une bête
+  orientée en travers de l'écran est jusqu'à √2 plus longue que l'icône actuelle (qui pose `LongCm × 0,39` quel que soit
+  le cap) ; et le grain des splats ajoute ~1 px par bord [mesuré sur une boule témoin de 0,3 et 3 cm] → coccinelle ×16 :
+  ~7-9 px au lieu de 4,4. ⑤ doit choisir : garder (cohérent avec les plantes) ou compenser.
+- **Mesures** [VM 16 cœurs, charge `uptime` 3,3-3,6, 3 cuissons en parallèle] : coccinelle 8,9 s, abeille 234 s,
+  merle 414 s (×32 = 16 s/pièce merle, 4,5 s abeille : le gros palier domine). Poids PNG+JSON : coccinelle 24 Ko,
+  abeille 377 Ko, merle 408 Ko. Atlas ×32 : merle 2013×1597, abeille 2005×946 (≪ 16 384).
+- **Lisibilité** [jugée à l'œil par l'agent sur les planches agrandies, pas par Nico] : coccinelle ×16 = dôme rouge à
+  points et tête sombres vs icône 4×2 px rouge/sombre → mieux ; merle ×1-×2 = oiseau en volume, bec orange vs cigare sombre
+  → nettement mieux ; abeille ×1-×2 = insecte rayé ailé vs ovale → mieux. Poses distinctes dès ×4 (alerte merle en V,
+  ailes hautes/basses/repliées de l'abeille, élytres ouvertes et membranes claires de la coccinelle) ; à 4-6 px l'alerte
+  du merle reste lisible, les 3 poses de l'abeille se devinent. **Limite** : la planche `-K` n'a pas de colonne ×0,5/×1 →
+  merle et abeille comparés à 4-6 px sans icône actuelle à côté (icône vue à ×2 seulement).
+- **Extrapolation** [estimée depuis 3 témoins, hors mesure] : 23 bêtes (~53 poses) ≈ 2 h CPU, champignons (13 × 4 stades
+  × 3 classes, 1-4 lacets) ≈ 1-1,5 h CPU → **≈ 3-4 h CPU, < 1 h murale à `xargs -P 12`** (seuil 24 h) ; git ≈ 12 Mo
+  (≈ 8 bêtes + 3-4 champignons) → `assets/splats/` ≈ 96 Mo (seuil 80 Mo ajoutés, alerte 200).
+- **Verdict de porte : PASSE** (plus lisible que les icônes ; ~4 h CPU ≪ 24 h ; ~12 Mo ≪ 80 Mo).
+- **Points F5 (c)** : taille √2 + grain vs icônes (cf. c) ; ton 4 des membranes de coccinelle ; pattes de coccinelle
+  repliées (sinon « grouille » à 5 px) ; ailes du merle claires au soleil (rampe `3a3850`).
+- **Pour ②③** : `node tools/splat/cuire.js faune_<e>` ; parallèle par pose (`--liste | xargs … --seulement {} --cache D`)
+  pour les grosses bêtes ; ×32 coûte ~75 % du temps.
 
 ## REPRISE
+① FAIT (porte PASSE, non commité au moment de l'écriture). Prochains : ②, ③, ④ (indépendants).
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.
