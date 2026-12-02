@@ -49,7 +49,7 @@ F5 en pause jusqu'au nouveau PC → le sprint livre une liste F5 (d), pas de F5.
 ## Tronçons (golden `bce813af…` intact partout)
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_atelier_structures.md` — bois scié + bac à compost + tuteur 2 hauteurs, **porte de décision** | à faire |
+| ① | `01_atelier_structures.md` — bois scié + bac à compost + tuteur 2 hauteurs, **porte de décision** | **FAIT 2026-12-03 — porte PASSÉE** (non commité) |
 | ② | `02_petites_structures.md` — pile, ruche, pot, bac, supports, habitat, racines, voile, filet, voile fongique | à faire |
 | ③ | `03_maison.md` — matériaux de mur/toit pavés en 2D + pièces, **porte atlas ×32** | à faire |
 | ④ | `04_vue_structures.md` — 5 adaptateurs `*.Splats.cs`, signaux, couvertures | à faire |
@@ -58,8 +58,41 @@ F5 en pause jusqu'au nouveau PC → le sprint livre une liste F5 (d), pas de F5.
 Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en dernier.
 
 ## Comptes rendus
-(aucun)
+### ① Atelier des structures — FAIT 2026-12-03, porte de décision PASSÉE
+- **Livré** (outillage seul, aucun C#) : `tools/splat/recettes/structure.js` (fabrique : `dimCm` lit les constantes
+  C#, `boite`/`planche` = bois d'œuvre avec fil + nœud, couches de profondeur), `structure_bac_compost.js` (4 poteaux,
+  3 planches ajourées par paroi, couches **`arriere` / `avant`** : la vue posera le compost ENTRE les deux → caché par
+  les parois avant sans tri), `structure_tete_tuteur.js` (pointe taillée 4 pans inégaux + méplat ; attache = base de
+  la tête, `notes.dims_cm.tete` = 11 cm à retrancher au ruban), `bois_scie.js` (bande du ruban, 3 variantes, période
+  40 cm) cuite par `cuire_ecorces.js --jeu struct_bois` (+6 lignes), `controle_structures.js` → `mesures/cs_x*.png`.
+  Atlas : `struct_bac_compost_*`, `struct_bois_*`, `struct_tete_tuteur_*` (+ `.json`, `.import`).
+- **Dessin actuel = rendu équivalent** (pas de capture `capture_vm.sh`) : `DrawBac`/`DrawTuteur` rejoués en JS
+  (polygones sans anticrénelage, constantes et couleurs LUES dans le C#, orientation 0, tout × palier).
+- **Lisibilité** (`cs_x0_5`, `cs_x1`) : bac ×0,5 (13×9 px) se lit comme une caisse ouverte, aussi bien que l'aplat
+  actuel (un peu plus moucheté) ; dès ×1 nettement mieux (planches, intérieur). Bois scié ≠ écorce dès ×4 (fil
+  droit parallèle + nœud sombre + arête médiane vs fissures en fuseau) ; à ×0,5 aucune bande (2 texels) et à ×1-×2
+  les deux sont quasi lisses (règles des paliers bas des écorces : v0 ×2 non cuite, muette).
+- **Couture** du fût 150 cm : 0 texel jusqu'à ×4 ; ×16 ≤ 23/9 576, ×32 ≤ 102/37 500 [3 variantes] — **pas 0** :
+  poteau nu = 0 (mesuré), le reste vient des motifs creusés (arrondi flottant au seuil de creusement, copies à ±P
+  exactes ; veines recoupées en 3 tubes d'une période : inchangé). Les écorces livrées vont jusqu'à 1 129/37 500.
+  Invisible sur `cs_x16`/`cs_x32`. Accepté, signalé.
+- **Coût** [VM 16 cœurs, charge `uptime` 2,4-7,1] : bac 139 s (1 processus ; photo ×32 = 49 s, sculpture 34 s) ;
+  bandes 68 s murales (3 processus) ; tête 10 s. Poids : 122 ko pour les 3 jeux. Atlas max : bac ×32 1 659×550
+  (2 couches côte à côte), bois ×32 452×500 — ≤ 2 048 × 16 384. Deux cuissons de la tête = mêmes octets.
+- **Extrapolation** [estimé, non mesuré] : ② ≈ 12 recettes ≤ 3 états ≈ 36 prises × ~140 s → **~10-15 min
+  murales** à `xargs -P 12`, **≤ 3 Mo** ; ③ 5 matériaux 2D (repère `tapis_flanc` = 283 ko, ×2,5 pour 1 m de
+  haut) + 5 pièces → **≤ 1 h murale, ≤ 7 Mo**. Total **≈ 10 Mo** (≤ 20 Mo avec une recuisson) ≪ 60 Mo ; ≪ 12 h.
+  `assets/splats/` 94 Mo → ~105 Mo attendus.
+- **Écarts au kickoff** : (a) orientation de la bande **plate** (contrat écorces C3), pas « normale » — le modelé
+  des 2 faces vient de la moitié du ruban (gauche = face sud, droite = face est) : proposition pour ④, appliquée
+  dans la planche ; (b) largeur de la bande = **diagonale iso** du poteau (2 × côté × 0,39 px/cm = 4,7 px à ×1,
+  12 cm-écran) : poteau carré vu par l'arête ; l'actuel dessine 2,3 px → **le tuteur s'épaissit** (point F5) ;
+  (c) bac et tête : **1 lacet** (carré, invariant aux 4 rotations D35), inclinaison 0.
+- **Golden** `bce813af…` INTACT. Aucun C# touché.
+
 
 ## §REPRISE
-Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon « à faire » ; exécution par `/sprint-auto
+① fait (porte passée) → prochains : ② et ③ (indépendants). Réutiliser `recettes/structure.js` (`dimCm`, `boite`,
+`planche`, couches `arriere`/`avant`) et `--jeu struct_bois` (ajouter un gabarit à `GABARITS` de `bois_scie.js`
+pour poteau de pergola, traverse…). Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon « à faire » ; exécution par `/sprint-auto
 sprint_structures_maison_splats`. Chaque tronçon met à jour sa ligne et ajoute son compte rendu ici.

@@ -19,7 +19,8 @@
 // de texels différents est écrit à la console et dans le manifeste (`couture_texels`).
 //
 // JEUX (BOIS & ARBRES ③) : `--jeu ecorces` (défaut, recettes/ecorce.js) ou `--jeu limbes`
-// (recettes/limbe_graminee.js : limbes des graminées, même contrat de bande) → planches
+// (recettes/limbe_graminee.js : limbes des graminées, même contrat de bande) ; STRUCTURES ① :
+// `--jeu struct_bois` (recettes/bois_scie.js : bois scié des structures, S5) → planches
 // `<jeu>_x<z>.png` + `<jeu>.json`. Le pas du sculpteur peut venir de la recette (`pasPx32`).
 //
 // PALIERS BAS (sprint SOL & MÉTÉO ⑦, décision E3) : les écorces sont aussi cuites à ×0,5/×1/×2,
@@ -48,9 +49,13 @@ const planche = require('./lib/planche');
 const { PALETTE, rampeCouche, GRAINE, AMBIANT, CIEL } = require('./cuire');
 const ECORCE = require('./recettes/ecorce');
 const LIMBE = require('./recettes/limbe_graminee');
+const BOIS = require('./recettes/bois_scie');
 
 // Le jeu de bandes : recettes, âges (manifeste), préfixe des fichiers.
 function jeu(nom) {
+  // STRUCTURES ① : bois scié (poteaux de section carrée), mêmes paliers et mêmes règles que les écorces.
+  if (nom === 'struct_bois')
+    return { nom, ages: BOIS.VARIANTES.map(v => ({ ...v, dCm: null, periodeCm: BOIS.PERIODE_CM })), paliers: [...PALIERS_BAS, ...PALIERS], recs: BOIS.bandes() };
   if (nom === 'limbes')
     return { nom, ages: LIMBE.AGES, tonCouche: LIMBE.TONS_COUCHE, paliers: PALIERS, recs: Object.keys(LIMBE.LIMBES).map(LIMBE.bande) };
   return { nom: 'ecorces', ages: ECORCE.AGES, paliers: [...PALIERS_BAS, ...PALIERS],
