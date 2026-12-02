@@ -41,7 +41,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | **FAIT 2026-11-27** (non commité) |
 | ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | **FAIT 2026-11-27** (non commité) |
 | ⑧ | `08_poc_x64.md` — chanvre ×64 sur son sol, capture + mesures | **FAIT 2026-12-02** (non commité) — reprise d'un ⑧ interrompu |
-| ⑨ | `09_revue_f5.md` — revue, liste F5 (e), clôture | à faire |
+| ⑨ | `09_revue_f5.md` — revue, liste F5 (e), clôture | **FAIT 2026-12-02** (non commité) — sprint CLOS côté code |
 Ordre : ①→②→③→④ ; ⑤⑥⑦ après ① ; ⑧ après ②③ ; ⑨ en dernier.
 
 ## Comptes rendus
@@ -457,11 +457,140 @@ le banc reste disponible (`SYMBIOSE_X64=1`). `assets/splats_x64/` est inclus à 
 
 **Points F5** : aucun au jeu normal (rien ne change ≤ ×32) ; regarder les deux captures `08_chanvre_x{32,64}.png`.
 
+### ⑨ Revue des paliers, liste F5 (e), clôture — FAIT 2026-12-02
+**Fait** : revue capturée avant (`SYMBIOSE_SPLATS=0`) / après, monde `full` et bancs ; mesures perf/mémoire par palier ;
+`export_presets.cfg` : `exclude_filter="assets/splats_x64/*"` (note du ⑧ : le POC n'entre pas dans l'export Windows ; le
+banc `SYMBIOSE_X64=1` lit les fichiers du dépôt, inchangé) ; liste F5 (e) ci-dessous ; clôture (`journal/206_…`,
+`journal.md`, `backlog_splatting.md`). Aucune recette neuve, aucun C# touché. Golden `bce813af…` INTACT ; build 0 erreur.
+`/refactor` auto-léger : rien à scinder — aucun fichier du sprint au-dessus de 400 LDC ; `WorldView.cs` 314 et
+`WorldView.Snapshot.cs` 306 étaient déjà en vigilance avant le sprint (313 / 305), +1 ligne chacun.
+
+**Écarts au kickoff** :
+- **Saisons du monde `full`** : `-w N` part de l'été (an 1) → `-w 7` = été, `-w 20` = automne, `-w 33` = hiver,
+  `-w 45` = printemps an 2. Les captures sont nommées d'après le HUD, pas d'après `-w`.
+- **Planches ×0,5→×32 (touche L)** : centrées sur la plante la plus proche (un tournesol devant la maison) → au-dessus
+  de ×8 le sol sort du cadre ; le sol ×16/×32 est jugé sur les captures fixes (`09_*_x32`, `09_paillis_apres_x16`).
+- **Non recapturés (repris des tronçons)** : mare et marais (`04_tourbiere_*` — le banc `tourbiere` sans `-c` vise le
+  toit), craquelé (`04_craquele_*` — une sécheresse imposée 60 s ne sèche pas le sol), grêle (`06_grele_*`), chute de
+  feuilles (`06_chute_*`), ×64 (`08_chanvre_x64.png`).
+- **Ligne diagonale fine du ⑤** (`sol_canvas` ×8) : présente aussi SANS splats → c'est le tournesol déraciné couché
+  de la rangée 5 du banc, pas un artefact du tapis. Clos.
+
+**Captures** `mesures/09_*.png` (32) [VM llvmpipe, n=1 capture de 3-5 images par cas] : planche automne avant/après ×0,5
+→ ×32 (14) ; été, hiver, printemps avant/après ×4 + après ×32 ; automne ×4 rotations 1 et 2 ; sécheresse ×4 ; paillis
+`sol_canvas` avant/après ×4 + après ×16 ; neige, orage ×4 ; pluie ×0,5. Lecture :
+- **×0,5-×1** : ensemble homogène, le damier ±5 % d'avant a disparu ; terre plus pâle et grenue ; aucune tuile ne détonne.
+- **×4** : terre motteuse lisible (mottes + creux), flancs du relief assombris, galets moussus et bois mort en volume ;
+  rotation : grain attaché à la case monde ✓.
+- **×32** : le tapis de terre est fait de **grands aplats « camouflage »** à bords pixelisés (déjà vu au ①) — c'est le
+  point le plus faible de la famille (e) ; neige mince en taches dans les creux ✓ ; flocons en étoiles ✓.
+- **Hiver ×4** : neige en taches + litière de feuilles cuites ✓ ; **rectangle blanc à bords nets sur les fûts** des
+  bouleaux du jardin (neige sur le bois, S2 ?) — présent avant comme après, à juger au F5.
+- **Paillis** (4 natures, plein et mince) : paille, BRF, aiguilles, feuilles distincts à ×4 ✓ ; l'**auréole d'arrosage**
+  (anneau de points) se lit moins bien qu'avant sur la terre grenue.
+- **Pluie ×0,5** : gouttes rares (plancher ≥ 3 texels : rien à ×0,5, voulu ⑥) ; orage ×4 : stries + couronnes ✓.
+
+**Mesures** [VM llvmpipe 16 cœurs, charge 3,5-9,3 (uptime), n=1 run de 8 relevés `[perf]` de 1 s par cas, après 6
+ignorés ; cuisson des plantes SOUVENT EN COURS pendant la mesure (gels > 250 ms comptés) → ms seulement indicatives ;
+`SYMBIOSE_SPLATS=0` coupe AUSSI les splats des plantes et de la lisière] :
+| palier | ms/image avec · sans | draw calls avec · sans | gels > 250 ms avec · sans |
+|---|---|---|---|
+| ×0,5 | 183 · 120 | 216 · 162 | 4 · 0 |
+| ×1 | 579 · 330 | 269 · 172 | 21 · 21 |
+| ×2 | 444 · 155 | 126 · 109 | 24 · 0 |
+| ×4 | 186 · 227 | 213 · 82 | 9 · 15 |
+| ×8 | 69 · 78 | 66 · 69 | 0 · 0 |
+| ×16 | 74 · 70 | 63 · 65 | 0 · 0 |
+| ×32 | 125 · 64 | 781 · 62 | 3 · 0 |
+
+  Lecture : à ×8-×16 avec ≈ sans (le tapis ne coûte rien de visible) ; ×0,5-×4 et ×32 « avec » mêlent la cuisson des
+  plantes en cours (gels) — **les draw calls ×4 (213) et ×32 (781) dépassent la référence PC de 143** [n=1 run, cadrage
+  `-c 1500,1560` ≠ celui de la référence, cuisson inachevée] : le delta propre au sol reste +1 à +3 envois (③⑤⑥) ;
+  l'excès vient des pièces des plantes / lisière → **à lire au rapport C du PC**, cuisson finie, avant toute conclusion.
+- **Mémoire de précuisson** (planche, monde `full`, une montée ×0,5→×32) : ×8 268/1024 Mo (tapis 15) ; ×16 989/1024
+  (pages 735, planches 176, lisière 25, tapis 31) ; ×32 989/1024 (pages 491, planches 187, lisière 101, **tapis 124**),
+  avec deux « précuisson plein » (évictions) à l'arrivée ×32 [n=1 run]. Une capture fixe hiver ×32 a relevé **1067/1024**
+  [n=1] : dépassement passager du budget à confirmer au rapport C. Tapis du palier : ×1 0,5 · ×2 1,9 · ×4 7,5 · ×8 15,2 ·
+  ×16 30,9 · ×32 123,6 Mo, prêts en 1,2-1,7 s (×1-×8), 3,9 s (×16), 6,3 s (×32) en tâche de fond [n=1, VM chargée].
+- Poids git : `assets/splats/` 84 Mo (alerte 200 Mo), `assets/splats_x64/` 5,3 Mo (exclu de l'export).
+
+**Consignes du rapport C au PC** (référence 2026-11-26 : ≥ 21 FPS à ×4, ≤ 143 draw calls) : monde `full`, saison
+quelconque, touche F4 à ×0,5, ×4 et ×32 (attendre la fin de la cuisson : journal `[Cuisson] file vidée`) ; relever FPS et
+draw calls ; puis touche C → ligne « précuisson X/1024 Mo » et sa part « tapis » ; refaire ×4 après Maj+F11 (sans splats).
+**Seuils** : FPS ×4 ≥ 21, draw calls ≤ 143 avec splats ; précuisson ×32 ≤ 1024 Mo sans plante en repli. Au-delà :
+noter les chiffres dans le retour F5, sans rien régler.
+
+## F5 (e) — à jouer AVEC la liste exhaustive S1-S3 (`sprint_lisiere_chargement/00_etat.md` §« F5 EXHAUSTIF »)
+F5 complet **différé** jusqu'à ce que les familles (c), (d), (f) soient faites (style splat homogène partout). Outils :
+**Maj+F11** avant/après (tapis, pièces au sol, météo, écorce) · **L** planche des paliers · **PgUp/PgDn** rotation ·
+**C** rapport · **F4** perf. Bancs : `full`, `sol_canvas` (traces, paillis, craquelé), `tourbiere` (mare, marais),
+`planche_especes`, `houppiers_25`. Chiffres VM non transposables au PC.
+
+### 10. Sol nu et tapis (③)
+- [ ] À ×0,5 et ×1, le sol des 8 tuiles doit être homogène, sans damier ni tuile qui détonne.
+- [ ] À ×4, la terre doit montrer mottes et creux ; argile = terre fine, sable = gravier : les trois se distinguent.
+- [ ] À ×8, la répétition d'1 m du tapis ne doit pas se voir comme une grille (neige surtout).
+- [ ] À ×32, les grands aplats « camouflage » de la terre : acceptables, ou trop lisses / trop pixelisés au bord ?
+- [ ] Le bord sol nu ↔ trèfle / couverture doit être organique, pas en losange de plot.
+- [ ] La litière fine (feuilles) ne doit pas recouvrir trop de plots (plancher 0,25) ; dites si elle paraît partout.
+- [ ] Le flanc des marches de relief, un ton plus sombre, doit se lire à ×1 sans paraître noir.
+- [ ] En rotation D35 (PgUp/PgDn) à ×4, le grain du sol doit rester attaché au monde (aucun saut).
+- [ ] Soleil qui tourne : le relief du tapis doit changer de côté éclairé au fil de la journée.
+
+### 11. Paillis (③, banc `sol_canvas` rangée 7, puis paillage en jeu)
+- [ ] À ×1, les quatre natures (paille, BRF, aiguilles, feuilles) doivent se reconnaître, plein comme mince.
+- [ ] À ×32, un paillis plein ne doit pas montrer de trous de terre.
+- [ ] Poser un paillis en jeu : la « chute de brins » d'avant a disparu sous le tapis — manque-t-elle ?
+
+### 12. Eau, marais, mare, craquelé (④)
+- [ ] Sous une pluie prolongée réelle, une flaque doit naître dans les creux puis s'étendre (aucun banc ne la montre).
+- [ ] Le reflet de la flaque doit s'éclaircir sous ciel dégagé et se ternir sous ciel couvert.
+- [ ] Les ronds de pluie sur l'eau : taille et cadence justes ?
+- [ ] Une flaque déborde d'environ ½ plot sur les creux voisins : gênant ?
+- [ ] À ×32, le joint de variante (case d'1 m) peut dessiner un bord de flaque en escalier rectiligne : visible ?
+- [ ] Marais (`tourbiere`) : trop sombre ou pas assez ? Berge en vase sans mousse : regrettée ?
+- [ ] La mare doit rester inchangée au-dessus du tapis.
+- [ ] Craquelé (`sol_canvas`, coin sud-ouest, puis sécheresse longue en jeu) : bords organiques, ne doit pas clignoter.
+
+### 13. Objets épars au sol (⑤)
+- [ ] Feuilles mortes en vrais limbes à plat de ×1 à ×32 ; densité à ×1 suffisante ? teinte trop sombre / olive ?
+- [ ] Un tas de tiges ne doit pas paraître « quadrillé » (lacets quantifiés à 45°).
+- [ ] Bois mort : tas de brindilles et branches en volume ; une souche et sa mousse (jamais capturées) — à chercher.
+- [ ] Traces de gestes (`sol_canvas`) : mottes de bêche, crêtes de grelinette (trop claires ?), empreinte de botte lisible ?
+- [ ] L'auréole d'arrosage doit rester lisible sur la terre grenue (capture : moins nette qu'avant).
+
+### 14. Météo (⑥)
+- [ ] À ×32, la pluie doit rester lisible sans masquer le jardin (même taille qu'à ×8, plafond voulu).
+- [ ] À ×0,5, la pluie ne montre presque rien (gouttes < 3 texels) : gênant pour sentir l'averse ?
+- [ ] L'inclinaison des gouttes doit suivre la force et le sens du vent.
+- [ ] La grêle doit se distinguer de la pluie (billes de ~6 px à ×2 : assez ?).
+- [ ] Les flocons doivent tournoyer sans qu'une rangée tourne d'un bloc.
+- [ ] Couronnes d'éclaboussures au sol : taille et fréquence ?
+- [ ] Chute de feuilles à ×16 : feuille à taille réelle (~110 px pour 9 cm), rotation crédible.
+- [ ] En averse, aucune baisse de FPS sensible.
+- [ ] Hiver ×4 : un rectangle blanc à bords nets sur le fût des bouleaux du jardin (neige sur le bois ?) — à juger.
+
+### 15. Écorce sous ×4 (⑦)
+- [ ] À ×0,5-×1, les gros troncs du jardin et de la lisière doivent montrer une écorce (crevasses du chêne…).
+- [ ] Bouleau : fût blanc sans bande sous ×4 (voulu), puis tacheté dès ×4 — le saut ×2→×4 gêne-t-il ?
+- [ ] Hêtre, figuier, sapin : toujours sans écorce cuite sous ×4 — à accepter ?
+- [ ] Aux nœuds du jardin, les rubans d'écorce se chevauchent (chêne ×2) : visible ?
+
+### 16. Paliers, à-coups, mémoire (③⑤⑦ — rapport C sur le PC)
+- [ ] Au premier passage à ×16 puis ×32, l'à-coup (tapis ~4-6 s en fond [VM], pièces au sol ~1,4 s) est-il acceptable ?
+      Les retours au même palier doivent être sans à-coup.
+- [ ] Au changement de palier, le sol ne doit jamais apparaître vide (repli sur le jeu d'avant).
+- [ ] Rapport C au PC selon les consignes du ⑨ (FPS ×4 ≥ 21, draw calls ≤ 143, précuisson ×32 ≤ 1024 Mo).
+- [ ] Maj+F11 : bascule immédiate tapis ↔ ancien sol, pièces ↔ anciens dessins, météo cuite ↔ ancienne.
+
+### 17. POC ×64 (⑧, hors jeu)
+- [ ] Regarder `mesures/08_chanvre_x64.png` contre `08_chanvre_x32.png` et trancher : ×64 hors jeu (proposé) ou à poursuivre.
+
 ## §REPRISE
-①→⑦ FAITS (commités). ⑧ FAIT (non commité — commit `feat(tapis⑧) : palier ×64 de banc, chanvre et tapis cuits à ×64`
-par l'orchestrateur ; fichiers neufs `world/WorldView.BancX64.cs`, `assets/splats_x64/` (tout, `.import` compris), captures
-`mesures/08_*`). Prochain : ⑨ (revue F5, clôture). Refaire la capture ×64 : `SYMBIOSE_X64=1
-SYMBIOSE_X64_VUE=2600x8400:/chemin/x64.png tools/capture_vm.sh -b planche_especes -z 64 -c -31,1369 -w 0 -n 8`. Cuire une
-pièce ×64 : `node tools/splat/cuire.js R --paliers 64 --liste | xargs -P 9 -I{} node tools/splat/cuire.js R --paliers 64
---seulement {} --cache D` puis sans `--seulement` avec `--sortie assets/splats_x64` ; tapis : `cuire_tapis.js T --paliers 64
---sortie assets/splats_x64`. Cache de travail du ⑧ (hors dépôt, 340 Mo) : `~/symbiose_08_travail/` — à purger par Nico.
+**Famille (e) CLOSE côté code le 2026-12-02** (①→⑨, golden `bce813af…` intact, build 0 erreur). ⑨ non commité :
+commit `feat(tapis⑨) : revue ×0,5→×32, liste F5 (e), clôture` par l'orchestrateur (fichiers : ce `00_etat.md`,
+`mesures/09_*.png` (32), `export_presets.cfg`, `journal/206_2026-12-02_sprint-sol-meteo-splats-CLOS.md`, `journal.md`,
+`docs/rendu/splatting/backlog_splatting.md`). F5 (e) : sections 10-17 ci-dessus, à jouer avec la liste S1-S3 quand le style
+sera homogène partout. **Prochain = `/conception` d'une famille restante : (c) faune + champignons, (d) structures +
+maison, ou (f) icônes.** Décision ×64 à Nico (proposé : hors jeu). Caches hors dépôt à purger par Nico :
+`~/symbiose_08_travail/` (340 Mo).

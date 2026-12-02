@@ -45,7 +45,7 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
     - « les tuiles, les maisons d'auxiliaires, les événements météo, entre autres, ne sont pas encore
       en splats » : c'est le reste du programme, familles (c)-(f). Le style n'est donc pas encore
       homogène PARTOUT, alors que c'était la condition du F5 complet.
-- **Après S1-S3 : proof of concept ×64** (placé au ⑧ de `sprint_sol_meteo_splats`, jamais fait avant) sur une plante entière (chanvre), mesure du coût (sonde
+- **Après S1-S3 : proof of concept ×64** — **FAIT le 2026-12-02** (⑧ de `sprint_sol_meteo_splats`) sur une plante entière (chanvre), mesure du coût (sonde
   d'une feuille au ③ de S1). Un palier ×64 suppose que sol, faune, paillage… soient eux aussi
   cuits par palier (familles c-e).
 - (b) décor de lisière (`visuals/DecorLayer.*`, même kit indexé) — S3, **CLOS côté code le 2026-11-26**.
@@ -58,6 +58,12 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   pavables cuits par palier (tore iso, variantes à bord commun) mêlés au shader par une carte des champs
   et un seuil par hauteur ; objets épars en pièces ; eau au shader ; météo cuite à taille par palier
   (plafond ×8) ; **+ reliquat écorce sous ×4 (⑦) + POC chanvre ×64 (⑧)**.
+  **CLOSE côté code le 2026-12-02** (①→⑨, golden `bce813af…` intact, build 0 avertissement) ; liste F5 (e)
+  dans son `00_etat.md` §« F5 (e) », à jouer avec la liste exhaustive S1-S3 quand les familles (c), (d), (f)
+  seront faites (F5 complet différé). **POC ×64 FAIT** (⑧) : verdict proposé « ×64 hors jeu » (limbes en
+  festons de splats, cuisson catalogue estimée 60-410 h CPU, planches > budget 1 Go) — décision à Nico ;
+  banc `SYMBIOSE_X64=1` gardé, `assets/splats_x64/` exclu de l'export (`export_presets.cfg`).
+  **Prochain = `/conception` d'une famille restante : (c), (d) ou (f).**
 - (f) icônes de gestes et de faune en petits objets splats (D8, F5 de lisibilité d'abord).
 - (g) **écran de chargement** (Nico 2026-11-25 : « devenu moche ») — S3, **CLOS côté code le 2026-11-26** : un **filament de
   mycélium qui s'arborise petit à petit, en splats, et sert de barre de progression** (philo #5
