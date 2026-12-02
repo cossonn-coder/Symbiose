@@ -32,19 +32,23 @@ const mulQ = (Q, v) => [
 ];
 
 // Mandataire. Q = [X, Y, Z] colonnes (images des axes de la recette), T origine, s échelle.
-function place(S, { Q, T, s, resMin = 0, detasser = false }) {
+// `resMax` (faune & champignons ⑦) : PLAFOND du pas — une recette de bête sculpte au pas
+// de sa taille réelle (une coccinelle : 0,2 mm × l'agrandissement du portrait = splats
+// énormes) ; défaut sans plafond (plantes inchangées).
+function place(S, { Q, T, s, resMin = 0, resMax = Infinity, detasser = false }) {
   const P = p => {
     const q = mulQ(Q, detasser ? [p[0], p[1] / OBLIQUE, p[2]] : p);
     return [T[0] + s * q[0], T[1] + s * q[1], T[2] + s * q[2]];
   };
   const r = v => (typeof v === 'function' ? t => s * v(t) : Array.isArray(v) ? v.map(x => s * x) : s * v);
   const opts = o => {
-    if (!o) return { res: resMin };
-    const c = { ...o, res: Math.max(resMin, (o.res || 0.02) * s) };
+    if (!o) return { res: Math.min(resMin, resMax) };
+    const c = { ...o, res: Math.max(resMin, Math.min(resMax, (o.res || 0.02) * s)) };
     if (o.ax) c.ax = o.ax.map(a => mulQ(Q, a));
     for (const k of ['maxRadius', 'width']) if (k in o) c[k] = s * o[k];
     return c;
   };
+  const axes = oo => (oo.ax ? oo : { ...oo, ax: [mulQ(Q, [1, 0, 0]), mulQ(Q, [0, 1, 0]), mulQ(Q, [0, 0, 1])] });
   return {
     ball(c, rad, mat, o) {
       const oo = opts(o);
@@ -54,7 +58,14 @@ function place(S, { Q, T, s, resMin = 0, detasser = false }) {
     },
     tube(pts, r0, r1, mat, o) { return S.tube(pts.map(P), r(r0), r(r1), mat, opts(o)); },
     puff(loops, c, h, mat, o) { return S.puff(loops.map(l => l.map(([x, y]) => [s * x, s * y])), P(c), s * h, mat, opts(o)); },
-    lathe(c, L, prof, mat, o) { return S.lathe(P(c), s * L, r(prof), mat, opts(o)); }
+    lathe(c, L, prof, mat, o) { return S.lathe(P(c), s * L, r(prof), mat, opts(o)); },
+    // Champignons (⑦) : anneau et solide LOCAL (distance signée + échantillons dans le repère
+    // du solide) — mis à l'échelle s, leur repère tourné par Q comme celui d'une boule.
+    torus(c, R, rr, mat, o) { return S.torus(P(c), s * R, s * rr, mat, axes(opts(o))); },
+    solid(c, br, sd, sm, mat, o) {
+      return S.solid(P(c), s * br, (x, y, z) => s * sd(x / s, y / s, z / s),
+        (res, f) => sm(res / s, (x, y, z) => f(s * x, s * y, s * z)), mat, axes(opts(o)));
+    }
   };
 }
 

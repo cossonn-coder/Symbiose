@@ -184,4 +184,6 @@ function principal() {
   }
 }
 
-principal();
+// Faune & champignons ⑦ : l'outil frère (cuire_portraits_fiches.js) reprend la caméra et le cadrage.
+if (require.main === module) principal();
+module.exports = { TAILLE, LACET, TANGAGE, FOV, baseEcran, cadrer };

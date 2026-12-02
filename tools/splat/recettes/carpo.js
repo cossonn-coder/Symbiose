@@ -65,7 +65,7 @@ function style(espece) {
   const m = new RegExp(`\\["${espece}"\\]\\s*=\\s*new\\(FormeCarpo\\.(\\w+),((?:\\s*new\\("\\w+"\\),){4})\\s*(\\d+),\\s*([\\d.]+)f`)
     .exec(VUE('CarpophoreStyles'));
   if (!m) throw new Error(`carpo : « ${espece} » absente de CarpophoreStyles.Table`);
-  return { forme: m[1], couleurs: [...m[2].matchAll(/"(\w+)"/g)].map(x => '#' + x[1]), taille: +m[4] };
+  return { forme: m[1], couleurs: [...m[2].matchAll(/"(\w+)"/g)].map(x => '#' + x[1]), touffe: +m[3], taille: +m[4] };
 }
 
 // Profils de chapeau r(t), t = 0 (dessous) → 1 (sommet), en part du rayon.
@@ -218,3 +218,4 @@ module.exports = (espece, spec) => {
   });
 };
 module.exports.PROFILS = PROFILS;
+module.exports.style = style;   // ⑦ : la touffe des cespiteux, pour composer le portrait

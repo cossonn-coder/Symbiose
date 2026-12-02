@@ -73,6 +73,34 @@ namespace Symbiose
 			return rangee.GetChildCount() > 0 ? rangee : null;
 		}
 
+		// FICHES animal / champignon (faune & champignons en splats ⑦) : UN portrait par
+		// fiche, manifeste frère `portraits_fiches.json` (cuire_portraits_fiches.js), indexé
+		// par la clé de fiche du pont (`coccinelle`, `cepe`) — pas de niveaux.
+		private static GDict _fiches;
+
+		/// <summary>Portrait d'une fiche animal / champignon (sans libellé). null si absent.</summary>
+		public static Control Fiche(string cle)
+		{
+			if (_fiches == null)
+			{
+				string chemin = Dossier + "portraits_fiches.json";
+				_fiches = FileAccess.FileExists(chemin)
+					? Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary()["fiches"].AsGodotDictionary()
+					: new GDict();
+			}
+			if (!_fiches.TryGetValue(cle, out var v)) return null;
+			var tex = GD.Load<Texture2D>(Dossier + v.AsGodotDictionary()["fichier"].AsString());
+			return tex == null ? null : new TextureRect
+			{
+				Texture = tex,
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+				ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+				StretchMode = TextureRect.StretchModeEnum.Keep,
+				CustomMinimumSize = tex.GetSize() * Echelle,
+				SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin,
+			};
+		}
+
 		/// <summary>Portrait mûr d'une offre du magazine (D6). null si absent.</summary>
 		public static Control Magazine(string cle)
 		{

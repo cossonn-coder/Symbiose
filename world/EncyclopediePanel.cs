@@ -150,6 +150,12 @@ namespace Symbiose
 			titre.AddThemeFontSizeOverride("font_size", 22);
 			Contenu.AddChild(titre);
 
+			// Portrait unique d'une fiche animal / champignon (faune & champignons ⑦) ; une
+			// plante n'est pas dans ce manifeste (sa rangée par niveau vient plus bas).
+			// Ici et non dans AfficherFicheMono : la fiche champignon est en 3 niveaux.
+			if (Portraits.Fiche(f["cle"].AsString()) is Control portrait)
+				Contenu.AddChild(portrait);
+
 			// Animal / champignon = fiche MONO-niveau à graphe (champ
 			// `interconnexions`). Les autres = fiche 3-niveaux classique.
 			if (f.ContainsKey("interconnexions"))

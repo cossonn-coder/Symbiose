@@ -46,7 +46,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 | ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | **FAIT 2026-12-02** (non commité) |
 | ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | **FAIT 2026-12-02** (non commité) |
 | ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | **FAIT 2026-12-02** (non commité) |
-| ⑦ | `07_portraits.md` — 36 portraits + fiche mono de l'encyclopédie | à faire |
+| ⑦ | `07_portraits.md` — 36 portraits + fiche mono de l'encyclopédie | **FAIT 2026-12-02** (non commité) |
 | ⑧ | `08_revue_f5.md` — revue ×0,5→×32, liste F5 (c), clôture | à faire |
 Ordre : ① → (②, ③, ④) ; ⑤ après ②③ ; ⑥ après ④ ; ⑦ après ②③④ ; ⑧ en dernier.
 Piège vérifié au code : `PiecesSol.Construire` ne garde que la variante 0 dès ×16 (`PalierUneVariante`) — ici
@@ -236,7 +236,34 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
   ×16-×32 (et grises côté ombre) ; lumière matin/soir peu marquée sur les chapeaux ; ordre de dessin par espèce (deux
   champignons d'espèces différentes qui se chevauchent ne sont pas triés en y) ; à-coup au 1er zoom ×32.
 
+### ⑦ Portraits faune et champignons — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, build 0 avert.)
+- **Fait** : outil frère `tools/splat/cuire_portraits_fiches.js` (129 LDC) : clés lues dans `FAUNE_ENCYCLO` /
+  `FICHES_CHAMPIGNON` (python, lecture seule), recettes de jeu ②③④ posées par le mandataire, même caméra/soleil/
+  cadrage que les plantes (exportés de `cuire_portraits.js`, `principal()` gardé par `require.main`), 240×240 fond
+  transparent ; bête au `repos` (sinon `pose` : butineurs, libellule, moustique, papillon ailes ouvertes ; rapace =
+  repos plané, dos penché vers l'œil), tête vers la droite en trois quarts ; champignon `ouvert`, touffe des
+  cespiteux (nombre lu dans `CarpophoreStyles`, `carpo.js` exporte `style` + champ `touffe`, décalages/tailles de
+  `Dessiner`, phase fixe). `--manifeste` → `assets/portraits/portraits_fiches.json` (fichier FRÈRE : `portraits.json`
+  est réécrit en entier par `cuire_portraits.js`) ; `--planche` → `mesures/07_portraits.png`. Mandataire
+  `portraits/sculpteur.js` : + `torus`/`solid` (champignons) + plafond `resMax` (défaut ∞ : plantes inchangées, pas de
+  recuisson). `Portraits.Fiche(cle)` (90 LDC) ; `EncyclopediePanel` (142 LDC) pose le portrait sous le titre.
+  36 PNG `assets/portraits/{faune,carpo}_<clé>.png` + `.import` (`godot --headless --import`, parasites de `docs/`
+  `sprints/` effacés).
+- **Écarts au kickoff** : (a) **prémisse fausse** : la fiche CHAMPIGNON n'est plus mono-niveau (3 niveaux depuis
+  « sol qui respire ⑤ », `encyclopedie._lire_champignon`, sans `interconnexions`) → elle passe par
+  `AfficherFicheNiveaux` ; portrait posé dans `AfficherFiche` (commun), pas dans `AfficherFicheMono`. (b) Pas de
+  `detasser` : les recettes posent leurs détails sur des points tassés ×0,816 avec des rayons ronds (points de la
+  coccinelle, chapeau sur un pied de révolution) → verticale du jeu gardée. (c) Tons fixes = crans de la rampe
+  TÉMOIN de `controle_faune.js` (la vraie rampe RampesDa est en C#).
+- **Mesures** [VM 16 cœurs, `xargs -P 12`, charge `uptime` 2,8-7,7] : 36 portraits en **38 s murales** [n=1] ;
+  deux cuissons = mêmes octets (`cmp` des 36). Poids **+204 Ko** [`du -cb`, PNG+.import+JSON] + planche 138 Ko.
+- **Banc** : `-P -Z encyclo:<clé>` coccinelle, merle, rapace, rose_des_pres, clitocybe (sosie) → fiche ouverte,
+  portrait affiché, 0 `ERROR` au journal (coccinelle et clitocybe vus à l'œil par l'agent, pas par Nico).
+- **Points F5 (c)** : pleurote (lames grises) et polypore (galet) peu lisibles, comme en jeu ; rapace vu presque de
+  dessus (inclinaison 0,8) ; sol des portraits peu visible sur le fond sombre du panneau ; tons fixes témoins ;
+  sujets petits dans le cadre carré (bêtes allongées) ; points de la coccinelle en relief.
+
 ## REPRISE
-①②③④⑤⑥ FAITS (⑥ non commité au moment de l’écriture). Prochain : ⑦ (portraits), puis ⑧.
+①→⑦ FAITS (⑦ non commité au moment de l’écriture). Prochain : ⑧ (revue ×0,5→×32, liste F5 (c), clôture).
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.

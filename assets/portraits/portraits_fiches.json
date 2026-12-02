@@ -1,0 +1,151 @@
+{
+ "taille_px": 240,
+ "fond": "transparent",
+ "source": "tools/splat/cuire_portraits_fiches.js",
+ "fiches": {
+  "abeille": {
+   "fichier": "faune_abeille.png",
+   "recette": "faune_abeille"
+  },
+  "bourdon": {
+   "fichier": "faune_bourdon.png",
+   "recette": "faune_bourdon"
+  },
+  "campagnol": {
+   "fichier": "faune_campagnol.png",
+   "recette": "faune_campagnol"
+  },
+  "carabe": {
+   "fichier": "faune_carabe.png",
+   "recette": "faune_carabe"
+  },
+  "chrysope": {
+   "fichier": "faune_chrysope.png",
+   "recette": "faune_chrysope"
+  },
+  "cloporte": {
+   "fichier": "faune_cloporte.png",
+   "recette": "faune_cloporte"
+  },
+  "coccinelle": {
+   "fichier": "faune_coccinelle.png",
+   "recette": "faune_coccinelle"
+  },
+  "couleuvre": {
+   "fichier": "faune_couleuvre.png",
+   "recette": "faune_couleuvre"
+  },
+  "doryphore": {
+   "fichier": "faune_doryphore.png",
+   "recette": "faune_doryphore"
+  },
+  "ecureuil": {
+   "fichier": "faune_ecureuil.png",
+   "recette": "faune_ecureuil"
+  },
+  "geai": {
+   "fichier": "faune_geai.png",
+   "recette": "faune_geai"
+  },
+  "herisson": {
+   "fichier": "faune_herisson.png",
+   "recette": "faune_herisson"
+  },
+  "libellule": {
+   "fichier": "faune_libellule.png",
+   "recette": "faune_libellule"
+  },
+  "limace": {
+   "fichier": "faune_limace.png",
+   "recette": "faune_limace"
+  },
+  "lombric": {
+   "fichier": "faune_lombric.png",
+   "recette": "faune_lombric"
+  },
+  "merle": {
+   "fichier": "faune_merle.png",
+   "recette": "faune_merle"
+  },
+  "moustique": {
+   "fichier": "faune_moustique.png",
+   "recette": "faune_moustique"
+  },
+  "mulot": {
+   "fichier": "faune_mulot.png",
+   "recette": "faune_mulot"
+  },
+  "osmie": {
+   "fichier": "faune_osmie.png",
+   "recette": "faune_osmie"
+  },
+  "papillon": {
+   "fichier": "faune_papillon.png",
+   "recette": "faune_papillon"
+  },
+  "puceron": {
+   "fichier": "faune_puceron.png",
+   "recette": "faune_puceron"
+  },
+  "rapace": {
+   "fichier": "faune_rapace.png",
+   "recette": "faune_rapace"
+  },
+  "syrphe": {
+   "fichier": "faune_syrphe.png",
+   "recette": "faune_syrphe"
+  },
+  "amanite_phalloide": {
+   "fichier": "carpo_amanite_phalloide.png",
+   "recette": "carpo_amanite_phalloide"
+  },
+  "amanite_tue_mouches": {
+   "fichier": "carpo_amanite_tue_mouches.png",
+   "recette": "carpo_amanite_tue_mouches"
+  },
+  "armillaire": {
+   "fichier": "carpo_armillaire.png",
+   "recette": "carpo_armillaire"
+  },
+  "cepe": {
+   "fichier": "carpo_cepe.png",
+   "recette": "carpo_cepe"
+  },
+  "clitocybe": {
+   "fichier": "carpo_clitocybe.png",
+   "recette": "carpo_clitocybe"
+  },
+  "collybie": {
+   "fichier": "carpo_collybie.png",
+   "recette": "carpo_collybie"
+  },
+  "coprin": {
+   "fichier": "carpo_coprin.png",
+   "recette": "carpo_coprin"
+  },
+  "hypholome": {
+   "fichier": "carpo_hypholome.png",
+   "recette": "carpo_hypholome"
+  },
+  "morille": {
+   "fichier": "carpo_morille.png",
+   "recette": "carpo_morille"
+  },
+  "pleurote": {
+   "fichier": "carpo_pleurote.png",
+   "recette": "carpo_pleurote"
+  },
+  "polypore_bouleau": {
+   "fichier": "carpo_polypore_bouleau.png",
+   "recette": "carpo_polypore_bouleau"
+  },
+  "psilocybe": {
+   "fichier": "carpo_psilocybe.png",
+   "recette": "carpo_psilocybe"
+  },
+  "rose_des_pres": {
+   "fichier": "carpo_rose_des_pres.png",
+   "recette": "carpo_rose_des_pres"
+  }
+ }
+}
