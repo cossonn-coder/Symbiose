@@ -50,6 +50,7 @@ namespace Symbiose
 			public uint Phase;            // hash de la clé → taille/inclinaison propres
 			public float BornAt;
 			public float DyingAt = -1f;   // < 0 : vivant
+			public bool Ouvert;           // ⑥ : pousse sautée (chargement, re-naissance)
 		}
 
 		// Clé stable (tile|r|c|x|y) → chapeau (cf. MacroLife : le serveur arrondit
@@ -101,7 +102,8 @@ namespace Symbiose
 			return true;
 		}
 
-		private static float NowSec() => Time.GetTicksMsec() / 1000f;
+		// ⑥ : horloge GELÉE par le banc VM (BancPhase) pour capturer un stade précis.
+		private float NowSec() => _bancHorloge >= 0f ? _bancHorloge : Time.GetTicksMsec() / 1000f;
 
 		// Hash djb2-xor (déterministe inter-sessions — jamais GetHashCode pour du
 		// visuel stable, leçon t6·A).
@@ -152,9 +154,10 @@ namespace Symbiose
 						if (known.DyingAt >= 0f)   // re-pousse pendant son fondu de mort
 						{
 							float alpha = Mathf.Clamp(
-								1f - (now - known.DyingAt) / FadeOutSec, 0f, 1f);
+								1f - (now - known.DyingAt - DelaiSortie) / FadeOutSec, 0f, 1f);
 							known.BornAt = now - FadeInSec * alpha;
 							known.DyingAt = -1f;
+							known.Ouvert = true;   // ⑥ : revient « ouvert », sans re-pousser
 						}
 						continue;
 					}
@@ -169,6 +172,7 @@ namespace Symbiose
 						Style = CarpophoreStyles.De(espece),
 						Phase = HashKey(key),
 						BornAt = fade ? now : now - FadeInSec,
+						Ouvert = !fade,   // ⑥ : monde chargé → directement « ouvert »
 					};
 				}
 			}
@@ -188,13 +192,16 @@ namespace Symbiose
 			if (!Visible || _entries.Count == 0) return;
 			// On ne redessine QUE quand le fondu d'un chapeau est en cours OU que le
 			// LOD bascule — sinon les sprites sont immobiles (sessiles), aucun coût.
-			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
+			// ⑥ : + mode (pièces / ancien), palier, rotation, cadre (MajVue, .Splats.cs).
+			bool vue = MajVue();
+			bool zoomOk = WorldView.CurrentZoom >= SeuilZoom;
 			if (zoomOk != _lastZoomOk) { _lastZoomOk = zoomOk; QueueRedraw(); return; }
 			if (!zoomOk) return;
+			if (vue) { QueueRedraw(); return; }
 			float now = NowSec();
 			foreach (var e in _entries.Values)
 			{
-				bool fadingIn = now - e.BornAt < FadeInSec;
+				bool fadingIn = now - e.BornAt < FadeInSec || EnPousse(e, now);
 				bool fadingOut = e.DyingAt >= 0f;
 				if (fadingIn || fadingOut) { QueueRedraw(); return; }
 			}
@@ -207,16 +214,18 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			_lot.Vider();
+			_lots.Vider();
 			Peindre();
 			_lot.Dessiner(this);
+			_lots.Dessiner(this);   // ⑥ : un envoi par espèce à pièces présente
 		}
 
 		private void Peindre()
 		{
 			if (_entries.Count == 0) return;
-			if (WorldView.CurrentZoom < MinZoom) return;   // LOD : trop loin
-			Rect2 vis = (GetCanvasTransform().AffineInverse()
-						 * GetViewportRect()).Grow(40f);
+			if (WorldView.CurrentZoom < SeuilZoom) return;   // LOD : trop loin
+			// ⑥ : cadre COMMUN (MargeVue) — un pan qui le ré-ancre redessine (MajVue).
+			Rect2 vis = MargeVue.CadreCouche(40f);
 			float now = NowSec();
 			List<string> gone = null;
 			foreach (var kv in _entries)
@@ -225,13 +234,15 @@ namespace Symbiose
 				float alpha = Mathf.Clamp((now - e.BornAt) / FadeInSec, 0f, 1f);
 				if (e.DyingAt >= 0f)
 				{
-					float fade = 1f - (now - e.DyingAt) / FadeOutSec;
+					// ⑥ : en pièces, la putréfaction (DelaiSortie) précède le fondu.
+					float fade = 1f - (now - e.DyingAt - DelaiSortie) / FadeOutSec;
 					if (fade <= 0f) { (gone ??= new List<string>()).Add(kv.Key); continue; }
 					alpha = Mathf.Min(alpha, fade);
 				}
 				Vector2 scr = WorldView.WorldToScreen(e.Wx, e.Wy);
 				if (!vis.HasPoint(scr)) continue;
-				DrawChampignon(scr, e.Densite, e.Phase, alpha, e.Style);
+				if (_splats) PoserSplat(e, scr, alpha, now);   // ⑥ : pièces cuites
+				else DrawChampignon(scr, e.Densite, e.Phase, alpha, e.Style);
 			}
 			if (gone != null)
 				foreach (string k in gone) _entries.Remove(k);
@@ -245,11 +256,18 @@ namespace Symbiose
 		private void DrawChampignon(Vector2 baseScr, float densite, uint phase,
 									float alpha, StyleCarpo style)
 		{
+			Gabarit(densite, phase, out float h, out float cap);
+			CarpophoreStyles.Dessiner(_lot, style, baseScr, h, cap, phase, alpha);
+		}
+
+		// ⑥ : gabarit partagé avec les pièces (classe de taille). Ces deux formules sont
+		// LUES par tools/splat/recettes/carpo.js (regex) : ne pas en changer l'écriture.
+		private static void Gabarit(float densite, uint phase, out float h, out float cap)
+		{
 			float d = Mathf.Clamp(densite, 0f, 1f);
 			float varia = 0.8f + 0.4f * ((phase & 0xff) / 255f);
-			float h = (5f + 7f * d) * varia * WorldView.PxPerCmZ;   // hauteur pied
-			float cap = (2.5f + 4f * d) * varia;                    // rayon chapeau px
-			CarpophoreStyles.Dessiner(_lot, style, baseScr, h, cap, phase, alpha);
+			h = (5f + 7f * d) * varia * WorldView.PxPerCmZ;   // hauteur pied
+			cap = (2.5f + 4f * d) * varia;                    // rayon chapeau px
 		}
 	}
 }

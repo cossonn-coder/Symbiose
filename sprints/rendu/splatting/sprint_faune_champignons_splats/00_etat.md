@@ -45,7 +45,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 | ③ | `03_vertebres.md` — 7 espèces | **FAIT 2026-12-02** (non commité) |
 | ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | **FAIT 2026-12-02** (non commité) |
 | ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | **FAIT 2026-12-02** (non commité) |
-| ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | à faire |
+| ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | **FAIT 2026-12-02** (non commité) |
 | ⑦ | `07_portraits.md` — 36 portraits + fiche mono de l'encyclopédie | à faire |
 | ⑧ | `08_revue_f5.md` — revue ×0,5→×32, liste F5 (c), clôture | à faire |
 Ordre : ① → (②, ③, ④) ; ⑤ après ②③ ; ⑥ après ④ ; ⑦ après ②③④ ; ⑧ en dernier.
@@ -206,7 +206,37 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
   battement 7 Hz ; un petit recul au geste est-il regretté ? ; cap des butineurs au hash (pas dans le sens du vol) ;
   à-coup au 1er zoom ×32 (construction des atlas).
 
+### ⑥ Vue champignons — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, build 0 avert.)
+- **Fait** : partial `visuals/CarpophoreLayer.Splats.cs` (128 LDC) : mode pièces (matériau `PiecesSol`, un lot par
+  espèce via `LotsFaune`), palette par (espèce × couche × putride) lue dans `teintes[couche] = [champ StyleCarpo, ton]`,
+  **pousse** bouton → mi → ouvert en 1,5 s (0,75 s par stade, fondu d'entrée 0,6 s gardé), **putréfaction** = pose
+  `putride` + couleur assombrie de 40 % pendant 1,5 s puis le fondu de sortie 0,9 s d'avant ; chargement (`fade` faux)
+  et re-naissance pendant la mort → `ouvert` direct (champ `Ouvert`) ; classe la plus proche du gabarit
+  (cap × Taille × k touffe / 0,39) ; touffes décalées comme l'ancien dessin ; consoles : lacet au hash parmi 4, angle
+  monde. Retouches : `CarpophoreLayer.cs` (192 LDC : `Gabarit` extrait — formules LUES par `carpo.js`, texte gardé,
+  regex vérifiée ; `DelaiSortie` ; redessin sur mode/palier/rotation/cadre), `CarpophoreStyles.Especes` (1 ligne),
+  `LotsFaune.Lot` rendu `internal` (1 mot), banc `WorldView.BancVivant.cs` : `planche[,Z[,seq]]` (palier + 5 stades à
+  horloge gelée, `CarpophoreLayer.BancPhase`, envois au journal). Repli Maj+F11 / manifeste absent = ancien dessin.
+- **Écarts au kickoff / décisions** : (a) **seuil abaissé à ×2 en pièces** (×4 gardé pour l'ancien dessin) : chapeau
+  ouvert ≥ 4 px de large à ×2 partout (psilocybe k0,71 = 5×4, manifeste) et lisible à la capture ×2 ; l'observation
+  (survol, `manger`) reste à ×4 (`MacroObserveMinZoom`, non touché). (b) L'« ombre » du style n'est PAS inutile :
+  le ④ l'a cuite comme couche (`centre`, `creux`, `meches` : champ 1) → lue telle quelle. (c) Culling passé au cadre
+  commun `MargeVue.CadreCouche(40)` (les deux modes) : l'ancien rectangle n'était recalculé qu'au redessin, et la
+  couche ne se redessinait ni au pan ni à la rotation (latent avant ⑥). (d) Une entrée sans espèce (pont pré-0.5.52)
+  ou sans atlas : ancien dessin en aplats encodés dans un lot ouvert. (e) `texels` non passé (×64 hors jeu : pièces ×32
+  agrandies, jamais réduites).
+- **Banc** [VM, charge `uptime` 2,5 → 29,7 (captures en parallèle)] : planche avant (`SYMBIOSE_SPLATS=0`, ×4) / après
+  ×2, ×4, ×8, ×16, ×32 × 5 stades ; rotation `--capture-orient=1` (×8) ; soleil `--capture-heure=-70` / `70` (×8 : le
+  côté éclairé du chapeau change, discrètement). Captures en scratch (non versionnées). Construction des atlas :
+  polypore ×32 = 413 ms, cèpe ×32 = 279 ms au 1er zoom [n=1, VM chargée].
+- **Draw calls** : avant 1 envoi (un lot pour tous les chapeaux) ; après **1 par espèce présente à l'écran** (planche
+  ×4 : 13 envois [compteur `EnvoisPieces`, n=1]) — à mesurer en jeu au ⑧ (automne, réseau dense).
+- **Points F5 (c)** : seuil ×2 (vu sans pouvoir survoler avant ×4) ; bouton à demi transparent (fondu 0,6 s ⊂ bouton
+  0,75 s) ; durées pousse/putride 1,5 s ; assombrissement 40 % ; verrues du tue-mouches qui débordent du bord à
+  ×16-×32 (et grises côté ombre) ; lumière matin/soir peu marquée sur les chapeaux ; ordre de dessin par espèce (deux
+  champignons d'espèces différentes qui se chevauchent ne sont pas triés en y) ; à-coup au 1er zoom ×32.
+
 ## REPRISE
-①②③④⑤ FAITS (⑤ non commité au moment de l’écriture). Prochain : ⑥ (après ④), puis ⑦, ⑧.
+①②③④⑤⑥ FAITS (⑥ non commité au moment de l’écriture). Prochain : ⑦ (portraits), puis ⑧.
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.

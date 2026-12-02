@@ -104,7 +104,8 @@ namespace Symbiose
 		}
 
 		// Le lot de ce jeu pour ce remplissage (encodeur d'aplats posé : points de couleur).
-		private LotTriangles Lot(PiecesSol.Jeu jeu)
+		// ⑥ : aussi pour CarpophoreLayer (un lot par espèce de champignon).
+		internal LotTriangles Lot(PiecesSol.Jeu jeu)
 		{
 			if (_index.TryGetValue(jeu, out int i)) return _reserve[i];
 			i = _ordre.Count;

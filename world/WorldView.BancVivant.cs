@@ -8,8 +8,11 @@
 //   --capture-vivant=bete                 la bête (MacroLife, sinon butineur) la
 //                                         plus proche de --capture-centre
 //   --capture-vivant=carpophore[,b|r|h]   le carpophore le plus proche (de ce rôle)
-//   --capture-vivant=planche              les 13 espèces de champignons côte à côte
-//                                         (sol qui respire ⑧ : portraits par espèce)
+//   --capture-vivant=planche[,Z[,seq]]    les 13 espèces de champignons côte à côte
+//                                         (sol qui respire ⑧ : portraits par espèce) ;
+//                                         Z = palier (défaut 4) ; seq (FAUNE &
+//                                         CHAMPIGNONS ⑥) = 5 PNG <png>_<stade>.png,
+//                                         horloge gelée : bouton, mi, ouvert, putride, fondu
 //   --capture-vivant-png=<chemin>         PNG 640×400 autour de la souris
 // Se combine avec --capture-palier3=1 (bête nommée) et --capture-technique=1.
 //
@@ -44,7 +47,9 @@ namespace Symbiose
 				if (a[0] == "planche") p = PlancheCarpophores();
 				if (p == null) { GD.Print($"[Vivant] aucun « {CaptureVivant} »."); GetTree().Quit(); return; }
 				Vector2 canvas = WorldToScreen(p.Value.Pos.X, p.Value.Pos.Y);
-				PoserCamera(System.Array.IndexOf(ZoomSteps, 4f), canvas);
+				float z = a[0] == "planche" && a.Length > 1 ? ParseFloat(a[1]) : 4f;
+				PoserCamera(System.Array.IndexOf(ZoomSteps, float.IsNaN(z) ? 4f : z), canvas);
+				if (a[0] == "planche" && a.Length > 2 && a[2] == "seq") { SequenceCarpo(canvas, 0); return; }
 				GetTree().CreateTimer(2.0).Timeout += () =>
 				{
 					Vector2 px = WorldToWindow(canvas);
@@ -90,6 +95,28 @@ namespace Symbiose
 			Vector2 o = _origins[tuile];
 			return new MacroPick("planche", 1, -1f, null, 0f,
 								 o + new Vector2(3.5f * PlotCm, 3f * PlotCm));
+		}
+
+		// ⑥ : pousse et putréfaction de la planche, un stade gelé par capture (écran entier).
+		private static readonly string[] StadesBanc = { "bouton", "mi", "ouvert", "putride", "fondu" };
+
+		private void SequenceCarpo(Vector2 canvas, int i)
+		{
+			if (i == StadesBanc.Length) { GetTree().Quit(); return; }
+			GetTree().CreateTimer(i == 0 ? 2.0 : 0.5).Timeout += () =>
+			{
+				_carpophoreLayer.BancPhase(StadesBanc[i]);
+				GetTree().CreateTimer(0.5).Timeout += () =>
+				{
+					string png = CaptureVivantPng.Replace(".png", "_" + StadesBanc[i] + ".png");
+					var img = GetViewport().GetTexture().GetImage();
+					Vector2 px = WorldToWindow(canvas);
+					img.GetRegion(new Rect2I((int)px.X - 480, (int)px.Y - 270, 960, 540)
+						.Intersection(new Rect2I(Vector2I.Zero, img.GetSize()))).SavePng(png);
+					GD.Print($"[Vivant] planche {StadesBanc[i]} → {png} · {_carpophoreLayer.EnvoisPieces} envois de pièces");
+					SequenceCarpo(canvas, i + 1);
+				};
+			};
 		}
 
 		private MacroPick? CarpophoreSynthetique(string role)

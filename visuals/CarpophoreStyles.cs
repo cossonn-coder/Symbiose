@@ -60,6 +60,9 @@ namespace Symbiose
 			["polypore_bouleau"] = new(FormeCarpo.Console, new("eae0c8"), new("b89c70"), new("eae0c8"), new("c8a878"), 1, 1.4f),
 		};
 
+		/// <summary>Les espèces de la table (⑥ : manifestes des pièces vérifiés une fois).</summary>
+		public static IEnumerable<string> Especes => Table.Keys;
+
 		public static StyleCarpo De(string espece)
 			=> espece != null && Table.TryGetValue(espece, out var s) ? s : Defaut;
 
