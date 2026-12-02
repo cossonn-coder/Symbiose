@@ -47,7 +47,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 | ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | **FAIT 2026-12-02** (non commité) |
 | ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | **FAIT 2026-12-02** (non commité) |
 | ⑦ | `07_portraits.md` — 36 portraits + fiche mono de l'encyclopédie | **FAIT 2026-12-02** (non commité) |
-| ⑧ | `08_revue_f5.md` — revue ×0,5→×32, liste F5 (c), clôture | à faire |
+| ⑧ | `08_revue_f5.md` — revue ×0,5→×32, liste F5 (c), clôture | **FAIT 2026-12-02** (non commité) — sprint CLOS côté code |
 Ordre : ① → (②, ③, ④) ; ⑤ après ②③ ; ⑥ après ④ ; ⑦ après ②③④ ; ⑧ en dernier.
 Piège vérifié au code : `PiecesSol.Construire` ne garde que la variante 0 dès ×16 (`PalierUneVariante`) — ici
 les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais retirer une pose).
@@ -263,7 +263,113 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
   dessus (inclinaison 0,8) ; sol des portraits peu visible sur le fond sombre du panneau ; tons fixes témoins ;
   sujets petits dans le cadre carré (bêtes allongées) ; points de la coccinelle en relief.
 
+### ⑧ Revue des paliers, liste F5 (c), clôture — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, build 0 avert.)
+- **Fait** : revue capturée monde `full` (été an 1 ×1/×4, mare NE ×4/×8, automne an 1 ×0,5→×32 sous pluie, automne an 2
+  ×4 avec champignons), planche `-K` avant/après, geste `arroser` près d'une bête ; mesures draw calls / mémoire / poids ;
+  liste F5 (c) ci-dessous ; clôture (`journal/208_…`, `journal.md`, `backlog_splatting.md`, D144 complétée). **Un seul
+  changement de code** : `BudgetCuisson.Ligne()` affiche la part `pièces` (`PiecesSol.Octets` : objets au sol + faune +
+  champignons) — elle était déjà comptée dans le budget, mais invisible au rapport C / F4. Aucune recette recuite.
+- **Écarts au kickoff** :
+  - **Saisons** : `capture_vm.sh` monte `smoke` par défaut (tuiles vides au point 1650,950 → captures blanches au 1er
+    essai) : toujours passer `-b full`. Monde `full` ouvert en s10 → `-w 7` = été an 1 (s17), `-w 20` = automne an 1 (s30),
+    `-w 72` = automne an 2 (s82).
+  - **Champignons en jeu** : AUCUN carpophore dans le monde `full` à l'automne an 1 (s30, même sous pluie) [n=1 capture] —
+    mycélium lent (cf. D110 (h)) ; à l'automne an 2 (s82) : 4 espèces (coprin, pleurote, hypholome, armillaire). La
+    pousse / putréfaction en jeu n'a pas été vue à l'œil : la planche du ⑥ (5 stades à horloge gelée) fait foi.
+  - **Non jugés à l'œil** (comme au ⑤) : rotation D35 (`-r 1` ×8 à 1650,950 cadre le toit de la maison), bêtes à ×16/×32
+    (aucune cadrée), nuée de moustiques (non vue à la mare ×4/×8, été an 1), alerte (le geste a été joué, l'image finale
+    est déjà revenue au repos ; l'alerte est vue au ⑤).
+  - **Planche `-K` en pièces** : à ×16 les grandes bêtes débordent sur les rangées voisines (hauteur de rangée bornée à
+    90 px, pensée pour les icônes) et les dernières rangées (papillon…) sortent de l'écran 1080 → banc seulement, pas
+    corrigé (lecture : poses ×8 à droite restent lisibles) ; point F5 / banc.
+- **Captures gardées** `mesures/08_*.png` (9) [VM llvmpipe, n=1 capture par cas] : `ete_x4_avant/apres`, `ete_x1_apres`,
+  `mare_x4/x8`, `aut_x32_apres`, `aut2_x4_apres`, `faune_K_avant/apres`. Lecture [jugée par l'agent, pas par Nico] :
+  - ×1 : merles = petits oiseaux sombres à bec clair (vs cigares) ✓ ; ~10 merles sur deux tuiles (densité = D119).
+  - ×4 : merle, geai, couleuvre ondulante, bourdon, abeille ailée, écureuil dressé, hérisson se lisent ; **le rapace posé
+    au sol = grande croix beige de ~66 cm d'envergure**, la chose la plus étrange de l'image ; **les butineurs paraissent
+    énormes** (abeille ≈ moitié d'un merle) : leur longueur est celle de `ForagerLayer.Guilds` (taille « vue » exagérée
+    héritée des icônes), pas leur taille réelle.
+  - Mare ×8 : merle posé sur l'eau (position moteur, pas la vue) ; libellule petite, info-bulle lue.
+  - Automne an 2 ×4 : un champignon pâle en « M » au bord d'un plot (lecture du stade difficile à ×4).
+  - ×32 sous pluie : pluie et sol cuits ✓, aucune bête cadrée.
+- **Mesures** [VM llvmpipe 16 cœurs, charge `uptime` 4,2-6,6, `perf_vm.sh` monde `full` point 1650,950, n=8 relevés de 1 s
+  après 6 ignorés, n=1 run par cas ; « masqué » = couches `MacroLife,ForagerLayer,Carpophores` cachées] :
+
+  | cas | draw calls avec · masqué | Δ faune+champignons | ms/image avec · masqué |
+  |---|---|---|---|
+  | été an 1, ×4 | 71 · 56 | **+15** | 123 · 119 |
+  | été an 1, ×8 | 69 · 52 | **+17** | 118 · 111 |
+  | automne an 1, ×4 (aucun champignon) | 79 · 65 | **+14** | 101 · 100 |
+
+  Lecture : +1 envoi par espèce POSÉE dans le cadre de culling (`MargeVue.CadreCouche`, marge comprise — lu au code :
+  `LotsFaune.Lot` n'ouvre un lot qu'à la 1ʳᵉ bête posée) ; l'ancien dessin coûtait ~1 envoi par couche. Champignons : +1 par
+  espèce présente (⑥) → +4 à l'automne an 2. **Total sous la référence PC de 143 draw calls** [cadrage différent de la
+  référence] ; ms ≈ inchangées (+1 à +7 ms, dans le bruit VM).
+- **Mémoire des atlas vivants** (somme des atlas `[PiecesSol] faune_*`, RGBA8, monde `full`, un palier par run) [n=1] :
+  ×0,5 ≈ 0 Mo · ×1 0,2 · ×2 0,6 · ×4 3,7 · ×8 10,2 · ×16 34,1 · ×32 25,1 Mo (8 espèces présentes à ×32 vs 14 à ×16 →
+  dépend des bêtes du monde ; toutes les espèces à ×32 estimées ~60-80 Mo [extrapolé, non mesuré]). Construction : 5-315 ms
+  au total par palier, ≤ 64 ms par espèce [VM chargée]. Champignons ×4 : 4 atlas < 0,3 Mo. Le tout est dans le budget de
+  précuisson 1 Go (`PiecesSol.Octets`), désormais lisible au rapport C (`pièces N`).
+- **Poids** [`du`] : `assets/splats/` **94 Mo** (2 959 fichiers ; alerte 200 Mo) dont faune + champignons 8,9 Mo
+  (666 fichiers PNG+JSON+.import) ; `assets/portraits/` 1,5 Mo (dont +204 Ko au ⑦) ; captures `mesures/` du sprint.
+- **Points F5** : voir la liste (c) ci-dessous.
+
+## F5 (c) — à jouer AVEC S1-S3 (`sprint_lisiere_chargement/00_etat.md` §« F5 EXHAUSTIF ») et (e) (`sprint_sol_meteo_splats/00_etat.md` §« F5 (e) »)
+F5 complet **différé** jusqu'à ce que les familles (d) et (f) soient faites (style splat homogène partout). Outils :
+**Maj+F11** avant/après (pièces ↔ icônes et anciens chapeaux) · **PgUp/PgDn** rotation · **C** rapport (part `pièces`) ·
+**F4** perf. Bancs : `full` (été an 1 pour les bêtes, automne **an 2** pour les champignons — an 1 n'en a aucun),
+`tools/capture_vm.sh -K` (planche faune), `capture_vivant.sh planche,Z,seq` (planche champignons), encyclopédie.
+Chiffres VM non transposables au PC.
+
+### 18. Taille des bêtes (①②③⑤)
+- [ ] Les bêtes en pièces sont jusqu'à √2 plus grandes que les icônes d'avant (vraie projection iso + ~1 px de grain par
+      bord) : gênant, ou plus juste ? (coccinelle ×16 : ~7-9 px au lieu de 4).
+- [ ] **Butineurs énormes** : une abeille fait près de la moitié d'un merle à ×4 (taille « vue » de `ForagerLayer`,
+      héritée des icônes) — garder la lisibilité ou revenir vers la taille réelle ?
+- [ ] **Rapace posé au sol** : grande croix beige de 66 cm d'envergure, sans altitude — étrange ? Faut-il qu'il plane
+      au-dessus du jardin (hauteur de vol = vue) ?
+- [ ] Puceron : un point de couleur (choix du ⑤) ou ses pièces ×16-×32 ?
+- [ ] Libellule à ×1-×4 : pièce du palier au-dessus (plancher de taille) — cohérente avec ses voisines ?
+
+### 19. Bêtes au sol et poses (②③⑤)
+- [ ] À ×1-×2, chaque vertébré doit se reconnaître (merle, geai, hérisson, écureuil, mulot, campagnol, couleuvre) —
+      jamais vus à l'œil sous ×4 sauf le merle.
+- [ ] Repos ↔ alerte au geste (arroser près d'une bête) : la pose change sur place ; le petit recul d'avant manque-t-il ?
+- [ ] Poses peu distinctes à ×4-×8 : doryphore, carabe, puceron, moustique posé — acceptable ?
+- [ ] Couleurs à ton fixe (membranes de la coccinelle ton 4, stries du carabe, nervures de la chrysope) : justes au soleil ?
+- [ ] Ailes du merle et du rapace trop claires au soleil ? panache de l'écureuil « boudin » ? oreilles du mulot ?
+- [ ] Bête sous le feuillage : elle doit passer dessous / derrière comme avant (ordre de couche inchangé).
+- [ ] Rotation D35 à ×4-×8 : les bêtes gardent leur cap monde (jamais jugé à l'œil sur la VM).
+
+### 20. Butineurs, vol, mare (②⑤)
+- [ ] Battement d'ailes 7 Hz (vol_a/vol_b) : vivant ou agaçant ? posé sur la corolle : ailes repliées lisibles ?
+- [ ] Cap des butineurs au hash, pas dans le sens du vol : choquant ?
+- [ ] Pollen porté visible sur l'abeille / le bourdon chargés.
+- [ ] Mare : libellule et nuée de moustiques (points dansants) — la nuée n'a pas été vue sur la VM, à chercher en été.
+
+### 21. Champignons (④⑥) — automne an 2 ou plus
+- [ ] Les champignons apparaissent dès ×2 (avant : ×4) mais ne se survolent qu'à ×4 : gênant ?
+- [ ] Pousse bouton → mi → ouvert (1,5 s) et putréfaction (assombri 40 %, 1,5 s) puis fondu : durées et lecture.
+- [ ] Bouton à demi transparent (fondu 0,6 s pendant le bouton 0,75 s) : visible ?
+- [ ] Pleurote (coquille grise) et polypore (galet) peu lisibles ; anneau/volve des amanites discrets ; bandeau rosé vs
+      creux du clitocybe ; chapeaux penchés « en arrière » 10-15°.
+- [ ] Tue-mouches : verrues qui débordent du bord à ×16-×32, grises côté ombre, quelques-unes flottantes en putride.
+- [ ] Les chapeaux suivent maintenant le soleil (palette indexée) : la lumière matin/soir se voit-elle ?
+- [ ] Deux champignons d'espèces différentes qui se chevauchent ne sont pas triés en profondeur : visible ?
+
+### 22. Portraits d'encyclopédie (⑦)
+- [ ] Ouvrir 5-6 fiches (coccinelle, merle, rapace, rosé des prés, clitocybe, pleurote) : portrait juste et reconnaissable ?
+- [ ] Rapace vu presque de dessus ; sujets allongés petits dans le cadre carré ; sol du portrait peu visible sur le fond sombre.
+
+### 23. Paliers, perf, mémoire (⑤⑥⑧ — rapport C sur le PC)
+- [ ] Au 1er passage à ×16 / ×32, l'à-coup de construction des atlas de faune (≤ ~0,4 s par espèce [VM]) est-il sensible ?
+- [ ] Rapport C au PC, été an 1, ×4 et ×32 : draw calls (référence ≤ 143 ; ici +14 à +17 envois pour la faune [VM]) et
+      ligne « précuisson X/1024 Mo » avec sa part `pièces` ; refaire ×4 après Maj+F11.
+- [ ] Maj+F11 : bascule immédiate pièces ↔ icônes / anciens chapeaux, sans trou.
+
 ## REPRISE
-①→⑦ FAITS (⑦ non commité au moment de l’écriture). Prochain : ⑧ (revue ×0,5→×32, liste F5 (c), clôture).
-Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
-`/sprint-auto sprint_faune_champignons_splats`.
+**Famille (c) CLOSE côté code le 2026-12-02** (①→⑧, golden `bce813af…` intact, build 0 avertissement). ⑧ non commité :
+commit `feat(faune⑧) : revue, liste F5 (c), clôture` par l'orchestrateur (fichiers : ce `00_etat.md`, `mesures/08_*.png`
+(9), `visuals/BudgetCuisson.cs`, `journal/208_2026-12-02_sprint-faune-champignons-splats-CLOS.md`, `journal.md`,
+`docs/rendu/splatting/backlog_splatting.md`, `DETTE.md` (D144)). F5 (c) : sections 18-23 ci-dessus, à jouer avec S1-S3 et
+(e) quand (d) et (f) seront faites. **Prochain = `/conception` de (d) structures + maison ou (f) icônes.**
