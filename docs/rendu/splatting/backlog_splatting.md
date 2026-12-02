@@ -49,7 +49,11 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   d'une feuille au ③ de S1). Un palier ×64 suppose que sol, faune, paillage… soient eux aussi
   cuits par palier (familles c-e).
 - (b) décor de lisière (`visuals/DecorLayer.*`, même kit indexé) — S3, **CLOS côté code le 2026-11-26**.
-- (c) faune + champignons (`FauneSilhouettes`, `MacroLife`, `Carpophore*`) — à concevoir.
+- (c) faune + champignons (`FauneSilhouettes`, `MacroLife`, `Carpophore*`) — **CONÇUE le 2026-12-02**
+  (`conception_faune_champignons_splats.md`) → `sprints/rendu/splatting/sprint_faune_champignons_splats/` (8 tronçons,
+  golden intact) : une recette sculptée par espèce (23 bêtes + 13 champignons), poses = signaux (repos, alerte,
+  vol A/B + posé, champignons bouton → mi → ouvert → putréfaction), champignons passés en palette indexée,
+  **+ 36 portraits d'encyclopédie** (fiches animal/champignon). Prêt pour `/sprint-auto`.
 - (d) structures + maison (`CompostStructure`, `ContainerStructure`, `SupportRenderer`,
   `HabitatAuxiliaire`, `HouseNode`) — à concevoir.
 - (e) sol, litière, eau, neige, météo (`world/Sol*`, `*Litter*`, `Mulch*`, `Puddle*`,
@@ -63,7 +67,7 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   seront faites (F5 complet différé). **POC ×64 FAIT** (⑧) : verdict proposé « ×64 hors jeu » (limbes en
   festons de splats, cuisson catalogue estimée 60-410 h CPU, planches > budget 1 Go) — décision à Nico ;
   banc `SYMBIOSE_X64=1` gardé, `assets/splats_x64/` exclu de l'export (`export_presets.cfg`).
-  **Prochain = `/conception` d'une famille restante : (c), (d) ou (f).**
+  **Prochain = `/sprint-auto sprint_faune_champignons_splats` (c), puis `/conception` de (d) ou (f).**
 - (f) icônes de gestes et de faune en petits objets splats (D8, F5 de lisibilité d'abord).
 - (g) **écran de chargement** (Nico 2026-11-25 : « devenu moche ») — S3, **CLOS côté code le 2026-11-26** : un **filament de
   mycélium qui s'arborise petit à petit, en splats, et sert de barre de progression** (philo #5
