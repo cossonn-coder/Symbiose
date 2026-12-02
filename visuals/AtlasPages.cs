@@ -110,6 +110,21 @@ namespace Symbiose
 		public static int Pages => _pages.Count;
 		public static int Vidanges { get; private set; }   // compteur (log de cuisson)
 
+		/// <summary>
+		/// Oublie toutes les pages quand leur hôte quitte l'arbre (retour à l'accueil par
+		/// Échap = ReloadCurrentScene). 📖 Les listes sont STATIQUES, donc elles survivent
+		/// au rechargement de la scène, alors que leurs SubViewport (enfants de l'hôte)
+		/// sont détruits avec elle. Sans cet oubli, la réserve resservait une page morte
+		/// → ObjectDisposedException sur la Gomme (crash F5 Nico, 2026-12-02, monde full ×32).
+		/// </summary>
+		public static void Oublier()
+		{
+			_pages.Clear();
+			_reserve.Clear();
+			TotalBytes = 0;
+			Hote = null;
+		}
+
 		/// <summary>Réserve un rectangle de `taille` px pour `owner` au zoom donné.</summary>
 		public static AtlasSlot Allouer(Vector2I taille, float zoom, PlantRenderer owner)
 		{

@@ -148,6 +148,8 @@ namespace Symbiose
 
 		// ② : les pages d'atlas communes (AtlasPages.cs) sont rangées sous la file.
 		public override void _EnterTree() => AtlasPages.Hote = this;
+		// Sortie (retour à l'accueil) : les pages meurent avec nous → on les oublie.
+		public override void _ExitTree() { if (AtlasPages.Hote == this) AtlasPages.Oublier(); }
 
 		// Banc PERF VUE ① : chronométré (PerfPostes), corps inchangé.
 		// Banc E en 3 phases, phase B (FLUIDITÉ PC ①) : le rendu est suspendu → une
