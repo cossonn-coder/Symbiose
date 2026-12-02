@@ -42,7 +42,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 |---|---|---|
 | ① | `01_atelier_faune.md` — outil + 3 témoins (coccinelle, merle, abeille), **porte de décision** | **FAIT 2026-12-02, porte PASSE** (non commité) |
 | ② | `02_invertebres_butineurs.md` — 13 espèces + pollen (lombric : portrait seul) | **FAIT 2026-12-02** (non commité) |
-| ③ | `03_vertebres.md` — 7 espèces | à faire |
+| ③ | `03_vertebres.md` — 7 espèces | **FAIT 2026-12-02** (non commité) |
 | ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | à faire |
 | ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | à faire |
 | ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | à faire |
@@ -116,7 +116,36 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
 - **Points F5 (c)** : taille √2 + grain (même écart que ①, pollen compris : boule ⇒ √2) ; plancher libellule ; puceron
   point ou pièce ; stries du carabe au ton 4 fixe ; couleurs du lombric ; nervures de la chrysope (ton 2 du vert).
 
+### ③ Vertébrés — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, aucun C#)
+- **Fait** : 7 recettes sculptées `recettes/faune_{herisson,geai,ecureuil,mulot,campagnol,rapace,couleuvre}.js`,
+  poses `repos`/`alerte` ; atlas `assets/splats/faune_<e>*` (×0,5-×32, campagnol ×1-×32) ; planches
+  `mesures/03_planches/cf_*.png` (icône `-K` recapturée à gauche). README : la ligne faune complétée. Signes gardés :
+  piquants à pointe claire semés en spirale de Fibonacci (alerte = boule, ni museau ni pattes) ; bande bleue barrée
+  de noir + miroir et croupion blancs + moustache + huppe (geai, alerte = ailes en V) ; panache en chapelet de
+  boules aussi large que le corps + pinceaux + cercle de l'œil (écureuil ; repos = 4 pattes queue en arc, alerte =
+  dressé queue en « ? ») ; grandes oreilles, gros yeux, ventre clair, queue = corps (mulot, dressé en alerte) ; boule
+  trapue, oreilles noyées, queue courte (campagnol, dressé) ; rémiges digitées + queue barrée (rapace : repos plané,
+  alerte battement haut en V) ; chapelet d'œufs ondulant, taches dorsales alternées, collier clair bordé de noir
+  (couleuvre ; alerte = lovée 1,7 tour, cou dressé).
+- **Écarts au kickoff / décisions** : (a) **envergure du rapace** absente de toute table (silhouette ⑤ tassée à
+  ~0,85 demi-longueur) → sculptée à l'échelle d'une buse, ±2,2 L = 66 cm pour 30 cm de long ; la longueur lue reste
+  l'unique échelle. (b) Rapace cuit **sans altitude** (corps à w ≈ 0,3 L) : la hauteur de vol est l'affaire de ⑤.
+  (c) Repos des rongeurs/écureuil = à quatre pattes, `alerte` = dressé (lecture du kickoff : la parenthèse décrit
+  l'alerte comme pour le hérisson). (d) **Limite d'atlas tenue** : plus haut atlas ×32 = rapace 2013×8173
+  (50 % de 16 384), puis geai 2024×3989, couleuvre 1965×2818 → aucun découpage à prévoir pour ⑤.
+- **Mesures** [VM 16 cœurs, 14 prises à `xargs -P 12`, charge `uptime` 3,8 → 8,9] : **804 s murales** (assemblage
+  depuis le cache 3 s). Poids **+3,29 Mo** [`du -sb`, PNG+JSON+.import] ; par bête : hérisson 654 Ko, rapace 665,
+  geai 666, écureuil 514, couleuvre 448, mulot 204, campagnol 136. Déterminisme : l'atlas ×8 du hérisson cuit en
+  essai (scratch) et celui des assets = mêmes octets (`cmp`).
+- **Lisibilité** [jugée à l'œil par l'agent sur les planches ×8 agrandies, pas par Nico ; petits paliers ×0,5-×2
+  NON inspectés (planches de 3 000-12 600 px de large, pas de recadreur sur la VM)] : les 7 se lisent et leurs deux
+  poses sont distinctes à ×8 ; hérisson et couleuvre très nettement mieux que l'icône ; rapace : ailes claires au
+  soleil (dessus en dôme), bras et main se lisent en deux « pilules ».
+- **Points F5 (c)** : taille √2 + grain (même écart que ①②) ; envergure du rapace (66 cm) et son altitude ; ailes
+  du rapace trop claires au dôme ? ; panache de l'écureuil un peu « boudin » (boules lisses) ; oreilles du mulot aux
+  petits paliers ; vertébrés aux petits paliers (×0,5-×2) jamais vus à l'œil.
+
 ## REPRISE
-①② FAITS (② non commité au moment de l'écriture). Prochains : ③, ④ (indépendants) ; ⑤ après ③.
+①②③ FAITS (③ non commité au moment de l'écriture). Prochain : ④ ; ⑤ (déjà possible : ②③ faits).
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.
