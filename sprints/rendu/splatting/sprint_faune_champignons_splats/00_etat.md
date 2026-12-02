@@ -41,7 +41,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_atelier_faune.md` — outil + 3 témoins (coccinelle, merle, abeille), **porte de décision** | **FAIT 2026-12-02, porte PASSE** (non commité) |
-| ② | `02_invertebres_butineurs.md` — 13 espèces + pollen (lombric : portrait seul) | à faire |
+| ② | `02_invertebres_butineurs.md` — 13 espèces + pollen (lombric : portrait seul) | **FAIT 2026-12-02** (non commité) |
 | ③ | `03_vertebres.md` — 7 espèces | à faire |
 | ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | à faire |
 | ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | à faire |
@@ -87,7 +87,36 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
 - **Pour ②③** : `node tools/splat/cuire.js faune_<e>` ; parallèle par pose (`--liste | xargs … --seulement {} --cache D`)
   pour les grosses bêtes ; ×32 coûte ~75 % du temps.
 
+### ② Invertébrés, butineurs, pollen — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, aucun C#)
+- **Fait** : 13 recettes sculptées (`recettes/faune_{puceron,limace,doryphore,chrysope,carabe,cloporte,libellule,
+  moustique,syrphe,papillon,bourdon,osmie,pollen}.js`) + `faune_lombric.js` ; atlas `assets/splats/faune_<e>*` (13 bêtes,
+  pas le lombric) ; planches de contrôle (poses × 8 lacets, icône `-K` du ① à gauche) `mesures/02_planches/cf_*.png` (14).
+  Au sol `repos`/`alerte` ; ailés `vol_a`/`vol_b`/`pose` ; pollen `repos`. Signes gardés : cornicules, 3 rayures/élytre,
+  dentelle (membrane + 3 nervures) et yeux d'or, stries irisées (ton 4 fixe), 7 tergites, abdomen annelé + ptérostigmas,
+  bandes, ocelles cernés, queue blanche, fourrure de l'osmie (boules en relief), 2 ailes des diptères (syrphe, moustique).
+- **Lombric** : recette seule pour ⑦ (portrait) ; cuite à ×4-×8 en scratch pour la planche `cf_lombric.png`, AUCUN atlas
+  de jeu. Absent de toutes les tables de la vue → `horsJeu` (faune.js) : 10 cm, `#b0685a`/`#cc8a74` posés dans la
+  recette (seules valeurs recopiées) — à migrer dans `FauneSilhouettes` si ⑦ l'y ajoute.
+- **Écarts au kickoff / décisions** : (a) **kickoff incomplet** : pollen et lombric n'ont pas de longueur dans
+  `MacroLife.Especes`/`ForagerLayer.Guilds` (faune.js levait) → faune.js lit la taille du pollen dans son appel
+  `Poser(_lot, "pollen", …, 2.4f * z)` (6,15 cm « vus », ×2-×32) et accepte `horsJeu` + `paliers` imposés (+12 lignes).
+  (b) **Puceron** : < 3 px réels à TOUS les paliers (×32 = 2,5 px) → la règle ne lui donnerait rien ; cuit à ×16-×32
+  comme prescrit (pièces de 3-6 px, grain compris) — ⑤ tranche point ou pièce. (c) **Moustique** : ×16-×32 (≥ 3 px),
+  pas ×8 (1,9 px). (d) **Libellule** : cuite à taille réelle ×2-×32 ; le PLANCHER de `MacroLife.Mare` (8/12/20 px à
+  ×1/×2/×4 vs 2,7/5,5/11 réels) n'est pas cuit → ⑤ : icône à ×1 ou classes de taille. (e) Carabe « élytres entrouverts »
+  gardé (kickoff) bien que beaucoup de carabes aient les élytres soudés. (f) Papillon posé = ailes OUVERTES (ocelles lisibles).
+- **Mesures** [VM 16 cœurs, `xargs -P 12`, charge `uptime` 2,5-9] : 32 prises en **270 s murales** (assemblage depuis le
+  cache ~1 min de plus). Poids git **+2,03 Mo** (`assets/splats/` 80,3 → 82,3 Mo, PNG+JSON+.import) ; bourdon 579 Ko,
+  osmie 336, syrphe 322, papillon 303, libellule 154 Ko, les 8 autres < 90 Ko. Plus grand atlas ×32 : osmie 2040×579,
+  bourdon 2028×1289 (≪ 16 384). Deux cuissons (scratch, assets) = mêmes octets (JSON comparés).
+- **Poses peu distinctes à ×4-×8** [jugé à l'œil par l'agent sur les planches agrandies, pas par Nico] : doryphore
+  (×8 : repos/alerte se confondent, rayures à peine), carabe (×4), puceron (×16-×32, tout est un amas de 3-6 px),
+  moustique (×16 : `pose` ≈ tache sombre, ailes peu visibles même après correction), vol_a/vol_b des petits butineurs à ×1-×2.
+  Bien distincts : chrysope (toit/V), limace (cornes/contractée), cloporte (plat/bosse roulée), libellule, papillon, bourdon, osmie.
+- **Points F5 (c)** : taille √2 + grain (même écart que ①, pollen compris : boule ⇒ √2) ; plancher libellule ; puceron
+  point ou pièce ; stries du carabe au ton 4 fixe ; couleurs du lombric ; nervures de la chrysope (ton 2 du vert).
+
 ## REPRISE
-① FAIT (porte PASSE, non commité au moment de l'écriture). Prochains : ②, ③, ④ (indépendants).
+①② FAITS (② non commité au moment de l'écriture). Prochains : ③, ④ (indépendants) ; ⑤ après ③.
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.

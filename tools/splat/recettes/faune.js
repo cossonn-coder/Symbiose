@@ -39,19 +39,28 @@ const VUE = f => fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'visu
 const SEUIL_PX = 3;   // FauneIcones.IconeMinPx : sous 3 px, la vue pose un point
 
 // Longueur adulte (cm) de l'espèce, lue dans la vue — échoue bruyamment si absente.
-function longueurCm(espece) {
+// ② : le POLLEN porté n'est dans aucune table : sa taille est l'argument de son appel
+// `FauneIcones.Poser(_lot, "pollen", …, 2.4f * z, …)` (ForagerLayer, px à ×1), lu tel quel.
+// Une bête HORS JEU (lombric : portrait seul, ⑦) n'a de ligne nulle part dans la vue →
+// `spec.horsJeu = { longueurCm, couleurs }`, les SEULES valeurs recopiées du dépôt, et
+// seulement pour une espèce que la vue ne dessine pas (les tables gagnent toujours).
+function longueurCm(espece, horsJeu) {
   const types = { Color: { params: [{ nom: 'hex', type: 'string' }] } };
   const macro = dictionnaires(VUE('MacroLife'), types).Especes;
   const butineurs = dictionnaires(VUE('ForagerLayer'), types).Guilds;
   if (macro && macro[espece]) return macro[espece].LongCm;
   if (butineurs && butineurs[espece]) return (2 * butineurs[espece].RadiusPx) / PX_PAR_CM_X;
+  const grain = new RegExp(`Poser\\(_lot, "${espece}",[^;]*?([\\d.]+)f \\* z`).exec(VUE('ForagerLayer'));
+  if (grain) return +grain[1] / PX_PAR_CM_X;
+  if (horsJeu) return horsJeu.longueurCm;
   throw new Error(`faune : « ${espece} » absente de MacroLife.Especes et ForagerLayer.Guilds`);
 }
 
 // Couleurs de l'espèce dans FauneSilhouettes (pour vérifier les indices des teintes et
 // teinter la planche de contrôle) : `["espece"] = new(C("hex", …)`.
-function couleurs(espece) {
+function couleurs(espece, horsJeu) {
   const m = new RegExp(`\\["${espece}"\\]\\s*=\\s*new\\(C\\(([^)]*)\\)`).exec(VUE('FauneSilhouettes'));
+  if (!m && horsJeu) return horsJeu.couleurs;
   if (!m) throw new Error(`faune : « ${espece} » absente de FauneSilhouettes`);
   return [...m[1].matchAll(/"(\w+)"/g)].map(x => '#' + x[1]);
 }
@@ -87,14 +96,16 @@ function corps(ctx, L, couches) {
 }
 
 // spec = { poses: [noms], couches: [noms], teintes: { couche: [couleur, ton] },
-//          rayon (demi-emprise en unités L, poses comprises), sculpter(b, pose, h) }.
+//          [paliers], [horsJeu], rayon (demi-emprise en unités L, poses comprises), sculpter(b, pose, h) }.
 module.exports = (espece, spec) => {
-  const longCm = longueurCm(espece), L = (longCm / 2) * CM, cols = couleurs(espece);
+  const longCm = longueurCm(espece, spec.horsJeu), L = (longCm / 2) * CM, cols = couleurs(espece, spec.horsJeu);
   for (const c of spec.couches) {
     const t = spec.teintes[c];
     if (!t || t[0] >= cols.length) throw new Error(`faune ${espece} : teinte de « ${c} » hors FauneSilhouettes`);
   }
-  const paliers = PALIERS.filter(z => longCm * PX_PAR_CM_X * z >= SEUIL_PX);
+  // `spec.paliers` : liste imposée (puceron : < 3 px à tous les paliers, cuit quand même à
+  // ×16-×32 pour que la vue ⑤ ait le choix ; lombric : palier de contrôle du portrait).
+  const paliers = spec.paliers || PALIERS.filter(z => longCm * PX_PAR_CM_X * z >= SEUIL_PX);
   return recette({
     nom: 'faune_' + espece,
     rayonCm: (spec.rayon * longCm) / 2,
