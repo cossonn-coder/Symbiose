@@ -59,9 +59,13 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   +14 à +17 draw calls pour la faune à ×4-×8 (un envoi par espèce posée), atlas de faune 3,7 Mo à ×4, 34 Mo à ×16
   [n=1] ; `assets/splats/` 94 Mo. Reliquats à trancher au F5 : butineurs à taille « vue » exagérée, rapace posé au sol,
   champignons absents du monde `full` à l'automne an 1.
-  **Prochain = `/conception` de (d) structures + maison ou de (f) icônes.**
+  **Prochain = `/sprint-auto` de (d), puis `/conception` de (f) icônes.**
 - (d) structures + maison (`CompostStructure`, `ContainerStructure`, `SupportRenderer`,
-  `HabitatAuxiliaire`, `HouseNode`) — à concevoir.
+  `HabitatAuxiliaire`, `HouseNode` **+ `CoverLayer`** voile/cloche/ombrière, oublié par (d) et (e)) — **CONÇUE le
+  2026-12-02** (`conception_structures_maison_splats.md`) → `sprints/rendu/splatting/sprint_structures_maison_splats/`
+  (6 tronçons, golden intact) : bois scié en ruban (hauteurs du moteur sans étirer), remplissages en matériaux de (e),
+  ruche à 1→3 hausses selon le miel + abeilles de (c), bûche percée + osmie pour l'habitat, voile fongique en hyphes ;
+  **maison modulaire** (matériaux de mur et de toit pavés + pièces, palette indexée → suit le soleil réel).
 - (e) sol, litière, eau, neige, météo (`world/Sol*`, `*Litter*`, `Mulch*`, `Puddle*`,
   `SnowLayer`, `WeatherLayer`) — **CONÇUE le 2026-11-26** (`conception_sol_meteo_splats.md`) →
   `sprints/rendu/splatting/sprint_sol_meteo_splats/` (9 tronçons, golden intact) : tapis de matériaux
