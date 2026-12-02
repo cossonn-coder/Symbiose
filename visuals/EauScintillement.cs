@@ -23,7 +23,7 @@ namespace Symbiose
 		// LISIÈRE ③ : le décor est visible jusqu'à ×32 depuis D125 (maille ×4 grossie, atlas natif
 		// au palier depuis ③) ; les étincelles ne l'étaient pas (ancien miroir de DecorLayer.MaxZoom = 4,
 		// « décor éteint au-delà »). Elles suivent la même règle : px du palier RÉEL (px = 1/z).
-		private const float MaxZoom = 32f;
+		private const float MaxZoom = 64f;   // ×64 : banc SOL & MÉTÉO ⑧ (décor ×32 grossi, étincelles au palier réel)
 		private static readonly Color Etincelle = new Color("e4f4f8");
 
 		private readonly List<Vector2> _pts = new();

@@ -1,0 +1,106 @@
+{
+ "format": "R = niveau kit ; G = 128 | ton << 4 | orientation (ton = hauteur) ; A = posé. Variantes côte à côte ; origine_px = point monde (0, 0) du tore dans la cellule ; période en cm monde ; variante = hash de la case monde (floor(x/P), floor(y/P)), joints sur les bords du carré monde.",
+ "geometries": {
+  "flanc": {
+   "recette": "tapis_flanc",
+   "paliers": {
+    "x64": {
+     "periode_cm": 50,
+     "pas_cm": 0.1002,
+     "planche": "tapis_flanc_x64.png",
+     "cellule_px": [
+      1248,
+      1998
+     ],
+     "variantes": 1,
+     "origine_px": [
+      0,
+      0
+     ],
+     "hauteur_cm": 40,
+     "faces": [
+      "gauche (sud) : rangées [0, h/2)",
+      "droite (est) : rangées [h/2, h)"
+     ],
+     "couture_texels": 0,
+     "couture_sur": 623376,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      69158,
+      410884,
+      531894,
+      174856,
+      59960
+     ],
+     "ton_moyen": 1.796
+    }
+   }
+  },
+  "terre_motteuse": {
+   "recette": "tapis_terre_motteuse",
+   "paliers": {
+    "x64": {
+     "periode_cm": 50,
+     "pas_cm": 0.1002,
+     "planche": "tapis_terre_motteuse_x64.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 2,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      29466,
+      518916,
+      1553703,
+      879709,
+      133214
+     ],
+     "ton_moyen": 2.182
+    }
+   }
+  },
+  "herbe_rase": {
+   "recette": "tapis_herbe_rase",
+   "paliers": {
+    "x64": {
+     "periode_cm": 50,
+     "pas_cm": 0.1002,
+     "planche": "tapis_herbe_rase_x64.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 80,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      2169777,
+      457330,
+      292639,
+      138388,
+      56874
+     ],
+     "ton_moyen": 0.541
+    }
+   }
+  }
+ }
+}

@@ -224,6 +224,7 @@ namespace Symbiose
 			// est débranchée depuis CASSÉ À L'ÉCRAN ③, F11 = palette indexée) ; curseur
 			// + losange de survol.
 			AppliquerPleineRes(container);   // option de mesure PERF VUE ⑤ (Capture.cs)
+			PreparerVueX64(container);       // banc ×64, SOL & MÉTÉO ⑧ (BancX64.cs)
 			PaletteSnes.Appliquer(container);
 			InitCurseur();
 			// Pré-cuisson des plantes (jardin vivant T2) : la file qui recuit au plus

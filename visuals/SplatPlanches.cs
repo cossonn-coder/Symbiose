@@ -49,6 +49,9 @@ namespace Symbiose
 	internal static class SplatPlanches
 	{
 		internal const string Dossier = "res://assets/splats/";
+		// SOL & MÉTÉO ⑧ : pièces ×64 du POC (banc SYMBIOSE_X64=1 seulement, WorldView.BancX64.cs).
+		// Manifeste SUPERPOSÉ : ses pièces (planches « x64… ») s'ajoutent à celles de la recette.
+		internal const string DossierX64 = "res://assets/splats_x64/";
 		private const int HauteurMaxTexture = 16384;
 
 		/// <summary>Une pièce prête à poser : texture de codes, rectangle source,
@@ -192,6 +195,16 @@ namespace Symbiose
 				tailles.Sort();   // croissantes : Trouver remonte vers la classe au-dessus
 				r.Tailles = tailles.ToArray();
 			}
+			LirePieces(r, m);
+			string x64 = DossierX64 + nom + ".json";
+			if (WorldView.PalierX64 && FileAccess.FileExists(x64))
+				LirePieces(r, Json.ParseString(FileAccess.GetFileAsString(x64)).AsGodotDictionary());
+			return r;
+		}
+
+		// Les pièces d'un manifeste (vues, classes, couches de la recette `r` déjà lues).
+		private static void LirePieces(Recette r, Godot.Collections.Dictionary m)
+		{
 			foreach (var v in m["pieces"].AsGodotArray())
 			{
 				var p = v.AsGodotDictionary();
@@ -206,7 +219,6 @@ namespace Symbiose
 				r.Pieces[cle] = new Brute(p["planche"].AsString(), new Rect2I(rect[0], rect[1], rect[2], rect[3]),
 					new Vector2I(att[0], att[1]));
 			}
-			return r;
 		}
 
 		// --- Planches -----------------------------------------------------------------
@@ -215,7 +227,7 @@ namespace Symbiose
 		{
 			if (_planches.TryGetValue((recette, planche), out var pl)) return pl;
 			long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
-			string chemin = $"{Dossier}{recette}_{planche}.png";
+			string chemin = $"{(planche.StartsWith("x64") ? DossierX64 : Dossier)}{recette}_{planche}.png";
 			var img = LireImage(chemin);
 			if (img == null) { _planches[(recette, planche)] = null; return null; }
 			pl = new Planche { Palier2 = p2 };

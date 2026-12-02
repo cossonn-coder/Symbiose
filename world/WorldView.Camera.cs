@@ -19,7 +19,8 @@ namespace Symbiose
 		// d'ensemble sur placeholders vectoriels, aucun artefact possible) ;
 		// la règle projet « ×4-×32, jamais de fraction » redeviendra stricte
 		// quand les sprites pixel art remplaceront les Polygon2D (D34).
-		private static readonly float[] ZoomSteps = { 0.5f, 1f, 2f, 4f, 8f, 16f, 32f };
+		// ×64 seulement au banc (SYMBIOSE_X64=1, WorldView.BancX64.cs, SOL & MÉTÉO ⑧).
+		private static readonly float[] ZoomSteps = PaliersZoom();
 		private int _zoomIndex;
 		private Camera2D _camera;
 

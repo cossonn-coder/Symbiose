@@ -40,7 +40,7 @@ par hauteur · E7 jamais réduire une cuisson fine · E8 interrupteur Maj+F11 / 
 | ⑤ | `05_objets_epars.md` — feuilles, tiges, bois mort, traces | **FAIT 2026-11-27** (non commité) |
 | ⑥ | `06_meteo.md` — pluie, grêle, neige, couronnes, feuilles en chute | **FAIT 2026-11-27** (non commité) |
 | ⑦ | `07_ecorce_bas.md` — bandes ×0,5/×1/×2 | **FAIT 2026-11-27** (non commité) |
-| ⑧ | `08_poc_x64.md` — chanvre ×64 sur son sol, capture + mesures | à faire |
+| ⑧ | `08_poc_x64.md` — chanvre ×64 sur son sol, capture + mesures | **FAIT 2026-12-02** (non commité) — reprise d'un ⑧ interrompu |
 | ⑨ | `09_revue_f5.md` — revue, liste F5 (e), clôture | à faire |
 Ordre : ①→②→③→④ ; ⑤⑥⑦ après ① ; ⑧ après ②③ ; ⑨ en dernier.
 
@@ -398,8 +398,70 @@ Golden `bce813af…` INTACT ; build 0 avertissement. LDC : cuire_ecorces 205, Ch
 sous ×4 (voulu) mais tacheté sombre dès ×4 (bande ②, inchangée) → saut au passage ×2→×4 ; hêtre/figuier/sapin
 toujours sans écorce cuite sous ×4.
 
+### ⑧ POC ×64 : le chanvre sur son sol — FAIT 2026-12-02 (reprise d'un ⑧ interrompu le 2026-11-27)
+**Fait** : interrupteur de banc `SYMBIOSE_X64=1` → palier ×64 ajouté à `ZoomSteps` (`world/WorldView.BancX64.cs`, neuf :
+`PalierX64`, `PaliersZoom()`, vue native agrandie `SYMBIOSE_X64_VUE=LxH:chemin.png` = SubViewport du monde à L×H px
+internes, écrit à chaque rendu + journal `[X64]` mémoire/draw calls ; appel dans `WorldView.cs`). Pièces ×64 dans un
+dossier À PART `assets/splats_x64/` (manifestes SUPERPOSÉS : `SplatPlanches.LirePieces` ajoute les pièces « x64… » à celles
+de la recette, planches lues dans `DossierX64`) ; tapis ×64 (`TapisMateriaux.FicheX64` : `splats_x64/tapis.json`, repli
+journalisé sur la planche ×32 si la géométrie n'y est pas). Outils : `cuire.js` `--cache/--seulement/--liste` (une prise =
+une tâche parallèle) et `--sortie` ; `cuire_tapis.js` `--sortie`. Cuit : `feuille_palmee` et `tete_epi` (×64 seul, 216
+pièces chacune, sans trous), tapis `terre_motteuse`, `flanc`, `herbe_rase` (P = 50 cm). Sans la variable : paliers ×0,5-×32 et
+chargements strictement inchangés.
+
+**Audit de la reprise** : la tentative interrompue avait cuit les 9 prises de `feuille_palmee` en cache mais PAS assemblé →
+à ×64 les feuilles tombaient sur l'ancien dessin vectoriel (essai `vue64_essai` : 8 « mains » en triangles au lieu des 14
+du ×32). Assemblé depuis le cache (11 s). Ajouté : `herbe_rase` ×64 (fond de la scène, tombait sur ×32 à grain ½), et deux
+bornes « décor visible jusqu'à 32 » portées à 64 (`ForagerLayer.Bord.BordZoomMax`, `EauScintillement.MaxZoom` — sans effet
+≤ ×32). Garde : `DecorLayer.Hauts` borne le facteur à 8 (atlas lisière ×32 grossi 2×, sinon ~400 Mo sans pièce fine).
+Grep « 32 = maximum » : `PalierPiece` (fleurs) rend 2 à ×64 (correct) ; `AuPalier(PalierIntimeZoom)` = « ≥ 32 » (correct) ;
+`DecorLayer.Mailles` traite déjà > MaxZoom ; `PlantBaker` 16 384 px : le chanvre ×64 fait ~7 500 px de haut (passe).
+
+**Écarts au kickoff** :
+- Capture = UNE image native 2600×8400 (vue agrandie) plutôt qu'une mosaïque : 1 px = 1 texel cuit, sans HUD. ×32 = même
+  cadrage, 1300×4200. Banc `planche_especes` (`-w 0`, semaine 20 été), `-c -31,1369` ; chanvre mûr fleuri (épi).
+- Trous (D5) non cuits à ×64 (paliers de trous = 16, 32) → une feuille mordue y retombe sur la saine.
+- Tige du chanvre = trait vectoriel (aucune pièce de tige au jardin) : nette à ×64 mais unie, sans écorce.
+
+**Mesures** [VM llvmpipe 16 cœurs, charge 3,7-5,8 (uptime), n=1 capture de 8 images par palier] :
+- Captures `mesures/08_chanvre_x64.png` (2600×8400) et `08_chanvre_x32.png` (1300×4200), détails `08_detail_x64.png` /
+  `08_detail_x32_agrandi2.png` (×32 agrandi 2× au plus proche), `08_tete_herbe_x64.png` / `08_tete_herbe_x32_agrandi2.png`,
+  contrôles tapis `08_controle_tapis_{terre_motteuse,flanc,herbe_rase}_x64.png`. Lecture : à ×64 les limbes ont des bords
+  plus fins mais **les splats se lisent un par un en festons** (comme la sonde du reliquats ③) ; épi : grains plus
+  modelés ; herbe : grain deux fois plus fin, même échelle monde ; mottes P = 50 cm (pavage répété tous les 50 cm).
+- **Cuisson** [27 nov. pour les pièces, charge non relevée ; n=1] : `feuille_palmee` 54 min murales / 447 min CPU (9 prises
+  en parallèle) ; `tete_epi` 10,5 min / 63 min CPU ; tapis terre motteuse 6 min, flanc 1 min ; herbe rase 12 min [2 déc.,
+  charge 3,7-9,7, n=1]. Couture du tapis : 2 texels / 1,27 M (terre), 0 (flanc), 80 / 1,27 M (herbe) — plancher du rendu (②).
+- **Poids** : `assets/splats_x64/` = 5,3 Mo git (palmée 3,5 Mo, épi 0,9 Mo, tapis 0,9 Mo) [n=1 cuisson].
+- **Mémoire de précuisson de la scène** : ×64 **784 Mo** (pages 254 · planches 300 · tapis 128 · lisière 101 · sol 0) contre
+  ×32 **639 Mo** (pages 64 · planches 340 · tapis 124 · lisière 101 · sol 11) [budget 1 024 Mo ; n=1 ; à ×64 seules les pièces
+  du chanvre sont chargées, les autres espèces retombent au vecteur]. Planches RGBA du chanvre ×64 : 300 Mo (la palmée k141 =
+  2020×22 429 px, 2 bandes GPU). Pinceau du chanvre 3,5-4,1 s ×64 contre 2,8 s ×32 [n=2 et 1 runs].
+- **ms/image** : ×64 4,7-5,3 s pour 21,8 Mpx ; ×32 1,5-1,7 s pour 5,5 Mpx [n=5 relevés `[perf]` stables par palier, vue
+  agrandie, VM llvmpipe : volumes seuls transposables]. **Draw calls** : 43-45 aux deux paliers (pièces dans la page cuite).
+- **Extrapolation « ×64 pour tout le catalogue »** [estimé, de n=2 recettes] : ~55 recettes de pièces × 63-447 min CPU
+  ≈ 60-410 h CPU, soit ~4-26 h murales sur 16 cœurs ; git ≈ 1,2 × les planches ×32 (30 Mo) ≈ 36 Mo sans trous ;
+  planches RGBA ×32 du catalogue = 2,16 Go mesuré → ×64 ≈ 7-8,5 Go [estimé, ratio 3,4-4 par pièce] → **dépasse le budget
+  de précuisson 1 Go** dès qu'une scène mêle plusieurs espèces (évictions à prévoir) ; pages ×4 en surface (254 vs 64 Mo).
+
+**Reste grossi / non natif à ×64 dans le cadre** : autres espèces (`feuille_lobee`, `feuille_composee`, `tete_etoile`… :
+manifestes lus, aucune pièce ×64 → ancien dessin vectoriel) ; lisière/décor (atlas ×32 grossi 2×) ; tapis non cuits
+(terre fine, sable, litière, paille, BRF, aiguilles, neige, craquelé → planche ×32 à grain ½, journal `[TapisSol] ×64`) ;
+objets épars `PiecesSol` (aucun jeu ×64 : ancien dessin — feuilles mortes, bois, traces) ; météo (plafond ×8, E2, voulu) ;
+faune (icônes vectorielles), structures, maison, ombre portée (vecteur) ; écorces (bandes ×4-×32 seulement) ; trous D5.
+
+**Lecture proposée (décision à Nico)** : ×64 « se voit » (grain d'herbe, épi modelé) mais les limbes montrent leurs splats un par un et le
+coût catalogue (heures de cuisson, Go de planches > budget) est hors de proportion → je recommande que ×64 **n'entre pas au jeu** en l'état ;
+le banc reste disponible (`SYMBIOSE_X64=1`). `assets/splats_x64/` est inclus à l'export Godot tant qu'il n'est pas filtré
+(5,3 Mo) → à exclure au packaging (t7) si le POC est gardé.
+
+**Points F5** : aucun au jeu normal (rien ne change ≤ ×32) ; regarder les deux captures `08_chanvre_x{32,64}.png`.
+
 ## §REPRISE
-①→⑥ FAITS (commités). ⑦ FAIT (non commité — commit `feat(tapis⑦) : écorces cuites à ×0,5/×1/×2 au jardin et en
-lisière` par l'orchestrateur ; fichiers neufs `visuals/PlantRenderer.EcorceBas.cs`, `assets/splats/ecorces_x{0_5,1,2}.png`
-(+ `.import`), captures `mesures/07_*`). Prochain : ⑧ (POC ×64) puis ⑨. Recuire les écorces : `node tools/splat/cuire_ecorces.js
---liste | xargs -P 10 -I{} node tools/splat/cuire_ecorces.js --seulement {} --cache D` puis sans `--seulement`.
+①→⑦ FAITS (commités). ⑧ FAIT (non commité — commit `feat(tapis⑧) : palier ×64 de banc, chanvre et tapis cuits à ×64`
+par l'orchestrateur ; fichiers neufs `world/WorldView.BancX64.cs`, `assets/splats_x64/` (tout, `.import` compris), captures
+`mesures/08_*`). Prochain : ⑨ (revue F5, clôture). Refaire la capture ×64 : `SYMBIOSE_X64=1
+SYMBIOSE_X64_VUE=2600x8400:/chemin/x64.png tools/capture_vm.sh -b planche_especes -z 64 -c -31,1369 -w 0 -n 8`. Cuire une
+pièce ×64 : `node tools/splat/cuire.js R --paliers 64 --liste | xargs -P 9 -I{} node tools/splat/cuire.js R --paliers 64
+--seulement {} --cache D` puis sans `--seulement` avec `--sortie assets/splats_x64` ; tapis : `cuire_tapis.js T --paliers 64
+--sortie assets/splats_x64`. Cache de travail du ⑧ (hors dépôt, 340 Mo) : `~/symbiose_08_travail/` — à purger par Nico.

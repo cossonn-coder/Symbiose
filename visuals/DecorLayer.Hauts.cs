@@ -73,7 +73,9 @@ namespace Symbiose
 		private static Texture2D TextureDecor(Maille m)
 		{
 			Texture2D kit = KitTexture;
-			int k = Mathf.RoundToInt(WorldView.CurrentZoom / MaxZoom);
+			// ×64 (banc SOL & MÉTÉO ⑧) : la lisière n'est pas cuite au-delà de ×32 → atlas ×32 grossi
+			// 2× (k = 16 aurait alloué un atlas ×64 de ~400 Mo sans aucune pièce fine).
+			int k = Mathf.Min(Mathf.RoundToInt(WorldView.CurrentZoom / MaxZoom), 8);
 			if (k < 2) { Rendre(); _demande = null; return kit; }
 			if (Valide(_haut, k, m)) return _haut.Tex;
 			Rendre();

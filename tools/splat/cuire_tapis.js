@@ -19,7 +19,7 @@
 // seulement (lib/flanc.js, recettes/tapis_flanc.js) au lieu d'un tore.
 //
 // Usage : node tools/splat/cuire_tapis.js <recette> [--paliers 0.5,1,…] [--controle DOSSIER]
-//   [--cache DOSSIER] ; parallèle : `--liste | xargs -P 4 -I{} node tools/splat/cuire_tapis.js
+//   [--cache DOSSIER] [--sortie assets/splats_x64 (⑧ : POC ×64, manifeste à part)] ; parallèle : `--liste | xargs -P 4 -I{} node tools/splat/cuire_tapis.js
 //   <recette> --seulement {} --cache D`, puis sans --seulement (assemblage depuis le cache).
 // Déterministe : aucune horloge dans les fichiers (les temps vont à la console).
 //
@@ -52,7 +52,7 @@ const pasCm = (z, max = PAS_MAX_CM) => Math.min(max, (PAS_PX / (PX_PAR_CM_X * z)
 const nomZ = z => 'x' + String(z).replace('.', '_');
 
 const options = argv => {
-  const o = { recette: argv[0], paliers: PALIERS, controle: null, cache: null, seulement: null, liste: false };
+  const o = { recette: argv[0], paliers: PALIERS, controle: null, cache: null, seulement: null, liste: false, sortie: 'assets/splats' };
   for (let i = 1; i < argv.length; i += 2) {
     const k = argv[i].replace(/^--/, '');
     if (k === 'liste') { o.liste = true; i--; }
@@ -193,7 +193,8 @@ function principal() {
   const L = ink.load(), t0 = process.hrtime.bigint(), cellules = [];
   for (const t of T) if (!o.seulement || o.seulement === t.nom) cellules.push(...cuireTache(L, rec, t, o.cache));
   if (!o.seulement) {
-    const dossier = path.join(RACINE, 'assets', 'splats'), fm = path.join(dossier, 'tapis.json');
+    const dossier = path.resolve(RACINE, o.sortie), fm = path.join(dossier, 'tapis.json');
+    fs.mkdirSync(dossier, { recursive: true });
     const man = fs.existsSync(fm) ? JSON.parse(fs.readFileSync(fm, 'utf8')) : { format: '', geometries: {} };
     man.format = 'R = niveau kit ; G = 128 | ton << 4 | orientation (ton = hauteur) ; A = posé. Variantes côte à côte ; ' +
       'origine_px = point monde (0, 0) du tore dans la cellule ; période en cm monde ; ' +

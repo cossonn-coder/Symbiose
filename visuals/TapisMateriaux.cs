@@ -95,7 +95,7 @@ namespace Symbiose
 		{
 			var res = new Dictionary<string, byte[]>();
 			foreach (string g in Geometries)
-				res[g] = FileAccess.GetFileAsBytes(Dossier + _fiches[(g, Cle(z))].Planche);
+				res[g] = FileAccess.GetFileAsBytes(_fiches[(g, Cle(z))].Planche);
 			return res;
 		}
 
@@ -144,11 +144,12 @@ namespace Symbiose
 			_lu = true;
 			string chemin = Dossier + "tapis.json";
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[TapisSol] manifeste absent : {chemin} (ancien sol)."); return; }
-			var geo = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary()["geometries"].AsGodotDictionary();
+			var geo = LireGeometries(chemin);
 			var fiches = new Dictionary<(string, string), Fiche>();
 			foreach (float z in WorldView.ZoomPaliers)
 				foreach (string g in Geometries)
 				{
+					if (z > 32f) { fiches[(g, Cle(z))] = FicheX64(g, fiches[(g, "x32")]); continue; }
 					if (!geo.ContainsKey(g) || !geo[g].AsGodotDictionary()["paliers"].AsGodotDictionary().ContainsKey(Cle(z)))
 					{
 						GD.PushWarning($"[TapisSol] {g} {Cle(z)} absent du manifeste (ancien sol).");
@@ -157,7 +158,7 @@ namespace Symbiose
 					var p = geo[g].AsGodotDictionary()["paliers"].AsGodotDictionary()[Cle(z)].AsGodotDictionary();
 					var c = p["cellule_px"].AsGodotArray();
 					var o = p["origine_px"].AsGodotArray();
-					var f = new Fiche(p["planche"].AsString(), new Vector2((float)c[0], (float)c[1]),
+					var f = new Fiche(Dossier + p["planche"].AsString(), new Vector2((float)c[0], (float)c[1]),
 						p["variantes"].AsInt32(), new Vector2((float)o[0], (float)o[1]));
 					if (g != "flanc" && fiches.TryGetValue(("terre_fine", Cle(z)), out var ref_)
 						&& (ref_.Cellule != f.Cellule || ref_.Variantes != f.Variantes || ref_.Origine != f.Origine))
@@ -168,6 +169,32 @@ namespace Symbiose
 					fiches[(g, Cle(z))] = f;
 				}
 			_fiches = fiches;
+		}
+
+		private static Godot.Collections.Dictionary LireGeometries(string chemin) =>
+			Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary()["geometries"].AsGodotDictionary();
+
+		// SOL & MÉTÉO ⑧ — palier ×64 (banc SYMBIOSE_X64=1 seulement) : la géométrie cuite à ×64
+		// pour la scène du POC (`assets/splats_x64/tapis.json`, P = 50 cm). À défaut, la planche
+		// ×32 (P = 1 m) : même cellule en px (période ½, échelle ×2), donc même tore pour le
+		// shader, mais un grain moitié trop petit — repli journalisé, jamais vu dans la scène.
+		private static Fiche FicheX64(string g, Fiche x32)
+		{
+			string chemin = SplatPlanches.DossierX64 + "tapis.json";
+			var geo = FileAccess.FileExists(chemin) ? LireGeometries(chemin) : null;
+			if (geo == null || !geo.ContainsKey(g))
+			{
+				GD.Print($"[TapisSol] ×64 : {g} non cuite, planche ×32 en repli (grain ½).");
+				return x32;
+			}
+			var p = geo[g].AsGodotDictionary()["paliers"].AsGodotDictionary()["x64"].AsGodotDictionary();
+			var c = p["cellule_px"].AsGodotArray();
+			var o = p["origine_px"].AsGodotArray();
+			var f = new Fiche(SplatPlanches.DossierX64 + p["planche"].AsString(), new Vector2((float)c[0], (float)c[1]),
+				p["variantes"].AsInt32(), new Vector2((float)o[0], (float)o[1]));
+			if (g != "flanc" && (f.Cellule != x32.Cellule || f.Variantes != x32.Variantes || f.Origine != x32.Origine))
+				GD.PushWarning($"[TapisSol] ×64 : cellule de {g} ≠ ×32 (le shader n'a qu'une cellule par jeu).");
+			return f;
 		}
 	}
 }

@@ -11,6 +11,8 @@
 //        [--inclinaisons -30,0,30] [--paliers 0.5,1,2,4,8,16,32]
 //        [--actuel capture.png:x,y,w,h]   (pièce actuelle de la vue, collée sous
 //                                          la planche de contrôle pour comparer)
+//        [--cache D] ; parallèle (SOL & MÉTÉO ⑧) : `--liste | xargs -P 9 -I{} node tools/splat/cuire.js
+//        <recette> … --seulement {} --cache D`, puis la même commande sans --seulement (assemblage)
 //
 // Cuisson SANS SOLEIL (sunK = 0) : le soleil, c'est le shader de la vue qui le
 // pose en jeu, côté soleil réel (philo « une géométrie, toutes les teintes »).
@@ -78,10 +80,11 @@ const INCLINAISONS = [-30, 0, 30];              // V retenu au ① (8 lacets × 
 
 function options(argv) {
   const o = { recette: argv[0], sortie: 'assets/splats', controle: null, actuel: null, lacets: null,
-    inclinaisons: null, paliers: null, details: false, echelles: null };
+    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false };
   for (let i = 1; i < argv.length; i += 2) {
     const k = argv[i].replace(/^--/, ''), v = argv[i + 1];
     if (k === 'details') { o.details = true; i--; }
+    else if (k === 'liste') { o.liste = true; i--; }
     else if (k === 'lacets') o.lacets = +v;
     else if (k === 'inclinaisons') o.inclinaisons = v.split(',').map(Number);
     else if (k === 'paliers') o.paliers = v.split(',').map(Number);
@@ -145,12 +148,24 @@ function plan(recette, o) {
   return prises;
 }
 
+const idPrise = (trou, variante, inclinaison) => `i${inclinaison}_v${variante}${trou ? '_' + trou.type + trou.degre : ''}`;
+
 // Cuit toutes les pièces d'une recette. Retourne { pieces, temps }.
 function cuireRecette(recette, o) {
   const L = ink.load();
   const tons = tableTons();
   const pieces = [], temps = { monde: [], photo: new Map() };
   for (const { trou, variante, inclinaison, zooms } of plan(recette, o)) {
+    // SOL & MÉTÉO ⑧ : une PRISE (inclinaison, variante, trou) = une tâche parallélisable ;
+    // `--seulement ID --cache D` la cuit seule dans le cache, l'assemblage relit le cache.
+    const id = idPrise(trou, variante, inclinaison);
+    if (o.seulement && o.seulement !== id) continue;
+    const cache = o.cache && path.resolve(RACINE, o.cache, `${recette.nom}_${o.paliers.join('_')}_${id}.json`);
+    if (cache && !o.seulement && fs.existsSync(cache)) {
+      for (const p of JSON.parse(fs.readFileSync(cache, 'utf8'))) pieces.push({ ...p, rgba: Buffer.from(p.rgba, 'base64') });
+      continue;
+    }
+    const debut = pieces.length;
     let t = process.hrtime.bigint();
     const monde = cuireMonde(L, recette, variante, inclinaison, trou, o.details);
     temps.monde.push(Number(process.hrtime.bigint() - t) / 1e6);
@@ -172,6 +187,10 @@ function cuireRecette(recette, o) {
         ps.forEach((p, c) => pieces.push({ palier: q.z, planche: q.planche, taille: q.taille, k: q.k, tailleCm: q.tailleCm, trou, inclinaison,
           variante, lacet: lacetDeg, ...(couches[c] ? { couche: couches[c], ic: c } : {}), ...p }));
       }
+    if (cache) {
+      fs.mkdirSync(path.dirname(cache), { recursive: true });
+      fs.writeFileSync(cache, JSON.stringify(pieces.slice(debut).map(p => ({ ...p, rgba: Buffer.from(p.rgba).toString('base64') }))));
+    }
   }
   return { pieces, temps };
 }
@@ -278,7 +297,9 @@ function principal() {
     o.base = (recette.couches || [0]).length;
   }
   if (o.paliers === null) o.paliers = recette.paliers || iso.PALIERS;
+  if (o.liste) { for (const q of plan(recette, o)) console.log(idPrise(q.trou, q.variante, q.inclinaison)); return; }
   const t0 = process.hrtime.bigint();
+  if (o.seulement) { const n = cuireRecette(recette, o).pieces.length; console.log(`${o.seulement} : ${n} pièces en cache`); return; }
   const tout = cuireRecette(recette, o), temps = tout.temps;
   // --details : seules les couches de détail sont écrites ; la base sert au contrôle.
   const pieces = o.details ? tout.pieces.filter(p => !p.couche.startsWith('base:')) : tout.pieces;
