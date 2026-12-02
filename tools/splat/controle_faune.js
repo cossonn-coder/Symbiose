@@ -169,4 +169,6 @@ function principal() {
   console.log(`${o.recette} : ${lignes.length} paliers, poses ${poses.join('/')} → ${o.sortie}`);
 }
 
-principal();
+// ④ : la planche des champignons (controle_carpo.js) réutilise la rampe témoin et la composition d'une vue.
+if (require.main === module) principal();
+module.exports = { rampe, vue, lirePlanche };

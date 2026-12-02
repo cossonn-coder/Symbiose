@@ -43,7 +43,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 | ① | `01_atelier_faune.md` — outil + 3 témoins (coccinelle, merle, abeille), **porte de décision** | **FAIT 2026-12-02, porte PASSE** (non commité) |
 | ② | `02_invertebres_butineurs.md` — 13 espèces + pollen (lombric : portrait seul) | **FAIT 2026-12-02** (non commité) |
 | ③ | `03_vertebres.md` — 7 espèces | **FAIT 2026-12-02** (non commité) |
-| ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | à faire |
+| ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | **FAIT 2026-12-02** (non commité) |
 | ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | à faire |
 | ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | à faire |
 | ⑦ | `07_portraits.md` — 36 portraits + fiche mono de l'encyclopédie | à faire |
@@ -145,7 +145,37 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
   du rapace trop claires au dôme ? ; panache de l'écureuil un peu « boudin » (boules lisses) ; oreilles du mulot aux
   petits paliers ; vertébrés aux petits paliers (×0,5-×2) jamais vus à l'œil.
 
+### ④ Champignons — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, aucun C#)
+- **Fait** : fabrique `tools/splat/recettes/carpo.js` + 13 recettes `carpo_<espece>.js`, variantes = **stades**
+  (`poses` : bouton/mi/ouvert/putride), teintes `[champ de StyleCarpo (0 Chapeau, 1 Ombre, 2 Pied, 3 Detail), ton]`
+  (couleurs LUES dans `CarpophoreStyles.Table`), 1 lacet (4 : pleurote, polypore), inclinaison 0, **×2-×32**.
+  Atlas `assets/splats/carpo_*` (403 fichiers PNG+JSON+.import). Planche `tools/splat/controle_carpo.js` (4 stades
+  par palier + chapeau actuel ×4 découpé dans `capture_vivant.sh planche` + rangée des 3 classes) →
+  `mesures/04_planches/cf_*.png` (13) + `actuels_x4.png`. `controle_faune.js` exporte `rampe/vue/lirePlanche`
+  (`require.main`). README : 1 ligne.
+- **Échelle (unité vérifiée au code)** : `cap` de `DrawChampignon` = **px internes à ×1** (non multiplié par PxPerCm),
+  `h` = cm. Gabarit LU par regex (densité de réf. 0,5) × `Taille` ; chapeau sculpté r = cap/(0,39·√2) (disque de la
+  vue = boule iso, `rond`) ; classes **k = 0,71/1/1,41** enregistrées dans `CLASSES` PAR la fabrique (taille lue dans
+  le C#, pas recopiée dans `lib/classes.js`) → `taille_cm` du manifeste = mesure de la vue (cap/0,39).
+- **Écarts / décisions** : (a) **`S.lathe` d'ink inutilisable pour un dôme** (distance seulement horizontale → tons en
+  anneaux concentriques sur le chapeau) → solide de révolution propre dans `carpo.js` (distance corrigée de la pente).
+  (b) Le dessous d'un chapeau est invisible à 30° : lames = **jupe raide** + chapeau **penché ~10-15° en arrière** pour
+  rosé, clitocybe, psilocybe, cèpe, amanites → bandeau rose/blanc/sombre sous le bord (signe des sosies gardé).
+  (c) Putréfaction = profil `affaisse` (bord qui pend) + penché + **déchirures par solides négatifs** ; des rabats ou
+  boules au bord se lisaient comme des pattes. Coprin : moignon noir, coulées et flaque d'encre ; consoles : secteurs
+  secs écartés (fentes) ; morille : ratatinée, côtes en désordre. (d) Clitocybe : « creux » = couche Ombre posée au
+  centre + bord relevé (comme l'ancien dessin). (e) Polypore : pas de bois sculpté, son dos touche le sol.
+- **Mesures** [VM 16 cœurs, 52 prises à `xargs -P 12`, charge `uptime` 5,5 → 12,5] : **743 s murales** + assemblage 12 s.
+  Poids **+2,79 Mo** [`du -sb`] (`assets/splats/` 85,6 → 88,4 Mo). Plus grand atlas : polypore ×32 k1,41 2025×1629.
+  Déterminisme : `carpo_morille_x8.png` cuit en essai (scratch) et en assets = mêmes octets (`cmp`).
+- **Lisibilité** [jugée à l'œil par l'agent sur les planches ×4-×16 agrandies, pas par Nico] : morille, tue-mouches,
+  coprin, psilocybe, cèpe nettement mieux que les triangles ; 4 stades distincts dès ×4 pour les espèces à pied ; rosé
+  (bandeau rose) vs clitocybe (centre creux, bord relevé) se distinguent. **Faibles** : pleurote (coquille = galet/feuille
+  grise), polypore (pain), putride des petites espèces (hypholome, collybie) à ×2-×4 ; ×2 et ×32 peu inspectés.
+- **Points F5 (c)** : pleurote/polypore peu lisibles ; inclinaison « en arrière » des chapeaux ; quelques verrues
+  flottantes sous le chapeau putride du tue-mouches ; anneau/volve des amanites discrets ; seuil ×2 vs ×4 (C7, ⑥).
+
 ## REPRISE
-①②③ FAITS (③ non commité au moment de l'écriture). Prochain : ④ ; ⑤ (déjà possible : ②③ faits).
+①②③④ FAITS (④ non commité au moment de l’écriture). Prochain : ⑤ (après ②③) ou ⑥ (après ④).
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.
