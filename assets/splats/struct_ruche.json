@@ -1,0 +1,1562 @@
+{
+ "recette": "struct_ruche",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [
+  0
+ ],
+ "variantes": 4,
+ "vue": [
+  "Structure.ruche"
+ ],
+ "notes": {
+  "dims_cm": {
+   "demi_cote": 15,
+   "hauteurs": {
+    "plateau": 2.5,
+    "corps": 13,
+    "hausse": 13,
+    "toit": 5.5
+   },
+   "envol": 6,
+   "debord_toit": 2
+  }
+ },
+ "poses": {
+  "plateau": 0,
+  "corps": 1,
+  "hausse": 2,
+  "toit": 3
+ },
+ "couches": [
+  "bois",
+  "sombre",
+  "tole"
+ ],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "planches": {
+  "x0_5": "struct_ruche_x0_5.png",
+  "x1": "struct_ruche_x1.png",
+  "x2": "struct_ruche_x2.png",
+  "x4": "struct_ruche_x4.png",
+  "x8": "struct_ruche_x8.png",
+  "x16": "struct_ruche_x16.png",
+  "x32": "struct_ruche_x32.png"
+ },
+ "pieces": [
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x0_5",
+   "rect": [
+    0,
+    0,
+    13,
+    7
+   ],
+   "attache": [
+    6,
+    3
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x0_5",
+   "rect": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x0_5",
+   "rect": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x0_5",
+   "rect": [
+    16,
+    0,
+    13,
+    9
+   ],
+   "attache": [
+    6,
+    5
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x0_5",
+   "rect": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x0_5",
+   "rect": [
+    31,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x0_5",
+   "rect": [
+    32,
+    0,
+    13,
+    9
+   ],
+   "attache": [
+    6,
+    5
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x0_5",
+   "rect": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x0_5",
+   "rect": [
+    47,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x0_5",
+   "rect": [
+    48,
+    0,
+    11,
+    3
+   ],
+   "attache": [
+    5,
+    -1
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x0_5",
+   "rect": [
+    60,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x0_5",
+   "rect": [
+    61,
+    0,
+    13,
+    7
+   ],
+   "attache": [
+    6,
+    4
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x1",
+   "rect": [
+    0,
+    0,
+    25,
+    14
+   ],
+   "attache": [
+    12,
+    7
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x1",
+   "rect": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x1",
+   "rect": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x1",
+   "rect": [
+    28,
+    0,
+    23,
+    17
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x1",
+   "rect": [
+    52,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x1",
+   "rect": [
+    53,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x1",
+   "rect": [
+    54,
+    0,
+    23,
+    17
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x1",
+   "rect": [
+    78,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x1",
+   "rect": [
+    79,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x1",
+   "rect": [
+    80,
+    0,
+    27,
+    7
+   ],
+   "attache": [
+    13,
+    0
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x1",
+   "rect": [
+    108,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x1",
+   "rect": [
+    109,
+    0,
+    27,
+    15
+   ],
+   "attache": [
+    13,
+    9
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x2",
+   "rect": [
+    0,
+    0,
+    49,
+    27
+   ],
+   "attache": [
+    24,
+    14
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x2",
+   "rect": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x2",
+   "rect": [
+    51,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x2",
+   "rect": [
+    52,
+    0,
+    47,
+    33
+   ],
+   "attache": [
+    23,
+    21
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x2",
+   "rect": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x2",
+   "rect": [
+    101,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x2",
+   "rect": [
+    102,
+    0,
+    47,
+    33
+   ],
+   "attache": [
+    23,
+    21
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x2",
+   "rect": [
+    150,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x2",
+   "rect": [
+    151,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x2",
+   "rect": [
+    152,
+    0,
+    53,
+    15
+   ],
+   "attache": [
+    26,
+    1
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x2",
+   "rect": [
+    206,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    38,
+    38
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x2",
+   "rect": [
+    207,
+    0,
+    55,
+    28
+   ],
+   "attache": [
+    27,
+    17
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x4",
+   "rect": [
+    0,
+    0,
+    98,
+    53
+   ],
+   "attache": [
+    49,
+    28
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x4",
+   "rect": [
+    99,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x4",
+   "rect": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x4",
+   "rect": [
+    101,
+    0,
+    95,
+    68
+   ],
+   "attache": [
+    47,
+    44
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x4",
+   "rect": [
+    197,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x4",
+   "rect": [
+    198,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x4",
+   "rect": [
+    199,
+    0,
+    95,
+    68
+   ],
+   "attache": [
+    47,
+    44
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x4",
+   "rect": [
+    295,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x4",
+   "rect": [
+    296,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x4",
+   "rect": [
+    297,
+    0,
+    107,
+    31
+   ],
+   "attache": [
+    53,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x4",
+   "rect": [
+    405,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    73,
+    73
+   ]
+  },
+  {
+   "palier": 4,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x4",
+   "rect": [
+    406,
+    0,
+    109,
+    58
+   ],
+   "attache": [
+    54,
+    36
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x8",
+   "rect": [
+    0,
+    0,
+    196,
+    106
+   ],
+   "attache": [
+    98,
+    56
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x8",
+   "rect": [
+    197,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x8",
+   "rect": [
+    198,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x8",
+   "rect": [
+    199,
+    0,
+    189,
+    135
+   ],
+   "attache": [
+    94,
+    87
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x8",
+   "rect": [
+    389,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x8",
+   "rect": [
+    390,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x8",
+   "rect": [
+    391,
+    0,
+    189,
+    135
+   ],
+   "attache": [
+    94,
+    87
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x8",
+   "rect": [
+    581,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x8",
+   "rect": [
+    582,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x8",
+   "rect": [
+    583,
+    0,
+    213,
+    62
+   ],
+   "attache": [
+    106,
+    8
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x8",
+   "rect": [
+    797,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    144,
+    144
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x8",
+   "rect": [
+    798,
+    0,
+    219,
+    116
+   ],
+   "attache": [
+    109,
+    71
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x16",
+   "rect": [
+    0,
+    0,
+    392,
+    212
+   ],
+   "attache": [
+    197,
+    113
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x16",
+   "rect": [
+    393,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x16",
+   "rect": [
+    394,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x16",
+   "rect": [
+    395,
+    0,
+    377,
+    268
+   ],
+   "attache": [
+    188,
+    174
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x16",
+   "rect": [
+    773,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x16",
+   "rect": [
+    774,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x16",
+   "rect": [
+    775,
+    0,
+    377,
+    268
+   ],
+   "attache": [
+    188,
+    174
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x16",
+   "rect": [
+    1153,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x16",
+   "rect": [
+    1154,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x16",
+   "rect": [
+    1155,
+    0,
+    425,
+    124
+   ],
+   "attache": [
+    212,
+    17
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x16",
+   "rect": [
+    1581,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    285,
+    285
+   ]
+  },
+  {
+   "palier": 16,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x16",
+   "rect": [
+    1582,
+    0,
+    435,
+    230
+   ],
+   "attache": [
+    217,
+    142
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x32",
+   "rect": [
+    0,
+    0,
+    783,
+    422
+   ],
+   "attache": [
+    394,
+    225
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x32",
+   "rect": [
+    784,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x32",
+   "rect": [
+    785,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x32",
+   "rect": [
+    786,
+    0,
+    752,
+    537
+   ],
+   "attache": [
+    375,
+    349
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x32",
+   "rect": [
+    1539,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x32",
+   "rect": [
+    1540,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x32",
+   "rect": [
+    0,
+    538,
+    752,
+    537
+   ],
+   "attache": [
+    375,
+    349
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x32",
+   "rect": [
+    753,
+    538,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x32",
+   "rect": [
+    754,
+    538,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "bois",
+   "planche": "x32",
+   "rect": [
+    755,
+    538,
+    849,
+    247
+   ],
+   "attache": [
+    424,
+    35
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "sombre",
+   "planche": "x32",
+   "rect": [
+    1605,
+    538,
+    0,
+    0
+   ],
+   "attache": [
+    567,
+    567
+   ]
+  },
+  {
+   "palier": 32,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "tole",
+   "planche": "x32",
+   "rect": [
+    0,
+    1076,
+    869,
+    461
+   ],
+   "attache": [
+    434,
+    285
+   ]
+  }
+ ]
+}

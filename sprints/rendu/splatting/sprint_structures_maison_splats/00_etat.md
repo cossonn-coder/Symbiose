@@ -49,8 +49,8 @@ F5 en pause jusqu'au nouveau PC → le sprint livre une liste F5 (d), pas de F5.
 ## Tronçons (golden `bce813af…` intact partout)
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_atelier_structures.md` — bois scié + bac à compost + tuteur 2 hauteurs, **porte de décision** | **FAIT 2026-12-03 — porte PASSÉE** (non commité) |
-| ② | `02_petites_structures.md` — pile, ruche, pot, bac, supports, habitat, racines, voile, filet, voile fongique | à faire |
+| ① | `01_atelier_structures.md` — bois scié + bac à compost + tuteur 2 hauteurs, **porte de décision** | **FAIT 2026-12-03 — porte PASSÉE** (commité `8b253d7c`) |
+| ② | `02_petites_structures.md` — pile, ruche, pot, bac, supports, habitat, racines, voile, filet, voile fongique | **FAIT 2026-12-03** (non commité) |
 | ③ | `03_maison.md` — matériaux de mur/toit pavés en 2D + pièces, **porte atlas ×32** | à faire |
 | ④ | `04_vue_structures.md` — 5 adaptateurs `*.Splats.cs`, signaux, couvertures | à faire |
 | ⑤ | `05_vue_maison.md` — `HouseNode.Splats.cs`, soleil réel, pot intérieur | à faire |
@@ -90,9 +90,47 @@ Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en der
   (c) bac et tête : **1 lacet** (carré, invariant aux 4 rotations D35), inclinaison 0.
 - **Golden** `bce813af…` INTACT. Aucun C# touché.
 
+### ② Recettes des petites structures — FAIT 2026-12-03
+- **Livré** (outillage seul, aucun C#, `data/code/` lu seulement) : 8 recettes `recettes/structure_<objet>.js`, ÉTATS =
+  `poses` du manifeste (la vue choisit, jamais au hash), 1 lacet, inclinaison 0 :
+  `rondin` (pile : `fin|gros` × `gauche|droite`, couches `ecorce`/`bout`, attache = centre de l'axe, la vue empile la
+  pyramide 4-3-2-1 de DrawPile) · `ruche` (`plateau`/`corps`/`hausse`/`toit`, couches `bois`/`sombre`/`tole`, attache =
+  centre de la base, hauteurs `notes.dims_cm.hauteurs` ; trou de vol face sud) · `pot` (`godet`/`moyen`/`grand` =
+  VOLUME_GODET du moteur 2 L / moyenne géom. 12,25 L / PotVolumeRefL 75 L → h 4,9 / 12,1 / 30 cm ; couches
+  `arriere`/`avant`, l'intérieur seulement dans `arriere`) · `bac_culture` (`paroi_gauche|droite` 44 × 28 cm + `coin`) ·
+  `supports` (`noeud`/`chevron`/`traverse` × 2 obliques, couches `bois`/`fer`) · `habitat` (bûche percée `a|b|c` =
+  rang de la rondelle, couches `ecorce`/`bout`/`trous`) · `racines` (`chevelu`/`tassees`, ×4-×32) · `voile_fongique`
+  (`leger`/`moyen`/`dense` = même colonie coupée à l'âge 0,4/0,7/1, ×4-×32). Obliques (`structure.js OBLIQUES`) :
+  `gauche` = axe ∥ est (longe la face avant gauche), `droite` = axe ∥ sud. Fabrique : + `cylindre` (axe couché, section
+  tassée, bouts plats en couche à part). Matériaux pavables (`cuire_tapis.js`) : `tapis_voile.js` → `struct_voile`
+  (plis = ondes entières, couture **0** à tous paliers), `tapis_filet.js` → `struct_filet` (maille 4 cm, fils
+  dessus-dessous, option neuve **`sansSol`** = pas de terrain, jours VIDES ; couture 0 sauf ×32 9/1 265 472).
+  Contrôle : `controle_petites_structures.js` → `mesures/cps_x<z>.png` (actuel | splats assemblés comme ④) +
+  `controle_struct_voile_x4.png`, `controle_struct_filet_x16.png` ; `controle_structures.js` exporte ses outils.
+- **Lecture à l'œil** (`cps_x*`) : ruche 1/2/3 hausses distinctes dès ×1 (aussi ×0,5) ; bûche percée = tronçon
+  d'écorce dès ×2, trous lisibles dès ×8 seulement (Ø 8-12 mm = 0,6-1 px à ×2) — « hôtel » à ×2 tient à la forme +
+  l'osmie que posera ④ ; pile, pot (lèvre, ombre interne), bac de culture assemblé, treillis (nœuds), pergola
+  (chevrons), perchoir : nettement mieux que l'actuel dès ×2.
+- **Coût** [VM 16 cœurs, 8 recettes + 5 tâches de tapis en parallèle, charge `uptime` 3,5-4,7] : ruche 400 s, pot 355 s
+  (recuit 210 s), supports 351 s, bac 254 s, voile fongique 197 s, rondin 194 s, habitat 68 s, racines 54 s ; tapis
+  voile + filet ≈ 15 min murales (filet ×32 le plus long). **Poids : 1,5 Mo** (82 PNG + manifestes) ;
+  `assets/splats/` 94 → **96 Mo**. Déterminisme : recuisson de `racines` = mêmes octets.
+- **Écarts au kickoff / décisions** : (a) `mycelium.js` : `reseau(h, cfg)` paramétré (départ, pointes, domaine,
+  cible facultative) et exporté — défaut = la scène ; **écran de chargement recuit = mêmes octets** (sha256 vérifié) ;
+  (b) filet : un fil d'1 m recopié 9 fois par l'atelier était trop lourd (> 10 min à ×4, abandonné) → fils en
+  tronçons d'une maille ; maille 4 cm (pas 2,5) ; sous ×1 le filet est plein (maille < 1 px) ; (c) cordons fongiques
+  et racines (2-3 mm) cuits **dès ×4** seulement (en dessous : traits actuels gardés par ④) ; (d) pot : largeur =
+  `PotHalfCm` pour les 3 classes comme aujourd'hui → le godet de 2 L est une soucoupe de 32 cm × 5 cm (point F5 ;
+  le moteur ne donne pas de largeur) ; (e) aucun gabarit de bois scié ajouté : poteaux de pergola, montants de
+  treillis et tige d'habitat servis par la bande `piquet` (largeur du ruban = ④) ; (f) dimensions non-constantes du
+  C# (facteur 0,9 de DrawPile, 0,72 de DrawPot) recopiées et signalées ; px de HabitatAuxiliaire convertis à 0,39 px/cm.
+- **Golden** `bce813af…` INTACT. Aucun C# touché.
+
 
 ## §REPRISE
-① fait (porte passée) → prochains : ② et ③ (indépendants). Réutiliser `recettes/structure.js` (`dimCm`, `boite`,
-`planche`, couches `arriere`/`avant`) et `--jeu struct_bois` (ajouter un gabarit à `GABARITS` de `bois_scie.js`
-pour poteau de pergola, traverse…). Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon « à faire » ; exécution par `/sprint-auto
-sprint_structures_maison_splats`. Chaque tronçon met à jour sa ligne et ajoute son compte rendu ici.
+① et ② faits → prochains : ③ (maison, indépendant) puis ④ (vue des petites structures, après ②). Pour ④ : tables
+d'états aux manifestes `struct_*.json` (`poses`, `couches`, `notes.dims_cm`), obliques `gauche`/`droite`
+(structure.js OBLIQUES), assemblage de référence = `controle_petites_structures.js` ; voile/filet = géométries
+`voile`/`filet` de `tapis.json` (filet : texels vides = jours). Lire `CLAUDE.md` + ce fichier + le kickoff du
+premier tronçon « à faire » ; exécution par `/sprint-auto sprint_structures_maison_splats`. Chaque tronçon met à
+jour sa ligne et ajoute son compte rendu ici.

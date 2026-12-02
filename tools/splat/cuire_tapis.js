@@ -91,7 +91,7 @@ function sculpter(L, rec, P, res, v) {
   };
   const hf = (x, z) => { const w = poids(x, z); return (1 - w) * rec.sol(K, GRAINE_COMMUNE, x, z, P, res) + w * rec.sol(K, gv, x, z, P, res); };
   S.pre = (x, y, z) => x > -m && x < P + m && z > -m && z < P + m;
-  S.terrain(mat, { h: hf, x0: -m, x1: P + m, z0: -m, z1: P + m, res });
+  if (!rec.sansSol) S.terrain(mat, { h: hf, x0: -m, x1: P + m, z0: -m, z1: P + m, res });   // STRUCTURES ② : filet = objets seuls, jours vides
   // Communs (graine du matériau, touchent la bande) recopiés à ±P ; variante (intérieur) une fois.
   const proche = o => tore.distBord(o.x, o.z, P) - o.r < bande;
   for (const o of rec.objets(K, GRAINE_COMMUNE, P).filter(proche))

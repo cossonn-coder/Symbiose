@@ -76,6 +76,42 @@ function planche(ctx, h, g, c, d, a, k) {
   }
 }
 
+// OBLIQUES (②) : une pièce longue posée à plat (rondin, paroi, chevron, traverse) suit l'axe que
+// la rotation D35 lui donne à l'écran → cuite dans les DEUX sens, comme les faces du bac :
+// `gauche` = axe ∥ est (x ink), il longe la face avant GAUCHE (la face sud) ; `droite` = axe ∥ sud
+// (z ink), il longe la face avant DROITE (la face est). La vue choisit selon sa rotation.
+const OBLIQUES = { gauche: [1, 0, 0], droite: [0, 0, 1] };
+
+// CYLINDRE couché (rondin, traverse, bûche) : axe horizontal `u` (unitaire), centre `c` (cm), long
+// L, rayon r (cm) ; section tassée à l'oblique en hauteur (ellipse r × r·OBLIQUE), bouts PLATS. Le
+// flanc seul est échantillonné (couche k) ; `bouts` = couche des deux disques de bout (bois scié
+// clair, débordant de 1,5 mm), sinon pas de bout dessiné. Rend le repère [U, V, W] ; W = flanc
+// tourné vers la caméra (x + z > 0 : sud pour un axe ∥ x, est pour un axe ∥ z ; repère éventuellement
+// miroir, sans effet : la distance est symétrique).
+function cylindre(ctx, c, u, L, r, k, bouts = null) {
+  const w0 = [-u[2], 0, u[0]], sg = w0[0] + w0[2] < 0 ? -1 : 1;
+  const U = u, V = [0, 1, 0], W = w0.map(v => v * sg), R = r * CM, hl = (L * CM) / 2;
+  const sdCyl = (hL, rr) => (a, b, d) => {
+    const du = Math.abs(a) - hL, dr = Math.hypot(b / OBLIQUE, d) - rr;
+    return Math.min(Math.max(du, dr), 0) + Math.hypot(Math.max(du, 0), Math.max(dr, 0));
+  };
+  const anneaux = (rr, a0, a1) => (res, f) => {
+    const n = Math.max(6, Math.ceil((2 * Math.PI * rr) / res));
+    for (let a = a0, j = 0; a <= a1 + 1e-9; a += res, j++)
+      for (let i = 0; i < n; i++) { const t = ((i + (j % 2) * 0.5) / n) * 2 * Math.PI; f(a, rr * OBLIQUE * Math.sin(t), rr * Math.cos(t)); }
+  };
+  const ax = [U, V, W], o = ctx.P(c.map(v => v * CM));
+  ctx.S.solid(o, Math.hypot(hl, R) + 0.01, sdCyl(hl, R), anneaux(R, -hl, hl), ctx.mat(k), { res: Math.min(0.02, R / 3), ax });
+  if (bouts === null) return ax;
+  const e = 0.015 * CM * 10;   // 1,5 mm
+  for (const s of [-1, 1]) {
+    const oc = o.map((v, i) => v + U[i] * s * (hl + e / 2));
+    const disque = (res, f) => { for (let rr = 0; rr <= R * 0.94; rr += res) anneaux(Math.max(rr, 1e-4), s * e / 2, s * e / 2)(res, f); };
+    ctx.S.solid(oc, R + e, sdCyl(e / 2, R * 0.94), disque, ctx.mat(bouts), { res: Math.min(0.015, R / 4), ax });
+  }
+  return ax;
+}
+
 // Recette d'une structure. spec = { emprise_cm (largeur au sol, pour les paliers ≥ 3 px), rayonCm
 // (cadrage), couches?, poses? (états), lacets?, dims (cm, au manifeste), sculpter(ctx, h, etat) }.
 function recette(objet, spec) {
@@ -92,4 +128,4 @@ function recette(objet, spec) {
   });
 }
 
-module.exports = { dimCm, axes, boite, creux, planche, recette };
+module.exports = { dimCm, axes, boite, creux, planche, cylindre, OBLIQUES, recette };

@@ -2169,6 +2169,394 @@
      "ton_moyen": 2.258
     }
    }
+  },
+  "voile": {
+   "recette": "struct_voile",
+   "paliers": {
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "struct_voile_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      300,
+      1313,
+      1865,
+      1750,
+      856
+     ],
+     "ton_moyen": 2.255
+    },
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "struct_voile_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      761,
+      2620,
+      3631,
+      3403,
+      1753
+     ],
+     "ton_moyen": 2.227
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "struct_voile_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      3130,
+      10654,
+      14456,
+      13434,
+      6998
+     ],
+     "ton_moyen": 2.216
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "struct_voile_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      12486,
+      41992,
+      57510,
+      54018,
+      28682
+     ],
+     "ton_moyen": 2.228
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.8,
+     "planche": "struct_voile_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      32320,
+      85134,
+      115328,
+      106112,
+      50482
+     ],
+     "ton_moyen": 2.147
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.4006,
+     "planche": "struct_voile_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      78220,
+      168162,
+      228202,
+      205278,
+      98890
+     ],
+     "ton_moyen": 2.101
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "struct_voile_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 0,
+     "hist_tons": [
+      314608,
+      672974,
+      912270,
+      820124,
+      395032
+     ],
+     "ton_moyen": 2.099
+    }
+   }
+  },
+  "filet": {
+   "recette": "struct_filet",
+   "paliers": {
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.3,
+     "planche": "struct_filet_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      0,
+      2376,
+      3700,
+      8
+     ],
+     "ton_moyen": 2.611
+    },
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.3,
+     "planche": "struct_filet_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 1616,
+     "hist_tons": [
+      0,
+      100,
+      5484,
+      4896,
+      72
+     ],
+     "ton_moyen": 2.468
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.3,
+     "planche": "struct_filet_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 18672,
+     "hist_tons": [
+      0,
+      2400,
+      12528,
+      13696,
+      1376
+     ],
+     "ton_moyen": 2.468
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.3,
+     "planche": "struct_filet_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 75176,
+     "hist_tons": [
+      3840,
+      17248,
+      31920,
+      40376,
+      26128
+     ],
+     "ton_moyen": 2.567
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.3,
+     "planche": "struct_filet_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 173768,
+     "hist_tons": [
+      30944,
+      19076,
+      57444,
+      42524,
+      65620
+     ],
+     "ton_moyen": 2.43
+    },
+    "x16": {
+     "periode_cm": 100,
+     "pas_cm": 0.3,
+     "planche": "struct_filet_x16.png",
+     "cellule_px": [
+      1248,
+      624
+     ],
+     "variantes": 1,
+     "origine_px": [
+      624,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 316368,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 384878,
+     "hist_tons": [
+      56238,
+      34108,
+      107276,
+      77102,
+      119150
+     ],
+     "ton_moyen": 2.429
+    },
+    "x32": {
+     "periode_cm": 100,
+     "pas_cm": 0.2003,
+     "planche": "struct_filet_x32.png",
+     "cellule_px": [
+      2496,
+      1248
+     ],
+     "variantes": 1,
+     "origine_px": [
+      1248,
+      0
+     ],
+     "couture_texels": 9,
+     "couture_sur": 1265472,
+     "ecart_variantes": 0,
+     "ecart_sur": 0,
+     "vides": 1790698,
+     "hist_tons": [
+      192046,
+      95942,
+      294134,
+      270542,
+      471646
+     ],
+     "ton_moyen": 2.554
+    }
+   }
   }
  }
 }

@@ -48,37 +48,54 @@ function proche(pl, x, y) {
 
 // RÉSEAU : pousse SYNCHRONE (un pas par tour pour toutes les pointes) → la distance à la
 // spore = tour × PAS, le front avance d'un même pas partout (la vraie forme d'une colonie).
-function reseau(h) {
-  const noeuds = [{ x: SPORE[0], y: SPORE[1], d: 0, gen: 0 }];
+// LIB DE CROISSANCE (STRUCTURES ②, S7) : `cfg` paramètre le départ, les pointes initiales, le
+// domaine et la cible ; sans `cible` (voile fongique d'un tas, structure_voile_fongique.js), pas
+// de chimiotropisme ni de contact : la colonie pousse `tours` tours, âge = distance / distance max.
+// Le défaut (SCENE) rend la scène de chargement à l'identique (mêmes tirages, même ordre).
+const SCENE = {
+  depart: SPORE, cible: RACINE, tours: 400, ramif: 0.075, maxPointes: 70,
+  pointes: h => [0, 1, 2].map(k => -0.5 + k * 0.9 + (h(1, k) - 0.5) * 0.4),
+  dedans: (x, y) => !(x < BORNES.x0 || x > BORNES.x1 || y < BORNES.y0 || y > BORNES.y1)
+};
+function reseau(h, cfg = SCENE) {
+  const noeuds = [{ x: cfg.depart[0], y: cfg.depart[1], d: 0, gen: 0 }];
   const occupe = new Map(), cle = (x, y) => `${Math.floor(x / 0.09)},${Math.floor(y / 0.09)}`;
-  let pointes = [0, 1, 2].map(k => ({ n: 0, th: -0.5 + k * 0.9 + (h(1, k) - 0.5) * 0.4, gen: 0, br: k }));
-  let contact = null, tour = 0, brSuivant = 3;
-  while (pointes.length && tour < 400) {
+  let pointes = cfg.pointes(h).map((th, k) => ({ n: 0, th, gen: 0, br: k }));
+  let contact = null, tour = 0, brSuivant = pointes.length;
+  while (pointes.length && tour < cfg.tours) {
     tour++;
     const suivantes = [];
     for (const [i, t] of pointes.entries()) {
       const a = noeuds[t.n];
-      const r = proche(RACINE, a.x, a.y);
-      const attrait = 0.22 * Math.exp(-r.d / 2.2);                    // chimiotropisme
-      const vise = Math.atan2(r.p[1] - a.y, r.p[0] - a.x);
-      let dth = Math.atan2(Math.sin(vise - t.th), Math.cos(vise - t.th));
+      let dth = 0, attrait = 0;
+      if (cfg.cible) {
+        const r = proche(cfg.cible, a.x, a.y);
+        attrait = 0.22 * Math.exp(-r.d / 2.2);                        // chimiotropisme
+        const vise = Math.atan2(r.p[1] - a.y, r.p[0] - a.x);
+        dth = Math.atan2(Math.sin(vise - t.th), Math.cos(vise - t.th));
+      }
       let th = t.th + (h(10 + tour, i * 7 + t.br) - 0.5) * 0.5 + dth * attrait;
       const x = a.x + PAS * Math.cos(th), y = a.y + PAS * Math.sin(th);
-      if (x < BORNES.x0 || x > BORNES.x1 || y < BORNES.y0 || y > BORNES.y1) continue;
+      if (!cfg.dedans(x, y)) continue;
       const k = cle(x, y);
       if (occupe.has(k) && occupe.get(k) !== t.br) continue;           // anastomose : la pointe s'arrête
       const n = noeuds.push({ x, y, d: a.d + PAS, gen: t.gen, parent: t.n, br: t.br }) - 1;
       occupe.set(k, t.br);
-      if (!contact && proche(RACINE, x, y).d < 0.12) { contact = { n, d: a.d + PAS, p: [x, y] }; continue; }
+      if (cfg.cible && !contact && proche(cfg.cible, x, y).d < 0.12) { contact = { n, d: a.d + PAS, p: [x, y] }; continue; }
       suivantes.push({ n, th, gen: t.gen, br: t.br });
       // Ramification latérale, plus rare loin de la spore (le réseau se densifie à l'arrière).
-      if (suivantes.length < 70 && h(30 + tour, i * 13 + t.br) < 0.075) {
+      if (suivantes.length < cfg.maxPointes && h(30 + tour, i * 13 + t.br) < cfg.ramif) {
         const cote = h(31 + tour, t.br) < 0.5 ? -1 : 1;
         suivantes.push({ n, th: th + cote * (0.6 + 0.5 * h(32 + tour, t.br)), gen: t.gen + 1, br: brSuivant++ });
       }
     }
     pointes = suivantes;
     if (contact && tour * PAS > contact.d * AGE_MAX_RESEAU / AGE_CONTACT) break;
+  }
+  if (!cfg.cible) {
+    const dMax = Math.max(...noeuds.map(nd => nd.d));
+    for (const nd of noeuds) nd.age = nd.d / dMax;
+    return { noeuds, contact: null };
   }
   if (!contact) throw new Error('le réseau n\'a pas atteint la racine : régler PAS / attrait');
   for (const nd of noeuds) nd.age = Math.min(AGE_MAX_RESEAU, AGE_CONTACT * nd.d / contact.d);
@@ -183,4 +200,4 @@ function scene(S, M, h, avecMycelium = true) {
   return { noeuds, contact, champi };
 }
 
-module.exports = { COULEURS, scene, SOL };
+module.exports = { COULEURS, scene, SOL, reseau, PAS };

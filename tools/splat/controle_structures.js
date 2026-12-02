@@ -167,4 +167,7 @@ function principal() {
   }
 }
 
-principal();
+// ② : controle_petites_structures.js reprend la toile, les tracés et la pose des pièces.
+if (require.main === module) principal();
+module.exports = { RACINE, SPLATS, PX, PY, PZ, FOND, MARGE, PALIERS, RAMPE, couleurCs, mix, toile, point, polygone, trait, polyligne,
+  disque, off, planche, manifeste, poserPiece, ruban, tuteurActuel, tuteurSplat };
