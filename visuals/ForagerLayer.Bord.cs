@@ -105,7 +105,8 @@ namespace Symbiose
 					Vector2 scr = DecorLayer.EdgePoint(c.Cote, p.X, p.Y) + new Vector2(0f, -lift);
 					if (!vis.HasPoint(scr)) continue;
 					pose = true;
-					if (_icones) FauneIcones.Poser(_lot, guilde, scr, 2f * rayonPx * z, Vector2.One * px1, px1, h, 1f);
+					if (_splats) PoserButineur(guilde, scr, rayonPx, h, 1f, f >= DwellRatio, false, t);
+					else if (_icones) FauneIcones.Poser(_lot, guilde, scr, 2f * rayonPx * z, Vector2.One * px1, px1, h, 1f);
 					else { col.A = BaseAlpha; _lot.Grain(scr, rayonPx, col); }
 				}
 			return pose;

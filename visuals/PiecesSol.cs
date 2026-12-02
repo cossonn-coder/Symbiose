@@ -61,6 +61,9 @@ namespace Symbiose
 			public (int Echelle, float Cm)[] Classes = { (100, 0f) };
 			public string[] Couches = { "" };
 			public bool Presente;
+			// FAUNE ⑤ : poses nommées (nom → variante) et teintes par couche ([couleur, ton]) du manifeste.
+			public Dictionary<string, int> Poses = new();
+			public Dictionary<string, (int Couleur, int Ton)> Teintes = new();
 			// (palier ×2, échelle, couche, lacet, variante, planche, rect, attache) — inclinaison 0, sains.
 			public readonly List<(int P2, Cle C, string Planche, Rect2I R, Vector2I A)> Entrees = new();
 		}
@@ -111,15 +114,16 @@ namespace Symbiose
 		}
 
 		/// <summary>Le jeu `nom` (recettes données, « recette:classe » pour une seule classe) au palier `z` ; null = interrupteur coupé ou
-		/// recette/planche absente (avertissement une fois) → ancien dessin.</summary>
-		internal static Jeu JeuDe(string nom, string[] recettes, float z)
+		/// recette/planche absente (avertissement une fois) → ancien dessin. FAUNE ⑤ : `toutesVariantes`
+		/// lève la réduction à une variante dès ×16 — chez la faune, une variante est une POSE (un signal).</summary>
+		internal static Jeu JeuDe(string nom, string[] recettes, float z, bool toutesVariantes = false)
 		{
 			if (!PlantRenderer.SplatsActifs) return null;
 			if (_jeux.TryGetValue(nom, out var j) && j.Palier == z) return j;
 			if (_rates.Contains(nom + "@" + z)) return null;
 			if (j != null) { Octets -= j.Octets; j.Tex.Dispose(); _jeux.Remove(nom); }
 			ulong t0 = Time.GetTicksUsec();
-			j = Construire(recettes, z);
+			j = Construire(recettes, z, toutesVariantes);
 			if (j == null) { _rates.Add(nom + "@" + z); return null; }
 			_jeux[nom] = j;
 			Octets += j.Octets;
@@ -148,6 +152,13 @@ namespace Symbiose
 				j.Recettes[recette].Lacets);
 
 		internal static int Variante(Jeu j, string recette, uint h) => (int)(h % (uint)j.Recettes[recette].Variantes);
+
+		/// <summary>FAUNE ⑤ : la recette a-t-elle un manifeste (sinon la couche garde son ancien dessin) ?</summary>
+		internal static bool Existe(string recette) => ManifesteDe(recette) != null;
+
+		/// <summary>FAUNE ⑤ : variante de la pose nommée (`repos`, `alerte`, `vol_a`…), 0 si absente.</summary>
+		internal static int Pose(Jeu j, string recette, string nom) =>
+			j.Recettes[recette].Poses.TryGetValue(nom, out int v) ? v : 0;
 
 		/// <summary>Indice d'une couche nommée (0 si la recette n'en a qu'une).</summary>
 		internal static int Couche(Jeu j, string recette, string nom) =>
@@ -186,7 +197,7 @@ namespace Symbiose
 
 		// --- Construction ---------------------------------------------------------------
 
-		private static Jeu Construire(string[] recettes, float z)
+		private static Jeu Construire(string[] recettes, float z, bool toutesVariantes)
 		{
 			int p2 = Mathf.RoundToInt(z * 2f);
 			var jeu = new Jeu { Palier = z };
@@ -202,11 +213,11 @@ namespace Symbiose
 				int seule = nc.Length > 1 ? nc[1].ToInt() : -1;
 				var m = ManifesteDe(r);
 				if (m == null) return null;
-				bool uneVariante = z >= PalierUneVariante;
+				bool uneVariante = z >= PalierUneVariante && !toutesVariantes;
 				var gardees = m.Entrees.FindAll(e => e.P2 == p2 && (seule < 0 || e.C.Classe == seule)
 					&& (!uneVariante || e.C.Variante == 0));
 				jeu.Recettes[r] = new Manifeste { Lacets = m.Lacets, Variantes = uneVariante ? 1 : m.Variantes, Classes = m.Classes,
-					Couches = m.Couches, Presente = gardees.Count > 0 };
+					Couches = m.Couches, Presente = gardees.Count > 0, Poses = m.Poses, Teintes = m.Teintes };
 				foreach (var e in gardees)
 				{
 					string fichier = $"{SplatPlanches.Dossier}{r}_{e.Planche}.png";
@@ -266,6 +277,14 @@ namespace Symbiose
 			var d = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
 			m = new Manifeste { Lacets = d["lacets"].AsInt32(), Variantes = d["variantes"].AsInt32() };
 			if (d.TryGetValue("couches", out var cs)) m.Couches = cs.AsStringArray();
+			if (d.TryGetValue("poses", out var ps))
+				foreach (var kv in ps.AsGodotDictionary()) m.Poses[kv.Key.AsString()] = kv.Value.AsInt32();
+			if (d.TryGetValue("teintes", out var ts))
+				foreach (var kv in ts.AsGodotDictionary())
+				{
+					int[] t = kv.Value.AsInt32Array();
+					m.Teintes[kv.Key.AsString()] = (t[0], t[1]);
+				}
 			if (d.TryGetValue("classes", out var cl))
 			{
 				var t = new List<(int, float)>();

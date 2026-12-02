@@ -44,7 +44,7 @@ Golden attendu : **`bce813af…` INTACT à chaque tronçon** (vue + outillage ; 
 | ② | `02_invertebres_butineurs.md` — 13 espèces + pollen (lombric : portrait seul) | **FAIT 2026-12-02** (non commité) |
 | ③ | `03_vertebres.md` — 7 espèces | **FAIT 2026-12-02** (non commité) |
 | ④ | `04_champignons.md` — 13 × 4 stades × 3 classes | **FAIT 2026-12-02** (non commité) |
-| ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | à faire |
+| ⑤ | `05_vue_faune.md` — MacroLife, ForagerLayer, PlancheFaune, nuée ; alerte, vol | **FAIT 2026-12-02** (non commité) |
 | ⑥ | `06_vue_champignons.md` — palette indexée, pousse, putréfaction | à faire |
 | ⑦ | `07_portraits.md` — 36 portraits + fiche mono de l'encyclopédie | à faire |
 | ⑧ | `08_revue_f5.md` — revue ×0,5→×32, liste F5 (c), clôture | à faire |
@@ -175,7 +175,38 @@ les variantes sont des POSES (⑤⑥ doivent lever cette réduction, jamais reti
 - **Points F5 (c)** : pleurote/polypore peu lisibles ; inclinaison « en arrière » des chapeaux ; quelques verrues
   flottantes sous le chapeau putride du tue-mouches ; anneau/volve des amanites discrets ; seuil ×2 vs ×4 (C7, ⑥).
 
+### ⑤ Vue faune — FAIT 2026-12-02 (non commité, golden `bce813af…` INTACT, build 0 avert.)
+- **Fait** : atelier commun `visuals/FaunePieces.cs` (jeu par espèce, palettes par couche, `LotsFaune` = un lot par
+  atlas) ; partials `MacroLife.Splats.cs` (mode, pose repos/alerte, ancien dessin déporté) et `ForagerLayer.Splats.cs`
+  (vol_a/vol_b à 7 Hz déphasé au hash, `pose` sur la corolle, pollen en pièce) ; `.Bord.cs` (insectes de lisière en
+  pièces) ; `MacroLife.Mare.cs` (`PalierPiece` du plancher libellule) ; `NueeMoustiques.cs` (points en aplats encodés
+  sur l'atlas `faune_moustique`) ; `PlancheFaune.cs` (mode pièces + colonnes ×8 des autres poses) ; `PiecesSol.cs`
+  (option `toutesVariantes`, lecture `poses`/`teintes`, `Pose`, `Existe`). Mode coupé (Maj+F11, manifeste absent) :
+  icônes / rectangles d'avant, entiers (un nœud = un matériau → mode par COUCHE, jamais par bête).
+- **Écarts au kickoff / décisions** : (a) **un jeu PAR ESPÈCE** (`faune_<e>`), pas un jeu « faune » : à ×32 la somme
+  des atlas dépasse 16 384 px (rapace seul 8 173) → +1 envoi GPU par espèce à pièces présente ; les points (< 3 px)
+  vont dans le 1er lot ouvert (pas d'envoi de plus). (b) **Ton fixe** d'une couche (taches, yeux, membranes) : la
+  pièce porte des tons cuits relatifs → palette dérivée du k-ième ton de la rampe (le soleil module encore ±). (c)
+  **Sursaut supprimé** en mode pièces (pose `alerte` sur place) ; gardé en mode coupé. (d) Cap au hash compris comme
+  angle MONDE (`PiecesSol.Lacet`, D35). (e) Questions ouvertes tranchées au plus conservateur : **taille √2 + grain
+  GARDÉE** (cohérente avec les plantes, aucune mise à l'échelle non entière) ; **puceron = point** (règle C6 < 3 px :
+  ses pièces ×16-×32 ne servent pas, 1 ligne à changer) ; **plancher libellule = pièce du palier au-dessus posée à
+  son grain** (×1 → ×2, ×2 → ×4, ×4 → ×8) ; **rapace sans altitude** (comme l'icône, D117). (f) `faune.js` lit
+  `Poser(_lot, "pollen", … 2.4f * z` dans ForagerLayer.cs : ligne conservée intacte.
+- **Banc** [VM, charge `uptime` 3,8-5,9] : planche `-K` en pièces OK (toutes poses, 4 paliers) ; en jeu (`full`,
+  1650,950 et 300,1700) ×1, ×4, ×8 : merle, carabe, geai, couleuvre, rapace, butineurs ailés lus ; **alerte vue**
+  (`-E arroser@300,1700`, ×8 : merle ailes levées, carabe élytres ouvertes, puis retour au repos) ; ×16/×32 :
+  jeux construits sans débordement (bourdon ×32 = 385 ms de construction au 1er zoom [n=1]) mais AUCUNE bête cadrée ;
+  rotation `-r 1` sans erreur, aucune bête cadrée → non jugée à l'œil.
+- **Perf** : draw calls non isolés — `perf_vm` en ON vs ON masqué (MacroLife+ForagerLayer) = 145 / 145 [n=1 chacun,
+  bruit d'état], banc E = hiver sans bête (MacroDraw 0,00 ms, inexploitable). Estimation : ≤ ~16 envois de plus à ×4
+  au point 1650,950 [compté sur les jeux chargés, pas au compteur]. À mesurer au ⑧ (banc d'été avec bêtes cadrées).
+- **Points F5 (c)** : taille √2 + grain vs icônes ; puceron point ou pièce ; plancher libellule ; rapace au sol (66 cm
+  d'envergure, très grand à ×4) ; ton fixe des membranes/taches ; bête sous le feuillage (ordre de couche inchangé) ;
+  battement 7 Hz ; un petit recul au geste est-il regretté ? ; cap des butineurs au hash (pas dans le sens du vol) ;
+  à-coup au 1er zoom ×32 (construction des atlas).
+
 ## REPRISE
-①②③④ FAITS (④ non commité au moment de l’écriture). Prochain : ⑤ (après ②③) ou ⑥ (après ④).
+①②③④⑤ FAITS (⑤ non commité au moment de l’écriture). Prochain : ⑥ (après ④), puis ⑦, ⑧.
 Lire `CLAUDE.md`, ce fichier, la conception, puis le kickoff du premier tronçon « à faire ». Lancer :
 `/sprint-auto sprint_faune_champignons_splats`.

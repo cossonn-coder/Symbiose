@@ -10,6 +10,11 @@
 // vit donc dans son propre Node2D, enfant de MacroLife (masqué avec lui, touche I),
 // qui redessine ses ≤ 48 pixels à 12 Hz — et RIEN quand il n'y a pas de nuée à l'écran.
 // Pas de Random : la danse est une somme de sinus déphasés au hash de la bête.
+//
+// FAUNE EN SPLATS ⑤ (décision C8) : la nuée reste des POINTS dansants, mais ses pixels
+// passent en codes de palette — aplats encodés (PiecesSol.EncoderAplat) dans un lot sur
+// l'atlas du jeu `faune_moustique` (son texel plat), matériau des pièces : ils suivent le
+// soleil réel comme les bêtes. Maj+F11 (pièces coupées) : les DrawRect littéraux d'avant.
 
 using Godot;
 using System.Collections.Generic;
@@ -30,6 +35,9 @@ namespace Symbiose
 		private readonly List<(Vector2 W, uint Phase)> _m = new();
 		private float _acc;
 		private bool _dessinee;   // une image non vide est à l'écran
+		private readonly LotTriangles _lot = new() { Encodeur = PiecesSol.EncoderAplat };
+		private PiecesSol.Jeu _jeu;   // ⑤ : atlas du moustique (texel plat) ; null = DrawRect
+		private int _mode = -1;
 
 		public void Poser(List<(Vector2, uint)> moustiques)
 		{
@@ -40,6 +48,13 @@ namespace Symbiose
 
 		public override void _Process(double delta)
 		{
+			int mode = (FaunePieces.Actives ? 1 : 0) | PiecesSol.Tic() << 1;
+			if (mode != _mode)
+			{
+				_mode = mode;
+				Material = (mode & 1) != 0 ? PiecesSol.Materiau : null;
+				QueueRedraw();
+			}
 			if (_m.Count == 0 || WorldView.CurrentZoom < ZoomMin)
 			{
 				if (_dessinee) QueueRedraw();   // une image vide pour effacer
@@ -54,8 +69,10 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			_dessinee = false;
+			_lot.Vider();
 			float zoom = WorldView.CurrentZoom;
 			if (_m.Count == 0 || zoom < ZoomMin) return;
+			_jeu = (_mode & 1) != 0 ? FaunePieces.Jeu("moustique", zoom) : null;
 			float px1 = 1f / zoom;   // 1 pixel interne, en px canvas
 			Rect2 vis = MargeVue.CadreCouche(CullMarginPx);
 			float t = Time.GetTicksMsec() / 1000f;
@@ -75,12 +92,21 @@ namespace Symbiose
 					// Un moustique = un pixel de corps + un pixel d'aile CLAIRE au-dessus,
 					// qui bat (s'éteint un instant) : l'éclat clair se lit sur l'eau
 					// sombre, le corps sur la vase et la terre claires.
-					DrawRect(new Rect2(p, new Vector2(px1, px1)), Corps);
+					Pixel(new Rect2(p, new Vector2(px1, px1)), Corps);
 					if (Mathf.Sin(t * 9f + a) > -0.4f)
-						DrawRect(new Rect2(p - new Vector2(0f, px1), new Vector2(px1, px1)), Aile);
+						Pixel(new Rect2(p - new Vector2(0f, px1), new Vector2(px1, px1)), Aile);
 					_dessinee = true;
 				}
 			}
+			if (_jeu != null) _lot.Dessiner(this, _jeu.Tex);
+		}
+
+		// Un pixel de la nuée : aplat encodé dans le lot (pièces), sinon DrawRect littéral.
+		private void Pixel(Rect2 r, Color c)
+		{
+			if (_jeu == null) { DrawRect(r, c); return; }
+			_lot.Triangle(r.Position, new Vector2(r.End.X, r.Position.Y), r.End, c);
+			_lot.Triangle(r.Position, r.End, new Vector2(r.Position.X, r.End.Y), c);
 		}
 	}
 }

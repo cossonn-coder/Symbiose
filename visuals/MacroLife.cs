@@ -353,11 +353,10 @@ namespace Symbiose
 			if (_purgeAt >= 0f && now >= _purgeAt) Purger(now);
 			if (!Visible) return;              // touche I : aucun dessin
 			Vector2 orient = WorldView.WorldToScreen(0f, 0f);   // signature de rotation
-			if (WorldView.CurrentZoom != _lastZoom || _margeVersion != MargeVue.Version
-				|| orient != _lastOrient || _icones != PaletteIndexee.Active)
+			// MajMode d'abord (`|` non court-circuité) : pièces / icônes / rectangles (.Splats.cs).
+			if (MajMode() | WorldView.CurrentZoom != _lastZoom || _margeVersion != MargeVue.Version
+				|| orient != _lastOrient)
 			{
-				_icones = PaletteIndexee.Active;
-				Material = _icones ? PaletteIndexee.Materiau : null;
 				_lastZoom = WorldView.CurrentZoom;
 				_margeVersion = MargeVue.Version;
 				_lastOrient = orient;
@@ -396,6 +395,7 @@ namespace Symbiose
 		private void DessinerMacro()
 		{
 			_lot.Vider();
+			_lots.Vider();
 			if (_entries.Count == 0) return;
 			float zoom = Mathf.Max(WorldView.CurrentZoom, 0.01f);
 			float px1 = 1f / zoom;   // 1 pixel interne, en px canvas
@@ -418,7 +418,8 @@ namespace Symbiose
 				if (alpha <= 0f) continue;
 				float wx = e.Wx, wy = e.Wy;
 				float ts = now - e.SignalAt;
-				if (e.SignalAt >= 0f && ts < SignalSec)
+				bool alerte = e.SignalAt >= 0f && ts < SignalSec;
+				if (alerte && !_splats)   // en pièces : pose `alerte` sur place (.Splats.cs)
 				{
 					// Sursaut amorti, déphasé par le hash de la clé.
 					float amp = SignalAmpCm * (1f - ts / SignalSec);
@@ -428,16 +429,10 @@ namespace Symbiose
 				}
 				Vector2 scr = WorldView.WorldToScreen(wx, wy);
 				if (!vis.HasPoint(scr)) continue;
-				if (_icones)
-				{
-					FauneIcones.Poser(_lot, e.Guild, scr, w * zoom, new Vector2(w, h), px1,
-									  e.Phase, alpha);   // icône OPAQUE au repos : un alpha
-					// partiel mêlerait le sol au pixel (le merle virait au gris neutre, banc ⑤)
-					continue;
-				}
-				col.A = BaseAlpha * alpha;
-				DrawRect(new Rect2(scr.X - w * 0.5f, scr.Y - h * 0.5f, w, h), col);
+				if (_splats) PoserSplat(e, scr, w, h, zoom, alpha, alerte);
+				else PoserAncien(e, col, scr, w, h, zoom, alpha);   // icône / rectangle (.Splats.cs)
 			}
+			if (_splats) _lots.Dessiner(this);
 			if (!_icones) return;
 			FauneIcones.Televerser();
 			_lot.Dessiner(this, FauneIcones.Texture);

@@ -283,12 +283,7 @@ namespace Symbiose
 		private void ProcessButineurs(double delta)
 		{
 			if (!Visible) return;
-			if (_icones != PaletteIndexee.Active)
-			{
-				_icones = PaletteIndexee.Active;
-				Material = _icones ? PaletteIndexee.Materiau : null;
-				QueueRedraw();
-			}
+			if (MajMode()) QueueRedraw();   // pièces splat / icônes / grains (ForagerLayer.Splats.cs)
 			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
 			if (zoomOk != _lastZoomOk) { _lastZoomOk = zoomOk; QueueRedraw(); }
 			ProcessBord(delta);   // LISIÈRE NUE ② (ForagerLayer.Bord.cs)
@@ -327,6 +322,7 @@ namespace Symbiose
 		{
 			_dessinNonVide = false;
 			_lot.Vider();
+			_lots.Vider();
 			bool jardin = WorldView.CurrentZoom >= MinZoom && _entries.Count > 0;
 			if (!jardin && !BordVisible) return;
 			Rect2 vis = (GetCanvasTransform().AffineInverse()
@@ -350,6 +346,7 @@ namespace Symbiose
 				// Position du vol : saut bouclé entre les fleurs cibles. Déphasé par
 				// le hash (chaque insecte démarre ailleurs dans son cycle).
 				Vector2 scr; float lift = 0f;
+				bool vol = true;   // ⑤ : en vol (ou stationnaire) vs posé sur la corolle
 				int k = e.Hops.Length;
 				float ph = (e.Phase & 0xffff) / 65536f;
 				if (k <= 1)
@@ -366,7 +363,8 @@ namespace Symbiose
 					int i = Mathf.PosMod((int)Mathf.Floor(seg), k);
 					float f = seg - Mathf.Floor(seg);
 					Vector2 cur = e.Hops[i];
-					if (f < DwellRatio)
+					vol = f >= DwellRatio;
+					if (!vol)
 						scr = WorldView.WorldToScreen(cur.X, cur.Y);
 					else
 					{
@@ -380,7 +378,7 @@ namespace Symbiose
 				}
 				scr.Y += lift;
 				if (!vis.HasPoint(scr)) continue;
-
+				if (_splats) { PoserButineur(e.Guild, scr, radiusPx, e.Phase, alpha, vol, e.Carrying, now); continue; }
 				if (_icones)
 				{
 					float z = WorldView.CurrentZoom, px1 = 1f / z;
@@ -401,7 +399,8 @@ namespace Symbiose
 			}
 			bool bord = PoserBord(vis);
 			if (_icones) FauneIcones.Televerser();
-			_lot.Dessiner(this, _icones ? FauneIcones.Texture : null);
+			if (_splats) _lots.Dessiner(this);
+			else _lot.Dessiner(this, _icones ? FauneIcones.Texture : null);
 			if (gone != null) foreach (string k in gone) _entries.Remove(k);
 			_dessinNonVide = _entries.Count > 0 || bord;
 		}

@@ -37,6 +37,12 @@ namespace Symbiose
 		private static float PlancherPx(string guilde, float zoom) => guilde != "libellule" ? 0f
 			: Mathf.Lerp(8f, 20f, Mathf.Clamp((zoom - 1f) / 3f, 0f, 1f));
 
+		// FAUNE ⑤ : palier de la PIÈCE splat qui tient ce plancher — celle du palier au-dessus
+		// (cuite ×2-×32), posée à son grain : ×1 → pièce ×2 (≈ 7-8 px grain compris), ×2 → ×4
+		// (11-13 px), ×4 → ×8 (22 px) ; dès ×8 la taille réelle. Les autres : le palier affiché.
+		private static float PalierPiece(string guilde, float zoom) =>
+			guilde != "libellule" || zoom >= 8f ? zoom : Mathf.Max(2f, 2f * zoom);
+
 		// Le moustique est confié à la nuée : le peintre principal le saute.
 		private static bool EnNuee(string guilde) => guilde == "moustique";
 
