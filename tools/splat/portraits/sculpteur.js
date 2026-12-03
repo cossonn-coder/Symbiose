@@ -59,6 +59,17 @@ function place(S, { Q, T, s, resMin = 0, resMax = Infinity, detasser = false }) 
     tube(pts, r0, r1, mat, o) { return S.tube(pts.map(P), r(r0), r(r1), mat, opts(o)); },
     puff(loops, c, h, mat, o) { return S.puff(loops.map(l => l.map(([x, y]) => [s * x, s * y])), P(c), s * h, mat, opts(o)); },
     lathe(c, L, prof, mat, o) { return S.lathe(P(c), s * L, r(prof), mat, opts(o)); },
+    // ICÔNES EN SPLATS ③ : pièces de structure (bois d'œuvre en boîtes, prismes convexes) assemblées
+    // dans une icône (lib/pieces_icones.js). Boîte : demi-tailles et arrondi `rd` à l'échelle, axes
+    // tournés comme une boule ; convexe : faces dans SON repère (o.ax, tourné par Q), distances × s.
+    box(c, d, mat, o) {
+      const oo = axes(opts(o));
+      if (o && 'rd' in o) oo.rd = s * o.rd;
+      return S.box(P(c), r(d), mat, oo);
+    },
+    convex(c, plans, mat, o) {
+      return S.convex(P(c), plans.map(p => ({ n: p.n, d: s * p.d })), mat, axes(opts(o)));
+    },
     // Champignons (⑦) : anneau et solide LOCAL (distance signée + échantillons dans le repère
     // du solide) — mis à l'échelle s, leur repère tourné par Q comme celui d'une boule.
     torus(c, R, rr, mat, o) { return S.torus(P(c), s * R, s * rr, mat, axes(opts(o))); },

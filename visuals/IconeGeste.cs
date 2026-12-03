@@ -16,8 +16,12 @@
 //   G  vert sombre        (feuillage)         V  vert clair       (pousse tendre)
 //   E  eau                (bleu moyen)        A  eau claire       (reflet de ciel)
 //   R  rouge              (accent fruit)      Y  jaune            (accent fleur)
+//   P  rose               (accent fleur)      U  violet           (accent fleur)
 //
-// 16 lettres : c'est la CONTRAINTE qui fait la cohérence (une icône SNES tient en
+// P et U (ICÔNES EN SPLATS ③) : ajoutées pour les pastilles de graine — la fleur de la
+// violette, de la bourrache, de la lavande ou de la consoude n'existait qu'en gris sans elles.
+//
+// 16 lettres (18 depuis ③) : c'est la CONTRAINTE qui fait la cohérence (une icône SNES tient en
 // 4 à 6 couleurs ; toutes les icônes piochent dans le même petit nuancier). Les
 // lettres K, W, S, Y sont celles de la main gantée : son rendu ne change pas.
 // La SILHOUETTE d'un geste pressenti = la même grille, toutes lettres confondues
@@ -56,6 +60,7 @@ namespace Symbiose
 			['G'] = 2,  ['V'] = 5,
 			['E'] = 28, ['A'] = 29,
 			['R'] = 30, ['Y'] = 31,
+			['P'] = 32, ['U'] = 33,   // ICÔNES EN SPLATS ③ : rose, violet (pastilles de graine)
 		};
 		// Teinte unique des silhouettes : ardoise moyenne, lisible sur la plaque
 		// sombre des cases (c'est le gris qu'avaient déjà les gestes pressentis).
@@ -121,6 +126,18 @@ namespace Symbiose
 			if (grille == null) return null;
 			tex = silhouette ? CuireSilhouette(grille, echelle) : Cuire(grille, echelle);
 			_cache[cle] = tex;
+			return tex;
+		}
+
+		/// <summary>Texture (en cache) d'une grille qui n'est pas une icône de geste — pastille de
+		/// réglage cuite (ICÔNES EN SPLATS ③) : `cle` la range (« pastille/graine/Tomato »), sans
+		/// collision avec les verbes. Jetée avec les autres par OublierCache / Liberer.</summary>
+		public static ImageTexture TextureGrille(string cle, string[] grille, int echelle)
+		{
+			var k = (cle, echelle, false);
+			if (_cache.TryGetValue(k, out ImageTexture tex)) return tex;
+			tex = Cuire(grille, echelle);
+			_cache[k] = tex;
 			return tex;
 		}
 
@@ -194,6 +211,8 @@ namespace Symbiose
 			foreach (string verbe in IconesSplats.Verbes())
 				if (GrilleCs(verbe) == null) defauts.Add($"{verbe} : icône cuite sans grille C# de repli");
 			foreach (string e in IconesSplats.Ecartees) defauts.Add($"splats {e} (repli sur la grille C#)");
+			foreach (string verbe in IconesSplats.Objets())   // ③ : objet en main cuit sans repli
+				if (!ObjetsEnMain.Grilles.ContainsKey(verbe)) defauts.Add($"{verbe} : objet en main cuit sans grille C# de repli");
 			return defauts;
 		}
 

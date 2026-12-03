@@ -172,7 +172,8 @@ namespace Symbiose
 							_grainesEspece.TryGetValue(_seeds[i].Key, out var nom) ? nom : null);
 						AjouterPastille(ReglagePastille.Forme.Graine, NomGraine(_seeds[i].Key), feuille, fruit,
 										_catalogueOuvert ? () => { _seedIndex = idx; _catalogueOuvert = false; }
-														 : () => { _catalogueOuvert = true; });
+														 : () => { _catalogueOuvert = true; },
+										nom != null ? "graine/" + nom : null);
 						if (!_catalogueOuvert) break;
 					}
 					break;
@@ -182,7 +183,7 @@ namespace Symbiose
 						int idx = i;
 						AjouterPastille(ReglagePastille.Forme.Substrat, Substrats[i].Replace('_', ' '),
 										TeintesSubstrat[i].Fond, TeintesSubstrat[i].Grain,
-										() => { _substratIndex = idx; });
+										() => { _substratIndex = idx; }, "substrat/" + Substrats[i]);
 					}
 					break;
 				case Reglage.Paillis:
@@ -191,7 +192,7 @@ namespace Symbiose
 						int idx = i;
 						var teinte = MulchLayer.CouleurNature(Natures[i]);
 						var p = AjouterPastille(ReglagePastille.Forme.Paillis, Natures[i], teinte, teinte,
-												() => { _natureIndex = idx; });
+												() => { _natureIndex = idx; }, "paillis/" + Natures[i]);
 						// Stock qui ne couvre pas un geste → pâlie, sans chiffre.
 						p.Estompe = _paillisDispo != null && !_paillisDispo.Contains(Natures[i]);
 					}
@@ -200,12 +201,14 @@ namespace Symbiose
 		}
 
 		// Pose une pastille ; `choisir` écrit l'index concerné, puis on rafraîchit le
-		// texte du HUD et le cadre de la rangée.
+		// texte du HUD et le cadre de la rangée. `motif` = clé de sa grille cuite en splats
+		// (ICÔNES EN SPLATS ③, « graine/Tomato »), null = le dessin de ReglagePastille.
 		private ReglagePastille AjouterPastille(ReglagePastille.Forme forme, string nom,
-												Color fond, Color accent, System.Action choisir)
+												Color fond, Color accent, System.Action choisir,
+												string motif = null)
 		{
 			var p = new ReglagePastille();
-			p.Init(forme, nom, fond, accent);
+			p.Init(forme, nom, fond, accent, motif);
 			if (choisir != null)
 				p.Pressed += () =>
 				{

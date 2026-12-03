@@ -10,6 +10,12 @@
 //  - Paillis  : trois brins couchés ;
 //  - Vide     : un cadre seul (banque vide — rien à choisir).
 //
+// ICÔNES EN SPLATS ③ : splats actifs et pastille cuite (`IconesSplats.Pastille`, clé `motif`
+// « graine/Tomato », « substrat/compost », « paillis/brf »), le MOTIF devient une grille
+// 16×16 cuite affichée ×2 (l'organe emblématique de l'espèce, la motte du substrat, les brins
+// du paillis) ; le fond, l'estompe et le cadre du choix courant restent dessinés ici. Sinon
+// (splats éteints, rien de cuit, Vide) : les formes ci-dessus, inchangées (repli).
+//
 // 📖 Pédagogie Godot/C# :
 //  - Même patron que GesteIcon : on hérite de Button (clic + info-bulle gratuits)
 //    et on peint tout dans _Draw. `QueueRedraw()` demande à Godot de rappeler
@@ -28,6 +34,7 @@ namespace Symbiose
 		public const int Taille = 32;      // côté (px écran) — plus petit qu'une case de geste
 
 		private Forme _forme;
+		private string _motif;   // clé de la pastille cuite (ICÔNES EN SPLATS ③), ou null
 		private Color _fond, _accent;
 		private bool _courant;
 		private bool _estompe;
@@ -47,9 +54,10 @@ namespace Symbiose
 			set { if (_estompe == value) return; _estompe = value; QueueRedraw(); }
 		}
 
-		public void Init(Forme forme, string nom, Color fond, Color accent)
+		public void Init(Forme forme, string nom, Color fond, Color accent, string motif = null)
 		{
 			_forme = forme;
+			_motif = motif;
 			_fond = fond;
 			_accent = accent;
 			TooltipText = nom;
@@ -67,7 +75,11 @@ namespace Symbiose
 			DrawRect(rect, new Color(0.14f, 0.16f, 0.18f, 0.85f), filled: true);
 			float a = _estompe ? 0.3f : 1f;
 			Color fond = new Color(_fond, _fond.A * a), accent = new Color(_accent, _accent.A * a);
-			switch (_forme)
+			string[] cuite = _forme == Forme.Vide ? null : IconesSplats.Pastille(_motif);
+			if (cuite != null)
+				DrawTexture(IconeGeste.TextureGrille("pastille/" + _motif, cuite, Taille / IconeGeste.Cote),
+							Vector2.Zero, new Color(1f, 1f, 1f, a));
+			else switch (_forme)
 			{
 				case Forme.Graine:
 					DrawCircle(new Vector2(mid, mid), 10f, fond);

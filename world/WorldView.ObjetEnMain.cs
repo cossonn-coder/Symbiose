@@ -2,7 +2,8 @@
 // L'OBJET EN MAIN (conception §6, D136 d) : entre les deux clics d'un geste à deux
 // temps, on VOIT ce qu'on tient et où on peut le poser.
 //  - bouture (`bouturer`), greffon (`greffer`), pelletée de compost (`epandre`) : une
-//    petite image portée à côté du curseur (grilles `visuals/icones/ObjetsEnMain.cs`) ;
+//    petite image portée à côté du curseur (grille cuite en splats si elle existe —
+//    ICÔNES EN SPLATS ③, `IconesSplats.Objet` — sinon `visuals/icones/ObjetsEnMain.cs`) ;
 //  - le POT (`deplacer_pot`) : c'est le pot lui-même, avec sa terre et ses plantes, qui
 //    suit la souris au sol ;
 //  - les cibles valides : pour les gestes « même tuile », les plots de la tuile source
@@ -99,7 +100,9 @@ namespace Symbiose
 		// Texture de l'objet (en cache) ; `grise` = silhouette d'une teinte (hors cible).
 		private ImageTexture TextureObjet(string verbe, bool grise)
 		{
-			if (!ObjetsEnMain.Grilles.TryGetValue(verbe, out string[] grille)) return null;
+			// ICÔNES EN SPLATS ③ : la grille cuite d'abord (splats actifs), le dessin C# en repli.
+			string[] grille = IconesSplats.Objet(verbe);
+			if (grille == null && !ObjetsEnMain.Grilles.TryGetValue(verbe, out grille)) return null;
 			if (_objetTextures.TryGetValue((verbe, grise), out ImageTexture tex)) return tex;
 			tex = grise ? IconeGeste.CuireSilhouette(grille, ObjetEchelle) : IconeGeste.Cuire(grille, ObjetEchelle);
 			_objetTextures[(verbe, grise)] = tex;
@@ -190,9 +193,12 @@ namespace Symbiose
 			return true;
 		}
 
-		/// <summary>_ExitTree (via LibererCurseur) : textures hors cache d'IconeGeste.</summary>
+		/// <summary>_ExitTree (via LibererCurseur) et Maj+F11 (BasculerIcones : la source des
+		/// grilles change) : textures hors cache d'IconeGeste. Le sprite lâche d'abord la sienne
+		/// (jamais de texture libérée encore affichée) ; la suivante se recuit à l'image d'après.</summary>
 		private void LibererObjetEnMain()
 		{
+			if (_objetSprite != null && IsInstanceValid(_objetSprite)) _objetSprite.Texture = null;
 			foreach (var t in _objetTextures.Values) t.Dispose();
 			_objetTextures.Clear();
 		}

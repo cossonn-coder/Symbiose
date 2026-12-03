@@ -135,7 +135,9 @@ function reduire(P, monde, tons, b, ss, seuil) {
 function lettres(cases, materiaux) {
   const g = cases.map(c => {
     if (!c) return '.';
-    const rampe = RAMPES[materiaux[c.couche]];
+    // Matériau = un nom de RAMPES, ou (③, pastilles) une rampe de 5 lettres déjà calculée
+    // (lib/teintes_icones.js : couleur de la vue ramenée à l'alphabet).
+    const m = materiaux[c.couche], rampe = Array.isArray(m) ? m : RAMPES[m];
     if (!rampe) throw new Error(`icones : matériau inconnu pour la couche ${c.couche} (${materiaux[c.couche]})`);
     return rampe[tonEclaire(c.ton, c.orient, SOLEIL)];
   });

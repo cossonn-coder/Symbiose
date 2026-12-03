@@ -118,6 +118,7 @@ namespace Symbiose
 			ArreterAnimationCurseur();
 			AnimationGeste.Liberer();
 			IconeGeste.OublierCache();
+			LibererObjetEnMain();   // ③ : objets en main cuits ↔ grilles C#
 			_curseurRepos?.Dispose();
 			_curseurTap?.Dispose();
 			InitCurseur();
@@ -125,6 +126,7 @@ namespace Symbiose
 			Redessiner(_paletteLayer);
 			Redessiner(_tiroirPanel);
 			if (_temoinAutomate != null) MajTemoinAutomate();
+			foreach (var p in _reglagesPastilles) p.QueueRedraw();   // ③ : pastilles cuites ↔ `_Draw`
 		}
 
 		// Redessine toutes les cases d'icône (GesteIcon) sous `n`.

@@ -12,6 +12,11 @@
 // est ÉCARTÉE au chargement, avec un avertissement : le repli C# prend sa place.
 //
 // Main gantée du curseur : section `mains` (pose → grille), lue par WorldView.Curseur.cs.
+// ③ : section `objets` (verbe → grille de l'objet porté entre les deux clics, lue par
+// WorldView.ObjetEnMain.cs, repli visuals/icones/ObjetsEnMain.cs) et section `pastilles`
+// (sorte → clé → grille des pastilles de réglage, écrite par tools/splat/cuire_pastilles.js, lue
+// par world/ReglagePastille.cs sous la clé « sorte/clé » : graine/Tomato, substrat/compost,
+// paillis/brf — repli : le `_Draw` de la pastille).
 //
 // 📖 Pédagogie C# : chargement PARESSEUX (`_charge`) — le fichier n'est lu qu'à la première
 // question, une fois pour toute la partie. Les grilles sont des `string[]` immuables : on peut
@@ -29,6 +34,8 @@ namespace Symbiose
 		private static bool _charge;
 		private static readonly Dictionary<string, (string[] Grille, (int X, int Y) Chaud)> _icones = new();
 		private static readonly Dictionary<string, (string[] Grille, (int X, int Y) Chaud)> _mains = new();
+		private static readonly Dictionary<string, (string[] Grille, (int X, int Y) Chaud)> _objets = new();
+		private static readonly Dictionary<string, (string[] Grille, (int X, int Y) Chaud)> _pastilles = new();
 
 		/// <summary>Les splats sont-ils la source préférée des icônes ?</summary>
 		public static bool Actif => PlantRenderer.SplatsActifs;
@@ -53,6 +60,22 @@ namespace Symbiose
 			if (!Actif || !Lire(_mains, pose, out var e)) return null;
 			chaud = e.Chaud;
 			return e.Grille;
+		}
+
+		/// <summary>Objet en main cuit du verbe (③), ou null → la grille de ObjetsEnMain.cs.</summary>
+		public static string[] Objet(string verbe) =>
+			verbe != null && Actif && Lire(_objets, verbe, out var e) ? e.Grille : null;
+
+		/// <summary>Pastille de réglage cuite (③) sous « sorte/clé », ou null → le `_Draw` de
+		/// ReglagePastille.</summary>
+		public static string[] Pastille(string motif) =>
+			motif != null && Actif && Lire(_pastilles, motif, out var e) ? e.Grille : null;
+
+		/// <summary>Objets en main cuits (vérification de démarrage), splats actifs ou non.</summary>
+		public static IEnumerable<string> Objets()
+		{
+			Charger();
+			return _objets.Keys;
 		}
 
 		/// <summary>Toutes les icônes cuites (vérification de démarrage), splats actifs ou non.</summary>
@@ -80,24 +103,33 @@ namespace Symbiose
 			var man = Json.ParseString(FileAccess.GetFileAsString(Chemin)).AsGodotDictionary();
 			Remplir(man, "icones", _icones);
 			Remplir(man, "mains", _mains);
-			GD.Print($"[Icones] splats : {_icones.Count} icône(s), {_mains.Count} main(s), {Ecartees.Count} écartée(s).");
+			Remplir(man, "objets", _objets);
+			// Pastilles : une section par sorte, rangées à plat sous « sorte/clé ».
+			if (man.ContainsKey("pastilles"))
+				foreach (var (sorte, d) in man["pastilles"].AsGodotDictionary())
+					Remplir(d.AsGodotDictionary(), null, _pastilles, sorte.AsString() + "/");
+			GD.Print($"[Icones] splats : {_icones.Count} icône(s), {_mains.Count} main(s), {_objets.Count} objet(s), "
+					 + $"{_pastilles.Count} pastille(s), {Ecartees.Count} écartée(s).");
 		}
 
+		// `section` null = `man` EST la section (pastilles : une sous-section par sorte) ;
+		// `prefixe` précède chaque clé rangée (« graine/ »).
 		private static void Remplir(Godot.Collections.Dictionary man, string section,
-			Dictionary<string, (string[], (int, int))> table)
+			Dictionary<string, (string[], (int, int))> table, string prefixe = "")
 		{
-			if (!man.ContainsKey(section)) return;
-			foreach (var (cle, val) in man[section].AsGodotDictionary())
+			if (section != null && !man.ContainsKey(section)) return;
+			var entrees = section == null ? man : man[section].AsGodotDictionary();
+			foreach (var (cle, val) in entrees)
 			{
 				var d = val.AsGodotDictionary();
 				string[] g = d["grille"].AsStringArray();
 				var pc = d["point_chaud"].AsGodotArray();
 				(int X, int Y) p = (pc[0].AsInt32(), pc[1].AsInt32());
-				string nom = $"{section}.{cle.AsString()}";
+				string nom = $"{section ?? "pastilles"}.{prefixe}{cle.AsString()}";
 				if (!IconeGeste.Valide(g)) { Ecartees.Add($"{nom} : grille qui n'est pas 16×16 dans l'alphabet"); continue; }
 				if (p.X < 0 || p.X >= IconeGeste.Cote || p.Y < 0 || p.Y >= IconeGeste.Cote || g[p.Y][p.X] == '.')
 				{ Ecartees.Add($"{nom} : point chaud ({p.X}, {p.Y}) hors du dessin"); continue; }
-				table[cle.AsString()] = (g, p);
+				table[prefixe + cle.AsString()] = (g, p);
 			}
 		}
 	}
