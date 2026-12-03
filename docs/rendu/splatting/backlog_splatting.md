@@ -71,7 +71,7 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   `struct_*` + `maison_*` 6,5 Mo (`assets/splats/` 101 Mo) ; maison ≈ 124 Mo d'atlas à ×16, ≈ 400 Mo à ×32 [calculé des
   tailles d'atlas, n=1] ; une passe par texture consécutive (maison ≈ 20 envois au lieu de 1). Reliquats à trancher au
   F5 : abeilles/osmie à l'échelle « vue » de la faune, épaisseur des fûts, opacités voile/filet, lucarne, mémoire ×32.
-  **Prochain = `/conception` de (f) icônes** (dernière famille ; puis F5 complet).
+  **Prochain = `/sprint-auto sprint_icones_splats`** (f), puis `/conception` D145, puis F5 complet.
 - (e) sol, litière, eau, neige, météo (`world/Sol*`, `*Litter*`, `Mulch*`, `Puddle*`,
   `SnowLayer`, `WeatherLayer`) — **CONÇUE le 2026-11-26** (`conception_sol_meteo_splats.md`) →
   `sprints/rendu/splatting/sprint_sol_meteo_splats/` (9 tronçons, golden intact) : tapis de matériaux
@@ -84,7 +84,13 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   festons de splats, cuisson catalogue estimée 60-410 h CPU, planches > budget 1 Go) — décision à Nico ;
   banc `SYMBIOSE_X64=1` gardé, `assets/splats_x64/` exclu de l'export (`export_presets.cfg`).
   (c) faite depuis (cf. ci-dessus).
-- (f) icônes de gestes et de faune en petits objets splats (D8, F5 de lisibilité d'abord).
+- (f) icônes de gestes en petits objets splats (D8) — **CONÇUE le 2026-12-03** (`conception_icones_splats.md`) →
+  `sprints/rendu/splatting/sprint_icones_splats/` (5 tronçons, golden intact) : la cuisson produit les mêmes grilles
+  16×16 de lettres (soleil fixe, rampe par matériau, contour K), tout recuit (animations, main, objets en main,
+  pastilles), sans porte de lisibilité ; ⑤ livre `sprints/rendu/splatting/F5_EXHAUSTIF.md` (a)→(f). « Icônes de faune »
+  = déjà faites par (c).
+- **D145 (2026-12-03)** : passe pixel-art de toutes les familles + poids des atlas ×16/×32 (« tas de patates »,
+  images trop lourdes) → `/conception` dédiée après (f).
 - (g) **écran de chargement** (Nico 2026-11-25 : « devenu moche ») — S3, **CLOS côté code le 2026-11-26** : un **filament de
   mycélium qui s'arborise petit à petit, en splats, et sert de barre de progression** (philo #5
   = pendant le jeu seulement ; on charge planches splats, portraits, cuisson du cadre).
