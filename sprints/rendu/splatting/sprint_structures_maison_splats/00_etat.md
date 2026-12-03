@@ -52,7 +52,7 @@ F5 en pause jusqu'au nouveau PC → le sprint livre une liste F5 (d), pas de F5.
 | ① | `01_atelier_structures.md` — bois scié + bac à compost + tuteur 2 hauteurs, **porte de décision** | **FAIT 2026-12-03 — porte PASSÉE** (commité `8b253d7c`) |
 | ② | `02_petites_structures.md` — pile, ruche, pot, bac, supports, habitat, racines, voile, filet, voile fongique | **FAIT 2026-12-03** (commité `774442ad`) |
 | ③ | `03_maison.md` — matériaux de mur/toit pavés en 2D + pièces, **porte atlas ×32** | **FAIT 2026-12-03 — porte atlas PASSÉE** (non commité) |
-| ④ | `04_vue_structures.md` — 5 adaptateurs `*.Splats.cs`, signaux, couvertures | à faire |
+| ④ | `04_vue_structures.md` — 5 adaptateurs `*.Splats.cs`, signaux, couvertures | **FAIT 2026-12-03** (non commité) |
 | ⑤ | `05_vue_maison.md` — `HouseNode.Splats.cs`, soleil réel, pot intérieur | à faire |
 | ⑥ | `06_revue_f5.md` — revue ×0,5→×32, liste F5 (d), clôture | à faire |
 Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en dernier.
@@ -189,13 +189,69 @@ Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en der
 - **Golden** `bce813af…` INTACT. Aucun C# touché.
 
 
+### ④ Vue des petites structures — FAIT 2026-12-03
+- **Livré** (vue C# seule, `data/code/` et pont non touchés) : atelier `visuals/StructuresSplats.cs` (jeux « toutes
+  variantes = états », `Oblique(dx, dy)` = sens écran de l'axe monde → `gauche`/`droite`, `Poser` toutes couches,
+  `Dim` = `notes.dims_cm` des manifestes, fût de **bois scié** `Bois()`/`Fut()` = bande `piquet` v0 recopiée avec
+  l'orientation PLATE remplacée par la FACE (moitié gauche 3 = sud, droite 1 = est, proposition ① a) + texel (0, 0)
+  plat pour les aplats, une période par quad coupée en haut ; `Pave()`/`Paver()` = matériau pavé en UV continus ;
+  `Surface()` = compost/humus/substrat au matériau du TAPIS résident (TapisMateriaux, (e)), aplat sinon ; classe
+  `Passes` = un lot par texture CONSÉCUTIVE, peints dans l'ordre d'appel). 5 partials `CompostStructure.Splats.cs`,
+  `ContainerStructure.Splats.cs`, `SupportRenderer.Splats.cs`, `HabitatAuxiliaire.Splats.cs`, `CoverLayer.Splats.cs`
+  (une ligne `if (DessinerSplats()) return;` en tête de chaque `_Draw` ; `_Process` = redessin à la signature
+  Tic + palier). Repli = l'ancien `_Draw` entier (Maj+F11, planche absente, pièce < 3 texels, ×0,5 pour fûts/rondins).
+- **Shader** `objets_sol.gdshader` : texel REPLIÉ (modulo positif) → pavage en UV > 1, sans effet sur les pièces.
+  **Alpha global vérifié** : le shader sort `v_mod.a` (alpha du SOMMET) et ne lit le A du texel que comme posé/vide
+  → opacité ∝ dose par la couleur de sommet, jours du filet intacts. Aucune proposition à faire.
+- **Signaux** (règles d'avant) : bac = `arriere` → compost (`terre_motteuse`, palette CompostCol, hauteur ∝ masse,
+  plancher 12 %) → voile fongique SUR le compost → `avant` ; pile = assise d'humus pavée (alpha ∝ masse) + 1-10
+  rondins (gros/fin par rang, triés fond → avant) ; voile fongique `leger|moyen|dense` (seuils 0,55 / 0,85 ; dès ×4,
+  traits d'avant dessous) + 0-3 boutons `carpo_coprin` (coprin chevelu = champignon du compost) en VoileCol ;
+  ruche = plateau + corps + `1 + floor(HaussesEnPlus=2 × miel/10)` hausses + toit, abeilles `faune_abeille` au trou
+  de vol (face sud fixe à l'écran), n = round(6 × essaim), `vol_a`/`vol_b` à 2 Hz déphasées au rang (redessin de la
+  seule ruche) ; pot = classe la plus proche (log) du volume, `arriere` → disque de substrat → `avant`, racines
+  tassées à la lèvre avant ; bac N×M = modules (coins + parois) triés par profondeur écran, substrat entre fond et
+  devant, cellules du fond vers l'avant ; fond ouvert = 2 `chevelu`, fermé = liseré ; supports = fûts coupés à la
+  hauteur du moteur + tête / traverse / nœuds / chevrons cuits, ombre de pergola gardée ; habitat = tige ruban
+  (0,6 bande ≈ 3 px) + 1-3 bûches `a|b|c` + osmie à un trou au hash de la position (si ≥ 3 px) ; couvertures =
+  losanges pavés voile/filet (cellule de la variante 0 seule : ×32 = 12 Mo au lieu de 50), alpha 0,55 / 0,85 ×
+  (0,5 + 0,5 dose). Pot intérieur : fenêtre actuelle gardée en aplats (le ⑤ la remplace par `maison_fenetre`).
+- **Captures VM** (`tools/capture_vm.sh -w 1 -n 3 --no-build`, image 3 → `mesures/vue4/`) : `gestes_lisibles`
+  (bac, pile, ruche, pot) ×1/×4 ON+OFF, ×4 orientation 1, ×16 ruche ON+OFF, ×16 pot (orientations 0 et 2), ×32 bac ;
+  `objet_en_main` ×8 habitat ON+OFF ; `nucleation` ×8 perchoir orientation 2 ON+OFF ; `niche_thermique` voile ×4
+  ON+OFF, ×16. **Non capturés** (aucun banc ne les pose, `data/code/` interdit) : bac de culture N×M, tuteur,
+  treillis, pergola, ombrière (filet) → F5. Lecture : bac/pot/ruche/pile/voile nettement plus riches que les aplats
+  dès ×4 ; bac ×32 (planches, compost, voile) propre ; voile continu d'un plot à l'autre ; ON/OFF bascule entier.
+- **Écarts au kickoff / décisions** : (a) voile fongique du BAC posé sur le compost (l'ancien flottait à 6 cm, devant
+  les planches) ; (b) disque de substrat du pot = lèvre − 1,9 cm (débord + paroi de `structure_pot.js`) : le −0,9 du
+  contrôle ② masquait la lèvre arrière ; (c) pots : hauteur = la classe cuite (3 hauteurs) et non plus √volume
+  continu ; (d) nouvel atelier `StructuresSplats.cs` (6ᵉ fichier) : les 5 adaptateurs partagent jeux, fût, pavage et
+  passes ; (e) PalierLisible sert de règle « sous 3 px » au niveau du nœud (repli entier), les sous-pièces
+  (racines, voile fongique, abeilles) ont leur repli propre en aplats ; (f) bouton = `carpo_coprin` en palette
+  VoileCol (un jeu « structures_bouton », classe 1 seule).
+- **Envois GPU** (`tools/perf_vm.sh -b gestes_lisibles -z 4 -c 1875,1625 -w 1 -n 6`, journal hors /tmp) : splats ON
+  **59 draw calls** [banc entier, n=6 relevés, VM charge 3,6-4] contre **87** splats OFF [idem — OFF coupe AUSSI le
+  sol et les plantes en splats : l'écart n'est pas celui des seules structures]. Par nœud (lu au code) : bac 3 passes
+  (+1 bouton), ruche 2, pot 3, pile 2, support 2, habitat 2-3, couvertures 2 au total — contre 1 envoi par
+  DrawColoredPolygon/DrawLine avant (bac ≈ 12).
+- **Taille** (`compte_ldc.py`, code pur) : StructuresSplats 167, CompostStructure.Splats 147, ContainerStructure.Splats
+  129, SupportRenderer.Splats 80, HabitatAuxiliaire.Splats 54, CoverLayer.Splats 41 — tous ≤ 300.
+- **Golden** `bce813af…` INTACT. `dotnet build` : 0 erreur, 0 avertissement.
+- **Points F5 (④)** : (1) ABEILLES et OSMIE à l'échelle de la faune du jeu (`longueur_cm` 13 / 12 cm « taille vue »,
+  comme les butineurs) : sur la ruche ×16 six abeilles grandes comme une hausse, l'osmie grande comme la bûche — à
+  trancher (garder la cohérence avec ForagerLayer, ou une échelle réelle propre aux structures) ; (2) fût de tuteur /
+  perchoir 4,7 px à ×1 (l'ancien 2,3 px, ① b) ; poteau de pergola ×1,5, tige d'habitat ×0,6 ; (3) opacités du voile
+  (0,55) et du filet (0,85) ; (4) seuils du voile fongique (0,55 / 0,85) et `HaussesEnPlus` ; (5) bac de culture
+  N×M, tuteur, treillis, pergola, ombrière jamais vus à l'écran (pas de banc) ; (6) les couvertures ignorent le relief
+  des plots (comme avant) ; (7) lumière des faces de la ruche/du pot cuites à 1 lacet : le soleil réel les module.
+
+
 ## §REPRISE
-①, ② et ③ faits → prochains : ④ (vue des petites structures) puis ⑤ (vue maison). Pour ⑤ : `maison.json`
-(cellules, faces, `pente_tan` 22/39, couches en B), repère cisaillé et assemblage de référence =
-`controle_maison.js` (pose des matériaux, chaînages, pignons en essentage, pièces aux attaches) ; manifestes
-`maison_<pièce>.json` (poses gauche/droite). Pour ④ : tables
-d'états aux manifestes `struct_*.json` (`poses`, `couches`, `notes.dims_cm`), obliques `gauche`/`droite`
-(structure.js OBLIQUES), assemblage de référence = `controle_petites_structures.js` ; voile/filet = géométries
-`voile`/`filet` de `tapis.json` (filet : texels vides = jours). Lire `CLAUDE.md` + ce fichier + le kickoff du
-premier tronçon « à faire » ; exécution par `/sprint-auto sprint_structures_maison_splats`. Chaque tronçon met à
-jour sa ligne et ajoute son compte rendu ici.
+①, ②, ③ et ④ faits → prochain : ⑤ (vue maison). Pour ⑤ : `maison.json` (cellules, faces, `pente_tan` 22/39,
+couches en B), repère cisaillé et assemblage de référence = `controle_maison.js` (pose des matériaux, chaînages,
+pignons en essentage, pièces aux attaches) ; manifestes `maison_<pièce>.json` (poses gauche/droite). Réutiliser
+l'atelier du ④ : `StructuresSplats` (jeux, `Passes` = un lot par texture consécutive, `Paver` = matériau pavé en
+UV continus, le shader `objets_sol` replie le texel ; B = couche à lire en plus pour la maison) ; pot intérieur :
+remplacer `ContainerStructure.FenetreSplats` (aplats) par la pièce `maison_fenetre`. Lire `CLAUDE.md` + ce fichier
++ le kickoff du premier tronçon « à faire » ; exécution par `/sprint-auto sprint_structures_maison_splats`. Chaque
+tronçon met à jour sa ligne et ajoute son compte rendu ici.

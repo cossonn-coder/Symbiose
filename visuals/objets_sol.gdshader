@@ -5,7 +5,8 @@
 //   TEXEL de l'atlas de la couche = la planche cuite telle quelle → G = code
 //     `128 | ton << 4 | orientation`, A = posé (R, le niveau du kit, ne sert pas ici) ;
 //   COULEUR DE SOMMET = R/G n° de palette (octets bas/haut), B libre, A = opacité
-//     (estompage d'une trace qui vieillit).
+//     (estompage d'une trace qui vieillit ; STRUCTURES ④ : voile ∝ dose — l'alpha GLOBAL
+//     d'un lot passe par là, le code A = posé/vide du texel reste intact).
 // Une même pièce sert donc toutes les teintes (stade frais → gris → moussu, paille,
 // terre) : la palette voyage dans le sommet, la forme dans la texture. Le soleil réel
 // monte ou descend le ton comme sur les plantes (uniform `soleil`, PaletteIndexee).
@@ -32,7 +33,13 @@ void vertex() {
 
 void fragment() {
 	// texelFetch : un code est un ENTIER, lu tel quel (aucun filtrage, cf. palette_indexee).
-	vec4 t = texelFetch(TEXTURE, ivec2(floor(UV * vec2(textureSize(TEXTURE, 0)))), 0);
+	// STRUCTURES ④ : texel REPLIÉ dans la texture (modulo positif) → un matériau pavable
+	// (voile, filet, compost d'un bac) se pose en UV continus > 1 ; sans effet sur une pièce
+	// (UV dans son rectangle).
+	ivec2 taille = textureSize(TEXTURE, 0);
+	ivec2 p = ivec2(floor(UV * vec2(taille)));
+	p -= taille * ivec2(floor(vec2(p) / vec2(taille)));
+	vec4 t = texelFetch(TEXTURE, p, 0);
 	int code = int(round(t.g * 255.0));
 	if (t.a < 0.5 || code < 128) {
 		COLOR = vec4(0.0);

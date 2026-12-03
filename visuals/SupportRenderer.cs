@@ -52,6 +52,7 @@ namespace Symbiose
 
 		public override void _Draw()
 		{
+			if (DessinerSplats()) return;   // STRUCTURES ④ : pièces splat (repli : la suite)
 			switch (_kind)
 			{
 				case "treillis": DrawTreillis(); break;

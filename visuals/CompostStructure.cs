@@ -94,6 +94,7 @@ namespace Symbiose
 
 		public override void _Draw()
 		{
+			if (DessinerSplats()) return;   // STRUCTURES ④ : pièces splat (repli : la suite)
 			if (_kind == "ruche") { DrawRuche(); return; }
 			float sat = Mathf.Clamp(_masse / MasseRef, 0f, 1f);
 			float half;

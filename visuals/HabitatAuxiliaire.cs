@@ -30,6 +30,7 @@ namespace Symbiose
 
 		public override void _Draw()
 		{
+			if (DessinerSplats()) return;   // STRUCTURES ④ : bûches percées en splats (repli : la suite)
 			// Ombre au pied, puis la tige (1 px de bois cerné de contour).
 			DrawRect(new Rect2(-3f, -1f, 6f, 2f), Ombre);
 			DrawRect(new Rect2(-1.5f, -TigeHautPx, 3f, TigeHautPx), Contour);

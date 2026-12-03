@@ -96,7 +96,7 @@ namespace Symbiose
 			if (!Visible) return;
 			// La couverture ne s'anime pas : redraw au seul basculement de LOD.
 			bool zoomOk = WorldView.CurrentZoom >= MinZoom;
-			if (zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
+			if (SplatsChanges() | zoomOk != _lastZoomOk || _margeVersion != MargeVue.Version)
 			{
 				_lastZoomOk = zoomOk;
 				_margeVersion = MargeVue.Version;   // pan/zoom : cadre ré-ancré
@@ -107,6 +107,7 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			if (_patches.Count == 0 || WorldView.CurrentZoom < MinZoom) return;
+			if (DessinerSplats()) return;   // STRUCTURES ④ : voile et filet pavés (repli : la suite)
 			Rect2 vis = MargeVue.CadreCouche(CullMarginPx);   // cadre commun stable (T4)
 			float pc = WorldView.PlotCm;
 			foreach (var p in _patches)
