@@ -56,12 +56,14 @@ const distBord = (x, z, P) => Math.min(x, P - x, z, P - z);
 // Recopie les splats de la cellule aux décalages voisins qui touchent la fenêtre (px de la toile
 // sur-échantillonnée). Retourne un monde neuf : chaque tableau par splat est regroupé.
 // `unAxe` (flanc, lib/flanc.js) : période selon x seulement, z libre.
+// MAISON ③ : `unAxe = { py }` (mur pavé en 2D, lib/mur.js) → périodes P selon x ET py selon y, z libre.
 function repliquer(monde, P, ecran, fenetre, unAxe = false) {
-  const d = monde.data, garde = [];
+  const d = monde.data, garde = [], py = unAxe && unAxe.py;
   let marge = 0;
   for (let i = 0; i < monde.count; i++) {
     const x = d[i * 16], z = d[i * 16 + 2];
-    if (x < 0 || x >= P || (!unAxe && (z < 0 || z >= P))) continue;
+    if (py) { const y = d[i * 16 + 1]; if (x < 0 || x >= P || y < 0 || y >= py) continue; }
+    else if (x < 0 || x >= P || (!unAxe && (z < 0 || z >= P))) continue;
     garde.push(i);
     marge = Math.max(marge, 3 * Math.sqrt(Math.max(d[i * 16 + 4], d[i * 16 + 8], d[i * 16 + 10])));
   }
@@ -72,8 +74,8 @@ function repliquer(monde, P, ecran, fenetre, unAxe = false) {
   const Q = u => Math.round(u * 4096) / 4096, m = marge * ecran.k + 2, liste = [];
   for (const i of garde)
     for (let a = -2; a <= 2; a++)
-      for (let b = unAxe ? 0 : -2; b <= (unAxe ? 0 : 2); b++) {
-        const x = Q(d[i * 16]) + a * P, y = Q(d[i * 16 + 1]), z = Q(d[i * 16 + 2]) + b * P, [sx, sy] = ecran.vers(x, y, z);
+      for (let b = unAxe && !py ? 0 : -2; b <= (unAxe && !py ? 0 : 2); b++) {
+        const x = Q(d[i * 16]) + a * P, y = py ? Q(d[i * 16 + 1]) + b * py : Q(d[i * 16 + 1]), z = py ? Q(d[i * 16 + 2]) : Q(d[i * 16 + 2]) + b * P, [sx, sy] = ecran.vers(x, y, z);
         if (sx < -m || sy < -m || sx > fenetre.w + m || sy > fenetre.h + m) continue;
         liste.push({ i, x, y, z });
       }

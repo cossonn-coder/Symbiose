@@ -118,12 +118,12 @@ function recette(objet, spec) {
   const poses = spec.poses || ['unique'];
   const larg = cm => 2 * cm * PX_PAR_CM_X;   // largeur écran d'un carré de côté cm (diagonale iso)
   return recetteOrgane({
-    nom: 'struct_' + objet, rayonCm: spec.rayonCm, variantes: poses.length,
+    nom: (spec.prefixe || 'struct_') + objet, rayonCm: spec.rayonCm, variantes: poses.length,   // MAISON ③ : prefixe 'maison_'
     lacets: spec.lacets || 1, inclinaisons: [0],
     paliers: spec.paliers || PALIERS.filter(z => larg(spec.emprise_cm) * z >= SEUIL_PX),
     ...(spec.couches ? { couches: spec.couches } : {}),
     ...(spec.poses ? { poses: Object.fromEntries(poses.map((p, i) => [p, i])) } : {}),
-    vue: ['Structure.' + objet], notes: { dims_cm: spec.dims },
+    vue: [spec.vue || 'Structure.' + objet], notes: { dims_cm: spec.dims, ...(spec.notes || {}) },
     sculpter(ctx, h) { spec.sculpter(ctx, h, poses[ctx.variante]); return []; }
   });
 }
