@@ -71,6 +71,9 @@
 #         fiche et ses portraits (avec -P : niveau 3) — PRÉCUISSON SPLATS ⑦ (-n ≥ 40 à 10 i/s)
 #     -e  SEC : imprime le rapport C (touche C) dans godot.log après SEC s de jeu, entre
 #         `[RapportC]` et `[/RapportC]` — RAPPORT PERF ② (rendu par palier, familles)
+#     -V  FAMILLE : planche ancien ↔ splats ×1→×32, même cadrage (-b/-c), splats allumés puis
+#         éteints, composés dans Godot en DOSSIER/FAMILLE_xN.png (6 PNG) — RAPPORT PERF ③.
+#         Sans Movie Maker (temps réel, attente de la file de cuisson) ; le jeu quitte seul.
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -142,7 +145,8 @@ while [ $# -gt 0 ]; do
     -Z) PORTRAITS="$2"; shift 2 ;;
     -t) TECH=1; shift ;;
     -e) RAPPORT="$2"; shift 2 ;;
-    -h|--help) sed -n '2,72p' "$0"; exit 0 ;;
+    -V) COMPARAISON="$2"; shift 2 ;;
+    -h|--help) sed -n '2,75p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -198,9 +202,14 @@ ARGS=(--capture-banc="$BANC")
 [ -n "${AUTOMATE:-}" ] && ARGS+=(--capture-banc-automate="$AUTOMATE")
 [ -n "${PORTRAITS:-}" ] && ARGS+=(--capture-portraits="$PORTRAITS")
 [ -n "${RAPPORT:-}" ] && ARGS+=(--capture-rapport="$RAPPORT")
+# Planche ancien ↔ splats (RAPPORT PERF ③) : pas de Movie Maker, Godot écrit ses PNG et quitte.
+FILM=(--write-movie "$SORTIE/frame.png" --fixed-fps "$FPS" --quit-after "$FRAMES")
+if [ -n "${COMPARAISON:-}" ]; then
+  ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
+  FILM=()
+fi
 DISPLAY="$ECRAN" LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path "$DEPOT" \
-  --rendering-driver opengl3 --resolution 1920x1080 \
-  --write-movie "$SORTIE/frame.png" --fixed-fps "$FPS" --quit-after "$FRAMES" \
+  --rendering-driver opengl3 --resolution 1920x1080 "${FILM[@]}" \
   -- "${ARGS[@]}" >"$SORTIE/godot.log" 2>&1 || true
 rm -f "$SORTIE/frame.wav"
 
@@ -214,6 +223,11 @@ if [ -n "$PLANCHE" ]; then
   ls "$SORTIE"/planche_x*.png 2>/dev/null || echo "planche : aucun palier complet (augmenter -n)" >&2
 fi
 
+if [ -n "${COMPARAISON:-}" ]; then
+  N=$(ls "$SORTIE/${COMPARAISON}"_x*.png 2>/dev/null | wc -l)
+  echo "$N planche(s) dans $SORTIE (journal : $SORTIE/godot.log)"
+  [ "$N" -eq 6 ]; exit
+fi
 N=$(ls "$SORTIE"/frame*.png 2>/dev/null | wc -l)
 echo "$N image(s) dans $SORTIE (journal : $SORTIE/godot.log)"
 [ "$N" -gt 0 ]

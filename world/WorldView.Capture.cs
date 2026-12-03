@@ -80,6 +80,8 @@
 //                            ou d'un carpophore (INFO-BULLE ③, WorldView.BancVivant.cs)
 //   --capture-portraits=encyclo:<clé>|magazine:<clé>  fiche ouverte et ses portraits
 //                            (PRÉCUISSON SPLATS ⑦, WorldView.BancPortraits.cs)
+//   --capture-comparaison=<famille> [--capture-comparaison-dir=<d>]  planche ancien ↔
+//                            splats ×1→×32, PNG composées (RAPPORT PERF ③, WorldView.Comparaison.cs)
 
 using Godot;
 using System.Globalization;
@@ -310,6 +312,7 @@ namespace Symbiose
 			if (CaptureDecorBanc) _decorLayer?.ToggleBanc();   // banc décor ON (③)
 			LancerBalayageZoom();   // --capture-zoom-balayage (ZoomJournal.cs, FLUIDITÉ PC LEVIERS ①)
 			LancerCaptureRapport(); // --capture-rapport : rapport C au journal (PerfReport.cs, RAPPORT PERF ②)
+			LancerComparaison();    // --capture-comparaison : planche ancien ↔ splats (Comparaison.cs, RAPPORT PERF ③)
 		}
 
 		// Appelé à chaque step consommé (_Process) : décompte des semaines turbo du

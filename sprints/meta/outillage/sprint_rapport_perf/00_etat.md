@@ -1,6 +1,7 @@
 # sprint_rapport_perf — D147 outillage du rapport perf F5
 
-**État** : conception FIGÉE le 2026-12-03 (`/conception D147`, accord Nico) — prêt pour `/sprint-auto`.
+**État** : **CLOS côté code le 2026-12-03** (①②③, golden `bce813af…` intact). Reste F5 au retour du PC : C et Maj+C (②).
+(Conception FIGÉE le 2026-12-03, `/conception D147`, accord Nico.)
 Conception : `docs/meta/outillage/conception_rapport_perf.md` (décisions R1-R9, forme cible du rapport §3).
 Golden attendu : **`bce813af…` INTACT partout** (rien dans le tick moteur ; pont touché au ① seulement).
 
@@ -18,7 +19,7 @@ Golden attendu : **`bce813af…` INTACT partout** (rien dans le tick moteur ; po
 |---|---|---|---|
 | ① | `01_serveur_ticks.md` | Python : classification, 2 classements, fenêtre, espèces compressées, pont +1 | **fait** (2026-12-03, non commité) |
 | ② | `02_vue_rapport.md` | C# : rapport C recentré, Maj+C, rendu par palier, précuisson par famille | **fait** (2026-12-03, non commité, F5 différé) |
-| ③ | `03_planche_comparaison.md` | banc capture VM, 24 PNG composés dans Godot + constats ; clôture | à faire |
+| ③ | `03_planche_comparaison.md` | banc capture VM, 24 PNG composés dans Godot + constats ; clôture | **fait** (2026-12-03, non commité, 30 PNG) |
 
 ## Notes d'exécution
 (à remplir par chaque tronçon : clés du pont réellement livrées, écarts, mesures)
@@ -64,6 +65,27 @@ Golden attendu : **`bce813af…` INTACT partout** (rien dans le tick moteur ; po
   planches, déjà documenté dans BudgetCuisson) — donnée pour D145.
 - `worst` reste servi par le pont (plus lu par la vue) : à retirer au prochain passage dans `commands.py`.
 
+**③ (2026-12-03)** — vue seule, golden `bce813af…` intact, `dotnet build` 0 avertissement.
+- `world/WorldView.Comparaison.cs` (neuf, 139 LDC) : `--capture-comparaison=<famille>[,plante|,carpo]`
+  + `--capture-comparaison-dir=<d>`. Séquence `async` : 6 paliers ×1→×32 dans l'état courant de l'interrupteur
+  (pose par `PoserCamera` de Planche.cs, attente `BakeQueue.AuRepos` 10 images d'affilée + 1,5 s [non calibré],
+  garde 120 s), UNE bascule (Maj+F11 sans `BasculerIcones`), 6 paliers encore, puis composition (`Image.BlitRect`,
+  2 × 956 × 540 + bandeau 32 px rendu par un Label dans un SubViewport hors écran) et `SavePng`, `Quit()`.
+  Lit la texture du SubViewport MONDE (`_worldVp`, sans HUD) plutôt que la fenêtre. Journal `paire identique :
+  False/True` par palier. Branché en fin d'`AppliquerCapture` (inactif sans l'argument).
+- `tools/capture_vm.sh -V FAMILLE[,plante|,carpo]` : SANS Movie Maker (temps réel ; Godot quitte seul), sortie
+  `DOSSIER/FAMILLE_xN.png`, succès = 6 PNG.
+- **Écarts au kickoff** : (1) **5 familles / 30 PNG** au lieu de 4 / 24 — aucun banc ne pose d'objet près de la
+  maison (objets de `gestes_lisibles` à ~5 m du mur) → `maison` (smoke) et `structures` (gestes_lisibles) séparés ;
+  (2) `,plante` = plus grande plante à ≤ 3 m du point visé (un aulne), même point à tous les paliers (≠ planche L,
+  qui ne recentre qu'au-delà de ×4) ; (3) `,carpo` = 4 carpophores SYNTHÉTIQUES (patron BancVivant, D110 h).
+- **Piège trouvé** : `BasculerTapis` → `RebuildWorld` RECRÉE la couche des carpophores → les synthétiques
+  disparaissaient de la 2ᵉ passe (faux constat « ancien absent ») ; le banc les repose après la bascule.
+- Durées [VM chargée, charge 3-14, n=1 par famille] : ~1 min 45 par famille, 3-13 s par palier.
+- Constats : `planche/README.md` (une phrase par famille × palier + synthèse D145). Aucun ancien rendu absent
+  ni cassé ; ancien sol = texture agrandie sans détail aux grands paliers (R9 : « vide », noté) ; lisière quasi
+  identique ON/OFF à ×1-×2 ; carpophores anciens invisibles à ×2 (seuil LOD ×4) et 2× plus gros que les splats.
+
 ## §REPRISE
-Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon « à faire » (①② faits → **③**
-`03_planche_comparaison.md`). Lancer : `/sprint-auto sprint_rapport_perf`.
+Sprint CLOS côté code. F5 au retour du PC : C (rapport recentré, rendu par palier, familles) et Maj+C (chronique).
+Suite : `/conception D145` (+ D146), base de jugement `planche/README.md`.
