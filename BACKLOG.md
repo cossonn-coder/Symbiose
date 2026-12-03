@@ -19,7 +19,7 @@
 
 ## Sprint en cours
 
-**File au 2026-12-03 (Nico)** : `sprint_icones_splats` (**non retenu**, grilles faites main rétablies) → **[D147](DETTE.md) outillage du rapport perf = PROCHAIN sprint** (« l'outillage prime sur le reste ») → `/conception` [D145](DETTE.md) passe pixel-art + [D146](DETTE.md) retours F5 du monde en splats.
+**File au 2026-12-03 (Nico)** : `sprint_icones_splats` (**non retenu**, grilles faites main rétablies) → **[D147](DETTE.md) outillage du rapport perf = PROCHAIN sprint** (CONÇU 2026-12-03 → `/sprint-auto sprint_rapport_perf`, 3 tronçons) (« l'outillage prime sur le reste ») → `/conception` [D145](DETTE.md) passe pixel-art + [D146](DETTE.md) retours F5 du monde en splats.
 
 **Sprint FLUIDITÉ AN 2 (D114 recadrée) CLOS le 2026-10-23** (`/sprint-auto`, ①→⑤, golden `fecccded…` jamais re-figé, pont 0.5.57) : tick an 2 −21,8 % [n=3+3 runs entrelacés, VM], réponse −37 %, cadence banc E 1 s/sem 7,5 → 3,0-3,75 s/sem [n=8 runs, VM] ; cible PC ≤ 1,5 s/sem **non tenue sur VM**, à trancher par **3 rapports PC** (protocole `sprints/perf/fluidite/sprint_fluidite_an2/00_etat.md` §F5) ; D114 close → [D116](DETTE.md) (poste restant). F5 Nico de nouveau possible. **Prochain = 2, sprint B vue (D112) → `/conception`.** **File priorisée validée par Nico le 2026-10-22 (retour F5), à faire DANS L'ORDRE :**
 

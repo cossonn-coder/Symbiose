@@ -82,6 +82,7 @@ dans la carte : leur nom est déductible du dossier.
 | `amorce/` | `amorce_conception_automate.md`, `audit_champs.md`, `brief_champs_conception.md`, `brief_claude.md`, `brief_claude_web.md` |
 | `calibrage/` | `conception_bugs_emergence.md`, `conception_calibration_realiste.md`, `conception_completude_ecosysteme.md` |
 | `agent/` | `deepseek_protocol.md` *(protocole de délégation, tronçon ⑥ — pointeur en tête de `CLAUDE.md`)*, `note_test_delegation_20260722.md` *(1ᵉʳ test grandeur nature du protocole)* |
+| `outillage/` | `conception_rapport_perf.md` *(D147 : rapport perf recentré + planche ancien ↔ splats)* |
 
 ### `champs/` — champs de simulation
 
