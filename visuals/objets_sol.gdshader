@@ -4,7 +4,8 @@
 // palette_indexee.gdshader (encodage : visuals/PaletteIndexee.cs), mais en UNE passe :
 //   TEXEL de l'atlas de la couche = la planche cuite telle quelle → G = code
 //     `128 | ton << 4 | orientation`, A = posé (R, le niveau du kit, ne sert pas ici) ;
-//   COULEUR DE SOMMET = R/G n° de palette (octets bas/haut), B libre, A = opacité
+//   COULEUR DE SOMMET = R/G n° de palette (octets bas/haut), B = filtre de couche (MAISON ⑤,
+//     0 = aucun), A = opacité
 //     (estompage d'une trace qui vieillit ; STRUCTURES ④ : voile ∝ dose — l'alpha GLOBAL
 //     d'un lot passe par là, le code A = posé/vide du texel reste intact).
 // Une même pièce sert donc toutes les teintes (stade frais → gris → moussu, paille,
@@ -41,7 +42,11 @@ void fragment() {
 	p -= taille * ivec2(floor(vec2(p) / vec2(taille)));
 	vec4 t = texelFetch(TEXTURE, p, 0);
 	int code = int(round(t.g * 255.0));
-	if (t.a < 0.5 || code < 128) {
+	// MAISON ⑤ : un matériau pavé de la maison porte sa COUCHE en B (granite, chaux…) ; le sommet
+	// dit laquelle il peint (B = couche + 1, 0 = toutes) → un polygone posé une fois par couche.
+	int filtre = int(round(v_mod.b * 255.0));
+	bool autre = filtre > 0 && int(round(t.b * 255.0)) != filtre - 1;
+	if (t.a < 0.5 || code < 128 || autre) {
 		COLOR = vec4(0.0);
 	} else {
 		int id = int(round(v_mod.r * 255.0)) + 256 * int(round(v_mod.g * 255.0));

@@ -87,6 +87,7 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			if (_corners == null) return;
+			if (DessinerSplats()) return;   // ⑤ : maison en splats (HouseNode.Splats.cs) ; sinon l'ancien dessin
 			_lot.Vider();
 
 			int rightWall = (_front + 3) % 4;   // mur côté droit écran

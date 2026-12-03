@@ -48,7 +48,8 @@ namespace Symbiose
 		/// <summary>Mémoire de précuisson courante (pages + planches), octets.</summary>
 		public static long Courant => AtlasPages.TotalBytes + SplatPlanches.OctetsCharges + DecorLayer.OctetsHauts
 			+ TapisMateriaux.Octets    // SOL EN SPLATS ③ : matériaux du tapis du palier affiché
-			+ PiecesSol.Octets;        // SOL EN SPLATS ⑤ : atlas des objets épars au sol
+			+ PiecesSol.Octets         // SOL EN SPLATS ⑤ : atlas des objets épars au sol
+			+ MaisonSplats.Octets;     // STRUCTURES ⑤ : matériaux pavés de la maison
 
 		/// <summary>Images évincées pour faire place / replis journalisés (cumuls).</summary>
 		public static long Evictions, ReplisTotal;

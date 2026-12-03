@@ -8,8 +8,8 @@
 //    coins) — parois du fond, substrat, parois de devant ; cellules du fond vers l'avant ;
 //  • RACINES : chevelu pâle sous l'arête avant d'un bac à fond ouvert, racines tassées à la lèvre
 //    d'un pot nain — pièces dès ×4 (cordons de 2-3 mm, ② c), traits d'avant en dessous ;
-//  • POT INTÉRIEUR : la fenêtre actuelle, gardée en aplats jusqu'au ⑤ (qui la remplacera par la
-//    pièce `maison_fenetre`).
+//  • POT INTÉRIEUR (S8, ⑤) : la pièce `maison_fenetre` de la maison derrière le godet, appui sous
+//    le pot (pose `gauche`, taille réelle) ; pièce absente → la fenêtre en aplats du ④.
 // Planche absente, palier illisible ou Maj+F11 → l'ancien dessin, entier.
 //
 // Déterministe, purement visuel : golden non concerné.
@@ -66,7 +66,7 @@ namespace Symbiose
 			}
 			float h = StructuresSplats.Dim(RPot, "hauteurs", classe), levre = StructuresSplats.Dim(RPot, "rayon_levre");
 			Vector2 up = new(0f, -h * WorldView.PxPerCmZ);
-			if (_interieur) FenetreSplats(_passes.Lot(j.Tex), Footprint(up, PotHalfCm));
+			if (_interieur && !FenetreMaison()) FenetreSplats(_passes.Lot(j.Tex), Footprint(up, PotHalfCm));
 			StructuresSplats.Poser(_passes.Lot(j.Tex), j, RPot, classe, Vector2.Zero, _ => PotTerreCuite, 1f, "arriere");
 			// Surface : disque DANS la paroi (rayon − débord de lèvre 0,9 − paroi 1 cm, structure_pot.js),
 			// 1,5 cm sous la lèvre au plus — le contrôle ② prenait −0,9 : la lèvre arrière disparaissait.
@@ -90,6 +90,18 @@ namespace Symbiose
 					lot.Ligne(a, a + bas, RacineTassee, 1.2f);
 				}
 			}
+		}
+
+		// S8 (⑤) : la fenêtre de la maison derrière le godet — attache = centre de la baie, le bas de
+		// la baie (dessus de l'appui) au pied du pot ; false = pièce absente (repli en aplats).
+		private bool FenetreMaison()
+		{
+			const string r = "maison_fenetre";
+			var p = MaisonSplats.Piece(r);
+			if (p.J == null) return false;
+			Vector2 centre = new(0f, -MaisonSplats.Dim(r, "hauteur") / 2f * WorldView.PxPerCmZ);
+			MaisonSplats.PoserPiece(_passes.Lot(p.J.Tex), p, r, "gauche", centre);
+			return true;
 		}
 
 		// Départ ⑥ : la fenêtre derrière un godet intérieur (DrawFenetre) en aplats du lot.

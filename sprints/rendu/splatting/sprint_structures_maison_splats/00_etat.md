@@ -53,7 +53,7 @@ F5 en pause jusqu'au nouveau PC → le sprint livre une liste F5 (d), pas de F5.
 | ② | `02_petites_structures.md` — pile, ruche, pot, bac, supports, habitat, racines, voile, filet, voile fongique | **FAIT 2026-12-03** (commité `774442ad`) |
 | ③ | `03_maison.md` — matériaux de mur/toit pavés en 2D + pièces, **porte atlas ×32** | **FAIT 2026-12-03 — porte atlas PASSÉE** (non commité) |
 | ④ | `04_vue_structures.md` — 5 adaptateurs `*.Splats.cs`, signaux, couvertures | **FAIT 2026-12-03** (non commité) |
-| ⑤ | `05_vue_maison.md` — `HouseNode.Splats.cs`, soleil réel, pot intérieur | à faire |
+| ⑤ | `05_vue_maison.md` — `HouseNode.Splats.cs`, soleil réel, pot intérieur | **FAIT 2026-12-03** (non commité) |
 | ⑥ | `06_revue_f5.md` — revue ×0,5→×32, liste F5 (d), clôture | à faire |
 Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en dernier.
 
@@ -246,12 +246,52 @@ Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en der
   des plots (comme avant) ; (7) lumière des faces de la ruche/du pot cuites à 1 lacet : le soleil réel les module.
 
 
+### ⑤ Vue de la maison — FAIT 2026-12-03
+- **Livré** (vue C# seule, `data/code/` et pont non touchés) : `visuals/MaisonSplats.cs` (chargeur : cellules
+  cadre × face × variante de `maison.json` découpées en petites textures REPLIÉES par le shader → pavage en UV
+  continus ; un jeu PiecesSol PAR pièce — à ×32 fenêtre 2 004 × 15 011, ensemble elles dépasseraient 16 384 ;
+  pièce non cuite au palier → palier inférieur, texels doublés ; teintes de couche = couleurs Palette16 de l'ancien
+  dessin) ; `visuals/HouseNode.Splats.cs` (partial : REPÈRE DE FACE col = X − X₀, rangée = Y − Y₀ ∓ col/2 en
+  texels → un mur est un rectangle, découpé par Sutherland-Hodgman en cases de moellons (variante au hash par
+  case), bandes de chaînage (coin_g à col 0, coin_d à la dernière colonne), moitié basse du mur ouest-monde en
+  essentage (règle de l'ancien dessin), PIGNON (mur sans pan) en essentage, pans `pan_arriere` / `pan_avant`
+  ancrés à l'égout ; pièces : fenêtres/porte aux (u, v) de DrawOpenings, lucarne à 42 % de la course du pan sud,
+  faîtage 1 tronçon/m + cheminée à 30 % triés fond → avant ; `_Process` redessine à la signature palier/LUT/
+  interrupteur seulement). `HouseNode.cs` : une ligne `if (DessinerSplats()) return;` ; repli = ancien `_Draw`
+  entier (Maj+F11, matériau absent). `objets_sol.gdshader` : **filtre de couche** (octet B du sommet = couche + 1,
+  0 = inchangé ; B des sommets existants = 0, vérifié) → un polygone posé une fois par couche, sans dédoubler les
+  textures. `BudgetCuisson` compte `MaisonSplats.Octets`. Pot intérieur (S8) : `ContainerStructure.FenetreMaison`
+  pose `maison_fenetre` (taille réelle, bas de baie au pied du pot), repli = aplats du ④.
+- **Captures** (`mesures/vue5/`, `lancer.sh`) : ×0,5 orientations 0-3, ×1 ON/OFF, ×1 orientation 2, ×1 soleil
+  −60/+60, ×4, ×16 (fenêtre), ×32 (fenêtre, toit). Rotation propre aux 4 orientations ; **le mur au soleil
+  change** (−60 : mur est clair, pan sud sombre ; +60 : l'inverse) ; mur nord/ouest ombré quand vu ; détail
+  ×16/×32 net (moellons, jambages, ardoises). Pan arrière visible en stries derrière le faîte (pente 29° < élévation
+  de la vue, comme avant).
+- **Mémoire** (journal `[MaisonSplats]` + `[PiecesSol]`) : matériaux ×0,5-×4 ≤ 1,5 Mo, ×16 15,5 Mo, ×32 61,8 Mo ;
+  pièces ×32 ≈ 120 (fenêtre) + 114 (porte) + 60 (cheminée) + 36 (lucarne ×16) + 12 (faîtage) Mo → **≈ 400 Mo à ×32**
+  [calculé des tailles d'atlas, n=1] sur le budget de 1 Go ; chargement ×32 ≈ 2,5 s [VM, n=2].
+- **Envois GPU** (`perf_vm.sh -b smoke -z 1 -c 1000,1000 -n 3`, différence avec `-x Objects`) : maison ≈ **24
+  envois ON contre ≈ 4 OFF** [n=3 relevés, VM, « Objects » contient aussi les autres objets du banc] — une passe
+  par texture consécutive (pans, 1-4 variantes de moellons, 4 bandes de chaînage, essentage, 5 pièces).
+- **Clic sur le mur** (`-M`) : 0/0 sur le banc par défaut ; BancClicMur ne lit pas HouseNode et la géométrie
+  (WorldView.Maison, zone de clic, ombre) n'a pas changé → verdict inchangé par construction.
+- **Écarts au kickoff / décisions** : (a) pas de croupe (cf. ③) : 1 pan avant + 1 pan arrière + pignon visible en
+  essentage ; pente géométrique 0,57 gardée (aucune retouche de WorldView.Maison), texture cuite à 22/39 ;
+  (b) lucarne ×32 = pièce ×16 aux texels doublés (au lieu de l'ancien dessin : jamais d'aplat mêlé aux splats) ;
+  (c) lucarne posée seulement si le pan SUD est le pan avant (avant : sur le mur 2 même pignon) ; (d) filtre de
+  couche ajouté au shader partagé ; (e) faîtage : round(longueur / 1 m) tronçons.
+- **Taille** (code pur) : HouseNode.Splats 194, MaisonSplats 125, ContainerStructure.Splats 138 ; HouseNode.cs 238.
+- **Golden** `bce813af…` INTACT. `dotnet build` : 0 erreur, 0 avertissement.
+- **Points F5 (⑤)** : (1) mémoire ≈ 400 Mo à ×32 et ~2,5 s de chargement au passage ×32 (à surveiller sur le PC,
+  piste ⑥ : ne charger que la pose utile, ou plafonner les pièces à ×16) ; (2) ≈ 20 envois pour la maison contre 1 ;
+  (3) lucarne : toit sombre très présent à ×0,5-×1 (forme cuite au ③) et ×32 en texels doublés ; (4) fenêtre du
+  pot intérieur à taille réelle (112 cm) derrière un godet de 32 cm ; (5) essentage à la fois sur la moitié basse
+  du mur ouest ET sur les pignons ; (6) contraste des faces au soleil (ardoise saturée ? granite au nord ?) ;
+  (7) fines coutures entre pièces de l'encadrement visibles à ×16.
+
 ## §REPRISE
-①, ②, ③ et ④ faits → prochain : ⑤ (vue maison). Pour ⑤ : `maison.json` (cellules, faces, `pente_tan` 22/39,
-couches en B), repère cisaillé et assemblage de référence = `controle_maison.js` (pose des matériaux, chaînages,
-pignons en essentage, pièces aux attaches) ; manifestes `maison_<pièce>.json` (poses gauche/droite). Réutiliser
-l'atelier du ④ : `StructuresSplats` (jeux, `Passes` = un lot par texture consécutive, `Paver` = matériau pavé en
-UV continus, le shader `objets_sol` replie le texel ; B = couche à lire en plus pour la maison) ; pot intérieur :
-remplacer `ContainerStructure.FenetreSplats` (aplats) par la pièce `maison_fenetre`. Lire `CLAUDE.md` + ce fichier
-+ le kickoff du premier tronçon « à faire » ; exécution par `/sprint-auto sprint_structures_maison_splats`. Chaque
-tronçon met à jour sa ligne et ajoute son compte rendu ici.
+①-⑤ faits → prochain : ⑥ (`06_revue_f5.md` : revue ×0,5→×32, liste F5 (d), clôture). Points ouverts à y reprendre :
+mémoire maison ×32 (≈ 400 Mo) et envois (≈ 20), points F5 ④ et ⑤ ci-dessus. Captures de référence : `mesures/vue4/`,
+`mesures/vue5/` (`lancer.sh` rejoue celles du ⑤). Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon
+« à faire » ; exécution par `/sprint-auto sprint_structures_maison_splats`. Chaque tronçon met à jour sa ligne et
+ajoute son compte rendu ici.
