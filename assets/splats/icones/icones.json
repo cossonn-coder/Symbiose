@@ -1,0 +1,199 @@
+{
+ "format": "grille = 16 lignes de 16 lettres de l'alphabet de visuals/IconeGeste.cs (« . » = transparent) ; point_chaud = [x, y] en px de grille, posé sur un pixel peint",
+ "soleil": "fixe haut-gauche (I2)",
+ "rampes": {
+  "metal": [
+   "N",
+   "M",
+   "S",
+   "S",
+   "W"
+  ],
+  "bois": [
+   "T",
+   "B",
+   "C",
+   "C",
+   "L"
+  ],
+  "vert": [
+   "G",
+   "G",
+   "V",
+   "V",
+   "V"
+  ],
+  "eau": [
+   "E",
+   "E",
+   "E",
+   "A",
+   "W"
+  ],
+  "terre": [
+   "T",
+   "T",
+   "B",
+   "B",
+   "C"
+  ],
+  "terre_cuite": [
+   "B",
+   "O",
+   "O",
+   "O",
+   "L"
+  ],
+  "rouge": [
+   "B",
+   "R",
+   "R",
+   "R",
+   "O"
+  ],
+  "jaune": [
+   "O",
+   "Y",
+   "Y",
+   "Y",
+   "W"
+  ],
+  "gant": [
+   "N",
+   "S",
+   "W",
+   "W",
+   "W"
+  ],
+  "toile": [
+   "C",
+   "L",
+   "L",
+   "L",
+   "W"
+  ]
+ },
+ "icones": {
+  "arroser": {
+   "grille": [
+    "................",
+    "................",
+    "................",
+    "..KKK.......K...",
+    ".KWWSK.....KSK..",
+    "KSMSSSK...KWSSK.",
+    "KSSSSMMK.KKSMMK.",
+    "KSKSSSMKKSSKKAK.",
+    "KSSSSMMKSMKKAEK.",
+    "KSSSSMNSMK.KEAK.",
+    "KSSSSMMMK...KEEK",
+    ".KMMMMKK.....KK.",
+    "..KKKK..........",
+    "................",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    12,
+    5
+   ],
+   "recette": "icone_arrosoir",
+   "materiaux": [
+    "metal",
+    "eau"
+   ]
+  },
+  "poser_bac": {
+   "grille": [
+    "................",
+    ".......KK.......",
+    ".....KKCCKK.....",
+    "...KKCBBTCLKK...",
+    ".KKCBBBBTCCCLKK.",
+    "KLCBBBBBTCCCCCBK",
+    "KCCLBBBBTCCCCBBK",
+    "KCCCCLBBTCCBBBBK",
+    "KCCCCCCLCBBBBBBK",
+    "KCCCCCCCBBBBBBBK",
+    "KCCCCCCCBBBBBBBK",
+    ".KKCCCCCBBBBBKK.",
+    "...KKCCCBBBKK...",
+    ".....KKCBKK.....",
+    ".......KK.......",
+    "................"
+   ],
+   "point_chaud": [
+    7,
+    10
+   ],
+   "recette": "icone_bac_compost",
+   "source": "struct_bac_compost",
+   "materiaux": [
+    "bois",
+    "bois"
+   ]
+  },
+  "tailler": {
+   "grille": [
+    "..............K.",
+    "............KKMK",
+    "..........KKSSMK",
+    ".........KSSSMK.",
+    "........KKSSSMK.",
+    ".....KKKRSSSSMK.",
+    "....KOORRYSSMK..",
+    "..KKORRRRYMKK...",
+    ".KORRRRYRRK.....",
+    "KRRRRKKRRRK.....",
+    "KRRRKKRRRK......",
+    ".KKKKRRRK.......",
+    "...KRRRRK.......",
+    "...KRRRK........",
+    "....KKK.........",
+    "................"
+   ],
+   "point_chaud": [
+    14,
+    1
+   ],
+   "recette": "icone_secateur",
+   "materiaux": [
+    "metal",
+    "rouge",
+    "jaune"
+   ]
+  }
+ },
+ "mains": {
+  "pointer": {
+   "grille": [
+    ".......K........",
+    "......KWK.......",
+    "......KWK.......",
+    "......KWSK......",
+    "......KWSK......",
+    "......KWSK......",
+    "......KWNKK.....",
+    "...KK.KWWWWKK...",
+    "..KWWKKWWSWWSK..",
+    "...KWWKWWWWSK...",
+    "....KWWSWWWSK...",
+    ".....KWWWWWSK...",
+    "......KSSWSNK...",
+    "......KWWWWSK...",
+    "......KWSSSSK...",
+    ".......KKKKK...."
+   ],
+   "point_chaud": [
+    7,
+    1
+   ],
+   "recette": "icone_main_pointer",
+   "materiaux": [
+    "gant"
+   ]
+  }
+ },
+ "animations": {},
+ "pastilles": {}
+}

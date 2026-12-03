@@ -172,7 +172,7 @@ namespace Symbiose
 			}
 			Pas[] recette = Recette(verbe, sorte);
 			if (recette == null || grille == null
-				|| !IconesPointsChauds.PointsChauds.TryGetValue(verbe, out var chaud)) return null;
+				|| !IconeGeste.PointChaud(verbe, out var chaud)) return null;
 			images = new ImageCurseur[recette.Length];
 			for (int i = 0; i < recette.Length; i++)
 				images[i] = Cuire(Transformer(grille, chaud, recette[i]), echelle);

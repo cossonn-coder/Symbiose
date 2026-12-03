@@ -79,14 +79,33 @@ namespace Symbiose
 
 		private static readonly Dictionary<(string, int, bool), ImageTexture> _cache = new();
 
-		/// <summary>Grille du geste, ou null si son icône n'est pas encore dessinée.</summary>
-		public static string[] Grille(string verbe)
+		/// <summary>Grille du geste, ou null si son icône n'est pas encore dessinée.
+		/// ICÔNES EN SPLATS ① : la grille CUITE (IconesSplats, manifeste) est préférée
+		/// quand les splats sont actifs ; sinon la grille C# (repli, Maj+F11).</summary>
+		public static string[] Grille(string verbe) => IconesSplats.Grille(verbe) ?? GrilleCs(verbe);
+
+		/// <summary>La grille dessinée en C# (`visuals/icones/`), quelle que soit la source active.</summary>
+		public static string[] GrilleCs(string verbe)
 		{
 			if (verbe == null) return null;
 			foreach (var (_, grilles) in Familles)
 				if (grilles.TryGetValue(verbe, out string[] g)) return g;
 			return null;
 		}
+
+		/// <summary>Point chaud de la grille que `Grille` rend (cuite ou C#) : toujours la
+		/// paire cohérente, jamais le point d'une source posé sur le dessin de l'autre.</summary>
+		public static bool PointChaud(string verbe, out (int X, int Y) p)
+		{
+			if (IconesSplats.PointChaud(verbe, out p)) return true;
+			if (verbe != null && IconesPointsChauds.PointsChauds.TryGetValue(verbe, out p)) return true;
+			p = default;
+			return false;
+		}
+
+		/// <summary>Maj+F11 (ICÔNES EN SPLATS ①) : la source des grilles a changé → toutes
+		/// les textures en cache sont jetées ; la prochaine demande recuit depuis la nouvelle.</summary>
+		public static void OublierCache() => Liberer();
 
 		public static bool Existe(string verbe) => Grille(verbe) != null;
 
@@ -169,6 +188,12 @@ namespace Symbiose
 						defauts.Add($"{verbe} : point chaud ({p.X}, {p.Y}) hors du dessin");
 				}
 			defauts.AddRange(AnimationGeste.DefautsSuites(verbes));
+			// ICÔNES EN SPLATS ① : la seconde source (manifeste cuit). Une entrée mal formée a
+			// été écartée au chargement (repli C#) ; une icône cuite sans grille C# n'aurait
+			// pas de repli quand les splats sont éteints.
+			foreach (string verbe in IconesSplats.Verbes())
+				if (GrilleCs(verbe) == null) defauts.Add($"{verbe} : icône cuite sans grille C# de repli");
+			foreach (string e in IconesSplats.Ecartees) defauts.Add($"splats {e} (repli sur la grille C#)");
 			return defauts;
 		}
 

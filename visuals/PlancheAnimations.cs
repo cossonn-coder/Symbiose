@@ -71,7 +71,7 @@ namespace Symbiose
 			var repos = AnimationGeste.Images(verbe, AnimationGeste.Sorte.Repos, ech);
 			var images = AnimationGeste.Images(verbe, sorte, ech);
 			if (repos == null || images == null) return;
-			IconesPointsChauds.PointsChauds.TryGetValue(verbe, out var chaud);
+			IconeGeste.PointChaud(verbe, out var chaud);
 			float cote = IconeGeste.Cote * ech;
 			Color carreau = marquer ? Palette16.GazonChemin : Palette16.SolTerre;
 			for (int k = 0; k <= images.Length; k++)

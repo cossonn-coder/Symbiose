@@ -39,7 +39,7 @@ namespace Symbiose
 			bool icone = _curseurIcone && !surInterface;
 			Texture2D tex = icone ? _curseurAnimTex ?? IconeGeste.Texture(_curseurVerbe, CurseurEchelle)
 				: _curseurRepos;   // image d'animation en cours (④), sinon l'icône
-			Vector2 hotspot = icone ? _curseurIconeHotspot : CurseurHotspot;
+			Vector2 hotspot = icone ? _curseurIconeHotspot : _mainHotspot;
 			if (_curseurTemoin.Texture != tex) _curseurTemoin.Texture = tex;
 			_curseurTemoin.Position = GetViewport().GetMousePosition() - hotspot;
 		}

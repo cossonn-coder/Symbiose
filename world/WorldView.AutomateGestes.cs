@@ -68,7 +68,7 @@ namespace Symbiose
 			string tuile = e["tile_id"].AsString();
 			if (_objects == null || _origins == null || !_origins.TryGetValue(tuile, out Vector2 o)) return false;
 			Texture2D[] images = AnimationGeste.TexturesMonde(verbe, 1);
-			if (images == null || !IconesPointsChauds.PointsChauds.TryGetValue(verbe, out var chaud)) return false;
+			if (images == null || !IconeGeste.PointChaud(verbe, out var chaud)) return false;
 			var p = e["point"].AsGodotArray();
 			float lx = (float)p[0].AsDouble(), ly = (float)p[1].AsDouble();
 			float rise = ReliefRiseAtPlot(tuile, (int)(ly / PlotCm), (int)(lx / PlotCm));

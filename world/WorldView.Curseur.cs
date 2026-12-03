@@ -77,7 +77,9 @@ namespace Symbiose
 			"................",
 		};
 		private const int CurseurEchelle = 2;          // 1 px de dessin = 2 px écran (= grille pixel-art)
-		private static readonly Vector2 CurseurHotspot = new(4.5f * CurseurEchelle, 0f);
+		private static readonly Vector2 CurseurHotspotCs = new(4.5f * CurseurEchelle, 0f);   // main dessinée
+		// Point chaud de la main posée (ICÔNES EN SPLATS ① : celui de la main cuite si elle l'est).
+		private Vector2 _mainHotspot = CurseurHotspotCs;
 		private const ulong TapDureeMs = 150;
 		private const float RespirationPeriodeS = 1.4f;
 
@@ -96,9 +98,41 @@ namespace Symbiose
 		/// Appelé une fois par _Ready (la cuisson coûte ~2×256 pixels).</summary>
 		private void InitCurseur()
 		{
-			_curseurRepos = CuireMain(MainRepos);
-			_curseurTap = CuireMain(MainTap);
-			Input.SetCustomMouseCursor(_curseurRepos, Input.CursorShape.Arrow, CurseurHotspot);
+			// ICÔNES EN SPLATS ① : la main cuite en splats (pose `pointer`) si les splats sont
+			// actifs ; son tap = la même image descendue d'un pixel (une translation : le point
+			// chaud ne bouge pas, conception §4). Sinon les deux grilles dessinées ci-dessus.
+			string[] cuite = IconesSplats.Main("pointer", out var chaud);
+			_mainHotspot = cuite == null ? CurseurHotspotCs
+				: new Vector2((chaud.X + 0.5f) * CurseurEchelle, (chaud.Y + 0.5f) * CurseurEchelle);
+			_curseurRepos = CuireMain(cuite ?? MainRepos);
+			_curseurTap = CuireMain(cuite == null ? MainTap : EtapeGeste.Appliquer(cuite, EtapeGeste.T(0, 1)));
+			Input.SetCustomMouseCursor(_curseurRepos, Input.CursorShape.Arrow, _mainHotspot);
+		}
+
+		/// <summary>Maj+F11 (ICÔNES EN SPLATS ①) : la source des icônes change (splats ↔ grilles
+		/// C#). Sans ceci l'ancienne image resterait : textures d'icônes et d'animation en
+		/// cache, main du curseur et icône du geste armé (posées une fois à l'OS), cases de la
+		/// barre et du tiroir (dessinées à la demande), témoin de l'automate.</summary>
+		private void BasculerIcones()
+		{
+			ArreterAnimationCurseur();
+			AnimationGeste.Liberer();
+			IconeGeste.OublierCache();
+			_curseurRepos?.Dispose();
+			_curseurTap?.Dispose();
+			InitCurseur();
+			_curseurVerbe = "";   // ≠ tout verbe et ≠ null : SuivreGesteCurseur repose l'icône
+			Redessiner(_paletteLayer);
+			Redessiner(_tiroirPanel);
+			if (_temoinAutomate != null) MajTemoinAutomate();
+		}
+
+		// Redessine toutes les cases d'icône (GesteIcon) sous `n`.
+		private static void Redessiner(Node n)
+		{
+			if (n == null) return;
+			if (n is GesteIcon g) g.QueueRedraw();
+			foreach (Node c in n.GetChildren()) Redessiner(c);
 		}
 
 		/// <summary>Clic gauche dans le monde : la main « tape » brièvement.</summary>
@@ -107,7 +141,7 @@ namespace Symbiose
 			// Geste armé : pas de main qui tape, l'ICÔNE appuie d'un pixel (une image,
 			// ④) ; l'animation d'exécution suivra à la réponse du pont (CurseurAnim).
 			if (_curseurIcone) { JouerAnimationCurseur(AnimationGeste.Sorte.Tap); return; }
-			Input.SetCustomMouseCursor(_curseurTap, Input.CursorShape.Arrow, CurseurHotspot);
+			Input.SetCustomMouseCursor(_curseurTap, Input.CursorShape.Arrow, _mainHotspot);
 			_tapFinMs = Time.GetTicksMsec() + TapDureeMs;
 		}
 
@@ -145,7 +179,7 @@ namespace Symbiose
 			if (_tapFinMs != 0 && Time.GetTicksMsec() >= _tapFinMs)
 			{
 				_tapFinMs = 0;
-				Input.SetCustomMouseCursor(_curseurRepos, Input.CursorShape.Arrow, CurseurHotspot);
+				Input.SetCustomMouseCursor(_curseurRepos, Input.CursorShape.Arrow, _mainHotspot);
 			}
 			SuivreGesteCurseur();
 			AvancerAnimationCurseur();   // image suivante d'une animation de geste (④)
@@ -185,7 +219,7 @@ namespace Symbiose
 			_curseurVerbe = verbe;
 			ArreterAnimationCurseur();   // l'animation de l'ancien geste s'arrête net (④)
 			ImageTexture tex = IconeGeste.Texture(verbe, CurseurEchelle);
-			if (tex == null || !IconesPointsChauds.PointsChauds.TryGetValue(verbe, out var p))
+			if (tex == null || !IconeGeste.PointChaud(verbe, out var p))
 			{
 				_curseurIcone = false;
 				Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
