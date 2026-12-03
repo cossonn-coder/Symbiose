@@ -69,7 +69,9 @@ def test_rapport_serveur():
         assert srv.cmd_step_week({}).get("ok")
     rep = srv.cmd_perf_report({})
     check("rapport sérialisable pour le pont", bool(json.dumps(rep)))
-    pire = rep["worst"][0]
+    # VM chargée : tous les ticks peuvent être contaminés (D147) → on prend le pire
+    # des deux classements.
+    pire = (rep["propres"] + rep["contamines"])[0]
     check("pire tick avec sonde et contexte",
           pire["sonde"] is not None and "meteo" in pire and "saison" in pire)
     check("état courant sans sonde", rep["current"]["sonde"] is None)

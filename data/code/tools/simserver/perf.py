@@ -168,8 +168,13 @@ def diagnostic(engine, ms_tick: float, mesure: dict | None = None) -> dict:
         "n_plants": n_plants, "n_segments": n_segments,
         "rss_mo": rss_mo(),
         "par_tuile": par_tuile,
-        # Espèces triées par abondance décroissante : le coupable saute aux yeux.
-        "par_espece": dict(sorted(par_espece.items(), key=lambda kv: -kv[1])),
+        # Espèces COMPRESSÉES (D147 R4) : la liste complète, presque identique d'un
+        # tick à l'autre, faisait la moitié du rapport. Les 3 plus abondantes (le
+        # coupable saute aux yeux) + le nombre d'espèces suffisent à la perf ; le
+        # bilan par an (`perf_annees`) et la chronique gardent le détail.
+        "dominantes": [[nom, n] for nom, n in
+                       sorted(par_espece.items(), key=lambda kv: -kv[1])[:3]],
+        "n_especes": len(par_espece),
     }
 
 
@@ -177,10 +182,12 @@ class WorstTicks:
     """Garde en mémoire les K pires ticks (durée décroissante), chacun avec son
     dump diagnostique. Chaque NOUVEAU record absolu est aussi écrit sur disque
     (JSON lisible) pour analyse hors ligne. Mémoire bornée à K → coût run-éternel
-    nul. Alimenté après chaque tick par `consider`."""
+    nul. Alimenté après chaque tick par `consider`. `persister=False` : jamais
+    d'écriture disque (classement des ticks contaminés, cf. `perf_fenetre.py`)."""
 
-    def __init__(self, k: int = 5):
+    def __init__(self, k: int = 5, persister: bool = True):
         self.k = k
+        self.persister = persister
         self.dumps: list[dict] = []   # triés par ms_tick décroissant
 
     def consider(self, ms_tick: float | None, engine,
@@ -199,7 +206,7 @@ class WorstTicks:
         self.dumps.append(dump)
         self.dumps.sort(key=lambda d: -d["ms_tick"])
         del self.dumps[self.k:]
-        if is_record:
+        if is_record and self.persister:
             self._persist(dump)
         return dump
 

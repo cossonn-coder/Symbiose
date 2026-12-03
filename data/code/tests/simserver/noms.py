@@ -45,9 +45,9 @@ def test_noms_francais():
           plantes and not faux, f"{len(faux)} écarts, ex. {faux[:3]}")
 
     rep = s.send(cmd="perf_report")
-    dumps = [rep["current"]] + list(rep.get("worst", []))
-    cles = {n for d in dumps for n in d.get("par_espece", {})}
-    check("rapport perf F4 : `par_espece` en noms affichés, aucun nom de classe",
+    dumps = [rep["current"]] + list(rep.get("propres", [])) + list(rep.get("contamines", []))
+    cles = {n for d in dumps for n, _ in d.get("dominantes", [])}
+    check("rapport perf F4 : `dominantes` en noms affichés, aucun nom de classe",
           # ⊂ noms affichés (« Dactyle » est à la fois classe et nom français)
           cles and cles <= set(nom_de.values())
           and all(not _ressemble_classe(n) for n in cles),

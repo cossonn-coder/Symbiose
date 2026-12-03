@@ -45,6 +45,7 @@ from .maitrise_pont import observer_apres_tick  # chaîne de maîtrise après ti
 from sim.vision import clore_si_echue as clore_vision   # fin de vision (sol qui respire ⑥)
 from sim.fanaison import noter_fanaisons   # fleurs fanées sans graines → carnet (D139 caractères ⑤)
 from . import perf   # capture des pires ticks + dump diagnostique (demande Nico 2026-07-05)
+from .perf_fenetre import SuiviTicks       # ticks propres / contaminés + fenêtre d'un an (D147)
 from .perf_tick import SONDE_TICK         # où passe le temps d'un tick
 from .perf_annees import HistoriqueAnnees  # bilan du rapport perf, une ligne par an
 from .chronique import Chronique           # disparitions et causes de mort par espèce (D127)
@@ -247,9 +248,9 @@ class CommandsMixin:
         # Pont en delta (0.6.0) : nouveau monde → l'état « dernier envoyé » de
         # l'ancien n'a plus de sens ; le premier snapshot delta sera complet.
         self._delta.oublier()
-        # Traqueur des pires ticks (demande Nico) : mémoire des K ticks les plus
-        # longs + dump diagnostique sur disque au record. Neuf à chaque init.
-        self._worst = perf.WorstTicks()
+        # Traqueur des pires ticks (demande Nico) : K pires PROPRES et K pires
+        # CONTAMINÉS séparés + fenêtre des 52 derniers (D147). Neuf à chaque init.
+        self._ticks = SuiviTicks()
         self._annees = HistoriqueAnnees()
         self._chronique = Chronique()
         self._fanaisons = {}   # espèce → année déjà notée (« fané sans graines », ⑤)
@@ -332,7 +333,7 @@ class CommandsMixin:
         # Capture des pires ticks (demande Nico) : soumet la durée mesurée ; le
         # traqueur ne construit un dump QUE si ce tick entre dans le top-K → coût
         # nul sur les ticks ordinaires. Hors tick moteur → golden intact.
-        self._worst.consider(self._last_ms_tick, self.engine, _mesure)
+        self._ticks.consider(self._last_ms_tick, self.engine, _mesure)
         # Voix narratives ② : consigner le `log` du tick au ledger AVANT de le
         # vider — hors tick, après la simulation, exactement comme un hook
         # `detecter()`/`tick_player_vigueur()`. L'OPT-IN se fait ici (le serveur
@@ -387,14 +388,20 @@ class CommandsMixin:
         return {"ok": True, "snapshot": self._snapshot(mode_delta(self, msg))}
 
     def cmd_perf_report(self, msg: dict) -> dict:
-        """Rapport perf enrichi (demande Nico) : les K pires ticks accumulés (avec
-        leur dump : répartition par tuile / par espèce / segments) + l'état
+        """Rapport perf enrichi (demande Nico) : les K pires ticks propres et
+        contaminés (avec leur dump : répartition par tuile, espèces dominantes,
+        segments), la tendance des 52 dernières semaines + l'état
         courant. Lu par le presse-papier Godot (touche C). PURE lecture d'un état
         déjà traqué → golden NEUTRE."""
         if self.engine is None:
             return {"ok": False, "error": "perf_report avant init"}
+        # D147 : `propres` / `contamines` séparés + `fenetre` (52 dernières semaines).
+        # `worst` = `propres`, gardé pour une vue pas encore migrée (tronçon ②).
         return {"ok": True,
-                "worst": self._worst.dumps,
+                "fenetre": self._ticks.stats_fenetre(),
+                "propres": self._ticks.propres.dumps,
+                "contamines": self._ticks.contamines.dumps,
+                "worst": self._ticks.propres.dumps,
                 "annees": self._annees.lignes(),
                 "chronique": {"texte": self._chronique.texte(),
                               "brut": self._chronique.brut()},

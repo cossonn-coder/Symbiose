@@ -955,7 +955,14 @@ from __future__ import annotations
 #       automate repique les plants en pot quand les nuits passent la limite de froid
 #       de l'espèce, hors fenêtre des gelées tardives (journal : geste `repiquer`,
 #       facteur `nuits_douces`). Un plant repiqué est CULTIVÉ (zone `replante`).
-ENGINE_VERSION = "0.6.26"
+# 0.6.27 (RAPPORT PERF ①, D147) : `perf_report` gagne `fenetre` (52 derniers ticks :
+#       `toutes`/`propres` = {n, mediane_ms, p95_ms}, `contamines` = nombre, `taille`),
+#       `propres` et `contamines` (K=3 chacun, même dump qu'avant). Tick CONTAMINÉ =
+#       attente > 25 % de la durée OU charge machine ≥ 85 % (`perf_fenetre.contamine`).
+#       `worst` = `propres` (gardé pour la vue d'avant ②). Chaque dump (et `current`)
+#       perd `par_espece` au profit de `dominantes` ([[nom, n]] ×3) + `n_especes`.
+#       Seuls les records PROPRES s'écrivent dans `perf_dumps/`. Snapshot inchangé.
+ENGINE_VERSION = "0.6.27"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les
