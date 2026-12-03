@@ -5,6 +5,9 @@
 // métriques live du client PUIS le rapport serveur (pires ticks + état
 // courant, répartition par tuile/espèce/segments). Aucun changement de
 // comportement : simple déplacement (C# résout par type, partial même classe).
+// RAPPORT PERF ② (D147, 2026-12-03) : recentré — fenêtre d'un an, pires ticks PROPRES
+// (détail) puis CONTAMINÉS (une ligne), rendu par palier, précuisson par famille ; espèces
+// compressées en 3 dominantes ; la chronique part sur Maj+C (CopierChronique).
 
 using Godot;
 using System.Text;
@@ -21,6 +24,18 @@ namespace Symbiose
 		// en vol grâce au verrou d'I/O de SimBridge (le bug de pont qu'on vient de
 		// corriger). But : coller les chiffres ici, sans les retaper à la main.
 		private void CopyPerfReport() => CopierRapport(ConstruireRapportPerf(null));
+
+		// --capture-rapport=<s> (banc VM, RAPPORT PERF ②) : s secondes de jeu après le
+		// montage, imprime le texte du rapport C dans le journal (pas de presse-papier sous
+		// Xvfb). Sert à contrôler sur la VM les paliers listés et la somme des familles.
+		private static readonly float CaptureRapport = ParseFloat(ArgCapture("rapport"));
+
+		private void LancerCaptureRapport()
+		{
+			if (float.IsNaN(CaptureRapport)) return;
+			GetTree().CreateTimer(CaptureRapport).Timeout += () =>
+				GD.Print("[RapportC]\n" + ConstruireRapportPerf(null) + "[/RapportC]");
+		}
 
 		// Le texte du rapport. `blocBanc` (banc d'étalonnage, touche E — PERF VUE ①)
 		// s'insère juste sous l'en-tête : distribution des images + postes CPU.
@@ -63,42 +78,61 @@ namespace Symbiose
 				+ $"RSS {(_srvRssMo < 0 ? "—" : $"{_srvRssMo:F0} Mo")}");
 			sb.AppendLine($"[{LignePerfRendu()}]");   // envois GPU (PerfMesure.cs)
 
-			// Rapport serveur enrichi (pires ticks + état courant).
+			// Rapport serveur (pont ≥ 0.6.27, D147 : propres / contaminés / fenêtre d'un an).
+			// Une clé absente (pont plus ancien) → son bloc est omis, rien ne casse.
 			var rep = _bridge?.PerfReport();
 			if (rep == null)
 				sb.AppendLine("\n(rapport serveur indisponible — moteur muet)");
 			else
 			{
-				sb.AppendLine("\n--- pires ticks (serveur) ---");
-				var worst = rep["worst"].AsGodotArray();
-				if (worst.Count == 0) sb.AppendLine("  (aucun tick enregistré)");
-				foreach (var wv in worst)
-					AppendDump(sb, wv.AsGodotDictionary());
+				if (rep.ContainsKey("fenetre")) AppendFenetre(sb, rep["fenetre"].AsGodotDictionary());
+				if (rep.ContainsKey("propres"))
+				{
+					sb.AppendLine("--- pires ticks PROPRES ---");
+					var propres = rep["propres"].AsGodotArray();
+					if (propres.Count == 0) sb.AppendLine("  (aucun tick propre enregistré)");
+					foreach (var wv in propres) AppendDump(sb, wv.AsGodotDictionary());
+				}
+				if (rep.ContainsKey("contamines"))
+				{
+					sb.AppendLine("--- pires ticks CONTAMINÉS (machine occupée : ne disent rien du moteur) ---");
+					var sales = rep["contamines"].AsGodotArray();
+					if (sales.Count == 0) sb.AppendLine("  (aucun)");
+					foreach (var wv in sales) AppendContamine(sb, wv.AsGodotDictionary());
+				}
+			}
+			EcrirePaliers(sb);                  // rendu par palier visité (PerfPaliers.cs, R6)
+			PrecuissonFamilles.Ecrire(sb);      // précuisson par famille (visuals/, R7)
+			if (rep != null)
+			{
 				sb.AppendLine("--- état courant ---");
 				AppendDump(sb, rep["current"].AsGodotDictionary());
 				if (rep.ContainsKey("annees")) AppendAnnees(sb, rep["annees"].AsGodotArray());
-				// Chronique des espèces (D127, pont ≥ 0.6.10) : effectifs, causes de mort,
-				// disparitions. Le texte est composé côté Python (tools/simserver/
-				// chronique.py, première ligne « [chronique] … ») et recopié TEL QUEL :
-				// la vue ne recalcule rien. Pont plus ancien sans la clé → rien.
-				if (rep.ContainsKey("chronique"))
-				{
-					sb.AppendLine("--- chronique des espèces ---");
-					sb.AppendLine(rep["chronique"].AsGodotDictionary()["texte"].AsString());
-				}
 			}
+			// La chronique des espèces n'est PLUS ici (R5) : elle a sa propre copie, Maj+C.
 			return sb.ToString();
 		}
 
-		private void CopierRapport(string texte)
+		// Maj+C (D147 R5) : la CHRONIQUE DES ESPÈCES (D127, pont ≥ 0.6.10), copie séparée du
+		// rapport perf — deux usages, deux copies. Le texte est composé côté Python
+		// (tools/simserver/chronique.py) et recopié TEL QUEL : la vue ne recalcule rien.
+		private void CopierChronique()
+		{
+			var rep = _bridge?.PerfReport();
+			string texte = rep != null && rep.ContainsKey("chronique")
+				? "--- chronique des espèces ---\n" + rep["chronique"].AsGodotDictionary()["texte"].AsString()
+				: "(chronique indisponible — moteur muet ou pont < 0.6.10)";
+			CopierRapport(texte, "chronique des espèces copiée (presse-papier)");
+		}
+
+		private void CopierRapport(string texte, string message = "rapport perf copié (presse-papier)")
 		{
 			DisplayServer.ClipboardSet(texte);
-			GD.Print("[WorldView] C → rapport perf copié dans le presse-papier "
-				+ $"({texte.Length} caractères).");
+			GD.Print($"[WorldView] {message} ({texte.Length} caractères).");
 			// Flash de la 2e ligne HUD comme accusé visuel (réutilise le tween).
 			if (_actionLabel != null)
 			{
-				_lastActionMsg = "rapport perf copié (presse-papier)";
+				_lastActionMsg = message;
 				UpdateActionHud();
 			}
 		}
@@ -122,15 +156,58 @@ namespace Symbiose
 				tuiles.Append($"{kv.Key.AsString()} {v["plants"].AsInt32()}/"
 					+ $"{v["segments"].AsInt32()}  ");
 			}
-			sb.AppendLine($"    tuiles (pl/seg) : {tuiles.ToString().TrimEnd()}");
-			// Par espèce : nom×n (déjà trié par abondance côté serveur).
-			var pe = d["par_espece"].AsGodotDictionary();
-			var especes = new StringBuilder();
-			foreach (var kv in pe)
-				especes.Append($"{kv.Key.AsString()}×{kv.Value.AsInt32()}  ");
-			sb.AppendLine($"    espèces : {especes.ToString().TrimEnd()}");
+			// Espèces COMPRESSÉES (D147 R4) : les 3 dominantes [[nom, n]] + le nombre d'espèces.
+			string dominantes = "";
+			if (d.ContainsKey("dominantes"))
+			{
+				var especes = new StringBuilder();
+				foreach (var e in d["dominantes"].AsGodotArray())
+				{
+					var paire = e.AsGodotArray();
+					especes.Append($"{paire[0].AsString()}×{paire[1].AsInt32()} ");
+				}
+				dominantes = $"   · dominantes : {especes.ToString().TrimEnd()} ({d["n_especes"].AsInt32()} espèces)";
+			}
+			sb.AppendLine($"    tuiles (pl/seg) : {tuiles.ToString().TrimEnd()}{dominantes}");
 			if (d.ContainsKey("sonde") && d["sonde"].VariantType != Variant.Type.Nil)
 				AppendSonde(sb, d, d["sonde"].AsGodotDictionary());
+		}
+
+		// Les 52 derniers ticks (un an de jeu, D147 R3) : la tendance récente que les pires
+		// ticks ne montrent pas. Médiane et p95 calculés côté serveur (perf_fenetre.py).
+		private static void AppendFenetre(StringBuilder sb, GDict f)
+		{
+			var toutes = f["toutes"].AsGodotDictionary();
+			var propres = f["propres"].AsGodotDictionary();
+			sb.AppendLine($"--- ticks ({toutes["n"].AsInt32()} dernières semaines, fenêtre de {f["taille"].AsInt32()}) ---");
+			sb.AppendLine($"  médiane {Ms(toutes["mediane_ms"])} · p95 {Ms(toutes["p95_ms"])} "
+				+ $"· propres ({propres["n"].AsInt32()}) : médiane {Ms(propres["mediane_ms"])} · p95 {Ms(propres["p95_ms"])} "
+				+ $"· contaminés {f["contamines"].AsInt32()}/{toutes["n"].AsInt32()}");
+		}
+
+		private static string Ms(Variant v) => v.VariantType == Variant.Type.Nil ? "—" : $"{v.AsDouble():F0} ms";
+
+		// Un tick CONTAMINÉ en une ligne (D147 R2) : il dit qui occupait la machine, pas ce que
+		// coûte le moteur — le détail des phases n'y servirait à rien. Coupable = la plus grosse
+		// des colonnes CPU Godot / autres processus (relevé machine de la sonde).
+		private static void AppendContamine(StringBuilder sb, GDict d)
+		{
+			double ms = d["ms_tick"].AsDouble();
+			string ligne = $"  s{d["week"].AsInt32()} (an {d["year"].AsInt32()}) : {ms:F0} ms";
+			GDict s = d.ContainsKey("sonde") && d["sonde"].VariantType != Variant.Type.Nil
+				? d["sonde"].AsGodotDictionary() : null;
+			if (s != null && ms > 0)
+				ligne += $" · attente {100.0 * (ms - s["cpu_ms"].AsDouble()) / ms:F0} %";
+			if (s != null && s.ContainsKey("machine") && s["machine"].VariantType != Variant.Type.Nil)
+			{
+				var m = s["machine"].AsGodotDictionary();
+				int autres = m["autres_ms"].AsInt32();
+				int godot = m["godot_ms"].VariantType == Variant.Type.Nil ? -1 : m["godot_ms"].AsInt32();
+				ligne += $" · charge {m["charge_pct"].AsInt32()} % · coupable : "
+					+ (godot > autres ? $"Godot {godot} ms" : $"autres processus {autres} ms");
+			}
+			else ligne += " · charge — (pas de relevé machine)";
+			sb.AppendLine(ligne);
 		}
 
 		// Ce que la sonde a vu pendant ce tick (tools/simserver/perf_tick.py). L'attente

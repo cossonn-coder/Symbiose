@@ -17,7 +17,7 @@ Golden attendu : **`bce813af…` INTACT partout** (rien dans le tick moteur ; po
 | # | Kickoff | Contenu | État |
 |---|---|---|---|
 | ① | `01_serveur_ticks.md` | Python : classification, 2 classements, fenêtre, espèces compressées, pont +1 | **fait** (2026-12-03, non commité) |
-| ② | `02_vue_rapport.md` | C# : rapport C recentré, Maj+C, rendu par palier, précuisson par famille | à faire |
+| ② | `02_vue_rapport.md` | C# : rapport C recentré, Maj+C, rendu par palier, précuisson par famille | **fait** (2026-12-03, non commité, F5 différé) |
 | ③ | `03_planche_comparaison.md` | banc capture VM, 24 PNG composés dans Godot + constats ; clôture | à faire |
 
 ## Notes d'exécution
@@ -40,6 +40,30 @@ Golden attendu : **`bce813af…` INTACT partout** (rien dans le tick moteur ; po
 - Versions figées 0.6.26 → 0.6.27 dans `tests/simserver/{conteneurs,delta,structures,voix}.py`.
 - Test neuf `tests/test_perf_rapport.py` (bornes 24/26 %, 84/85 %, machine None, 5 contaminés + 2 propres, p95, serveur).
 
+**② (2026-12-03)** — vue seule, golden `bce813af…` intact, `dotnet build` 0 avertissement.
+- `WorldView.PerfReport.cs` (215 LDC) : lit `fenetre` / `propres` / `contamines` / `dominantes`+`n_especes` (plus
+  `par_espece` ni `worst` ; clé absente → bloc omis). Ordre §3 : en-tête → ticks 52 sem. → PROPRES (détail,
+  « tuiles … · dominantes : A×n … (N espèces) ») → CONTAMINÉS (1 ligne : durée, attente %, charge %, coupable =
+  max(Godot, autres)) → rendu par palier → précuisson par famille → état courant → bilan par an. Chronique SORTIE.
+  `CopierChronique()` (Maj+C, `Controls.cs`) ; `CopierRapport(texte, message)` gagne un message HUD optionnel ;
+  aide F1 (`Hud.cs`) mentionne Maj+C.
+- `WorldView.PerfPaliers.cs` (neuf, 56 LDC) : accumulateur par index de `ZoomSteps`, changement détecté en comparant
+  `_zoomIndex` à l'image précédente, `PalierIgnoreSec = 2.0` [non calibré] (fenêtre ouverte avant la fin du délai
+  jetée), p95 sur les moyennes des fenêtres ~1 s (≤ 3600/palier, anneau). Branché dans `MesurerPerfRendu`.
+- `visuals/PrecuissonFamilles.cs` (neuf, 34 LDC). **Prémisse du kickoff corrigée** : `SplatPlanches` et
+  `AtlasPages` sont 100 % plantes (seuls PlantRenderer.Splats*/PlantBaker y touchent) — seul `PiecesSol.Octets`
+  mélange ; sous-total par famille tenu aux 2 points +/− de `PiecesSol.JeuDe`, famille par NOM de jeu
+  (`maison*`/`structures_*`, `faune_*`/`carpo_*`/`planche_*`, `litiere_*`/`traces_sol`/`bois_mort`/`eclaboussures`,
+  reste = « autres » = météo). Ligne de contrôle « somme des familles = total » (sinon ÉCART affiché).
+- **Trou de mesure vu, non corrigé** (interdit de toucher le budget) : `StructuresSplats._bois` et `_paves`
+  (voile, filet) créent leurs `ImageTexture` hors `PiecesSol.JeuDe` → **non comptés dans `BudgetCuisson.Courant`**.
+- Banc : `tools/capture_vm.sh -e SEC` → `--capture-rapport=SEC` imprime le rapport C entre `[RapportC]`…`[/RapportC]`.
+- Banc VM fait (`-b full -l 3 -e 25 -n 280`, charge ~7,5) : 7 paliers listés ×0,5→×32, « somme des familles =
+  total » (179 Mo : plantes 32 · maison/structures 34 · sol 87 · faune/champignons 26), aucun bloc chronique, 0 contaminé
+  sur 12 ticks. Vu en passant : précuisson relevée à ×32 = 1436 Mo > budget 1024 [VM, n=1] (dépassement par les
+  planches, déjà documenté dans BudgetCuisson) — donnée pour D145.
+- `worst` reste servi par le pont (plus lu par la vue) : à retirer au prochain passage dans `commands.py`.
+
 ## §REPRISE
-Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon « à faire » (① fait → **②** `02_vue_rapport.md`, qui doit
-lire `dominantes`/`n_especes` au lieu de `par_espece`). Lancer : `/sprint-auto sprint_rapport_perf`.
+Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon « à faire » (①② faits → **③**
+`03_planche_comparaison.md`). Lancer : `/sprint-auto sprint_rapport_perf`.

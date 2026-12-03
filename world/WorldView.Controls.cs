@@ -99,7 +99,10 @@ namespace Symbiose
 						if (k.ShiftPressed) CycleCouches();   // bascule de couches (Couches.cs)
 						else TogglePerf();
 						break;
-					case Key.C:        CopyPerfReport();  break;  // presse-papier perf
+					case Key.C:   // C = rapport perf ; Maj+C = chronique des espèces (D147 R5)
+						if (k.ShiftPressed) CopierChronique();
+						else CopyPerfReport();
+						break;
 					case Key.Z:        CopierRapportZoom(); break; // à-coups de zoom (ZoomJournal.cs)
 					// E = banc d'étalonnage perf (PERF VUE ①) ; Maj+E = banc ACCÉLÉRÉ
 					// (×8, continu 3 s/semaine — PLANTE ASSEMBLÉE ③). Re-E = abandon.

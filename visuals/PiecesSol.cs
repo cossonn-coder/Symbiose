@@ -121,12 +121,13 @@ namespace Symbiose
 			if (!PlantRenderer.SplatsActifs) return null;
 			if (_jeux.TryGetValue(nom, out var j) && j.Palier == z) return j;
 			if (_rates.Contains(nom + "@" + z)) return null;
-			if (j != null) { Octets -= j.Octets; j.Tex.Dispose(); _jeux.Remove(nom); }
+			if (j != null) { Octets -= j.Octets; PrecuissonFamilles.Pieces(nom, -j.Octets); j.Tex.Dispose(); _jeux.Remove(nom); }
 			ulong t0 = Time.GetTicksUsec();
 			j = Construire(recettes, z, toutesVariantes);
 			if (j == null) { _rates.Add(nom + "@" + z); return null; }
 			_jeux[nom] = j;
 			Octets += j.Octets;
+			PrecuissonFamilles.Pieces(nom, j.Octets);   // ventilation par famille (RAPPORT PERF ②)
 			GD.Print($"[PiecesSol] {nom} ×{z} : {j.Pieces.Count} pièces, atlas {j.Taille.X}×{j.Taille.Y}, {(Time.GetTicksUsec() - t0) / 1000.0:F1} ms");
 			return j;
 		}

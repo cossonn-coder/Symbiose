@@ -88,6 +88,7 @@ namespace Symbiose
 			_pmPrim += Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame);
 			if (_distMs != null) EchantillonDistribution(frameMs);
 			EchantillonZoom(frameMs);   // fenêtre après un changement de palier (ZoomJournal.cs)
+			SuivrePalier(now);          // rendu par palier visité (PerfPaliers.cs, RAPPORT PERF ②)
 			double temps = (now - _pmDebutUs) / 1e6;
 			if (temps < PerfFenetreSec) return;
 
@@ -95,6 +96,7 @@ namespace Symbiose
 			_pmDrawMoy = _pmDraw / _pmFrames;
 			_pmObjMoy = _pmObj / _pmFrames;
 			_pmPrimMoy = _pmPrim / _pmFrames;
+			ReleverPalier(_pmDebutUs, temps, _pmFrames);
 			// Banc temps réel (perf_vm.sh) : une ligne machine-lisible par fenêtre.
 			if (CaptureActive)
 				GD.Print(string.Create(CultureInfo.InvariantCulture,

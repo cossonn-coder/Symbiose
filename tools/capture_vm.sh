@@ -69,6 +69,8 @@
 #         refermé, il joue quand même) — ses gestes sont joués au point visé — GESTES LISIBLES ⑤
 #     -Z  encyclo:CLÉ | magazine:CLÉ : 2 s après le montage, la consultation s'ouvre sur cette
 #         fiche et ses portraits (avec -P : niveau 3) — PRÉCUISSON SPLATS ⑦ (-n ≥ 40 à 10 i/s)
+#     -e  SEC : imprime le rapport C (touche C) dans godot.log après SEC s de jeu, entre
+#         `[RapportC]` et `[/RapportC]` — RAPPORT PERF ② (rendu par palier, familles)
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -139,6 +141,7 @@ while [ $# -gt 0 ]; do
     -P) PAL3=1; shift ;;
     -Z) PORTRAITS="$2"; shift 2 ;;
     -t) TECH=1; shift ;;
+    -e) RAPPORT="$2"; shift 2 ;;
     -h|--help) sed -n '2,72p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
@@ -194,6 +197,7 @@ ARGS=(--capture-banc="$BANC")
 [ -n "${TESTEUR:-}" ] && ARGS+=(--capture-testeur=1)
 [ -n "${AUTOMATE:-}" ] && ARGS+=(--capture-banc-automate="$AUTOMATE")
 [ -n "${PORTRAITS:-}" ] && ARGS+=(--capture-portraits="$PORTRAITS")
+[ -n "${RAPPORT:-}" ] && ARGS+=(--capture-rapport="$RAPPORT")
 DISPLAY="$ECRAN" LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path "$DEPOT" \
   --rendering-driver opengl3 --resolution 1920x1080 \
   --write-movie "$SORTIE/frame.png" --fixed-fps "$FPS" --quit-after "$FRAMES" \

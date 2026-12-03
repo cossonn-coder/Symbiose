@@ -309,6 +309,7 @@ namespace Symbiose
 				{ _decorLayer?.ToggleBanc(); _decorLayer?.ToggleBanc(); };
 			if (CaptureDecorBanc) _decorLayer?.ToggleBanc();   // banc décor ON (③)
 			LancerBalayageZoom();   // --capture-zoom-balayage (ZoomJournal.cs, FLUIDITÉ PC LEVIERS ①)
+			LancerCaptureRapport(); // --capture-rapport : rapport C au journal (PerfReport.cs, RAPPORT PERF ②)
 		}
 
 		// Appelé à chaque step consommé (_Process) : décompte des semaines turbo du
