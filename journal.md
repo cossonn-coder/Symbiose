@@ -254,6 +254,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-02 — conception **STRUCTURES + MAISON en splats** (famille (d)) FIGÉE : bois scié en ruban, ruche à 1→3 hausses, bûche percée + osmie, couvertures incluses, maison modulaire en palette indexée (soleil réel) ; 6 tronçons, golden intact](journal/209_2026-12-02_conception-structures-maison-splats-FIGEE.md)
 - [2026-12-03 — sprint **STRUCTURES + MAISON en splats** (famille (d)) CLOS côté code ①→⑥ : petites structures et maison modulaire en splats (murs pavés 2D, ardoise, baies, soleil réel), repli conservé, liste F5 (d) ; golden `bce813af…` intact](journal/210_2026-12-03_sprint-structures-maison-splats-CLOS.md)
 - [2026-12-03 — conception **ICÔNES en splats** (famille (f)) FIGÉE : mêmes grilles 16×16 fabriquées par la cuisson, tout recuit, 5 tronçons ; D145 ouverte (passe pixel-art + poids)](journal/211_2026-12-03_conception-icones-splats-FIGEE.md)
+- [2026-12-03 — sprint **ICÔNES en splats** (famille (f)) **NON RETENU** après ①② : icônes cuites jugées moins belles que les grilles faites main → grilles C# rétablies (cuisson débranchée, rien supprimé), ③ partiel sur branche `essai/icones-splats-troncon3`, leçon → D145, planche ancien↔splats → D147](journal/212_2026-12-03_sprint-icones-splats-NON-RETENU.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

@@ -1,5 +1,7 @@
 # sprint_icones_splats — état (famille (f) du programme splats)
 
+> **⛔ ESSAI NON RETENU le 2026-12-03 (Nico)** : après ①②, icônes cuites jugées moins belles et moins claires que les grilles faites main (« essaient trop d'en faire »). **Grilles C# rétablies** (`IconesSplats.Retenu = false`, rien supprimé). ③ arrêté en cours → branche `essai/icones-splats-troncon3` ; ④⑤ non lancés. Leçon → D145, planche ancien↔splats → D147. Récit : `journal/212_2026-12-03_sprint-icones-splats-NON-RETENU.md`.
+
 **Conception FIGÉE le 2026-12-03** (Nico : « c'est bon pour moi ») →
 `docs/rendu/splatting/conception_icones_splats.md` (LIRE §2 décisions I1-I6, §3 modèle).
 Golden attendu : **`bce813af…` INTACT partout** (vue + outillage ; `data/code/` et pont jamais modifiés).
@@ -86,5 +88,4 @@ du §3 (rampe par matériau, contour) en est le prototype ; ne pas l'étendre au
 - Écart kickoff : aucun bloquant ; le point chaud reste lu (haut-droite des outils, cf. ①).
 
 ## §REPRISE
-`/sprint-auto sprint_icones_splats` : lancer ③ `03_objets_pastilles.md` (lire `CLAUDE.md` + ce fichier + le
-kickoff). Patron d'import composite (source + couches ajoutées) : `recettes/icone_pot_plantule.js`.
+Sprint clos (non retenu). Rien à reprendre ici ; suite = D147 (outillage) puis `/conception` D145+D146.

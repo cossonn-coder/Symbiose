@@ -30,8 +30,16 @@ namespace Symbiose
 		private static readonly Dictionary<string, (string[] Grille, (int X, int Y) Chaud)> _icones = new();
 		private static readonly Dictionary<string, (string[] Grille, (int X, int Y) Chaud)> _mains = new();
 
+		/// <summary>
+		/// ESSAI NON RETENU (Nico, 2026-12-03) : les icônes cuites en splats « essaient trop d'en
+		/// faire », moins belles et moins claires que les grilles faites main (main, botte, panier,
+		/// pot, pomme). Les grilles C# redeviennent LA source des icônes ; la cuisson et ce chargeur
+		/// restent en place, débranchés (passer `Retenu` à true pour les rebrancher). Leçon → D145.
+		/// </summary>
+		private const bool Retenu = false;
+
 		/// <summary>Les splats sont-ils la source préférée des icônes ?</summary>
-		public static bool Actif => PlantRenderer.SplatsActifs;
+		public static bool Actif => Retenu && PlantRenderer.SplatsActifs;
 
 		/// <summary>Grille cuite du verbe, ou null (splats éteints, verbe non cuit).</summary>
 		public static string[] Grille(string verbe) =>
