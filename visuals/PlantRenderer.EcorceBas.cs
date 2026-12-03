@@ -33,7 +33,7 @@ namespace Symbiose
 		/// repère local, largeur `w` px canvas), dans la palette de `col`.</summary>
 		private void EcorceSegmentBas(in Segment s, Vector2 a, Vector2 b, float w, Color col, float lig)
 		{
-			float wi = w * WorldView.CurrentZoom;
+			float wi = w * WorldView.ZoomDensite;
 			if (!TubeActif || wi < EcorceMinPx || a.IsEqualApprox(b)) return;
 			var axes = BoisAxes.De(_structure);
 			int i = axes.IndexDe(s);

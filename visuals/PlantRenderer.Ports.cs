@@ -272,7 +272,7 @@ namespace Symbiose
 		{
 			if (FicheDeLaPlante is not { } f) return false;
 			if (f.Forme is not (FormePort.Tige or FormePort.Chaume or FormePort.Buisson or FormePort.Volubile) && !HampeLevee(f)) return false;
-			float demi = Mathf.Max(4f / WorldView.CurrentZoom, f.EpaisseurTigeCm * WorldView.PxPerCmX);
+			float demi = Mathf.Max(4f / WorldView.ZoomDensite, f.EpaisseurTigeCm * WorldView.PxPerCmX);
 			return Mathf.Abs(local.X - AxeVolubileEcranX(f)) <= demi + RayonSpireEcran(f) && local.Y <= 0f
 				&& local.Y >= -_hauteurReelCm * WorldView.PxPerCmZ - f.TeteCm * WorldView.PxPerCmX;
 		}

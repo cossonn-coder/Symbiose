@@ -166,7 +166,7 @@ namespace Symbiose
 		public override void _Process(double delta)
 		{
 			if (!Actif || _tuiles.Count == 0) return;
-			TapisMateriaux.Pomper(WorldView.CurrentZoom);
+			TapisMateriaux.Pomper(WorldView.ZoomDensite);
 			if (_version != TapisMateriaux.Version) PoserMateriaux();
 			if (_gen != PaletteIndexee.Generation || _palettesSales)
 			{

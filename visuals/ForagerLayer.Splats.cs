@@ -44,7 +44,7 @@ namespace Symbiose
 		private void PoserButineur(string guilde, Vector2 scr, float rayonPx, uint phase, float alpha,
 			bool vol, bool pollen, float t)
 		{
-			float z = WorldView.CurrentZoom, px1 = 1f / z;
+			float z = WorldView.ZoomDensite, px1 = 1f / z;
 			string pose = !vol ? "pose"
 				: ((int)Mathf.Floor(t * BattementHz + (phase >> 8 & 0xff) / 256f) & 1) == 0 ? "vol_a" : "vol_b";
 			float cap = (phase >> 16) % 8u * (Mathf.Pi / 4f);

@@ -581,7 +581,7 @@ namespace Symbiose
 				// Largeur ∝ épaisseur, ARRONDIE au pixel (pixel art). NB : à un vrai
 				// zoom ×N, 1 px logique = N px écran ; l'arrondi entier ici donne un
 				// trait net au palier. min 1 px pour rester visible.
-				float z = WorldView.CurrentZoom;
+				float z = WorldView.ZoomDensite;
 				float w = houppier
 					? Mathf.Max(BoisArbreMinPx / z, Mathf.Round(s.ThicknessCm * WorldView.PxPerCmX * WoodWidthFactor * z) / z)
 					: Mathf.Max(1f, Mathf.Round(s.ThicknessCm * WorldView.PxPerCmX * WoodWidthFactor));

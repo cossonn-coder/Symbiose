@@ -80,7 +80,7 @@ namespace Symbiose
 				_brinV[i] = _brinV[i - 1] + cm.DistanceTo(cmPrec);
 				gPrec = g; dPrec = d; prec = p; cmPrec = cm;
 			}
-			PlaquerLimbe(largeurCm, l0 * WorldView.CurrentZoom, teinte);
+			PlaquerLimbe(largeurCm, l0 * WorldView.ZoomDensite, teinte);
 		}
 
 		// ---------------------------------------------------------------------------

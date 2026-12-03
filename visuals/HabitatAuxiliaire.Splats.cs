@@ -55,7 +55,7 @@ namespace Symbiose
 		// L'osmie à un trou : rang et décalage le long de la bûche au hash de la position du nœud.
 		private void Osmie()
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			string r = FaunePieces.Recette("osmie");
 			if (_rondelles == 0 || PiecesSol.PalierLisible(r) > z) return;
 			var jeu = FaunePieces.Jeu("osmie", z);

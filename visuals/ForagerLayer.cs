@@ -381,7 +381,7 @@ namespace Symbiose
 				if (_splats) { PoserButineur(e.Guild, scr, radiusPx, e.Phase, alpha, vol, e.Carrying, now); continue; }
 				if (_icones)
 				{
-					float z = WorldView.CurrentZoom, px1 = 1f / z;
+					float z = WorldView.ZoomDensite, px1 = 1f / z;
 					FauneIcones.Poser(_lot, e.Guild, scr, 2f * radiusPx * z, Vector2.One * px1,
 									  px1, e.Phase, alpha);   // opaque au repos (cf. MacroLife)
 					if (e.Carrying)

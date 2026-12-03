@@ -70,7 +70,7 @@ namespace Symbiose
 		{
 			_dessinee = false;
 			_lot.Vider();
-			float zoom = WorldView.CurrentZoom;
+			float zoom = WorldView.ZoomDensite;
 			if (_m.Count == 0 || zoom < ZoomMin) return;
 			_jeu = (_mode & 1) != 0 ? FaunePieces.Jeu("moustique", zoom) : null;
 			float px1 = 1f / zoom;   // 1 pixel interne, en px canvas

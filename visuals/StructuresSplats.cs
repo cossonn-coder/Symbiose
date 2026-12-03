@@ -43,7 +43,7 @@ namespace Symbiose
 		/// <summary>Le jeu `nom` (recettes données, toutes variantes = états) au palier affiché ;
 		/// null = interrupteur coupé ou planche absente → l'appelant garde l'ancien dessin.</summary>
 		internal static PiecesSol.Jeu Jeu(string nom, string[] recettes) =>
-			PiecesSol.JeuDe(nom, recettes, WorldView.CurrentZoom, true);
+			PiecesSol.JeuDe(nom, recettes, WorldView.ZoomDensite, true);
 
 		/// <summary>Toutes les recettes ont des pièces LISIBLES (≥ 3 texels) au palier du jeu.</summary>
 		internal static bool Complet(PiecesSol.Jeu j, params string[] recettes)
@@ -102,7 +102,7 @@ namespace Symbiose
 		/// (bande non cuite : trop étroite, ①) → l'appelant garde l'ancien dessin.</summary>
 		internal static PiecesSol.Jeu Bois()
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			if (_bois != null && _bois.Palier == z) return _bois;
 			if (!PlantRenderer.SplatsActifs || _rates.Contains("bois@" + z)) return null;
 			_bois?.Tex.Dispose();
@@ -161,7 +161,7 @@ namespace Symbiose
 		/// la cellule de la variante 0 seule (×32 : 12 Mo au lieu de 50), origine du tore.</summary>
 		internal static PiecesSol.Jeu Pave(string geometrie, out Vector2 origine)
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			origine = Vector2.Zero;
 			if (_paves.TryGetValue(geometrie, out var e) && e.J.Palier == z) { origine = e.Origine; return e.J; }
 			if (!PlantRenderer.SplatsActifs || !_rates.Add(geometrie + "@" + z)) return null;

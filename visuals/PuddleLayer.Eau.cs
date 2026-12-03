@@ -57,7 +57,7 @@ namespace Symbiose
 		// Chaque image : n'écrit l'uniform qu'au changement de palier.
 		private void MajZoomEau()
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;   // grille de DENSITÉ (D145 P1)
 			if (z == _uZoom) return;
 			_uZoom = z;
 			MateriauEau.SetShaderParameter("zoom", z);

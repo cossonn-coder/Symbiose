@@ -220,7 +220,7 @@ namespace Symbiose
 				_dirty.Remove(p);
 				_eligibles.Remove(p);
 				ulong tb = Time.GetTicksUsec();
-				if (p.Baker.Begin(WorldView.CurrentZoom))
+				if (p.Baker.Begin(WorldView.ZoomDensite))   // cuite à la DENSITÉ, agrandie par la caméra (D145 ①)
 				{
 					_inFlight.Add((p, frame));
 					_burstCount++;

@@ -59,7 +59,7 @@ namespace Symbiose
 		{
 			if (_pts.Count == 0 || WorldView.CurrentZoom > MaxZoom) return;
 			long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			float px = 1f / z;   // 1 px interne en unités canvas
 			_lot.Vider();
 			uint ph = (uint)_phase * 0x9e3779b1u;

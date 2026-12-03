@@ -40,7 +40,7 @@ namespace Symbiose
 
 		// Un pixel INTERNE (grille pixel-art) exprimé en px canvas : l'épaisseur
 		// des traits fins (nervures secondaires, étamines, poils).
-		private static float PixelInterne => 1f / WorldView.CurrentZoom;
+		private static float PixelInterne => 1f / WorldView.ZoomDensite;
 
 		// Masses (×4) : nombre de feuilles voisines regroupées en une masse.
 		private const int MasseFeuilles = 3;

@@ -101,7 +101,7 @@ namespace Symbiose
 		{
 			AssurerMotifs();
 			_limbeCourant = col;
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			bool idx = Indexe;
 			Color mod = idx ? PaletteIndexee.ModulatePiece(PaletteIndexee.Palette(col)) : TeinteLitterale(col);
 			// Calage : 1 texel = 1 px interne ; décalage au hash de la position (deux
@@ -181,7 +181,7 @@ namespace Symbiose
 			if (len < 1e-4f) return;
 			d /= len;
 			var nrm = new Vector2(-d.Y, d.X);
-			float z = WorldView.CurrentZoom, wi = w * z;
+			float z = WorldView.ZoomDensite, wi = w * z;
 			DrawLine(p1, p2, Ton(col, PaletteIndexee.TonBase), w, antialiased: false);
 			if (wi < 3f) return;
 			int oA = Orientation(nrm), oB = Orientation(-nrm);
@@ -247,7 +247,7 @@ namespace Symbiose
 		private void RemplirTrame(Vector2[] pts, Color col)
 		{
 			AssurerMotifs();
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			bool idx = Indexe;
 			Color mod = idx ? PaletteIndexee.ModulatePiece(PaletteIndexee.Palette(col)) : RampeLitterale(col)[1];
 			// Calé sur le coin du contour (petit : ≤ 2 × AncrageMaxPx × zoom ≤ 768 px

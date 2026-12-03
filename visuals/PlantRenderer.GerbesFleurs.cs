@@ -131,7 +131,7 @@ namespace Symbiose
 			float part = PartFleursArbre() * PartBrindillesFleuries;
 			if (palier < 0 || part <= 0f || FleursCachees) return;
 			AssurerGerbes();
-			float z = WorldView.CurrentZoom, boutons = PartBoutons();
+			float z = WorldView.ZoomDensite, boutons = PartBoutons();
 			Vector3 c = _structure.ColletCm;
 			FicheFleurArbre fiche = FicheFleurs(pal);
 			bool idx = Indexe, coeurs = palier >= 2;

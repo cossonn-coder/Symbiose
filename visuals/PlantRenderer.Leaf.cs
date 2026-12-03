@@ -148,7 +148,7 @@ namespace Symbiose
 			// Plancher de rayon : feuille trop petite → 1 ellipse 1 valeur nue. Plante vivante : en
 			// px INTERNES (FORMES ⑥) ; en px canvas, une feuille de 2 px canvas restait un ovale
 			// uni de 64 px à ×32. La litière garde son plancher d'origine.
-			if (rx < (_structure != null ? LeafFloorRadiusPx / WorldView.CurrentZoom : LeafFloorRadiusPx))
+			if (rx < (_structure != null ? LeafFloorRadiusPx / WorldView.ZoomDensite : LeafFloorRadiusPx))
 			{
 				DrawEllipse(c, rx, ry, Lit(col));   // code au pinceau indexé (④)
 				return;

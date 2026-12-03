@@ -125,7 +125,7 @@ namespace Symbiose
 			int lacet = LacetEcran(dirEcran, lacets);
 			int trou = TrouFeuille(k);
 			int v = trou > 0 ? 0 : Variante(k, variantes);   // trous cuits sur la variante 0 (②)
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			int e = SplatPlanches.Classe(recette, longCm);
 			// Pièce trouée absente → la saine (trou remis à 0) ; les détails ne se posent que sur une saine.
 			if (!SplatPlanches.Trouver(recette, z, e, 0, inc, lacet, v, trou, out var p, out int ep)
@@ -214,7 +214,7 @@ namespace Symbiose
 			if (!OrganesSplatIci) return false;   // ⑤bis : têtes et fruits dessinés sous ×2 (SplatsBas.cs)
 			string[] couches = SplatPlanches.Couches(recette);
 			var pal = PaletteIndividu();
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			int e = SplatPlanches.Classe(recette, tailleCm);
 			bool posee = false;
 			int ep = e;
@@ -254,7 +254,7 @@ namespace Symbiose
 				_lotPrairie.DessinerSansMaille(this);
 				_lotPrairie.Vider();
 			}
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			Vector2 coin = ((ancre * z).Round() - (Vector2)p.Attache) / z;
 			DrawTextureRectRegion(p.Tex, new Rect2(coin, (Vector2)p.Rect.Size / z), (Rect2)p.Rect,
 				PaletteIndexee.ModulatePiece(palette));

@@ -25,7 +25,7 @@ namespace Symbiose
 
 		/// <summary>Le jeu des traces au palier affiché (null = interrupteur coupé, pièce absente).</summary>
 		internal static PiecesSol.Jeu JeuDuPalier() =>
-			PiecesSol.JeuDe("traces_sol", RecettesTraces, WorldView.CurrentZoom);
+			PiecesSol.JeuDe("traces_sol", RecettesTraces, WorldView.ZoomDensite);
 
 		// Une motte en pièce au point `p` (px canvas) ; false → les deux grains d'avant.
 		private static bool Motte(LotTriangles lot, Vector2 p, Color col, float a, ref Des d)

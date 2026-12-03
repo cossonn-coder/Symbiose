@@ -25,7 +25,7 @@ namespace Symbiose
 		/// la couche reprend son ancien dessin (matériau et encodeur retirés).</summary>
 		private bool DessinerSplats(Rect2 vis)
 		{
-			var jeu = PiecesSol.JeuDe("litiere_feuilles", RecettesFeuilles, WorldView.CurrentZoom);
+			var jeu = PiecesSol.JeuDe("litiere_feuilles", RecettesFeuilles, WorldView.ZoomDensite);
 			bool ok = jeu != null && jeu.A(RecetteFeuille);
 			Material = ok ? PiecesSol.Materiau : null;
 			if (!ok) return false;

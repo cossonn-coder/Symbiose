@@ -71,7 +71,8 @@ namespace Symbiose
 			// LISIÈRE ③ : la grille des pixels internes est celle du palier RÉEL — au-delà de ×4 la
 			// maille ×4 porte un atlas natif, les grains du shader (tissage, roche, écorce, neige,
 			// givre, brume) et le calage du vent suivent la même règle (avant : ZoomMaille, pavés ×k).
-			float z = WorldView.CurrentZoom;
+			// PASSE PIXEL-ART ① (D145 P1) : grille de DENSITÉ (≤ ×8) — au-delà, gros pixels agrandis.
+			float z = WorldView.ZoomDensite;
 			if (z != _uZoom) { _uZoom = z; m.SetShaderParameter("zoom", z); }
 			float force = WindWave.Active ? WindWave.Force : 0f;
 			if (force != _uForce) { _uForce = force; m.SetShaderParameter("vent_force", force); }

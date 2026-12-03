@@ -66,7 +66,7 @@ namespace Symbiose
 			Texture2D tex = null;
 			for (int age = Ecorces.Rameau; age <= Ecorces.Tronc; age++)
 			{
-				if (!Ecorces.Trouver(essence, age, WorldView.CurrentZoom, out var b)) continue;
+				if (!Ecorces.Trouver(essence, age, WorldView.ZoomDensite, out var b)) continue;
 				int a = age;
 				bool Garder(int k) => Mathf.Max(1f - Mathf.Abs(_agesEcorce[k] - a), 1f - Mathf.Abs(_agesEcorce[k + 1] - a)) >= EcorcePoidsMin;
 				// Phase par axe ET par individu : deux troncs voisins ne se ressemblent pas.

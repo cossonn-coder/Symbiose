@@ -74,7 +74,7 @@ namespace Symbiose
 		// Épaisseur d'1 pixel de la grille pixel-art (canvas × zoom), en canvas.
 		private static float Px(float canvas)
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			return Mathf.Max(1f, Mathf.Round(canvas * z)) / z;
 		}
 

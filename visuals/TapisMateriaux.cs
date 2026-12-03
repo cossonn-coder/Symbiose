@@ -149,6 +149,9 @@ namespace Symbiose
 			foreach (float z in WorldView.ZoomPaliers)
 				foreach (string g in Geometries)
 				{
+					// PASSE PIXEL-ART ① (D145 P1) : Pomper ne vise que la densité (≤ ×8) ; les paliers
+					// au-delà ne sont ni lus ni exigés (purgés au ②). Le repli ×64 ci-dessous reste.
+					if (z > WorldView.DensiteMax) continue;
 					if (z > 32f) { fiches[(g, Cle(z))] = FicheX64(g, fiches[(g, "x32")]); continue; }
 					if (!geo.ContainsKey(g) || !geo[g].AsGodotDictionary()["paliers"].AsGodotDictionary().ContainsKey(Cle(z)))
 					{

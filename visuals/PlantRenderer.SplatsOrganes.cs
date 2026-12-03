@@ -121,7 +121,7 @@ namespace Symbiose
 		/// reste dessinée : la pièce, cuite adulte, la grandirait d'un coup.</summary>
 		private bool PoserLimbeSplat(Vector2 insert, Vector2 c, float rx, Color col, int i, int j)
 		{
-			if (!SplatsIci || rx < LeafFloorRadiusPx / WorldView.CurrentZoom) return false;
+			if (!SplatsIci || rx < LeafFloorRadiusPx / WorldView.ZoomDensite) return false;
 			if (!LeafProfiles.TryGetValue(_structure.SpeciesName, out var prof)) prof = DefaultLeaf;
 			// Longueur : l'ancien limbe est une ellipse de demi-grand axe `rx` tracée à PxPerCmX dans
 			// TOUTES les directions, la pièce suit le losange du sol (jusqu'à √2 × PxPerCmX) : même

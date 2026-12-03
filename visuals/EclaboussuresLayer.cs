@@ -122,7 +122,7 @@ namespace Symbiose
 				int pose = u < 0.2f ? 0 : u < 0.45f ? 1 : u < 0.7f ? 2 : 3;
 				float a = u < 0.7f ? 0.9f : 0.9f * (1f - u) / 0.3f;
 				PiecesSol.Poser(_lot, _jeu, new PiecesSol.Cle(Couronne, 100, 0, 0, pose), p,
-					PiecesSol.Code(_pal, a), WorldView.CurrentZoom);
+					PiecesSol.Code(_pal, a), WorldView.ZoomDensite);
 				return;
 			}
 			Color col = Palette16.Eclaboussure;

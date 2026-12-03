@@ -67,7 +67,7 @@ namespace Symbiose
 		/// <summary>Dessin en splats ; false = repli (ancien dessin, matériau coupé).</summary>
 		private bool DessinerSplats()
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			if (!MaisonSplats.Charger(z)) { Material = null; return false; }
 			Material = PiecesSol.Materiau;
 			Vector2 d = Position + ((GetParent() as Node2D)?.Position ?? Vector2.Zero);

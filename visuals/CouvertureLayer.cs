@@ -202,7 +202,7 @@ namespace Symbiose
 			col.A = AlphaFloor + AlphaSpan * dens;
 			if (aPetites) col.A = Mathf.Max(col.A, AlphaPetitesMin);
 			int specks = 1 + Mathf.RoundToInt((SpecksMax - 1) * dens) + (aPetites ? 1 : 0);
-			float rad = aPetites ? SpeckRadiusPx / Mathf.Max(1f, WorldView.CurrentZoom) : 2.6f;
+			float rad = aPetites ? SpeckRadiusPx / Mathf.Max(1f, WorldView.ZoomDensite) : 2.6f;
 			for (int i = 0; i < specks; i++)
 			{
 				// Jitter déterministe (même schéma que LitterLayer) : deux tirages

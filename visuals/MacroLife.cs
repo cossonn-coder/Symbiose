@@ -397,7 +397,7 @@ namespace Symbiose
 			_lot.Vider();
 			_lots.Vider();
 			if (_entries.Count == 0) return;
-			float zoom = Mathf.Max(WorldView.CurrentZoom, 0.01f);
+			float zoom = Mathf.Max(WorldView.ZoomDensite, 0.01f);
 			float px1 = 1f / zoom;   // 1 pixel interne, en px canvas
 			// Culling : cadre de marge COMMUN et stable (world/MargeVue.cs).
 			Rect2 vis = MargeVue.CadreCouche(CullMarginPx);

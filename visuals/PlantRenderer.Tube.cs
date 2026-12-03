@@ -51,7 +51,7 @@ namespace Symbiose
 		private float LargeurBoisPx(float cm, bool houppier)
 		{
 			float w = cm * WorldView.PxPerCmX * WoodWidthFactor;
-			return houppier ? Mathf.Max(BoisArbreMinPx / WorldView.CurrentZoom, w) : Mathf.Max(1f, w);
+			return houppier ? Mathf.Max(BoisArbreMinPx / WorldView.ZoomDensite, w) : Mathf.Max(1f, w);
 		}
 
 		private float[] DemiLargeurs(BoisAxes.Morceau m, bool houppier, out float moy)
@@ -103,7 +103,7 @@ namespace Symbiose
 				// ⑥ : départ d'une branche ARRONDI. Le col naît dans le porteur ; une branche posée
 				// DEVANT lui montrait son bout carré par-dessus (vu au noisetier ×16-×32). Le rond est
 				// au ton d'OMBRE : au ton de base il se lisait comme une bûche sciée (capture ⑥).
-				else if (m.RangAxe == 0 && s.Parent >= 0 && demi[0] * WorldView.CurrentZoom >= CapMinPx)
+				else if (m.RangAxe == 0 && s.Parent >= 0 && demi[0] * WorldView.ZoomDensite >= CapMinPx)
 					DrawColoredPolygon(EllipsePoints(pts[0], demi[0], demi[0], 12), Ton(col, PaletteIndexee.TonBase - 1));
 				PeindreEcorceTube(m, pts, demi, nrm, col, w, lig, CleSegment(s));
 				if (houppier) DrawBoutTendre(s, collet);
@@ -134,7 +134,7 @@ namespace Symbiose
 			float lig, int graine)
 		{
 			float[] v = m.V;
-			float z = WorldView.CurrentZoom, wi = w * z;
+			float z = WorldView.ZoomDensite, wi = w * z;
 			Color ame = Ton(col, PaletteIndexee.TonBase);
 			RubanTexture.PoserBande(pts, demi, nrm, v, -1f, 1f, _ => ame);
 			if (wi >= 3f)
@@ -160,7 +160,7 @@ namespace Symbiose
 			for (int k = 1; k < pts.Length; k++) cumul[k] = cumul[k - 1] + pts[k].DistanceTo(pts[k - 1]);
 			float len = cumul[^1];
 			if (len < 1e-4f) return;
-			int runs = Mathf.Clamp((int)(len * WorldView.CurrentZoom / 4f), 1, StrieRunsMax);
+			int runs = Mathf.Clamp((int)(len * WorldView.ZoomDensite / 4f), 1, StrieRunsMax);
 			float pix = PixelInterne;
 			for (int s = 0; s < nb; s++)
 			{

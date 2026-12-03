@@ -88,7 +88,7 @@ namespace Symbiose
 		private void DrawPetitBoisTube(bool brindilles)
 		{
 			Vector3 c = _structure.ColletCm;
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			Texture2D tex = null;
 			foreach (var e in BoisDuHouppier())
 			{
@@ -132,7 +132,7 @@ namespace Symbiose
 		{
 			int palier = PalierGerbe(WorldView.CurrentZoom);
 			if (palier < 0) return;
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			Vector3 c = _structure.ColletCm;
 			bool idx = Indexe;
 			if (!LeafProfiles.TryGetValue(_structure.SpeciesName, out var prof)) prof = DefaultLeaf;
@@ -179,7 +179,7 @@ namespace Symbiose
 		/// <summary>Paliers bas, arbre feuillé : tiges, petit bois, gerbes, fleurons (dès ×0,5), fruits.</summary>
 		private void DrawHouppierBas(Color c)
 		{
-			DrawTigesAssemblees(WorldView.CurrentZoom);
+			DrawTigesAssemblees(WorldView.ZoomDensite);
 			DrawPetitBois();
 			DrawGerbes(new[] { c }, Mathf.Clamp(_structure.DensiteVisible, 0f, 1f));
 			DrawFleuronsHouppier();

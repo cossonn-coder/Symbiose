@@ -82,7 +82,7 @@ namespace Symbiose
 		private bool PoserBord(Rect2 vis)
 		{
 			if (!BordVisible) return false;
-			float t = (float)_tBord, z = WorldView.CurrentZoom, px1 = 1f / z;
+			float t = (float)_tBord, z = WorldView.ZoomDensite, px1 = 1f / z;
 			bool pose = false;
 			foreach (ColonieVol c in _coloniesVol)
 				for (int j = 0; j < c.N; j++)

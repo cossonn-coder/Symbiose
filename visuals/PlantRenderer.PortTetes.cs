@@ -108,7 +108,7 @@ namespace Symbiose
 		// hexagone, mêmes pixels à un près (FORMES DES PLANTES ③, coût de cuisson au sommet).
 		private static int CotesPour(float r, int max)
 		{
-			float px = r * WorldView.CurrentZoom;
+			float px = r * WorldView.ZoomDensite;
 			return px < 1.5f ? 4 : px < 4f ? 6 : max;
 		}
 

@@ -133,7 +133,7 @@ namespace Symbiose
 		{
 			int n = Mathf.RoundToInt(_essaim * 6f);
 			if (n == 0) return;
-			float h = StructuresSplats.Dim(RRuche, "demi_cote"), z = WorldView.CurrentZoom;
+			float h = StructuresSplats.Dim(RRuche, "demi_cote"), z = WorldView.ZoomDensite;
 			Vector2 vol = new Vector2(-h * WorldView.PxPerCmX, h * WorldView.PxPerCmY)
 				- new Vector2(0f, (StructuresSplats.Dim(RRuche, "hauteurs", "plateau") + 0.8f) * WorldView.PxPerCmZ);
 			string r = FaunePieces.Recette("abeille");
@@ -171,8 +171,8 @@ namespace Symbiose
 					lot.Ligne(lift, lift + WorldView.WorldToScreenOffset(Mathf.Cos(a) * len, Mathf.Sin(a) * len), c, 1.2f);
 				}
 			}
-			var jb = PiecesSol.PalierLisible(RBouton) <= WorldView.CurrentZoom
-				? PiecesSol.JeuDe("structures_bouton", new[] { RBouton + ":100" }, WorldView.CurrentZoom, true) : null;
+			var jb = PiecesSol.PalierLisible(RBouton) <= WorldView.ZoomDensite
+				? PiecesSol.JeuDe("structures_bouton", new[] { RBouton + ":100" }, WorldView.ZoomDensite, true) : null;
 			int nb = Mathf.RoundToInt(BoutonsMax * col);
 			for (int i = 0; i < nb && jb != null && jb.A(RBouton); i++)
 			{

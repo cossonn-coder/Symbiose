@@ -166,7 +166,7 @@ namespace Symbiose
 
 		private void PoserFoliole(FeuillePosee fo, Vector2[] contour, Color col, Color c, bool pres)
 		{
-			if (!AuPalier(PaliersHautsMinZoom) || fo.Long * WorldView.PxPerCmX * WorldView.CurrentZoom < 5f) { PoserLosange(fo, c); return; }
+			if (!AuPalier(PaliersHautsMinZoom) || fo.Long * WorldView.PxPerCmX * WorldView.ZoomDensite < 5f) { PoserLosange(fo, c); return; }
 			_contourPrairie.Clear();
 			foreach (Vector2 q in contour) _contourPrairie.Add(PointFeuille(fo, q.X, q.Y));
 			if (pres) PoserEventail(_contourPrairie, new Vector2(0f, PixelInterne), Ton(col, 0));

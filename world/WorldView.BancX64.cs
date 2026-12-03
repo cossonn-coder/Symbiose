@@ -4,7 +4,10 @@
 // `SYMBIOSE_X64=1` (banc VM : `SYMBIOSE_X64=1 tools/capture_vm.sh -z 64 …`). Sans elle,
 // les paliers restent ×0,5 → ×32, à l'identique.
 //
-// Ce que ×64 lit en plus (cuit pour la seule scène du POC, `assets/splats_x64/`) :
+// PASSE PIXEL-ART ① (D145 P1) : depuis le plafond de densité, ×64 lit les planches ×8
+// agrandies ×8 par la caméra (WorldView.Densite) ; les pièces `splats_x64/` ci-dessous ne
+// sont plus demandées (manifestes encore superposés, conservés pour mémoire du POC).
+// Ce que ×64 lisait en plus (cuit pour la seule scène du POC, `assets/splats_x64/`) :
 // les pièces du chanvre (SplatPlanches, manifestes superposés) et le tapis de terre
 // motteuse à P = 50 cm (TapisMateriaux). Tout le reste est servi par le palier le plus
 // fin qui existe (×32, grossi 2×) — liste dans le 00_etat du sprint, tronçon ⑧.

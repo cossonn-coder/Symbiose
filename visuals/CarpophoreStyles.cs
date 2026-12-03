@@ -89,7 +89,7 @@ namespace Symbiose
 							   float cap, uint phase, float a)
 		{
 			Color ch = A(s.Chapeau, a), om = A(s.Ombre, a), pi = A(s.Pied, a), de = A(s.Detail, a);
-			float pied = Mathf.Max(1f / WorldView.CurrentZoom, cap * 0.4f);
+			float pied = Mathf.Max(1f / WorldView.ZoomDensite, cap * 0.4f);
 			Vector2 top = b - new Vector2(0f, h);
 			switch (s.Forme)
 			{

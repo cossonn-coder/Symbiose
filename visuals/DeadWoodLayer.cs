@@ -147,7 +147,7 @@ namespace Symbiose
 				jeu = JeuSplats();   // SOL & MÉTÉO ⑤ : pièces splat (DeadWoodLayer.Splats.cs)
 				Rect2 vis = MargeVue.CadreCouche(CullMarginPx);
 				// Un trait ne descend jamais sous 1 px du SubViewport (lisible).
-				float px1 = 1f / WorldView.CurrentZoom;
+				float px1 = 1f / WorldView.ZoomDensite;
 				foreach (var p in _pieces)
 				{
 					Vector2 centre = WorldView.WorldToScreen(p.Cx, p.Cy);
@@ -244,7 +244,7 @@ namespace Symbiose
 		private void MousseSur(Piece p, Vector2 centre, Vector2 demiAxe, float taille)
 		{
 			int n = p.Stade >= 2.5f ? 2 : 3;
-			float t = Mathf.Max(taille, 1.2f / WorldView.CurrentZoom);
+			float t = Mathf.Max(taille, 1.2f / WorldView.ZoomDensite);
 			for (int i = 0; i < n; i++)
 			{
 				float u = ((p.Hash >> (i * 5) & 0x1f) / 31f) * 1.6f - 0.8f;

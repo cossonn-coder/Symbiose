@@ -73,7 +73,7 @@ namespace Symbiose
 		/// `c` = teinte du palier (espèce + saison, santé à ×2, givre).</summary>
 		private void DrawPlanteAssemblee(Color c, bool sante)
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			DrawTigesAssemblees(z);
 			Color[] rampe = RampeKit(c);
 			if (SouthDir().Y < 0f) (rampe[KitOmbre], rampe[KitLumiere]) = (rampe[KitLumiere], rampe[KitOmbre]);

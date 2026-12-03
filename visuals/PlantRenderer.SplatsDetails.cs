@@ -92,7 +92,7 @@ namespace Symbiose
 				string d = couches[k];
 				if (!SeuilsDetails.TryGetValue(d, out float seuil)) continue;
 				if (d == "nervures" && m == MarqueFeuille.Nervures) seuil = SeuilNervuresMarque;
-				if (z < seuil || !Porte(d, m, s)) continue;
+				if (WorldView.CurrentZoom < seuil || !Porte(d, m, s)) continue;   // seuil d'INFORMATION (D145 P4)
 				if (!SplatPlanches.Trouver(rd, z, e, k, inc, lacet, v, 0, out var p, out _, exacte: true)) continue;
 				PoserPieceSplat(p, ancre, PaletteIndexee.Palette(CouleurDetail(d, col, m)));
 			}
@@ -109,7 +109,7 @@ namespace Symbiose
 			for (int k = 0; k < couches.Length; k++)
 			{
 				string d = couches[k];
-				if (!SeuilsDetails.TryGetValue(d, out float seuil) || z < seuil || (d == "pruine" && s != Surface.Pruine)) continue;
+				if (!SeuilsDetails.TryGetValue(d, out float seuil) || WorldView.CurrentZoom < seuil || (d == "pruine" && s != Surface.Pruine)) continue;
 				if (d == "antheres" && _structure.Floraison < FloraisonSeuil) continue;   // anthèse seulement (ancien dessin)
 				if (!SplatPlanches.Trouver(rd, z, e, k, inc, lacet, v, 0, out var p, out _, exacte: true)) continue;
 				PoserPieceSplat(p, ancre, PaletteIndexee.Palette(CouleurDetail(d, default, MarqueFeuille.Aucune)));

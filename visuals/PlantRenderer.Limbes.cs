@@ -44,7 +44,7 @@ namespace Symbiose
 		{
 			if (!TubeActif || wi < LimbeMinPx) return;
 			string nom = largeurCm >= LimbeLargeMinCm ? "large" : "etroit";
-			if (!_limbes.Trouver(nom, 0, WorldView.CurrentZoom, out var b)) return;
+			if (!_limbes.Trouver(nom, 0, WorldView.ZoomDensite, out var b)) return;
 			bool idx = Indexe;
 			Color mod = idx ? PaletteIndexee.ModulatePiece(PaletteIndexee.Palette(teinte)) : TeinteLitterale(teinte);
 			RubanTexture.PoserBandePeriodique(_brinPts, _brinDemi, _brinNrm, _brinV, -1f, 1f, b.Tex,

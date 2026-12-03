@@ -99,7 +99,7 @@ namespace Symbiose
 		/// hauteur, la plus grande) — le critère du tapis.</summary>
 		private float EmpriseInternePx() =>
 			Mathf.Max(2f * _rayonReelCm * WorldView.PxPerCmX, _hauteurReelCm * WorldView.PxPerCmZ)
-			* WorldView.CurrentZoom;
+			* WorldView.ZoomDensite;
 
 		// Réévalué à chaque Invalidate (Bake.cs) : SetStructure et la pompe de palier
 		// (RedrawAllPlants) passent toutes deux par là.
@@ -170,7 +170,7 @@ namespace Symbiose
 		{
 			float h = _hauteurReelCm, r = Mathf.Max(_rayonReelCm, h * 0.2f);
 			float px = WorldView.PxPerCmX, pz = WorldView.PxPerCmZ;
-			float min = 1f / WorldView.CurrentZoom;   // ≥ 1 px interne de demi-axe
+			float min = 1f / WorldView.ZoomDensite;   // ≥ 1 px interne de demi-axe
 			(float zc, float rx, float ry) = WorldView.CurrentZoom < PalierPortZoom
 				? (h * 0.5f, r * px, h * 0.5f * pz)                       // tache
 				: Port() switch
@@ -230,7 +230,7 @@ namespace Symbiose
 		// sommets elle devenait un octogone).
 		private void DrawCouronne(Vector2 centre, float rx, float ry, Color col)
 		{
-			int n = Mathf.Clamp(Mathf.RoundToInt(rx * WorldView.CurrentZoom * 0.5f), 10, 48);
+			int n = Mathf.Clamp(Mathf.RoundToInt(rx * WorldView.ZoomDensite * 0.5f), 10, 48);
 			DrawColoredPolygon(EllipsePoints(centre, rx, ry, n), HueShift(col, -OrganShade));
 			DrawColoredPolygon(EllipsePoints(centre + SouthDir() * (ry * 0.5f),
 				rx * LitFactorDefault, ry * LitFactorDefault, n), HueShift(col, OrganLit));
@@ -242,7 +242,7 @@ namespace Symbiose
 		{
 			string port = Port();
 			if (port != "arbre" && port != "dressee" && port != "grimpante") return;
-			float w = Mathf.Max(1f / WorldView.CurrentZoom,
+			float w = Mathf.Max(1f / WorldView.ZoomDensite,
 				Mathf.Round(_epaisseurMaxCm * WorldView.PxPerCmX * WoodWidthFactor));
 			DrawLine(Vector2.Zero, centre, port == "arbre" ? WoodColor : ApexColor, w, antialiased: false);
 		}
@@ -253,9 +253,9 @@ namespace Symbiose
 		{
 			if (_structure.Floraison < FloraisonSeuil) return;
 			var pal = PaletteIndividu();   // palette de CE pied (caractères ⑥)
-			int n = Mathf.Clamp(Mathf.RoundToInt(rx * ry * WorldView.CurrentZoom * WorldView.CurrentZoom
+			int n = Mathf.Clamp(Mathf.RoundToInt(rx * ry * WorldView.ZoomDensite * WorldView.ZoomDensite
 				/ TacheFleurPx2 * _structure.Floraison), 1, TachesFleurMax);
-			float rad = 1f / WorldView.CurrentZoom;   // 1 px interne de rayon
+			float rad = 1f / WorldView.ZoomDensite;   // 1 px interne de rayon
 			for (int k = 0; k < n; k++)
 			{
 				float a = Mathf.Pi + Mathf.Pi * Hash01(83, k, 0);       // moitié haute
@@ -271,7 +271,7 @@ namespace Symbiose
 		private void DrawBoisNu(Color col, float zf)
 		{
 			Vector3 c = _structure.ColletCm;
-			float min = 1f / WorldView.CurrentZoom;
+			float min = 1f / WorldView.ZoomDensite;
 			bool mort = !string.IsNullOrEmpty(_deadStade);
 			foreach (var s in _structure.Segments)
 			{

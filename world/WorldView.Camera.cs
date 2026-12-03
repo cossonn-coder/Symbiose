@@ -15,6 +15,24 @@ namespace Symbiose
 		// FrameCamera et StepZoom, les deux seuls écrivains du zoom.
 		public static float CurrentZoom { get; private set; } = 0.5f;
 
+		// PASSE PIXEL-ART ① (D145, P1) : DEUX zooms distincts, un seul point de vérité.
+		//  • zoom d'INFORMATION = CurrentZoom (le palier affiché) : il décide QUOI dessiner
+		//    (seuils ×16 symptômes, ×32 intime, LOD) — comparaisons `CurrentZoom >= …`.
+		//  • zoom de DENSITÉ = min(zoom, 8) : il décide à quelle résolution on cuit et quelle
+		//    planche on lit (taille d'un « pixel interne », palier des pièces splat).
+		//  • AGRANDISSEMENT = zoom / densité (1, 2 ou 4 ; 8 au banc ×64) : la caméra s'en
+		//    charge seule — une image cuite à ×8 et posée en coordonnées canvas est grossie
+		//    ×2 à ×16 par la Camera2D, en filtre Nearest (défaut projet) : gros pixels francs.
+		// 📖 Pédagogie (embarqué) : c'est un écran 16 bits piloté en « pixel doubling » — la
+		// mémoire image reste à la résolution native, le contrôleur d'affichage duplique.
+		public const float DensiteMax = 8f;
+		/// <summary>Zoom de densité d'un palier : min(z, 8).</summary>
+		public static float Densite(float z) => Mathf.Min(z, DensiteMax);
+		/// <summary>Facteur entier d'agrandissement Nearest d'un palier (1 jusqu'à ×8).</summary>
+		public static int Agrandissement(float z) => Mathf.Max(1, Mathf.RoundToInt(z / Densite(z)));
+		/// <summary>Zoom de densité du palier courant (échelle de cuisson et de lecture).</summary>
+		public static float ZoomDensite => Densite(CurrentZoom);
+
 		// Paliers de zoom (molette). Les paliers < 4 sont PROVISOIRES (vue
 		// d'ensemble sur placeholders vectoriels, aucun artefact possible) ;
 		// la règle projet « ×4-×32, jamais de fraction » redeviendra stricte

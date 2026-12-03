@@ -103,7 +103,7 @@ namespace Symbiose
 		/// le palier affiché, sinon le palier en dessous (texels doublés) ; Jeu null = pas de pièce.</summary>
 		internal static (PiecesSol.Jeu J, float Tpu) Piece(string recette)
 		{
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			// Planche du palier non cuite (lucarne ×32) : droit au repli, sans avertissement de lecture.
 			bool cuite = FileAccess.FileExists($"{SplatPlanches.Dossier}{recette}_{(z < 1f ? "x0_5" : "x" + Mathf.RoundToInt(z))}.png");
 			var j = cuite ? PiecesSol.JeuDe(recette, new[] { recette }, z, true) : null;

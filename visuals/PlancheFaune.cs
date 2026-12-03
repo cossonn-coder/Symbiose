@@ -124,7 +124,11 @@ namespace Symbiose
 					g = Mathf.Max(g, p.A.X);
 					d = Mathf.Max(d, p.R.Size.X - p.A.X);
 				}
-			_lots.PoserLacet(esp, jeu, pose, new Vector2(x + g, cy), lacet, 0.9f, 1f);
+			// PASSE PIXEL-ART ① (D145 P1) : au-delà de ×8 le jeu est celui de la densité, agrandi
+			// d'un facteur entier (k texels écran par texel cuit) — la planche montre le jeu réel.
+			float k = z / jeu.Palier;
+			g *= k; d *= k;
+			_lots.PoserLacet(esp, jeu, pose, new Vector2(x + g, cy), lacet, 0.9f, 1f / k);
 			return x + g + d;
 		}
 

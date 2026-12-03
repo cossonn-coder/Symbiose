@@ -134,7 +134,7 @@ namespace Symbiose
 		private void DrawPiecesFleurs(Vector3 c, in OrganPalette pal, in FicheFleurArbre fiche)
 		{
 			AssurerGerbes();
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			int g = PalierPiece(z);
 			bool idx = Indexe;
 			int pP = idx ? PaletteIndexee.Palette(pal.Flower) : -1, pL = idx ? PaletteIndexee.Palette(fiche.Bord) : -1;

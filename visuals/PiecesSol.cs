@@ -119,6 +119,9 @@ namespace Symbiose
 		internal static Jeu JeuDe(string nom, string[] recettes, float z, bool toutesVariantes = false)
 		{
 			if (!PlantRenderer.SplatsActifs) return null;
+			// PASSE PIXEL-ART ① (D145 P1) : plafond de densité, ceinture du point de vérité
+			// (WorldView.Densite) — aucune planche > ×8 n'est lue ; `Poser` pose au grain du jeu.
+			z = WorldView.Densite(z);
 			if (_jeux.TryGetValue(nom, out var j) && j.Palier == z) return j;
 			if (_rates.Contains(nom + "@" + z)) return null;
 			if (j != null) { Octets -= j.Octets; PrecuissonFamilles.Pieces(nom, -j.Octets); j.Tex.Dispose(); _jeux.Remove(nom); }

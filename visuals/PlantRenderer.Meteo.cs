@@ -78,7 +78,7 @@ namespace Symbiose
 			if (_wet <= 0f || Hash01(41, i, j) >= _wet * GlintShare) return;
 			// Taille en PIXELS pixel-art (grille interne = canvas × zoom) : 1 px aux
 			// petits paliers, ~2-4 px aux grands — un reflet, pas une tache.
-			float z = WorldView.CurrentZoom;
+			float z = WorldView.ZoomDensite;
 			float s = Mathf.Max(1f, Mathf.Round(r * 0.1f * z)) / z;
 			Vector2 at = ((c + SouthDir() * (r * 0.35f) - new Vector2(0f, r * 0.2f)) * z).Floor() / z;
 			DrawRect(new Rect2(at, new Vector2(s, s)), Lit(GlintColor));

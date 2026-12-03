@@ -112,7 +112,7 @@ namespace Symbiose
 		/// <summary>Pose un carpophore en pièces (toutes ses couches, toute sa touffe).</summary>
 		private void PoserSplat(Entry e, Vector2 scr, float alpha, float now)
 		{
-			float palier = Mathf.Clamp(WorldView.CurrentZoom, MinZoomPieces, 32f);
+			float palier = Mathf.Clamp(WorldView.ZoomDensite, MinZoomPieces, WorldView.DensiteMax);   // densité (D145 P1)
 			string r = e.Espece != null ? Recette(e.Espece)[0] : null;
 			var jeu = r != null ? Jeu(e.Espece, palier) : null;
 			Gabarit(e.Densite, e.Phase, out float h, out float cap);

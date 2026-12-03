@@ -21,7 +21,7 @@ namespace Symbiose
 		/// <summary>Jeu de pièces du palier (null = ancien dessin) ; règle matériau et encodeur du lot.</summary>
 		private PiecesSol.Jeu JeuSplats()
 		{
-			var jeu = PiecesSol.JeuDe("litiere_tiges", RecettesTiges, WorldView.CurrentZoom);
+			var jeu = PiecesSol.JeuDe("litiere_tiges", RecettesTiges, WorldView.ZoomDensite);
 			Material = jeu != null ? PiecesSol.Materiau : null;
 			_lot.Encodeur = jeu != null ? PiecesSol.EncoderAplat : null;
 			return jeu;

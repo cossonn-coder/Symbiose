@@ -62,7 +62,7 @@ namespace Symbiose
 			float plancher = 0f;
 			foreach (string r in recettes) plancher = Mathf.Max(plancher, PiecesSol.PalierLisible(r));
 			if (float.IsInfinity(plancher)) { _jeu = null; return false; }
-			float p = Mathf.Clamp(WorldView.CurrentZoom, plancher, PalierPlafond);
+			float p = Mathf.Clamp(WorldView.ZoomDensite, plancher, PalierPlafond);
 			_jeu = PiecesSol.JeuDe(nom, recettes, p);
 			if (_jeu == null || !_jeu.A(recettes[0])) { _jeu = null; return false; }
 			_texels = 1f / WorldView.PxVitreParTexel;
