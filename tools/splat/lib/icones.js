@@ -44,6 +44,8 @@ const RAMPES = {
   jaune: ['O', 'Y', 'Y', 'Y', 'W'],
   gant: ['N', 'S', 'W', 'W', 'W'],
   toile: ['C', 'L', 'L', 'L', 'W'],
+  sombre: ['K', 'N', 'N', 'N', 'M'],        // ② : têtes et points de bête, dents de scie — toujours foncé
+  verre: ['E', 'A', 'A', 'W', 'W'],         // ② : verre de bouture (reflet de ciel)
 };
 
 // Alphabet LU dans visuals/IconeGeste.cs (`['K'] = 20,`) → { lettre: rang }.

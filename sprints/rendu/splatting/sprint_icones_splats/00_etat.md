@@ -22,7 +22,7 @@ F5 en pause jusqu'au nouveau PC → pas de F5 ; pas de porte de lisibilité (I1)
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_atelier_icones.md` — outil de cuisson, chargeur C#, repli, 4 témoins | **FAIT 2026-12-03** (non commité) |
-| ② | `02_outils_mains.md` — outils, main gantée, botte (~30 icônes) | à faire |
+| ② | `02_outils_mains.md` — outils, main gantée, botte (~30 icônes) | **FAIT 2026-12-03** (non commité) |
 | ③ | `03_objets_pastilles.md` — objets posés, objets en main, pastilles | à faire |
 | ④ | `04_animations.md` — suites recuites en poses 3D | à faire |
 | ⑤ | `05_vue_cloture.md` — vue complète, liste F5 (f) + `F5_EXHAUSTIF.md` (a)→(f), clôture | à faire |
@@ -64,7 +64,27 @@ du §3 (rampe par matériau, contour) en est le prototype ; ne pas l'étendre au
   gauche ; rien ne casse (point chaud lu), mais les suites ④ doivent le suivre.
 - Golden `bce813af…` INTACT ; `dotnet build` vert, 0 avertissement.
 
+## Compte rendu ② (2026-12-03)
+- **26 verbes cuits** (eau, taille, sol, main, paysage, semis : toutes les clés des 6 fichiers) — 23 recettes
+  neuves `recettes/icone_*.js` (scie, beche, grelinette, pelle, hache, serpe, pioche, botte, main_pince, poing,
+  main_glane, coccinelle, panier, pomme, butte, bouture, greffe, pot_plantule, repiquage, plante_deracinee,
+  drain, trogne, digue, rigole). Libs : `lib/main_gantee.js` (main en poses ouverte / pince / poing + manchette,
+  `bout()` = point chaud sans sculpter) ; `lib/formes_icones.js` (feuille, plantule, racines). `RAMPES` +
+  `sombre` (dents de scie, têtes de bête) et `verre`. Imports (aucune ligne recopiée) : coccinelle de (c)
+  (+ feuille ajoutée), pot de (d) (`grand` pour planter_conteneur, `moyen` pour repiquer).
+- Poses main = des FORMES des icônes, pas des entrées `mains` (aucun consommateur C# hors `pointer`).
+- Leviers vus utiles : outils raccourcis + tête exagérée ; couche `sombre` pour crans ; bille `neg` = morsure
+  de pomme (la taille prend la couleur de sa couche) — MAIS une `neg` creuse aussi l'eau (rigole : retirée).
+- Vérif : `ci_icones.png` (28 lignes) + `ci_capture_splats.png` (`capture_vm.sh -I`) : « 27 icônes, 1 main,
+  0 écartée ; 46 gestes, 0 défaut ». Golden `bce813af…` INTACT ; `dotnet build` vert (C# non touché).
+- Mesures [VM, charge 2,5-3,2] : cuisson 1-7 s par icône, pot_plantule ~59 s et repiquage ~35 s [pot (d) fin] ;
+  manifeste 16 680 o [28 entrées].
+- **Liste F5 (f) ②** : `arracher` (poing = pavé blanc), `pincer` (pince lisible seulement à ×4), `glaner`
+  (main = bloc), `favoriser_auxiliaire` (coccinelle sans points, feuille dominante), `deriver` (filet d'eau
+  maigre sur pavé de terre), `endiguer` (pierres peu lisibles), `eteter` (rejets confus), `grelinette` (dents
+  fondues) ; silhouettes `becher` / `creuser` / `couper` proches (couleur les sépare).
+- Écart kickoff : aucun bloquant ; le point chaud reste lu (haut-droite des outils, cf. ①).
+
 ## §REPRISE
-`/sprint-auto sprint_icones_splats` : lancer ② `02_outils_mains.md` (lire `CLAUDE.md` + ce fichier + le
-kickoff). L'atelier du ① est prêt : une recette `recettes/icone_<objet>.js` par outil, puis
-`node tools/splat/cuire_icones.js icone_<objet> …` et `node tools/splat/controle_icones.js mesures`.
+`/sprint-auto sprint_icones_splats` : lancer ③ `03_objets_pastilles.md` (lire `CLAUDE.md` + ce fichier + le
+kickoff). Patron d'import composite (source + couches ajoutées) : `recettes/icone_pot_plantule.js`.

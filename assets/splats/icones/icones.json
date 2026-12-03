@@ -71,9 +71,83 @@
    "L",
    "L",
    "W"
+  ],
+  "sombre": [
+   "K",
+   "N",
+   "N",
+   "N",
+   "M"
+  ],
+  "verre": [
+   "E",
+   "A",
+   "A",
+   "W",
+   "W"
   ]
  },
  "icones": {
+  "abattre": {
+   "grille": [
+    ".........KK.....",
+    "........KSSK....",
+    ".......KSSSK....",
+    "......KSSSSSK...",
+    ".......KSSSSSK..",
+    "........KKSSSMK.",
+    ".........KCSSMK.",
+    "........KCBSSMK.",
+    "......KKCBKKKK..",
+    ".....KCCBK......",
+    "....KCBKK.......",
+    "...KCBK.........",
+    "..KCBK..........",
+    ".KCBK...........",
+    ".KBK............",
+    "..K............."
+   ],
+   "point_chaud": [
+    8,
+    2
+   ],
+   "recette": "icone_hache",
+   "materiaux": [
+    "metal",
+    "bois"
+   ]
+  },
+  "arracher": {
+   "grille": [
+    ".......K........",
+    ".....KKVK.......",
+    "....KVVVVK......",
+    "...KVVVVVK......",
+    "...KVVVVVKKK....",
+    "....KGGGGKCCK...",
+    "....KWWWWCCBK...",
+    "....KWSSWCCBK...",
+    "....KWWSWCCBK...",
+    "....KWWSWCCBK...",
+    ".....KVSSKKK....",
+    "....KCBBK.......",
+    "....KBTTK.......",
+    "....KTBTK.......",
+    ".....KTTK.......",
+    "......KK........"
+   ],
+   "point_chaud": [
+    5,
+    8
+   ],
+   "recette": "icone_poing",
+   "materiaux": [
+    "gant",
+    "bois",
+    "vert",
+    "terre"
+   ]
+  },
   "arroser": {
    "grille": [
     "................",
@@ -101,6 +175,579 @@
    "materiaux": [
     "metal",
     "eau"
+   ]
+  },
+  "becher": {
+   "grille": [
+    "................",
+    "............K...",
+    "...........KSK..",
+    "..........KSSSK.",
+    ".........KSSSSSK",
+    ".........KSSSSK.",
+    "........KCMSSK..",
+    ".......KCKKKK...",
+    ".....KKCK.......",
+    "....KCBK........",
+    ".KKKCBK.........",
+    "KCCCKK..........",
+    ".KCBK...........",
+    "..KCK...........",
+    "...K............",
+    "................"
+   ],
+   "point_chaud": [
+    13,
+    3
+   ],
+   "recette": "icone_beche",
+   "materiaux": [
+    "metal",
+    "bois"
+   ]
+  },
+  "bouturer": {
+   "grille": [
+    ".....KKKKVVVK...",
+    "....KVVVCTVVVK..",
+    "...KVVGGBKKVGK..",
+    "...KGGWKBKKKK...",
+    "..KAAAAATAWK....",
+    "..KWWAAAAAAK....",
+    "..KWAAAAAAK.....",
+    "...KWAAAAAK.....",
+    "...KAAAAAEK.....",
+    "...KAEEEEEK.....",
+    "...KAEEEEEK.....",
+    "...KAEEEEEK.....",
+    "...KAEEEEEK.....",
+    "...KWEEEEEK.....",
+    "...KWAAAAK......",
+    "....KKKKK......."
+   ],
+   "point_chaud": [
+    6,
+    13
+   ],
+   "recette": "icone_bouture",
+   "materiaux": [
+    "verre",
+    "eau",
+    "bois",
+    "vert"
+   ]
+  },
+  "couper": {
+   "grille": [
+    "................",
+    "................",
+    ".............KK.",
+    "...........KKSSK",
+    ".........KKSSSMK",
+    ".......KKSSSMNK.",
+    "......KSSSSNNK..",
+    ".....KSSSSNKK...",
+    "....KSSSSNKK....",
+    ".KKKCCTSNNK.....",
+    "KLLLCBTNNK......",
+    "KCCCBBKKK.......",
+    ".KBBKK..........",
+    "..KK............",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    14,
+    3
+   ],
+   "recette": "icone_scie",
+   "materiaux": [
+    "metal",
+    "bois",
+    "sombre"
+   ]
+  },
+  "creuser": {
+   "grille": [
+    "................",
+    "...........KKK..",
+    "..........KSSSK.",
+    ".........KCBMMMK",
+    "........KCCBBBNK",
+    "........KBBBBTNK",
+    "........KBTTTTK.",
+    "......KKCBBTKK..",
+    ".....KCCKKKK....",
+    "....KCBK........",
+    ".KKKCBK.........",
+    "KCCCBK..........",
+    ".KCBK...........",
+    "..KBK...........",
+    "...K............",
+    "................"
+   ],
+   "point_chaud": [
+    14,
+    3
+   ],
+   "recette": "icone_pelle",
+   "materiaux": [
+    "metal",
+    "bois",
+    "terre"
+   ]
+  },
+  "deraciner": {
+   "grille": [
+    ".....KK..KK.....",
+    "....KVVKKVVK....",
+    "....KVVKKVVK....",
+    "...KKVVVVVGK....",
+    "..KVVVVVVGVVK...",
+    "...KVVVVVVVVGK..",
+    "....KVVGVVGGK...",
+    ".....KCBBTKK....",
+    ".....KBBBTK.....",
+    "......KTTK......",
+    "......KCCK......",
+    ".....KCBCBK.....",
+    ".....KBBBCK.....",
+    "....KCBBCBBK....",
+    "....KBKKBKCK....",
+    ".....K..K.K....."
+   ],
+   "point_chaud": [
+    7,
+    7
+   ],
+   "recette": "icone_plante_deracinee",
+   "materiaux": [
+    "vert",
+    "terre",
+    "bois"
+   ]
+  },
+  "deriver": {
+   "grille": [
+    "................",
+    "................",
+    "....K...........",
+    "...KBKKKKK......",
+    "..KAABBBBBKKKK..",
+    "..KBBWABBBBBBBK.",
+    ".KCBBBABBBBGGBBK",
+    ".KBBVBWEBBBBBBTK",
+    "KCBBBBBWABBBBBK.",
+    "KCBBBBBBEEEABTK.",
+    ".KBBBBBBBBBAAK..",
+    "..KKKKBBBBBBEK..",
+    "......KKKKBTK...",
+    "..........KK....",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    6,
+    8
+   ],
+   "recette": "icone_rigole",
+   "materiaux": [
+    "terre",
+    "eau",
+    "vert"
+   ]
+  },
+  "drainer": {
+   "grille": [
+    "................",
+    "................",
+    "..KK............",
+    ".KOOKKKKKKK.....",
+    "KLLLOOOOOOOK....",
+    "KOOOOLLLLLOOK...",
+    "KOOOOOOOOONOK...",
+    ".KKKOOOOOOKEK...",
+    "....KKKKKOBEK...",
+    ".........KKEEK..",
+    ".........KKAEKK.",
+    "........KWAEEAAK",
+    ".........KKAEEEK",
+    "...........KKKK.",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    10,
+    6
+   ],
+   "recette": "icone_drain",
+   "materiaux": [
+    "terre_cuite",
+    "sombre",
+    "eau"
+   ]
+  },
+  "ecraser": {
+   "grille": [
+    "...KKKKK........",
+    "..KCCCCCK.......",
+    ".KCLCCCBK.......",
+    "..KCCCBBK.......",
+    "..KCCCBBK.......",
+    "..KCCCBBK.......",
+    "..KCCCBBK.......",
+    "..KCCCBBK.......",
+    "..KCCCBBKK......",
+    "..KCCCBBCCKK....",
+    "..KCCCCLCCCCK...",
+    "..KCCCCCCCCCBK..",
+    "..KSBTBCCBBTTK..",
+    "..KSSSSSSWWSMK..",
+    "...KKSSMMSMMK...",
+    ".....KKKKKKK...."
+   ],
+   "point_chaud": [
+    7,
+    13
+   ],
+   "recette": "icone_botte",
+   "materiaux": [
+    "bois",
+    "metal"
+   ]
+  },
+  "endiguer": {
+   "grille": [
+    "................",
+    "................",
+    ".......K........",
+    "...KKKKAKK......",
+    ".KKAAAASSAK.....",
+    "KWAAAAESMMEK....",
+    "KAAAEESSNMMK....",
+    "KAAAEESMMMMK....",
+    "KAAAESSNNNMKKK..",
+    "KAAAESMNNNBBBBK.",
+    ".KKKKSBBBBBBBBTK",
+    ".....KBCBBBTTKK.",
+    "......KKTKKKK...",
+    "........K.......",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    7,
+    4
+   ],
+   "recette": "icone_digue",
+   "materiaux": [
+    "metal",
+    "eau",
+    "terre"
+   ]
+  },
+  "entailler": {
+   "grille": [
+    "........K.......",
+    ".......KSK......",
+    "........KSKK....",
+    ".........KSSK...",
+    ".........KCSK...",
+    ".......KKCKSMK..",
+    "......KCCK.KMK..",
+    ".....KCBK..KMK..",
+    "....KCBK....K...",
+    "..KKCKK...KKKKK.",
+    ".KCCK....KSSSSSK",
+    "KCBK....KWWWSSMK",
+    ".KK.....KSSSMMMK",
+    "........KSSSMMK.",
+    "........KSMMKK..",
+    ".........KKK...."
+   ],
+   "point_chaud": [
+    12,
+    7
+   ],
+   "recette": "icone_pioche",
+   "materiaux": [
+    "metal",
+    "bois",
+    "metal"
+   ]
+  },
+  "eteter": {
+   "grille": [
+    "...KVKVK.K.K....",
+    "...KVKVKKVKVK...",
+    "....KKKKKGKGK...",
+    "....KVVVVVVVK...",
+    "....KVKGVKVK....",
+    "....KLLCCCGK....",
+    "....KLLLCCCK....",
+    "....KCCCCBBK....",
+    ".....KCBBBK.....",
+    ".....KCCBBK.....",
+    ".....KCCBBK.....",
+    ".....KCCCBK.....",
+    ".....KCCCBK.....",
+    "....KLCCCBCK....",
+    "....KLLCCCCK....",
+    ".....KKKKKK....."
+   ],
+   "point_chaud": [
+    7,
+    7
+   ],
+   "recette": "icone_trogne",
+   "materiaux": [
+    "bois",
+    "vert"
+   ]
+  },
+  "favoriser_auxiliaire": {
+   "grille": [
+    "................",
+    "................",
+    ".KKKKKKKK.......",
+    "KVVVOORRRKK.....",
+    "KVVVORRRRRRK....",
+    "KVVOOORRRNRVK...",
+    "KVVRRRRRRNNRVK..",
+    "KVVRRRRRRRNNVVK.",
+    ".KVNRRRRRRNNVVVK",
+    "..KVVVBBBBVVVVVK",
+    "...KVVVVVVVVVVVK",
+    "....KVVVVVVVVGGK",
+    ".....KKVVVVVVGK.",
+    ".......KKKKKKK..",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    6,
+    5
+   ],
+   "recette": "icone_coccinelle",
+   "source": "faune_coccinelle",
+   "materiaux": [
+    "rouge",
+    "sombre",
+    "gant",
+    "vert"
+   ]
+  },
+  "glaner": {
+   "grille": [
+    ".....KKKK.......",
+    "....KCCCCK......",
+    "...KCCCCCBK.....",
+    "...KCCCCBBK.....",
+    "....KWWWWWK.....",
+    "....KWWWSWWK....",
+    "....KWSWNNWSK...",
+    "....KWWSSKWSK...",
+    "...KWWWSSKKK....",
+    "....KWSNSK......",
+    ".....KYYK.......",
+    ".....KYYKKK.....",
+    "....KYYBBOOK....",
+    "...KOOYYOOBK....",
+    "....KKKYOKBTK...",
+    ".......KK.KK...."
+   ],
+   "point_chaud": [
+    7,
+    9
+   ],
+   "recette": "icone_main_glane",
+   "materiaux": [
+    "gant",
+    "bois",
+    "terre_cuite",
+    "jaune",
+    "terre"
+   ]
+  },
+  "greffer": {
+   "grille": [
+    ".....KVKGKVVK...",
+    "....KVGVGKKK....",
+    ".....KKVGK......",
+    "......KVGK......",
+    ".....KKVGK......",
+    "....KYOGGYK.....",
+    "....KYYYYYK.....",
+    "....KWYYYOK.....",
+    "....KYYYYYK.....",
+    ".....KCBBBK.....",
+    "....KCCBBBK.....",
+    "....KCCBBBK.....",
+    "....KCCBBBK.....",
+    "....KCCBBBK.....",
+    ".....KCBBBK.....",
+    "......KKKK......"
+   ],
+   "point_chaud": [
+    7,
+    7
+   ],
+   "recette": "icone_greffe",
+   "materiaux": [
+    "bois",
+    "vert",
+    "jaune"
+   ]
+  },
+  "grelinette": {
+   "grille": [
+    "................",
+    "...........K....",
+    ".........KKSK...",
+    ".......KKSMKSK..",
+    ".....KKCSMSMKSK.",
+    "....KLCBKSMSMKSK",
+    "..KKCCKK.KSMSMK.",
+    ".KCCBK...KSSMK..",
+    "KCBKK....KCBK...",
+    ".KK.....KCBK....",
+    ".......KCBK.....",
+    "......KCBK......",
+    ".....KCCK.......",
+    ".....KCK........",
+    "......K.........",
+    "................"
+   ],
+   "point_chaud": [
+    12,
+    3
+   ],
+   "recette": "icone_grelinette",
+   "materiaux": [
+    "metal",
+    "bois"
+   ]
+  },
+  "manger": {
+   "grille": [
+    ".........KKKK...",
+    "........KCVVVK..",
+    ".......KCVVVGK..",
+    "......KKTGGGK...",
+    "....KKRRRRKK....",
+    "...KOORRRRRRK...",
+    "..KOOORRRRRRRK..",
+    ".KOOOOORRRRRLLK.",
+    ".KRRROORRRRRLLK.",
+    ".KRRRRRRRRRRLLK.",
+    ".KRRRRRRRRRRLLK.",
+    "..KRRRRRRRRRLK..",
+    "..KRRRRRRRRRRK..",
+    "...KRRRRRRRRK...",
+    "....KKRRRRKK....",
+    "......KKKK......"
+   ],
+   "point_chaud": [
+    11,
+    9
+   ],
+   "recette": "icone_pomme",
+   "materiaux": [
+    "rouge",
+    "toile",
+    "bois",
+    "vert"
+   ]
+  },
+  "pincer": {
+   "grille": [
+    "................",
+    "........KKKKKKK.",
+    ".......KWWWWLCCK",
+    "......KWWWWWCCBK",
+    "....KKKWWSWWCCBK",
+    "...KWWWSNWWSCCBK",
+    "...KWSSKKSWSCCBK",
+    "..KVGGWWWWSSKKK.",
+    "...KGWWWWSSK....",
+    ".KKKVKVGKKK.....",
+    "KVVVVVVGK.......",
+    ".KVVVVGK........",
+    "..KKGKK.........",
+    "...KVK..........",
+    "....K...........",
+    "................"
+   ],
+   "point_chaud": [
+    4,
+    7
+   ],
+   "recette": "icone_main_pince",
+   "materiaux": [
+    "gant",
+    "bois",
+    "vert"
+   ]
+  },
+  "planter": {
+   "grille": [
+    "....KK..........",
+    "...KVVKK..KKKK..",
+    "...KVVVVKKVVVVK.",
+    "...KVVVVVVVVVGK.",
+    "....KKVGVVVGGK..",
+    "......KKVGKKK...",
+    ".......KVGK.....",
+    ".......KVGK.....",
+    "....KKKKVGKK....",
+    "..KKBBBBGBBBKK..",
+    ".KBCCBBBBBBBBBK.",
+    "KCBCCCBBBBBBBBBK",
+    "KBTBBCCCBBBBBTTK",
+    ".KKBBBBBBBBTTTK.",
+    "...KKKTTTTTTKK..",
+    "......KKKKKK...."
+   ],
+   "point_chaud": [
+    8,
+    9
+   ],
+   "recette": "icone_butte",
+   "materiaux": [
+    "terre",
+    "vert"
+   ]
+  },
+  "planter_conteneur": {
+   "grille": [
+    "...KVVVK........",
+    "....KVVVKKKK....",
+    ".....KVVVVVVK...",
+    ".....KKVVVVVVK..",
+    "...KKOOVGVVVK...",
+    "..KOBBBVGBBOOK..",
+    "..KOBBBVGBBBLK..",
+    "..KOBBBBBBBBOK..",
+    "..KOOOBBBBOOOK..",
+    "...KOOOOOOOOK...",
+    "...KOOOOOOOOK...",
+    "...KOOOOOOOOK...",
+    "...KOOOOOOOOK...",
+    "....KOOOOOOK....",
+    ".....KOOOOK.....",
+    "......KKKK......"
+   ],
+   "point_chaud": [
+    7,
+    12
+   ],
+   "recette": "icone_pot_plantule",
+   "source": "struct_pot",
+   "materiaux": [
+    "terre_cuite",
+    "terre_cuite",
+    "terre",
+    "vert"
    ]
   },
   "poser_bac": {
@@ -131,6 +778,99 @@
    "materiaux": [
     "bois",
     "bois"
+   ]
+  },
+  "receper": {
+   "grille": [
+    "................",
+    "................",
+    "..........KKK...",
+    "........KKSSSKK.",
+    ".......KSSSSSSSK",
+    "......KSSSMKKSSK",
+    ".....KSSMKK.KSK.",
+    "....KLSMMK...K..",
+    "..KKCCBKK.......",
+    ".KLCCBK.........",
+    "KLCCBK..........",
+    "KCBBK...........",
+    ".KBK............",
+    "..K.............",
+    "................",
+    "................"
+   ],
+   "point_chaud": [
+    13,
+    6
+   ],
+   "recette": "icone_serpe",
+   "materiaux": [
+    "metal",
+    "bois"
+   ]
+  },
+  "recolter": {
+   "grille": [
+    ".....KKKKK......",
+    "....KLLLCCK.....",
+    "...KCCBCCCCK....",
+    "..KCBKKKKKCCK...",
+    ".KCTKKRRRRKCBK..",
+    ".KBTORRRRRRCCBK.",
+    ".KBRORRRRYYYBBK.",
+    "KLCBRBRBBYYOCTCK",
+    ".KCLCCCCCCCCCBK.",
+    ".KCCCCCCCCBBBBK.",
+    "..KCCCBBBBBBBK..",
+    "..KCCCCBBBBBBK..",
+    "..KCCCCBBBBBBK..",
+    "...KCCCBBBBBK...",
+    "....KCBBBBBK....",
+    ".....KKKKKK....."
+   ],
+   "point_chaud": [
+    7,
+    6
+   ],
+   "recette": "icone_panier",
+   "materiaux": [
+    "bois",
+    "bois",
+    "rouge",
+    "jaune"
+   ]
+  },
+  "repiquer": {
+   "grille": [
+    ".....KK.........",
+    "....KVVK........",
+    "....KVVVKKK.....",
+    ".....KVVKVVK....",
+    "......KVVVVVK...",
+    ".......KGVVK....",
+    "......KVGKK.....",
+    ".....KBBBBK.....",
+    "....KKBBTTKK....",
+    "...KOOWWOOOLK...",
+    "..KOOOOOOOOOOK..",
+    "..KOOOOOOLOOOK..",
+    "...KOLOOOOOOK...",
+    "....KOOOOOOK....",
+    ".....KOOOOK.....",
+    "......KKKK......"
+   ],
+   "point_chaud": [
+    7,
+    8
+   ],
+   "recette": "icone_repiquage",
+   "source": "struct_pot",
+   "materiaux": [
+    "terre_cuite",
+    "terre_cuite",
+    "terre",
+    "vert",
+    "gant"
    ]
   },
   "tailler": {
