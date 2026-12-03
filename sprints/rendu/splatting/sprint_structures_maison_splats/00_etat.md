@@ -54,7 +54,7 @@ F5 en pause jusqu'au nouveau PC → le sprint livre une liste F5 (d), pas de F5.
 | ③ | `03_maison.md` — matériaux de mur/toit pavés en 2D + pièces, **porte atlas ×32** | **FAIT 2026-12-03 — porte atlas PASSÉE** (non commité) |
 | ④ | `04_vue_structures.md` — 5 adaptateurs `*.Splats.cs`, signaux, couvertures | **FAIT 2026-12-03** (non commité) |
 | ⑤ | `05_vue_maison.md` — `HouseNode.Splats.cs`, soleil réel, pot intérieur | **FAIT 2026-12-03** (non commité) |
-| ⑥ | `06_revue_f5.md` — revue ×0,5→×32, liste F5 (d), clôture | à faire |
+| ⑥ | `06_revue_f5.md` — revue ×0,5→×32, liste F5 (d), clôture | **FAIT 2026-12-03** (non commité) — sprint CLOS côté code |
 Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en dernier.
 
 ## Comptes rendus
@@ -289,9 +289,109 @@ Ordre : ① → (②, ③) ; ④ après ② ; ⑤ après ③ et ④ ; ⑥ en der
   du mur ouest ET sur les pignons ; (6) contraste des faces au soleil (ardoise saturée ? granite au nord ?) ;
   (7) fines coutures entre pièces de l'encadrement visibles à ×16.
 
+### ⑥ Revue ×0,5→×32, liste F5 (d), clôture — FAIT 2026-12-03 (non commité, golden `bce813af…` INTACT, build 0 avert.)
+- **Fait** : 24 captures (`mesures/vue6/lancer.sh` les rejoue) complétant `vue4/` et `vue5/` → la revue couvre ×0,5, ×1,
+  ×2, ×4, ×8, ×16, ×32 pour bac / pile / ruche / pot (banc `gestes_lisibles`) et la maison (banc `smoke`), en
+  orientations 0 + 1 (et 2-3 pour la maison), splats ON / OFF ; mesures draw calls, mémoire, poids, taille ; liste F5 (d) ;
+  clôture (`backlog_splatting.md` (d) → CLOSE côté code, D144 complétée). **Aucun code modifié** : aucun défaut évident
+  à corriger à l'œil (pas de trou, pas de pièce mal posée, rotation propre, ON/OFF entier).
+- **Lecture** [jugée par l'agent sur captures VM llvmpipe, n=1 par cas, pas par Nico] :
+  - ×0,5 : bac, pot, ruche (toit clair), pile se distinguent comme de petits objets ; l'aplat OFF est plus net mais plat.
+  - ×2 : bac à planches et compost, pile de rondins, pot à lèvre, ruche 1 hausse + abeilles ; nettement plus riches
+    qu'OFF ; à l'orientation 1, la face éclairée du bac passe à l'autre côté (la lumière suit la rotation).
+  - ×16 bac : planches, fil, nœuds, voile fongique sur le compost ; faces gauche/droite inversées en orientation 1 ✓.
+  - ×32 : pile = rondin à fil net mais **le voile fongique de la pile passe DEVANT le rondin** (translucide, il croise
+    l'écorce — sur le bac il est posé sur le compost depuis le ④ (a), sur la pile il reste au-dessus des rondins comme
+    l'ancien dessin) → point F5 ; ruche = **abeilles plus grosses qu'une planche** (point ④ (1), confirmé) ; pot ×32 =
+    terre cuite lisse en 2 tons (aucun grain : juste, ou trop nu ?).
+  - Maison ×2 (orientations 0, 1) : moellons, chaînage clair aux angles, pignon d'écailles ; ×4 orientation 3 : pan
+    sombre côté ombre ✓ ; ×8 : coutures fines dans l'encadrement de fenêtre (point ⑤ (7), confirmé) ; ×16 orientation 2 :
+    essentage du pignon jointif avec l'ardoise ✓.
+- **Draw calls** [`perf_vm.sh -n 4`, VM llvmpipe, n=4 relevés de 1 s, n=1 run par cas, charge `uptime` 3,9-7,4 ; Δ =
+  avec − couche `Objects` masquée ; OFF = `SYMBIOSE_SPLATS=0`, qui coupe aussi sol et plantes en splats] :
+
+  | cas | ON (Δ Objects) | OFF (Δ Objects) |
+  |---|---|---|
+  | `gestes_lisibles` ×4 (④, n=6) | 59 | 87 |
+  | `gestes_lisibles` ×16, bac | 47 (**+5**) | 54 (+12) |
+  | maison `smoke` ×4 | 68 (**+21**) | 50 (+1) |
+  | maison `smoke` ×16 | 62 (**+15**) | 49 (+1) |
+
+  Lecture : les petites structures coûtent MOINS d'envois qu'avant (lots par texture au lieu d'un envoi par polygone) ;
+  la maison coûte +15 à +21 envois (une passe par texture consécutive : pans, variantes de moellons, chaînages,
+  essentage, 5 pièces) au lieu de 1. Totaux sous la référence PC de 143 [cadrage différent de la référence].
+- **Mémoire des atlas** [calculée des tailles d'atlas des journaux, RGBA8, n=1 banc] — petites structures (`gestes_lisibles` :
+  compost + conteneurs + bouton ; supports/habitat/couvertures absents du banc) : ×0,5 < 0,1 Mo · ×2 0,1 · ×8 2,8 ·
+  ×16 11,3 · ×32 30,4 Mo. Maison : matériaux ×0,5 0,1 · ×2 0,4 · ×4 1,5 · ×8 4,6 · ×16 15,5 · ×32 61,8 Mo ; + pièces
+  ×16 ≈ 108 Mo, ×32 ≈ 340 Mo → **maison ≈ 124 Mo à ×16, ≈ 400 Mo à ×32** sur le budget de 1 Go. Construction au passage
+  ×32 : fenêtre/porte ≈ 0,75-0,87 s chacune [VM chargée, n=4] → à-coup ≈ 2,5 s (⑤). **Non optimisé ici** (le kickoff
+  interdit toute nouvelle fonctionnalité) : piste (ne charger que les poses visibles, ou plafonner les pièces à ×16)
+  laissée au F5 / à une dette si le PC le confirme.
+- **Poids** [`du`] : `assets/splats/` **101 Mo** (3 264 fichiers ; alerte 200 Mo) dont `struct_*` + `maison_*` 6,5 Mo
+  (304 fichiers PNG + JSON + `.import`) — conforme à l'extrapolation du ① (≈ 10 Mo).
+- **Taille** (`tools/compte_ldc.py`, code pur) : tous les fichiers du sprint ≤ 300 — le plus gros HouseNode.cs 237,
+  HouseNode.Splats 194, controle_petites_structures.js 186, ContainerStructure.cs 176, StructuresSplats 167 → aucun `/refactor`.
+- **Écarts au kickoff** : (a) captures 2 orientations faites sur bac / pile / ruche / pot / maison seulement : bac de
+  culture N×M, tuteur, treillis, pergola, ombrière n'ont aucun banc (cf. ④) et l'habitat / le perchoir / le voile ne sont
+  vus qu'aux paliers du ④ → F5 ; (b) `journal/`, `journal.md`, mémoire projet laissés à l'orchestrateur (consigne de
+  l'orchestrateur) ; (c) aucun correctif de code (rien d'évident) ; (d) première mesure ×16 ON faite à charge 7,4 (ms
+  aberrantes, le compte d'envois reste valide).
+
+## F5 (d) — à jouer AVEC S1-S3 (`sprint_lisiere_chargement/00_etat.md` §« F5 EXHAUSTIF »), (e) (`sprint_sol_meteo_splats/00_etat.md` §« F5 (e) ») et (c) (`sprint_faune_champignons_splats/00_etat.md` §« F5 (c) »)
+F5 complet **différé** jusqu'à ce que la famille (f) soit faite (style splat homogène partout). Outils : **Maj+F11**
+avant/après (splats ↔ anciens dessins) · **PgUp/PgDn** rotation · **C** rapport (ligne « précuisson X/1024 Mo ») · **F4**
+perf. Bancs : `gestes_lisibles` (bac, pile, ruche, pot), `objet_en_main` (habitat), `nucleation` (perchoir), `niche_thermique`
+(voile), monde par défaut (maison). Captures de référence : `mesures/vue4/`, `vue5/`, `vue6/`. Chiffres VM non transposables au PC.
+
+### 24. Compost : bac, pile, voile fongique (②④)
+- [ ] **Remplissage du bac** : composter plusieurs fois → le compost monte entre les parois (plancher 12 %), caché par les
+      planches avant ; retourner / épandre → il baisse.
+- [ ] **Pile de bois** : empiler → 1 à 10 rondins en pyramide (gros au fond, fins devant), assise d'humus qui fonce avec la masse.
+- [ ] **Voile fongique** léger → moyen → dense (seuils 0,55 / 0,85 à juger) dès ×4, traits fins sous ×4 ; 0-3 boutons de
+      coprin. Sur le bac il est posé SUR le compost ; **sur la pile il passe devant le rondin à ×16-×32** (⑥) : gênant ?
+- [ ] Bac à ×0,5-×1 : caisse lisible ? bois scié ≠ écorce dès ×4 (fil droit + nœud) ?
+
+### 25. Ruche et abeilles (②④)
+- [ ] **Hausses 1 → 3 selon le miel** (miel 0 → 10 ; `HaussesEnPlus` = 2) ; récolter le miel → les hausses redescendent.
+- [ ] **Abeilles au trou de vol** ∝ essaim (0-6), battement 2 Hz déphasé : vivant ? **Taille** : à ×16-×32 une abeille
+      fait plus qu'une planche de hausse (échelle « vue » de la faune) — garder la cohérence avec les butineurs (c) ou
+      passer à l'échelle réelle pour les structures ?
+- [ ] Trou de vol toujours face sud à l'écran : juste aux 4 orientations ?
+
+### 26. Conteneurs : pot, bac de culture, racines, pot à la fenêtre (②④⑤)
+- [ ] **Pot** : 3 classes (godet 2 L / moyen / grand 75 L) ; le godet = soucoupe de 32 × 5 cm (largeur fixe) : choquant ?
+      Pot ×32 en terre cuite lisse : trop nu ? Substrat teinté par recette (6 recettes) au matériau du tapis.
+- [ ] **Racines** : fond ouvert → chevelu sous le pot (dès ×4) ; nain → racines tassées à la lèvre avant.
+- [ ] **Bac de culture N×M** (jamais vu à l'écran, aucun banc) : parois et coins jointifs, substrat entre fond et devant.
+- [ ] **Pot à la fenêtre** (semis intérieur) : la vraie fenêtre de la maison (112 cm) derrière un godet de 32 cm : échelle ?
+
+### 27. Supports, habitat, couvertures (②④)
+- [ ] **Hauteurs de supports** : tuteur, treillis, pergola, perchoir coupés à la hauteur du moteur sans étirer le bois ; tête
+      de tuteur taillée ; nœuds du treillis, chevrons de pergola + ombre gardée. Fûts 4,7 px à ×1 (avant 2,3) : trop épais ?
+      (tuteur, treillis, pergola jamais vus à l'écran — aucun banc ; perchoir : `nucleation`.)
+- [ ] **Bûche percée + osmie** : 1-3 bûches selon les rondelles ; trous lisibles dès ×8 ; osmie à un trou (≥ 3 px) =
+      signe d'habitation ; osmie grande comme la bûche à ×8+ (même question d'échelle que les abeilles).
+- [ ] **Voile et filet selon la dose** : voile translucide (0,55) et ombrière en filet (0,85) × (0,5 + 0,5 dose) — opacités ?
+      continuité d'un plot à l'autre ; les couvertures ignorent le relief des plots (comme avant).
+
+### 28. Maison (③⑤)
+- [ ] **Soleil du matin / du soir** : le mur est s'éclaire le matin, l'ouest le soir ; pan d'ardoise saturé ? granite nord trop sombre ?
+- [ ] **4 orientations** (PgUp/PgDn) : pignon d'écailles, pans avant/arrière, chaînages aux angles, fenêtres et porte suivent.
+- [ ] Essentage à la fois sur la moitié basse du mur ouest ET sur les pignons : voulu ?
+- [ ] **Lucarne** : toit sombre très présent à ×0,5-×1 ; posée seulement si le pan sud est devant ; ×32 = texels ×16 doublés.
+- [ ] ×8-×16 : fines coutures entre pièces de l'encadrement de fenêtre (vues sur la VM) — visibles au PC ?
+- [ ] Ombre portée de la maison et clic sur le mur : inchangés (géométrie non touchée).
+
+### 29. Paliers, mémoire, bascule (④⑤⑥ — rapport C sur le PC)
+- [ ] **×32 sur la maison** : à-coup au premier passage (≈ 2,5 s [VM, n=2]) et ligne « précuisson » (maison ≈ 400 Mo à ×32,
+      124 Mo à ×16 [calculé, n=1]) ; si gênant : ne charger que les pièces visibles, ou plafonner les pièces à ×16.
+- [ ] Rapport C au PC ×4 près de la maison : envois (maison +15 à +21 [VM] au lieu de +1 ; référence ≤ 143).
+- [ ] **Maj+F11** : bascule immédiate splats ↔ anciens dessins pour TOUTES les structures et la maison, sans trou.
+- [ ] Paliers ×0,5 → ×32 sur chaque structure : rien ne disparaît sous 3 px (repli aux anciens dessins), pas de saut de taille.
+
 ## §REPRISE
-①-⑤ faits → prochain : ⑥ (`06_revue_f5.md` : revue ×0,5→×32, liste F5 (d), clôture). Points ouverts à y reprendre :
-mémoire maison ×32 (≈ 400 Mo) et envois (≈ 20), points F5 ④ et ⑤ ci-dessus. Captures de référence : `mesures/vue4/`,
-`mesures/vue5/` (`lancer.sh` rejoue celles du ⑤). Lire `CLAUDE.md` + ce fichier + le kickoff du premier tronçon
-« à faire » ; exécution par `/sprint-auto sprint_structures_maison_splats`. Chaque tronçon met à jour sa ligne et
-ajoute son compte rendu ici.
+**Famille (d) CLOSE côté code le 2026-12-03** (①→⑥, golden `bce813af…` intact, build 0 avertissement). ⑥ non
+commités : commit `feat(structures⑥) : revue ×0,5→×32, liste F5 (d), clôture du sprint` par l'orchestrateur (fichiers du ⑥ :
+ce `00_etat.md`, `mesures/vue6/` (24 captures + `lancer.sh` + `perf_*.txt` + journaux), `docs/rendu/splatting/backlog_splatting.md`,
+`DETTE.md` (D144)) ; restent à l'orchestrateur : `journal/` + `journal.md`, mémoire `project_refonte_splatting`. F5 (d) :
+sections 24-29 ci-dessus, à jouer avec S1-S3, (c) et (e) quand (f) sera faite. **Prochain = `/conception` de (f) icônes.**

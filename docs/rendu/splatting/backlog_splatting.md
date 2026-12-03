@@ -59,13 +59,19 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   +14 à +17 draw calls pour la faune à ×4-×8 (un envoi par espèce posée), atlas de faune 3,7 Mo à ×4, 34 Mo à ×16
   [n=1] ; `assets/splats/` 94 Mo. Reliquats à trancher au F5 : butineurs à taille « vue » exagérée, rapace posé au sol,
   champignons absents du monde `full` à l'automne an 1.
-  **Prochain = `/sprint-auto` de (d), puis `/conception` de (f) icônes.**
+  (d) faite depuis (cf. ci-dessous).
 - (d) structures + maison (`CompostStructure`, `ContainerStructure`, `SupportRenderer`,
   `HabitatAuxiliaire`, `HouseNode` **+ `CoverLayer`** voile/cloche/ombrière, oublié par (d) et (e)) — **CONÇUE le
   2026-12-02** (`conception_structures_maison_splats.md`) → `sprints/rendu/splatting/sprint_structures_maison_splats/`
   (6 tronçons, golden intact) : bois scié en ruban (hauteurs du moteur sans étirer), remplissages en matériaux de (e),
   ruche à 1→3 hausses selon le miel + abeilles de (c), bûche percée + osmie pour l'habitat, voile fongique en hyphes ;
   **maison modulaire** (matériaux de mur et de toit pavés + pièces, palette indexée → suit le soleil réel).
+  **CLOSE côté code le 2026-12-03** (①→⑥, golden `bce813af…` intact, build 0 avertissement) ; liste F5 (d) dans son
+  `00_etat.md` §« F5 (d) » (sections 24-29), à jouer avec S1-S3, (c) et (e) quand (f) sera faite. Mesures [VM] : atlas
+  `struct_*` + `maison_*` 6,5 Mo (`assets/splats/` 101 Mo) ; maison ≈ 124 Mo d'atlas à ×16, ≈ 400 Mo à ×32 [calculé des
+  tailles d'atlas, n=1] ; une passe par texture consécutive (maison ≈ 20 envois au lieu de 1). Reliquats à trancher au
+  F5 : abeilles/osmie à l'échelle « vue » de la faune, épaisseur des fûts, opacités voile/filet, lucarne, mémoire ×32.
+  **Prochain = `/conception` de (f) icônes** (dernière famille ; puis F5 complet).
 - (e) sol, litière, eau, neige, météo (`world/Sol*`, `*Litter*`, `Mulch*`, `Puddle*`,
   `SnowLayer`, `WeatherLayer`) — **CONÇUE le 2026-11-26** (`conception_sol_meteo_splats.md`) →
   `sprints/rendu/splatting/sprint_sol_meteo_splats/` (9 tronçons, golden intact) : tapis de matériaux

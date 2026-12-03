@@ -1,0 +1,3 @@
+ 11:55:25 up 21 days, 17 min,  5 users,  load average: 9,76, 7,44, 6,20
+⚠️  charge VM 9.76 > 4 : mesure peu fiable.
+banc gestes_lisibles ×16 masqué — : FPS 5,5 (frame 183,2 ms) [n=4 relevés de 1 s] · draw calls 47 · objets 396 · primitives 30062 · pire frame 246 ms · gels>250ms 0

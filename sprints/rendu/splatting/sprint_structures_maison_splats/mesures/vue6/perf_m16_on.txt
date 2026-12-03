@@ -1,0 +1,2 @@
+ 12:01:15 up 21 days, 23 min,  5 users,  load average: 3,92, 5,56, 5,83
+banc smoke ×16 masqué — : FPS 14,8 (frame 67,5 ms) [n=4 relevés de 1 s] · draw calls 62 · objets 417 · primitives 30182 · pire frame 80 ms · gels>250ms 0

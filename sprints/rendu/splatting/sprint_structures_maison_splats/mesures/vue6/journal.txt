@@ -1,0 +1,72 @@
+[MaisonSplats] matériaux ×0,5 : servis, 18 cellules, 0,1 Mo, 9,1 ms
+[PiecesSol] structures_compost ×0,5 : 14 pièces, atlas 102×9, 25,0 ms
+[PiecesSol] structures_conteneurs ×0,5 : 9 pièces, atlas 85×10, 5,6 ms
+== gl_x0_5_on
+== gl_x0_5_off
+[MaisonSplats] matériaux ×0,5 : servis, 18 cellules, 0,1 Mo, 11,0 ms
+[PiecesSol] structures_compost ×0,5 : 14 pièces, atlas 102×9, 16,0 ms
+[PiecesSol] structures_conteneurs ×0,5 : 9 pièces, atlas 85×10, 5,7 ms
+== gl_x0_5_r1
+[MaisonSplats] matériaux ×2 : servis, 18 cellules, 0,4 Mo, 11,7 ms
+[PiecesSol] structures_compost ×2 : 22 pièces, atlas 545×34, 9,9 ms
+[PiecesSol] structures_bouton ×2 : 16 pièces, atlas 93×14, 0,6 ms
+[PiecesSol] structures_conteneurs ×2 : 9 pièces, atlas 315×40, 6,1 ms
+== gl_x2_on
+== gl_x2_off
+[MaisonSplats] matériaux ×2 : servis, 18 cellules, 0,4 Mo, 10,2 ms
+[PiecesSol] structures_compost ×2 : 22 pièces, atlas 545×34, 12,9 ms
+[PiecesSol] structures_bouton ×2 : 16 pièces, atlas 93×14, 0,6 ms
+[PiecesSol] structures_conteneurs ×2 : 9 pièces, atlas 315×40, 6,9 ms
+== gl_x2_r1
+[MaisonSplats] matériaux ×8 : servis, 14 cellules, 4,6 Mo, 56,6 ms
+[PiecesSol] structures_compost ×8 : 25 pièces, atlas 1887×255, 38,7 ms
+[PiecesSol] structures_bouton ×8 : 16 pièces, atlas 349×56, 22,0 ms
+[PiecesSol] structures_conteneurs ×8 : 11 pièces, atlas 1419×162, 89,1 ms
+== gl_x8_on
+== gl_x8_off
+[MaisonSplats] matériaux ×8 : servis, 14 cellules, 4,6 Mo, 40,8 ms
+[PiecesSol] structures_compost ×8 : 25 pièces, atlas 1887×255, 24,2 ms
+[PiecesSol] structures_bouton ×8 : 16 pièces, atlas 349×56, 1,4 ms
+[PiecesSol] structures_conteneurs ×8 : 11 pièces, atlas 1419×162, 60,8 ms
+== gl_x8_r1
+[MaisonSplats] matériaux ×16 : servis, 12 cellules, 15,5 Mo, 116,9 ms
+[PiecesSol] structures_compost ×16 : 25 pièces, atlas 2048×776, 51,0 ms
+[PiecesSol] structures_bouton ×16 : 16 pièces, atlas 670×111, 3,4 ms
+[PiecesSol] structures_conteneurs ×16 : 11 pièces, atlas 2035×644, 81,6 ms
+== gl_x16_bac_on
+[MaisonSplats] matériaux ×16 : servis, 12 cellules, 15,5 Mo, 125,4 ms
+[PiecesSol] structures_compost ×16 : 25 pièces, atlas 2048×776, 51,9 ms
+[PiecesSol] structures_bouton ×16 : 16 pièces, atlas 670×111, 3,5 ms
+[PiecesSol] structures_conteneurs ×16 : 11 pièces, atlas 2035×644, 23,8 ms
+== gl_x16_bac_r1
+[MaisonSplats] matériaux ×32 : servis, 12 cellules, 61,8 Mo, 342,8 ms
+[PiecesSol] structures_compost ×32 : 25 pièces, atlas 1968×2612, 125,8 ms
+[PiecesSol] structures_bouton ×32 : 16 pièces, atlas 1317×221, 6,0 ms
+[PiecesSol] structures_conteneurs ×32 : 11 pièces, atlas 1761×1441, 53,8 ms
+== gl_x32_pile_on
+== gl_x32_pile_off
+[MaisonSplats] matériaux ×32 : servis, 12 cellules, 61,8 Mo, 423,1 ms
+[PiecesSol] structures_compost ×32 : 25 pièces, atlas 1968×2612, 247,6 ms
+[PiecesSol] structures_bouton ×32 : 16 pièces, atlas 1317×221, 10,6 ms
+[PiecesSol] structures_conteneurs ×32 : 11 pièces, atlas 1761×1441, 112,2 ms
+== gl_x32_ruche_on
+[MaisonSplats] matériaux ×32 : servis, 12 cellules, 61,8 Mo, 433,0 ms
+[PiecesSol] structures_compost ×32 : 25 pièces, atlas 1968×2612, 151,6 ms
+[PiecesSol] structures_bouton ×32 : 16 pièces, atlas 1317×221, 9,7 ms
+[PiecesSol] structures_conteneurs ×32 : 11 pièces, atlas 1761×1441, 75,0 ms
+== gl_x32_pot_on
+== m_x0_5_off
+[MaisonSplats] matériaux ×2 : servis, 18 cellules, 0,4 Mo, 40,1 ms
+== m_x2_r0
+[MaisonSplats] matériaux ×2 : servis, 18 cellules, 0,4 Mo, 31,1 ms
+== m_x2_r1
+== m_x4_off
+[MaisonSplats] matériaux ×4 : servis, 18 cellules, 1,5 Mo, 43,5 ms
+== m_x4_r3
+[MaisonSplats] matériaux ×8 : servis, 14 cellules, 4,6 Mo, 41,8 ms
+== m_x8_r0
+[MaisonSplats] matériaux ×8 : servis, 14 cellules, 4,6 Mo, 44,5 ms
+== m_x8_r1
+[MaisonSplats] matériaux ×16 : servis, 12 cellules, 15,5 Mo, 111,1 ms
+== m_x16_r2
+== m_x32_off

@@ -1,0 +1,2 @@
+ 11:58:55 up 21 days, 21 min,  5 users,  load average: 3,95, 6,38, 6,09
+banc gestes_lisibles ×16 masqué Objects : FPS 18,7 (frame 53,5 ms) [n=4 relevés de 1 s] · draw calls 42 · objets 391 · primitives 30042 · pire frame 63 ms · gels>250ms 0
