@@ -74,7 +74,7 @@ const GRAINE = 7;
 const CRANS = 10;
 const TON_DE = [0, 0, 1, 1, 1, 2, 2, 2, 2, 2];   // t < 0,2 creux · < 0,5 ombre · base
 const AMBIANT = 0.75, CIEL = 0.25;              // revers (n_y = −1) : t × 0,75
-const PALIERS_TROUS = [16, 32];                 // PalierSymptomesZoom et au-delà
+const PALIERS_TROUS = [iso.DENSITE_MAX];        // D145 ② : planche ×8, lue dès PalierSymptomesZoom (×16)
 const TROUS_VARIANTES = 1;                      // variantes trouées (poids, cf. 00_etat ②)
 const INCLINAISONS = [-30, 0, 30];              // V retenu au ① (8 lacets × 3)
 
@@ -262,9 +262,9 @@ function ecrireControle(dossier, nom, pieces, o) {
     zooms.push(z);
   }
   // Degrés de trous (lacet 0, inclinaison 0) : ×16, une ligne.
-  const troues = pieces.filter(p => p.trou && p.palier === 16 && p.lacet === 0 && p.inclinaison === 0 && p.w > 0);
+  const troues = pieces.filter(p => p.trou && p.palier === iso.DENSITE_MAX && p.lacet === 0 && p.inclinaison === 0 && p.w > 0);
   if (troues.length) {
-    lignes.push([pieces.find(p => !p.trou && p.palier === 16 && p.lacet === 0 && p.inclinaison === 0), ...troues]);
+    lignes.push([pieces.find(p => !p.trou && p.palier === iso.DENSITE_MAX && p.lacet === 0 && p.inclinaison === 0), ...troues]);
     zooms.push(16);
   }
   // Lignes vides écartées (une aiguille de 3 cm ne fait aucun pixel à ×1).
@@ -297,6 +297,8 @@ function principal() {
     o.base = (recette.couches || [0]).length;
   }
   if (o.paliers === null) o.paliers = recette.paliers || iso.PALIERS;
+  o.paliers = iso.plafonner(o.paliers);   // D145 ② : rien au-delà de ×8
+  if (o.echelles) o.echelles = o.echelles.filter(k => 4 * k <= iso.DENSITE_MAX);   // `_hauts` : planche x<4k> ≤ ×8
   if (o.liste) { for (const q of plan(recette, o)) console.log(idPrise(q.trou, q.variante, q.inclinaison)); return; }
   const t0 = process.hrtime.bigint();
   if (o.seulement) { const n = cuireRecette(recette, o).pieces.length; console.log(`${o.seulement} : ${n} pièces en cache`); return; }

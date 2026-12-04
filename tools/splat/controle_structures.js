@@ -28,13 +28,14 @@ const codes = require('./lib/codes');
 const { agrandi, SOLEIL } = require('./lib/controle');
 const { baseEcran } = require('./lib/iso');
 const { nomPalier } = require('./lib/planche');
+const rangement = require('./lib/rangement');
 const { dimCm } = require('./recettes/structure');
 
 const RACINE = path.resolve(__dirname, '..', '..');
 const SPLATS = path.join(RACINE, 'assets', 'splats');
 const PX = 0.39, PY = 0.195, PZ = 0.39;          // WorldView : PxPerCmX, PxPerCmY, PxPerCmZ
 const FOND = [0x24, 0x20, 0x2a], MARGE = 4;
-const PALIERS = [0.5, 1, 2, 4, 8, 16, 32];
+const PALIERS = require('./lib/iso').PALIERS;   // D145 ② : ×0,5 → ×8 (plafond de densité)
 
 // Couleur littérale `Nom = new Color("hex")` lue dans visuals/<f>.cs → [r, g, b].
 function couleurCs(f, nom) {
@@ -92,8 +93,8 @@ function tuteurActuel(t, o, z, hCm) {
 
 // --- Splats ------------------------------------------------------------------------------------
 const planches = new Map();
-function planche(f) { if (!planches.has(f)) { const r = png.raster(path.join(SPLATS, f)); planches.set(f, { w: r.w, h: r.h, rgba: r.data }); } return planches.get(f); }
-const manifeste = n => JSON.parse(fs.readFileSync(path.join(SPLATS, n + '.json'), 'utf8'));
+function planche(f) { if (!planches.has(f)) { const r = png.raster(rangement.chemin(SPLATS, f)); planches.set(f, { w: r.w, h: r.h, rgba: r.data }); } return planches.get(f); }
+const manifeste = n => JSON.parse(fs.readFileSync(rangement.chemin(SPLATS, n + '.json'), 'utf8'));
 function poserPiece(t, man, e, o) {
   const pl = planche(man.planches[e.planche]), [rx, ry, w, h] = e.rect;
   for (let y = 0; y < h; y++)

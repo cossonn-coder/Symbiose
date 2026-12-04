@@ -105,7 +105,7 @@ namespace Symbiose
 		{
 			float z = WorldView.ZoomDensite;
 			// Planche du palier non cuite (lucarne ×32) : droit au repli, sans avertissement de lecture.
-			bool cuite = FileAccess.FileExists($"{SplatPlanches.Dossier}{recette}_{(z < 1f ? "x0_5" : "x" + Mathf.RoundToInt(z))}.png");
+			bool cuite = FileAccess.FileExists(SplatRangement.Chemin($"{recette}_{(z < 1f ? "x0_5" : "x" + Mathf.RoundToInt(z))}.png"));
 			var j = cuite ? PiecesSol.JeuDe(recette, new[] { recette }, z, true) : null;
 			if (j != null && j.A(recette)) return (j, z);
 			if (z < 1f) return (null, z);
@@ -133,7 +133,7 @@ namespace Symbiose
 		{
 			if (_manifeste == null)
 			{
-				string chemin = SplatPlanches.Dossier + "maison.json";
+				string chemin = SplatRangement.Chemin("maison.json");
 				if (!FileAccess.FileExists(chemin)) return false;
 				_manifeste = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary()["materiaux"].AsGodotDictionary();
 			}
@@ -143,7 +143,7 @@ namespace Symbiose
 			string cle = z < 1f ? "x0_5" : "x" + Mathf.RoundToInt(z);
 			if (!paliers.ContainsKey(cle)) return false;
 			var p = paliers[cle].AsGodotDictionary();
-			var img = SplatPlanches.LireImage(SplatPlanches.Dossier + p["planche"].AsString());
+			var img = SplatPlanches.LireImage(SplatRangement.Chemin(p["planche"].AsString()));
 			if (img == null) return false;
 			int w = p["cellule_w"].AsInt32(), nv = p["variantes"].AsInt32();
 			string[] couches = mat["couches"].AsStringArray();

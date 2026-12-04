@@ -28,7 +28,7 @@ const { dimCm } = require('./recettes/structure');
 const C = require('./controle_structures');
 const { PX, PZ, MARGE, toile, point, polygone, trait, polyligne, disque, off, planche, manifeste, ruban, tuteurSplat, couleurCs, mix } = C;
 
-const PALIERS = [0.5, 1, 2, 4, 8, 16, 32];
+const PALIERS = require('./lib/iso').PALIERS;   // D145 ② : ×0,5 → ×8 (plafond de densité)
 const hex = s => [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16));
 const rampe = c => [mix(c, [0x14, 0x1c, 0x34], 0.6), mix(c, [0x14, 0x1c, 0x34], 0.3), c, mix(c, [0xff, 0xf4, 0xc0], 0.3), mix(c, [0xff, 0xf4, 0xc0], 0.6)];
 const cs = (f, n) => couleurCs(f, n);

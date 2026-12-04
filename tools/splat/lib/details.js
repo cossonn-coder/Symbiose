@@ -38,6 +38,8 @@ const CM = 0.1;   // 1 unité ink = 10 cm
 // recette → { couches: [détails, dans l'ordre des couches], paliers: [cuits] }.
 // Paliers cuits = un cran SOUS le seuil de la vue ancienne (on choisit le seuil en
 // regardant la planche de contrôle) jusqu'à ×32. Inventaire : 00_etat.md ③.
+// PASSE PIXEL-ART ② (D145) : cuire.js PLAFONNE ces paliers à ×8 (lib/iso.js `plafonner`) —
+// [16, 32] est cuit à [8] ; la vue pose la planche ×8 agrandie, au seuil d'information inchangé.
 const DETAILS = {
   feuille_ovale: { couches: ['nervures', 'duvet', 'poils', 'eclat', 'pruine'], paliers: [4, 8, 16, 32] },
   feuille_scie: { couches: ['nervures', 'revers'], paliers: [4, 8, 16, 32] },

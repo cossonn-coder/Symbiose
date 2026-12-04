@@ -53,7 +53,7 @@ function principal() {
   const argv = process.argv.slice(2);
   const recette = require(`./recettes/${argv[0]}.js`);
   const i = argv.indexOf('--paliers');
-  const paliers = i >= 0 ? argv[i + 1].split(',').map(Number) : [0.5, 1, 2, 4, 8, 16];
+  const paliers = i >= 0 ? argv[i + 1].split(',').map(Number) : [0.5, 1, 2, 4, 8];
   const L = ink.load(), tons = atelier.tableTons();
   const photo = (monde, z, deg) =>
     codes.piece(iso.photographier(ink, monde, recette.rayonCm, z, (deg * Math.PI) / 180), monde, tons);

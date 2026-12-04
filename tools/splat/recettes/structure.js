@@ -3,7 +3,7 @@
 // culture, supports, habitat au ②). Une recette par objet :
 //   recettes/structure_<objet>.js = require('./structure').recette('<objet>', { … })
 // Ce fichier ne se cuit pas seul (comme faune.js, sol.js). Planches `struct_<objet>_x<z>.png`
-// (D144 — sous-dossiers d'assets/splats — non fait : le préfixe range).
+// (D144 fait au D145 ② : le préfixe `struct` range dans `assets/splats/structures/`, lib/rangement.js).
 //
 // LA VARIANTE EST UN ÉTAT choisi par la vue (patron faune.js : `poses`), jamais au hash : une
 // ruche à 1, 2 ou 3 hausses, un pot de telle classe de volume… Un objet sans état = 1 variante.

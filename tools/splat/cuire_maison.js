@@ -26,11 +26,12 @@ const path = require('path');
 const ink = require('./vendor/ink');
 const png = require('./vendor/ink/cli/png.js');
 const mur = require('./lib/mur');
-const { surEchantillon, PX_PAR_CM_X } = require('./lib/iso');
+const { surEchantillon, PX_PAR_CM_X, plafonner } = require('./lib/iso');
+const rangement = require('./lib/rangement');
 const { PALETTE, rampeCouche, GRAINE, AMBIANT, CIEL } = require('./cuire');
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [0.5, 1, 2, 4, 8, 16, 32];
+const PALIERS = [0.5, 1, 2, 4, 8];             // D145 ② : plafond de densité ×8 (lib/iso.js)
 const P_CM = 100, PAS_PX = 2.5, PAS_MAX_CM = 0.8, BANDE_TEST_CM = 1.5;
 const GRAINE_COMMUNE = 6100, graineVariante = v => 6200 + 37 * v;
 const nomZ = z => 'x' + String(z).replace('.', '_');
@@ -47,6 +48,7 @@ function options(argv) {
     else throw new Error('option inconnue --' + k);
   }
   if (!o.recette) throw new Error('usage : node tools/splat/cuire_maison.js <recette> [options]');
+  o.paliers = plafonner(o.paliers);   // D145 ② : rien au-delà de ×8
   return o;
 }
 
@@ -108,7 +110,8 @@ function ecrirePalier(rec, z, cs, dossier) {
     cellules.push({ cadre: rec.cadres[ic], face, y: y0, h, periodes: l[0].n });
     y0 += h;
   }));
-  const f = path.join(dossier, `${rec.nom}_${nomZ(z)}.png`);
+  const f = rangement.chemin(dossier, `${rec.nom}_${nomZ(z)}.png`);   // D144 : sous-dossier de la famille
+  fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, png.encode(W, H, rgba, 4));
   if (!fs.existsSync(f + '.import')) fs.writeFileSync(f + '.import', '[remap]\n\nimporter="keep"\n');
   console.log(`  ${path.relative(RACINE, f)} ${W}×${H} ${fs.statSync(f).size} o`);
@@ -127,8 +130,8 @@ function principal() {
   const L = ink.load(), t0 = process.hrtime.bigint(), cellules = [];
   for (const t of T) if (!o.seulement || o.seulement === t.nom) cellules.push(...cuireTache(L, rec, t, o.cache));
   if (!o.seulement) {
-    const dossier = path.resolve(RACINE, o.sortie), fm = path.join(dossier, 'maison.json');
-    fs.mkdirSync(dossier, { recursive: true });
+    const dossier = path.resolve(RACINE, o.sortie), fm = rangement.chemin(dossier, 'maison.json');
+    fs.mkdirSync(path.dirname(fm), { recursive: true });
     const man = fs.existsSync(fm) ? JSON.parse(fs.readFileSync(fm, 'utf8')) : { materiaux: {} };
     man.format = 'R = niveau kit ; G = 128 | ton << 4 | orientation (ton = saillie) ; B = n° de couche (`couches`) ; A = posé. ' +
       'Repère CISAILLÉ (lib/mur.js) : colonne = x écran, rangée = y écran − x/2 (face gauche) ou + x/2 (face droite) ; ' +

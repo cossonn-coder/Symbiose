@@ -178,7 +178,7 @@ namespace Symbiose
 
 		private static Recette LireManifeste(string nom)
 		{
-			string chemin = Dossier + nom + ".json";
+			string chemin = SplatRangement.Chemin(nom + ".json");
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[Splats] manifeste absent : {chemin}"); return null; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
 			var r = new Recette { Lacets = m["lacets"].AsInt32(), Variantes = m["variantes"].AsInt32() };
@@ -227,7 +227,7 @@ namespace Symbiose
 		{
 			if (_planches.TryGetValue((recette, planche), out var pl)) return pl;
 			long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
-			string chemin = $"{(planche.StartsWith("x64") ? DossierX64 : Dossier)}{recette}_{planche}.png";
+			string chemin = planche.StartsWith("x64") ? $"{DossierX64}{recette}_{planche}.png" : SplatRangement.Chemin($"{recette}_{planche}.png");
 			var img = LireImage(chemin);
 			if (img == null) { _planches[(recette, planche)] = null; return null; }
 			pl = new Planche { Palier2 = p2 };

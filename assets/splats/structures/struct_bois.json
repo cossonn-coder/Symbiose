@@ -1,0 +1,205 @@
+{
+ "recette": "struct_bois",
+ "format": "R = niveau kit ; G = 128 | ton << 4 | 8 (plat) ; A = fût",
+ "ages": [
+  {
+   "nom": "v0",
+   "d_cm": null,
+   "periode_cm": 40
+  },
+  {
+   "nom": "v1",
+   "d_cm": null,
+   "periode_cm": 40
+  },
+  {
+   "nom": "v2",
+   "d_cm": null,
+   "periode_cm": 40
+  }
+ ],
+ "planches": {
+  "x1": "struct_bois_x1.png",
+  "x2": "struct_bois_x2.png",
+  "x4": "struct_bois_x4.png",
+  "x8": "struct_bois_x8.png"
+ },
+ "bandes": [
+  {
+   "essence": "piquet",
+   "age": "v0",
+   "palier": 1,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 48,
+   "planche": "x1",
+   "rect": [
+    0,
+    0,
+    6,
+    16
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v1",
+   "palier": 1,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 48,
+   "planche": "x1",
+   "rect": [
+    7,
+    0,
+    6,
+    16
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v2",
+   "palier": 1,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 48,
+   "planche": "x1",
+   "rect": [
+    14,
+    0,
+    6,
+    16
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v1",
+   "palier": 2,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 1,
+   "couture_sur": 160,
+   "planche": "x2",
+   "rect": [
+    0,
+    0,
+    10,
+    32
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v2",
+   "palier": 2,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 160,
+   "planche": "x2",
+   "rect": [
+    11,
+    0,
+    10,
+    32
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v0",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 640,
+   "planche": "x4",
+   "rect": [
+    0,
+    0,
+    20,
+    62
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v1",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 640,
+   "planche": "x4",
+   "rect": [
+    21,
+    0,
+    20,
+    62
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v2",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 1,
+   "couture_sur": 640,
+   "planche": "x4",
+   "rect": [
+    42,
+    0,
+    20,
+    62
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v0",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 2432,
+   "planche": "x8",
+   "rect": [
+    0,
+    0,
+    38,
+    126
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v1",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 11,
+   "couture_sur": 2432,
+   "planche": "x8",
+   "rect": [
+    39,
+    0,
+    38,
+    126
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v2",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 3,
+   "couture_sur": 2432,
+   "planche": "x8",
+   "rect": [
+    78,
+    0,
+    38,
+    126
+   ]
+  }
+ ]
+}

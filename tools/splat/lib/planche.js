@@ -19,6 +19,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const rangement = require('./rangement');
 
 const LARGEUR_MAX = 2048;
 const JOUR = 1;
@@ -75,6 +76,7 @@ const IMPORT = '[remap]\n\nimporter="keep"\n';
 // strict, une autre recette au nom plus long (`…_gaufree`) n'est jamais touchée.
 // Retourne la liste des fichiers écrits (chemins absolus).
 function ecrire(png, dossier, recette, meta, pieces) {
+  dossier = path.dirname(rangement.chemin(dossier, recette));   // D144 : sous-dossier de la famille
   fs.mkdirSync(dossier, { recursive: true });
   const { planches, entrees } = ranger(pieces);
   const fichiers = [];

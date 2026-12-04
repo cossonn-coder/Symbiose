@@ -73,7 +73,7 @@ namespace Symbiose
 		private static bool ADesDetails(string rd)
 		{
 			if (!_aDesDetails.TryGetValue(rd, out bool oui))
-				_aDesDetails[rd] = oui = FileAccess.FileExists(SplatPlanches.Dossier + rd + ".json");
+				_aDesDetails[rd] = oui = FileAccess.FileExists(SplatRangement.Chemin(rd + ".json"));
 			return oui;
 		}
 

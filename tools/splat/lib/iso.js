@@ -27,7 +27,14 @@ const CM_PAR_UNITE = 10;                  // 1 unité ink = 10 cm (cf. recettes)
 const LACET_ISO = Math.PI / 4;            // œil au sud-est (écran bas = x + y)
 const TANGAGE_ISO = Math.PI / 6;          // sol en losange 2:1
 const FOV = (38 * Math.PI) / 180;         // constante de vendor/ink/cli/render.js
-const PALIERS = [0.5, 1, 2, 4, 8, 16, 32];
+// PASSE PIXEL-ART ② (D145 P1) : plafond de DENSITÉ ×8 — rien n'est cuit au-delà ; la vue
+// agrandit la cuisson ×8 en Nearest aux paliers ×16 (×2) et ×32 (×4) (WorldView.Camera.cs).
+// `plafonner` est LA règle des cuiseurs : paliers > ×8 retirés ; une liste qui n'avait que
+// des paliers hauts (puceron [16, 32], détails [16, 32]) devient [8] — la pièce existe alors
+// à la densité où la vue la cherche (zoom affiché ≥ ×16, planche ×8).
+const DENSITE_MAX = 8;
+const PALIERS = [0.5, 1, 2, 4, 8];
+const plafonner = ps => { const p = ps.filter(z => z <= DENSITE_MAX); return p.length ? p : [DENSITE_MAX]; };
 
 // px internes par unité ink au palier z : le vecteur sol (1 cm vers l'est) fait
 // 0,39 px en X écran ; en ortho lacet 45°, il en fait ppu × cos 45° / 10.
@@ -66,4 +73,4 @@ function photographier(ink, monde, rayonCm, z, lacet) {
   return { passes: f.passes, cote, demi, ss, lacet, base: baseEcran(lacetCam) };
 }
 
-module.exports = { PALIERS, CM_PAR_UNITE, PX_PAR_CM_X, pxParUnite, surEchantillon, baseEcran, photographier };
+module.exports = { PALIERS, DENSITE_MAX, plafonner, CM_PAR_UNITE, PX_PAR_CM_X, pxParUnite, surEchantillon, baseEcran, photographier };

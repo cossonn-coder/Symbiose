@@ -23,10 +23,11 @@ const png = require('./vendor/ink/cli/png.js');
 const codes = require('./lib/codes');
 const { SOLEIL } = require('./lib/controle');
 const { nomPalier } = require('./lib/planche');
+const rangement = require('./lib/rangement');
 const { couleurCs, mix } = require('./controle_structures');
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [0.5, 1, 2, 4, 8, 16, 32];
+const PALIERS = require('./lib/iso').PALIERS;   // D145 ② : ×0,5 → ×8 (plafond de densité)
 const X0 = 600, X1 = 1400, Y0 = 600, Y1 = 1400, HAUT = 600, HW = 0.62 * HAUT, D2 = 400, T = 22 / 39;
 const W_VUE = 480, H_VUE = 540, AGR = 2;   // demi-écran 960 × 1080 / SubViewport ×2
 // Point visé (cm monde, sol) par palier : la maison entière jusqu'à ×1, puis l'angle avant + la
@@ -69,9 +70,9 @@ function rgba8(f) {
 }
 
 function charger(dossier) {
-  const cache = new Map(), lire = f => { if (!cache.has(f)) { const r = rgba8(path.join(dossier, f)); cache.set(f, { w: r.w, h: r.h, d: r.data }); } return cache.get(f); };
-  const man = JSON.parse(fs.readFileSync(path.join(dossier, 'maison.json'), 'utf8'));
-  const piece = n => { const f = path.join(dossier, n + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
+  const cache = new Map(), lire = f => { if (!cache.has(f)) { const r = rgba8(rangement.chemin(dossier, f)); cache.set(f, { w: r.w, h: r.h, d: r.data }); } return cache.get(f); };
+  const man = JSON.parse(fs.readFileSync(rangement.chemin(dossier, 'maison.json'), 'utf8'));
+  const piece = n => { const f = rangement.chemin(dossier, n + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; };
   return { lire, man, pieces: Object.fromEntries(['fenetre', 'porte', 'lucarne', 'cheminee', 'faitage'].map(p => [p, piece('maison_' + p)])) };
 }
 

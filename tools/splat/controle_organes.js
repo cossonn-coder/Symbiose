@@ -12,11 +12,9 @@
 
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
 const png = require('./vendor/ink/cli/png.js');
 const controle = require('./lib/controle');
-const { piece, DOSSIER } = require('./controle_feuilles');
+const { piece, manifestesDe } = require('./controle_feuilles');
 
 const ORGANES = /^(tete_|fruit_|gousse|chaton|epi_|panicule|bouton|fleuron)/;
 
@@ -32,8 +30,7 @@ function lisible(m, e) {
 function principal() {
   const sortie = process.argv[2];
   if (!sortie) throw new Error('usage : node tools/splat/controle_organes.js <sortie.png>');
-  const manifestes = fs.readdirSync(DOSSIER).filter(f => f.endsWith('.json') && ORGANES.test(f)).sort()
-    .map(f => JSON.parse(fs.readFileSync(path.join(DOSSIER, f), 'utf8')));
+  const manifestes = manifestesDe(['plantes/organes'], f => ORGANES.test(f));
   const lignes = [], zooms = [];
   for (const m of manifestes) {
     const prendre = f => controle.fusionner(m.pieces.filter(f).filter(e => e.rect[2] > 0 && lisible(m, e)).map(e => ({ ...piece(m, e), palier: e.palier,
@@ -43,8 +40,8 @@ function principal() {
     const i0 = m.inclinaisons_deg.includes(0) ? 0 : m.inclinaisons_deg[0];
     lignes.push(prendre(e => e.variante === 0 && e.inclinaison_deg === i0 && ((e.palier === 1 && e.lacet_deg === 0) || e.palier === 8)));
     zooms.push(8);
-    lignes.push(prendre(e => e.variante === 0 && e.palier === 32 && e.lacet_deg === 0));
-    zooms.push(32);
+    lignes.push(prendre(e => e.variante === 0 && e.palier === 8 && e.lacet_deg === 0));   // D145 ② : plus rien au-delà de ×8
+    zooms.push(8);
   }
   const garde = lignes.map((l, i) => (l.length ? i : -1)).filter(i => i >= 0);
   const img = controle.composer(garde.map(i => lignes[i]), garde.map(i => zooms[i]));

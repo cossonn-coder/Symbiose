@@ -22,8 +22,6 @@ namespace Symbiose
 {
 	internal static class TapisMateriaux
 	{
-		private const string Dossier = "res://assets/splats/";
-
 		/// <summary>Géométries lues par la vue (③ ; craquelé depuis ④).</summary>
 		public static readonly string[] Geometries =
 		{
@@ -142,7 +140,7 @@ namespace Symbiose
 		{
 			if (_lu) return;
 			_lu = true;
-			string chemin = Dossier + "tapis.json";
+			string chemin = SplatRangement.Chemin("tapis.json");
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[TapisSol] manifeste absent : {chemin} (ancien sol)."); return; }
 			var geo = LireGeometries(chemin);
 			var fiches = new Dictionary<(string, string), Fiche>();
@@ -161,7 +159,7 @@ namespace Symbiose
 					var p = geo[g].AsGodotDictionary()["paliers"].AsGodotDictionary()[Cle(z)].AsGodotDictionary();
 					var c = p["cellule_px"].AsGodotArray();
 					var o = p["origine_px"].AsGodotArray();
-					var f = new Fiche(Dossier + p["planche"].AsString(), new Vector2((float)c[0], (float)c[1]),
+					var f = new Fiche(SplatRangement.Chemin(p["planche"].AsString()), new Vector2((float)c[0], (float)c[1]),
 						p["variantes"].AsInt32(), new Vector2((float)o[0], (float)o[1]));
 					if (g != "flanc" && fiches.TryGetValue(("terre_fine", Cle(z)), out var ref_)
 						&& (ref_.Cellule != f.Cellule || ref_.Variantes != f.Variantes || ref_.Origine != f.Origine))

@@ -23,6 +23,7 @@ const { rampe, vue, lirePlanche } = require('./controle_faune');
 const { PX_PAR_CM_X } = require('./lib/iso');
 
 const RACINE = path.resolve(__dirname, '..', '..');
+const rangement = require('./lib/rangement');
 const MARGE = 6, CIBLE_PX = 80, AGRANDI_MAX = 8;
 // Ordre de PlancheEspeces (WorldView.BancVivant.cs) : l'espèce i est au plot (2 + i/7, i%7).
 const PLANCHE = ['pleurote', 'hypholome', 'collybie', 'coprin', 'rose_des_pres', 'clitocybe', 'psilocybe',
@@ -54,9 +55,9 @@ function options(argv) {
 function principal() {
   const o = options(process.argv.slice(2));
   const dir = path.resolve(RACINE, o.planches);
-  const man = JSON.parse(fs.readFileSync(path.join(dir, o.recette + '.json'), 'utf8'));
+  const man = JSON.parse(fs.readFileSync(rangement.chemin(dir, o.recette + '.json'), 'utf8'));
   const ramps = require(`./recettes/${o.recette}.js`).couleurs.map(rampe);
-  const planches = Object.fromEntries(Object.entries(man.planches).map(([k, f]) => [k, lirePlanche(path.join(dir, f))]));
+  const planches = Object.fromEntries(Object.entries(man.planches).map(([k, f]) => [k, lirePlanche(rangement.chemin(dir, f))]));
   const cap = o.capture && png.read(path.resolve(RACINE, o.capture));
   const stades = Object.keys(man.poses), R1 = man.classes.find(c => c.echelle === 1).taille_cm;
   const prendre = (z, k, stade, lacet) => vue(man, planches, man.pieces.filter(p => p.palier === z

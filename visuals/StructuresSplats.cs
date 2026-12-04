@@ -89,7 +89,7 @@ namespace Symbiose
 		{
 			if (!_dims.TryGetValue(recette, out var d))
 			{
-				var m = Json.ParseString(FileAccess.GetFileAsString(SplatPlanches.Dossier + recette + ".json")).AsGodotDictionary();
+				var m = Json.ParseString(FileAccess.GetFileAsString(SplatRangement.Chemin(recette + ".json"))).AsGodotDictionary();
 				_dims[recette] = d = m["notes"].AsGodotDictionary()["dims_cm"].AsGodotDictionary();
 			}
 			var v = d[cle];
@@ -108,13 +108,13 @@ namespace Symbiose
 			_bois?.Tex.Dispose();
 			_bois = null;
 			_rates.Add("bois@" + z);   // retiré si la bande est trouvée
-			if (!FileAccess.FileExists(SplatPlanches.Dossier + BoisManifeste)) return null;
-			var man = Json.ParseString(FileAccess.GetFileAsString(SplatPlanches.Dossier + BoisManifeste)).AsGodotDictionary();
+			if (!FileAccess.FileExists(SplatRangement.Chemin(BoisManifeste))) return null;
+			var man = Json.ParseString(FileAccess.GetFileAsString(SplatRangement.Chemin(BoisManifeste))).AsGodotDictionary();
 			foreach (var bv in man["bandes"].AsGodotArray())
 			{
 				var b = bv.AsGodotDictionary();
 				if (b["essence"].AsString() != BoisEssence || b["age"].AsString() != "v0" || b["palier"].AsSingle() != z) continue;
-				var img = SplatPlanches.LireImage(SplatPlanches.Dossier + man["planches"].AsGodotDictionary()[b["planche"]].AsString());
+				var img = SplatPlanches.LireImage(SplatRangement.Chemin(man["planches"].AsGodotDictionary()[b["planche"]].AsString()));
 				if (img == null) return null;
 				int[] rc = b["rect"].AsInt32Array();
 				byte[] src = img.GetData();
@@ -166,14 +166,14 @@ namespace Symbiose
 			if (_paves.TryGetValue(geometrie, out var e) && e.J.Palier == z) { origine = e.Origine; return e.J; }
 			if (!PlantRenderer.SplatsActifs || !_rates.Add(geometrie + "@" + z)) return null;
 			if (e.J != null) { e.J.Tex.Dispose(); _paves.Remove(geometrie); }
-			string cle = z < 1f ? "x0_5" : "x" + Mathf.RoundToInt(z), chemin = SplatPlanches.Dossier + "tapis.json";
+			string cle = z < 1f ? "x0_5" : "x" + Mathf.RoundToInt(z), chemin = SplatRangement.Chemin("tapis.json");
 			if (!FileAccess.FileExists(chemin)) return null;
 			var geo = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary()["geometries"].AsGodotDictionary();
 			if (!geo.ContainsKey(geometrie)) return null;
 			var pal = geo[geometrie].AsGodotDictionary()["paliers"].AsGodotDictionary();
 			if (!pal.ContainsKey(cle)) return null;
 			var p = pal[cle].AsGodotDictionary();
-			var img = SplatPlanches.LireImage(SplatPlanches.Dossier + p["planche"].AsString());
+			var img = SplatPlanches.LireImage(SplatRangement.Chemin(p["planche"].AsString()));
 			if (img == null) return null;
 			int[] cel = p["cellule_px"].AsInt32Array();
 			var o = p["origine_px"].AsGodotArray();

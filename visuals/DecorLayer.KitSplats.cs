@@ -117,7 +117,7 @@ namespace Symbiose
 		// la planche lue (« kit » = ×4 ; « x8 »… = paliers hauts, DecorLayer.Hauts.cs).
 		private static Dictionary<(int, int), PieceLisiere> LirePlancheLisiere(string recette, Piece forme, string planche = "kit")
 		{
-			string chemin = SplatPlanches.Dossier + recette + ".json";
+			string chemin = SplatRangement.Chemin(recette + ".json");
 			// Repli annoncé selon l'appelant (LISIÈRE ⑤) : planche « kit » → kit généré ;
 			// paliers hauts → forme ×4 agrandie (DecorLayer.Hauts.cs), pas le kit généré.
 			string repli = planche == "kit" ? "kit généré" : "forme ×4 agrandie";
@@ -128,7 +128,7 @@ namespace Symbiose
 				GD.PushWarning($"[DecorLayer] planche « {planche} » absente de {chemin} ({repli}).");
 				return null;
 			}
-			var img = SplatPlanches.LireImage(SplatPlanches.Dossier + fichier.AsString());
+			var img = SplatPlanches.LireImage(SplatRangement.Chemin(fichier.AsString()));
 			if (img == null) return null;
 			var nomsCouches = new List<string>();
 			if (m.TryGetValue("couches", out var cs)) foreach (var c in cs.AsGodotArray()) nomsCouches.Add(c.AsString());

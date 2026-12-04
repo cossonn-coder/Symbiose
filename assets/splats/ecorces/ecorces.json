@@ -1,0 +1,1582 @@
+{
+ "recette": "ecorces",
+ "format": "R = niveau kit ; G = 128 | ton << 4 | 8 (plat) ; A = fût",
+ "ages": [
+  {
+   "nom": "rameau",
+   "d_cm": 1.5,
+   "periode_cm": 8
+  },
+  {
+   "nom": "branche",
+   "d_cm": 6,
+   "periode_cm": 16
+  },
+  {
+   "nom": "tronc",
+   "d_cm": 20,
+   "periode_cm": 32
+  }
+ ],
+ "planches": {
+  "x0_5": "ecorces_x0_5.png",
+  "x1": "ecorces_x1.png",
+  "x2": "ecorces_x2.png",
+  "x4": "ecorces_x4.png",
+  "x8": "ecorces_x8.png"
+ },
+ "bandes": [
+  {
+   "essence": "OakTree",
+   "age": "tronc",
+   "palier": 0.5,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 1,
+   "couture_sur": 24,
+   "planche": "x0_5",
+   "rect": [
+    0,
+    0,
+    6,
+    6
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 0,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 0,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    13,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 2,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    26,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 2,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    39,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "branche",
+   "palier": 1,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 16,
+   "planche": "x1",
+   "rect": [
+    52,
+    0,
+    4,
+    6
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 2,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    57,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 0,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    70,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "tronc",
+   "palier": 1,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 0,
+   "couture_sur": 72,
+   "planche": "x1",
+   "rect": [
+    83,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 0,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    0,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "branche",
+   "palier": 2,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 48,
+   "planche": "x2",
+   "rect": [
+    25,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 3,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    34,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 1,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    59,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 5,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    84,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "branche",
+   "palier": 2,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 1,
+   "couture_sur": 48,
+   "planche": "x2",
+   "rect": [
+    109,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 1,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    118,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 3,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    143,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 1,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    168,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "tronc",
+   "palier": 2,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 3,
+   "couture_sur": 336,
+   "planche": "x2",
+   "rect": [
+    193,
+    0,
+    24,
+    26
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    0,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    5,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 1,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    22,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    71,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 6,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    76,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 5,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    93,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    142,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    147,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 5,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    164,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    213,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 1,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    218,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 4,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    235,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "BeechTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    284,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "BeechTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    289,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "BeechTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 0,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    306,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 2,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    355,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 5,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    360,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 18,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    377,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    426,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    431,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 10,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    448,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    497,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 3,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    502,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 4,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    519,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 2,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    568,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    573,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 7,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    590,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    639,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    644,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 10,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    661,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "Fig",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    710,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "Fig",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    715,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "Fig",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 1,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    732,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "FirTree",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    781,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "FirTree",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    786,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "FirTree",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 2,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    803,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "Generique",
+   "age": "rameau",
+   "palier": 4,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 24,
+   "planche": "x4",
+   "rect": [
+    852,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "essence": "Generique",
+   "age": "branche",
+   "palier": 4,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 2,
+   "couture_sur": 224,
+   "planche": "x4",
+   "rect": [
+    857,
+    0,
+    16,
+    26
+   ]
+  },
+  {
+   "essence": "Generique",
+   "age": "tronc",
+   "palier": 4,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 4,
+   "couture_sur": 1248,
+   "planche": "x4",
+   "rect": [
+    874,
+    0,
+    48,
+    50
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    0,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 5,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    9,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "AppleTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 19,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    38,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 2,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    133,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 5,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    142,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "CherryTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 16,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    171,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    266,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 2,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    275,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "WalnutTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 23,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    304,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 2,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    399,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 3,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    408,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "OakTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 25,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    437,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "BeechTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    532,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "BeechTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 1,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    541,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "BeechTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 4,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    570,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 2,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    665,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 18,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    674,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "BirchTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 60,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    703,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    798,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 2,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    807,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "HornbeamTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 29,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    836,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 3,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    931,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 10,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    940,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "HazelTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 14,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    969,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    1064,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    1073,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "Alder",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 43,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    1102,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    1197,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 1,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    1206,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "Willow",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 26,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    1235,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "Fig",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    1330,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "Fig",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    1339,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "Fig",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 2,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    1368,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "FirTree",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    1463,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "FirTree",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 0,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    1472,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "FirTree",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 12,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    1501,
+    0,
+    94,
+    100
+   ]
+  },
+  {
+   "essence": "Generique",
+   "age": "rameau",
+   "palier": 8,
+   "d_cm": 1.5,
+   "periode_cm": 8,
+   "couture_texels": 0,
+   "couture_sur": 112,
+   "planche": "x8",
+   "rect": [
+    1596,
+    0,
+    8,
+    26
+   ]
+  },
+  {
+   "essence": "Generique",
+   "age": "branche",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 16,
+   "couture_texels": 7,
+   "couture_sur": 728,
+   "planche": "x8",
+   "rect": [
+    1605,
+    0,
+    28,
+    50
+   ]
+  },
+  {
+   "essence": "Generique",
+   "age": "tronc",
+   "palier": 8,
+   "d_cm": 20,
+   "periode_cm": 32,
+   "couture_texels": 13,
+   "couture_sur": 4700,
+   "planche": "x8",
+   "rect": [
+    1634,
+    0,
+    94,
+    100
+   ]
+  }
+ ]
+}

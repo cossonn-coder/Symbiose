@@ -90,7 +90,7 @@ namespace Symbiose
 			if (!Manifeste() || !_bandes.TryGetValue((nom, age, z), out var br) || !_fichiers.TryGetValue(z, out string f)) return false;
 			if (_palierBrute != z)
 			{
-				var img = SplatPlanches.LireImage(SplatPlanches.Dossier + f);
+				var img = SplatPlanches.LireImage(SplatRangement.Chemin(f));
 				_srcBrute = img?.GetData();
 				_wBrute = img?.GetWidth() ?? 0;
 				_palierBrute = z;
@@ -116,7 +116,7 @@ namespace Symbiose
 			if (_bandes != null) return _bandes.Count > 0;
 			_bandes = new();
 			_fichiers = new();
-			string chemin = SplatPlanches.Dossier + _manifeste;
+			string chemin = SplatRangement.Chemin(_manifeste);
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[BandesCuites] manifeste absent : {chemin}"); return false; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
 			// Clé « x0_5 » → 0,5 (le point du nombre est un « _ » dans les noms de fichiers).
@@ -144,7 +144,7 @@ namespace Symbiose
 			_palier = z;
 			_tex = null;
 			if (!_fichiers.TryGetValue(z, out string f)) return false;
-			var img = SplatPlanches.LireImage(SplatPlanches.Dossier + f);
+			var img = SplatPlanches.LireImage(SplatRangement.Chemin(f));
 			if (img == null) return false;
 			int w = img.GetWidth(), h = img.GetHeight();
 			int blanc = w * RangeesBlanches * 4, moitie = w * h * 4;

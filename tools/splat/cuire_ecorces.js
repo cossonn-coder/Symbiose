@@ -46,6 +46,7 @@ const ink = require('./vendor/ink');
 const png = require('./vendor/ink/cli/png.js');
 const codes = require('./lib/codes');
 const planche = require('./lib/planche');
+const rangement = require('./lib/rangement');
 const { PALETTE, rampeCouche, GRAINE, AMBIANT, CIEL } = require('./cuire');
 const ECORCE = require('./recettes/ecorce');
 const LIMBE = require('./recettes/limbe_graminee');
@@ -63,7 +64,7 @@ function jeu(nom) {
 }
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [4, 8, 16, 32];                 // paliers hauts (écorces et limbes)
+const PALIERS = [4, 8];                         // paliers hauts (écorces et limbes) — D145 ② : plafond ×8
 const PALIERS_BAS = [0.5, 1, 2];                // ⑦ : écorces seules
 const LARGEUR_MIN = 4;                          // ⑦ : texels en travers sous lesquels une bande basse n'est pas cuite
 // ⑦ : part de texels MARQUÉS (ton ≠ base) sous laquelle une bande basse n'est pas cuite. Mesuré : à
@@ -227,7 +228,8 @@ function principal() {
   const dossier = path.join(RACINE, 'assets', 'splats'), noms = {};
   if (!o.seulement) {
     for (const [z, pl] of planches) {
-      const f = path.join(dossier, `${J.nom}_${z}.png`);
+      const f = rangement.chemin(dossier, `${J.nom}_${z}.png`);   // D144 : sous-dossier de la famille
+      fs.mkdirSync(path.dirname(f), { recursive: true });
       fs.writeFileSync(f, png.encode(pl.w, pl.h, pl.rgba, 4));
       if (!fs.existsSync(f + '.import')) fs.writeFileSync(f + '.import', '[remap]\n\nimporter="keep"\n');
       noms[z] = path.basename(f);
@@ -238,9 +240,9 @@ function principal() {
       ages: J.ages.map(a => ({ nom: a.nom, d_cm: a.dCm, periode_cm: a.periodeCm })), planches: noms,
       bandes: bandes.map((b, k) => ({ ...b, planche: entrees[k].planche, rect: entrees[k].rect }))
     };
-    fs.writeFileSync(path.join(dossier, `${J.nom}.json`), JSON.stringify(manifeste, null, 1) + '\n');
+    fs.writeFileSync(rangement.chemin(dossier, `${J.nom}.json`), JSON.stringify(manifeste, null, 1) + '\n');
   }
-  if (o.controle) ecrireControle(path.resolve(RACINE, o.controle), pieces, bandes, J.nom, Number(o.palier || 16));
+  if (o.controle) ecrireControle(path.resolve(RACINE, o.controle), pieces, bandes, J.nom, Number(o.palier || 8));
   console.log(`total ${(Number(process.hrtime.bigint() - t0) / 1e6).toFixed(0)} ms`);
 }
 

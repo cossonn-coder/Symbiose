@@ -17,6 +17,24 @@ pas dans la copie.
 `tools/splat/.gdignore` : Godot n'importe rien de ce dossier (fichiers `.obj`,
 `.js` d'ink-studio).
 
+## Plafond de densité ×8 et rangement (PASSE PIXEL-ART ②, D145 P1 + D144)
+
+- **Rien n'est cuit au-delà de ×8** : `lib/iso.js` (`DENSITE_MAX`, `PALIERS` = ×0,5 → ×8,
+  `plafonner`) est la règle unique de `cuire.js`, `cuire_tapis.js`, `cuire_maison.js`,
+  `cuire_ecorces.js` (paliers d'une recette ou d'un `--paliers` > 8 retirés ; une liste qui
+  n'avait que des paliers hauts devient `[8]`). La vue agrandit la cuisson ×8 en Nearest à
+  ×16 / ×32 (`WorldView.Camera.cs`). Trous D5 (`PALIERS_TROUS`) cuits à ×8, lus dès ×16.
+  Les paliers ×16 / ×32 cités plus bas sont historiques.
+- **Rangement** : `assets/splats/<famille>/` selon le PRÉFIXE du fichier (`lib/rangement.js`,
+  miroir C# `visuals/SplatRangement.cs`) : `plantes/feuilles` (feuille_), `plantes/organes`
+  (touffe, fleuron, tete, fruit, gousse, chaton, epi, panicule, bouton, bouquet, rameau,
+  limbes), `ecorces`, `tapis`, `sol`, `meteo`, `lisiere`, `maison`, `structures` (struct_),
+  `faune`, `carpo`, `icones`. Les chemins `assets/splats/<nom>` de ce README s'entendent dans
+  le sous-dossier de la famille ; les manifestes ne citent que des noms de fichiers.
+  `--sortie` ailleurs qu'un dossier `splats` (POC `splats_x64`) reste à plat.
+- `purger_densite.js [--essai]` : retire des manifestes les entrées ×16 / ×32 et `git rm` leurs
+  PNG (fait au ②, équivalent à une recuisson plafonnée, cuisson déterministe).
+
 ## Usage
 
 ```sh

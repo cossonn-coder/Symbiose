@@ -30,6 +30,7 @@ const { dictionnaires } = require('./portraits/table_cs');
 const { PX_PAR_CM_X } = require('./lib/iso');
 
 const RACINE = path.resolve(__dirname, '..', '..');
+const rangement = require('./lib/rangement');
 const SOLEIL = [-0.6, -0.8];
 const MARGE = 6, CIBLE_PX = 40, AGRANDI_MAX = 12;
 
@@ -55,7 +56,7 @@ function rectIcone(espece, z) {
   const macro = dictionnaires(lire('MacroLife'), t).Especes, but = dictionnaires(lire('ForagerLayer'), t).Guilds;
   const lignes = [...Object.entries(macro).map(([e, v]) => [e, v.LongCm * PX_PAR_CM_X]),
     ...Object.entries(but).map(([e, v]) => [e, 2 * v.RadiusPx])];
-  const PALIERS = [2, 4, 8, 16], M = 16, ECART = 14;
+  const PALIERS = [2, 4, 8], M = 16, ECART = 14;
   let y = M;
   for (const [e, l1] of lignes) {
     const haut = Math.min(90, Math.max(6, l1 * 16 * 0.5));
@@ -122,11 +123,11 @@ function lirePlanche(f) {
 function principal() {
   const o = options(process.argv.slice(2));
   const dir = path.resolve(RACINE, o.planches);
-  const man = JSON.parse(fs.readFileSync(path.join(dir, o.recette + '.json'), 'utf8'));
+  const man = JSON.parse(fs.readFileSync(rangement.chemin(dir, o.recette + '.json'), 'utf8'));
   const espece = o.recette.replace(/^faune_/, '');
   const couleurs = require(`./recettes/${o.recette}.js`).couleurs;
   const ramps = couleurs.map(rampe);
-  const planches = Object.fromEntries(Object.entries(man.planches).map(([k, f]) => [k, lirePlanche(path.join(dir, f))]));
+  const planches = Object.fromEntries(Object.entries(man.planches).map(([k, f]) => [k, lirePlanche(rangement.chemin(dir, f))]));
   const cap = o.capture && png.read(path.resolve(RACINE, o.capture));
   const fond = cap ? [...cap.rgb.subarray(0, 3)] : [0x95, 0x7a, 0x65];
   const poses = Object.keys(man.poses);

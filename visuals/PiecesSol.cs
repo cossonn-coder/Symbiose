@@ -224,7 +224,7 @@ namespace Symbiose
 					Couches = m.Couches, Presente = gardees.Count > 0, Poses = m.Poses, Teintes = m.Teintes };
 				foreach (var e in gardees)
 				{
-					string fichier = $"{SplatPlanches.Dossier}{r}_{e.Planche}.png";
+					string fichier = SplatRangement.Chemin($"{r}_{e.Planche}.png");
 					if (!images.TryGetValue(fichier, out var img))
 					{
 						var lue = SplatPlanches.LireImage(fichier);
@@ -271,7 +271,7 @@ namespace Symbiose
 		private static Manifeste ManifesteDe(string recette)
 		{
 			if (_manifestes.TryGetValue(recette, out var m)) return m;
-			string chemin = SplatPlanches.Dossier + recette + ".json";
+			string chemin = SplatRangement.Chemin(recette + ".json");
 			if (!FileAccess.FileExists(chemin))
 			{
 				GD.PushWarning($"[PiecesSol] manifeste absent : {chemin} (ancien dessin).");

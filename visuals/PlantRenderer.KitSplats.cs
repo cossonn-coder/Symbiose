@@ -172,10 +172,10 @@ namespace Symbiose
 		// l'étoile du kit généré (sa 2ᵉ palette). Pièce vide (couche effacée) = 1 px vide.
 		private static Dictionary<(int, int), PieceKit> LirePiecesKit(string recette)
 		{
-			string chemin = SplatPlanches.Dossier + recette + ".json";
+			string chemin = SplatRangement.Chemin(recette + ".json");
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[Kit] manifeste absent : {chemin}"); return null; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
-			var img = SplatPlanches.LireImage($"{SplatPlanches.Dossier}{recette}_kit.png");
+			var img = SplatPlanches.LireImage(SplatRangement.Chemin($"{recette}_kit.png"));
 			if (img == null) return null;
 			int w = img.GetWidth();
 			byte[] src = img.GetData();

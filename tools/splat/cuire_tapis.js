@@ -35,11 +35,12 @@ const png = require('./vendor/ink/cli/png.js');
 const codes = require('./lib/codes');
 const tore = require('./lib/tore');
 const flanc = require('./lib/flanc');
-const { surEchantillon, PX_PAR_CM_X } = require('./lib/iso');
+const { surEchantillon, PX_PAR_CM_X, plafonner } = require('./lib/iso');
+const rangement = require('./lib/rangement');
 const { PALETTE, rampeCouche, GRAINE, AMBIANT, CIEL } = require('./cuire');
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [0.5, 1, 2, 4, 8, 16, 32];
+const PALIERS = [0.5, 1, 2, 4, 8];             // D145 ② : plafond de densité ×8 (lib/iso.js)
 const CM = 0.1;                                   // 1 unité ink = 10 cm
 const PAS_PX = 2.5, PAS_MAX_CM = 0.8;
 const BANDE_CM = 10;                              // bande de bord commune ≥ emprise + occlusion (aoR × 3 = 4,2 cm)
@@ -61,6 +62,7 @@ const options = argv => {
     else throw new Error('option inconnue --' + k);
   }
   if (!o.recette) throw new Error('usage : node tools/splat/cuire_tapis.js <recette> [options]');
+  o.paliers = plafonner(o.paliers);   // D145 ② : rien au-delà de ×8
   return o;
 };
 
@@ -150,7 +152,8 @@ function cuireTache(L, rec, t, cache) {
 function ecrirePalier(rec, z, cs, dossier) {
   const { w, h } = cs[0], W = w * cs.length, rgba = new Uint8Array(W * h * 4);
   cs.forEach((c, v) => { for (let y = 0; y < h; y++) rgba.set(c.rgba.subarray(y * w * 4, (y + 1) * w * 4), (y * W + v * w) * 4); });
-  const f = path.join(dossier, `${rec.nom}_${nomZ(z)}.png`);
+  const f = rangement.chemin(dossier, `${rec.nom}_${nomZ(z)}.png`);   // D144 : sous-dossier de la famille
+  fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, png.encode(W, h, rgba, 4));
   if (!fs.existsSync(f + '.import')) fs.writeFileSync(f + '.import', '[remap]\n\nimporter="keep"\n');
   const hist = [0, 1, 2, 3, 4].map(k => cs.reduce((s, c) => s + c.hist[k], 0)), n = hist.reduce((a, b) => a + b, 0);
@@ -193,8 +196,8 @@ function principal() {
   const L = ink.load(), t0 = process.hrtime.bigint(), cellules = [];
   for (const t of T) if (!o.seulement || o.seulement === t.nom) cellules.push(...cuireTache(L, rec, t, o.cache));
   if (!o.seulement) {
-    const dossier = path.resolve(RACINE, o.sortie), fm = path.join(dossier, 'tapis.json');
-    fs.mkdirSync(dossier, { recursive: true });
+    const dossier = path.resolve(RACINE, o.sortie), fm = rangement.chemin(dossier, 'tapis.json');
+    fs.mkdirSync(path.dirname(fm), { recursive: true });
     const man = fs.existsSync(fm) ? JSON.parse(fs.readFileSync(fm, 'utf8')) : { format: '', geometries: {} };
     man.format = 'R = niveau kit ; G = 128 | ton << 4 | orientation (ton = hauteur) ; A = posé. Variantes côte à côte ; ' +
       'origine_px = point monde (0, 0) du tore dans la cellule ; période en cm monde ; ' +

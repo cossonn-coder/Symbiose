@@ -19,12 +19,18 @@ const path = require('path');
 const png = require('./vendor/ink/cli/png.js');
 const controle = require('./lib/controle');
 
+const rangement = require('./lib/rangement');
+
 const DOSSIER = path.resolve(__dirname, '..', '..', 'assets', 'splats');
+// D144 : manifestes rangés par famille → lus dans les sous-dossiers `sous` (plantes/feuilles…).
+const manifestesDe = (sous, garde = () => true) => sous.flatMap(s => fs.readdirSync(path.join(DOSSIER, s))
+  .filter(f => f.endsWith('.json') && garde(f)).map(f => path.join(DOSSIER, s, f))).sort((a, b) => path.basename(a).localeCompare(path.basename(b)))
+  .map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
 
 // Une pièce du manifeste → { w, h, rgba } lue dans sa planche (cache par fichier).
 const cache = new Map();
 function piece(m, e) {
-  const f = path.join(DOSSIER, m.planches[e.planche]);
+  const f = rangement.chemin(DOSSIER, m.planches[e.planche]);
   if (!cache.has(f)) {
     const r = png.raster(f);
     const rgba = new Uint8Array(r.w * r.h * 4);
@@ -39,8 +45,7 @@ function piece(m, e) {
 function principal() {
   const sortie = process.argv[2];
   if (!sortie) throw new Error('usage : node tools/splat/controle_feuilles.js <sortie.png>');
-  const manifestes = fs.readdirSync(DOSSIER).filter(f => f.endsWith('.json')).sort()
-    .map(f => JSON.parse(fs.readFileSync(path.join(DOSSIER, f), 'utf8')));
+  const manifestes = manifestesDe(['plantes/feuilles', 'plantes/organes']);
   const lignes = [], zooms = [];
   const saine = e => !e.trou && e.inclinaison_deg === 0 && e.variante === 0;
   for (const m of manifestes.filter(m => m.recette.startsWith('feuille_'))) {
@@ -48,8 +53,8 @@ function principal() {
     lignes.push(pick(e => saine(e) && e.palier === 1 && e.lacet_deg === 0)
       .concat(pick(e => saine(e) && e.palier === 8)));
     zooms.push(8);
-    lignes.push(pick(e => e.palier === 16 && e.lacet_deg === 0 && e.inclinaison_deg === 0 && e.variante === 0));
-    zooms.push(16);
+    lignes.push(pick(e => e.palier === 8 && e.lacet_deg === 0 && e.inclinaison_deg === 0 && e.variante === 0));   // saine + trous D5 (D145 ② : ×8)
+    zooms.push(8);
   }
   for (const m of manifestes.filter(m => m.recette.startsWith('touffe_'))) {
     lignes.push(m.pieces.filter(e => e.rect[2] > 0).map(e => piece(m, e)));
@@ -63,4 +68,4 @@ function principal() {
 
 // Lancé → la planche ; requis (controle_organes.js, ③) → le lecteur de pièces.
 if (require.main === module) principal();
-module.exports = { piece, DOSSIER };
+module.exports = { piece, DOSSIER, manifestesDe };
