@@ -35,6 +35,17 @@ pas dans la copie.
 - `purger_densite.js [--essai]` : retire des manifestes les entrées ×16 / ×32 et `git rm` leurs
   PNG (fait au ②, équivalent à une recuisson plafonnée, cuisson déterministe).
 
+## Stylisation à la cuisson (PASSE PIXEL-ART ③, D145 §3.2)
+
+`lib/style.js`, appelée par `cuire.js` (toute pièce sauf sur-couches de détail) et `lib/mur.js`
+(matériaux de la maison) : **filtre majoritaire 3×3** (un pixel dont ton ou orientation n'est partagé
+que par ≤ 1 voisin de sa couche prend la valeur majoritaire ; silhouette intacte) ; **ton par élément**
+(`elements` d'une recette : `true` = un élément par couche, ou fonction ; `element(s, v)` d'un relief
+de mur : ton médian de la pierre, creux francs gardés) ; **rampe par matériau** (`RAMPES`, jamais
+l'éclat 4 cuit) ; **contour** (`contour: true` : liseré 4-connexe ton 0 plat porté par la couche 0,
+objets seulement — maison, structures, faune, carpophores ; `--contour 0` le coupe à la cuisson).
+`cuire_tapis.js` et `cuire_ecorces.js` ne passent pas par là (sol : tronçon ④).
+
 ## Usage
 
 ```sh
@@ -80,6 +91,7 @@ collée sous le contrôle). Deux cuissons donnent des fichiers identiques à l'o
 | `mesurer_vues.js` | mesure des sauts de silhouette selon le nombre de vues |
 | `lib/iso.js` | caméra de cuisson calée sur `WorldView.Projection.cs` (0,39 px/cm × palier) |
 | `lib/codes.js` | passes ink-studio → codes de palette indexée (ton + orientation) |
+| `lib/style.js` | PASSE PIXEL-ART ③ : filtre majoritaire, ton par élément, rampes par matériau, contour (objets) |
 | `lib/planche.js` | rangement en planches (une par palier) + manifeste JSON |
 | `lib/classes.js` | RELIQUATS ② : classes de taille par recette (k, taille nominale dans la mesure de la vue, correction √2 des organes ronds) |
 | `inventaire_tailles.js` | RELIQUATS ② : tailles réelles demandées par la vue (fiches lues par `portraits/table_cs.js`) → k proposés |

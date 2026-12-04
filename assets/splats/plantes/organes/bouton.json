@@ -17,6 +17,14 @@
   "petales",
   "sepales"
  ],
+ "classes": [
+  {
+   "echelle": 1,
+   "taille_cm": 0.85
+  }
+ ],
+ "taille_nominale_cm": 0.6,
+ "rond": true,
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "planches": {
   "x0_5": "bouton_x0_5.png",
@@ -28,6 +36,8 @@
  "pieces": [
   {
    "palier": 0.5,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -46,6 +56,8 @@
   },
   {
    "palier": 0.5,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -64,6 +76,8 @@
   },
   {
    "palier": 0.5,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -82,6 +96,8 @@
   },
   {
    "palier": 0.5,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -100,6 +116,8 @@
   },
   {
    "palier": 0.5,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -118,6 +136,8 @@
   },
   {
    "palier": 0.5,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -136,6 +156,8 @@
   },
   {
    "palier": 1,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -154,6 +176,8 @@
   },
   {
    "palier": 1,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -172,6 +196,8 @@
   },
   {
    "palier": 1,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -190,6 +216,8 @@
   },
   {
    "palier": 1,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -208,6 +236,8 @@
   },
   {
    "palier": 1,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -226,6 +256,8 @@
   },
   {
    "palier": 1,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -244,6 +276,8 @@
   },
   {
    "palier": 2,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -262,6 +296,8 @@
   },
   {
    "palier": 2,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -280,6 +316,8 @@
   },
   {
    "palier": 2,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -298,6 +336,8 @@
   },
   {
    "palier": 2,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -316,6 +356,8 @@
   },
   {
    "palier": 2,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -334,6 +376,8 @@
   },
   {
    "palier": 2,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -352,6 +396,8 @@
   },
   {
    "palier": 4,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -370,6 +416,8 @@
   },
   {
    "palier": 4,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -388,6 +436,8 @@
   },
   {
    "palier": 4,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -406,6 +456,8 @@
   },
   {
    "palier": 4,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -424,6 +476,8 @@
   },
   {
    "palier": 4,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -442,6 +496,8 @@
   },
   {
    "palier": 4,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -460,6 +516,8 @@
   },
   {
    "palier": 8,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -478,6 +536,8 @@
   },
   {
    "palier": 8,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
@@ -496,6 +556,8 @@
   },
   {
    "palier": 8,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -514,6 +576,8 @@
   },
   {
    "palier": 8,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
@@ -532,6 +596,8 @@
   },
   {
    "palier": 8,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
@@ -550,6 +616,8 @@
   },
   {
    "palier": 8,
+   "echelle": 1,
+   "taille_cm": 0.85,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,

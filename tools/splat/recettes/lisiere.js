@@ -170,6 +170,7 @@ const FORMES = {
 module.exports = forme => recette({
   nom: 'lisiere_' + forme, rayonCm: { roseau: 140, galet: 10, bloc: 25, fleur: 2.5, herbe: 20, sous_bois: 35 }[forme] || 60, lacets: 1, inclinaisons: [0],
   couches: { fleur: ['petales', 'coeur'], roseau: ['tiges', 'massette'], conifere: ['aiguilles', 'stomates'] }[forme],
+  elements: forme === 'galet' || forme === 'bloc',   // PASSE PIXEL-ART ③ : une pierre = un ton
   boites: BOITES[forme], empriseCm: { fleur: 3, galet: 13, bloc: 30 }[forme] || 60,
   vue: ['DecorLayer Piece.' + forme],
   sculpter(ctx, h) { FORMES[forme](ctx, h); return []; }

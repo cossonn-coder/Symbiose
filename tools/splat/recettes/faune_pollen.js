@@ -8,6 +8,7 @@
 
 module.exports = require('./faune')('pollen', {
   poses: ['repos'],
+  contour: false,   // PASSE PIXEL-ART ③ : un grain n'a pas de silhouette à détacher
   couches: ['grain'],
   teintes: { grain: [0, -1] },
   rayon: 1.15,

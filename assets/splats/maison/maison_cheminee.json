@@ -48,12 +48,12 @@
    "rect": [
     0,
     0,
-    29,
-    42
+    33,
+    49
    ],
    "attache": [
-    14,
-    31
+    16,
+    37
    ]
   },
   {
@@ -64,10 +64,28 @@
    "couche": "chaux",
    "planche": "x0_5",
    "rect": [
-    30,
+    34,
+    0,
+    31,
+    14
+   ],
+   "attache": [
+    15,
+    37
+   ]
+  },
+  {
+   "palier": 0.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "brique",
+   "planche": "x0_5",
+   "rect": [
+    66,
     0,
     33,
-    14
+    49
    ],
    "attache": [
     16,
@@ -79,70 +97,52 @@
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
-   "couche": "brique",
+   "couche": "chaux",
    "planche": "x0_5",
+   "rect": [
+    100,
+    0,
+    31,
+    14
+   ],
+   "attache": [
+    15,
+    37
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "brique",
+   "planche": "x1",
+   "rect": [
+    0,
+    0,
+    63,
+    94
+   ],
+   "attache": [
+    31,
+    71
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "chaux",
+   "planche": "x1",
    "rect": [
     64,
     0,
-    29,
-    42
+    61,
+    24
    ],
    "attache": [
-    14,
-    31
-   ]
-  },
-  {
-   "palier": 0.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "chaux",
-   "planche": "x0_5",
-   "rect": [
-    94,
-    0,
-    33,
-    14
-   ],
-   "attache": [
-    16,
-    37
-   ]
-  },
-  {
-   "palier": 1,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "brique",
-   "planche": "x1",
-   "rect": [
-    0,
-    0,
-    59,
-    85
-   ],
-   "attache": [
-    29,
-    63
-   ]
-  },
-  {
-   "palier": 1,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "chaux",
-   "planche": "x1",
-   "rect": [
-    60,
-    0,
-    67,
-    25
-   ],
-   "attache": [
-    33,
+    30,
     71
    ]
   },
@@ -154,14 +154,14 @@
    "couche": "brique",
    "planche": "x1",
    "rect": [
-    128,
+    126,
     0,
-    59,
-    85
+    63,
+    94
    ],
    "attache": [
-    29,
-    63
+    31,
+    71
    ]
   },
   {
@@ -172,13 +172,13 @@
    "couche": "chaux",
    "planche": "x1",
    "rect": [
-    188,
+    190,
     0,
-    67,
-    25
+    61,
+    24
    ],
    "attache": [
-    33,
+    30,
     71
    ]
   },
@@ -192,12 +192,12 @@
    "rect": [
     0,
     0,
-    117,
-    169
+    125,
+    184
    ],
    "attache": [
-    58,
-    126
+    62,
+    140
    ]
   },
   {
@@ -208,13 +208,13 @@
    "couche": "chaux",
    "planche": "x2",
    "rect": [
-    118,
+    126,
     0,
-    133,
-    48
+    123,
+    46
    ],
    "attache": [
-    66,
+    61,
     140
    ]
   },
@@ -226,14 +226,14 @@
    "couche": "brique",
    "planche": "x2",
    "rect": [
-    252,
+    250,
     0,
-    117,
-    169
+    125,
+    184
    ],
    "attache": [
-    58,
-    126
+    62,
+    140
    ]
   },
   {
@@ -244,13 +244,13 @@
    "couche": "chaux",
    "planche": "x2",
    "rect": [
-    370,
+    376,
     0,
-    133,
-    48
+    123,
+    46
    ],
    "attache": [
-    66,
+    61,
     140
    ]
   },
@@ -264,12 +264,12 @@
    "rect": [
     0,
     0,
-    235,
-    349
+    247,
+    365
    ],
    "attache": [
-    117,
-    263
+    123,
+    278
    ]
   },
   {
@@ -280,13 +280,13 @@
    "couche": "chaux",
    "planche": "x4",
    "rect": [
-    236,
+    248,
     0,
-    265,
-    94
+    245,
+    89
    ],
    "attache": [
-    132,
+    122,
     278
    ]
   },
@@ -298,14 +298,14 @@
    "couche": "brique",
    "planche": "x4",
    "rect": [
-    502,
+    494,
     0,
-    235,
-    349
+    247,
+    365
    ],
    "attache": [
-    117,
-    263
+    123,
+    278
    ]
   },
   {
@@ -316,13 +316,13 @@
    "couche": "chaux",
    "planche": "x4",
    "rect": [
-    738,
+    742,
     0,
-    265,
-    94
+    245,
+    89
    ],
    "attache": [
-    132,
+    122,
     278
    ]
   },
@@ -336,12 +336,12 @@
    "rect": [
     0,
     0,
-    469,
-    697
+    493,
+    726
    ],
    "attache": [
-    234,
-    526
+    246,
+    554
    ]
   },
   {
@@ -352,13 +352,13 @@
    "couche": "chaux",
    "planche": "x8",
    "rect": [
-    470,
+    494,
     0,
-    529,
-    186
+    491,
+    177
    ],
    "attache": [
-    264,
+    245,
     554
    ]
   },
@@ -370,14 +370,14 @@
    "couche": "brique",
    "planche": "x8",
    "rect": [
-    1000,
+    986,
     0,
-    469,
-    697
+    493,
+    726
    ],
    "attache": [
-    234,
-    526
+    246,
+    554
    ]
   },
   {
@@ -388,13 +388,13 @@
    "couche": "chaux",
    "planche": "x8",
    "rect": [
-    1470,
+    1480,
     0,
-    529,
-    186
+    491,
+    177
    ],
    "attache": [
-    264,
+    245,
     554
    ]
   }

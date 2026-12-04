@@ -36,7 +36,9 @@ function reliefs(K, g) {
     return Math.min(s + 1.5, p.len - s, vv - p.v0, p.v1 - vv) - JOINT + bord;
   };
   const pierre = (s, v) => {
-    const p = de(v), grain = 0.18 * (bruit(K, 22, s, v, 55, P) - 0.5) + 0.1 * (bruit(K, 23, s, v, 130, P) - 0.5);
+    // PASSE PIXEL-ART ③ : grain adouci (0,18 → 0,06 cm, octave fine 130/m retirée), comme les moellons —
+    // sa normale bruitée mouchetait la pierre une fois le ton constant (vu à ×8, planche avant/après).
+    const p = de(v), grain = 0.06 * (bruit(K, 22, s, v, 55, P) - 0.5);
     return -0.6 + (p.bombe + 0.6) * lisse(e(s, v) / 2.2) + grain;
   };
   // Lit de chaux entre deux pierres : sous la plus courte des deux.
@@ -47,7 +49,8 @@ function reliefs(K, g) {
   return [
     // Échantillons de pierre là où elle affleure au-dessus du lit (sinon ils tomberaient en chaux) ;
     // le lit n'existe qu'entre deux pierres (ailleurs très bas : il ne possède aucun point).
-    { couche: 0, h: pierre, dans: (s, v) => s >= -0.5 && s < LARGEUR && e(s, v) > 0.1 },
+    // PASSE PIXEL-ART ③ : une pierre d'angle = un ÉLÉMENT (ton médian constant, lib/style.js).
+    { couche: 0, h: pierre, dans: (s, v) => s >= -0.5 && s < LARGEUR && e(s, v) > 0.1, element: (s, v) => Math.min(N - 1, Math.floor(mod(v) / (P / N))) },
     { couche: 1, h: (s, v) => (lit(s, v) ? -0.25 + 0.2 * (bruit(K, 24, s, v, 40, P) - 0.5) : -3), dans: lit }
   ];
 }

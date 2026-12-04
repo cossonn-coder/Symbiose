@@ -108,6 +108,7 @@ module.exports = (espece, spec) => {
   const paliers = spec.paliers || PALIERS.filter(z => longCm * PX_PAR_CM_X * z >= SEUIL_PX);
   return recette({
     nom: 'faune_' + espece,
+    contour: spec.contour !== false,   // PASSE PIXEL-ART ③ : liseré P5 (lib/style.js)
     rayonCm: (spec.rayon * longCm) / 2,
     variantes: spec.poses.length, lacets: 8, inclinaisons: [0], paliers,
     couches: spec.couches,

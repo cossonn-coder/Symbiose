@@ -45,6 +45,9 @@
 //   extraites (un pixel leur appartient dès que leur splat est propriétaire d'un tiers de
 //   ses échantillons), sans trous, aux paliers de la table → `<recette>_details.json`.
 //   La pièce de base n'est pas recuite.
+// PASSE PIXEL-ART ③ (lib/style.js) : filtre majoritaire 3×3 sur toute pièce (pas les détails) ;
+//   `elements` (recette) → ton par élément ; `contour: true` (recette) → liseré P5, que
+//   `--contour 0` coupe (jeu « sans » de la planche avant/après).
 // LISIÈRE ③ (L2) : `--echelles 2,4,8` (recette à `boites` seulement) → les cases sont cuites
 //   k fois plus grandes, une planche par palier ×(4k) (`x8`, `x16`, `x32`), sous le nom
 //   `<recette>_hauts` : l'atlas du décor des paliers ×8-×32 (DecorLayer.Hauts.cs). Le kit ×4
@@ -66,6 +69,7 @@ const planche = require('./lib/planche');
 const controle = require('./lib/controle');
 const { CLASSES, classesDe, suffixe } = require('./lib/classes');
 const details = require('./lib/details');
+const style = require('./lib/style');
 
 const RACINE = path.resolve(__dirname, '..', '..');
 const GRAINE = 7;
@@ -80,7 +84,7 @@ const INCLINAISONS = [-30, 0, 30];              // V retenu au ① (8 lacets × 
 
 function options(argv) {
   const o = { recette: argv[0], sortie: 'assets/splats', controle: null, actuel: null, lacets: null,
-    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false };
+    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false, contour: '1' };
   for (let i = 1; i < argv.length; i += 2) {
     const k = argv[i].replace(/^--/, ''), v = argv[i + 1];
     if (k === 'details') { o.details = true; i--; }
@@ -168,6 +172,7 @@ function cuireRecette(recette, o) {
     const debut = pieces.length;
     let t = process.hrtime.bigint();
     const monde = cuireMonde(L, recette, variante, inclinaison, trou, o.details);
+    const tonSplat = tonsElements(recette, monde, tons);
     temps.monde.push(Number(process.hrtime.bigint() - t) / 1e6);
     for (const q of zooms)
       for (let k = 0; k < o.lacets; k++) {
@@ -176,8 +181,9 @@ function cuireRecette(recette, o) {
         const couches = o.details ? coucheDetails(recette) : recette.couches || [null];
         const prendre = z => {
           const photo = iso.photographier(ink, monde, recette.rayonCm, z, (lacetDeg * Math.PI) / 180);
-          return couches.map((n, c) => (o.details ? (c < o.base ? codes.piece(photo, monde, tons, c)
-            : codes.piece(photo, monde, tons, c, PART_DETAIL)) : codes.piece(photo, monde, tons, c)));
+          if (o.details) return couches.map((n, c) => (c < o.base ? codes.piece(photo, monde, tons, c)
+            : codes.piece(photo, monde, tons, c, PART_DETAIL)));
+          return styliser(photo, monde, tons, couches.length, tonSplat, recette.contour && o.contour !== '0' && q.z >= style.PALIER_CONTOUR);
         };
         const ps = q.boite ? ajuster(prendre, q.z, q.boite) : prendre(q.z * q.k);
         const dt = Number(process.hrtime.bigint() - t) / 1e6;
@@ -193,6 +199,24 @@ function cuireRecette(recette, o) {
     }
   }
   return { pieces, temps };
+}
+
+// PASSE PIXEL-ART ③ (lib/style.js) : `elements` de la recette → ton constant par élément
+// (true = un élément par couche ; une fonction (position ink, couche) → clé sinon).
+function tonsElements(recette, monde, tons) {
+  if (!recette.elements) return null;
+  const v = i => tons.get(monde.data[i * 16 + 7]), d = monde.data;
+  const cle = recette.elements === true ? i => v(i) >> 3 : i => recette.elements([d[i * 16], d[i * 16 + 1], d[i * 16 + 2]], v(i) >> 3);
+  return style.tonsParElement(monde.count, i => v(i) & 7, cle);
+}
+
+// Une vue → ses pièces par couche : grilles plein cadre, filtre majoritaire par couche, contour
+// (P5, essai) sur l'union des couches porté par la couche 0, puis recadrage.
+function styliser(photo, monde, tons, nCouches, tonSplat, avecContour) {
+  const gs = Array.from({ length: nCouches }, (_, c) => codes.grille(photo, monde, tons, c, 0, tonSplat));
+  for (const g of gs) style.majoritaire(g.codes, photo.cote, photo.cote);
+  if (avecContour) style.contour(gs.map(g => g.codes), photo.cote, photo.cote);
+  return gs.map(g => codes.decouper(g, photo));
 }
 
 // LISIÈRE ① : `boites: [[w, h], …]` (kit du décor, DecorLayer.Kit.cs `Tailles`) → la pièce doit

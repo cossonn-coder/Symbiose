@@ -207,6 +207,7 @@ module.exports = (espece, spec) => {
   CLASSES['carpo_' + espece] = { nominalCm: +R.toFixed(3), rond: true, k: K_CLASSES };
   return recette({
     nom: 'carpo_' + espece,
+    contour: true,   // PASSE PIXEL-ART ③ : liseré P5 (lib/style.js)
     rayonCm: spec.rayon * R,
     variantes: STADES.length, lacets: spec.lacets || 1, inclinaisons: [0], paliers: PALIERS,
     couches: spec.couches,

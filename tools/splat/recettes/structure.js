@@ -112,7 +112,7 @@ function cylindre(ctx, c, u, L, r, k, bouts = null) {
   return ax;
 }
 
-// Recette d'une structure. spec = { emprise_cm (largeur au sol, pour les paliers ≥ 3 px), rayonCm
+// Recette d'une structure. spec = { [elements, contour] (③ passe pixel-art), emprise_cm (largeur au sol, pour les paliers ≥ 3 px), rayonCm
 // (cadrage), couches?, poses? (états), lacets?, dims (cm, au manifeste), sculpter(ctx, h, etat) }.
 function recette(objet, spec) {
   const poses = spec.poses || ['unique'];
@@ -124,6 +124,9 @@ function recette(objet, spec) {
     ...(spec.couches ? { couches: spec.couches } : {}),
     ...(spec.poses ? { poses: Object.fromEntries(poses.map((p, i) => [p, i])) } : {}),
     vue: [spec.vue || 'Structure.' + objet], notes: { dims_cm: spec.dims, ...(spec.notes || {}) },
+    // PASSE PIXEL-ART ③ (lib/style.js) : objet = ton par élément (une couche = un élément) +
+    // contour P5 ; `elements: false` / `contour: false` pour les réseaux (racines, voile).
+    elements: spec.elements !== false, contour: spec.contour !== false,
     sculpter(ctx, h) { spec.sculpter(ctx, h, poses[ctx.variante]); return []; }
   });
 }

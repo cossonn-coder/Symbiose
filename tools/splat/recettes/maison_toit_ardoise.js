@@ -41,6 +41,10 @@ function reliefs(K, g) {
     const j = Math.floor(r / PR), A = ardoise(j, s, r), B = ardoise(j - 1, s, r);
     return B + (A - B) * lisse((r - j * PR) / 0.4 + 0.5) + 0.05 * (bruit(K, 41, s, r, 90, P) - 0.5);
   };
+  // PASSE PIXEL-ART ③ : PAS de ton par élément ici (essai refusé sur planche) — une ardoise se lit
+  // par le DÉGRADÉ de son rang (sombre sous le rang du dessus, clair au pureau) ; l'aplat par
+  // ardoise donnait un damier aléatoire sans rangs (planche avant/après maison ×2/×4). Rampe
+  // bornée (lib/style.js RAMPES.ardoise) et filtre majoritaire seulement.
   return [{ couche: 0, h, dans: () => true }];
 }
 

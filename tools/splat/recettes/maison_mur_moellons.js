@@ -65,7 +65,7 @@ function pierre(K, rangs, s, v) {
   const h = q => K.hash(g, j * 31 + Math.round(a * 10), q), jw = 0.8 + 0.6 * h(1);
   const bord = 1.2 * (bruit(K, 7, s, v, 24, P) - 0.5) + 0.6 * (bruit(K, 8, s, v, 60, P) - 0.5);
   const e = Math.min(sa - a, b - sa, vv - r.y0, r.y1 - vv) - jw + bord;
-  return { e, bombe: 1.1 + 1.3 * h(2), roux: h(3) < ROUX, pente: [1.2 * (h(4) - 0.5), 1.2 * (h(5) - 0.5)], d: [sa - (a + b) / 2, vv - (r.y0 + r.y1) / 2] };
+  return { id: j * 100 + i, e, bombe: 1.1 + 1.3 * h(2), roux: h(3) < ROUX, pente: [1.2 * (h(4) - 0.5), 1.2 * (h(5) - 0.5)], d: [sa - (a + b) / 2, vv - (r.y0 + r.y1) / 2] };
 }
 
 function reliefs(K, g, gv) {
@@ -73,15 +73,18 @@ function reliefs(K, g, gv) {
   const haut = (s, v, roux) => {
     const p = pierre(K, rangs, s, v);
     if (p.roux !== roux) return -2;
-    const grain = 0.35 * (bruit(K, 11, s, v, 45, P) - 0.5) + 0.2 * (bruit(K, 12, s, v, 110, P) - 0.5);
+    // PASSE PIXEL-ART ③ : grain adouci (0,35 → 0,12 cm, octave fine 110/m retirée) — sa normale bruitée
+    // faisait le moucheté (orientation tirée au pixel) une fois le ton constant par pierre.
+    const grain = 0.12 * (bruit(K, 11, s, v, 45, P) - 0.5);
     const incl = (p.pente[0] * p.d[0] + p.pente[1] * p.d[1]) / 30;   // d = écart au centre (pierre à cheval sur le bord : s déplié)
     return -0.6 + (p.bombe + 0.6 + incl) * lisse(p.e / 3.2) + grain * lisse(p.e / 1.5);
   };
   const chaux = (s, v) => 0.35 * (bruit(K, 13, s, v, 30, P) - 0.5) + 0.15 * (bruit(K, 14, s, v, 90, P) - 0.5);
   const dansPierre = roux => (s, v) => { const p = pierre(K, rangs, s, v); return p.roux === roux && p.e > -0.6; };
   return [
-    { couche: 0, h: (s, v) => haut(s, v, false), dans: dansPierre(false) },
-    { couche: 1, h: (s, v) => haut(s, v, true), dans: dansPierre(true) },
+    // PASSE PIXEL-ART ③ : une pierre = un ÉLÉMENT (ton médian constant, lib/style.js).
+    { couche: 0, h: (s, v) => haut(s, v, false), dans: dansPierre(false), element: (s, v) => pierre(K, rangs, s, v).id },
+    { couche: 1, h: (s, v) => haut(s, v, true), dans: dansPierre(true), element: (s, v) => pierre(K, rangs, s, v).id },
     { couche: 2, h: chaux, dans: (s, v) => pierre(K, rangs, s, v).e < 0.8 }
   ];
 }

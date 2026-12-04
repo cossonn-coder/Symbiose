@@ -45,12 +45,12 @@
    "rect": [
     0,
     0,
-    25,
-    13
+    27,
+    15
    ],
    "attache": [
-    12,
-    5
+    13,
+    6
    ]
   },
   {
@@ -61,32 +61,32 @@
    "couche": "ardoise",
    "planche": "x0_5",
    "rect": [
+    28,
+    0,
+    27,
+    15
+   ],
+   "attache": [
+    13,
+    6
+   ]
+  },
+  {
+   "palier": 1,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "ardoise",
+   "planche": "x1",
+   "rect": [
+    0,
+    0,
+    53,
+    29
+   ],
+   "attache": [
     26,
-    0,
-    25,
-    13
-   ],
-   "attache": [
-    12,
-    5
-   ]
-  },
-  {
-   "palier": 1,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x1",
-   "rect": [
-    0,
-    0,
-    51,
-    27
-   ],
-   "attache": [
-    25,
-    11
+    12
    ]
   },
   {
@@ -97,32 +97,32 @@
    "couche": "ardoise",
    "planche": "x1",
    "rect": [
+    54,
+    0,
+    53,
+    29
+   ],
+   "attache": [
+    26,
+    12
+   ]
+  },
+  {
+   "palier": 2,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "ardoise",
+   "planche": "x2",
+   "rect": [
+    0,
+    0,
+    105,
+    57
+   ],
+   "attache": [
     52,
-    0,
-    51,
-    27
-   ],
-   "attache": [
-    25,
-    11
-   ]
-  },
-  {
-   "palier": 2,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x2",
-   "rect": [
-    0,
-    0,
-    103,
-    55
-   ],
-   "attache": [
-    51,
-    23
+    24
    ]
   },
   {
@@ -133,14 +133,14 @@
    "couche": "ardoise",
    "planche": "x2",
    "rect": [
-    104,
+    106,
     0,
-    103,
-    55
+    105,
+    57
    ],
    "attache": [
-    51,
-    23
+    52,
+    24
    ]
   },
   {
@@ -153,12 +153,12 @@
    "rect": [
     0,
     0,
-    209,
-    111
+    211,
+    113
    ],
    "attache": [
-    104,
-    47
+    105,
+    48
    ]
   },
   {
@@ -169,14 +169,14 @@
    "couche": "ardoise",
    "planche": "x4",
    "rect": [
-    210,
+    212,
     0,
-    209,
-    111
+    211,
+    113
    ],
    "attache": [
-    104,
-    47
+    105,
+    48
    ]
   },
   {
@@ -189,12 +189,12 @@
    "rect": [
     0,
     0,
-    415,
-    222
+    417,
+    224
    ],
    "attache": [
-    207,
-    94
+    208,
+    95
    ]
   },
   {
@@ -205,14 +205,14 @@
    "couche": "ardoise",
    "planche": "x8",
    "rect": [
-    416,
+    418,
     0,
-    415,
-    222
+    417,
+    224
    ],
    "attache": [
-    207,
-    94
+    208,
+    95
    ]
   }
  ]

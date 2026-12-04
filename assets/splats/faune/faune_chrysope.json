@@ -55,12 +55,12 @@
    "rect": [
     0,
     0,
-    7,
-    5
+    12,
+    8
    ],
    "attache": [
-    1,
-    2
+    5,
+    4
    ]
   },
   {
@@ -71,7 +71,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    8,
+    13,
     0,
     6,
     3
@@ -89,7 +89,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    15,
+    20,
     0,
     1,
     3
@@ -107,7 +107,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    17,
+    22,
     0,
     1,
     1
@@ -125,14 +125,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    19,
+    24,
     0,
-    6,
-    4
+    13,
+    6
    ],
    "attache": [
-    0,
-    2
+    6,
+    3
    ]
   },
   {
@@ -143,7 +143,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    26,
+    38,
     0,
     8,
     3
@@ -161,7 +161,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    35,
+    47,
     0,
     1,
     1
@@ -179,7 +179,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    37,
+    49,
     0,
     0,
     0
@@ -197,85 +197,13 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    38,
+    50,
     0,
-    7,
-    5
+    12,
+    7
    ],
    "attache": [
-    1,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "ailes",
-   "planche": "x8",
-   "rect": [
-    46,
-    0,
-    6,
-    4
-   ],
-   "attache": [
-    4,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8",
-   "rect": [
-    53,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    3,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "yeux",
-   "planche": "x8",
-   "rect": [
-    55,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -3,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "corps",
-   "planche": "x8",
-   "rect": [
-    57,
-    0,
     5,
-    5
-   ],
-   "attache": [
-    2,
     4
    ]
   },
@@ -283,12 +211,84 @@
    "palier": 8,
    "inclinaison_deg": 0,
    "variante": 0,
-   "lacet_deg": 135,
+   "lacet_deg": 90,
    "couche": "ailes",
    "planche": "x8",
    "rect": [
     63,
     0,
+    6,
+    4
+   ],
+   "attache": [
+    4,
+    2
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x8",
+   "rect": [
+    70,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    3,
+    0
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "yeux",
+   "planche": "x8",
+   "rect": [
+    72,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -3,
+    2
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "corps",
+   "planche": "x8",
+   "rect": [
+    74,
+    0,
+    7,
+    9
+   ],
+   "attache": [
+    3,
+    5
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "ailes",
+   "planche": "x8",
+   "rect": [
+    82,
+    0,
     3,
     5
    ],
@@ -305,7 +305,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    67,
+    86,
     0,
     1,
     3
@@ -323,7 +323,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    69,
+    88,
     0,
     0,
     0
@@ -338,89 +338,89 @@
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 180,
-   "couche": "corps",
-   "planche": "x8",
-   "rect": [
-    70,
-    0,
-    7,
-    5
-   ],
-   "attache": [
-    5,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "ailes",
-   "planche": "x8",
-   "rect": [
-    78,
-    0,
-    6,
-    4
-   ],
-   "attache": [
-    1,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8",
-   "rect": [
-    85,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -3,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "yeux",
-   "planche": "x8",
-   "rect": [
-    87,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    3,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 225,
    "couche": "corps",
    "planche": "x8",
    "rect": [
     89,
     0,
+    12,
+    7
+   ],
+   "attache": [
+    6,
+    4
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "ailes",
+   "planche": "x8",
+   "rect": [
+    102,
+    0,
     6,
     4
    ],
    "attache": [
-    5,
+    1,
     2
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x8",
+   "rect": [
+    109,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -3,
+    0
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "yeux",
+   "planche": "x8",
+   "rect": [
+    111,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    3,
+    2
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "corps",
+   "planche": "x8",
+   "rect": [
+    113,
+    0,
+    13,
+    6
+   ],
+   "attache": [
+    6,
+    3
    ]
   },
   {
@@ -431,7 +431,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    96,
+    127,
     0,
     8,
     3
@@ -449,7 +449,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    105,
+    136,
     0,
     1,
     1
@@ -467,7 +467,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    107,
+    138,
     0,
     0,
     0
@@ -485,14 +485,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    108,
+    139,
     0,
-    7,
-    5
+    12,
+    8
    ],
    "attache": [
-    5,
-    2
+    6,
+    4
    ]
   },
   {
@@ -503,7 +503,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    116,
+    152,
     0,
     6,
     3
@@ -521,7 +521,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    123,
+    159,
     0,
     1,
     3
@@ -536,150 +536,6 @@
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 270,
-   "couche": "yeux",
-   "planche": "x8",
-   "rect": [
-    125,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    1,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "corps",
-   "planche": "x8",
-   "rect": [
-    127,
-    0,
-    5,
-    3
-   ],
-   "attache": [
-    2,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "ailes",
-   "planche": "x8",
-   "rect": [
-    133,
-    0,
-    3,
-    3
-   ],
-   "attache": [
-    1,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8",
-   "rect": [
-    137,
-    0,
-    1,
-    2
-   ],
-   "attache": [
-    0,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "yeux",
-   "planche": "x8",
-   "rect": [
-    139,
-    0,
-    3,
-    1
-   ],
-   "attache": [
-    1,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "corps",
-   "planche": "x8",
-   "rect": [
-    143,
-    0,
-    8,
-    4
-   ],
-   "attache": [
-    2,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "ailes",
-   "planche": "x8",
-   "rect": [
-    152,
-    0,
-    7,
-    7
-   ],
-   "attache": [
-    4,
-    6
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8",
-   "rect": [
-    160,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    8,
-    8
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
    "couche": "yeux",
    "planche": "x8",
    "rect": [
@@ -689,6 +545,150 @@
     1
    ],
    "attache": [
+    1,
+    0
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "corps",
+   "planche": "x8",
+   "rect": [
+    163,
+    0,
+    7,
+    8
+   ],
+   "attache": [
+    3,
+    4
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "ailes",
+   "planche": "x8",
+   "rect": [
+    171,
+    0,
+    3,
+    3
+   ],
+   "attache": [
+    1,
+    3
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x8",
+   "rect": [
+    175,
+    0,
+    1,
+    2
+   ],
+   "attache": [
+    0,
+    3
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "yeux",
+   "planche": "x8",
+   "rect": [
+    177,
+    0,
+    3,
+    1
+   ],
+   "attache": [
+    1,
+    0
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "corps",
+   "planche": "x8",
+   "rect": [
+    181,
+    0,
+    12,
+    11
+   ],
+   "attache": [
+    5,
+    7
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "ailes",
+   "planche": "x8",
+   "rect": [
+    194,
+    0,
+    7,
+    7
+   ],
+   "attache": [
+    4,
+    6
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x8",
+   "rect": [
+    202,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    8,
+    8
+   ]
+  },
+  {
+   "palier": 8,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "yeux",
+   "planche": "x8",
+   "rect": [
+    203,
+    0,
+    1,
+    1
+   ],
+   "attache": [
     -1,
     0
    ]
@@ -701,14 +701,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    163,
+    205,
     0,
-    9,
-    4
+    11,
+    10
    ],
    "attache": [
-    3,
-    2
+    4,
+    7
    ]
   },
   {
@@ -719,7 +719,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    173,
+    217,
     0,
     5,
     6
@@ -737,7 +737,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    179,
+    223,
     0,
     4,
     7
@@ -755,7 +755,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    184,
+    228,
     0,
     0,
     0
@@ -773,14 +773,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    185,
+    229,
     0,
-    8,
-    5
+    12,
+    9
    ],
    "attache": [
-    2,
-    3
+    5,
+    6
    ]
   },
   {
@@ -791,7 +791,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    194,
+    242,
     0,
     7,
     5
@@ -809,7 +809,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    202,
+    250,
     0,
     6,
     4
@@ -827,7 +827,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    209,
+    257,
     0,
     1,
     1
@@ -845,14 +845,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    211,
+    259,
     0,
-    5,
-    6
+    11,
+    8
    ],
    "attache": [
-    2,
-    4
+    5,
+    5
    ]
   },
   {
@@ -863,7 +863,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    217,
+    271,
     0,
     9,
     4
@@ -881,7 +881,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    227,
+    281,
     0,
     5,
     1
@@ -899,7 +899,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    233,
+    287,
     0,
     0,
     0
@@ -917,14 +917,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    234,
+    288,
     0,
-    8,
-    5
+    12,
+    9
    ],
    "attache": [
-    5,
-    3
+    6,
+    6
    ]
   },
   {
@@ -935,7 +935,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    243,
+    301,
     0,
     7,
     5
@@ -953,7 +953,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    251,
+    309,
     0,
     6,
     4
@@ -971,7 +971,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    258,
+    316,
     0,
     1,
     1
@@ -989,14 +989,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    260,
+    318,
     0,
-    9,
-    4
+    11,
+    10
    ],
    "attache": [
-    5,
-    2
+    6,
+    7
    ]
   },
   {
@@ -1007,7 +1007,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    270,
+    330,
     0,
     5,
     6
@@ -1025,7 +1025,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    276,
+    336,
     0,
     4,
     7
@@ -1043,7 +1043,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    281,
+    341,
     0,
     0,
     0
@@ -1061,14 +1061,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    282,
+    342,
     0,
-    8,
-    4
+    12,
+    11
    ],
    "attache": [
-    5,
-    1
+    6,
+    7
    ]
   },
   {
@@ -1079,7 +1079,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    291,
+    355,
     0,
     7,
     7
@@ -1097,7 +1097,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    299,
+    363,
     0,
     0,
     0
@@ -1115,7 +1115,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    300,
+    364,
     0,
     1,
     1
@@ -1133,14 +1133,14 @@
    "couche": "corps",
    "planche": "x8",
    "rect": [
-    302,
+    366,
     0,
-    5,
-    5
+    11,
+    10
    ],
    "attache": [
-    2,
-    2
+    5,
+    6
    ]
   },
   {
@@ -1151,7 +1151,7 @@
    "couche": "ailes",
    "planche": "x8",
    "rect": [
-    308,
+    378,
     0,
     9,
     5
@@ -1169,7 +1169,7 @@
    "couche": "nervures",
    "planche": "x8",
    "rect": [
-    318,
+    388,
     0,
     0,
     0
@@ -1187,7 +1187,7 @@
    "couche": "yeux",
    "planche": "x8",
    "rect": [
-    319,
+    389,
     0,
     3,
     1

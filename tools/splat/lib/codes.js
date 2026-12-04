@@ -33,6 +33,8 @@
 
 'use strict';
 
+const style = require('./style');
+
 const SEUIL_PLAT = 0.3;
 const TON_BASE = 2, ORIENT_PLAT = 8;
 const SOLEIL_KIT = [0, 1];                 // le kit littéral est éclairé vers le bas
@@ -91,10 +93,20 @@ function tableTons(palette, rampe, tonDe, couche = 0) {
 // RELIQUATS ③ : `part` > 0 (sur-couche de DÉTAIL, lib/details.js) → le pixel appartient à
 // la couche dès que ses splats sont propriétaires d'au moins `part` des échantillons, quelle
 // que soit la majorité : un poil fin n'est jamais majoritaire, il doit pourtant se voir.
-function piece(photo, monde, tons, couche = 0, part = 0) {
-  const { passes: P, cote, demi, base, lacet, ss } = photo;
+// PASSE PIXEL-ART ③ : `piece` = `grille` (codes plein cadre cote × cote) → filtre majoritaire
+// (lib/style.js ; jamais sur une sur-couche de DÉTAIL : un poil fin est isolé par nature) →
+// `decouper`. cuire.js appelle les étapes à part pour poser le contour sur l'union des couches.
+// `tonSplat` (option) : ton imposé par splat (ton par élément, style.tonsParElement).
+function piece(photo, monde, tons, couche = 0, part = 0, opt = {}) {
+  const g = grille(photo, monde, tons, couche, part, opt.tonSplat);
+  if (part === 0) style.majoritaire(g.codes, photo.cote, photo.cote);
+  return decouper(g, photo);
+}
+
+function grille(photo, monde, tons, couche = 0, part = 0, tonSplat = null) {
+  const { passes: P, cote, base, lacet, ss } = photo;
   const grand = cote * ss, n = cote * cote, codes = new Uint8Array(n);
-  let x0 = cote, y0 = cote, x1 = -1, y1 = -1, plats = 0, posés = 0;
+  let plats = 0, posés = 0;
   const parCouche = new Int32Array(8);
   for (let i = 0; i < n; i++) {
     const X = i % cote, Y = (i / cote) | 0;
@@ -123,7 +135,7 @@ function piece(photo, monde, tons, couche = 0, part = 0) {
         if (!id) continue;
         const v = tons.get(monde.data[(id - 1) * 16 + 7]);
         if (v >> 3 !== couche) continue;
-        k++; sTon += v & 7;
+        k++; sTon += tonSplat ? tonSplat[id - 1] : v & 7;
         nv[0] += P.normal[q * 3]; nv[1] += P.normal[q * 3 + 1]; nv[2] += P.normal[q * 3 + 2];
       }
     const l = Math.hypot(nv[0], nv[1], nv[2]) || 1;
@@ -132,9 +144,19 @@ function piece(photo, monde, tons, couche = 0, part = 0) {
     if (o === ORIENT_PLAT) plats++;
     codes[i] = octetB(Math.round(sTon / k), o);
     posés++;
+  }
+  return { codes, stats: { posés, plats } };
+}
+
+// Recadre une grille de codes sur sa boîte englobante → { w, h, rgba, attache, stats }.
+function decouper({ codes, stats }, { cote, demi }) {
+  let x0 = cote, y0 = cote, x1 = -1, y1 = -1;
+  for (let i = 0; i < cote * cote; i++) {
+    if (!codes[i]) continue;
+    const X = i % cote, Y = (i / cote) | 0;
     if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
   }
-  if (x1 < 0) return { w: 0, h: 0, rgba: new Uint8Array(0), attache: [demi, demi], stats: { posés: 0, plats: 0 } };
+  if (x1 < 0) return { w: 0, h: 0, rgba: new Uint8Array(0), attache: [demi, demi], stats };
   const w = x1 - x0 + 1, h = y1 - y0 + 1, rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -146,7 +168,7 @@ function piece(photo, monde, tons, couche = 0, part = 0) {
       rgba[q + 1] = c;
       rgba[q + 3] = 255;
     }
-  return { w, h, rgba, attache: [demi - x0, demi - y0], stats: { posés, plats } };
+  return { w, h, rgba, attache: [demi - x0, demi - y0], stats };
 }
 
-module.exports = { TON_BASE, ORIENT_PLAT, SEUIL_PLAT, octetB, orientation, tonEclaire, tableTons, piece };
+module.exports = { TON_BASE, ORIENT_PLAT, SEUIL_PLAT, octetB, orientation, tonEclaire, tableTons, piece, grille, decouper };

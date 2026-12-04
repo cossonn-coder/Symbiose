@@ -78,12 +78,12 @@
    "rect": [
     0,
     0,
-    3,
-    1
+    7,
+    6
    ],
    "attache": [
-    1,
-    3
+    3,
+    4
    ]
   },
   {
@@ -96,7 +96,7 @@
    "couche": "pied",
    "planche": "x2_k71",
    "rect": [
-    4,
+    8,
     0,
     0,
     0
@@ -116,7 +116,7 @@
    "couche": "voile",
    "planche": "x2_k71",
    "rect": [
-    5,
+    9,
     0,
     5,
     3
@@ -136,14 +136,14 @@
    "couche": "chapeau",
    "planche": "x2_k71",
    "rect": [
-    11,
+    15,
     0,
-    9,
-    6
+    11,
+    10
    ],
    "attache": [
-    4,
-    7
+    5,
+    8
    ]
   },
   {
@@ -156,7 +156,7 @@
    "couche": "pied",
    "planche": "x2_k71",
    "rect": [
-    21,
+    27,
     0,
     1,
     1
@@ -176,7 +176,7 @@
    "couche": "voile",
    "planche": "x2_k71",
    "rect": [
-    23,
+    29,
     0,
     4,
     2
@@ -196,14 +196,14 @@
    "couche": "chapeau",
    "planche": "x2_k71",
    "rect": [
-    28,
+    34,
     0,
-    15,
-    6
+    17,
+    13
    ],
    "attache": [
-    7,
-    9
+    8,
+    10
    ]
   },
   {
@@ -216,7 +216,7 @@
    "couche": "pied",
    "planche": "x2_k71",
    "rect": [
-    44,
+    52,
     0,
     3,
     2
@@ -236,7 +236,7 @@
    "couche": "voile",
    "planche": "x2_k71",
    "rect": [
-    48,
+    56,
     0,
     5,
     5
@@ -256,14 +256,14 @@
    "couche": "chapeau",
    "planche": "x2_k71",
    "rect": [
-    54,
+    62,
     0,
-    15,
-    9
+    17,
+    13
    ],
    "attache": [
-    5,
-    9
+    6,
+    10
    ]
   },
   {
@@ -276,7 +276,7 @@
    "couche": "pied",
    "planche": "x2_k71",
    "rect": [
-    70,
+    80,
     0,
     2,
     1
@@ -296,7 +296,7 @@
    "couche": "voile",
    "planche": "x2_k71",
    "rect": [
-    73,
+    83,
     0,
     5,
     4
@@ -318,12 +318,12 @@
    "rect": [
     0,
     0,
-    5,
-    3
+    9,
+    8
    ],
    "attache": [
-    2,
-    5
+    4,
+    6
    ]
   },
   {
@@ -336,7 +336,7 @@
    "couche": "pied",
    "planche": "x2",
    "rect": [
-    6,
+    10,
     0,
     0,
     0
@@ -356,7 +356,7 @@
    "couche": "voile",
    "planche": "x2",
    "rect": [
-    7,
+    11,
     0,
     7,
     4
@@ -376,14 +376,14 @@
    "couche": "chapeau",
    "planche": "x2",
    "rect": [
-    15,
+    19,
     0,
-    13,
-    9
+    15,
+    14
    ],
    "attache": [
-    6,
-    10
+    7,
+    11
    ]
   },
   {
@@ -396,7 +396,7 @@
    "couche": "pied",
    "planche": "x2",
    "rect": [
-    29,
+    35,
     0,
     1,
     1
@@ -416,7 +416,7 @@
    "couche": "voile",
    "planche": "x2",
    "rect": [
-    31,
+    37,
     0,
     5,
     4
@@ -436,14 +436,14 @@
    "couche": "chapeau",
    "planche": "x2",
    "rect": [
-    37,
+    43,
     0,
-    21,
-    8
+    23,
+    16
    ],
    "attache": [
-    10,
-    12
+    11,
+    13
    ]
   },
   {
@@ -456,7 +456,7 @@
    "couche": "pied",
    "planche": "x2",
    "rect": [
-    59,
+    67,
     0,
     3,
     4
@@ -476,7 +476,7 @@
    "couche": "voile",
    "planche": "x2",
    "rect": [
-    63,
+    71,
     0,
     7,
     5
@@ -496,14 +496,14 @@
    "couche": "chapeau",
    "planche": "x2",
    "rect": [
-    71,
+    79,
     0,
-    20,
-    13
+    22,
+    17
    ],
    "attache": [
-    6,
-    13
+    7,
+    14
    ]
   },
   {
@@ -516,7 +516,7 @@
    "couche": "pied",
    "planche": "x2",
    "rect": [
-    92,
+    102,
     0,
     3,
     2
@@ -536,7 +536,7 @@
    "couche": "voile",
    "planche": "x2",
    "rect": [
-    96,
+    106,
     0,
     13,
     6
@@ -558,12 +558,12 @@
    "rect": [
     0,
     0,
-    7,
-    3
+    13,
+    11
    ],
    "attache": [
-    3,
-    7
+    6,
+    8
    ]
   },
   {
@@ -576,7 +576,7 @@
    "couche": "pied",
    "planche": "x2_k141",
    "rect": [
-    8,
+    14,
     0,
     0,
     0
@@ -596,7 +596,7 @@
    "couche": "voile",
    "planche": "x2_k141",
    "rect": [
-    9,
+    15,
     0,
     11,
     7
@@ -616,14 +616,14 @@
    "couche": "chapeau",
    "planche": "x2_k141",
    "rect": [
-    21,
+    27,
     0,
-    17,
-    12
+    19,
+    18
    ],
    "attache": [
-    8,
-    14
+    9,
+    15
    ]
   },
   {
@@ -636,7 +636,7 @@
    "couche": "pied",
    "planche": "x2_k141",
    "rect": [
-    39,
+    47,
     0,
     3,
     1
@@ -656,7 +656,7 @@
    "couche": "voile",
    "planche": "x2_k141",
    "rect": [
-    43,
+    51,
     0,
     7,
     5
@@ -676,14 +676,14 @@
    "couche": "chapeau",
    "planche": "x2_k141",
    "rect": [
-    51,
+    59,
     0,
-    29,
-    12
+    31,
+    22
    ],
    "attache": [
-    14,
-    18
+    15,
+    19
    ]
   },
   {
@@ -696,7 +696,7 @@
    "couche": "pied",
    "planche": "x2_k141",
    "rect": [
-    81,
+    91,
     0,
     5,
     4
@@ -716,34 +716,14 @@
    "couche": "voile",
    "planche": "x2_k141",
    "rect": [
-    87,
-    0,
-    9,
-    9
-   ],
-   "attache": [
-    4,
-    7
-   ]
-  },
-  {
-   "palier": 2,
-   "echelle": 1.41,
-   "taille_cm": 17.9,
-   "inclinaison_deg": 0,
-   "variante": 3,
-   "lacet_deg": 0,
-   "couche": "chapeau",
-   "planche": "x2_k141",
-   "rect": [
     97,
     0,
-    28,
-    18
+    9,
+    9
    ],
    "attache": [
-    9,
-    19
+    4,
+    7
    ]
   },
   {
@@ -753,310 +733,330 @@
    "inclinaison_deg": 0,
    "variante": 3,
    "lacet_deg": 0,
-   "couche": "pied",
+   "couche": "chapeau",
    "planche": "x2_k141",
    "rect": [
-    126,
+    107,
     0,
-    4,
-    3
+    30,
+    23
    ],
    "attache": [
-    2,
-    3
-   ]
-  },
-  {
-   "palier": 2,
-   "echelle": 1.41,
-   "taille_cm": 17.9,
-   "inclinaison_deg": 0,
-   "variante": 3,
-   "lacet_deg": 0,
-   "couche": "voile",
-   "planche": "x2_k141",
-   "rect": [
-    131,
-    0,
-    21,
-    11
-   ],
-   "attache": [
-    8,
-    9
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "chapeau",
-   "planche": "x4_k71",
-   "rect": [
-    0,
-    0,
-    7,
-    3
-   ],
-   "attache": [
-    3,
-    7
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pied",
-   "planche": "x4_k71",
-   "rect": [
-    8,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    29,
-    29
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "voile",
-   "planche": "x4_k71",
-   "rect": [
-    9,
-    0,
-    11,
-    7
-   ],
-   "attache": [
-    5,
-    5
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "chapeau",
-   "planche": "x4_k71",
-   "rect": [
-    21,
-    0,
-    17,
-    12
-   ],
-   "attache": [
-    8,
-    14
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pied",
-   "planche": "x4_k71",
-   "rect": [
-    39,
-    0,
-    3,
-    1
-   ],
-   "attache": [
-    1,
-    2
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "voile",
-   "planche": "x4_k71",
-   "rect": [
-    43,
-    0,
-    7,
-    5
-   ],
-   "attache": [
-    3,
-    3
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "chapeau",
-   "planche": "x4_k71",
-   "rect": [
-    51,
-    0,
-    29,
-    12
-   ],
-   "attache": [
-    14,
-    18
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "pied",
-   "planche": "x4_k71",
-   "rect": [
-    81,
-    0,
-    5,
-    4
-   ],
-   "attache": [
-    2,
-    5
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "voile",
-   "planche": "x4_k71",
-   "rect": [
-    87,
-    0,
-    9,
-    9
-   ],
-   "attache": [
-    4,
-    7
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 3,
-   "lacet_deg": 0,
-   "couche": "chapeau",
-   "planche": "x4_k71",
-   "rect": [
-    97,
-    0,
-    28,
-    18
-   ],
-   "attache": [
-    9,
-    19
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 3,
-   "lacet_deg": 0,
-   "couche": "pied",
-   "planche": "x4_k71",
-   "rect": [
-    126,
-    0,
-    4,
-    3
-   ],
-   "attache": [
-    2,
-    3
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 0.71,
-   "taille_cm": 9.01,
-   "inclinaison_deg": 0,
-   "variante": 3,
-   "lacet_deg": 0,
-   "couche": "voile",
-   "planche": "x4_k71",
-   "rect": [
-    131,
-    0,
-    21,
-    11
-   ],
-   "attache": [
-    8,
-    9
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 1,
-   "taille_cm": 12.69,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "chapeau",
-   "planche": "x4",
-   "rect": [
-    0,
-    0,
-    9,
-    5
-   ],
-   "attache": [
-    4,
-    10
-   ]
-  },
-  {
-   "palier": 4,
-   "echelle": 1,
-   "taille_cm": 12.69,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pied",
-   "planche": "x4",
-   "rect": [
     10,
+    20
+   ]
+  },
+  {
+   "palier": 2,
+   "echelle": 1.41,
+   "taille_cm": 17.9,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "pied",
+   "planche": "x2_k141",
+   "rect": [
+    138,
+    0,
+    4,
+    3
+   ],
+   "attache": [
+    2,
+    3
+   ]
+  },
+  {
+   "palier": 2,
+   "echelle": 1.41,
+   "taille_cm": 17.9,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "voile",
+   "planche": "x2_k141",
+   "rect": [
+    143,
+    0,
+    21,
+    11
+   ],
+   "attache": [
+    8,
+    9
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "chapeau",
+   "planche": "x4_k71",
+   "rect": [
+    0,
+    0,
+    13,
+    11
+   ],
+   "attache": [
+    6,
+    8
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pied",
+   "planche": "x4_k71",
+   "rect": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    29,
+    29
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "voile",
+   "planche": "x4_k71",
+   "rect": [
+    15,
+    0,
+    11,
+    7
+   ],
+   "attache": [
+    5,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "chapeau",
+   "planche": "x4_k71",
+   "rect": [
+    27,
+    0,
+    19,
+    18
+   ],
+   "attache": [
+    9,
+    15
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pied",
+   "planche": "x4_k71",
+   "rect": [
+    47,
+    0,
+    3,
+    1
+   ],
+   "attache": [
+    1,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "voile",
+   "planche": "x4_k71",
+   "rect": [
+    51,
+    0,
+    7,
+    5
+   ],
+   "attache": [
+    3,
+    3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "chapeau",
+   "planche": "x4_k71",
+   "rect": [
+    59,
+    0,
+    31,
+    22
+   ],
+   "attache": [
+    15,
+    19
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pied",
+   "planche": "x4_k71",
+   "rect": [
+    91,
+    0,
+    5,
+    4
+   ],
+   "attache": [
+    2,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "voile",
+   "planche": "x4_k71",
+   "rect": [
+    97,
+    0,
+    9,
+    9
+   ],
+   "attache": [
+    4,
+    7
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "chapeau",
+   "planche": "x4_k71",
+   "rect": [
+    107,
+    0,
+    30,
+    23
+   ],
+   "attache": [
+    10,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "pied",
+   "planche": "x4_k71",
+   "rect": [
+    138,
+    0,
+    4,
+    3
+   ],
+   "attache": [
+    2,
+    3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.71,
+   "taille_cm": 9.01,
+   "inclinaison_deg": 0,
+   "variante": 3,
+   "lacet_deg": 0,
+   "couche": "voile",
+   "planche": "x4_k71",
+   "rect": [
+    143,
+    0,
+    21,
+    11
+   ],
+   "attache": [
+    8,
+    9
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 12.69,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "chapeau",
+   "planche": "x4",
+   "rect": [
+    0,
+    0,
+    17,
+    14
+   ],
+   "attache": [
+    8,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 12.69,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pied",
+   "planche": "x4",
+   "rect": [
+    18,
     0,
     0,
     0
@@ -1076,7 +1076,7 @@
    "couche": "voile",
    "planche": "x4",
    "rect": [
-    11,
+    19,
     0,
     15,
     10
@@ -1096,14 +1096,14 @@
    "couche": "chapeau",
    "planche": "x4",
    "rect": [
-    27,
+    35,
     0,
-    25,
-    17
+    27,
+    25
    ],
    "attache": [
-    12,
-    20
+    13,
+    21
    ]
   },
   {
@@ -1116,7 +1116,7 @@
    "couche": "pied",
    "planche": "x4",
    "rect": [
-    53,
+    63,
     0,
     5,
     2
@@ -1136,7 +1136,7 @@
    "couche": "voile",
    "planche": "x4",
    "rect": [
-    59,
+    69,
     0,
     11,
     7
@@ -1156,14 +1156,14 @@
    "couche": "chapeau",
    "planche": "x4",
    "rect": [
-    71,
+    81,
     0,
-    41,
-    16
+    43,
+    30
    ],
    "attache": [
-    20,
-    25
+    21,
+    26
    ]
   },
   {
@@ -1176,7 +1176,7 @@
    "couche": "pied",
    "planche": "x4",
    "rect": [
-    113,
+    125,
     0,
     7,
     7
@@ -1196,7 +1196,7 @@
    "couche": "voile",
    "planche": "x4",
    "rect": [
-    121,
+    133,
     0,
     13,
     12
@@ -1216,14 +1216,14 @@
    "couche": "chapeau",
    "planche": "x4",
    "rect": [
-    135,
+    147,
     0,
-    41,
-    26
+    43,
+    32
    ],
    "attache": [
-    14,
-    27
+    15,
+    28
    ]
   },
   {
@@ -1236,7 +1236,7 @@
    "couche": "pied",
    "planche": "x4",
    "rect": [
-    177,
+    191,
     0,
     6,
     4
@@ -1256,7 +1256,7 @@
    "couche": "voile",
    "planche": "x4",
    "rect": [
-    184,
+    198,
     0,
     33,
     18
@@ -1278,12 +1278,12 @@
    "rect": [
     0,
     0,
-    13,
-    7
+    23,
+    20
    ],
    "attache": [
-    6,
-    15
+    11,
+    16
    ]
   },
   {
@@ -1296,7 +1296,7 @@
    "couche": "pied",
    "planche": "x4_k141",
    "rect": [
-    14,
+    24,
     0,
     0,
     0
@@ -1316,7 +1316,7 @@
    "couche": "voile",
    "planche": "x4_k141",
    "rect": [
-    15,
+    25,
     0,
     21,
     16
@@ -1336,14 +1336,14 @@
    "couche": "chapeau",
    "planche": "x4_k141",
    "rect": [
-    37,
+    47,
     0,
-    37,
-    23
+    39,
+    34
    ],
    "attache": [
-    18,
-    28
+    19,
+    29
    ]
   },
   {
@@ -1356,7 +1356,7 @@
    "couche": "pied",
    "planche": "x4_k141",
    "rect": [
-    75,
+    87,
     0,
     8,
     3
@@ -1376,7 +1376,7 @@
    "couche": "voile",
    "planche": "x4_k141",
    "rect": [
-    84,
+    96,
     0,
     15,
     10
@@ -1396,14 +1396,14 @@
    "couche": "chapeau",
    "planche": "x4_k141",
    "rect": [
-    100,
+    112,
     0,
-    57,
-    23
+    59,
+    42
    ],
    "attache": [
-    28,
-    36
+    29,
+    37
    ]
   },
   {
@@ -1416,7 +1416,7 @@
    "couche": "pied",
    "planche": "x4_k141",
    "rect": [
-    158,
+    172,
     0,
     11,
     9
@@ -1436,7 +1436,7 @@
    "couche": "voile",
    "planche": "x4_k141",
    "rect": [
-    170,
+    184,
     0,
     17,
     18
@@ -1456,14 +1456,14 @@
    "couche": "chapeau",
    "planche": "x4_k141",
    "rect": [
-    188,
+    202,
     0,
-    56,
-    37
+    58,
+    44
    ],
    "attache": [
-    19,
-    38
+    20,
+    39
    ]
   },
   {
@@ -1476,7 +1476,7 @@
    "couche": "pied",
    "planche": "x4_k141",
    "rect": [
-    245,
+    261,
     0,
     8,
     5
@@ -1496,7 +1496,7 @@
    "couche": "voile",
    "planche": "x4_k141",
    "rect": [
-    254,
+    270,
     0,
     48,
     25
@@ -1518,12 +1518,12 @@
    "rect": [
     0,
     0,
-    13,
-    7
+    23,
+    20
    ],
    "attache": [
-    6,
-    15
+    11,
+    16
    ]
   },
   {
@@ -1536,7 +1536,7 @@
    "couche": "pied",
    "planche": "x8_k71",
    "rect": [
-    14,
+    24,
     0,
     0,
     0
@@ -1556,7 +1556,7 @@
    "couche": "voile",
    "planche": "x8_k71",
    "rect": [
-    15,
+    25,
     0,
     21,
     16
@@ -1576,14 +1576,14 @@
    "couche": "chapeau",
    "planche": "x8_k71",
    "rect": [
-    37,
+    47,
     0,
-    37,
-    24
+    39,
+    35
    ],
    "attache": [
-    18,
-    29
+    19,
+    30
    ]
   },
   {
@@ -1596,7 +1596,7 @@
    "couche": "pied",
    "planche": "x8_k71",
    "rect": [
-    75,
+    87,
     0,
     8,
     3
@@ -1616,7 +1616,7 @@
    "couche": "voile",
    "planche": "x8_k71",
    "rect": [
-    84,
+    96,
     0,
     15,
     10
@@ -1636,14 +1636,14 @@
    "couche": "chapeau",
    "planche": "x8_k71",
    "rect": [
-    100,
+    112,
     0,
-    57,
-    23
+    59,
+    42
    ],
    "attache": [
-    28,
-    36
+    29,
+    37
    ]
   },
   {
@@ -1656,7 +1656,7 @@
    "couche": "pied",
    "planche": "x8_k71",
    "rect": [
-    158,
+    172,
     0,
     11,
     9
@@ -1676,7 +1676,7 @@
    "couche": "voile",
    "planche": "x8_k71",
    "rect": [
-    170,
+    184,
     0,
     17,
     18
@@ -1696,14 +1696,14 @@
    "couche": "chapeau",
    "planche": "x8_k71",
    "rect": [
-    188,
+    202,
     0,
-    58,
-    37
+    60,
+    44
    ],
    "attache": [
-    20,
-    38
+    21,
+    39
    ]
   },
   {
@@ -1716,7 +1716,7 @@
    "couche": "pied",
    "planche": "x8_k71",
    "rect": [
-    247,
+    263,
     0,
     8,
     5
@@ -1736,7 +1736,7 @@
    "couche": "voile",
    "planche": "x8_k71",
    "rect": [
-    256,
+    272,
     0,
     50,
     25
@@ -1758,12 +1758,12 @@
    "rect": [
     0,
     0,
-    17,
-    9
+    31,
+    27
    ],
    "attache": [
-    8,
-    21
+    15,
+    22
    ]
   },
   {
@@ -1776,7 +1776,7 @@
    "couche": "pied",
    "planche": "x8",
    "rect": [
-    18,
+    32,
     0,
     0,
     0
@@ -1796,7 +1796,7 @@
    "couche": "voile",
    "planche": "x8",
    "rect": [
-    19,
+    33,
     0,
     29,
     23
@@ -1816,14 +1816,14 @@
    "couche": "chapeau",
    "planche": "x8",
    "rect": [
-    49,
+    63,
     0,
-    51,
-    33
+    53,
+    47
    ],
    "attache": [
-    25,
-    40
+    26,
+    41
    ]
   },
   {
@@ -1836,7 +1836,7 @@
    "couche": "pied",
    "planche": "x8",
    "rect": [
-    101,
+    117,
     0,
     13,
     5
@@ -1856,7 +1856,7 @@
    "couche": "voile",
    "planche": "x8",
    "rect": [
-    115,
+    131,
     0,
     21,
     13
@@ -1876,14 +1876,14 @@
    "couche": "chapeau",
    "planche": "x8",
    "rect": [
-    137,
+    153,
     0,
-    81,
-    32
+    83,
+    59
    ],
    "attache": [
-    40,
-    51
+    41,
+    52
    ]
   },
   {
@@ -1896,7 +1896,7 @@
    "couche": "pied",
    "planche": "x8",
    "rect": [
-    219,
+    237,
     0,
     13,
     13
@@ -1916,7 +1916,7 @@
    "couche": "voile",
    "planche": "x8",
    "rect": [
-    233,
+    251,
     0,
     25,
     26
@@ -1936,14 +1936,14 @@
    "couche": "chapeau",
    "planche": "x8",
    "rect": [
-    259,
+    277,
     0,
-    80,
-    53
+    82,
+    61
    ],
    "attache": [
-    27,
-    54
+    28,
+    55
    ]
   },
   {
@@ -1956,7 +1956,7 @@
    "couche": "pied",
    "planche": "x8",
    "rect": [
-    340,
+    360,
     0,
     11,
     8
@@ -1976,7 +1976,7 @@
    "couche": "voile",
    "planche": "x8",
    "rect": [
-    352,
+    372,
     0,
     70,
     40
@@ -1998,12 +1998,12 @@
    "rect": [
     0,
     0,
-    25,
-    13
+    41,
+    36
    ],
    "attache": [
-    12,
-    29
+    20,
+    30
    ]
   },
   {
@@ -2016,7 +2016,7 @@
    "couche": "pied",
    "planche": "x8_k141",
    "rect": [
-    26,
+    42,
     0,
     0,
     0
@@ -2036,7 +2036,7 @@
    "couche": "voile",
    "planche": "x8_k141",
    "rect": [
-    27,
+    43,
     0,
     39,
     30
@@ -2056,14 +2056,14 @@
    "couche": "chapeau",
    "planche": "x8_k141",
    "rect": [
-    67,
+    83,
     0,
-    71,
-    46
+    73,
+    66
    ],
    "attache": [
-    35,
-    57
+    36,
+    58
    ]
   },
   {
@@ -2076,7 +2076,7 @@
    "couche": "pied",
    "planche": "x8_k141",
    "rect": [
-    139,
+    157,
     0,
     17,
     6
@@ -2096,7 +2096,7 @@
    "couche": "voile",
    "planche": "x8_k141",
    "rect": [
-    157,
+    175,
     0,
     29,
     19
@@ -2116,14 +2116,14 @@
    "couche": "chapeau",
    "planche": "x8_k141",
    "rect": [
-    187,
+    205,
     0,
-    113,
-    44
+    115,
+    81
    ],
    "attache": [
-    56,
-    71
+    57,
+    72
    ]
   },
   {
@@ -2136,7 +2136,7 @@
    "couche": "pied",
    "planche": "x8_k141",
    "rect": [
-    301,
+    321,
     0,
     19,
     18
@@ -2156,7 +2156,7 @@
    "couche": "voile",
    "planche": "x8_k141",
    "rect": [
-    321,
+    341,
     0,
     36,
     37
@@ -2176,14 +2176,14 @@
    "couche": "chapeau",
    "planche": "x8_k141",
    "rect": [
-    358,
+    378,
     0,
-    113,
-    72
+    115,
+    85
    ],
    "attache": [
-    39,
-    76
+    40,
+    77
    ]
   },
   {
@@ -2196,7 +2196,7 @@
    "couche": "pied",
    "planche": "x8_k141",
    "rect": [
-    472,
+    494,
     0,
     18,
     12
@@ -2216,7 +2216,7 @@
    "couche": "voile",
    "planche": "x8_k141",
    "rect": [
-    491,
+    513,
     0,
     98,
     56

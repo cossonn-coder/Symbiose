@@ -20,6 +20,7 @@ const LARGE = 22;                                            // cm de bord servi
 const E = [Math.SQRT1_2, 0, -Math.SQRT1_2], F = [Math.SQRT1_2, 0, Math.SQRT1_2];   // horizontale écran, vers la caméra
 
 module.exports = recette('racines', {
+  elements: false, contour: false,   // PASSE PIXEL-ART ③ : réseau sous le sol, pas un objet
   emprise_cm: LARGE, rayonCm: LARGE / 2 + 3, poses: ['chevelu', 'tassees'], paliers: [4, 8, 16, 32],
   dims: { largeur: LARGE },
   sculpter(ctx, h, etat) {

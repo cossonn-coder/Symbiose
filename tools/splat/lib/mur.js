@@ -20,6 +20,8 @@
 // texels, colonnes inversées, normales permutées. Le bout de chaînage (bande non périodique en u,
 // coin d'un côté) se retourne aussi le long du mur (colonnes inversées, composante le long niée).
 //
+// PASSE PIXEL-ART ③ : tons bornés par matériau (style.RAMPES), `element(s, v)` optionnel d'un relief
+// (ton médian par pierre), filtre majoritaire par face (lib/style.js).
 // RELIEFS : une recette donne des CHAMPS DE HAUTEUR d(s, v) (cm de saillie hors du plan), un par
 // couche de palette (granite, chaux, ardoise…) ; chacun devient un solide « demi-espace sous la
 // surface » et le plus saillant possède le point (union du sculpteur) → la couche d'un texel est
@@ -36,6 +38,7 @@
 
 const tore = require('./tore');
 const codes = require('./codes');
+const style = require('./style');
 const { baseEcran, surEchantillon } = require('./iso');
 
 const CM = 0.1, FOV = (38 * Math.PI) / 180;
@@ -104,9 +107,16 @@ function sculpter(L, rec, cad, P, res, ctx, reliefs) {
   for (let i = 0; i < monde.count; i++) {
     const cc = crans.get(monde.data[i * 16 + 7]);
     if (cc === undefined) throw new Error('couleur de splat hors rampe');
-    cs[i] = cc[0]; tons[i] = rec.ton(monde.data[i * 16 + 2] / CM, cc[1], cc[0]);
+    cs[i] = cc[0]; tons[i] = style.borner(rec.ton(monde.data[i * 16 + 2] / CM, cc[1], cc[0]), rec.couches[cc[0]]);
   }
-  return { monde, tonDe: i => tons[i], coucheDe: i => cs[i] };
+  // PASSE PIXEL-ART ③ : `element(s, v)` d'un relief (une pierre) → ton médian de l'élément.
+  const parCouche = new Map(reliefs.filter(r => r.element).map(r => [r.couche, r.element]));
+  if (!parCouche.size) return { monde, tonDe: i => tons[i], coucheDe: i => cs[i] };
+  const d = monde.data, el = style.tonsParElement(monde.count, i => tons[i], i => {
+    const f = parCouche.get(cs[i]);
+    return f ? cs[i] + ':' + f(...cad.vrai(d[i * 16] / CM, d[i * 16 + 1] / CM)) : null;
+  });
+  return { monde, tonDe: i => el[i], coucheDe: i => cs[i] };
 }
 
 // FACES dérivées de la photo (gauche) : miroir des colonnes ? transformation de la normale ink.
@@ -168,11 +178,16 @@ function photographier(ink, sc, rec, cad, P, z, faces) {
   // `decalageDroiteCm` (chaînage) : faces droites décalées en v (rotation cyclique des rangées) — la
   // pierre longue d'une face répond à la courte de l'autre, de part et d'autre du même coin.
   const dec = rec.decalageDroiteCm ? Math.round(0.39 * rec.decalageDroiteCm * z) : 0;
+  // PASSE PIXEL-ART ③ : filtre majoritaire par face sur la grille AVEC débord (les voisins d'un
+  // texel de bord sont ceux de la période voisine : le pavage reste sans couture).
   const bandes = faces.map(nom => {
     const [miroir, tf] = FACES[nom], rgba = new Uint8Array(w * h * 4), dy = nom.startsWith('droite') ? dec : 0;
+    const plein = new Uint8Array(Wn * Hn);
+    for (let p = 0; p < Wn * Hn; p++) plein[p] = code(p, tf);
+    style.majoritaire(plein, Wn, Hn, cou);
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
-        const p = (((y + dy) % h) + M) * Wn + M + (miroir ? w - 1 - x : x), c = code(p, tf), q = (y * w + x) * 4;
+        const p = (((y + dy) % h) + M) * Wn + M + (miroir ? w - 1 - x : x), c = plein[p], q = (y * w + x) * 4;
         if (!c) continue;
         const te = codes.tonEclaire((c >> 4) & 7, c & 15, [0, 1]);
         rgba[q] = te <= 1 ? 2 : te === 2 ? 3 : 4; rgba[q + 1] = c; rgba[q + 2] = cou[p]; rgba[q + 3] = 255;

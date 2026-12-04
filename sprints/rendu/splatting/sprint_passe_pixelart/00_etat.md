@@ -1,6 +1,6 @@
 # Sprint PASSE PIXEL-ART (D145 + D146 + D144) — état partagé
 
-**État** : conception FIGÉE le 2026-12-03 (`/conception D145`) ; ① et ② CLOS côté code (2026-12-03, non commités).
+**État** : conception FIGÉE le 2026-12-03 (`/conception D145`) ; ①, ② et ③ CLOS côté code (①② commités, ③ 2026-12-04).
 Conception : `docs/rendu/splatting/conception_passe_pixelart.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` et pont jamais touchés).
 
@@ -21,7 +21,7 @@ PNG `assets/splats/` : 70 Mo / 1 550 fichiers ; ×32 45,0 · ×16 16,9 · ×8 5,
 |---|---|---|
 | ① | `01_vue_densite_x8.md` — zoom de densité min(z, 8) + agrandissement partout, VRAM mesurée | **fait** |
 | ② | `02_cuiseurs_purge_rangement.md` — cuiseurs ≤ ×8, trous à ×8, purge ×16/×32, D144 | **fait** |
-| ③ | `03_stylisation_contour.md` — anti-moucheté + contour (essai), planche avant/après | à faire |
+| ③ | `03_stylisation_contour.md` — anti-moucheté + contour (essai), planche avant/après | **fait** |
 | ④ | `04_sol_allees.md` — sol nu ≠ paillis, galets anguleux, allées dalles/gravier | à faire |
 | ⑤ | `05_porte_fenetres_pollen.md` — D146 a, b, e | à faire |
 | ⑥ | `06_vue_cloture.md` — planche finale, bilan, liste F5, docs, dette (tronçon vue) | à faire |
@@ -90,7 +90,41 @@ PNG `assets/splats/` : 70 Mo / 1 550 fichiers ; ×32 45,0 · ×16 16,9 · ×8 5,
 - Incident : un `require` de contrôle a lancé des cuiseurs (portraits, icônes…) ; sorties parasites supprimées,
   aucun fichier suivi modifié (git vérifié). Un `ecorces_x0_5.png` réapparu à la racine (sync ?) supprimé.
 
+### ③ stylisation anti-moucheté + contour (2026-12-04) — golden `bce813af…` intact, C# non touché
+- Reprise d'un premier essai interrompu (redémarrage VM) : sources audités et gardés (cohérents, non tronqués),
+  PNG partiels JETÉS (`git checkout`) puis TOUT recuit depuis les sources finales (cuisson déterministe :
+  `struct_racines` cuit deux fois = identique à l'octet).
+- **`tools/splat/lib/style.js`** (neuf) : filtre majoritaire 3×3 (pixel dont ton OU orientation n'est partagé
+  que par ≤ 1 voisin de sa couche → vote ; silhouette intacte), ton par élément (médiane, creux ≥ 2 tons
+  gardés — écart au « constant » du kickoff : sans liseré la pierre devient molle), `RAMPES` par matériau
+  (ardoise/granite 0-3, chaux 1-3), contour 4-connexe ton 0 plat sur la couche 0. Branché dans `lib/codes.js`
+  (`piece` = `grille` → filtre → `decouper`), `cuire.js` (`styliser`, `--contour 0`), `lib/mur.js` (rampe,
+  `element(s, v)` d'un relief, filtre par face sur la grille à débord : pavage sans couture).
+- Recettes : `elements` = moellons (par pierre), chaînage (par pierre), lisière galet/bloc, toutes les
+  structures et pièces de maison (une couche = un élément : rondins, planches) ; `contour` = carpo, faune
+  (sauf pollen), structures + pièces de maison (sauf racines, voile fongique). Grain des moellons et du
+  chaînage adouci (sa normale bruitée mouchetait une fois le ton constant).
+- **Écarts au kickoff** : (a) ardoise (toit, essentage) SANS ton par élément — essayé, damier aléatoire qui
+  efface les rangs (planche maison ×2/×4) ; rampe + filtre seuls. (b) « galets `sol_*` » : aucune recette
+  `sol_*` n'a de galet (ils sont dans le tapis `sable_gravier`) → ④. (c) Le filtre étant générique, TOUT ce
+  que cuit `cuire.js` a été recuit pour que les PNG suivent les sources : maison, structures, faune, carpo,
+  lisière (kit + hauts), feuilles, organes, objets `sol_*`, météo (pas tapis/écorces/icônes : autres cuiseurs).
+  `faune_lombric` (portrait seul, jamais livré) recuit par erreur puis retiré.
+- **Moucheté** [n=1 planche ×8 chacune] : moellons pixels à ton isolé 414 → 70, à orientation isolée
+  510 → 70 (/389 376) ; chaînage orientation 85 → 6 ; galet hauts ton 2 → 0, orientation 19 → 14 (/309) ;
+  bloc orientation 52 → 16 (/961).
+- **Poids** `assets/splats/` 24,13 → 23,77 Mo (−1,5 %) ; PNG : carpo +13 %, faune +15 % (contour),
+  maison −14 %, plantes −9 %.
+- **Contour (P5) gardé** sur maison (pièces), structures, faune, carpophores : il détache surtout les
+  carpophores du sol (même valeur) et les objets à ×1-×4 ; à ×8+ trait fin discret. Jamais sol, tapis,
+  feuilles, organes, lisière. Planche : `planche/avant_apres_<famille>_x<N>.png` + `planche/README.md`.
+- **F5 (à valider par Nico)** : contour des carpophores et bêtes (lisible ou trop sombre ?) ; murs en aplats
+  (moellons, chaînage) ; toit qui garde ses rangs ; feuilles sans perte de forme aux petits paliers.
+- Coût : cuisson complète ≈ 3 h murales [VM chargée par un autre calcul, load 15].
+
 ## §REPRISE
-`/sprint-auto sprint_passe_pixelart` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ②).
-① ② faits, non commités. Prochain : ③ (`03_stylisation_contour.md`). Chemins des PNG : `assets/splats/<famille>/` (D144).
+`/sprint-auto sprint_passe_pixelart` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ④).
+① commité `fc8a3705`, ② commité `90026599`, ③ fait (golden `bce813af…`, C# non touché). Chemins des PNG :
+`assets/splats/<famille>/` (D144). Stylisation : `tools/splat/lib/style.js` (le ④ recuit les tapis par
+`cuire_tapis.js`, qui n'y passe PAS encore : à brancher si le sol doit aussi être filtré).
 F5 en pause jusqu'au nouveau PC : chaque tronçon valide par captures VM lues (Read) et mesures.

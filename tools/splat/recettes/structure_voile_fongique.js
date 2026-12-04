@@ -25,6 +25,7 @@ const ECH = RAYON / R_UNITES;                                  // cm par unité 
 const AGES = { leger: 0.4, moyen: 0.7, dense: 1 };
 
 module.exports = recette('voile_fongique', {
+  elements: false, contour: false,   // PASSE PIXEL-ART ③ : réseau sous le sol, pas un objet
   emprise_cm: 2 * RAYON, rayonCm: RAYON + 2, poses: Object.keys(AGES), paliers: [4, 8, 16, 32],
   dims: { rayon: +RAYON.toFixed(2), ages: AGES },
   sculpter(ctx, h, etat) {
