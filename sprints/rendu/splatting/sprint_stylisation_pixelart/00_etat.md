@@ -1,0 +1,64 @@
+# Sprint STYLISATION PIXEL-ART (suite D145) — carnet de conception
+
+**Phase** : A (dialogue), ouverte le 2026-12-04. Rien de figé. Nom de sprint provisoire.
+Origine : `sprint_passe_pixelart` suspendu après ③ (verdict Nico : « les mêmes images, à part un petit liseré
+noir »). ④ partiel en `git stash` « pixelart④ partiel (sol/allées) interrompu 2026-12-04 ».
+Méthode voulue par Nico : fixer d'abord à quoi ressemblent **feuille, pierre, champignon à ×4 et ×8**,
+technique ensuite. Contour ③ laissé tel quel, à trancher ici.
+
+## Matière de départ
+- Planche D147 : `sprints/meta/outillage/sprint_rapport_perf/planche/` (ancien | splats, ×1→×32).
+- Planche ③ : `sprints/rendu/splatting/sprint_passe_pixelart/planche/`.
+- Grilles faites main (référence de beauté) : `visuals/icones/Icones*.cs` (16×16, alphabet `Palette16.Maitre`,
+  contour K, 2-3 tons par matière). Anciens carpophores : `visuals/CarpophoreStyles.cs` (silhouette + 3 couleurs).
+- Échelle : 0,39 px de dessin/cm × zoom de densité (`WorldView.Projection.cs`), affiché ×2 à l'écran.
+
+## Diagnostic (agent, à confirmer par Nico)
+- Ancien amanite à ×4 ≈ 11 px de dessin de large ; splats ≈ 60 [lecture à l'œil de la planche, n=1].
+  Le pixel-art se lit quand un objet a PEU de pixels de dessin et que chacun est décidé.
+- Deux causes : (1) trop de pixels par objet (densité = zoom jusqu'à ×8) ; (2) pixels non décidés
+  (modelé continu quantifié → moucheté, bords mous, détails trop petits et trop nombreux).
+- ③ n'a traité que (2) en surface (filtre) ; le contour 1 px à densité ×8 est trop fin pour se voir.
+
+## Décisions Nico (2026-12-04)
+- **Pas d'ASCII** : toute maquette se montre en image (PNG dans `maquettes/`, générées par un script de
+  scratchpad, non versionné ; à re-coder dans `tools/` si on le garde).
+- **But** : des formes reconnaissables avec PEU de pixels, pas la plus haute résolution possible.
+- **Modèle « Paint »** : zoomer grossit le pixel à l'écran et montre moins de monde ; chaque palier ajoute
+  SES détails ; ×32 ne pèse pas plus (moins à l'écran, moins en RAM).
+- **Contour NOIR retenu** (K = `MaitreSombre` 2e3038). ⚠️ contredit le brief `etude_brief_da_16bits.md`
+  (règle 7 + interdits « jamais noir ») : Nico tranche, le brief sera amendé en phase B. Cohérent avec son
+  F5 du 2026-10-26 (« modèle de DA = palier ×1 avec contour noir »).
+
+## Proposition en discussion (2026-12-04, 2ᵉ tour)
+- Taille du pixel de dessin par palier (px internes, ×2 à l'écran) : ×1 1 · ×2 2 · ×4 2 · ×8 2 · ×16 3 · ×32 4.
+  → densité de dessin 1 · 1 · 2 · 4 · 5,3 · 8 ; ×32 = la densité ×8 d'aujourd'hui, ×4/×8 = 4× moins
+  [calcul, non mesuré]. Seul palier sans détail ajouté : ×2 (= ×1 agrandi). Une seule taille de pixel par
+  palier pour tout l'écran (pas de mélange de tailles).
+- Détails par palier montrés : amanite (verrues 1→8, lamelles ≥×8, anneau+volve ≥×8, stries ≥×32) ;
+  rameau d'aulne (nervure ≥×8, secondaires ≥×16, dents ≥×32, vert nuit entre feuilles, noir autour) ;
+  mur (fissure ≥×8, chanfrein+éclat ≥×16, lichen ≥×32). Aplats, 3 tons + éclat, jamais de grain aléatoire.
+- Maquettes : `maquettes/1_amanite_paliers.png`, `2_feuilles_paliers.png`, `3_mur_paliers.png`,
+  `4_actuel_vs_cible_x8.png` (gauche = splats actuels ×8, droite = cible ×8 à taille nature).
+- Constat : les champignons du jeu sont dessinés ~3× plus grands que nature (ancien comme splats).
+
+## Maquette du jardin full (3ᵉ tour, 2026-12-04, demande Nico « je ne peux pas décider en l'état »)
+- `maquettes/jardin_x0_5.png` … `jardin_x32.png` : VRAI monde full (snapshot pont, été an 1, sem. 24,
+  183 plantes), centré (1000,1500) cm devant la porte sud, rendu par `maquettes/outil/jardin.py` (Python pur,
+  hors moteur, ~1,5 min les 7 paliers). Pixel = 2·f px écran, f = 1,1,2,2,2,3,4 (×0,5→×32).
+- Règle de détail démontrée : un détail de taille-monde fixe n'apparaît que s'il fait ≥ 2 px de dessin
+  (mottes ×1+, cailloux ×4+, grains ×16+, fissures/lichen des moellons) → chaque palier ajoute les siens.
+- Contour noir sur chaque objet (plantes, maison, champignons) ; vert nuit entre feuilles ; sol sans contour.
+- Synthétique : 3 amanites (×3 nature) au pied du pommier. Limites de l'OUTIL (pas du style) : houppiers
+  clairsemés (feuilles posées en bout de rameaux seulement), formes d'herbacées génériques, pas de faune,
+  d'ombre ni de paillis.
+
+## Questions ouvertes (posées 2026-12-04, 2ᵉ tour — en attente du verdict sur la maquette jardin)
+1. Les maquettes sont-elles la bonne cible ?
+2. Table de taille du pixel par palier ci-dessus OK (×2 = ×1 agrandi) ?
+3. Petits objets (champignons, bêtes) : garder l'exagération de taille, ou taille nature ?
+Ensuite : fabrication (splats contraints / grilles / hybride) famille par famille ; sort de ④-⑥.
+
+## §REPRISE
+Lire `CLAUDE.md` + ce fichier ; reprendre aux questions ouvertes (réponses de Nico dans la conversation, à
+reporter ici dès qu'elles tombent).
