@@ -1,6 +1,21 @@
 {
  "recette": "feuille_ruban_details",
  "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {
+  "azimut": "sud",
+  "elevation_deg": 45,
+  "sunK": 0.6,
+  "amb": 0.4,
+  "sky": 0.22,
+  "seuils": [
+   0.2,
+   0.4,
+   0.53,
+   0.7
+  ],
+  "trame": 0.25
+ },
+ "vues": 4,
  "px_par_cm_x1": 0.39,
  "seuil_plat": 0.3,
  "lacets": 8,
@@ -36,7 +51,7 @@
  "rond": false,
  "trous": {
   "paliers": [
-   8
+   4
   ],
   "variantes": 1,
   "degres": [
@@ -59,21 +74,22 @@
   ]
  },
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
  "planches": {
-  "x8_k13": "feuille_ruban_details_x8_k13.png",
-  "x8_k25": "feuille_ruban_details_x8_k25.png",
-  "x8_k35": "feuille_ruban_details_x8_k35.png"
+  "x4_k13": "feuille_ruban_details_x4_k13.png",
+  "x4_k25": "feuille_ruban_details_x4_k25.png",
+  "x4_k35": "feuille_ruban_details_x4_k35.png"
  },
  "pieces": [
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     0,
     0,
@@ -81,19 +97,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     1,
     0,
@@ -101,19 +117,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     2,
     0,
@@ -121,19 +137,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     3,
     0,
@@ -141,19 +157,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     4,
     0,
@@ -161,19 +177,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     5,
     0,
@@ -181,19 +197,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     6,
     0,
@@ -201,19 +217,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     7,
     0,
@@ -221,19 +237,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     8,
     0,
@@ -241,19 +257,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     9,
     0,
@@ -261,19 +277,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     10,
     0,
@@ -281,19 +297,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     11,
     0,
@@ -301,19 +317,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     12,
     0,
@@ -321,19 +337,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     13,
     0,
@@ -341,19 +357,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     14,
     0,
@@ -361,19 +377,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     15,
     0,
@@ -381,19 +397,19 @@
     0
    ],
    "attache": [
-    20,
-    20
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.125,
    "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k13",
+   "planche": "x4_k13",
    "rect": [
     16,
     0,
@@ -401,1419 +417,19 @@
     0
    ],
    "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    17,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    18,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    19,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    20,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    21,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    22,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    23,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    0,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    25,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    26,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    27,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    28,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    29,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    30,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    31,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    32,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    33,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    34,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    35,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    36,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    37,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    38,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    39,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    40,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    41,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    42,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    43,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    44,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    45,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    46,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    47,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    48,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    49,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    50,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    51,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    52,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    0,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    54,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    55,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    56,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    57,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    58,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    59,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    60,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    61,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    62,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    63,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    64,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    65,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    66,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    67,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    68,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    69,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    70,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    71,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    72,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.125,
-   "taille_cm": 3.75,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k13",
-   "rect": [
-    73,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    20,
-    20
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -13,
-    -11
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    2,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    3,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    4,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    5,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    6,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    7,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    8,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    9,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    10,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
     11,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 135,
+   "variante": 2,
+   "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    12,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    13,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    14,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    15,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    13,
-    -12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     17,
     0,
@@ -1821,19 +437,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
-   "lacet_deg": 0,
+   "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     18,
     0,
@@ -1841,19 +457,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
-   "lacet_deg": 45,
+   "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     19,
     0,
@@ -1861,19 +477,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
-   "lacet_deg": 90,
+   "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     20,
     0,
@@ -1881,19 +497,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
-   "lacet_deg": 135,
+   "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     21,
     0,
@@ -1901,19 +517,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
-   "lacet_deg": 180,
+   "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     22,
     0,
@@ -1921,19 +537,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": -30,
    "variante": 2,
-   "lacet_deg": 225,
+   "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     23,
     0,
@@ -1941,19 +557,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 270,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     24,
     0,
@@ -1961,19 +577,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 315,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     25,
     0,
@@ -1981,19 +597,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": 0,
    "variante": 0,
-   "lacet_deg": 0,
+   "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     26,
     0,
@@ -2001,19 +617,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": 0,
    "variante": 0,
-   "lacet_deg": 45,
+   "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     27,
     0,
@@ -2021,19 +637,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": 0,
    "variante": 0,
-   "lacet_deg": 90,
+   "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     28,
     0,
@@ -2041,19 +657,19 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": 0,
    "variante": 0,
-   "lacet_deg": 135,
+   "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     29,
     0,
@@ -2061,1079 +677,39 @@
     0
    ],
    "attache": [
-    37,
-    37
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
    "inclinaison_deg": 0,
    "variante": 0,
-   "lacet_deg": 180,
+   "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k25",
+   "planche": "x4_k13",
    "rect": [
     30,
     0,
-    1,
-    1
-   ],
-   "attache": [
-    2,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    32,
-    0,
     0,
     0
    ],
    "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    33,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    34,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    35,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    36,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    37,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    38,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    39,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    40,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    41,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    42,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    43,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    44,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    45,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    46,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    47,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    48,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    49,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    50,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    51,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    52,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    53,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    54,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    55,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    56,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    57,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    58,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    59,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    60,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    61,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    62,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    63,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    64,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    65,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    66,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    67,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    68,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    69,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -9,
-    16
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    71,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    72,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    73,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    74,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.25,
-   "taille_cm": 7.5,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k25",
-   "rect": [
-    75,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    37,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    0,
-    0,
-    10,
-    12
-   ],
-   "attache": [
-    -10,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
     11,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -14,
-    -1
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    13,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    14,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -1,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    16,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    17,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    18,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    19,
-    -17
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    20,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    21,
-    0,
-    9,
-    10
-   ],
-   "attache": [
-    -11,
-    -8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     31,
     0,
@@ -3141,19 +717,19 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 1,
-   "lacet_deg": 90,
+   "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     32,
     0,
@@ -3161,19 +737,19 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 1,
-   "lacet_deg": 135,
+   "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     33,
     0,
@@ -3181,39 +757,59 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 1,
-   "lacet_deg": 180,
+   "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     34,
     0,
-    1,
-    1
+    0,
+    0
    ],
    "attache": [
-    2,
-    1
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 1,
-   "lacet_deg": 225,
+   "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
+   "rect": [
+    35,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k13",
    "rect": [
     36,
     0,
@@ -3221,79 +817,619 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 1,
-   "lacet_deg": 270,
+   "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     37,
     0,
-    14,
-    15
+    0,
+    0
    ],
    "attache": [
-    18,
-    -2
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    38,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
-    52,
+    39,
     0,
-    3,
-    8
+    0,
+    0
    ],
    "attache": [
-    1,
-    -8
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
-    56,
+    40,
     0,
-    10,
-    12
+    0,
+    0
    ],
    "attache": [
-    -10,
-    -5
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
+   "rect": [
+    41,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    42,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    43,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    45,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    47,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    49,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    51,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    52,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    53,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    54,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    55,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    56,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    57,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    59,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    60,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    62,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    63,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    64,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    65,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k13",
+   "rect": [
+    66,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    11,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k13",
    "rect": [
     67,
     0,
@@ -3301,19 +1437,19 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
    "variante": 2,
-   "lacet_deg": 90,
+   "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     68,
     0,
@@ -3321,19 +1457,19 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
    "variante": 2,
-   "lacet_deg": 135,
+   "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     69,
     0,
@@ -3341,19 +1477,19 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
    "variante": 2,
-   "lacet_deg": 180,
+   "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     70,
     0,
@@ -3361,19 +1497,19 @@
     0
    ],
    "attache": [
-    50,
-    50
+    11,
+    11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
+   "palier": 4,
+   "echelle": 0.125,
+   "taille_cm": 3.75,
+   "inclinaison_deg": 30,
    "variante": 2,
-   "lacet_deg": 225,
+   "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k13",
    "rect": [
     71,
     0,
@@ -3381,1008 +1517,2888 @@
     0
    ],
    "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    72,
-    0,
-    2,
-    1
-   ],
-   "attache": [
-    17,
-    -12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    75,
-    0,
-    1,
-    10
-   ],
-   "attache": [
-    0,
-    -9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    77,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    78,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    79,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -3,
-    4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    81,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    82,
-    0,
-    2,
-    1
-   ],
-   "attache": [
-    3,
-    4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    85,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    86,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    87,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    0,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    89,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    90,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -12,
-    5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    92,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    -8,
-    9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    94,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    95,
-    0,
-    3,
-    2
-   ],
-   "attache": [
-    2,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    99,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    21,
-    5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    101,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    102,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    0,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    104,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    105,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    106,
-    0,
-    10,
-    6
-   ],
-   "attache": [
-    -8,
-    15
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    117,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    118,
-    0,
-    1,
-    1
-   ],
-   "attache": [
-    10,
+    11,
     11
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    120,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    121,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    50,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "pruine",
-   "planche": "x8_k35",
-   "rect": [
-    122,
-    0,
-    1,
-    7
-   ],
-   "attache": [
-    0,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 30,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    124,
+    0,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 30,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    125,
-    0,
     1,
-    1
+    0,
+    0,
+    0
    ],
    "attache": [
-    -8,
-    10
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 30,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    127,
+    2,
     0,
-    8,
-    14
+    0,
+    0
    ],
    "attache": [
-    -1,
-    18
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 30,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    136,
-    0,
     3,
-    25
+    0,
+    0,
+    0
    ],
    "attache": [
-    1,
-    25
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 30,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    140,
-    0,
     4,
-    6
+    0,
+    0,
+    0
    ],
    "attache": [
-    2,
-    6
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
-   "inclinaison_deg": 30,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    145,
+    5,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    17,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    18,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    19,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    22,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    23,
     0,
     1,
     1
    ],
    "attache": [
-    2,
-    4
+    0,
+    -6
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    25,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    28,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    31,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    32,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    33,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    34,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    35,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    36,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    37,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    38,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    41,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    42,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    43,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    45,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    47,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    49,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    51,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    52,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    0,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    54,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    55,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    147,
+    56,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    148,
+    57,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    149,
+    58,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    150,
+    59,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    151,
+    60,
     0,
-    13,
-    19
+    0,
+    0
    ],
    "attache": [
-    -1,
-    21
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    165,
+    61,
     0,
-    2,
-    13
+    0,
+    0
    ],
    "attache": [
-    1,
-    13
+    20,
+    20
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.35,
-   "taille_cm": 10.5,
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k25",
    "rect": [
-    168,
+    62,
     0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    63,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    64,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    65,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    66,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    67,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    68,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    69,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    70,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    71,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    72,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.25,
+   "taille_cm": 7.5,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k25",
+   "rect": [
+    73,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    20,
+    20
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
     3,
-    6
+    0,
+    0,
+    0
    ],
    "attache": [
-    2,
-    6
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    6,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    7,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    8,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    9,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    11,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    12,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    14,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    15,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    16,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    17,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    18,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    19,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    21,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    22,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    23,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    24,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    25,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    26,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    27,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    28,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    29,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    30,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    31,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    32,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    33,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    34,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    35,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    36,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    37,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    38,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    39,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    40,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    41,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    42,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    43,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    45,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    46,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    47,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    48,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    49,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    50,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    51,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    52,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    53,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    54,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    55,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    56,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    57,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    58,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    59,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.35,
+   "taille_cm": 10.5,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "pruine",
+   "planche": "x4_k35",
+   "rect": [
+    60,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    26,
+    26
+   ]
+  },
+  {
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    172,
+    61,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    173,
+    62,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    174,
+    63,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    175,
+    64,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    176,
+    65,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    177,
+    66,
     0,
-    7,
-    15
+    0,
+    0
    ],
    "attache": [
-    0,
-    15
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    185,
+    67,
     0,
-    2,
-    12
+    0,
+    0
    ],
    "attache": [
-    1,
-    16
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    188,
+    68,
     0,
-    5,
-    10
+    0,
+    0
    ],
    "attache": [
-    6,
-    14
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    194,
+    69,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    195,
+    70,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   },
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.35,
    "taille_cm": 10.5,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "pruine",
-   "planche": "x8_k35",
+   "planche": "x4_k35",
    "rect": [
-    196,
+    71,
     0,
     0,
     0
    ],
    "attache": [
-    50,
-    50
+    26,
+    26
    ]
   }
  ]

@@ -13,7 +13,7 @@ objets taille nature.
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_cuiseur_style_tomate.md` — cuiseur + famille témoin feuilles + mesure → PORTE DE DÉCISION | à faire |
+| ① | `01_cuiseur_style_tomate.md` — cuiseur + famille témoin feuilles + mesure → PORTE DE DÉCISION | **fait 2026-12-04** — porte : on continue (limite, cf. ci-dessous) |
 | ② | `02_vue_densite_orientations.md` — table densité, atlas par orientation, shaders ton → palette | à faire |
 | ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | à faire |
 | ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | à faire |
@@ -22,10 +22,47 @@ objets taille nature.
 
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier + la conception, puis le kickoff du premier tronçon « à faire ». Après chaque
-tronçon : journal ci-dessous, golden, commit. Porte de décision au ① (temps de cuisson).
+tronçon : journal ci-dessous, golden, commit. **① fait** (porte : on continue, conditions ci-dessous) → prochain =
+② (`02_vue_densite_orientations.md`) : lire le format « 4 vues » du journal ①, brancher `_o<o>` et la table densité.
 
 ## Journal des tronçons
-(vide)
+
+### ① Cuiseur « style tomate » — FAIT 2026-12-04 (golden `bce813af…` intact, aucun C# touché)
+- `tools/splat/lib/soleil.js` (neuf) : soleil sud 45° fixe au monde ramené dans le repère de l'organe
+  (`vecteur(lacet, vue)`), rampe fine 20 crans/couche, `tramer` (seuils de lumière `[0,2 0,4 0,53 0,7]` calés sur
+  la lumière mesurée des splats + Bayer 4×4 amplitude ¼ ton). `lib/codes.js` : `grille`/`piece` acceptent
+  `soleil` → ton 0-4 cuit, orientation 8 (plate), pas de filtre majoritaire. `lib/iso.js` : `DENSITE_MAX = 4`,
+  `PALIERS = [0,5 1 2 4]`. `cuire.js` : soleil PAR DÉFAUT (`--soleil 0` = ancienne cuisson, code gardé), 4 vues,
+  une recuisson par soleil distinct (8/prise), un manifeste par vue. `planche_soleil.js` (neuf). README documenté.
+- **Format (pour le ②)** : vue 0 → `<recette>.json` / `<recette>_x<z>.png` (noms d'avant) ; vue o ≥ 1 →
+  `<recette>_o<o>.json` / `<recette>_o<o>_x<z>[_k…].png` ; idem `_details`. Manifeste : `vue_orientation`, `vues: 4`,
+  `soleil{…}`. Lacet = direction à l'écran dans la vue tournée (inchangé, `LacetEcran`).
+- Vérifié : shader `palette_indexee.gdshader` lit l'orientation 8 sans modelé (ton → LUT) → compatible sans C#.
+  Sens du soleil vérifié sur boule test (gauche/haut éclairé en vue 0, cf. `planche/README.md`).
+- Feuilles recuites dans `assets/splats/plantes/feuilles/` (22 recettes + 19 `_details`, 41 tâches rc=0) ; ×8
+  purgé. **Écart transitoire jusqu'au ②** : la vue cherche encore les feuilles à densité ×8 (≥ ×8 → plus de
+  feuilles splats) et les trous D5 à ×8 ; les vues 1-3 lisent le jeu vue 0 (soleil faux) — le ② branche tout ça.
+- Planche : `planche/01_feuilles_avant_apres.png` + constats `planche/README.md`.
+
+### PORTE DE DÉCISION ① (mesures 2026-12-04)
+- Charge avant mesure (`uptime`) : 0,36 (avant), 0,89 (famille).
+- feuille_coeur seule, AVANT (×0,5→×8, 1 jeu) : **15 min 37 s** [VM, n=1] ; APRÈS (×0,5→×4, 4 vues) :
+  **59 min 26 s** [VM, n=1, charge ~1,3] → **×3,8** [n=1 recette]. Le coût vient des PHOTOS (×4 vues, ~1,1 s/pièce
+  à ×2-×4), pas des recuissons (8 × ~0,3 s/prise).
+- Famille feuilles APRÈS, réelle : **3 h 44 min murales** [VM, xargs -P 14 par recette, n=1] ; **42,9 h CPU
+  cumulées** [contention incluse] ; chemin critique = feuille_palmee seule, 3,7 h [un processus].
+  AVANT famille ≈ 11 h CPU [extrapolé ÷3,8 depuis n=1 recette].
+- Disque famille : 11,4 Mo → **29,9 Mo** (PNG 3,6 → 4,3 Mo ; JSON 7,9 → 25,5 Mo) ; 733 → 2 388 fichiers.
+  Ce sont les MANIFESTES qui pèsent (×4 jeux, JSON indenté) : à compacter (②/③ : JSON sans indentation, ou
+  manifeste commun aux 4 vues).
+- Extrapolation toutes familles (③④) : ancienne recuisson globale ~3 h murales [mesure antérieure, machine
+  chargée] × 3,8 ≈ **11-12 h murales** si parallélisé par recette [extrapolé, n=1] ; parallélisé par PRISE
+  (`--liste | xargs -P 14 … --seulement {} --cache D`, outillage existant) le chemin critique disparaît (feuilles
+  ≈ 43 h CPU / 14 ≈ 3 h) → ③④ estimés **~8-10 h murales** [extrapolé, n=1 famille].
+- **Verdict : ON CONTINUE, à la limite.** Conditions pour ③④ : (1) cuire par PRISE en parallèle, jamais une
+  recette par processus ; (2) découper ③ en lots de nuit (organes, puis têtes/fruits, puis écorces) ; (3) compacter
+  les manifestes. Replis si un lot dépasse : cuire les vues 1-3 à la demande (vue 0 seule = ÷4), réduire les
+  inclinaisons (3 → 2) ou les classes de taille k ≠ 1 aux paliers ×0,5/×1.
 
 ---
 # Historique de la conception (phase A, 2026-12-04)

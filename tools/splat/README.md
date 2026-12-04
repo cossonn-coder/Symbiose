@@ -17,7 +17,30 @@ pas dans la copie.
 `tools/splat/.gdignore` : Godot n'importe rien de ce dossier (fichiers `.obj`,
 `.js` d'ink-studio).
 
-## Plafond de densité ×8 et rangement (PASSE PIXEL-ART ②, D145 P1 + D144)
+## Soleil cuit « style tomate » (STYLISATION PIXEL-ART ①, conception `docs/rendu/splatting/conception_stylisation_pixelart.md`)
+
+- **Par défaut, `cuire.js` cuit AU SOLEIL** (`lib/soleil.js`) : soleil **plein sud, 45°**, fixe au
+  MONDE, `sunK 0,6 · amb 0,4 · sky 0,22` (réglages de la tomate prototype). Ni filtre majoritaire
+  ni contour (S2). `--soleil 0` = l'ancienne cuisson (volume seul, modelé du shader).
+- **Format** (inchangé côté octets) : G = `128 | ton << 4 | 8` — ton **0-4 cuit** (creux → éclat,
+  seuils de lumière `SEUILS`, tramage ordonné Bayer 4×4 d'amplitude ¼ de ton), orientation
+  **toujours 8 = plate** : `palette_indexee.gdshader` lit ce ton tel quel (aucun ±1/2 ton).
+- **4 jeux d'orientation de vue** (D35, quart de tour anti-horaire `WorldView._orientation`) :
+  vue 0 → `<recette>.json` + `<recette>_x<z>.png` (noms d'avant : la vue actuelle les lit) ;
+  vue o = 1, 2, 3 → `<recette>_o<o>.json` + `<recette>_o<o>_x<z>[_k…].png`. Le manifeste porte
+  `vue_orientation` (0-3), `vues: 4` et `soleil` (azimut, élévation, réglages, seuils, trame).
+  Même règle pour `<recette>_details[_o<o>]`. Le lacet d'une pièce reste celui de sa direction À
+  L'ÉCRAN dans la vue tournée (`PlantRenderer.Splats.cs LacetEcran`) : la vue o lit le jeu `_o<o>`
+  avec le même calcul de lacet (② branche cette lecture).
+- **Coût** : la lumière dépend de (lacet − quart de tour) → une recuisson `S.bake` par soleil
+  DISTINCT dans le repère de l'organe (8 pour 8 lacets × 4 vues), photos ×4.
+- Planche avant/après : `node tools/splat/planche_soleil.js <avant> <après> <sortie.png> recette…`.
+
+## Plafond de densité ×4 (STYLISATION ①) — ex-×8 (PASSE PIXEL-ART ②, D145 P1 + D144)
+
+- **STYLISATION ① : plafond ramené à ×4** (`DENSITE_MAX = 4`, `PALIERS` = ×0,5 → ×4) ; trous D5
+  et sur-couches de détail cuits à ×4. Seules les feuilles sont recuites ainsi au ① ; les autres
+  familles gardent leurs planches ×8 jusqu'aux ③④. Le texte ci-dessous (×8) est historique.
 
 - **Rien n'est cuit au-delà de ×8** : `lib/iso.js` (`DENSITE_MAX`, `PALIERS` = ×0,5 → ×8,
   `plafonner`) est la règle unique de `cuire.js`, `cuire_tapis.js`, `cuire_maison.js`,

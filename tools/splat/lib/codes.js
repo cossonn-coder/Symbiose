@@ -25,6 +25,8 @@
 // = N crans de gris répartis en tons 0 (creux) · 1 (ombre) · 2 (base) par la
 // table `tonDe` (cuire.js). Les tons 3-4 (clair,
 // éclat) ne sont JAMAIS cuits : c'est le shader qui monte vers le soleil réel.
+// STYLISATION PIXEL-ART ① (« style tomate », lib/soleil.js) : variante opt-in où la cuisson SE
+// FAIT AU SOLEIL (sud fixe au monde) : ton 0-4 cuit et tramé, orientation toujours plate (8).
 //
 // 📖 Pédagogie : on lit le splat « propriétaire » (le plus proche, opaque à
 // > 50 %) plutôt que la couleur mélangée du pixel : un code est un ENTIER, un
@@ -97,13 +99,17 @@ function tableTons(palette, rampe, tonDe, couche = 0) {
 // (lib/style.js ; jamais sur une sur-couche de DÉTAIL : un poil fin est isolé par nature) →
 // `decouper`. cuire.js appelle les étapes à part pour poser le contour sur l'union des couches.
 // `tonSplat` (option) : ton imposé par splat (ton par élément, style.tonsParElement).
+// STYLISATION ① : `opt.soleil` (lib/soleil.js) → pièce au ton cuit, sans filtre majoritaire (S2).
 function piece(photo, monde, tons, couche = 0, part = 0, opt = {}) {
-  const g = grille(photo, monde, tons, couche, part, opt.tonSplat);
-  if (part === 0) style.majoritaire(g.codes, photo.cote, photo.cote);
+  const g = grille(photo, monde, tons, couche, part, opt.tonSplat, opt.soleil);
+  if (part === 0 && !opt.soleil) style.majoritaire(g.codes, photo.cote, photo.cote);
   return decouper(g, photo);
 }
 
-function grille(photo, monde, tons, couche = 0, part = 0, tonSplat = null) {
+// STYLISATION ① : `soleil` = { lumieres, tramer } (lib/soleil.js) → le ton est la LUMIÈRE CUITE
+// (moyenne continue des échantillons, puis tramage ordonné en (X, Y)), l'orientation est « plate »
+// (8) : le shader lit ce ton tel quel. Sans `soleil` : comportement inchangé (volume + orientation).
+function grille(photo, monde, tons, couche = 0, part = 0, tonSplat = null, soleil = null) {
   const { passes: P, cote, base, lacet, ss } = photo;
   const grand = cote * ss, n = cote * cote, codes = new Uint8Array(n);
   let plats = 0, posés = 0;
@@ -135,9 +141,10 @@ function grille(photo, monde, tons, couche = 0, part = 0, tonSplat = null) {
         if (!id) continue;
         const v = tons.get(monde.data[(id - 1) * 16 + 7]);
         if (v >> 3 !== couche) continue;
-        k++; sTon += tonSplat ? tonSplat[id - 1] : v & 7;
+        k++; sTon += soleil ? soleil.lumieres.get(monde.data[(id - 1) * 16 + 7]) : tonSplat ? tonSplat[id - 1] : v & 7;
         nv[0] += P.normal[q * 3]; nv[1] += P.normal[q * 3 + 1]; nv[2] += P.normal[q * 3 + 2];
       }
+    if (soleil) { codes[i] = octetB(soleil.tramer(sTon / k, X, Y), ORIENT_PLAT); plats++; posés++; continue; }
     const l = Math.hypot(nv[0], nv[1], nv[2]) || 1;
     // Normales qui s'annulent (pli, arête) : moyenne courte → face « plate ».
     const o = l / k < SEUIL_PLAT ? ORIENT_PLAT : orientation([nv[0] / l, nv[1] / l, nv[2] / l], base, lacet);

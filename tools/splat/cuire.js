@@ -53,6 +53,13 @@
 //   `<recette>_hauts` : l'atlas du décor des paliers ×8-×32 (DecorLayer.Hauts.cs). Le kit ×4
 //   (`<recette>.json`) n'est ni recuit ni touché.
 //
+// STYLISATION PIXEL-ART ① (« style tomate », lib/soleil.js, conception §3.2) : par DÉFAUT la
+//   cuisson se fait AU SOLEIL (sud fixe au monde, ~45°) pour les 4 orientations de vue (D35) : ton
+//   0-4 cuit et tramé, orientation plate, ni filtre majoritaire ni contour (S2). Une recuisson
+//   (S.bake) par soleil DISTINCT dans le repère de l'organe (8 au plus pour 8 lacets × 4 vues).
+//   Vue 0 → `<recette>.json` (nom inchangé), vue o ≥ 1 → `<recette>_o<o>.json` + ses planches
+//   `<recette>_o<o>_x<z>.png`. `--soleil 0` = l'ancienne cuisson (volume seul, 1 jeu).
+//
 // Déterministe : graines fixes, aucune horloge dans les fichiers écrits (les
 // temps ne vont qu'à la console). Golden non concerné (outil hors moteur).
 
@@ -70,6 +77,7 @@ const controle = require('./lib/controle');
 const { CLASSES, classesDe, suffixe } = require('./lib/classes');
 const details = require('./lib/details');
 const style = require('./lib/style');
+const soleil = require('./lib/soleil');
 
 const RACINE = path.resolve(__dirname, '..', '..');
 const GRAINE = 7;
@@ -78,13 +86,13 @@ const GRAINE = 7;
 const CRANS = 10;
 const TON_DE = [0, 0, 1, 1, 1, 2, 2, 2, 2, 2];   // t < 0,2 creux · < 0,5 ombre · base
 const AMBIANT = 0.75, CIEL = 0.25;              // revers (n_y = −1) : t × 0,75
-const PALIERS_TROUS = [iso.DENSITE_MAX];        // D145 ② : planche ×8, lue dès PalierSymptomesZoom (×16)
+const PALIERS_TROUS = [iso.DENSITE_MAX];        // STYLISATION ① : planche ×4, lue dès PalierSymptomesZoom (×16)
 const TROUS_VARIANTES = 1;                      // variantes trouées (poids, cf. 00_etat ②)
 const INCLINAISONS = [-30, 0, 30];              // V retenu au ① (8 lacets × 3)
 
 function options(argv) {
   const o = { recette: argv[0], sortie: 'assets/splats', controle: null, actuel: null, lacets: null,
-    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false, contour: '1' };
+    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false, contour: '1', soleil: '1' };
   for (let i = 1; i < argv.length; i += 2) {
     const k = argv[i].replace(/^--/, ''), v = argv[i + 1];
     if (k === 'details') { o.details = true; i--; }
@@ -113,11 +121,15 @@ const tableTons = () => new Map(Array.from({ length: COUCHES },
 
 // Sculpte et cuit la recette pour une (variante, inclinaison) → monde ink-studio ;
 // `avecDetails` : ses détails ajoutés (RELIQUATS ③, couches après celles de la recette).
-function cuireMonde(L, recette, variante, inclinaisonDeg, trou = null, avecDetails = false) {
-  const B = L.makeBuilder(GRAINE, PALETTE);
+// STYLISATION ① : `sun` (repère ink de l'organe, lib/soleil.js `vecteur`) → cuisson AU SOLEIL sur
+// la rampe fine de lib/soleil.js ; null → l'ancienne cuisson sans soleil (icônes, couture du bois).
+function cuireMonde(L, recette, variante, inclinaisonDeg, trou = null, avecDetails = false, sun = null) {
+  const B = L.makeBuilder(GRAINE, sun ? soleil.PALETTE : PALETTE);
   const S = L.KIT.sculpt(L.makeSculpt(B));
-  S.sunK = 0; S.amb = AMBIANT; S.sky = CIEL;
-  const ctx = { S, K: L.KIT, M: { organe: { r: RAMPE }, couches: Array.from({ length: COUCHES }, (_, c) => ({ r: rampeCouche(c) })) }, variante, trou,
+  const rc = sun ? soleil.rampeCouche : rampeCouche;
+  if (sun) { S.sun = sun; S.sunK = soleil.SUNK; S.amb = soleil.AMB; S.sky = soleil.SKY; }
+  else { S.sunK = 0; S.amb = AMBIANT; S.sky = CIEL; }
+  const ctx = { S, K: L.KIT, M: { organe: { r: rc(0) }, couches: Array.from({ length: COUCHES }, (_, c) => ({ r: rc(c) })) }, variante, trou,
     inclinaison: (inclinaisonDeg * Math.PI) / 180 };
   const sites = recette.sculpter(ctx);
   if (avecDetails) details.sculpter(ctx, recette, sites, (recette.couches || [0]).length);
@@ -154,45 +166,64 @@ function plan(recette, o) {
 
 const idPrise = (trou, variante, inclinaison) => `i${inclinaison}_v${variante}${trou ? '_' + trou.type + trou.degre : ''}`;
 
+// STYLISATION ① : les couples (lacet k, vue) d'une prise, groupés par soleil DISTINCT dans le repère
+// de l'organe (ordre d'apparition, déterministe). Sans soleil : un seul groupe, vue 0.
+function groupesSoleil(lacets, avecSoleil) {
+  if (!avecSoleil) return [{ sun: null, couples: Array.from({ length: lacets }, (_, k) => [k, 0]) }];
+  const g = new Map();
+  for (const vue of soleil.VUES)
+    for (let k = 0; k < lacets; k++) {
+      const sun = soleil.vecteur((2 * Math.PI * k) / lacets, vue), cle = sun.join(',');
+      if (!g.has(cle)) g.set(cle, { sun, couples: [] });
+      g.get(cle).couples.push([k, vue]);
+    }
+  return [...g.values()];
+}
+
 // Cuit toutes les pièces d'une recette. Retourne { pieces, temps }.
 function cuireRecette(recette, o) {
   const L = ink.load();
-  const tons = tableTons();
+  const avecSoleil = o.soleil !== '0';
+  const tons = avecSoleil ? soleil.tableCouches() : tableTons();
+  const sol = avecSoleil ? { lumieres: soleil.tableLumieres(), tramer: soleil.tramer } : null;
   const pieces = [], temps = { monde: [], photo: new Map() };
   for (const { trou, variante, inclinaison, zooms } of plan(recette, o)) {
     // SOL & MÉTÉO ⑧ : une PRISE (inclinaison, variante, trou) = une tâche parallélisable ;
     // `--seulement ID --cache D` la cuit seule dans le cache, l'assemblage relit le cache.
     const id = idPrise(trou, variante, inclinaison);
     if (o.seulement && o.seulement !== id) continue;
-    const cache = o.cache && path.resolve(RACINE, o.cache, `${recette.nom}_${o.paliers.join('_')}_${id}.json`);
+    const cache = o.cache && path.resolve(RACINE, o.cache, `${recette.nom}_${o.paliers.join('_')}_${id}${avecSoleil ? '_soleil' : ''}.json`);
     if (cache && !o.seulement && fs.existsSync(cache)) {
       for (const p of JSON.parse(fs.readFileSync(cache, 'utf8'))) pieces.push({ ...p, rgba: Buffer.from(p.rgba, 'base64') });
       continue;
     }
     const debut = pieces.length;
-    let t = process.hrtime.bigint();
-    const monde = cuireMonde(L, recette, variante, inclinaison, trou, o.details);
-    const tonSplat = tonsElements(recette, monde, tons);
-    temps.monde.push(Number(process.hrtime.bigint() - t) / 1e6);
-    for (const q of zooms)
-      for (let k = 0; k < o.lacets; k++) {
-        const lacetDeg = (360 * k) / o.lacets;
-        t = process.hrtime.bigint();
-        const couches = o.details ? coucheDetails(recette) : recette.couches || [null];
-        const prendre = z => {
-          const photo = iso.photographier(ink, monde, recette.rayonCm, z, (lacetDeg * Math.PI) / 180);
-          if (o.details) return couches.map((n, c) => (c < o.base ? codes.piece(photo, monde, tons, c)
-            : codes.piece(photo, monde, tons, c, PART_DETAIL)));
-          return styliser(photo, monde, tons, couches.length, tonSplat, recette.contour && o.contour !== '0' && q.z >= style.PALIER_CONTOUR);
-        };
-        const ps = q.boite ? ajuster(prendre, q.z, q.boite) : prendre(q.z * q.k);
-        const dt = Number(process.hrtime.bigint() - t) / 1e6;
-        const cle = q.taille ? 't' + q.taille : q.z * q.k;
-        const [n, s] = temps.photo.get(cle) || [0, 0];
-        temps.photo.set(cle, [n + 1, s + dt]);
-        ps.forEach((p, c) => pieces.push({ palier: q.z, planche: q.planche, taille: q.taille, k: q.k, tailleCm: q.tailleCm, trou, inclinaison,
-          variante, lacet: lacetDeg, ...(couches[c] ? { couche: couches[c], ic: c } : {}), ...p }));
-      }
+    for (const { sun, couples } of groupesSoleil(o.lacets, avecSoleil)) {
+      let t = process.hrtime.bigint();
+      const monde = cuireMonde(L, recette, variante, inclinaison, trou, o.details, sun);
+      const tonSplat = avecSoleil ? null : tonsElements(recette, monde, tons);
+      temps.monde.push(Number(process.hrtime.bigint() - t) / 1e6);
+      for (const q of zooms)
+        for (const [k, vue] of couples) {
+          const lacetDeg = (360 * k) / o.lacets;
+          t = process.hrtime.bigint();
+          const couches = o.details ? coucheDetails(recette) : recette.couches || [null];
+          const prendre = z => {
+            const photo = iso.photographier(ink, monde, recette.rayonCm, z, (lacetDeg * Math.PI) / 180);
+            if (o.details) return couches.map((n, c) => (c < o.base ? codes.piece(photo, monde, tons, c, 0, { soleil: sol })
+              : codes.piece(photo, monde, tons, c, PART_DETAIL, { soleil: sol })));
+            if (sol) return couches.map((n, c) => codes.decouper(codes.grille(photo, monde, tons, c, 0, null, sol), photo));
+            return styliser(photo, monde, tons, couches.length, tonSplat, recette.contour && o.contour !== '0' && q.z >= style.PALIER_CONTOUR);
+          };
+          const ps = q.boite ? ajuster(prendre, q.z, q.boite) : prendre(q.z * q.k);
+          const dt = Number(process.hrtime.bigint() - t) / 1e6;
+          const cle = q.taille ? 't' + q.taille : q.z * q.k;
+          const [n, s] = temps.photo.get(cle) || [0, 0];
+          temps.photo.set(cle, [n + 1, s + dt]);
+          ps.forEach((p, c) => pieces.push({ palier: q.z, planche: q.planche, taille: q.taille, k: q.k, tailleCm: q.tailleCm, trou, inclinaison,
+            variante, lacet: lacetDeg, vue, ...(couches[c] ? { couche: couches[c], ic: c } : {}), ...p }));
+        }
+    }
     if (cache) {
       fs.mkdirSync(path.dirname(cache), { recursive: true });
       fs.writeFileSync(cache, JSON.stringify(pieces.slice(debut).map(p => ({ ...p, rgba: Buffer.from(p.rgba).toString('base64') }))));
@@ -271,10 +302,10 @@ function ecrireControle(dossier, nom, pieces, o) {
   // d'avant sur la classe la plus proche de k = 1.
   const ks = [...new Set(pieces.map(p => p.k))];
   const kRef = ks.reduce((b, k) => (Math.abs(Math.log(k)) < Math.abs(Math.log(b)) ? k : b));
-  const classes = ks.map(k => pieces.find(p => p.k === k && p.palier === 8 && p.lacet === 0 && p.inclinaison === 0
+  const classes = ks.map(k => pieces.find(p => p.k === k && p.palier === iso.DENSITE_MAX && p.lacet === 0 && p.inclinaison === 0
     && p.variante === 0 && !p.trou && p.w > 0)).filter(Boolean);
   pieces = pieces.filter(p => p.k === kRef);
-  const lignes = [classes], zooms = [8];
+  const lignes = [classes], zooms = [iso.DENSITE_MAX];
   for (const z of o.paliers)
     for (const inc of o.inclinaisons) {
       lignes.push(pieces.filter(p => p.palier === z && p.inclinaison === inc && p.variante === 0 && !p.trou && p.w > 0));
@@ -321,16 +352,20 @@ function principal() {
     o.base = (recette.couches || [0]).length;
   }
   if (o.paliers === null) o.paliers = recette.paliers || iso.PALIERS;
-  o.paliers = iso.plafonner(o.paliers);   // D145 ② : rien au-delà de ×8
-  if (o.echelles) o.echelles = o.echelles.filter(k => 4 * k <= iso.DENSITE_MAX);   // `_hauts` : planche x<4k> ≤ ×8
+  o.paliers = iso.plafonner(o.paliers);   // STYLISATION ① : rien au-delà de ×4 (iso.DENSITE_MAX)
+  if (o.echelles) o.echelles = o.echelles.filter(k => 4 * k <= iso.DENSITE_MAX);   // `_hauts` : planche x<4k> ≤ densité max
   if (o.liste) { for (const q of plan(recette, o)) console.log(idPrise(q.trou, q.variante, q.inclinaison)); return; }
   const t0 = process.hrtime.bigint();
   if (o.seulement) { const n = cuireRecette(recette, o).pieces.length; console.log(`${o.seulement} : ${n} pièces en cache`); return; }
   const tout = cuireRecette(recette, o), temps = tout.temps;
   // --details : seules les couches de détail sont écrites ; la base sert au contrôle.
   const pieces = o.details ? tout.pieces.filter(p => !p.couche.startsWith('base:')) : tout.pieces;
+  const avecSoleil = o.soleil !== '0';
   const meta = {
     format: 'R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé',
+    // STYLISATION ① : ton cuit au soleil (orientation toujours 8 = plate), jeu de la vue D35 `vue_orientation`.
+    ...(avecSoleil ? { soleil: { azimut: 'sud', elevation_deg: soleil.ELEVATION_DEG, sunK: soleil.SUNK, amb: soleil.AMB,
+      sky: soleil.SKY, seuils: soleil.SEUILS, trame: soleil.TRAME }, vues: soleil.VUES.length } : {}),
     px_par_cm_x1: iso.PX_PAR_CM_X, seuil_plat: codes.SEUIL_PLAT,
     lacets: o.lacets, inclinaisons_deg: o.inclinaisons, variantes: recette.variantes,
     ...(o.echelles ? { echelles: o.echelles } : {}),
@@ -346,8 +381,11 @@ function principal() {
     attache: 'px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle'
   };
   const nom = recette.nom + (o.details ? '_details' : o.echelles ? '_hauts' : '');
-  const fichiers = planche.ecrire(png, path.resolve(RACINE, o.sortie), nom, meta, pieces);
-  if (o.controle) fichiers.push(ecrireControle(path.resolve(RACINE, o.controle), nom, o.details ? tout.pieces : pieces, o));
+  // Un manifeste (+ ses planches) par orientation de vue : vue 0 sous le nom d'avant, vue o sous `_o<o>`.
+  const fichiers = (avecSoleil ? soleil.VUES : [0]).flatMap(v => planche.ecrire(png, path.resolve(RACINE, o.sortie),
+    v ? `${nom}_o${v}` : nom, avecSoleil ? { ...meta, vue_orientation: v } : meta, pieces.filter(p => p.vue === v)));
+  const vue0 = p => p.vue === 0;
+  if (o.controle) fichiers.push(ecrireControle(path.resolve(RACINE, o.controle), nom, (o.details ? tout.pieces : pieces).filter(vue0), o));
   const total = Number(process.hrtime.bigint() - t0) / 1e6;
   const vides = pieces.filter(p => p.w === 0).length;
   console.log(`${recette.nom} : ${pieces.length} pièces (${vides} vides), ${total.toFixed(0)} ms au total`);

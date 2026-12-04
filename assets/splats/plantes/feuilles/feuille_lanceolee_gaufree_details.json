@@ -1,6 +1,21 @@
 {
  "recette": "feuille_lanceolee_gaufree_details",
  "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {
+  "azimut": "sud",
+  "elevation_deg": 45,
+  "sunK": 0.6,
+  "amb": 0.4,
+  "sky": 0.22,
+  "seuils": [
+   0.2,
+   0.4,
+   0.53,
+   0.7
+  ],
+  "trame": 0.25
+ },
+ "vues": 4,
  "px_par_cm_x1": 0.39,
  "seuil_plat": 0.3,
  "lacets": 8,
@@ -36,7 +51,7 @@
  "rond": false,
  "trous": {
   "paliers": [
-   8
+   4
   ],
   "variantes": 1,
   "degres": [
@@ -59,21 +74,2902 @@
   ]
  },
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
  "planches": {
-  "x8_k50": "feuille_lanceolee_gaufree_details_x8_k50.png",
-  "x8": "feuille_lanceolee_gaufree_details_x8.png",
-  "x8_k200": "feuille_lanceolee_gaufree_details_x8_k200.png"
+  "x4_k50": "feuille_lanceolee_gaufree_details_x4_k50.png",
+  "x4": "feuille_lanceolee_gaufree_details_x4.png",
+  "x4_k200": "feuille_lanceolee_gaufree_details_x4_k200.png"
  },
  "pieces": [
   {
-   "palier": 8,
+   "palier": 4,
    "echelle": 0.5,
    "taille_cm": 7,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4_k50",
+   "rect": [
+    0,
+    0,
+    8,
+    11
+   ],
+   "attache": [
+    -2,
+    -3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    9,
+    0,
+    7,
+    7
+   ],
+   "attache": [
+    -3,
+    -4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    17,
+    0,
+    11,
+    8
+   ],
+   "attache": [
+    -2,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    29,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -11,
+    -6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    31,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    32,
+    0,
+    8,
+    5
+   ],
+   "attache": [
+    -2,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    41,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    42,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    43,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    44,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    45,
+    0,
+    8,
+    6
+   ],
+   "attache": [
+    12,
+    -3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    54,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    11,
+    -7
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    56,
+    0,
+    8,
+    12
+   ],
+   "attache": [
+    9,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    65,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    7,
+    -11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    67,
+    0,
+    5,
+    14
+   ],
+   "attache": [
+    2,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    73,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    74,
+    0,
+    8,
+    11
+   ],
+   "attache": [
+    -2,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    83,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    -6,
+    -11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    87,
+    0,
+    9,
+    6
+   ],
+   "attache": [
+    -4,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    97,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    -9,
+    -6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    101,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    102,
+    0,
+    8,
+    4
+   ],
+   "attache": [
+    -2,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    111,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    112,
+    0,
+    2,
+    1
+   ],
+   "attache": [
+    -1,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    115,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    116,
+    0,
+    2,
+    1
+   ],
+   "attache": [
+    7,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    119,
+    0,
+    8,
+    6
+   ],
+   "attache": [
+    12,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    128,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    129,
+    0,
+    7,
+    9
+   ],
+   "attache": [
+    9,
+    -4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    137,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    2,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    139,
+    0,
+    5,
+    13
+   ],
+   "attache": [
+    2,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    145,
+    0,
+    1,
+    8
+   ],
+   "attache": [
+    2,
+    -5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    147,
+    0,
+    9,
+    13
+   ],
+   "attache": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    157,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    158,
+    0,
+    7,
+    5
+   ],
+   "attache": [
+    -6,
+    -4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    166,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    167,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    168,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    -2,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    172,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    173,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    174,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    175,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    176,
+    0,
+    8,
+    6
+   ],
+   "attache": [
+    12,
+    -3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    185,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    186,
+    0,
+    8,
+    12
+   ],
+   "attache": [
+    9,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    195,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    196,
+    0,
+    5,
+    14
+   ],
+   "attache": [
+    2,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": -30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    202,
+    0,
+    2,
+    5
+   ],
+   "attache": [
+    -1,
+    -3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    205,
+    0,
+    10,
+    7
+   ],
+   "attache": [
+    -2,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    216,
+    0,
+    4,
+    1
+   ],
+   "attache": [
+    -2,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    221,
+    0,
+    8,
+    2
+   ],
+   "attache": [
+    -6,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    230,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    231,
+    0,
+    9,
+    4
+   ],
+   "attache": [
+    -2,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    241,
+    0,
+    8,
+    4
+   ],
+   "attache": [
+    -2,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    250,
+    0,
+    1,
+    6
+   ],
+   "attache": [
+    0,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    252,
+    0,
+    3,
+    1
+   ],
+   "attache": [
+    1,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    256,
+    0,
+    7,
+    3
+   ],
+   "attache": [
+    10,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    264,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    2,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    266,
+    0,
+    10,
+    3
+   ],
+   "attache": [
+    15,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    277,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    13,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    279,
+    0,
+    10,
+    7
+   ],
+   "attache": [
+    11,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    290,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    4,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    294,
+    0,
+    2,
+    9
+   ],
+   "attache": [
+    0,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    297,
+    0,
+    2,
+    7
+   ],
+   "attache": [
+    -1,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    300,
+    0,
+    10,
+    7
+   ],
+   "attache": [
+    -2,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    311,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -8,
+    -6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    313,
+    0,
+    10,
+    3
+   ],
+   "attache": [
+    -5,
+    1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    324,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -15,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    326,
+    0,
+    7,
+    3
+   ],
+   "attache": [
+    -4,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    334,
+    0,
+    2,
+    2
+   ],
+   "attache": [
+    -10,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    337,
+    0,
+    3,
+    6
+   ],
+   "attache": [
+    0,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    341,
+    0,
+    2,
+    4
+   ],
+   "attache": [
+    -2,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    344,
+    0,
+    8,
+    3
+   ],
+   "attache": [
+    11,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    353,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    8,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    355,
+    0,
+    11,
+    3
+   ],
+   "attache": [
+    15,
+    1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    367,
+    0,
+    13,
+    2
+   ],
+   "attache": [
+    15,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    381,
+    0,
+    9,
+    6
+   ],
+   "attache": [
+    11,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    391,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    11,
+    -6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    393,
+    0,
+    3,
+    9
+   ],
+   "attache": [
+    1,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    397,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    398,
+    0,
+    10,
+    7
+   ],
+   "attache": [
+    -2,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    409,
+    0,
+    1,
+    4
+   ],
+   "attache": [
+    -9,
+    -3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    411,
+    0,
+    10,
+    2
+   ],
+   "attache": [
+    -5,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    422,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    423,
+    0,
+    8,
+    3
+   ],
+   "attache": [
+    -4,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    432,
+    0,
+    6,
+    1
+   ],
+   "attache": [
+    -2,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    439,
+    0,
+    1,
+    6
+   ],
+   "attache": [
+    0,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    441,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    3,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    443,
+    0,
+    8,
+    3
+   ],
+   "attache": [
+    11,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    452,
+    0,
+    5,
+    2
+   ],
+   "attache": [
+    9,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    458,
+    0,
+    11,
+    2
+   ],
+   "attache": [
+    15,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    470,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    5,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    472,
+    0,
+    10,
+    7
+   ],
+   "attache": [
+    11,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    483,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    7,
+    -2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    485,
+    0,
+    2,
+    9
+   ],
+   "attache": [
+    1,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 0,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    488,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -3,
+    -6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    490,
+    0,
+    8,
+    1
+   ],
+   "attache": [
+    -3,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    499,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -4,
+    1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    501,
+    0,
+    10,
+    4
+   ],
+   "attache": [
+    -5,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    512,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    513,
+    0,
+    10,
+    10
+   ],
+   "attache": [
+    -1,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    524,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -8,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    526,
+    0,
+    4,
+    11
+   ],
+   "attache": [
+    2,
+    12
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    531,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    1,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    533,
+    0,
+    8,
+    7
+   ],
+   "attache": [
+    10,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    542,
+    0,
+    2,
+    1
+   ],
+   "attache": [
+    10,
+    9
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    545,
+    0,
+    9,
+    4
+   ],
+   "attache": [
+    14,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    555,
+    0,
+    2,
+    1
+   ],
+   "attache": [
+    5,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    558,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    10,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    560,
+    0,
+    7,
+    1
+   ],
+   "attache": [
+    8,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    568,
+    0,
+    4,
+    3
+   ],
+   "attache": [
+    2,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 0,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    573,
+    0,
+    6,
+    1
+   ],
+   "attache": [
+    3,
+    -1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    580,
+    0,
+    6,
+    1
+   ],
+   "attache": [
+    -5,
+    1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    587,
+    0,
+    7,
+    1
+   ],
+   "attache": [
+    -1,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    595,
+    0,
+    10,
+    5
+   ],
+   "attache": [
+    -5,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    606,
+    0,
+    2,
+    3
+   ],
+   "attache": [
+    -12,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    609,
+    0,
+    8,
+    8
+   ],
+   "attache": [
+    -3,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    618,
+    0,
+    9,
+    9
+   ],
+   "attache": [
+    -2,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    628,
+    0,
+    5,
+    11
+   ],
+   "attache": [
+    2,
+    12
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    634,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -2,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    636,
+    0,
+    8,
+    7
+   ],
+   "attache": [
+    10,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    645,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    7,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    649,
+    0,
+    9,
+    4
+   ],
+   "attache": [
+    13,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    659,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    13,
+    6
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    661,
+    0,
+    6,
+    1
+   ],
+   "attache": [
+    10,
+    1
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    668,
+    0,
+    9,
+    3
+   ],
+   "attache": [
+    10,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    678,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    1,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 1,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    682,
+    0,
+    3,
+    2
+   ],
+   "attache": [
+    3,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    686,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -10,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 0,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    688,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    689,
+    0,
+    10,
+    4
+   ],
+   "attache": [
+    -5,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 45,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    700,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -6,
+    2
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    702,
+    0,
+    10,
+    10
+   ],
+   "attache": [
+    -1,
+    10
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 90,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    713,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    -2,
+    4
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    715,
+    0,
+    3,
+    12
+   ],
+   "attache": [
+    1,
+    13
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 135,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    719,
+    0,
+    0,
+    0
+   ],
+   "attache": [
+    22,
+    22
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    720,
+    0,
+    10,
+    11
+   ],
+   "attache": [
+    10,
+    11
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 180,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    731,
+    0,
+    1,
+    1
+   ],
+   "attache": [
+    4,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    733,
+    0,
+    10,
+    4
+   ],
+   "attache": [
+    14,
+    5
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 225,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    744,
+    0,
+    7,
+    3
+   ],
+   "attache": [
+    9,
+    3
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    752,
+    0,
+    8,
+    1
+   ],
+   "attache": [
+    10,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 270,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    761,
+    0,
+    4,
+    1
+   ],
+   "attache": [
+    5,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "nervures",
+   "planche": "x4_k50",
+   "rect": [
+    766,
+    0,
+    2,
+    3
+   ],
+   "attache": [
+    0,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 0.5,
+   "taille_cm": 7,
+   "inclinaison_deg": 30,
+   "variante": 2,
+   "lacet_deg": 315,
+   "couche": "poils",
+   "planche": "x4_k50",
+   "rect": [
+    769,
+    0,
+    5,
+    1
+   ],
+   "attache": [
+    2,
+    0
+   ]
+  },
+  {
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
+   "inclinaison_deg": -30,
+   "variante": 0,
+   "lacet_deg": 0,
+   "couche": "nervures",
+   "planche": "x4",
    "rect": [
     0,
     0,
@@ -86,14 +2982,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     18,
     0,
@@ -106,14 +3002,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     37,
     0,
@@ -126,14 +3022,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     61,
     0,
@@ -146,14 +3042,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     80,
     0,
@@ -166,14 +3062,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     87,
     0,
@@ -186,14 +3082,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     104,
     0,
@@ -206,14 +3102,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     105,
     0,
@@ -226,14 +3122,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     117,
     0,
@@ -246,14 +3142,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     118,
     0,
@@ -266,14 +3162,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     135,
     0,
@@ -286,14 +3182,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     159,
     0,
@@ -306,14 +3202,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     178,
     0,
@@ -326,14 +3222,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     196,
     0,
@@ -346,14 +3242,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     214,
     0,
@@ -366,14 +3262,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     225,
     0,
@@ -386,14 +3282,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     240,
     0,
@@ -406,14 +3302,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     259,
     0,
@@ -426,14 +3322,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     278,
     0,
@@ -446,14 +3342,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     302,
     0,
@@ -466,14 +3362,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     323,
     0,
@@ -486,14 +3382,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     325,
     0,
@@ -506,14 +3402,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     342,
     0,
@@ -526,14 +3422,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     343,
     0,
@@ -546,14 +3442,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     358,
     0,
@@ -566,14 +3462,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     363,
     0,
@@ -586,14 +3482,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     382,
     0,
@@ -606,14 +3502,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     407,
     0,
@@ -626,14 +3522,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     429,
     0,
@@ -646,14 +3542,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     447,
     0,
@@ -666,14 +3562,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     466,
     0,
@@ -686,14 +3582,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     478,
     0,
@@ -706,14 +3602,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     494,
     0,
@@ -726,14 +3622,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     513,
     0,
@@ -746,14 +3642,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     532,
     0,
@@ -766,14 +3662,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     556,
     0,
@@ -786,14 +3682,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     578,
     0,
@@ -806,14 +3702,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     579,
     0,
@@ -826,14 +3722,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     594,
     0,
@@ -846,14 +3742,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     595,
     0,
@@ -866,14 +3762,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     608,
     0,
@@ -886,14 +3782,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     610,
     0,
@@ -906,14 +3802,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     626,
     0,
@@ -926,14 +3822,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     650,
     0,
@@ -946,14 +3842,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     672,
     0,
@@ -966,14 +3862,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     691,
     0,
@@ -986,14 +3882,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     710,
     0,
@@ -1006,14 +3902,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     722,
     0,
@@ -1026,14 +3922,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     738,
     0,
@@ -1046,14 +3942,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     760,
     0,
@@ -1066,14 +3962,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     782,
     0,
@@ -1086,14 +3982,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     811,
     0,
@@ -1106,14 +4002,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     837,
     0,
@@ -1126,14 +4022,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     858,
     0,
@@ -1146,14 +4042,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     879,
     0,
@@ -1166,14 +4062,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     888,
     0,
@@ -1186,14 +4082,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     900,
     0,
@@ -1206,14 +4102,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     922,
     0,
@@ -1226,14 +4122,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     943,
     0,
@@ -1246,14 +4142,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     973,
     0,
@@ -1266,14 +4162,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     999,
     0,
@@ -1286,14 +4182,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1021,
     0,
@@ -1306,14 +4202,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1041,
     0,
@@ -1326,14 +4222,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1051,
     0,
@@ -1346,14 +4242,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1065,
     0,
@@ -1366,14 +4262,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1088,
     0,
@@ -1386,14 +4282,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1110,
     0,
@@ -1406,14 +4302,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1140,
     0,
@@ -1426,14 +4322,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1167,
     0,
@@ -1446,14 +4342,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1188,
     0,
@@ -1466,14 +4362,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1209,
     0,
@@ -1486,14 +4382,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1220,
     0,
@@ -1506,14 +4402,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1235,
     0,
@@ -1526,14 +4422,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1257,
     0,
@@ -1546,14 +4442,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1278,
     0,
@@ -1566,14 +4462,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1308,
     0,
@@ -1586,14 +4482,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1334,
     0,
@@ -1606,14 +4502,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1357,
     0,
@@ -1626,14 +4522,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1379,
     0,
@@ -1646,14 +4542,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1390,
     0,
@@ -1666,14 +4562,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1406,
     0,
@@ -1686,14 +4582,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1429,
     0,
@@ -1706,14 +4602,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1449,
     0,
@@ -1726,14 +4622,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1480,
     0,
@@ -1746,14 +4642,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1508,
     0,
@@ -1766,14 +4662,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1531,
     0,
@@ -1786,14 +4682,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1552,
     0,
@@ -1806,14 +4702,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1561,
     0,
@@ -1826,14 +4722,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1577,
     0,
@@ -1846,14 +4742,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1600,
     0,
@@ -1866,14 +4762,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1621,
     0,
@@ -1886,14 +4782,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1652,
     0,
@@ -1906,14 +4802,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1679,
     0,
@@ -1926,14 +4822,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1702,
     0,
@@ -1946,14 +4842,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1724,
     0,
@@ -1966,14 +4862,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1735,
     0,
@@ -1986,14 +4882,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1751,
     0,
@@ -2006,14 +4902,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1772,
     0,
@@ -2026,14 +4922,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1791,
     0,
@@ -2046,14 +4942,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1819,
     0,
@@ -2066,14 +4962,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1845,
     0,
@@ -2086,14 +4982,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1866,
     0,
@@ -2106,14 +5002,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1886,
     0,
@@ -2126,14 +5022,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1896,
     0,
@@ -2146,14 +5042,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1910,
     0,
@@ -2166,14 +5062,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1931,
     0,
@@ -2186,14 +5082,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1953,
     0,
@@ -2206,14 +5102,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     1981,
     0,
@@ -2226,14 +5122,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     2005,
     0,
@@ -2246,14 +5142,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     2025,
     0,
@@ -2266,14 +5162,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     0,
     30,
@@ -2286,14 +5182,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     8,
     30,
@@ -2306,14 +5202,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     21,
     30,
@@ -2326,14 +5222,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     37,
     30,
@@ -2346,14 +5242,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     57,
     30,
@@ -2366,14 +5262,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     84,
     30,
@@ -2386,14 +5282,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     109,
     30,
@@ -2406,14 +5302,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     130,
     30,
@@ -2426,14 +5322,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     150,
     30,
@@ -2446,14 +5342,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     162,
     30,
@@ -2466,14 +5362,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     178,
     30,
@@ -2486,14 +5382,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     199,
     30,
@@ -2506,14 +5402,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     219,
     30,
@@ -2526,14 +5422,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     246,
     30,
@@ -2546,14 +5442,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     271,
     30,
@@ -2566,14 +5462,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     292,
     30,
@@ -2586,14 +5482,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     311,
     30,
@@ -2606,14 +5502,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     318,
     30,
@@ -2626,14 +5522,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     334,
     30,
@@ -2646,14 +5542,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     354,
     30,
@@ -2666,14 +5562,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     375,
     30,
@@ -2686,14 +5582,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     403,
     30,
@@ -2706,14 +5602,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     427,
     30,
@@ -2726,14 +5622,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     448,
     30,
@@ -2746,14 +5642,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     469,
     30,
@@ -2766,14 +5662,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     481,
     30,
@@ -2786,14 +5682,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     497,
     30,
@@ -2806,14 +5702,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     518,
     30,
@@ -2826,14 +5722,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     540,
     30,
@@ -2846,14 +5742,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     568,
     30,
@@ -2866,14 +5762,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     591,
     30,
@@ -2886,14 +5782,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     612,
     30,
@@ -2906,14 +5802,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     631,
     30,
@@ -2926,14 +5822,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 0.5,
-   "taille_cm": 7,
+   "palier": 4,
+   "echelle": 1,
+   "taille_cm": 14,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8_k50",
+   "planche": "x4",
    "rect": [
     642,
     30,
@@ -2946,14 +5842,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     0,
     0,
@@ -2966,14 +5862,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     36,
     0,
@@ -2986,14 +5882,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     73,
     0,
@@ -3006,14 +5902,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     121,
     0,
@@ -3026,14 +5922,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     164,
     0,
@@ -3046,14 +5942,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     190,
     0,
@@ -3066,14 +5962,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     225,
     0,
@@ -3086,14 +5982,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     226,
     0,
@@ -3106,14 +6002,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     255,
     0,
@@ -3126,14 +6022,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     273,
     0,
@@ -3146,14 +6042,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     306,
     0,
@@ -3166,14 +6062,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     354,
     0,
@@ -3186,14 +6082,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     397,
     0,
@@ -3206,14 +6102,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     432,
     0,
@@ -3226,14 +6122,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     467,
     0,
@@ -3246,14 +6142,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     488,
     0,
@@ -3266,14 +6162,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     517,
     0,
@@ -3286,14 +6182,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     554,
     0,
@@ -3306,14 +6202,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     591,
     0,
@@ -3326,14 +6222,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     640,
     0,
@@ -3346,14 +6242,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     684,
     0,
@@ -3366,14 +6262,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     704,
     0,
@@ -3386,14 +6282,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     741,
     0,
@@ -3406,14 +6302,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     742,
     0,
@@ -3426,14 +6322,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     773,
     0,
@@ -3446,14 +6342,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     807,
     0,
@@ -3466,14 +6362,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     844,
     0,
@@ -3486,14 +6382,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     893,
     0,
@@ -3506,14 +6402,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     937,
     0,
@@ -3526,14 +6422,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     974,
     0,
@@ -3546,14 +6442,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1011,
     0,
@@ -3566,14 +6462,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1035,
     0,
@@ -3586,14 +6482,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1067,
     0,
@@ -3606,14 +6502,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1104,
     0,
@@ -3626,14 +6522,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1141,
     0,
@@ -3646,14 +6542,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1190,
     0,
@@ -3666,14 +6562,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1233,
     0,
@@ -3686,14 +6582,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1248,
     0,
@@ -3706,14 +6602,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1284,
     0,
@@ -3726,14 +6622,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1285,
     0,
@@ -3746,14 +6642,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1314,
     0,
@@ -3766,14 +6662,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1336,
     0,
@@ -3786,14 +6682,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1370,
     0,
@@ -3806,14 +6702,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1418,
     0,
@@ -3826,14 +6722,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1461,
     0,
@@ -3846,14 +6742,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1498,
     0,
@@ -3866,14 +6762,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1535,
     0,
@@ -3886,14 +6782,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": -30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1558,
     0,
@@ -3906,14 +6802,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1588,
     0,
@@ -3926,14 +6822,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1632,
     0,
@@ -3946,14 +6842,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1676,
     0,
@@ -3966,14 +6862,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1735,
     0,
@@ -3986,14 +6882,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1788,
     0,
@@ -4006,14 +6902,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1831,
     0,
@@ -4026,14 +6922,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1873,
     0,
@@ -4046,14 +6942,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1893,
     0,
@@ -4066,14 +6962,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1922,
     0,
@@ -4086,14 +6982,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1966,
     0,
@@ -4106,14 +7002,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     0,
     56,
@@ -4126,14 +7022,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     59,
     56,
@@ -4146,14 +7042,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     112,
     56,
@@ -4166,14 +7062,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     156,
     56,
@@ -4186,14 +7082,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     198,
     56,
@@ -4206,14 +7102,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     219,
     56,
@@ -4226,14 +7122,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     248,
     56,
@@ -4246,14 +7142,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     292,
     56,
@@ -4266,14 +7162,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     337,
     56,
@@ -4286,14 +7182,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     396,
     56,
@@ -4306,14 +7202,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     450,
     56,
@@ -4326,14 +7222,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     494,
     56,
@@ -4346,14 +7242,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     537,
     56,
@@ -4366,14 +7262,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     561,
     56,
@@ -4386,14 +7282,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     593,
     56,
@@ -4406,14 +7302,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     637,
     56,
@@ -4426,14 +7322,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     682,
     56,
@@ -4446,14 +7342,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     741,
     56,
@@ -4466,14 +7362,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     795,
     56,
@@ -4486,14 +7382,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     839,
     56,
@@ -4506,14 +7402,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     882,
     56,
@@ -4526,14 +7422,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     904,
     56,
@@ -4546,14 +7442,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     936,
     56,
@@ -4566,14 +7462,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     981,
     56,
@@ -4586,14 +7482,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1026,
     56,
@@ -4606,14 +7502,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1087,
     56,
@@ -4626,14 +7522,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1141,
     56,
@@ -4646,14 +7542,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1185,
     56,
@@ -4666,14 +7562,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1227,
     56,
@@ -4686,14 +7582,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1250,
     56,
@@ -4706,14 +7602,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1280,
     56,
@@ -4726,14 +7622,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1325,
     56,
@@ -4746,14 +7642,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1369,
     56,
@@ -4766,14 +7662,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1429,
     56,
@@ -4786,14 +7682,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1483,
     56,
@@ -4806,14 +7702,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1527,
     56,
@@ -4826,14 +7722,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1570,
     56,
@@ -4846,14 +7742,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 0,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1593,
     56,
@@ -4866,14 +7762,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1623,
     56,
@@ -4886,14 +7782,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1665,
     56,
@@ -4906,14 +7802,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1706,
     56,
@@ -4926,14 +7822,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1762,
     56,
@@ -4946,14 +7842,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1812,
     56,
@@ -4966,14 +7862,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1853,
     56,
@@ -4986,14 +7882,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1893,
     56,
@@ -5006,14 +7902,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1914,
     56,
@@ -5026,14 +7922,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1943,
     56,
@@ -5046,14 +7942,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1985,
     56,
@@ -5066,14 +7962,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     0,
     104,
@@ -5086,14 +7982,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     56,
     104,
@@ -5106,14 +8002,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     106,
     104,
@@ -5126,14 +8022,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     147,
     104,
@@ -5146,14 +8042,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     187,
     104,
@@ -5166,14 +8062,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 0,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     204,
     104,
@@ -5186,14 +8082,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     233,
     104,
@@ -5206,14 +8102,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     273,
     104,
@@ -5226,14 +8122,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     315,
     104,
@@ -5246,14 +8142,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     370,
     104,
@@ -5266,14 +8162,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     419,
     104,
@@ -5286,14 +8182,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     460,
     104,
@@ -5306,14 +8202,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     500,
     104,
@@ -5326,14 +8222,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     524,
     104,
@@ -5346,14 +8242,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     556,
     104,
@@ -5366,14 +8262,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     597,
     104,
@@ -5386,14 +8282,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     639,
     104,
@@ -5406,14 +8302,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     694,
     104,
@@ -5426,14 +8322,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     743,
     104,
@@ -5446,14 +8342,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     783,
     104,
@@ -5466,14 +8362,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     823,
     104,
@@ -5486,14 +8382,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 1,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     844,
     104,
@@ -5506,14 +8402,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     876,
     104,
@@ -5526,14 +8422,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 0,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     918,
     104,
@@ -5546,14 +8442,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     961,
     104,
@@ -5566,14 +8462,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 45,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1017,
     104,
@@ -5586,14 +8482,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1068,
     104,
@@ -5606,14 +8502,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 90,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1110,
     104,
@@ -5626,14 +8522,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1151,
     104,
@@ -5646,14 +8542,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 135,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1174,
     104,
@@ -5666,14 +8562,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1204,
     104,
@@ -5686,14 +8582,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 180,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1246,
     104,
@@ -5706,14 +8602,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1288,
     104,
@@ -5726,14 +8622,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 225,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1344,
     104,
@@ -5746,14 +8642,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1395,
     104,
@@ -5766,14 +8662,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 270,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1437,
     104,
@@ -5786,14 +8682,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "nervures",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1478,
     104,
@@ -5806,14 +8702,14 @@
    ]
   },
   {
-   "palier": 8,
-   "echelle": 1,
-   "taille_cm": 14,
+   "palier": 4,
+   "echelle": 2,
+   "taille_cm": 28,
    "inclinaison_deg": 30,
    "variante": 2,
    "lacet_deg": 315,
    "couche": "poils",
-   "planche": "x8",
+   "planche": "x4_k200",
    "rect": [
     1497,
     104,
@@ -5822,2886 +8718,6 @@
    ],
    "attache": [
     14,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    0,
-    0,
-    69,
-    97
-   ],
-   "attache": [
-    -6,
-    -9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    70,
-    0,
-    70,
-    86
-   ],
-   "attache": [
-    -7,
-    -17
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    141,
-    0,
-    92,
-    66
-   ],
-   "attache": [
-    -10,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    234,
-    0,
-    84,
-    63
-   ],
-   "attache": [
-    -17,
-    -7
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    319,
-    0,
-    64,
-    30
-   ],
-   "attache": [
-    -7,
-    -1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    384,
-    0,
-    66,
-    35
-   ],
-   "attache": [
-    -10,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    451,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    161,
-    161
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    452,
-    0,
-    53,
-    10
-   ],
-   "attache": [
-    25,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    506,
-    0,
-    9,
-    4
-   ],
-   "attache": [
-    15,
-    -1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    516,
-    0,
-    63,
-    32
-   ],
-   "attache": [
-    76,
-    -2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    580,
-    0,
-    92,
-    65
-   ],
-   "attache": [
-    101,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    673,
-    0,
-    83,
-    64
-   ],
-   "attache": [
-    100,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    757,
-    0,
-    68,
-    98
-   ],
-   "attache": [
-    74,
-    -8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    826,
-    0,
-    66,
-    90
-   ],
-   "attache": [
-    75,
-    -14
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    893,
-    0,
-    40,
-    110
-   ],
-   "attache": [
-    20,
-    -10
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    934,
-    0,
-    53,
-    98
-   ],
-   "attache": [
-    27,
-    -19
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    988,
-    0,
-    71,
-    94
-   ],
-   "attache": [
-    -6,
-    -8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1060,
-    0,
-    72,
-    84
-   ],
-   "attache": [
-    -7,
-    -16
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1133,
-    0,
-    94,
-    62
-   ],
-   "attache": [
-    -10,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1228,
-    0,
-    85,
-    60
-   ],
-   "attache": [
-    -18,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1314,
-    0,
-    47,
-    17
-   ],
-   "attache": [
-    -8,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1362,
-    0,
-    70,
-    32
-   ],
-   "attache": [
-    -9,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1433,
-    0,
-    0,
-    0
-   ],
-   "attache": [
-    161,
-    161
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1434,
-    0,
-    60,
-    4
-   ],
-   "attache": [
-    29,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1495,
-    0,
-    61,
-    23
-   ],
-   "attache": [
-    67,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1557,
-    0,
-    72,
-    32
-   ],
-   "attache": [
-    78,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1630,
-    0,
-    94,
-    63
-   ],
-   "attache": [
-    103,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1725,
-    0,
-    85,
-    63
-   ],
-   "attache": [
-    102,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1811,
-    0,
-    70,
-    95
-   ],
-   "attache": [
-    76,
-    -8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1882,
-    0,
-    70,
-    89
-   ],
-   "attache": [
-    78,
-    -12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1953,
-    0,
-    45,
-    107
-   ],
-   "attache": [
-    22,
-    -9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    0,
-    111,
-    60,
-    95
-   ],
-   "attache": [
-    30,
-    -18
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    61,
-    111,
-    71,
-    98
-   ],
-   "attache": [
-    -6,
-    -8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    133,
-    111,
-    72,
-    85
-   ],
-   "attache": [
-    -7,
-    -15
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    206,
-    111,
-    94,
-    66
-   ],
-   "attache": [
-    -10,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    301,
-    111,
-    84,
-    62
-   ],
-   "attache": [
-    -18,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    386,
-    111,
-    38,
-    14
-   ],
-   "attache": [
-    -7,
-    -1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    425,
-    111,
-    70,
-    32
-   ],
-   "attache": [
-    -8,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    496,
-    111,
-    0,
-    0
-   ],
-   "attache": [
-    161,
-    161
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    497,
-    111,
-    57,
-    6
-   ],
-   "attache": [
-    28,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    555,
-    111,
-    53,
-    22
-   ],
-   "attache": [
-    59,
-    0
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    609,
-    111,
-    71,
-    35
-   ],
-   "attache": [
-    77,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    681,
-    111,
-    94,
-    66
-   ],
-   "attache": [
-    103,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    776,
-    111,
-    84,
-    66
-   ],
-   "attache": [
-    101,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    861,
-    111,
-    70,
-    98
-   ],
-   "attache": [
-    75,
-    -8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    932,
-    111,
-    70,
-    92
-   ],
-   "attache": [
-    77,
-    -13
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1003,
-    111,
-    43,
-    111
-   ],
-   "attache": [
-    21,
-    -9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": -30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1047,
-    111,
-    57,
-    99
-   ],
-   "attache": [
-    28,
-    -18
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1105,
-    111,
-    85,
-    59
-   ],
-   "attache": [
-    -8,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1191,
-    111,
-    84,
-    55
-   ],
-   "attache": [
-    -10,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1276,
-    111,
-    116,
-    25
-   ],
-   "attache": [
-    -12,
-    6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1393,
-    111,
-    104,
-    33
-   ],
-   "attache": [
-    -21,
-    11
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1498,
-    111,
-    85,
-    30
-   ],
-   "attache": [
-    -8,
-    32
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1584,
-    111,
-    80,
-    33
-   ],
-   "attache": [
-    -13,
-    35
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1665,
-    111,
-    39,
-    44
-   ],
-   "attache": [
-    18,
-    49
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1705,
-    111,
-    53,
-    41
-   ],
-   "attache": [
-    25,
-    49
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1759,
-    111,
-    85,
-    28
-   ],
-   "attache": [
-    92,
-    31
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1845,
-    111,
-    84,
-    28
-   ],
-   "attache": [
-    93,
-    33
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1930,
-    111,
-    116,
-    20
-   ],
-   "attache": [
-    127,
-    3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    0,
-    223,
-    103,
-    27
-   ],
-   "attache": [
-    124,
-    8
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    104,
-    223,
-    85,
-    58
-   ],
-   "attache": [
-    92,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    190,
-    223,
-    80,
-    56
-   ],
-   "attache": [
-    92,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    271,
-    223,
-    38,
-    73
-   ],
-   "attache": [
-    19,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    310,
-    223,
-    53,
-    66
-   ],
-   "attache": [
-    27,
-    -12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    364,
-    223,
-    86,
-    55
-   ],
-   "attache": [
-    -7,
-    -3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    451,
-    223,
-    85,
-    51
-   ],
-   "attache": [
-    -9,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    537,
-    223,
-    116,
-    23
-   ],
-   "attache": [
-    -11,
-    9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    654,
-    223,
-    103,
-    30
-   ],
-   "attache": [
-    -21,
-    13
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    758,
-    223,
-    85,
-    33
-   ],
-   "attache": [
-    -8,
-    36
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    844,
-    223,
-    82,
-    36
-   ],
-   "attache": [
-    -11,
-    39
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    927,
-    223,
-    45,
-    48
-   ],
-   "attache": [
-    22,
-    53
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    973,
-    223,
-    60,
-    44
-   ],
-   "attache": [
-    29,
-    53
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1034,
-    223,
-    86,
-    32
-   ],
-   "attache": [
-    92,
-    36
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1121,
-    223,
-    85,
-    35
-   ],
-   "attache": [
-    93,
-    39
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1207,
-    223,
-    116,
-    24
-   ],
-   "attache": [
-    126,
-    9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1324,
-    223,
-    103,
-    33
-   ],
-   "attache": [
-    123,
-    15
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1428,
-    223,
-    85,
-    55
-   ],
-   "attache": [
-    92,
-    -3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1514,
-    223,
-    82,
-    54
-   ],
-   "attache": [
-    92,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1597,
-    223,
-    45,
-    69
-   ],
-   "attache": [
-    22,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1643,
-    223,
-    60,
-    63
-   ],
-   "attache": [
-    30,
-    -10
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1704,
-    223,
-    87,
-    58
-   ],
-   "attache": [
-    -7,
-    -3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1792,
-    223,
-    86,
-    53
-   ],
-   "attache": [
-    -9,
-    -6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1879,
-    223,
-    118,
-    22
-   ],
-   "attache": [
-    -11,
-    6
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    0,
-    297,
-    105,
-    30
-   ],
-   "attache": [
-    -21,
-    11
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    106,
-    297,
-    87,
-    31
-   ],
-   "attache": [
-    -7,
-    34
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    194,
-    297,
-    83,
-    33
-   ],
-   "attache": [
-    -11,
-    36
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    278,
-    297,
-    42,
-    46
-   ],
-   "attache": [
-    21,
-    51
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    321,
-    297,
-    57,
-    41
-   ],
-   "attache": [
-    28,
-    50
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    379,
-    297,
-    87,
-    31
-   ],
-   "attache": [
-    93,
-    34
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    467,
-    297,
-    86,
-    34
-   ],
-   "attache": [
-    94,
-    37
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    554,
-    297,
-    118,
-    24
-   ],
-   "attache": [
-    128,
-    7
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    673,
-    297,
-    105,
-    33
-   ],
-   "attache": [
-    125,
-    13
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    779,
-    297,
-    87,
-    59
-   ],
-   "attache": [
-    93,
-    -3
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    867,
-    297,
-    83,
-    57
-   ],
-   "attache": [
-    93,
-    -4
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    951,
-    297,
-    43,
-    74
-   ],
-   "attache": [
-    21,
-    -5
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 0,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    995,
-    297,
-    57,
-    67
-   ],
-   "attache": [
-    28,
-    -10
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1053,
-    297,
-    80,
-    17
-   ],
-   "attache": [
-    -7,
-    12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1134,
-    297,
-    80,
-    24
-   ],
-   "attache": [
-    -8,
-    16
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1215,
-    297,
-    109,
-    42
-   ],
-   "attache": [
-    -10,
-    45
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1325,
-    297,
-    96,
-    45
-   ],
-   "attache": [
-    -20,
-    48
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1422,
-    297,
-    81,
-    78
-   ],
-   "attache": [
-    -7,
-    85
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1504,
-    297,
-    77,
-    75
-   ],
-   "attache": [
-    -10,
-    86
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1582,
-    297,
-    40,
-    92
-   ],
-   "attache": [
-    19,
-    101
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1623,
-    297,
-    53,
-    83
-   ],
-   "attache": [
-    25,
-    100
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1677,
-    297,
-    80,
-    78
-   ],
-   "attache": [
-    86,
-    85
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1758,
-    297,
-    80,
-    68
-   ],
-   "attache": [
-    87,
-    84
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1839,
-    297,
-    109,
-    40
-   ],
-   "attache": [
-    118,
-    44
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1949,
-    297,
-    98,
-    39
-   ],
-   "attache": [
-    116,
-    45
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    0,
-    390,
-    81,
-    10
-   ],
-   "attache": [
-    87,
-    9
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    82,
-    390,
-    77,
-    16
-   ],
-   "attache": [
-    86,
-    12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    160,
-    390,
-    36,
-    19
-   ],
-   "attache": [
-    17,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 0,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    197,
-    390,
-    53,
-    19
-   ],
-   "attache": [
-    27,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    251,
-    390,
-    79,
-    16
-   ],
-   "attache": [
-    -6,
-    15
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    331,
-    390,
-    80,
-    22
-   ],
-   "attache": [
-    -7,
-    19
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    412,
-    390,
-    107,
-    44
-   ],
-   "attache": [
-    -9,
-    48
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    520,
-    390,
-    95,
-    47
-   ],
-   "attache": [
-    -18,
-    51
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    616,
-    390,
-    79,
-    81
-   ],
-   "attache": [
-    -6,
-    88
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    696,
-    390,
-    77,
-    76
-   ],
-   "attache": [
-    -8,
-    88
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    774,
-    390,
-    45,
-    94
-   ],
-   "attache": [
-    22,
-    103
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    820,
-    390,
-    60,
-    85
-   ],
-   "attache": [
-    29,
-    102
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    881,
-    390,
-    79,
-    81
-   ],
-   "attache": [
-    84,
-    88
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    961,
-    390,
-    80,
-    72
-   ],
-   "attache": [
-    86,
-    87
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1042,
-    390,
-    107,
-    44
-   ],
-   "attache": [
-    115,
-    48
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1150,
-    390,
-    96,
-    46
-   ],
-   "attache": [
-    113,
-    51
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1247,
-    390,
-    78,
-    16
-   ],
-   "attache": [
-    84,
-    15
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1326,
-    390,
-    77,
-    23
-   ],
-   "attache": [
-    84,
-    19
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1404,
-    390,
-    44,
-    14
-   ],
-   "attache": [
-    22,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 1,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1449,
-    390,
-    60,
-    15
-   ],
-   "attache": [
-    30,
-    2
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1510,
-    390,
-    82,
-    14
-   ],
-   "attache": [
-    -6,
-    12
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 0,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1593,
-    390,
-    82,
-    20
-   ],
-   "attache": [
-    -7,
-    16
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1676,
-    390,
-    110,
-    42
-   ],
-   "attache": [
-    -9,
-    46
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 45,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1787,
-    390,
-    98,
-    45
-   ],
-   "attache": [
-    -18,
-    49
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    1886,
-    390,
-    82,
-    81
-   ],
-   "attache": [
-    -6,
-    87
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 90,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    1969,
-    390,
-    78,
-    76
-   ],
-   "attache": [
-    -9,
-    87
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    0,
-    485,
-    43,
-    95
-   ],
-   "attache": [
-    21,
-    103
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 135,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    44,
-    485,
-    57,
-    84
-   ],
-   "attache": [
-    28,
-    101
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    102,
-    485,
-    82,
-    80
-   ],
-   "attache": [
-    87,
-    87
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 180,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    185,
-    485,
-    82,
-    71
-   ],
-   "attache": [
-    88,
-    85
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    268,
-    485,
-    110,
-    42
-   ],
-   "attache": [
-    118,
-    46
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 225,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    379,
-    485,
-    99,
-    45
-   ],
-   "attache": [
-    116,
-    49
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    479,
-    485,
-    81,
-    16
-   ],
-   "attache": [
-    86,
-    13
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 270,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    561,
-    485,
-    78,
-    23
-   ],
-   "attache": [
-    86,
-    17
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "nervures",
-   "planche": "x8_k200",
-   "rect": [
-    640,
-    485,
-    41,
-    18
-   ],
-   "attache": [
-    20,
-    1
-   ]
-  },
-  {
-   "palier": 8,
-   "echelle": 2,
-   "taille_cm": 28,
-   "inclinaison_deg": 30,
-   "variante": 2,
-   "lacet_deg": 315,
-   "couche": "poils",
-   "planche": "x8_k200",
-   "rect": [
-    682,
-    485,
-    57,
-    17
-   ],
-   "attache": [
-    28,
     1
    ]
   }

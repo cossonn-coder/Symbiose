@@ -32,8 +32,12 @@ const FOV = (38 * Math.PI) / 180;         // constante de vendor/ink/cli/render.
 // `plafonner` est LA règle des cuiseurs : paliers > ×8 retirés ; une liste qui n'avait que
 // des paliers hauts (puceron [16, 32], détails [16, 32]) devient [8] — la pièce existe alors
 // à la densité où la vue la cherche (zoom affiché ≥ ×16, planche ×8).
-const DENSITE_MAX = 8;
-const PALIERS = [0.5, 1, 2, 4, 8];
+// STYLISATION PIXEL-ART ① (conception §3.1, amende P1) : plafond ramené à ×4 — la vue lit la
+// densité z pour z ≤ 1, z/2 de ×2 à ×8 (pixel de dessin = 4 px écran), puis agrandit la cuisson
+// ×4 à ×16/×32. Sur-couches de détail et trous D5 suivent (cuits à ×4). Les familles PAS encore
+// recuites au ③④ gardent leurs planches ×8 sur disque jusqu'à leur recuisson.
+const DENSITE_MAX = 4;
+const PALIERS = [0.5, 1, 2, 4];
 const plafonner = ps => { const p = ps.filter(z => z <= DENSITE_MAX); return p.length ? p : [DENSITE_MAX]; };
 
 // px internes par unité ink au palier z : le vecteur sol (1 cm vers l'est) fait
