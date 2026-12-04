@@ -14,7 +14,7 @@ objets taille nature.
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_cuiseur_style_tomate.md` — cuiseur + famille témoin feuilles + mesure → PORTE DE DÉCISION | **fait 2026-12-04** — porte : on continue (limite, cf. ci-dessous) |
-| ② | `02_vue_densite_orientations.md` — table densité, atlas par orientation, shaders ton → palette | à faire |
+| ② | `02_vue_densite_orientations.md` — table densité, atlas par orientation, shaders ton → palette | **fait 2026-12-04** (golden intact, build vert) |
 | ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | à faire |
 | ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | à faire |
 | ⑤ | `05_ombres_silhouette.md` — ombres portées en silhouette, soleil fixe | à faire |
@@ -22,8 +22,8 @@ objets taille nature.
 
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier + la conception, puis le kickoff du premier tronçon « à faire ». Après chaque
-tronçon : journal ci-dessous, golden, commit. **① fait** (porte : on continue, conditions ci-dessous) → prochain =
-② (`02_vue_densite_orientations.md`) : lire le format « 4 vues » du journal ①, brancher `_o<o>` et la table densité.
+tronçon : journal ci-dessous, golden, commit. **①② faits** → prochain = ③ (`03_recuisson_plantes.md`), en lots
+de nuit parallélisés par PRISE (conditions de la porte ①). Lire le journal ② (points pour ③④).
 
 ## Journal des tronçons
 
@@ -43,6 +43,41 @@ tronçon : journal ci-dessous, golden, commit. **① fait** (porte : on continue
   purgé. **Écart transitoire jusqu'au ②** : la vue cherche encore les feuilles à densité ×8 (≥ ×8 → plus de
   feuilles splats) et les trous D5 à ×8 ; les vues 1-3 lisent le jeu vue 0 (soleil faux) — le ② branche tout ça.
 - Planche : `planche/01_feuilles_avant_apres.png` + constats `planche/README.md`.
+
+### ② Vue : densité, atlas par orientation — FAIT 2026-12-04 (golden `bce813af…` intact, build vert 0 avert.)
+- **Table densité** (`world/WorldView.Camera.cs`) : `DensiteMax = 4`, `Densite(z)` = z (≤ ×1), z/2 (×2→×8), 4 au-delà ;
+  `Agrandissement` suit (1 1 2 2 2 4 8, 16 au banc ×64). Tous les lecteurs de `ZoomDensite` suivent sans retouche.
+- **Écart au kickoff (prémisse réfutée)** : `Densite` n'est plus idempotente (Densite(4) = 2). `PiecesSol.JeuDe`
+  la ré-appliquait en « ceinture » → remplacée par un plafond `Min(z, DensiteMax)` ; deux appelants lui passaient le
+  palier AFFICHÉ et comptaient sur cette conversion : `EclaboussuresLayer.JeuCouronne` et `LeafFallLayer._Draw` →
+  passent désormais `ZoomDensite`. Règle gravée en commentaire : Densite s'applique à un palier, jamais à une densité.
+- **Atlas par orientation** : `SplatRangement.NomVue(nom)` → `nom_o<o>` s'il est cuit, sinon `nom` (familles pas
+  encore recuites : vue 0 servie, soleil faux en vue 1-3, transitoire). `SplatPlanches` lit manifeste + planches du jeu
+  de la vue courante (`Recette.Fichier`) et oublie tout au changement d'orientation (`ChangerDeVue`, un seul jeu en
+  mémoire ; RebuildWorld recrée les plantes → recuisson). Vérifié au journal r2 : 41 planches `_o2` chargées.
+- **Shaders : choix = l'ancien chemin reste actif.** Les 4 shaders (`palette_indexee`, `decor_indexe`, `tapis_sol`,
+  `objets_sol`) ne modulent déjà que `orient < 8` ; les pièces recuites (orientation 8) sont lues ton → LUT sans modelé,
+  sans changement de code (commentaire ajouté à `palette_indexee`). Le modelé reste pour l'ancien format ET pour les
+  tracés procéduraux qui codent une normale (`PlantRenderer.Tube`, flancs du houppier, `DecorLayer.KitCodes/Roche/
+  Charpente`) — les retirer les aplatirait (troncs). Décision à prendre au ⑤/⑥ : retirer la branche, ou fixer
+  l'uniform `soleil` au soleil sud cuit (aujourd'hui `MajSoleil` suit le soleil MOBILE).
+- **Mesures rapport C** (banc `full`, `-c 1000,1500 -w 14`, r0, rapport à 15 s ; précuisson = mémoire vidéo
+  comptée) [VM llvmpipe, n=1, charge `uptime` 2-4,6] :
+  | palier | avant | après | plantes (pages) avant → après |
+  |---|---|---|---|
+  | ×1 | 50 Mo | 50 Mo | 48 → 48 Mo (inchangé, densité 1) |
+  | ×8 | 223 Mo | 105 Mo [n=1] | 128 → 64 Mo ; maison/struct. 37 → 9 ; sol 32 → 12 ; faune 14 → 4 |
+  | ×32 | 156 Mo | 62 Mo [n=1] | 64 → 32 Mo ; maison/struct. 37 → 9 ; sol 32 → 12 |
+  Après, autres paliers : ×0,5 17 Mo · ×2 34 · ×4 56 · ×16 84 [n=1]. Image ×8 : 364 → 342 ms, ×32 : 316 → 317 ms
+  [llvmpipe, n=1, bruit non mesuré : pas de gain lisible]. Orientation 2 : ×1 34 Mo, ×16 60 Mo (autre cadrage).
+- **Captures** (7 paliers × r0/r2, scratchpad ; gardées : `planche/02_vue_r0_x2|x8|x32.png`, `02_vue_r2_x2.png`).
+  Constat : pixel de dessin 4 px écran dès ×2 sur plantes, sol, structures ; ×32 = agrandissement pur (pixel 16 px) ;
+  r2 = vue de dos, la maison masque le jardin à ce cadrage (attendu). **Écarts visibles, pour ③④** : la maison et les
+  polygones vectoriels se rastérisent au pixel INTERNE (2 px écran : bords fins en escalier des encadrements) ; le
+  décor de lisière garde `ZoomMaille = min(CurrentZoom, 4)` (non touché : ses seuils de détail sont mêlés à la
+  maille) → à passer sur la densité au ④ ; la météo à l'écran garde son grain `PxVitreParTexel` (2 px) → ④.
+  Têtes de tournesol vues en disques bruns à la semaine 11 (pas un effet du ②, à revoir au ③ si persistant).
+- Banc ×64 : `Densite(64)` = 4, agrandi ×16 (commentaire mis à jour), non capturé.
 
 ### PORTE DE DÉCISION ① (mesures 2026-12-04)
 - Charge avant mesure (`uptime`) : 0,36 (avant), 0,89 (famille).

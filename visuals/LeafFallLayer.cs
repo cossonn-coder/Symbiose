@@ -156,7 +156,7 @@ namespace Symbiose
 		{
 			_lot.Vider();
 			float z = WorldView.CurrentZoom;
-			PreparerPieces(z);   // ⑥ : pièces cuites (LeafFallLayer.Splats.cs) ou ancien dessin
+			PreparerPieces(WorldView.ZoomDensite);   // STYLISATION ② : densité (JeuDe ne convertit plus) ; ⑥ : pièces cuites (LeafFallLayer.Splats.cs) ou ancien dessin
 			if (z >= MinZoom)
 			{
 				Rect2 vis = (GetCanvasTransform().AffineInverse()

@@ -71,6 +71,8 @@ namespace Symbiose
 			public int[] Inclinaisons = { 0 };
 			// Classes de taille, croissantes : (échelle ×100, taille vue en cm ; 0 = inconnue).
 			public (int Echelle, float TailleCm)[] Tailles = { (100, 0f) };
+			// Nom de base des fichiers du jeu chargé (`recette` ou `recette_o<o>`, SplatRangement.NomVue).
+			public string Fichier;
 		}
 
 		// Une planche chargée = ses bandes (y0 de la bande dans la planche, texture).
@@ -85,6 +87,7 @@ namespace Symbiose
 		private static readonly Dictionary<string, Recette> _recettes = new();
 		private static readonly Dictionary<(string, string), Planche> _planches = new();
 		private static int _palierCourant2 = -1;
+		private static int _orientationChargee;   // vue D35 du jeu en mémoire (STYLISATION ②)
 
 		/// <summary>Mémoire vidéo des planches de codes chargées (octets RGBA8).</summary>
 		internal static long OctetsCharges { get; private set; }
@@ -151,7 +154,7 @@ namespace Symbiose
 			}
 			if (!trouvee) return false;
 			OublierAutresPaliers(p2);
-			var pl = PlancheDe(recette, b.Planche, p2, r);
+			var pl = PlancheDe(r.Fichier, b.Planche, p2, r);
 			if (pl == null) return false;
 			pl.DernierUsage = Engine.GetProcessFrames();
 			foreach (var (y0, y1, tex) in pl.Bandes)
@@ -167,6 +170,7 @@ namespace Symbiose
 
 		private static Recette RecetteDe(string nom)
 		{
+			ChangerDeVue();
 			if (_recettes.TryGetValue(nom, out var r)) return r;
 			long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
 			_recettes[nom] = r = LireManifeste(nom);
@@ -178,10 +182,11 @@ namespace Symbiose
 
 		private static Recette LireManifeste(string nom)
 		{
-			string chemin = SplatRangement.Chemin(nom + ".json");
+			string fichier = SplatRangement.NomVue(nom);   // jeu de l'orientation de vue (STYLISATION ②)
+			string chemin = SplatRangement.Chemin(fichier + ".json");
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[Splats] manifeste absent : {chemin}"); return null; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
-			var r = new Recette { Lacets = m["lacets"].AsInt32(), Variantes = m["variantes"].AsInt32() };
+			var r = new Recette { Lacets = m["lacets"].AsInt32(), Variantes = m["variantes"].AsInt32(), Fichier = fichier };
 			if (m.TryGetValue("inclinaisons_deg", out var inc)) r.Inclinaisons = inc.AsInt32Array();
 			if (m.TryGetValue("couches", out var cs)) r.NomsCouches = cs.AsStringArray();
 			if (m.TryGetValue("classes", out var cl))
@@ -334,6 +339,21 @@ namespace Symbiose
 			return rendu;
 		}
 
+
+		// STYLISATION ② : un seul jeu d'orientation en mémoire. La vue a tourné (D35) → manifestes et
+		// planches de l'ancienne vue oubliés (comme un changement de palier, sans Dispose : une pièce
+		// déjà rendue garde sa texture jusqu'au ramasse-miettes) ; RebuildWorld recrée les plantes,
+		// qui recuisent avec le jeu de la nouvelle vue.
+		private static void ChangerDeVue()
+		{
+			int o = WorldView.OrientationVue;
+			if (o == _orientationChargee) return;
+			_orientationChargee = o;
+			_recettes.Clear();
+			_planches.Clear();
+			OctetsCharges = 0;
+			_palierCourant2 = -1;
+		}
 
 		// Changement de palier : les planches d'un autre palier ne servent plus à rien (les
 		// images déjà cuites vivent dans AtlasPages) → on les rend au GPU.

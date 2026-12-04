@@ -105,7 +105,8 @@ namespace Symbiose
 		private PiecesSol.Jeu JeuCouronne()
 		{
 			PiecesSol.Tic();
-			float p = Mathf.Clamp(WorldView.CurrentZoom, PiecesSol.PalierLisible(Couronne), 8f);
+			// STYLISATION ② : la DENSITÉ (échelle), plus le palier affiché — JeuDe ne convertit plus.
+			float p = Mathf.Clamp(WorldView.ZoomDensite, PiecesSol.PalierLisible(Couronne), WorldView.DensiteMax);
 			if (float.IsInfinity(p)) return null;
 			var jeu = PiecesSol.JeuDe("eclaboussures", Recettes, p);
 			if (jeu == null || !jeu.A(Couronne)) return null;

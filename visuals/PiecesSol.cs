@@ -120,8 +120,10 @@ namespace Symbiose
 		{
 			if (!PlantRenderer.SplatsActifs) return null;
 			// PASSE PIXEL-ART ① (D145 P1) : plafond de densité, ceinture du point de vérité
-			// (WorldView.Densite) — aucune planche > ×8 n'est lue ; `Poser` pose au grain du jeu.
-			z = WorldView.Densite(z);
+			// — aucune planche > DensiteMax n'est lue ; `Poser` pose au grain du jeu.
+			// STYLISATION ② : `z` est une DENSITÉ (ZoomDensite, déjà convertie par l'appelant) ;
+			// on la BORNE seulement (Densite n'est plus idempotente : Densite(4) = 2).
+			z = Mathf.Min(z, WorldView.DensiteMax);
 			if (_jeux.TryGetValue(nom, out var j) && j.Palier == z) return j;
 			if (_rates.Contains(nom + "@" + z)) return null;
 			if (j != null) { Octets -= j.Octets; PrecuissonFamilles.Pieces(nom, -j.Octets); j.Tex.Dispose(); _jeux.Remove(nom); }

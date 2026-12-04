@@ -43,5 +43,19 @@ namespace Symbiose
 			string prefixe = fin < 0 ? nom : nom.Substring(0, fin);
 			return SplatPlanches.Dossier + (Familles.TryGetValue(prefixe, out var s) ? s : "") + nom;
 		}
+
+		// STYLISATION ② (soleil cuit fixe au monde, 4 orientations de vue) : la recette `nom` a un
+		// jeu par orientation de vue D35 — vue 0 = `nom` (noms d'avant), vue o ≥ 1 = `nom_o<o>`
+		// (manifeste et planches, tools/splat/cuire.js). Une famille pas encore recuite (③④) n'a
+		// que la vue 0 : on la sert telle quelle (soleil faux en vue 1-3, transitoire).
+		/// <summary>Nom de base (sans extension) du jeu de `nom` pour l'orientation de vue
+		/// courante : `nom_o<o>` s'il est cuit, sinon `nom`.</summary>
+		internal static string NomVue(string nom)
+		{
+			int o = WorldView.OrientationVue;
+			if (o == 0) return nom;
+			string n = $"{nom}_o{o}";
+			return Godot.FileAccess.FileExists(Chemin(n + ".json")) ? n : nom;
+		}
 	}
 }

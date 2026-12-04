@@ -4,8 +4,8 @@
 // `SYMBIOSE_X64=1` (banc VM : `SYMBIOSE_X64=1 tools/capture_vm.sh -z 64 …`). Sans elle,
 // les paliers restent ×0,5 → ×32, à l'identique.
 //
-// PASSE PIXEL-ART ① (D145 P1) : depuis le plafond de densité, ×64 lit les planches ×8
-// agrandies ×8 par la caméra (WorldView.Densite) ; les pièces `splats_x64/` ci-dessous ne
+// PASSE PIXEL-ART ① (D145 P1) : depuis le plafond de densité, ×64 lit les planches de la
+// densité max (×4 depuis STYLISATION ②) agrandies ×16 par la caméra (WorldView.Densite) ; les pièces `splats_x64/` ci-dessous ne
 // sont plus demandées (manifestes encore superposés, conservés pour mémoire du POC).
 // Ce que ×64 lisait en plus (cuit pour la seule scène du POC, `assets/splats_x64/`) :
 // les pièces du chanvre (SplatPlanches, manifestes superposés) et le tapis de terre

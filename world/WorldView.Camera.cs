@@ -18,17 +18,25 @@ namespace Symbiose
 		// PASSE PIXEL-ART ① (D145, P1) : DEUX zooms distincts, un seul point de vérité.
 		//  • zoom d'INFORMATION = CurrentZoom (le palier affiché) : il décide QUOI dessiner
 		//    (seuils ×16 symptômes, ×32 intime, LOD) — comparaisons `CurrentZoom >= …`.
-		//  • zoom de DENSITÉ = min(zoom, 8) : il décide à quelle résolution on cuit et quelle
+		//  • zoom de DENSITÉ = Densite(zoom) : il décide à quelle résolution on cuit et quelle
 		//    planche on lit (taille d'un « pixel interne », palier des pièces splat).
-		//  • AGRANDISSEMENT = zoom / densité (1, 2 ou 4 ; 8 au banc ×64) : la caméra s'en
-		//    charge seule — une image cuite à ×8 et posée en coordonnées canvas est grossie
-		//    ×2 à ×16 par la Camera2D, en filtre Nearest (défaut projet) : gros pixels francs.
+		//  • AGRANDISSEMENT = zoom / densité : la caméra s'en charge seule — une image cuite à
+		//    la densité et posée en coordonnées canvas est grossie par la Camera2D, en filtre
+		//    Nearest (défaut projet) : gros pixels francs.
+		// STYLISATION ② (D145 suite, conception §3.1) : pixel de dessin de 4 px ÉCRAN dès ×2
+		// (le SubViewport double déjà : 1 px interne = 2 px écran) → la densité est la MOITIÉ
+		// du palier de ×2 à ×8, plafonnée à ×4 au-delà :
+		//   palier  ×0,5  ×1  ×2  ×4  ×8  ×16  ×32 (×64 banc)
+		//   densité  0,5   1   1   2   4   4    4    4
+		//   agrand.   1    1   2   2   2   4    8    16
+		// ⚠️ Densite n'est PAS idempotente (Densite(4) = 2) : on l'applique à un PALIER
+		// affiché, jamais à une densité. Pour borner une densité : Min(z, DensiteMax).
 		// 📖 Pédagogie (embarqué) : c'est un écran 16 bits piloté en « pixel doubling » — la
 		// mémoire image reste à la résolution native, le contrôleur d'affichage duplique.
-		public const float DensiteMax = 8f;
-		/// <summary>Zoom de densité d'un palier : min(z, 8).</summary>
-		public static float Densite(float z) => Mathf.Min(z, DensiteMax);
-		/// <summary>Facteur entier d'agrandissement Nearest d'un palier (1 jusqu'à ×8).</summary>
+		public const float DensiteMax = 4f;
+		/// <summary>Zoom de densité d'un PALIER affiché (table ci-dessus).</summary>
+		public static float Densite(float z) => z <= 1f ? z : Mathf.Min(z / 2f, DensiteMax);
+		/// <summary>Facteur entier d'agrandissement Nearest d'un palier (table ci-dessus).</summary>
 		public static int Agrandissement(float z) => Mathf.Max(1, Mathf.RoundToInt(z / Densite(z)));
 		/// <summary>Zoom de densité du palier courant (échelle de cuisson et de lecture).</summary>
 		public static float ZoomDensite => Densite(CurrentZoom);

@@ -5,6 +5,12 @@
 // la couleur dans la LUT. Le modulate du nœud (fondu d'apparition, flash d'action,
 // teinte de debug LOD) s'applique PAR-DESSUS, comme avant.
 //
+// STYLISATION ② (soleil cuit, conception §3.2) : les pièces recuites portent leur ton
+// ÉCLAIRÉ et l'orientation 8 (plat) → ton → LUT seulement, sans modelé. La branche
+// `orient < 8` reste active pour l'ANCIEN format (familles pas encore recuites ③④) et
+// pour les tracés procéduraux qui codent encore une normale (tubes, flancs du houppier) :
+// à retirer quand plus rien n'écrit d'orientation 0..7 (décision ⑤/⑥).
+//
 // 📖 Pédagogie : texelFetch lit UN texel par coordonnées ENTIÈRES, sans filtrage
 // ni normalisation — l'équivalent d'un accès tableau `lut[y][x]` en C.
 
