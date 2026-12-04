@@ -1,6 +1,9 @@
 # Sprint PASSE PIXEL-ART (D145 + D146 + D144) — état partagé
 
-**État** : ⏸ **SUSPENDU le 2026-12-04 (Nico)** après ③ — planche ③ jugée quasi identique à l'avant (seul un liseré
+**État** : ✅ **CLOS à ③ le 2026-12-04** — stylisation reprise par `sprint_stylisation_pixelart` (style de la
+tomate prototype, conception `docs/rendu/splatting/conception_stylisation_pixelart.md`, qui retire le liseré et le
+filtre majoritaire du ③ et amende P1 : densité max ×4). ④⑤ rendus à D146 ; stash « pixelart④ partiel » conservé ; ⑥ sans objet.
+Avant : ⏸ **SUSPENDU le 2026-12-04 (Nico)** après ③ — planche ③ jugée quasi identique à l'avant (seul un liseré
 noir apparaît) : la stylisation est à **reconcevoir ensemble** (`/conception`) avant ④-⑥. ①, ② et ③ CLOS et commités.
 Conception : `docs/rendu/splatting/conception_passe_pixelart.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` et pont jamais touchés).

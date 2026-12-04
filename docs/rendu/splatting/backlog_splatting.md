@@ -91,6 +91,11 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   = déjà faites par (c).
 - **D145 (2026-12-03)** : passe pixel-art de toutes les familles + poids des atlas ×16/×32 (« tas de patates »,
   images trop lourdes) → `/conception` dédiée après (f).
+  Passe pixel-art close à ③ (2026-12-04) ; stylisation « style tomate » conçue le 2026-12-04 →
+  `sprints/rendu/splatting/sprint_stylisation_pixelart/` (`conception_stylisation_pixelart.md`).
+- **Soleil mobile + ombres recalculées à l'écran** (Nico, 2026-12-04) : la stylisation cuit un soleil fixe
+  sud et des ombres au sol fixes ; faire suivre au rendu le soleil réel du moteur (modelé + ombres portées)
+  demande une carte graphique → avec le nouveau PC (cf. horizon vraie 3D ci-dessous).
 - (g) **écran de chargement** (Nico 2026-11-25 : « devenu moche ») — S3, **CLOS côté code le 2026-11-26** : un **filament de
   mycélium qui s'arborise petit à petit, en splats, et sert de barre de progression** (philo #5
   = pendant le jeu seulement ; on charge planches splats, portraits, cuisson du cadre).

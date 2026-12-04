@@ -1,5 +1,8 @@
 # Conception — passe pixel-art des splats + poids des atlas (D145, absorbe D146 et D144)
 
+> ⚠️ **Amendée le 2026-12-04** par `conception_stylisation_pixelart.md` : sprint clos à ③, liseré et filtre
+> majoritaire retirés, plafond de densité ×8 → ×4 (pixel 4 px écran dès ×2) ; §D146 rendu à la dette.
+>
 > Figée le 2026-12-03 (`/conception D145`, Nico : toutes les recommandations retenues).
 > Sprint : `sprints/rendu/splatting/sprint_passe_pixelart/` (6 tronçons).
 > **Golden `bce813af…` intact partout** (vue + outillage ; `data/code/` et pont jamais touchés).
