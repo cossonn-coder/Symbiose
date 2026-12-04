@@ -53,6 +53,20 @@ technique ensuite. Contour ③ laissé tel quel, à trancher ici.
   clairsemés (feuilles posées en bout de rameaux seulement), formes d'herbacées génériques, pas de faune,
   d'ombre ni de paillis.
 
+## Verdict Nico sur la maquette jardin v1 (2026-12-04)
+- ✅ ×0,5, ×1, ×2 bien ; ✅ sol bien ; ✅ liserés noirs aimés.
+- ❌ dès ×4 « dessin d'enfant pas très doué » (champignons, tronc, tournesols) ; ×8 « carrément moche » :
+  têtes de tournesol pas attachées aux tiges, champignons ultra laids.
+- ❌ RÈGLE : **jamais de grande zone de couleur unie sur un être vivant ou un ensemble géologique** (tolérée
+  pour un ciel sans nuages) → textures PARTOUT (tronc, porte, pierre…).
+- ❌ Images trop aplaties : **le volume des splats était bien**, à garder.
+- ❌ ×16/×32 = « juste un zoom du ×8 » → ils doivent apporter de vrais détails (pixel qui ne grossit plus).
+- Bug outil : pan nord du toit non dessiné.
+→ v2 LIVRÉE (`maquettes/jardin_v2_x*.png`, outil `maquettes/outil/jardin2.py`, v1 gardée pour comparaison) : f = 1,1,2,2,2,2,2 (pixel 4 px écran dès ×2), modelé 5 tons + tramage ordonné sur les seules
+  transitions, écorce/grain du bois/grain de pierre/ardoises/graines du tournesol, champignon modelé (verrues en bosses, lames, anneau, volve), tête de tournesol au bout de la tige
+  (pétales séparés + graines en spirale), pan nord du toit, sol marbré dès ×8. Limite connue : le tramage
+  ordonné fait des hachures verticales dans les ombres à ×32 (volve). En attente du verdict Nico.
+
 ## Questions ouvertes (posées 2026-12-04, 2ᵉ tour — en attente du verdict sur la maquette jardin)
 1. Les maquettes sont-elles la bonne cible ?
 2. Table de taille du pixel par palier ci-dessus OK (×2 = ×1 agrandi) ?
