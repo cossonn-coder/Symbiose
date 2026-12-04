@@ -73,6 +73,18 @@ technique ensuite. Contour ③ laissé tel quel, à trancher ici.
 3. Petits objets (champignons, bêtes) : garder l'exagération de taille, ou taille nature ?
 Ensuite : fabrication (splats contraints / grilles / hybride) famille par famille ; sort de ④-⑥.
 
+## Verdict Nico sur v2 (2026-12-04)
+- ❌ dès ×4 toujours moche. ✅ murs mieux, ✅ tronc mieux, terre passable ; feuilles bof ; fleurs NON ;
+  champignons « horribles, ça marche pas ».
+- Regret : pas d'animaux, ni d'événements au sol, ni de météo sur la maquette.
+- Demande : splats et v2 côte à côte → `maquettes/splats_vs_v2_x*.png` (gauche = jeu actuel capturé VM
+  `capture_vm.sh -b full -c 1000,1500 -w 14 -v 0 -l 4 -n 320`, droite = v2). ⚠️ cadrage non identique : la
+  planche `-l` du jeu vise le houppier du pommier (en hauteur), la maquette le sol devant la porte ; et le
+  jeu est en semaine 11, la maquette en semaine 24.
+- Lecture agent : les paliers ≥ ×4 sont là où le pixel-art « dessiné par règles » échoue ; les splats y
+  gardent volume et forme. Piste à proposer : pixel-art jusqu'à ×2, splats (avec contour noir + rampes)
+  dès ×4 — à faire trancher par Nico.
+
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier. Phase A. Dernier livrable : maquette v2 (commit `21e416e5`, poussé).
 Prochaine étape : recueillir le verdict de Nico sur `maquettes/jardin_v2_x*.png` (v1 à côté pour comparer),
