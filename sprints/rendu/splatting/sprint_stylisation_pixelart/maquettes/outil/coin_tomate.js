@@ -76,7 +76,7 @@ module.exports = ({ makeBuilder, makeSculpt, KIT: K }) => ({
       }
       y += hy;
     }
-    for (let i = 0; i < 5; i++) // planches verticales
+    if (process.env.SYM_SANS_PORTE !== '1') for (let i = 0; i < 5; i++) // planches verticales
       S.box([-3.2 + i * 1.6, 10, ZM + 0.1], [0.75, 10, 0.15], M.bois, { res: 0.06, rd: 0.05 });
     S.box([0, 20.6, ZM + 0.2], [4.6, 0.6, 0.4], M.pierre, { res: 0.06, rd: 0.1 });         // linteau
     S.box([2.6, 10, ZM + 0.35], [0.25, 0.25, 0.1], M.pierre, { res: 0.03 });               // loquet

@@ -125,6 +125,26 @@ Ensuite : fabrication (splats contraints / grilles / hybride) famille par famill
 - Planche annexe : `maquettes/meme_cadrage_x*.png` (gauche jeu actuel capturé VM `-z N -c 1000,1500 -w 14`,
   droite maquette v2, centre 960×540 natif des deux).
 
+## Verdict Nico sur la maquette « style tomate » (2026-12-04)
+- ✅ **Style tomate retenu** (« beaucoup mieux »), pour tous les paliers.
+- ✅ **×16/×32 = agrandissement pur** (zoom Paint de l'image ×8, quitte à être plus pixelisé et moins lourd).
+  **Recuisson plus fine ÉLIMINÉE.**
+- ✅ **Pas de contour noir** tant que le rendu est homogène (annule la décision « contour noir retenu » ; le
+  brief `etude_brief_da_16bits.md` n'a donc plus à être amendé sur ce point).
+- ❌ Bug maquette : `tomate_x8_mur.png`, capitule de tournesol en partie effacé devant la porte. Vérifié : la
+  porte n'y est pour rien (rendu `SYM_SANS_PORTE=1` : mêmes pétales manquants) ; défaut de la scène ink-studio
+  de ce seul tournesol, cause non trouvée. Le jeu cuit chaque organe seul → ce type de défaut n'y passe pas.
+- ❓ Nico : les **ombres** de la maquette sont bien plus belles que celles du jeu — peut-on les obtenir en jeu ?
+
+## Ombres (question Nico, analyse agent 2026-12-04) — en attente d'arbitrage
+- Jeu : ombre au sol = 1 capsule translucide par plante (`visuals/PlantShadow.cs`) ; modelé = 8 orientations
+  ÉCRAN, ±1/2 ton (`visuals/palette_indexee.gdshader`) ; cuisson sans soleil (`cuire.js` `sunK = 0`).
+- Maquette : silhouettes projetées, modelé par normale 3D, ombre feuille sur feuille.
+- Proposé : (1) ombre au sol en silhouette (chaque organe redessiné sombre, aplati et décalé selon sa hauteur ;
+  couche mémorisée recalculée par pas de soleil de 2°) ; (2) modelé sur normale 3D (recuisson ~3 h) ;
+  (3) ombre feuille sur feuille : (a) soleil FIXE cuit (reco) ou (b) soleil mobile, sans cette ombre.
+  Question posée à Nico : (a) ou (b).
+
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier. Phase A. Dernier livrable : maquette « style tomate » (`maquettes/tomate_x*.png`).
 Prochaine étape : verdict de Nico (style à tous les paliers ? ×16/×32 agrandi ou recuit ?) ; refaire la variante
