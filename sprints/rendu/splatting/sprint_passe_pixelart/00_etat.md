@@ -1,6 +1,7 @@
 # Sprint PASSE PIXEL-ART (D145 + D146 + D144) — état partagé
 
-**État** : conception FIGÉE le 2026-12-03 (`/conception D145`) ; ①, ② et ③ CLOS côté code (①② commités, ③ 2026-12-04).
+**État** : ⏸ **SUSPENDU le 2026-12-04 (Nico)** après ③ — planche ③ jugée quasi identique à l'avant (seul un liseré
+noir apparaît) : la stylisation est à **reconcevoir ensemble** (`/conception`) avant ④-⑥. ①, ② et ③ CLOS et commités.
 Conception : `docs/rendu/splatting/conception_passe_pixelart.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` et pont jamais touchés).
 
@@ -22,7 +23,7 @@ PNG `assets/splats/` : 70 Mo / 1 550 fichiers ; ×32 45,0 · ×16 16,9 · ×8 5,
 | ① | `01_vue_densite_x8.md` — zoom de densité min(z, 8) + agrandissement partout, VRAM mesurée | **fait** |
 | ② | `02_cuiseurs_purge_rangement.md` — cuiseurs ≤ ×8, trous à ×8, purge ×16/×32, D144 | **fait** |
 | ③ | `03_stylisation_contour.md` — anti-moucheté + contour (essai), planche avant/après | **fait** |
-| ④ | `04_sol_allees.md` — sol nu ≠ paillis, galets anguleux, allées dalles/gravier | à faire |
+| ④ | `04_sol_allees.md` — sol nu ≠ paillis, galets anguleux, allées dalles/gravier | ⏸ interrompu (stash) |
 | ⑤ | `05_porte_fenetres_pollen.md` — D146 a, b, e | à faire |
 | ⑥ | `06_vue_cloture.md` — planche finale, bilan, liste F5, docs, dette (tronçon vue) | à faire |
 
@@ -123,6 +124,15 @@ PNG `assets/splats/` : 70 Mo / 1 550 fichiers ; ×32 45,0 · ×16 16,9 · ×8 5,
 - Coût : cuisson complète ≈ 3 h murales [VM chargée par un autre calcul, load 15].
 
 ## §REPRISE
+**⏸ SPRINT SUSPENDU (2026-12-04).** Verdict Nico sur `planche/` : « les mêmes images, à part un petit liseré
+noir autour des objets ». Constat orchestrateur : plantes avant ≈ après ; maison = moucheté des moellons réduit ;
+contour presque invisible à ×8. Le kickoff ③ ne visait que le moucheté (format/shader intouchés) → le travers
+« trop réaliste » des splats reste entier. **Prochaine étape = `/conception` de la stylisation pixel-art** avec
+Nico ; ④-⑥ seront à réécrire ou confirmer après. Travail partiel du ④ (tapis gravier, `cuire_tapis.js`→style,
+`TapisSol`/`TapisMateriaux`/`WorldView.Monde`/`.TapisSol` C#, NON vérifié) conservé dans
+`git stash` « pixelart④ partiel (sol/allées) interrompu 2026-12-04 ». Contour ③ : laissé tel quel, à trancher
+dans la reconception.
+
 `/sprint-auto sprint_passe_pixelart` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ④).
 ① commité `fc8a3705`, ② commité `90026599`, ③ fait (golden `bce813af…`, C# non touché). Chemins des PNG :
 `assets/splats/<famille>/` (D144). Stylisation : `tools/splat/lib/style.js` (le ④ recuit les tapis par
