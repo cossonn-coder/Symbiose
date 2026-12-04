@@ -85,10 +85,49 @@ Ensuite : fabrication (splats contraints / grilles / hybride) famille par famill
   gardent volume et forme. Piste à proposer : pixel-art jusqu'à ×2, splats (avec contour noir + rampes)
   dès ×4 — à faire trancher par Nico.
 
+## Décisions Nico (2026-12-04, 2ᵉ session)
+- **Stratégie par palier retenue (sous réserve de la planche à cadrage identique)** : pixel-art dessiné (style v2)
+  de ×0,5 à ×2 ; **splats dès ×4**, avec contour noir + couleurs ramenées à la palette 16-bits + texture sur les
+  grands aplats (règle « jamais de grande zone unie »). Rationale : au-delà de ~10 px de dessin par objet, le
+  dessin par règles fait du « dessin d'enfant » ; les splats tirent le volume de la vraie géométrie.
+- **Petits objets à taille NATURE** (champignons, bêtes) : fin de l'exagération ×3 ; on les découvre en zoomant.
+- Demande : refaire la planche splats | v2 **au même cadrage** (même lieu, même semaine) avant de graver.
+
+## Nouvelle cible Nico (2026-12-04, 2ᵉ session) : « le style de la toute première tomate »
+- Nico : la 1ʳᵉ image splats (`docs/rendu/splatting/prototype/tomate_final.png`, ink-studio, 2026-11-20) était
+  « magnifique » → **toutes les images doivent être dans ce style**. Prend le pas sur le choix « splats dès ×4 »
+  ci-dessus (à reformuler en conséquence).
+- Mesures sur le prototype [lecture des PNG, n=1 plant] : rendu interne 225×155 px agrandi ×4 à l'écran
+  (`tomate_final`) ; `tomate_zoom` = la MÊME image interne agrandie ×10 → zoom « Paint » pur. Le plant fait
+  ~134 px internes de haut ≈ la densité du palier ×4 du jeu, mais pixel affiché 4 px écran (jeu : 2).
+  Réglages ink-studio : `dither 0.25`, `radius 4`, `detail 20` ; fond sombre ; pas de contour noir.
+  La cuisson du jeu (`tools/splat/cuire.js:126`) est en `dither 0`, à la densité du palier.
+- Lecture agent : la beauté tient à (1) peu de pixels mais chacun gros, (2) splats larges → amas de couleur
+  nets (pas de moucheté), (3) modelé 3D vrai, (4) léger tramage. Tensions à trancher : contour noir (absent du
+  prototype) ; « ×16/×32 = vrai détail » (le zoom du prototype est un agrandissement pur).
+
+- Nico tranche : contour noir oui/non et ×16/×32 (agrandissement pur vs recuisson plus fine) **à voir sur
+  maquette** (les deux variantes) ; livrable = **coin de jardin refait dans ink-studio** comme le prototype
+  (mur, pommier, tournesols, amanites taille nature, sol), paliers ×1→×32, sans toucher au jeu.
+
+## Maquette « style tomate » LIVRÉE (2026-12-04, 2ᵉ session) — en attente du verdict Nico
+- `maquettes/tomate_x*.png` : coin de jardin refait en splats ink-studio (scène `maquettes/outil/coin_tomate.js`,
+  lanceur `rendre_coin.js` : scène préparée 1 fois ~4 min, ~1 min par vue [VM, n=1]). Mêmes réglages que le
+  prototype (soleil réel `sunK 0.6`, `dither 0.25`, `radius 4`) ; échelle du jeu vérifiée (mur 4,8 m = 380 px à ×1).
+  Pixel écran par palier : ×0,5/×1 = 2, ×2→×8 = 4. ×16/×32 en 2 variantes : `_agrandi` (pixel 8/16, zoom Paint
+  pur) et `_recuit` (pixel 4, recalculé plus fin). Gros plans ×8 : `_tournesol`, `_mur`. ×4→×32 visent les amanites
+  (taille nature) au pied du pommier.
+- ⚠️ Variante contour noir RATÉE : `world.outline` n'a eu aucun effet (images identiques) → à refaire.
+- Limites de la SCÈNE (pas du style) : tronc et pierres sans texture (écorce/grain non modélisés), houppier
+  clairsemé, pas de faune ni météo.
+- Constat technique : la cuisson du jeu éclaire SANS soleil (`tools/splat/cuire.js` `sunK = 0`, `dither 0`,
+  ambiant seul) ; le prototype a un vrai soleil → piste n°1 de l'écart de beauté.
+- Planche annexe : `maquettes/meme_cadrage_x*.png` (gauche jeu actuel capturé VM `-z N -c 1000,1500 -w 14`,
+  droite maquette v2, centre 960×540 natif des deux).
+
 ## §REPRISE
-Lire `CLAUDE.md` + ce fichier. Phase A. Dernier livrable : maquette v2 (commit `21e416e5`, poussé).
-Prochaine étape : recueillir le verdict de Nico sur `maquettes/jardin_v2_x*.png` (v1 à côté pour comparer),
-reporter ses retours ci-dessus, itérer la maquette (outil `maquettes/outil/jardin2.py`, snapshot full régénérable :
-`SimServer().cmd_init({'config':'full'})` + 14 × `cmd_step_week`, depuis `data/code/`) jusqu'à un style validé
-à TOUS les paliers ; ensuite seulement : fabrication réelle (splats contraints / grilles / hybride, famille par
-famille), sort des tronçons ④-⑥ de `sprint_passe_pixelart`, puis phase B (doc + kickoffs).
+Lire `CLAUDE.md` + ce fichier. Phase A. Dernier livrable : maquette « style tomate » (`maquettes/tomate_x*.png`).
+Prochaine étape : verdict de Nico (style à tous les paliers ? ×16/×32 agrandi ou recuit ?) ; refaire la variante
+contour (le réglage `outline` d'ink-studio n'a rien fait). Puis : comment obtenir ce style dans le jeu (réglages de
+cuisson `tools/splat/cuire.js` : soleil, tramage, taille de splat, pixel 4 px écran), sort des tronçons ④-⑥ de
+`sprint_passe_pixelart`, puis phase B.
