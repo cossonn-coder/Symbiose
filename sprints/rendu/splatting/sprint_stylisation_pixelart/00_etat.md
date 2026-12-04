@@ -74,5 +74,9 @@ technique ensuite. Contour ③ laissé tel quel, à trancher ici.
 Ensuite : fabrication (splats contraints / grilles / hybride) famille par famille ; sort de ④-⑥.
 
 ## §REPRISE
-Lire `CLAUDE.md` + ce fichier ; reprendre aux questions ouvertes (réponses de Nico dans la conversation, à
-reporter ici dès qu'elles tombent).
+Lire `CLAUDE.md` + ce fichier. Phase A. Dernier livrable : maquette v2 (commit `21e416e5`, poussé).
+Prochaine étape : recueillir le verdict de Nico sur `maquettes/jardin_v2_x*.png` (v1 à côté pour comparer),
+reporter ses retours ci-dessus, itérer la maquette (outil `maquettes/outil/jardin2.py`, snapshot full régénérable :
+`SimServer().cmd_init({'config':'full'})` + 14 × `cmd_step_week`, depuis `data/code/`) jusqu'à un style validé
+à TOUS les paliers ; ensuite seulement : fabrication réelle (splats contraints / grilles / hybride, famille par
+famille), sort des tronçons ④-⑥ de `sprint_passe_pixelart`, puis phase B (doc + kickoffs).
