@@ -36,6 +36,24 @@ pas dans la copie.
   DISTINCT dans le repère de l'organe (8 pour 8 lacets × 4 vues), photos ×4.
 - Planche avant/après : `node tools/splat/planche_soleil.js <avant> <après> <sortie.png> recette…`.
 
+## Recuisson des plantes (STYLISATION PIXEL-ART ③)
+
+- **Organes** (`plantes/organes/` : têtes, fruits, épis, gousses, chatons, panicules, boutons, bouquets,
+  rameau aplati, touffes et fleurons du kit) et leurs sur-couches `--details` recuits au soleil, 4 vues,
+  ×0,5 → ×4 ; les ×8 disparaissent à la recuisson (planche.ecrire efface les planches non reproduites).
+  Cuisson par PRISE en parallèle (jamais une recette par processus) :
+  `node tools/splat/cuire.js R --liste` → une tâche `node tools/splat/cuire.js R [--details] --seulement P
+  --cache D/R[_details]` par prise (`xargs -P 14`), puis `node tools/splat/cuire.js R [--details] --cache
+  D/R[_details]` (assemblage). Un cache PAR recette et par mode : le nom du cache ne distingue pas `--details`.
+- **Kit** (touffes, fleurons) : un jeu par orientation aussi ; la vue relit le kit au quart de tour
+  (`PlantRenderer.KitSplats.cs` `SuivreVueKit`).
+- **Écorces et limbes** (`cuire_ecorces.js`) : SANS soleil cuit — la bande est enroulée sur un tube de
+  direction quelconque dont la vue pose le modelé ; seul le plafond ×4 s'applique (×8 purgé :
+  `node tools/splat/purger_densite.js ecorces limbes`). `struct_bois` (même cuiseur) : tronçon ④.
+- **Manifestes compacts** (`lib/planche.js` `serialiser`) : une pièce par ligne (−36 % sur les feuilles) ;
+  `purger_densite.js` lit les deux formats et prend des noms de jeux pour restreindre la purge.
+- Portraits : soleil `[-0,55 ; 0,75 ; 0,45]` (ink) = sud-ouest à ~47°, PAS plein sud — noté, non recuits.
+
 ## Plafond de densité ×4 (STYLISATION ①) — ex-×8 (PASSE PIXEL-ART ②, D145 P1 + D144)
 
 - **STYLISATION ① : plafond ramené à ×4** (`DENSITE_MAX = 4`, `PALIERS` = ×0,5 → ×4) ; trous D5

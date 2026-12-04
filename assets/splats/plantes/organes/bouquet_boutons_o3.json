@@ -1,0 +1,30 @@
+{
+ "recette": "bouquet_boutons_o3",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"azimut":"sud","elevation_deg":45,"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 4,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 4,
+ "inclinaisons_deg": [0],
+ "variantes": 3,
+ "vue": ["BouquetsArbre (boutons, ×4)"],
+ "couches": ["petales"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 3,
+ "planches": {"x4":"bouquet_boutons_o3_x4.png"},
+ "pieces": [
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":270,"couche":"petales","planche":"x4","rect":[0,0,16,14],"attache":[8,12]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"petales","planche":"x4","rect":[17,0,20,12],"attache":[9,12]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":90,"couche":"petales","planche":"x4","rect":[38,0,16,13],"attache":[7,13]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":180,"couche":"petales","planche":"x4","rect":[55,0,20,12],"attache":[10,12]},
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":270,"couche":"petales","planche":"x4","rect":[76,0,19,14],"attache":[9,12]},
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"petales","planche":"x4","rect":[96,0,20,13],"attache":[9,12]},
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":90,"couche":"petales","planche":"x4","rect":[117,0,19,13],"attache":[9,13]},
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":180,"couche":"petales","planche":"x4","rect":[137,0,19,13],"attache":[9,12]},
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":270,"couche":"petales","planche":"x4","rect":[157,0,18,15],"attache":[8,13]},
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"petales","planche":"x4","rect":[176,0,20,13],"attache":[9,13]},
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":90,"couche":"petales","planche":"x4","rect":[197,0,18,13],"attache":[9,13]},
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":180,"couche":"petales","planche":"x4","rect":[216,0,20,13],"attache":[10,12]}
+ ]
+}

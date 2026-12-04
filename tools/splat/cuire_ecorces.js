@@ -47,6 +47,7 @@ const png = require('./vendor/ink/cli/png.js');
 const codes = require('./lib/codes');
 const planche = require('./lib/planche');
 const rangement = require('./lib/rangement');
+const iso = require('./lib/iso');
 const { PALETTE, rampeCouche, GRAINE, AMBIANT, CIEL } = require('./cuire');
 const ECORCE = require('./recettes/ecorce');
 const LIMBE = require('./recettes/limbe_graminee');
@@ -64,7 +65,12 @@ function jeu(nom) {
 }
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [4, 8];                         // paliers hauts (écorces et limbes) — D145 ② : plafond ×8
+// Paliers hauts (écorces et limbes) — D145 ② : plafond ×8 ; STYLISATION ③ : plafond ×4 (iso.DENSITE_MAX).
+// Les bandes restent SANS soleil cuit (décision ③, cf. 00_etat) : une bande est plaquée le long d'un
+// tube de direction quelconque, dont la vue pose elle-même le modelé (PlantRenderer.Tube, normale
+// codée) ; le ton de base y est transparent, seules les marques (crevasses, pigments) sont cuites.
+// Un soleil fixe dans la bande n'aurait pas de sens une fois la bande enroulée sur une branche oblique.
+const PALIERS = iso.plafonner([4, 8]);
 const PALIERS_BAS = [0.5, 1, 2];                // ⑦ : écorces seules
 const LARGEUR_MIN = 4;                          // ⑦ : texels en travers sous lesquels une bande basse n'est pas cuite
 // ⑦ : part de texels MARQUÉS (ton ≠ base) sous laquelle une bande basse n'est pas cuite. Mesuré : à

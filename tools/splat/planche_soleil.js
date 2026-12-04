@@ -41,12 +41,15 @@ function lecteur(dossier, nom) {
   const m = JSON.parse(fs.readFileSync(f, 'utf8'));
   const echelles = [...new Set(m.pieces.map(e => e.echelle || 1))];
   const kRef = echelles.reduce((b, k) => (Math.abs(Math.log(k)) < Math.abs(Math.log(b)) ? k : b));
-  return filtre => m.pieces.filter(e => !e.trou && e.variante === 0 && e.inclinaison_deg === 0 && (e.echelle || 1) === kRef
-    && e.rect[2] > 0 && !e.couche && filtre(e)).map(e => {
+  // STYLISATION ③ : organes multicouches (pétales | cœur…) → couches d'une même vue superposées sur
+  // leur attache commune (controle.fusionner), comme la planche de contrôle de cuire.js.
+  return filtre => controle.fusionner(m.pieces.filter(e => !e.trou && e.variante === 0 && e.inclinaison_deg === 0
+    && (e.echelle || 1) === kRef && e.rect[2] > 0 && filtre(e)).map(e => {
     const pl = lire(dossier, m.planches[e.planche]), [x, y, w, h] = e.rect, rgba = new Uint8Array(w * h * 4);
     for (let j = 0; j < h; j++) rgba.set(pl.rgba.subarray(((y + j) * pl.w + x) * 4, ((y + j) * pl.w + x + w) * 4), j * w * 4);
-    return { w, h, rgba };
-  });
+    return { w, h, rgba, attache: e.attache, palier: e.palier, inclinaison: 0, variante: 0, lacet: e.lacet_deg,
+      ...(e.couche ? { couche: e.couche, ic: (m.couches || []).indexOf(e.couche) } : {}) };
+  }));
 }
 
 function principal() {

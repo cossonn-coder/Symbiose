@@ -96,9 +96,20 @@ function ecrire(png, dossier, recette, meta, pieces) {
     }
   const manifeste = { recette, ...meta, planches: noms, pieces: entrees };
   const fj = path.join(dossier, `${recette}.json`);
-  fs.writeFileSync(fj, JSON.stringify(manifeste, null, 1) + '\n');
+  fs.writeFileSync(fj, serialiser(manifeste));
   fichiers.push(fj);
   return fichiers;
 }
 
-module.exports = { ranger, ecrire, nomPalier };
+// STYLISATION ③ : manifeste COMPACT — une clé de tête par ligne, et un tableau d'objets (`pieces`,
+// `classes`) écrit UN OBJET PAR LIGNE. L'ancien `JSON.stringify(m, null, 1)` dépliait chaque `rect` et
+// chaque `attache` sur 6 lignes : les 4 jeux d'orientation (①) pesaient 3× les planches PNG. Le
+// contenu relu (JSON.parse) est identique ; un diff git reste lisible pièce par pièce.
+// 📖 Comme un fichier .map d'éditeur de liens : une ligne par symbole, pas d'indentation décorative.
+function serialiser(m) {
+  const lignes = Object.entries(m).map(([k, v]) => ` ${JSON.stringify(k)}: ` + (Array.isArray(v) && v.length && v.every(e => e && typeof e === 'object' && !Array.isArray(e))
+    ? '[\n' + v.map(e => '  ' + JSON.stringify(e)).join(',\n') + '\n ]' : JSON.stringify(v)));
+  return '{\n' + lignes.join(',\n') + '\n}\n';
+}
+
+module.exports = { ranger, ecrire, nomPalier, serialiser };

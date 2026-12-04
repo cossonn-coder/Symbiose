@@ -101,6 +101,7 @@ namespace Symbiose
 		// (1 px de jour entre pièces). Dernière rangée : les fleurons.
 		private static void AssurerKit()
 		{
+			SuivreVueKit();   // STYLISATION ③ : un kit par orientation de vue (KitSplats.cs)
 			if (_kitNiveaux != null) return;
 			// PRÉCUISSON SPLATS ⑤ : pièces précuites (KitSplats.cs) ; le générateur ci-dessous
 			// reste l'ancien kit (Maj+F11, SYMBIOSE_SPLATS=0) et le repli si une pièce manque.

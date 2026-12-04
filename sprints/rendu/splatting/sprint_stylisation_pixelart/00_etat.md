@@ -15,15 +15,16 @@ objets taille nature.
 |---|---|---|
 | ① | `01_cuiseur_style_tomate.md` — cuiseur + famille témoin feuilles + mesure → PORTE DE DÉCISION | **fait 2026-12-04** — porte : on continue (limite, cf. ci-dessous) |
 | ② | `02_vue_densite_orientations.md` — table densité, atlas par orientation, shaders ton → palette | **fait 2026-12-04** (golden intact, build vert) |
-| ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | à faire |
+| ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | **fait 2026-12-04** (golden intact, build vert ; cuisson 45 min murales) |
 | ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | à faire |
 | ⑤ | `05_ombres_silhouette.md` — ombres portées en silhouette, soleil fixe | à faire |
 | ⑥ | `06_vue_cloture.md` — planche jeu vs maquette, F5, docs, dette, clôture passe_pixelart | à faire |
 
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier + la conception, puis le kickoff du premier tronçon « à faire ». Après chaque
-tronçon : journal ci-dessous, golden, commit. **①② faits** → prochain = ③ (`03_recuisson_plantes.md`), en lots
-de nuit parallélisés par PRISE (conditions de la porte ①). Lire le journal ② (points pour ③④).
+tronçon : journal ci-dessous, golden, commit. **①②③ faits** → prochain = ④ (`04_recuisson_decor_faune.md`),
+parallélisé par PRISE (recette de cuisson au journal ③). Lire les journaux ② et ③ (points pour ④ : lisière
+`_hauts` ×8, `struct_bois`, `ZoomMaille`, écorces de lisière ×8 purgées).
 
 ## Journal des tronçons
 
@@ -78,6 +79,42 @@ de nuit parallélisés par PRISE (conditions de la porte ①). Lire le journal �
   maille) → à passer sur la densité au ④ ; la météo à l'écran garde son grain `PxVitreParTexel` (2 px) → ④.
   Têtes de tournesol vues en disques bruns à la semaine 11 (pas un effet du ②, à revoir au ③ si persistant).
 - Banc ×64 : `Densite(64)` = 4, agrandi ×16 (commentaire mis à jour), non capturé.
+
+### ③ Recuisson des plantes — FAIT 2026-12-04 (golden `bce813af…` intact, build vert 0 avert.)
+- **Organes** (32 recettes de `plantes/organes/` : têtes, fruits, épis, gousse, chaton, panicules, bouton, bouquets,
+  rameau aplati, 6 touffes + fleuron du kit) + sur-couches `--details` (epi_ble, fruit_globe, tete_corolle) recuits
+  au soleil, 4 vues, ×0,5→×4 ; ×8 effacés par la recuisson (`planche.ecrire`). Feuilles du ① vérifiées (aucune
+  planche > ×4). 1 185 fichiers neufs (`_o1-3`), 100 supprimés (×8).
+- **Cuisson** : 237 tâches (recette × prise) en `xargs -P 14` (`--seulement P --cache D/<recette>[_details]`, un
+  cache par recette ET par mode : le nom de cache ne distingue pas `--details`), triées du plus lourd au plus léger,
+  puis assemblage (4 s). **45 min 31 s murales** [VM, n=1, charge `uptime` 0,4 avant → ~17 pendant] ; **10,6 h de
+  tâche cumulées** [contention incluse] ; tâche la plus longue = fruit_long, ~9 min. Très en dessous du seuil de
+  repli (6 h) : vues 1-3 cuites d'emblée, aucun repli appliqué. Il reste ~7-9 h du budget ③④ pour le ④.
+- **Écart au kickoff n°1 (prescription réfutée) : écorces et limbes SANS soleil.** `cuire_ecorces.js` cuit une
+  BANDE plaquée le long d'un tube de direction quelconque, dont la vue pose le modelé (`PlantRenderer.Tube`, normale
+  codée, gardé au ②) ; ton de base transparent, seules crevasses et pigments sont cuits. Un soleil fixe dans la bande
+  serait faux sur toute branche oblique. Seul le plafond s'applique : `PALIERS = iso.plafonner([4, 8])` ; ×8
+  d'`ecorces` et `limbes` purgés (`purger_densite.js ecorces limbes`, = recuisson, cuisson inchangée et
+  déterministe). `struct_bois` (même cuiseur) laissé au ④. `lib/flanc.js` : sert les tapis (mur vu de face), pas
+  les plantes → ④.
+- **Écart n°2 (kickoff incomplet) : le kit lisait la vue 0 seulement.** `LirePiecesKit` ne passait pas par
+  `SplatRangement.NomVue` et l'atlas du kit (+ masques, gerbes) était construit une fois. Corrigé :
+  `PlantRenderer.KitSplats.cs` `SuivreVueKit()` (kit oublié et relu au quart de tour), appelé par `AssurerKit`,
+  `AssurerMasques`, `AssurerGerbes`, `AssurerMasquesGerbes` ; `LirePiecesKit` lit `NomVue(recette)`. Vérifié :
+  planche kit en orientation 1 chargée sans avertissement (`planche/03_kit_r1.png`).
+- **Point pour ④ (effet de bord)** : `DecorLayer.Hauts.cs` lisait les écorces ×8 (`4 * k`, k = 2) pour l'atlas
+  `_hauts` de la lisière ; elles n'existent plus → la case garde la bande ×4 (repli prévu par `BandeHaute`).
+  Cohérent avec S5 (×16/×32 = agrandissement), à confirmer au ④ avec la reprise de `ZoomMaille`.
+- **Manifestes compacts** (`lib/planche.js` `serialiser` : une pièce par ligne) ; feuilles réécrites sans
+  recuisson (contenu JSON.parse identique) : JSON 25,5 → 16,4 Mo. `purger_densite.js` : plafond = `DENSITE_MAX`,
+  lit les deux formats, prend des noms de jeux. `planche_soleil.js` fusionne les couches des organes.
+- **Poids** `assets/splats/plantes/` : 34,95 → 30,47 Mo (feuilles 29,88 → 20,78 compactées ; organes
+  5,07 → 9,70 : ×4 vues, ×8 retirés) ; `ecorces/` 54 → 22 ko.
+- **Portraits** (`cuire_portraits*.js`) : soleil ink `[-0,55 ; 0,75 ; 0,45]` = **sud-ouest** (~51° du sud vers
+  l'ouest), ~47° de hauteur, PAS plein sud — noté, non recuits (consigne).
+- Planches : `planche/03_organes_avant_apres.png`, `03_plantes_x2_x8_x32.png`, `03_kit_r1.png` + constats
+  `planche/README.md`. **À regarder en F5** : tapis de trèfle à ×2 plus pâle et moins contrasté (touffes du kit au
+  soleil) ; capitules de tournesol clairs tramés (damier visible à ×8) ; ×32 du banc = sol seul (cadrage).
 
 ### PORTE DE DÉCISION ① (mesures 2026-12-04)
 - Charge avant mesure (`uptime`) : 0,36 (avant), 0,89 (famille).

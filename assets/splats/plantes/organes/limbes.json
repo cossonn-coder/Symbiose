@@ -9,8 +9,7 @@
   }
  ],
  "planches": {
-  "x4": "limbes_x4.png",
-  "x8": "limbes_x8.png"
+  "x4": "limbes_x4.png"
  },
  "bandes": [
   {
@@ -43,38 +42,6 @@
     0,
     2,
     6
-   ]
-  },
-  {
-   "essence": "large",
-   "age": "limbe",
-   "palier": 8,
-   "d_cm": 1.5,
-   "periode_cm": 4,
-   "couture_texels": 0,
-   "couture_sur": 36,
-   "planche": "x8",
-   "rect": [
-    0,
-    0,
-    6,
-    12
-   ]
-  },
-  {
-   "essence": "etroit",
-   "age": "limbe",
-   "palier": 8,
-   "d_cm": 0.6,
-   "periode_cm": 4,
-   "couture_texels": 0,
-   "couture_sur": 12,
-   "planche": "x8",
-   "rect": [
-    7,
-    0,
-    2,
-    12
    ]
   }
  ]

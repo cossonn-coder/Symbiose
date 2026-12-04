@@ -100,6 +100,7 @@ namespace Symbiose
 		// recopier l'atlas des masques du kit ; même technique, même lecture (DrawPiece).
 		private static void AssurerMasquesGerbes()
 		{
+			SuivreVueKit();   // STYLISATION ③ : gerbes tirées du kit, un jeu par orientation de vue
 			if (_gerbesMasques != null) return;
 			AssurerGerbes();
 			int h = _gerbesNiveaux.GetHeight(), bandes = KitLumiere - KitContour + 1;
@@ -126,6 +127,7 @@ namespace Symbiose
 		/// capture) ; l'écran de chargement, lui, appelle les deux moitiés séparément.</summary>
 		internal static void AssurerGerbes()
 		{
+			SuivreVueKit();   // STYLISATION ③ : la vue a tourné → gerbes reconstruites (KitSplats.cs)
 			PreparerGerbes();
 			EnvoyerGerbes();
 		}

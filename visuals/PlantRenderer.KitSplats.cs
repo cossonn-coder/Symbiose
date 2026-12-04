@@ -40,6 +40,22 @@ namespace Symbiose
 		private static Dictionary<(LeafShape, int, int), PieceKit> _touffesSplat;
 		private static PieceKit[] _fleuronsSplat;
 
+		// STYLISATION ③ : les touffes et fleurons sont cuits au soleil fixe au monde, un jeu par
+		// orientation de vue D35 (`recette_o<o>`, SplatRangement.NomVue). Orientation sous laquelle le
+		// kit en mémoire a été construit ; -1 = jamais construit.
+		private static int _kitVue = -1;
+
+		/// <summary>La vue a tourné depuis la construction du kit → kit, gerbes et pièces lues
+		/// oubliés : la prochaine demande relit le jeu de la nouvelle orientation. Appelée en tête
+		/// de chaque « Assurer… » qui garde un atlas dérivé du kit.</summary>
+		private static void SuivreVueKit()
+		{
+			int o = WorldView.OrientationVue;
+			if (o == _kitVue) return;
+			if (_kitVue >= 0) { OublierKit(); _touffesSplat = null; _fleuronsSplat = null; }
+			_kitVue = o;
+		}
+
 		/// <summary>Oublie le kit et les gerbes (atlas, masques, codes) : la prochaine demande les
 		/// reconstruit depuis la source choisie par l'interrupteur des splats.</summary>
 		private static void OublierKit()
@@ -172,6 +188,7 @@ namespace Symbiose
 		// l'étoile du kit généré (sa 2ᵉ palette). Pièce vide (couche effacée) = 1 px vide.
 		private static Dictionary<(int, int), PieceKit> LirePiecesKit(string recette)
 		{
+			recette = SplatRangement.NomVue(recette);   // jeu de l'orientation de vue (STYLISATION ③)
 			string chemin = SplatRangement.Chemin(recette + ".json");
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[Kit] manifeste absent : {chemin}"); return null; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();

@@ -257,6 +257,7 @@ namespace Symbiose
 		// bande n = blanc opaque là où le niveau vaut n. Construite une fois.
 		private static void AssurerMasques()
 		{
+			SuivreVueKit();   // STYLISATION ③ : la vue a tourné → masques et codes reconstruits
 			if (_kitMasques != null) return;
 			var niv = KitNiveaux;
 			int w = niv.GetWidth(), h = niv.GetHeight();
