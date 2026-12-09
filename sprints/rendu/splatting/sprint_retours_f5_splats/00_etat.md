@@ -1,6 +1,6 @@
 # Sprint RETOURS F5 DES SPLATS (D146 + D148) — état partagé
 
-**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ FAITS (porte densité 8 **OUVERTE**) ; prochain = ④.
+**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ ④ FAITS (porte densité 8 **OUVERTE**) ; prochain = ⑤.
 Conception : `docs/rendu/splatting/conception_retours_f5_splats.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` jamais touché).
 
@@ -17,7 +17,7 @@ palette) · R8 D148 dans ce sprint, pas d'indice sur la maison · R9 butineurs g
 | ① | `01_outillage_rapport_porte.md` — rapport C par palier × famille, diagnostic (t), PORTE densité 8 | **fait 2026-12-09** (golden intact, build vert ; porte OUVERTE) |
 | ② | `02_paliers_vue.md` — ×2 densité 2, latence ×1, sites densité 8 listés (sans activer) | **fait 2026-12-09** (golden intact, build vert ; remède réserve partiel) |
 | ③ | `03_contraste_nettete.md` — sol nu sombre, allées, ombres, liseré | **fait 2026-12-09** (golden intact, build vert ; liseré +12 % à ×8 [VM, bruité]) |
-| ④ | `04_objets.md` — fruits, pollen, cheminée, porte | à faire |
+| ④ | `04_objets.md` — fruits, pollen, cheminée, porte | **fait 2026-12-09** (golden intact, build vert ; aucun asset recuit) |
 | ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | à faire |
 | ⑥ | `06_interface.md` — onglet Semis intérieur (D148), vignette météo, portraits | à faire |
 | ⑦ | `07_vue_cloture.md` — planche jeu ↔ maquette, F5, docs, dette | à faire |
@@ -40,7 +40,9 @@ Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densit�
 `rendre_coin.js` (scène 219 s, 30-84 s par vue [VM, n=1]).
 
 ## §REPRISE
-`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ④).
+`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ⑤).
+④ n'a touché aucune recette : rien de plus à cuire au ⑤ pour lui. Le pollen déposé lit `faune_pollen` à la
+densité MOITIÉ (jeu `faune_pollen_depose`) : à DensiteMax 8, il voudra la pièce ×4 (existe) — rien à cuire.
 Porte densité 8 OUVERTE ; ② a livré ×2 en densité 2 et la table DensiteMax=8 (commentée, NON activée) ;
 ⑤ cuit la densité 8 (`SYMBIOSE_DENSITE_MAX=8`, cf. ①) PUIS passe `DensiteMax` à 8 en traitant la liste
 « sites densité 8 » du journal ② (repli par famille absent : à poser au ⑤ ou à cuire TOUTES les familles d'un coup).
@@ -172,3 +174,25 @@ Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
   `palette_indexee.gdshader`, `objets_sol.gdshader`, `world/WorldView.TapisSol|Monde|Maison|Soleil|Controls.cs`,
   `tools/splat/lib/tore.js`, `cuire_tapis.js`, `recettes/tapis_terre_fine.js` ; assets :
   `assets/splats/tapis/tapis.json` + `tapis_terre_fine_x0_5|x1|x2|x4.png`. Stash `stash@{0}` gardé.
+
+### ④ Objets — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 avert.)
+- **Fruits (D146 p)** — mesuré d'abord : aux paliers ≥ ×2 (pièces), taille JUSTE (classe k=1 = boule de 2 cm
+  de rayon à 0,55 px/cm vraie caméra, cf. `lib/classes.js` √2 ; 11 texels à d4, un peu sous une pomme de 7 cm).
+  **Prémisse du kickoff partiellement fausse** : le grossissement est SOUS ×2 (`OrganesSplatMinZoom`, dessin
+  vectoriel) — plancher PixelInterne sur le RAYON + contour autour → cerise 2 cm = 5 px internes à ×1 (~4×)
+  [capture houppiers ×1, n=1]. Corrigé dans `PlantRenderer.Ports.cs` (`PlancherFruit` = 0,75 px de rayon,
+  contour DANS le rayon dès 1,5 px : `PoserFruit`, `RayonFruit`), `FruitsArbre.cs` (`RayonFruitArbre` ;
+  écart de grappe max(1,6, 0,8 × rayon fiche)), `PaliersHauts.cs` (`DrawPointFruit` pour les herbacées
+  ordinaires ; `PointFruitPart` orphelin retiré). Reste à ×8 : densité de fruits = donnée moteur (banc
+  `objet_en_main` noue 150 pommes sur un arbre sans feuilles) → F5.
+- **Pollen (D146 e)** : `PollenLot` en mode splats pose la pièce `faune_pollen` (matériau `PiecesSol`,
+  `LotsFaune`), à la densité moitié posée à 1 texel = 1 px interne (pleine taille : 13×12 texels/grain à ×8,
+  noyait la corolle) ; repli point d'un texel à ×4 ; mode coupé = l'ancien grain.
+- **Cheminée (D146 l)** : `HouseNode.Splats.Toiture` pose la souche APRÈS tout le faîtage (le tronçon devant
+  la recouvrait, vues 0 et 3). Vérifié vues 0-3.
+- **Porte (D146 a)** : présente au mur sud, visible vues 0-1 ; cachée dans `full` par les godets D148 (⑥) →
+  **(a) fermé**, aucune porte ajoutée (porte arrière = décision de design, non prise).
+- Planche `planche/04_objets.png` + `planche/README.md` §④. Hors périmètre vus : coin gris derrière la
+  lucarne (vues 0-1), pollen/butineurs au pied des arbres (position sol des fleurs).
+- Fichiers : `visuals/PlantRenderer.Ports.cs`, `PlantRenderer.FruitsArbre.cs`, `PlantRenderer.PaliersHauts.cs`,
+  `PollenLot.cs`, `HouseNode.Splats.cs`. Rien dans `assets/` ni `data/code/`.

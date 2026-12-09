@@ -45,6 +45,17 @@ namespace Symbiose
 		// FLUIDITÉ PC LEVIERS ② : tous les grains en UN lot (un DrawMesh) au lieu
 		// d'un DrawCircle (polygone 64 côtés, une commande) par grain.
 		private readonly LotTriangles _lot = new();
+		// RETOURS F5 SPLATS ④ (D146 e) : en mode splats, chaque grain est la MÊME pièce que la pelote
+		// portée par les butineurs (`faune_pollen`, ForagerLayer.Splats.cs), posée en palette indexée
+		// (objets_sol) — plus le losange jaune de LotTriangles.Grain (r < 2 px → losange).
+		// À DEMI-TAILLE : la pelote est cuite à l'échelle des butineurs (agrandis, D146 h accepté) ;
+		// déposée en tas de 8 sur une corolle, elle la noyait (13×12 texels par grain à ×8, capture
+		// verger_floraison). On prend la pièce de la densité MOITIÉ (jeu `faune_pollen_depose`),
+		// posée à 1 texel = 1 px interne : moitié de taille, grille de pixels intacte (pas de
+		// rééchantillonnage). Pas de pièce à cette densité (×4) : un point d'un texel.
+		// La taille vraie d'une pelote (2-3 mm) est sous le pixel à tout palier : on garde lisible.
+		private readonly LotsFaune _lots = new();
+		private static readonly string[] RecettePollen = { "faune_pollen" };
 
 		public PollenLot() { ShowBehindParent = true; }
 
@@ -125,7 +136,13 @@ namespace Symbiose
 		private void Dessiner()
 		{
 			_lot.Vider();
+			_lots.Vider();
 			if (WorldView.CurrentZoom < MinZoom || _pollen.Count == 0) return;
+			bool splats = FaunePieces.Actives;
+			Material = splats ? PiecesSol.Materiau : null;
+			float z = WorldView.ZoomDensite;
+			var jeu = splats ? FaunePieces.Jeu("pollen", z) : null;
+			var demi = splats ? PiecesSol.JeuDe("faune_pollen_depose", RecettePollen, z / 2f, true) : null;
 			Rect2 vis = (GetCanvasTransform().AffineInverse()
 						 * GetViewportRect()).Grow(MargeCullPx);
 			foreach (var kv in _pollen)
@@ -138,10 +155,13 @@ namespace Symbiose
 					float rad = PasSpiraleCm * Mathf.Sqrt(i);
 					Vector2 off = WorldView.WorldToScreenOffset(
 						rad * Mathf.Cos(a), rad * Mathf.Sin(a));
-					_lot.Grain(c + off, PointPx, Couleur);
+					if (!splats) { _lot.Grain(c + off, PointPx, Couleur); continue; }
+					if (!_lots.Poser("pollen", demi, "repos", c + off, 0f, 1f, z))
+						_lots.Point("pollen", jeu, c + off, Vector2.One / z, 1f);
 				}
 			}
-			_lot.Dessiner(this);
+			if (splats) _lots.Dessiner(this);
+			else _lot.Dessiner(this);
 		}
 	}
 }

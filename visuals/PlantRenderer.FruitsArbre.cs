@@ -29,6 +29,10 @@ namespace Symbiose
 		private const float FruitPenduCm = 1f;
 		private const float FruitNoueTaille = 0.45f;   // rayon à la nouaison, part du rayon mûr
 		private const float FruitEcartCm = 1.6f;       // écart des fruits d'une grappe autour du point d'attache
+		// RETOURS F5 SPLATS ④ (D146 p) : l'écart suit aussi le fruit — 0,8 × le rayon de fiche. À 1,6 cm
+		// pour tous, deux pommes d'une grappe se chevauchaient aux trois quarts et lisaient comme UN
+		// fruit énorme ; à 2,8 cm (pomme), elles se touchent, comme sur la branche.
+		private const float FruitEcartPart = 0.8f;
 		// La fiche : pomme 6-8 cm, cerise 2 cm, figue 4-8 cm, noix ~4,5 cm de diamètre [odg].
 		// Fruits à coque (zoochorie ⑧) : gland ~2 cm, faîne en bogue ~2 cm, noisette ~1,8 cm [odg].
 		private static readonly Dictionary<string, FicheFruit> FruitsArbres = new()
@@ -88,6 +92,7 @@ namespace Symbiose
 			foreach (var f in fruits) total += f.Nombre;
 			float garde = Mathf.Min(1f, FruitsArbreMax / (float)Mathf.Max(total, 1));
 			if (!GrappesFruits.TryGetValue(_structure.SpeciesName, out var grappe)) grappe = (1, 1f);
+			float ecartCm = Mathf.Max(FruitEcartCm, FruitEcartPart * FicheFruitArbre.RayonCm);
 
 			for (int i = 0; i < fruits.Count; i++)
 			{
@@ -107,7 +112,7 @@ namespace Symbiose
 					Vector3 attache = nb == 0 ? s.Base + s.Dir * s.LengthCm
 						: attaches[(depart + g) % nb].B - new Vector3(0f, 0f, (g / nb) * 3f * Hash01(563, cle, h));
 					float a = Mathf.Tau * (j / (float)grappe.Grappe + Hash01(565, cle, h));
-					float ecart = grappe.Grappe == 1 ? 0f : FruitEcartCm * Mathf.Lerp(0.6f, 1f, Hash01(567, cle, h * 4 + j));
+					float ecart = grappe.Grappe == 1 ? 0f : ecartCm * Mathf.Lerp(0.6f, 1f, Hash01(567, cle, h * 4 + j));
 					float queue = FruitPenduCm + grappe.QueueCm * Mathf.Lerp(0.7f, 1f, Hash01(569, cle, h * 4 + j));
 					_fruitsPoses.Add(new FruitPose(i, attache + new Vector3(ecart * Mathf.Cos(a), ecart * Mathf.Sin(a), -queue), attache));
 				}
@@ -126,7 +131,7 @@ namespace Symbiose
 		/// <summary>Rayon d'un fruit d'arbre en px canvas : fiche × maturité ; espèce sans fiche : la masse.</summary>
 		private float RayonFruitArbre(FicheFruit fr, in FruitData f) =>
 			FruitsArbres.ContainsKey(_structure.SpeciesName)
-				? Mathf.Max(fr.RayonCm * WorldView.PxPerCmX * Mathf.Lerp(FruitNoueTaille, 1f, Mathf.Clamp(f.Maturite, 0f, 1f)), PixelInterne)
+				? Mathf.Max(fr.RayonCm * WorldView.PxPerCmX * Mathf.Lerp(FruitNoueTaille, 1f, Mathf.Clamp(f.Maturite, 0f, 1f)), PlancherFruit)
 				: RayonFruit(fr, f.Masse);
 
 		/// <summary>Fruits d'un arbre, à leur taille en cm, à tous les paliers : au moins un point à ×1.

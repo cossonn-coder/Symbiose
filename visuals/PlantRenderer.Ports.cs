@@ -183,27 +183,38 @@ namespace Symbiose
 		// Au moins un pixel : à ×1, c'est le point rouge qui fait reconnaître le fraisier (fiche).
 		// La racine carrée garde l'échelle entre un fruit qui grossit et le port qui le porte.
 		private static float RayonFruit(FicheFruit fr, float masse) =>
-			Mathf.Max(fr.RayonCm * WorldView.PxPerCmX * Mathf.Sqrt(Mathf.Min(masse, 0.3f) / FruitMasseNominale), PixelInterne);
+			Mathf.Max(fr.RayonCm * WorldView.PxPerCmX * Mathf.Sqrt(Mathf.Min(masse, 0.3f) / FruitMasseNominale), PlancherFruit);
 
-		// Rond, ou long et couché (courgette), avec son contour sombre, un éclat dès ×4.
+		// RETOURS F5 SPLATS ④ (D146 p, « fruits trop gros, ils mangent l'arbre ») : le plancher porte
+		// sur le DIAMÈTRE, plus sur le rayon. Avant : rayon ≥ 1 px interne, PUIS un contour d'un px
+		// autour → de loin (×0,5-×1, où les organes restent dessinés, SplatsBas.cs) une cerise de
+		// 2 cm faisait 5 px internes de large [capture ×1, banc houppiers, n=1], ~4× sa taille vue.
+		// 0,75 px de rayon : le plus petit disque qui couvre toujours un centre de pixel (> √2/2).
+		private static float PlancherFruit => 0.75f * PixelInterne;
+		// Sous ce rayon (3 px internes de large), pas de contour : il mangerait le fruit entier.
+		private const float ContourFruitMinPx = 1.5f;
+
+		// Rond, ou long et couché (courgette), avec son contour sombre DANS son rayon (il ne
+		// l'agrandit plus) dès 3 px de large, un éclat dès ×4.
 		private void PoserFruit(Vector2 c, float r, float allonge, Color col, int i)
 		{
 			if (PoserFruitSplat(c, allonge, col, i, r / WorldView.PxPerCmX)) return;   // PRÉCUISSON SPLATS ④
 			Color base_ = Ton(col, PaletteIndexee.TonBase), bord = Ton(col, 0), eclat = Ton(col, 4);
 			float pix = PixelInterne;
+			float rb = r >= ContourFruitMinPx * pix ? r - pix : r;   // rayon de la base, contour compris dans r
 			if (allonge <= 1f)
 			{
-				PoserDisque(c, r + pix, bord);
-				PoserDisque(c, r, base_);
+				if (rb < r) PoserDisque(c, r, bord);
+				PoserDisque(c, rb, base_);
 				if (AuPalier(PaliersHautsMinZoom)) PoserDisque(c - new Vector2(r, r) * 0.3f, Mathf.Max(r * 0.3f, pix), eclat);
 				return;
 			}
 			float a = Mathf.Tau * Hash01(359, GraineIndividu, i);
 			Vector2 demi = new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.5f) * r * allonge * 0.5f;
-			_lotPrairie.Ligne(c - demi, c + demi, bord, (r + pix) * 2f);
-			_lotPrairie.Ligne(c - demi, c + demi, base_, r * 2f);
-			PoserDisque(c - demi, r, base_);
-			PoserDisque(c + demi, r, base_);
+			if (rb < r) _lotPrairie.Ligne(c - demi, c + demi, bord, r * 2f);
+			_lotPrairie.Ligne(c - demi, c + demi, base_, rb * 2f);
+			PoserDisque(c - demi, rb, base_);
+			PoserDisque(c + demi, rb, base_);
 			if (AuPalier(PaliersHautsMinZoom))
 				_lotPrairie.Ligne(c - demi * 0.7f - new Vector2(0f, r * 0.4f), c + demi * 0.7f - new Vector2(0f, r * 0.4f), eclat, Mathf.Max(r * 0.3f, pix));
 		}

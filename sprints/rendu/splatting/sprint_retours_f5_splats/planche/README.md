@@ -16,3 +16,30 @@ dernière image, réduite de moitié. Capture VM (llvmpipe), n=1 par palier.
 - **Liseré** (dès ×2) : pousses, tournesols et feuilles se détachent, avec un trait sombre de leur
   propre teinte ; les tiges fines (1-2 px) gardent leur couleur. Les couvre-sols à trous (×4, à droite)
   ont aussi un liseré intérieur, un peu chargé : à juger au F5 (Maj+O compare).
+
+## ④ Objets — `04_objets.png`
+Lignes de haut en bas (gauche = avant HEAD `9645b7d1`, droite = après ④ ; captures VM llvmpipe, n=1, recadrées) :
+1. **×1 cerisier** (banc `houppiers -w 12`, automne) ×2 ; 2. **×2 pommier** (`objet_en_main`) ;
+3. **×4 pommier** ; 4. **×8 pommier** ; 5. **×8 pollen déposé** (`verger_floraison -w 1`) ;
+6. **cheminée** vues 0, 1, 2, 3 (paires avant/après, ×1, `houppiers`) ; 7. **porte** vues 0-3 (×1, ⅓).
+
+- **Fruits — mesure** : aux paliers ≥ ×2 (pièce `fruit_globe`), la taille est juste — classe k=1 = boule de
+  2 cm de rayon vue par la vraie caméra (0,55 px/cm), soit 11 texels à densité 4 ; une pomme de 7 cm en
+  ferait ~15 : la pièce est même un peu SOUS la nature. Le grossissement est **sous ×2** (dessin vectoriel,
+  `OrganesSplatMinZoom`) : plancher d'un px interne sur le RAYON + contour d'un px autour → une cerise de
+  2 cm = 5 px internes à ×1 (~4× sa taille vue). Corrigé : plancher sur le diamètre (rayon ≥ 0,75 px),
+  contour pris dans le rayon et seulement dès 3 px de large. Ligne 1 : les cerises deviennent des points
+  de 1-2 px, le feuillage reprend l'arbre.
+- **Grappes** : écart = max(1,6 cm, 0,8 × rayon de fiche) — deux pommes d'une grappe se touchent au lieu de
+  fondre en une boule (lignes 2-4, gain modeste). Reste à ×8 : le banc noue TOUTES les fleurs (150 pommes)
+  sur un pommier sans feuilles au printemps — la densité est une donnée moteur, pas un défaut de dessin.
+- **Pollen** : le losange (`LotTriangles.Grain`) devient la pièce `faune_pollen` des butineurs, prise à la
+  densité MOITIÉ (jeu `faune_pollen_depose`) et posée à 1 texel = 1 px interne → moitié de la pelote portée,
+  grille intacte ; à ×4 (pas de pièce à densité 1) un point d'un texel. Pleine taille, 8 grains noyaient la
+  corolle (essai lu). Les grains restent au pied de la plante (position au sol de la fleur, préexistant).
+- **Cheminée** : le tronçon de faîtage posé juste devant la souche la recouvrait (vues 0 et 3) ; la souche se
+  pose désormais après tout le faîtage. Vues 1-2 inchangées (déjà bonnes) ; un chapeau de faîte reste visible
+  au pied de la souche en vue 2 — à juger au F5.
+- **Porte** : présente, au mur sud, visible en vues 0 et 1 (les deux où le mur sud fait face) ; vues 2-3
+  montrent nord/est/ouest, sans porte — physiquement juste. Dans le monde `full`, ce sont les **godets de
+  semis intérieur** (D148) qui la cachent : réglé au ⑥. Aucune porte ajoutée. → (a) fermé côté code.

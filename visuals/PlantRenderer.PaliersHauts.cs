@@ -44,9 +44,8 @@ namespace Symbiose
 
 		// Masses (×4) : nombre de feuilles voisines regroupées en une masse.
 		private const int MasseFeuilles = 3;
-		// Points (×4) : rayon d'un point de fleur / part du rayon d'un fruit.
+		// Points (×4) : rayon d'un point de fleur (le point de fruit suit sa masse, DrawPointFruit).
 		private const float PointFleurPx = 1f;
-		private const float PointFruitPart = 0.5f;
 		// Nervures (×16) d'une plante vivante : largeur à l'échelle (FORMES ⑥), 1 px interne
 		// jusqu'à ×16, 2 à ×32 (avant : 4 à ×32, grossières) ; et contraste de teinte
 		// assez fort pour survivre à la quantification SNES (palette 34).
@@ -138,7 +137,9 @@ namespace Symbiose
 				float rad = 3.0f + Mathf.Min(f.Masse, 0.3f) * 10f;
 				Color col = FruitColor(pal, f.Maturite);
 				if (PoserFruitSplat(c, 1f, col, k, 0f)) continue;   // PRÉCUISSON SPLATS ④bis (fruit_globe, taille non suivie)
-				if (!organes) { DrawPoint(c, rad * PointFruitPart, col); continue; }
+				// RETOURS F5 SPLATS ④ (D146 p) : de loin, le point à la taille du fruit (masse), plancher
+				// et contour dans le rayon comme PoserFruit — plus le demi-globe de 2-4 px + contour.
+				if (!organes) { DrawPointFruit(c, RayonFruit(FruitParDefaut, f.Masse), col); continue; }
 				// SS② : globe en 2 valeurs, PUIS le reflet spéculaire blanc. ④ indexé :
 				// le globe est un dôme qui s'éclaire côté soleil — pas de reflet fixe.
 				DrawVolumeCircle(c, rad, col);
@@ -155,6 +156,15 @@ namespace Symbiose
 		{
 			DrawCircle(c, r + PixelInterne, Ton(col, 0));
 			DrawCircle(c, r, Ton(col, PaletteIndexee.TonBase));
+		}
+
+		// Point de fruit de loin : le contour est PRIS dans le rayon (dès 3 px de large), il ne
+		// l'agrandit pas (RETOURS F5 SPLATS ④, cf. PoserFruit).
+		private void DrawPointFruit(Vector2 c, float r, Color col)
+		{
+			bool contour = r >= ContourFruitMinPx * PixelInterne;
+			if (contour) DrawCircle(c, r, Ton(col, 0));
+			DrawCircle(c, contour ? r - PixelInterne : r, Ton(col, PaletteIndexee.TonBase));
 		}
 
 		// ---------------------------------------------------------------------------

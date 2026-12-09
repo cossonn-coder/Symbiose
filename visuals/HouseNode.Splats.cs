@@ -10,7 +10,7 @@
 //  • TOIT : pan arrière puis pan avant en ardoise (cadres `pan_arriere` / `pan_avant`, pente-type
 //    22/39 cuite : la pente géométrique 0,57 de WorldView.Maison est gardée, écart < 1°).
 //  • PIÈCES : fenêtres et porte aux (u, v) de l'ancien DrawOpenings ; lucarne sur le pan sud ;
-//    tronçons de faîtage tous les mètres et souche de cheminée, triés du fond vers l'avant.
+//    tronçons de faîtage tous les mètres, triés du fond vers l'avant, puis la souche de cheminée.
 //
 // 📖 LE REPÈRE DE FACE : un mur vu en iso est un parallélogramme ; dans le repère « cisaillé »
 // (col = X − X₀, rangée = Y − Y₀ ∓ col/2, en texels du palier) il devient un RECTANGLE, et la
@@ -196,8 +196,8 @@ namespace Symbiose
 			}
 		}
 
-		/// <summary>Lucarne sur le pan sud (s'il est le pan avant), puis faîtage et cheminée triés
-		/// du fond (haut de l'écran) vers l'avant.</summary>
+		/// <summary>Lucarne sur le pan sud (s'il est le pan avant), puis faîtage trié du fond (haut de
+		/// l'écran) vers l'avant, puis la souche de cheminée par-dessus.</summary>
 		private void Toiture(int panAvant)
 		{
 			if (panAvant == 2)
@@ -212,16 +212,20 @@ namespace Symbiose
 			string pose = Cote(Sens(_apexB - _apexA));
 			float m = WorldView.WorldToScreenOffset(100f, 0f).Length();   // px écran d'un mètre le long d'un axe
 			int n = Mathf.Max(1, Mathf.RoundToInt(_apexA.DistanceTo(_apexB) / m));
-			var poses = new List<(Vector2 P, string R)> { (_apexA.Lerp(_apexB, PosCheminee), RCheminee) };
-			for (int i = 0; i < n; i++) poses.Add((_apexA.Lerp(_apexB, (i + 0.5f) / n), RFaitage));
-			poses.Sort((a, b) => a.P.Y != b.P.Y ? a.P.Y.CompareTo(b.P.Y) : string.CompareOrdinal(b.R, a.R));
+			// RETOURS F5 SPLATS ④ (D146 l) : la souche se pose APRÈS tout le faîtage. Triée avec lui,
+			// le tronçon d'un mètre posé juste devant elle (Y plus grand) passait par-dessus son pied
+			// — « le toit dépasse sur la cheminée » (vues 0 et 3). La souche est plus haute que le
+			// faîte et le traverse : rien du faîtage ne doit la couvrir ; la seule erreur restante
+			// (le chapeau de faîte devant son pied caché sur quelques px) ne se voit pas.
+			var poses = new List<Vector2>();
+			for (int i = 0; i < n; i++) poses.Add(_apexA.Lerp(_apexB, (i + 0.5f) / n));
+			poses.Sort((a, b) => a.Y.CompareTo(b.Y));
 			var fait = MaisonSplats.Piece(RFaitage);
 			var chem = MaisonSplats.Piece(RCheminee);
-			foreach (var (p, rec) in poses)
-			{
-				var pc = rec == RFaitage ? fait : chem;
-				if (pc.J != null) MaisonSplats.PoserPiece(_passes.Lot(pc.J.Tex), pc, rec, pose, p);
-			}
+			if (fait.J != null)
+				foreach (var p in poses) MaisonSplats.PoserPiece(_passes.Lot(fait.J.Tex), fait, RFaitage, pose, p);
+			if (chem.J != null)
+				MaisonSplats.PoserPiece(_passes.Lot(chem.J.Tex), chem, RCheminee, pose, _apexA.Lerp(_apexB, PosCheminee));
 		}
 
 		// --- Pavage --------------------------------------------------------------------------------
