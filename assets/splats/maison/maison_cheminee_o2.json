@@ -14,12 +14,8 @@
  "couches": ["brique","chaux"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 2,
- "planches": {"x0_5":"maison_cheminee_o2_x0_5.png","x1":"maison_cheminee_o2_x1.png","x2":"maison_cheminee_o2_x2.png","x4":"maison_cheminee_o2_x4.png"},
+ "planches": {"x1":"maison_cheminee_o2_x1.png","x2":"maison_cheminee_o2_x2.png","x4":"maison_cheminee_o2_x4.png","x0_5":"maison_cheminee_o2_x0_5.png","x8":"maison_cheminee_o2_x8.png"},
  "pieces": [
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"brique","planche":"x0_5","rect":[0,0,29,42],"attache":[14,31]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"chaux","planche":"x0_5","rect":[30,0,31,14],"attache":[15,37]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"brique","planche":"x0_5","rect":[62,0,29,42],"attache":[14,31]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"chaux","planche":"x0_5","rect":[92,0,31,14],"attache":[15,37]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"brique","planche":"x1","rect":[0,0,59,86],"attache":[29,64]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"chaux","planche":"x1","rect":[60,0,61,24],"attache":[30,71]},
   {"palier":1,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"brique","planche":"x1","rect":[122,0,59,86],"attache":[29,64]},
@@ -31,6 +27,14 @@
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"brique","planche":"x4","rect":[0,0,235,352],"attache":[117,266]},
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"chaux","planche":"x4","rect":[236,0,245,89],"attache":[122,278]},
   {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"brique","planche":"x4","rect":[482,0,235,352],"attache":[117,266]},
-  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"chaux","planche":"x4","rect":[718,0,245,89],"attache":[122,278]}
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"chaux","planche":"x4","rect":[718,0,245,89],"attache":[122,278]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"brique","planche":"x0_5","rect":[0,0,29,42],"attache":[14,31]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"chaux","planche":"x0_5","rect":[30,0,31,14],"attache":[15,37]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"brique","planche":"x0_5","rect":[62,0,29,42],"attache":[14,31]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"chaux","planche":"x0_5","rect":[92,0,31,14],"attache":[15,37]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"brique","planche":"x8","rect":[0,0,469,702],"attache":[234,531]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"chaux","planche":"x8","rect":[470,0,491,177],"attache":[245,554]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"brique","planche":"x8","rect":[962,0,469,702],"attache":[234,531]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"chaux","planche":"x8","rect":[1432,0,491,177],"attache":[245,554]}
  ]
 }

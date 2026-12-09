@@ -14,15 +14,17 @@
  "couches": ["ardoise"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 1,
- "planches": {"x0_5":"maison_faitage_o1_x0_5.png","x1":"maison_faitage_o1_x1.png","x2":"maison_faitage_o1_x2.png","x4":"maison_faitage_o1_x4.png"},
+ "planches": {"x1":"maison_faitage_o1_x1.png","x2":"maison_faitage_o1_x2.png","x4":"maison_faitage_o1_x4.png","x0_5":"maison_faitage_o1_x0_5.png","x8":"maison_faitage_o1_x8.png"},
  "pieces": [
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x0_5","rect":[0,0,25,13],"attache":[12,5]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x0_5","rect":[26,0,25,13],"attache":[12,5]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x1","rect":[0,0,51,27],"attache":[25,11]},
   {"palier":1,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x1","rect":[52,0,51,27],"attache":[25,11]},
   {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x2","rect":[0,0,103,55],"attache":[51,23]},
   {"palier":2,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x2","rect":[104,0,103,55],"attache":[51,23]},
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x4","rect":[0,0,209,111],"attache":[104,47]},
-  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x4","rect":[210,0,209,111],"attache":[104,47]}
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x4","rect":[210,0,209,111],"attache":[104,47]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x0_5","rect":[0,0,25,13],"attache":[12,5]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x0_5","rect":[26,0,25,13],"attache":[12,5]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x8","rect":[0,0,415,222],"attache":[207,94]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x8","rect":[416,0,415,222],"attache":[207,94]}
  ]
 }

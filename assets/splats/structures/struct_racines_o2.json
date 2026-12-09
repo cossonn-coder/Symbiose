@@ -13,9 +13,11 @@
  "poses": {"chevelu":0,"tassees":1},
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 2,
- "planches": {"x4":"struct_racines_o2_x4.png"},
+ "planches": {"x4":"struct_racines_o2_x4.png","x8":"struct_racines_o2_x8.png"},
  "pieces": [
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x4","rect":[0,0,53,24],"attache":[27,1]},
-  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x4","rect":[54,0,51,8],"attache":[24,0]}
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x4","rect":[54,0,51,8],"attache":[24,0]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x8","rect":[0,0,106,46],"attache":[54,1]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x8","rect":[107,0,100,15],"attache":[47,1]}
  ]
 }

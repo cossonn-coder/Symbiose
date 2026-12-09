@@ -1,6 +1,6 @@
 # Sprint RETOURS F5 DES SPLATS (D146 + D148) — état partagé
 
-**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ ④ FAITS (porte densité 8 **OUVERTE**) ; prochain = ⑤.
+**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ ④ ⑤ FAITS (densité 8 **BASCULÉE**) ; prochain = ⑥.
 Conception : `docs/rendu/splatting/conception_retours_f5_splats.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` jamais touché).
 
@@ -18,7 +18,7 @@ palette) · R8 D148 dans ce sprint, pas d'indice sur la maison · R9 butineurs g
 | ② | `02_paliers_vue.md` — ×2 densité 2, latence ×1, sites densité 8 listés (sans activer) | **fait 2026-12-09** (golden intact, build vert ; remède réserve partiel) |
 | ③ | `03_contraste_nettete.md` — sol nu sombre, allées, ombres, liseré | **fait 2026-12-09** (golden intact, build vert ; liseré +12 % à ×8 [VM, bruité]) |
 | ④ | `04_objets.md` — fruits, pollen, cheminée, porte | **fait 2026-12-09** (golden intact, build vert ; aucun asset recuit) |
-| ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | à faire |
+| ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | **fait 2026-12-09** (golden intact, build vert ; DensiteMax 8, lisière haute non cuite) |
 | ⑥ | `06_interface.md` — onglet Semis intérieur (D148), vignette météo, portraits | à faire |
 | ⑦ | `07_vue_cloture.md` — planche jeu ↔ maquette, F5, docs, dette | à faire |
 
@@ -40,13 +40,11 @@ Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densit�
 `rendre_coin.js` (scène 219 s, 30-84 s par vue [VM, n=1]).
 
 ## §REPRISE
-`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ⑤).
-④ n'a touché aucune recette : rien de plus à cuire au ⑤ pour lui. Le pollen déposé lit `faune_pollen` à la
-densité MOITIÉ (jeu `faune_pollen_depose`) : à DensiteMax 8, il voudra la pièce ×4 (existe) — rien à cuire.
-Porte densité 8 OUVERTE ; ② a livré ×2 en densité 2 et la table DensiteMax=8 (commentée, NON activée) ;
-⑤ cuit la densité 8 (`SYMBIOSE_DENSITE_MAX=8`, cf. ①) PUIS passe `DensiteMax` à 8 en traitant la liste
-« sites densité 8 » du journal ② (repli par famille absent : à poser au ⑤ ou à cuire TOUTES les familles d'un coup).
-③ a recuit `tapis_terre_fine` (≤ densité 4) avec `filtre` : ⑤ doit la cuire à ×8 avec la MÊME recette.
+`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ⑥).
+⑤ a basculé `DensiteMax` à 8 et cuit le ×8 de toutes les familles (sauf `lisiere_*_hauts`, repli agrandi) ;
+`lib/iso.js` cuit désormais ×8 partout où ×4 est cuit (défaut 8) : toute recuisson future garde le ×8.
+Une recuisson partielle passe par `cuire.js --delta` + `fusionner_paliers.js` (README). ⑥ ne recuit rien
+a priori ; si une recette change, la recuire ENTIÈRE (×0,5 → ×8, ~1,8× le temps d'avant).
 Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
 
 ## Journal des tronçons
@@ -196,3 +194,42 @@ Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
   lucarne (vues 0-1), pollen/butineurs au pied des arbres (position sol des fleurs).
 - Fichiers : `visuals/PlantRenderer.Ports.cs`, `PlantRenderer.FruitsArbre.cs`, `PlantRenderer.PaliersHauts.cs`,
   `PollenLot.cs`, `HouseNode.Splats.cs`. Rien dans `assets/` ni `data/code/`.
+
+### ⑤ Recuisson densité 8 + ×0,5 en aplats + bascule — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 err.)
+- **Bascule** : `WorldView.Camera.cs DensiteMax` 4 → **8** (table : ×16 densité 8 agrandie ×2 = pixel 4 px écran,
+  ×32 agrandie ×4 = 8 px). `tools/splat/lib/iso.js` : `DENSITE_MAX` défaut 8 et **`plafonner` = paliers ≤ ×4
+  (règle d'avant) + ×8 partout où ×4 est cuit** — écart au kickoff : sans cette règle, les recettes dont la liste
+  s'arrête à ×4 (carpo, faune, structures, bouquets…) n'auraient jamais de ×8, et une recuisson par défaut aurait
+  EFFACÉ les ×8 (`planche.ecrire`). Repli par famille du ② non posé : toutes les familles ont leur ×8 (sauf lisière).
+- **×0,5 en aplats (D146 k)** : `cuire.js` (soleil) cuit ≤ ×0,5 avec `soleil.seuiller` (sans Bayer) + `style.aplat`
+  (ton médian par couche = par élément) ; `--aplats 0` = l'avant. Recuits avec le ×8 (mêmes prises).
+- **Recuisson partielle** (neuf) : `cuire.js --delta 0.5,8` + `tools/splat/fusionner_paliers.js` (fusionne les
+  paliers recuits dans les manifestes d'`assets/`). Témoin : `faune_bourdon --delta 0.5 --aplats 0` = planches ×0,5
+  identiques à l'octet. Tapis (13), murs/toit (4) : `--paliers 8` (→ [4, 8]) ; écorces/limbes/`struct_bois` :
+  recuisson complète. **Toutes les planches ×≤4 préexistantes de ces jeux identiques à l'octet** (sha256) ; JSON
+  purement additifs.
+- **Cuisson** : 925 prises `cuire.js` (132 recettes/modes : feuilles + détails, organes, faune, carpo, sol,
+  structures, météo, pièces de maison ; trous D5 à ×8) en `xargs -P 14` : **4 h 32 min murales, 63,1 h CPU**
+  [VM, n=1, charge `uptime` 0,6-1 avant → 16-24 pendant] ; plus longues = maison_lucarne/cheminee (~70/56 min par
+  prise). + 62 tâches tapis/maison/écorces en `-P 2` en parallèle (2 h 21 min, tapis_feuilles_mortes 72 min).
+  Assemblage + fusion : 528 manifestes, ~1 min.
+- **Exclu, justifié** : `lisiere_*_hauts` (atlas haut ×8 de la lisière) — ≈ 27 h CPU [① extrapolé, borne haute] pour
+  une bande vue aux seuls bords du monde (le cadre ×16 couvre ~1,5 m [calcul]) ; `DecorLayer.Hauts` garde son
+  repli « forme ×4 agrandie » (10 avertissements au journal Godot, attendus). Kits `tailles` (touffes, fleuron) et
+  icônes : non lus par la densité, non recuits ; kit `boites` de la lisière inchangé.
+- **Disque** `assets/splats/` (du -sb) 39,1 → **72,9 Mo (+33,8 Mo)** [≤ +60 Mo de la porte ; ① extrapolait ~+20] :
+  plantes 30,5 → 56,4 · faune 3,0 → 5,1 · sol 1,5 → 3,3 · maison 0,9 → 2,6 · carpo 1,7 → 2,4 · tapis 1,0 → 2,3 ·
+  structures 0,3 → 0,6 · écorces/météo/lisière/icônes ≈ 0. Dont **1 028 PNG ×8 neufs = 20,0 Mo** (+1 028 `.import`),
+  le reste = manifestes. Fichiers : 1 028 PNG + 1 028 `.import` neufs, 413 PNG ×0,5 modifiés, 533 JSON modifiés.
+- **Rapport C** (`-b full -c 1000,1500 -z 4 -y 20:8,16,32`, llvmpipe, charge 1,2 → 11,3, n=1) :
+  ×8 142 Mo, 11 FPS (inchangé : densité 4) · **×16 349 Mo** (pic file vidée 381) — plantes 263,9 (1 page partagée,
+  19 dédiées 207,6, 34 planches 40,3, 95 % hors écran), maison/struct 36,5, sol 32,1, lisière 6,3, faune 10,4 ;
+  12 FPS ; arrivée 4,3 s · **×32 223 Mo**, 10 FPS, arrivée 0,8 s. **0 plante en repli**, 0 évincée. Sous le seuil
+  600 Mo (① extrapolait ~532) ; le poids vient des plantes cuites entières (dette D146 t, inchangée).
+- **Planches** : `planche/05_x16_x32_avant_apres.png` (haut ×16, bas ×32 ; gauche avant = densité 4 agrandie,
+  droite après) : grain du sol et des houppiers 2× plus fin, conforme à `maquettes/paliers_x16|x32.png` (d8).
+  `planche/05_x0_5_avant_apres.png` : aplats sensibles sur fenêtres/murs de maison et houppiers (moins de
+  moucheté), différence modeste ; l'arbre en haut à gauche est translucide dans LES DEUX (effet de la vue au
+  cadrage, pas du ⑤). F5 : juger ×0,5 (assez « aplat » ?) et ×16/×32 (assez fins ?).
+- Fichiers : `world/WorldView.Camera.cs`, `tools/splat/lib/iso.js`, `lib/soleil.js`, `lib/style.js`, `cuire.js`,
+  `fusionner_paliers.js` (neuf), `README.md` ; assets ci-dessus ; planches. Rien dans `data/code/`.

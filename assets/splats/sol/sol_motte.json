@@ -11,7 +11,7 @@
  "vue": ["SolObjets.motte"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 0,
- "planches": {"x1":"sol_motte_x1.png","x2":"sol_motte_x2.png","x4":"sol_motte_x4.png"},
+ "planches": {"x1":"sol_motte_x1.png","x2":"sol_motte_x2.png","x4":"sol_motte_x4.png","x8":"sol_motte_x8.png"},
  "pieces": [
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x1","rect":[0,0,3,2],"attache":[1,1]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":90,"planche":"x1","rect":[4,0,2,2],"attache":[0,1]},
@@ -48,6 +48,18 @@
   {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x4","rect":[92,0,11,7],"attache":[5,3]},
   {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":90,"planche":"x4","rect":[104,0,10,8],"attache":[2,5]},
   {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":180,"planche":"x4","rect":[115,0,11,8],"attache":[5,6]},
-  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":270,"planche":"x4","rect":[127,0,10,8],"attache":[7,5]}
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":270,"planche":"x4","rect":[127,0,10,8],"attache":[7,5]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x8","rect":[0,0,23,13],"attache":[10,8]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":90,"planche":"x8","rect":[24,0,18,16],"attache":[7,11]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":180,"planche":"x8","rect":[43,0,23,14],"attache":[12,10]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":270,"planche":"x8","rect":[67,0,18,16],"attache":[10,10]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x8","rect":[86,0,21,14],"attache":[8,9]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":90,"planche":"x8","rect":[108,0,19,16],"attache":[8,11]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":180,"planche":"x8","rect":[128,0,21,14],"attache":[12,10]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":270,"planche":"x8","rect":[150,0,19,15],"attache":[10,9]},
+  {"palier":8,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x8","rect":[170,0,21,14],"attache":[10,7]},
+  {"palier":8,"inclinaison_deg":0,"variante":2,"lacet_deg":90,"planche":"x8","rect":[192,0,19,15],"attache":[5,10]},
+  {"palier":8,"inclinaison_deg":0,"variante":2,"lacet_deg":180,"planche":"x8","rect":[212,0,21,14],"attache":[10,12]},
+  {"palier":8,"inclinaison_deg":0,"variante":2,"lacet_deg":270,"planche":"x8","rect":[234,0,19,15],"attache":[13,10]}
  ]
 }

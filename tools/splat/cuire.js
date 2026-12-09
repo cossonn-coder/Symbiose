@@ -11,6 +11,7 @@
 //        [--inclinaisons -30,0,30] [--paliers 0.5,1,2,4,8,16,32]
 //        [--actuel capture.png:x,y,w,h]   (pièce actuelle de la vue, collée sous
 //                                          la planche de contrôle pour comparer)
+//        [--aplats 0] (×0,5 tramé, l'avant de D146 k) [--delta 0.5,8] (sous-ensemble des paliers)
 //        [--cache D] ; parallèle (SOL & MÉTÉO ⑧) : `--liste | xargs -P 9 -I{} node tools/splat/cuire.js
 //        <recette> … --seulement {} --cache D`, puis la même commande sans --seulement (assemblage)
 //
@@ -92,7 +93,8 @@ const INCLINAISONS = [-30, 0, 30];              // V retenu au ① (8 lacets × 
 
 function options(argv) {
   const o = { recette: argv[0], sortie: 'assets/splats', controle: null, actuel: null, lacets: null,
-    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false, contour: '1', soleil: '1' };
+    inclinaisons: null, paliers: null, details: false, echelles: null, cache: null, seulement: null, liste: false, contour: '1', soleil: '1',
+    aplats: '1', delta: null };
   for (let i = 1; i < argv.length; i += 2) {
     const k = argv[i].replace(/^--/, ''), v = argv[i + 1];
     if (k === 'details') { o.details = true; i--; }
@@ -101,6 +103,7 @@ function options(argv) {
     else if (k === 'inclinaisons') o.inclinaisons = v.split(',').map(Number);
     else if (k === 'paliers') o.paliers = v.split(',').map(Number);
     else if (k === 'echelles') o.echelles = v.split(',').map(Number);
+    else if (k === 'delta') o.delta = v.split(',').map(Number);
     else if (k in o) o[k] = v;
     else throw new Error('option inconnue --' + k);
   }
@@ -186,6 +189,8 @@ function cuireRecette(recette, o) {
   const avecSoleil = o.soleil !== '0';
   const tons = avecSoleil ? soleil.tableCouches() : tableTons();
   const sol = avecSoleil ? { lumieres: soleil.tableLumieres(), tramer: soleil.tramer } : null;
+  // RETOURS F5 SPLATS ⑤ (D146 k) : ×0,5 en APLATS — seuils sans trame, puis un ton par couche.
+  const solAplat = sol && o.aplats !== '0' ? { ...sol, tramer: soleil.seuiller } : null;
   const pieces = [], temps = { monde: [], photo: new Map() };
   for (const { trou, variante, inclinaison, zooms } of plan(recette, o)) {
     // SOL & MÉTÉO ⑧ : une PRISE (inclinaison, variante, trou) = une tâche parallélisable ;
@@ -212,6 +217,11 @@ function cuireRecette(recette, o) {
             const photo = iso.photographier(ink, monde, recette.rayonCm, z, (lacetDeg * Math.PI) / 180);
             if (o.details) return couches.map((n, c) => (c < o.base ? codes.piece(photo, monde, tons, c, 0, { soleil: sol })
               : codes.piece(photo, monde, tons, c, PART_DETAIL, { soleil: sol })));
+            if (solAplat && q.z <= soleil.PALIER_APLATS) return couches.map((n, c) => {
+              const g = codes.grille(photo, monde, tons, c, 0, null, solAplat);
+              style.aplat(g.codes);
+              return codes.decouper(g, photo);
+            });
             if (sol) return couches.map((n, c) => codes.decouper(codes.grille(photo, monde, tons, c, 0, null, sol), photo));
             return styliser(photo, monde, tons, couches.length, tonSplat, recette.contour && o.contour !== '0' && q.z >= style.PALIER_CONTOUR);
           };
@@ -353,7 +363,10 @@ function principal() {
   }
   if (o.paliers === null) o.paliers = recette.paliers || iso.PALIERS;
   o.paliers = iso.plafonner(o.paliers);   // STYLISATION ① : rien au-delà de ×4 (iso.DENSITE_MAX)
-  if (o.echelles) o.echelles = o.echelles.filter(k => 4 * k <= iso.DENSITE_MAX);   // `_hauts` : planche x<4k> ≤ densité max
+  if (o.echelles) o.echelles = o.echelles.filter(k => 4 * k <= iso.DENSITE_MAX);
+  // RETOURS F5 SPLATS ⑤ : `--delta 0.5,8` = ne cuire QUE ces paliers du plan normal (recuisson
+  // partielle, fusionnée ensuite dans les manifestes par fusionner_paliers.js).
+  if (o.delta) o.paliers = o.paliers.filter(z => o.delta.includes(z));   // `_hauts` : planche x<4k> ≤ densité max
   if (o.liste) { for (const q of plan(recette, o)) console.log(idPrise(q.trou, q.variante, q.inclinaison)); return; }
   const t0 = process.hrtime.bigint();
   if (o.seulement) { const n = cuireRecette(recette, o).pieces.length; console.log(`${o.seulement} : ${n} pièces en cache`); return; }

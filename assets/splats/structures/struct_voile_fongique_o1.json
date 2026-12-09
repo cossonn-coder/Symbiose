@@ -13,10 +13,13 @@
  "poses": {"leger":0,"moyen":1,"dense":2},
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 1,
- "planches": {"x4":"struct_voile_fongique_o1_x4.png"},
+ "planches": {"x4":"struct_voile_fongique_o1_x4.png","x8":"struct_voile_fongique_o1_x8.png"},
  "pieces": [
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x4","rect":[0,0,30,17],"attache":[15,9]},
   {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x4","rect":[31,0,54,29],"attache":[26,14]},
-  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x4","rect":[86,0,68,34],"attache":[34,17]}
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x4","rect":[86,0,68,34],"attache":[34,17]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x8","rect":[0,0,60,35],"attache":[30,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x8","rect":[61,0,107,59],"attache":[52,29]},
+  {"palier":8,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x8","rect":[169,0,135,70],"attache":[67,35]}
  ]
 }

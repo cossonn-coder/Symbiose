@@ -14,14 +14,8 @@
  "couches": ["granite_clair","menuiserie","vitre"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 2,
- "planches": {"x0_5":"maison_fenetre_o2_x0_5.png","x1":"maison_fenetre_o2_x1.png","x2":"maison_fenetre_o2_x2.png","x4":"maison_fenetre_o2_x4.png"},
+ "planches": {"x1":"maison_fenetre_o2_x1.png","x2":"maison_fenetre_o2_x2.png","x4":"maison_fenetre_o2_x4.png","x0_5":"maison_fenetre_o2_x0_5.png","x8":"maison_fenetre_o2_x8.png"},
  "pieces": [
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[0,0,32,47],"attache":[15,24]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[33,0,20,35],"attache":[9,17]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"vitre","planche":"x0_5","rect":[54,0,18,32],"attache":[7,16]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[73,0,32,47],"attache":[16,24]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[106,0,20,35],"attache":[10,17]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"vitre","planche":"x0_5","rect":[127,0,18,32],"attache":[10,16]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x1","rect":[0,0,63,95],"attache":[30,49]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x1","rect":[64,0,40,70],"attache":[19,35]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"vitre","planche":"x1","rect":[105,0,37,66],"attache":[16,34]},
@@ -39,6 +33,18 @@
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"vitre","planche":"x4","rect":[414,0,149,269],"attache":[64,139]},
   {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x4","rect":[564,0,251,381],"attache":[130,198]},
   {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x4","rect":[816,0,161,287],"attache":[84,145]},
-  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"vitre","planche":"x4","rect":[978,0,149,269],"attache":[84,139]}
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"vitre","planche":"x4","rect":[978,0,149,269],"attache":[84,139]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[0,0,32,47],"attache":[15,24]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[33,0,20,35],"attache":[9,17]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"vitre","planche":"x0_5","rect":[54,0,18,32],"attache":[7,16]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[73,0,32,47],"attache":[16,24]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[106,0,20,35],"attache":[10,17]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"vitre","planche":"x0_5","rect":[127,0,18,32],"attache":[10,16]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x8","rect":[0,0,501,762],"attache":[239,397]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x8","rect":[502,0,322,574],"attache":[153,290]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"vitre","planche":"x8","rect":[825,0,299,538],"attache":[129,278]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x8","rect":[1125,0,501,762],"attache":[261,397]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x8","rect":[1627,0,322,574],"attache":[168,290]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"vitre","planche":"x8","rect":[0,763,299,538],"attache":[169,278]}
  ]
 }

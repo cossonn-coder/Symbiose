@@ -39,9 +39,16 @@ const FOV = (38 * Math.PI) / 180;         // constante de vendor/ink/cli/render.
 // RETOURS F5 SPLATS ① (porte « densité 8 ») : plafond surchargeable par l'environnement
 // `SYMBIOSE_DENSITE_MAX=8` pour MESURER une cuisson ×8 dans un dossier hors `assets/` (--sortie,
 // --cache) ; sans la variable, rien ne change (×4). La bascule réelle est la décision du ⑤.
-const DENSITE_MAX = Number(process.env.SYMBIOSE_DENSITE_MAX) || 4;
+// RETOURS F5 SPLATS ⑤ (R3, porte OUVERTE) : BASCULE — densité max ×8 (la vue lit la densité 8 à
+// ×16/×32, WorldView.Camera.cs). Règle : le ×8 est le COMPAGNON du ×4 — `plafonner` garde d'abord
+// les paliers ≤ ×4 (règle de la STYLISATION, inchangée : une liste toute au-dessus devient [4]), puis
+// ajoute ×8 partout où ×4 est cuit. Une recette dont la liste s'arrêtait à ×4 (carpo, faune…) gagne
+// ainsi son ×8 sans être touchée, et une recuisson ne PERD jamais une planche que la vue lit (×4 sert
+// ×8 affiché, ×8 sert ×16/×32). `SYMBIOSE_DENSITE_MAX=4` rétablit l'ancien plafond.
+const DENSITE_MAX = Number(process.env.SYMBIOSE_DENSITE_MAX) || 8;
 const PALIERS = [0.5, 1, 2, 4];
-const plafonner = ps => { const p = ps.filter(z => z <= DENSITE_MAX); return p.length ? p : [DENSITE_MAX]; };
+const sous4 = ps => { const p = ps.filter(z => z <= 4); return p.length ? p : [4]; };
+const plafonner = ps => { const p = sous4(ps); return DENSITE_MAX > 4 && p.includes(4) ? [...p, DENSITE_MAX] : p; };
 
 // px internes par unité ink au palier z : le vecteur sol (1 cm vers l'est) fait
 // 0,39 px en X écran ; en ortho lacet 45°, il en fait ppu × cos 45° / 10.

@@ -15,7 +15,7 @@
  "couches": ["grain"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 0,
- "planches": {"x2":"faune_pollen_x2.png","x4":"faune_pollen_x4.png"},
+ "planches": {"x2":"faune_pollen_x2.png","x4":"faune_pollen_x4.png","x8":"faune_pollen_x8.png"},
  "pieces": [
   {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"grain","planche":"x2","rect":[0,0,7,5],"attache":[3,4]},
   {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":45,"couche":"grain","planche":"x2","rect":[8,0,7,5],"attache":[3,4]},
@@ -32,6 +32,14 @@
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":180,"couche":"grain","planche":"x4","rect":[56,0,13,12],"attache":[6,9]},
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":225,"couche":"grain","planche":"x4","rect":[70,0,13,12],"attache":[6,9]},
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":270,"couche":"grain","planche":"x4","rect":[84,0,13,12],"attache":[6,9]},
-  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":315,"couche":"grain","planche":"x4","rect":[98,0,13,12],"attache":[6,9]}
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":315,"couche":"grain","planche":"x4","rect":[98,0,13,12],"attache":[6,9]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"grain","planche":"x8","rect":[0,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":45,"couche":"grain","planche":"x8","rect":[26,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":90,"couche":"grain","planche":"x8","rect":[52,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":135,"couche":"grain","planche":"x8","rect":[78,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":180,"couche":"grain","planche":"x8","rect":[104,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":225,"couche":"grain","planche":"x8","rect":[130,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":270,"couche":"grain","planche":"x8","rect":[156,0,25,22],"attache":[12,18]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":315,"couche":"grain","planche":"x8","rect":[182,0,25,22],"attache":[12,18]}
  ]
 }

@@ -12,10 +12,11 @@
  "notes": {"dims_cm":{"demi_cote":3,"tete":11}},
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 0,
- "planches": {"x1":"struct_tete_tuteur_x1.png","x2":"struct_tete_tuteur_x2.png","x4":"struct_tete_tuteur_x4.png"},
+ "planches": {"x1":"struct_tete_tuteur_x1.png","x2":"struct_tete_tuteur_x2.png","x4":"struct_tete_tuteur_x4.png","x8":"struct_tete_tuteur_x8.png"},
  "pieces": [
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x1","rect":[0,0,5,6],"attache":[2,4]},
   {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x2","rect":[0,0,9,10],"attache":[4,7]},
-  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x4","rect":[0,0,21,22],"attache":[10,16]}
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x4","rect":[0,0,21,22],"attache":[10,16]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x8","rect":[0,0,39,43],"attache":[19,32]}
  ]
 }

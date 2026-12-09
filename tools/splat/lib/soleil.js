@@ -76,14 +76,20 @@ function vecteur(lacet, vue) {
 
 // Lumière continue → ton 0..4. Position continue τ ∈ [i, i+1) dans la bande du ton i, décalée par
 // la trame de ±TRAME/2 : seuls les pixels à moins d'un huitième de ton d'une limite changent.
-function tramer(lumiere, x, y) {
+function tramer(lumiere, x, y, trame = TRAME) {
   let i = 0;
   while (i < SEUILS.length && lumiere >= SEUILS[i]) i++;
   const bas = i === 0 ? 0 : SEUILS[i - 1], haut = i === SEUILS.length ? 1 : SEUILS[i];
   const tau = i + Math.min(0.999, (lumiere - bas) / (haut - bas));
   const b = (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16 - 0.5;
-  return Math.max(0, Math.min(4, Math.floor(tau + TRAME * b)));
+  return Math.max(0, Math.min(4, Math.floor(tau + trame * b)));
 }
 
+// RETOURS F5 SPLATS ⑤ (D146 k, R4) : aux paliers ≤ PALIER_APLATS (×0,5 : un pixel interne = 2 px
+// écran), la trame devient du bruit (« agrégats ») → la pièce est cuite SANS tramage : `seuiller` =
+// `tramer` sans la matrice de Bayer, puis un ton par élément (lib/style.js `aplat`).
+const PALIER_APLATS = 0.5;
+const seuiller = lumiere => tramer(lumiere, 0, 0, 0);
+
 module.exports = { VUES, ELEVATION_DEG, SUNK, AMB, SKY, CRANS, PALETTE, rampeCouche, tableCouches, tableLumieres,
-  vecteur, tramer, SEUILS, TRAME };
+  vecteur, tramer, seuiller, SEUILS, TRAME, PALIER_APLATS };

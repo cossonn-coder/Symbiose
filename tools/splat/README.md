@@ -87,6 +87,25 @@ pas dans la copie.
 - **Hors style tomate (consigné en D146)** : portraits (`cuire_portraits*.js`, soleil ink sud-ouest),
   butineurs (taille ~×10 nature), pavés sans soleil cuit (modelé du shader au soleil fixe).
 
+## Densité 8 et ×0,5 en aplats (RETOURS F5 SPLATS ⑤, 2026-12-09)
+
+- **Bascule** : `lib/iso.js DENSITE_MAX` = **8** par défaut (`SYMBIOSE_DENSITE_MAX=4` = l'ancien plafond).
+  Règle de `plafonner` : les paliers ≤ ×4 d'abord (une liste toute au-dessus devient [4]), puis **×8 partout
+  où ×4 est cuit** — une recette dont la liste s'arrête à ×4 gagne son ×8 sans être touchée, et une
+  recuisson ne perd jamais une planche lue par la vue (×4 sert ×8 affiché, ×8 sert ×16/×32).
+  Trous D5 (`PALIERS_TROUS`) : cuits à ×8 (lus dès ×16) ; les trous ×4 déjà sur disque ne sont plus lus.
+- **×0,5 en aplats (D146 k)** : `cuire.js` cuit les pièces ≤ `soleil.PALIER_APLATS` (×0,5) SANS trame
+  (`soleil.seuiller`) puis un ton par couche (`style.aplat`, médiane). `--aplats 0` = l'ancien ×0,5 tramé.
+- **Recuisson partielle** : `cuire.js <recette> [--details] --delta 0.5,8 --sortie D/splats [--cache C]`
+  ne cuit que ces paliers du plan normal ; `node tools/splat/fusionner_paliers.js D/splats` les fusionne
+  dans `assets/splats/` (pièces et planches des paliers recuits remplacées, trous unis, le reste gardé ;
+  `--essai` = rien écrit). Vérifié : `--delta 0.5 --aplats 0` reproduit les planches ×0,5 à l'octet.
+- Tapis, murs/toit de la maison : `--paliers 8` (→ [4, 8] par `plafonner`) ; leurs manifestes communs
+  (`tapis.json`, `maison.json`) fusionnent déjà par palier — assemblages en SÉRIE (lecture-écriture du
+  même fichier). Écorces, limbes, `struct_bois` : recuisson complète (secondes), ×≤4 identiques à l'octet.
+- **Non cuit** : `lisiere_*_hauts` (atlas haut ×8 de la lisière) — `DecorLayer.Hauts` garde son repli
+  (atlas ×4 agrandi) ; coût mesuré au ① ≈ 27 h CPU [borne haute, n=1], lisière vue aux bords du monde seuls.
+
 ## Plafond de densité ×4 (STYLISATION ①) — ex-×8 (PASSE PIXEL-ART ②, D145 P1 + D144)
 
 - **STYLISATION ① : plafond ramené à ×4** (`DENSITE_MAX = 4`, `PALIERS` = ×0,5 → ×4) ; trous D5

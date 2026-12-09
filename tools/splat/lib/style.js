@@ -163,4 +163,18 @@ function isoles(codes, w, h, couche = null, accord = 0) {
   return { isoles: n, poses };
 }
 
-module.exports = { PALIER_CONTOUR, RAMPES, borner, tonsParElement, majoritaire, contour, isoles };
+// RETOURS F5 SPLATS ⑤ (D146 k, R4) : APLAT — tous les pixels posés d'une grille (une couche d'une
+// pièce = un élément) prennent le ton MÉDIAN de la couche ; l'orientation de chaque pixel est gardée.
+// Sert les pièces ×0,5 cuites au soleil : à 2 px écran par pixel, un ton par élément se lit, la trame
+// non. 📖 Médiane plutôt que moyenne : un pixel d'éclat isolé ne tire pas tout l'élément vers le clair.
+function aplat(codes) {
+  const n = [0, 0, 0, 0, 0, 0, 0, 0];
+  let total = 0;
+  for (const c of codes) if (c) { n[(c >> 4) & 7]++; total++; }
+  if (!total) return;
+  let ton = 0, cumul = n[0];
+  while (2 * cumul < total) cumul += n[++ton];
+  for (let i = 0; i < codes.length; i++) if (codes[i]) codes[i] = (codes[i] & ~0x70) | (ton << 4);
+}
+
+module.exports = { PALIER_CONTOUR, RAMPES, borner, tonsParElement, majoritaire, contour, isoles, aplat };

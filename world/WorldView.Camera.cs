@@ -30,18 +30,19 @@ namespace Symbiose
 		// lue jusque-là par ×4) au lieu de la densité 1 agrandie (la « myopie » du F5) : pixel de
 		// 2 px écran comme ×1. La densité suit le palier jusqu'à ×2, sa moitié au-delà :
 		//   palier  ×0,5  ×1  ×2  ×4  ×8  ×16  ×32 (×64 banc)
-		//   densité  0,5   1   2   2   4   4    4    4      (DensiteMax = 4, aujourd'hui)
-		//   agrand.   1    1   1   2   2   4    8    16
-		//   densité  0,5   1   2   2   4   8    8    8      (DensiteMax = 8, au ⑤ : planches ×8)
+		//   densité  0,5   1   2   2   4   8    8    8      (DensiteMax = 8, depuis le ⑤)
 		//   agrand.   1    1   1   2   2   2    4    8
-		// ⚠️ DensiteMax reste à 4 tant que les planches ×8 ne sont pas cuites (⑤) : les sites
-		// qui lisent une planche à la densité (TapisMateriaux, PiecesSol, SplatPlanches…) sont
-		// listés au journal du ② (sprint_retours_f5_splats/00_etat.md) avec leur repli.
+		//   (avant le ⑤ : DensiteMax = 4 → ×16/×32 agrandis ×4/×8 de la densité 4.)
+		// RETOURS F5 SPLATS ⑤ (R3, porte du ① OUVERTE) : toutes les familles lues par la densité
+		// (pièces de plantes, écorces, limbes, faune, carpophores, sol, structures, maison, tapis,
+		// météo) ont leur planche ×8 cuite (tools/splat/lib/iso.js : le ×8 est le compagnon du ×4).
+		// Seule exception : l'atlas haut de la lisière (`lisiere_*_hauts`), non cuit — DecorLayer
+		// garde son repli prévu (atlas ×4 agrandi), cf. 00_etat.md ⑤. Sites : journal du ②.
 		// ⚠️ Densite n'est PAS idempotente (Densite(4) = 2) : on l'applique à un PALIER
 		// affiché, jamais à une densité. Pour borner une densité : Min(z, DensiteMax).
 		// 📖 Pédagogie (embarqué) : c'est un écran 16 bits piloté en « pixel doubling » — la
 		// mémoire image reste à la résolution native, le contrôleur d'affichage duplique.
-		public const float DensiteMax = 4f;
+		public const float DensiteMax = 8f;
 		/// <summary>Zoom de densité d'un PALIER affiché (table ci-dessus).</summary>
 		public static float Densite(float z) => z <= 2f ? z : Mathf.Min(z / 2f, DensiteMax);
 		/// <summary>Facteur entier d'agrandissement Nearest d'un palier (table ci-dessus).</summary>

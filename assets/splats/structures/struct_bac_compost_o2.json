@@ -13,15 +13,17 @@
  "couches": ["arriere","avant"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 2,
- "planches": {"x0_5":"struct_bac_compost_o2_x0_5.png","x1":"struct_bac_compost_o2_x1.png","x2":"struct_bac_compost_o2_x2.png","x4":"struct_bac_compost_o2_x4.png"},
+ "planches": {"x1":"struct_bac_compost_o2_x1.png","x2":"struct_bac_compost_o2_x2.png","x4":"struct_bac_compost_o2_x4.png","x0_5":"struct_bac_compost_o2_x0_5.png","x8":"struct_bac_compost_o2_x8.png"},
  "pieces": [
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"arriere","planche":"x0_5","rect":[0,0,11,6],"attache":[5,8]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x0_5","rect":[12,0,13,9],"attache":[6,5]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"arriere","planche":"x1","rect":[0,0,26,17],"attache":[13,16]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x1","rect":[27,0,26,17],"attache":[12,10]},
   {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"arriere","planche":"x2","rect":[0,0,51,33],"attache":[26,33]},
   {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x2","rect":[52,0,52,34],"attache":[25,21]},
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"arriere","planche":"x4","rect":[0,0,103,68],"attache":[53,67]},
-  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x4","rect":[104,0,104,69],"attache":[50,43]}
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x4","rect":[104,0,104,69],"attache":[50,43]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"arriere","planche":"x0_5","rect":[0,0,11,6],"attache":[5,8]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x0_5","rect":[12,0,13,9],"attache":[6,5]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"arriere","planche":"x8","rect":[0,0,206,135],"attache":[106,134]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"avant","planche":"x8","rect":[207,0,208,138],"attache":[101,87]}
  ]
 }

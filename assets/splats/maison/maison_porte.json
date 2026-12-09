@@ -14,12 +14,8 @@
  "couches": ["granite_clair","menuiserie"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
  "vue_orientation": 0,
- "planches": {"x0_5":"maison_porte_x0_5.png","x1":"maison_porte_x1.png","x2":"maison_porte_x2.png","x4":"maison_porte_x4.png"},
+ "planches": {"x1":"maison_porte_x1.png","x2":"maison_porte_x2.png","x4":"maison_porte_x4.png","x0_5":"maison_porte_x0_5.png","x8":"maison_porte_x8.png"},
  "pieces": [
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[0,0,31,64],"attache":[14,33]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[32,0,17,49],"attache":[8,24]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[50,0,31,64],"attache":[16,33]},
-  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[82,0,17,49],"attache":[8,24]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x1","rect":[0,0,63,125],"attache":[30,64]},
   {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x1","rect":[64,0,34,100],"attache":[16,50]},
   {"palier":1,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x1","rect":[99,0,63,125],"attache":[32,64]},
@@ -31,6 +27,14 @@
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x4","rect":[0,0,250,494],"attache":[120,250]},
   {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x4","rect":[251,0,138,403],"attache":[65,203]},
   {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x4","rect":[390,0,250,494],"attache":[129,250]},
-  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x4","rect":[641,0,138,403],"attache":[72,203]}
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x4","rect":[641,0,138,403],"attache":[72,203]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[0,0,31,64],"attache":[14,33]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[32,0,17,49],"attache":[8,24]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x0_5","rect":[50,0,31,64],"attache":[16,33]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x0_5","rect":[82,0,17,49],"attache":[8,24]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"granite_clair","planche":"x8","rect":[0,0,498,984],"attache":[239,497]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"menuiserie","planche":"x8","rect":[499,0,276,808],"attache":[131,407]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"granite_clair","planche":"x8","rect":[776,0,498,984],"attache":[258,497]},
+  {"palier":8,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"menuiserie","planche":"x8","rect":[1275,0,276,808],"attache":[144,407]}
  ]
 }

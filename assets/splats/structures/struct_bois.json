@@ -21,7 +21,8 @@
  "planches": {
   "x1": "struct_bois_x1.png",
   "x2": "struct_bois_x2.png",
-  "x4": "struct_bois_x4.png"
+  "x4": "struct_bois_x4.png",
+  "x8": "struct_bois_x8.png"
  },
  "bandes": [
   {
@@ -150,6 +151,54 @@
     0,
     20,
     62
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v0",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 0,
+   "couture_sur": 2432,
+   "planche": "x8",
+   "rect": [
+    0,
+    0,
+    38,
+    126
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v1",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 11,
+   "couture_sur": 2432,
+   "planche": "x8",
+   "rect": [
+    39,
+    0,
+    38,
+    126
+   ]
+  },
+  {
+   "essence": "piquet",
+   "age": "v2",
+   "palier": 8,
+   "d_cm": 6,
+   "periode_cm": 40,
+   "couture_texels": 3,
+   "couture_sur": 2432,
+   "planche": "x8",
+   "rect": [
+    78,
+    0,
+    38,
+    126
    ]
   }
  ]
