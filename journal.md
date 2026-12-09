@@ -261,6 +261,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-09 — sprint **STYLISATION PIXEL-ART** CLOS côté code (①→⑥) : soleil cuit fixe sud ×4 orientations, toutes familles recuites, densité max ×4, ombres en silhouette ; golden `bce813af…` intact ; F5 au nouveau PC ; D148 semis d'intérieur ouverte](journal/216_2026-12-09_sprint-stylisation-pixelart-CLOS.md)
 - [2026-12-09 — conception **RETOURS F5 DES SPLATS** (D146 + D148) FIGÉE : paliers ×2 d2 / ×16-×32 d8 sous porte chiffrée, sol nu sombre, ombres, liseré du vivant, onglet Semis intérieur ; 7 tronçons, golden intact](journal/217_2026-12-09_conception-retours-f5-splats-FIGEE.md)
 - [2026-12-09 — sprint **RETOURS F5 DES SPLATS** (D146 + D148) CLOS côté code (①→⑦) : densité 8 cuite (×16/×32), ×2 en densité 2, sol nu sombre + allées + ombres 0,45 + liseré du vivant, onglet Semis intérieur ; golden `bce813af…` intact ; F5 au nouveau PC](journal/218_2026-12-09_sprint-retours-f5-splats-CLOS.md)
+- [2026-12-09 — conception **CUISSON CADRÉE** (D146 t) FIGÉE : critère fluidité ×16/×32, outillage d'abord (cause des à-coups par palier, banc de pan), poses atteignables + recadrage sous portes ; 4 tronçons, golden intact](journal/219_2026-12-09_conception-cuisson-cadree-FIGEE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
