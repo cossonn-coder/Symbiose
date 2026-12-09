@@ -66,12 +66,13 @@ namespace Symbiose
 		private const float NainVolumeSeuilL = 60f;
 
 		// 📖 Départ du jardin ⑥ — POT DANS LA MAISON (`interieur` au pont, 0.6.25). Le
-		// moteur pose les godets de semis DANS l'emprise de la maison : triés comme un
-		// objet ordinaire, ils seraient cachés par ses murs. Solution la plus simple, sans
-		// toucher la maison : un pot intérieur est dessiné PAR-DESSUS elle (ZIndex +1), à
-		// sa vraie place au sol, devant une petite fenêtre (ContainerStructure) — on le
-		// voit « à travers la vitre ». Le clic sur lui passe avant le hub de la maison
-		// quand un geste de pot est armé (PointeUnPot, WorldView.Controls.cs).
+		// moteur pose les godets de semis DANS l'emprise de la maison. Jusqu'au retours F5
+		// splats ⑥ ils étaient dessinés PAR-DESSUS elle (ZIndex +1) devant une petite
+		// fenêtre — Nico (D148) : « trop moche, ça ne fit pas dans le décor », et le
+		// pommier se voyait derrière la vitre (D146 b). Depuis ⑥ un godet intérieur n'est
+		// PLUS dessiné ni cliquable dans le monde : il vit dans l'onglet « Semis intérieur »
+		// de la consultation (WorldView.SemisInterieur.cs), qui lit le même bloc du pont.
+		// Constante gardée (règle : on ne jette rien) ; plus aucun pot ne la prend.
 		private const int ZPotInterieur = 1;
 
 		// Lit `eco_summary` (scalaires plot 0,0 du mini-sol) en ContainerInfo pour
@@ -143,11 +144,16 @@ namespace Symbiose
 				bool rootBound = !fondOuvert
 					&& volume <= NainVolumeSeuilL
 					&& HasLivingPlant(ct);
+				// D148 (retours F5 splats ⑥) : un godet DANS la maison n'est pas dessiné —
+				// l'onglet « Semis intérieur » le montre. On saute AUSSI son entrée de
+				// `_containers` (il n'est plus visable au clic) ; `idx` avance quand même :
+				// c'est l'index du snapshot, attendu par le pont (`target.container`).
 				bool interieur = ct.ContainsKey("interieur") && ct["interieur"].AsBool();
-				int z = interieur ? ZPotInterieur : ZObjet(cx, cy);   // tri avec la maison (D112 ②)
+				if (interieur) { idx++; continue; }
+				int z = ZObjet(cx, cy);   // tri avec la maison (D112 ②)
 
 				var node = new ContainerStructure(kind, substrat, volume, rows, cols,
-												  fondOuvert, rootBound, interieur)
+												  fondOuvert, rootBound)
 				{
 					Position = WorldToScreen(cx, cy),
 					ZIndex = z,
@@ -192,7 +198,7 @@ namespace Symbiose
 				var renderer = new PlantRenderer
 				{
 					Position = worldPos,
-					ZIndex = z,   // même plan que son conteneur (D112 ②, pot intérieur ⑥)
+					ZIndex = z,   // même plan que son conteneur (D112 ②)
 					Name = $"potplant_{_plantSeq++}",
 				};
 				_objects.AddChild(renderer);
@@ -232,7 +238,8 @@ namespace Symbiose
 		}
 
 		/// <summary>Un geste de POT est armé et un pot est sous le clic : ce clic va au
-		/// geste, pas au hub de la maison (les godets de semis sont DANS la maison, ⑥).</summary>
+		/// geste, pas au hub de la maison (un pot posé au pied d'une façade). Les godets
+		/// DANS la maison ne sont plus visables (D148) : ils passent par l'onglet.</summary>
 		private bool PointeUnPot(Vector2 canvasMouse)
 		{
 			if (_gesteIndex < 0 || Gestes[_gesteIndex].Kind != 'C') return false;

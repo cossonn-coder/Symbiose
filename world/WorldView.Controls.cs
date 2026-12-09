@@ -202,8 +202,9 @@ namespace Symbiose
 					// plante exécute le geste, jamais le hub — même si la maison est
 					// devant/derrière la plante. Le hub ne s'ouvre que sur un clic maison
 					// SANS plante sous le curseur.
-					// Idem pot > maison quand un geste de pot est armé (godets de semis
-					// DANS la maison, départ du jardin ⑥ — WorldView.Conteneurs.cs).
+					// Idem pot > maison quand un geste de pot est armé (pot posé au pied
+					// d'une façade ; les godets DANS la maison passent par l'onglet
+					// « Semis intérieur » depuis D148 — WorldView.SemisInterieur.cs).
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");
 					else

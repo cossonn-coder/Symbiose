@@ -69,6 +69,9 @@
 #         refermé, il joue quand même) — ses gestes sont joués au point visé — GESTES LISIBLES ⑤
 #     -Z  encyclo:CLÉ | magazine:CLÉ : 2 s après le montage, la consultation s'ouvre sur cette
 #         fiche et ses portraits (avec -P : niveau 3) — PRÉCUISSON SPLATS ⑦ (-n ≥ 40 à 10 i/s)
+#         RETOURS F5 SPLATS ⑥ : `encyclo:CLÉ:suivante` (+ flèche → à 4 s, -n ≥ 60) ;
+#         `ciel` (planche des 6 états de l'encart ciel) ; `semis` (onglet Semis intérieur) ;
+#         `semis:X,Y` (repiquage du 1er godet vivant au point MONDE X,Y, journal `[Semis]`, -n ≥ 100)
 #     -e  SEC : imprime le rapport C (touche C) dans godot.log après SEC s de jeu, entre
 #         `[RapportC]` et `[/RapportC]` — RAPPORT PERF ② (rendu par palier, familles)
 #     -y  SEC:Z1,Z2,… : parcours de paliers au même centre (ex. 20:4,8,16,32,1), SEC s chacun, puis

@@ -43,3 +43,20 @@ Lignes de haut en bas (gauche = avant HEAD `9645b7d1`, droite = après ④ ; cap
 - **Porte** : présente, au mur sud, visible en vues 0 et 1 (les deux où le mur sud fait face) ; vues 2-3
   montrent nord/est/ouest, sans porte — physiquement juste. Dans le monde `full`, ce sont les **godets de
   semis intérieur** (D148) qui la cachent : réglé au ⑥. Aucune porte ajoutée. → (a) fermé côté code.
+
+## ⑥ Interface — `06_*.png` (captures VM llvmpipe, n=1)
+- **`06_facade_sans_godets.png`** (banc `full -w 0 -z 2 -c 1000,1300`, vues 0-3, ½) : plus aucun godet ni
+  petite fenêtre de semis sur la façade ; la porte sud se voit en vues 0 et 1 (D146 a/b, D148). Le pommier
+  devant la maison n'apparaît plus « derrière la vitre ».
+- **`06_onglet_semis.png`** (`full`, `-Z semis`) : onglet « Semis intérieur » — Tomate, Basilic, Poivron,
+  portrait jeune, stade, pastille verte « prêt à repiquer », bouton « Repiquer… ».
+- **`06_repiquage.png`** (`depart_jardin -Z semis:925,1575`) : de bout en bout — l'onglet arme `repiquer`
+  avec le godet 0 en main, se ferme ; clic au plot (2,6) → pont « Tomate repiqué en pleine terre, racines à
+  l'étroit défaites » ; au snapshot suivant le godet 0 est vide (journal `[Semis]`). Le plant de 3 cm se voit
+  à peine à ×2 (point vert près du losange).
+- **`06_ciel_avant_apres.png`** (`-Z ciel`, 6 états : dégagé, voilé, couvert, bas, plomb, composé) : haut =
+  avant (vectoriel, bandes à joints noirs, nuages empilés au même endroit), bas = après (image 60×38 ×4,
+  aplats, nuages à bord clair, soleil + anneau peints PAR-DESSUS les nuages, brume à lisière tramée).
+- **`06_navigation_fiches.png`** (`full -P -Z encyclo:tomate:suivante`) : fiche tomate, puis flèche → = fiche
+  poivron (◀ ▶ en en-tête).
+- **`06_portraits_avant_apres.png`** : voir §journal ⑥ (soleil sud cuit).

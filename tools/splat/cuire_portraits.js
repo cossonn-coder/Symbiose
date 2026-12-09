@@ -40,6 +40,7 @@ const { etats, couleurs } = require('./portraits/etats');
 const bas = require('./portraits/ports_bas');
 const hauts = require('./portraits/ports_hauts');
 const { arbre, liane } = require('./portraits/arbres');
+const { vecteur } = require('./lib/soleil');
 
 const RACINE = path.resolve(__dirname, '..', '..');
 const TAILLE = 240;                                   // px d'art, carré
@@ -50,6 +51,10 @@ const FACE = Math.atan2(Math.cos(LACET), Math.sin(LACET));   // azimut (dirA) to
 // la grille d'ink-studio a des cellules d'au moins 0,9 unité, une couronne de 1 400 feuilles
 // dans 6 unités en entasse des centaines par cellule (cuisson > 5 min) ; à 36 unités, ~1 min.
 const UNITES = { port: 6, liane: 6, arbre: 36 };
+// Lumière : le SOLEIL SUD CUIT du jeu (lib/soleil.js, sud fixe au monde, 45° au-dessus de
+// l'horizon ; repère ink : Y haut, Z sud) — comme les pièces du jardin depuis la stylisation
+// pixel-art. Avant les retours F5 splats ⑥ : soleil d'ink-studio sud-ouest (D146 i).
+const SOLEIL_SUD = vecteur(0, 0);
 const AGES_LIANE = [8, 30], AGES_ARBRE = [3 * 52, 10 * 52];   // semaines (prototype ; export_structure)
 
 // Le moteur : fiches de toutes les espèces + structures des lianes et arbres.
@@ -132,7 +137,7 @@ function portrait(L, s, table, moteur, esp, etat, k) {
     ...(s.fiche && s.fiche.Tapis && s.fiche.Tapis.Stolon ? { stolon: s.fiche.Tapis.Stolon } : {}) };
   const { pal: hex, M } = palette(coul);
   const B = L.makeBuilder(11 + k, hex), S = L.KIT.sculpt(L.makeSculpt(B));
-  S.sun = L.KIT.V.norm([-0.55, 0.75, 0.45]); S.amb = 0.4; S.sky = 0.22; S.sunK = 0.6;
+  S.sun = SOLEIL_SUD; S.amb = 0.4; S.sky = 0.22; S.sunK = 0.6;
   const u = UNITES[s.genre], g = u / etendueCm(s, table, moteur, esp, etat);
   const P = new Portrait(S, L.KIT, M, g, 0.8 * u * 1.2 / TAILLE);   // pas plancher ≈ 0,8 px d'art
   const h = (i, j) => L.KIT.hash(1000 + k, i, j);
@@ -186,4 +191,4 @@ function principal() {
 
 // Faune & champignons ⑦ : l'outil frère (cuire_portraits_fiches.js) reprend la caméra et le cadrage.
 if (require.main === module) principal();
-module.exports = { TAILLE, LACET, TANGAGE, FOV, baseEcran, cadrer };
+module.exports = { TAILLE, LACET, TANGAGE, FOV, SOLEIL_SUD, baseEcran, cadrer };

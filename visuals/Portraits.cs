@@ -34,6 +34,9 @@ namespace Symbiose
 
 		// Clé du catalogue → entrée du manifeste ({port, jeune, mure, fin, cle}).
 		private static Dictionary<string, GDict> _parCle;
+		// CLASSE (`Tomato`, la clé du manifeste) → même entrée : le bloc `containers`
+		// du pont nomme ses plantes par classe (`species`), pas par clé de catalogue.
+		private static Dictionary<string, GDict> _parClasse;
 		private static GDict _niveaux;   // "1" → "jeune"…
 		private static string _etatMagazine = "mure";
 
@@ -41,14 +44,16 @@ namespace Symbiose
 		{
 			if (_parCle != null) return;
 			_parCle = new Dictionary<string, GDict>();
+			_parClasse = new Dictionary<string, GDict>();
 			string chemin = Dossier + "portraits.json";
 			if (!FileAccess.FileExists(chemin)) { GD.PushWarning($"[Portraits] manifeste absent : {chemin}"); return; }
 			var m = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
 			_niveaux = m["niveaux_encyclopedie"].AsGodotDictionary();
 			_etatMagazine = m["magazine"].AsString();
-			foreach (var (_, v) in m["especes"].AsGodotDictionary())
+			foreach (var (classe, v) in m["especes"].AsGodotDictionary())
 			{
 				var e = v.AsGodotDictionary();
+				_parClasse[classe.AsString()] = e;
 				if (e.TryGetValue("cle", out var cle) && cle.VariantType == Variant.Type.String)
 					_parCle[cle.AsString()] = e;
 			}
@@ -106,6 +111,14 @@ namespace Symbiose
 		{
 			Charger();
 			return _parCle.TryGetValue(cle, out var e) ? Vignette(e, _etatMagazine) : null;
+		}
+
+		/// <summary>Portrait JEUNE d'une espèce désignée par sa CLASSE (onglet Semis
+		/// intérieur, D148 : un plant en godet). null si absent.</summary>
+		public static Control Jeune(string classe)
+		{
+			Charger();
+			return _parClasse.TryGetValue(classe, out var e) ? Vignette(e, "jeune") : null;
 		}
 
 		// Un portrait + son libellé (« jeune », « hiver (nu) »… — étiquette de mise en

@@ -4,8 +4,8 @@
 // conteneur de consultation à onglets (`ConsultationPanel`), positionné au tiers
 // droit (D59 absorbée), sur l'onglet Carnet. Les surfaces d'information (Carnet ·
 // Encyclopédie · Magazine · Pages · Atelier) sont des ONGLETS ; l'Automate s'ajoute
-// en dernier, DEV-GATED (touche A). Foyer / Semis intérieur redeviendront des
-// onglets à leur implémentation (A9 → dette D54) — pas d'onglet mort en v1.
+// en dernier, DEV-GATED (touche A). Semis intérieur est un onglet depuis D148
+// (retours F5 splats ⑥) ; Foyer le redeviendra à son implémentation (A9 → D54 h).
 //
 // 📖 Pédagogie Godot/C# :
 //  - Détection du clic maison : on convertit la souris en cm MONDE (ScreenToWorld)
@@ -88,6 +88,7 @@ namespace Symbiose
 				OngletVoix("Pages",        new PagesPanel()),
 				OngletVoix("Courrier",     new CourrierPanel()),
 				OngletVoix("Atelier",      new AtelierPanel()),
+				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};
 
 			// Onglet AUTOMATE dev-gated (A6) : présent uniquement s'il a été branché

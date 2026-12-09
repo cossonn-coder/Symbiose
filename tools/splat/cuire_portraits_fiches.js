@@ -119,7 +119,7 @@ function portrait(L, f) {
   const { pal, M, couches } = materiaux(r);
   const B = L.makeBuilder(17, pal), boite = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
   const S = L.KIT.sculpt(L.makeSculpt(B)), E = enregistreur(S, boite);
-  S.sun = L.KIT.V.norm([-0.55, 0.75, 0.45]); S.amb = 0.4; S.sky = 0.22; S.sunK = 0.6;   // lumière des plantes
+  S.sun = cam.SOLEIL_SUD; S.amb = 0.4; S.sky = 0.22; S.sunK = 0.6;   // lumière des plantes (soleil sud, ⑥)
   const droite = cam.baseEcran(cam.LACET, cam.TANGAGE).x, oeil = [Math.sin(cam.LACET), 0, Math.cos(cam.LACET)];
   // Bête : tête vers la droite de l'écran et un peu vers l'œil (trois quarts) ; champignon :
   // son « vers l'œil » de jeu (u, v) = (+0,71, +0,71) tourné vers l'œil du portrait.

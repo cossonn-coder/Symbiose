@@ -21,6 +21,11 @@
 //      · animal/champignon → MONO-niveau : blurb (N1) + section « Interconnexions »
 //        (le graphe `interconnexions`). Pas de N2/N3 (cap palier 1).
 //  - JSON → clés de dict en CHAÎNE : `niveaux` arrive indexé "1"/"2"/"3".
+//  - NAVIGATION entre fiches (retours F5 splats ⑥, D146 r : « sinon l'onglet n'est pas
+//    consulté ») : ◀ ▶ dans l'en-tête, flèches gauche/droite du clavier, molette SUR le
+//    portrait (ailleurs, la molette fait défiler la fiche). On parcourt l'index du règne
+//    courant, en boucle. `_Input` passe AVANT l'interface : on « consomme » la flèche
+//    (SetInputAsHandled) pour que le TabContainer ne change pas d'onglet avec elle.
 
 using Godot;
 
@@ -51,6 +56,10 @@ namespace Symbiose
 
 		// Onglet courant : index dans `Onglets`. Défaut = plante (kickoff §À faire).
 		private int _ongletActif = 0;
+
+		// Clés de l'index affiché (ordre du pont) et fiche ouverte (null = on est à l'index).
+		private readonly System.Collections.Generic.List<string> _cles = new();
+		private string _ficheCourante;
 
 		protected override void Remplir()
 		{
@@ -93,6 +102,8 @@ namespace Symbiose
 			// Index déjà FILTRÉ par le pont (« Godot bête » : pas de filtre local).
 			var resp = Bridge.Encyclopedie(type: type);
 			var index = resp?["index"].AsGodotArray() ?? new Godot.Collections.Array();
+			_ficheCourante = null;
+			_cles.Clear();
 			if (index.Count == 0)
 			{
 				Contenu.AddChild(new Label
@@ -107,6 +118,7 @@ namespace Symbiose
 				var entree = e.AsGodotDictionary();
 				string cle = entree["cle"].AsString();
 				string titre = entree["titre"].AsString();
+				_cles.Add(cle);
 				var b = new Button
 				{
 					Text = titre,
@@ -127,11 +139,22 @@ namespace Symbiose
 		private void AfficherFiche(string cle)
 		{
 			ViderContenu();
+			_ficheCourante = cle;
 
-			// Barre de retour (l'index du règne courant reste à un clic).
+			// Barre de retour (l'index du règne courant reste à un clic) + fiche voisine.
+			var barre = new HBoxContainer();
 			var retour = new Button { Text = "◀ Retour à l'index" };
 			retour.Pressed += AfficherIndex;
-			Contenu.AddChild(retour);
+			barre.AddChild(retour);
+			barre.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+			bool voisines = _cles.Count > 1 && _cles.Contains(cle);
+			var prec = new Button { Text = "◀", Disabled = !voisines, TooltipText = "fiche précédente (←)" };
+			var suiv = new Button { Text = "▶", Disabled = !voisines, TooltipText = "fiche suivante (→)" };
+			prec.Pressed += () => Voisine(-1);
+			suiv.Pressed += () => Voisine(+1);
+			barre.AddChild(prec);
+			barre.AddChild(suiv);
+			Contenu.AddChild(barre);
 
 			var resp = Bridge.Encyclopedie(cle);
 			// Clé non découverte / réponse nulle → message neutre, jamais de crash
@@ -154,7 +177,7 @@ namespace Symbiose
 			// plante n'est pas dans ce manifeste (sa rangée par niveau vient plus bas).
 			// Ici et non dans AfficherFicheMono : la fiche champignon est en 3 niveaux.
 			if (Portraits.Fiche(f["cle"].AsString()) is Control portrait)
-				Contenu.AddChild(portrait);
+				Contenu.AddChild(Molette(portrait));
 
 			// Animal / champignon = fiche MONO-niveau à graphe (champ
 			// `interconnexions`). Les autres = fiche 3-niveaux classique.
@@ -174,7 +197,7 @@ namespace Symbiose
 			// Portraits des niveaux atteints (D6, splats ⑦) — plantes seulement.
 			if (f["type"].AsString() == "plante"
 				&& Portraits.Rangee(f["cle"].AsString(), niveauMax) is Control rangee)
-				Contenu.AddChild(rangee);
+				Contenu.AddChild(Molette(rangee));
 
 			for (int n = 1; n <= niveauMax; n++)
 			{
@@ -221,6 +244,41 @@ namespace Symbiose
 				AutowrapMode = TextServer.AutowrapMode.WordSmart,
 				CustomMinimumSize = new Vector2(660, 0),
 			});
+		}
+
+		// ---------------------------------------------------------------------
+		// NAVIGATION — fiche voisine dans l'index du règne courant (en boucle)
+		// ---------------------------------------------------------------------
+
+		private void Voisine(int sens)
+		{
+			int i = _cles.IndexOf(_ficheCourante);
+			if (i < 0 || _cles.Count < 2) return;
+			AfficherFiche(_cles[(i + sens + _cles.Count) % _cles.Count]);
+		}
+
+		// Flèches ← → quand une fiche est ouverte et que cet onglet est visible.
+		public override void _Input(InputEvent e)
+		{
+			if (_ficheCourante == null || !IsVisibleInTree()) return;
+			if (e is not InputEventKey { Pressed: true } k) return;
+			if (k.Keycode != Key.Left && k.Keycode != Key.Right) return;
+			Voisine(k.Keycode == Key.Right ? +1 : -1);
+			GetViewport().SetInputAsHandled();
+		}
+
+		// La molette SUR le portrait change de fiche (bas = suivante) au lieu de défiler.
+		private Control Molette(Control portrait)
+		{
+			portrait.MouseFilter = MouseFilterEnum.Stop;
+			portrait.GuiInput += e =>
+			{
+				if (e is not InputEventMouseButton { Pressed: true } mb) return;
+				if (mb.ButtonIndex != MouseButton.WheelDown && mb.ButtonIndex != MouseButton.WheelUp) return;
+				portrait.AcceptEvent();
+				Voisine(mb.ButtonIndex == MouseButton.WheelDown ? +1 : -1);
+			};
+			return portrait;
 		}
 
 		private void ViderContenu()

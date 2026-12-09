@@ -1,6 +1,6 @@
 # Sprint RETOURS F5 DES SPLATS (D146 + D148) — état partagé
 
-**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ ④ ⑤ FAITS (densité 8 **BASCULÉE**) ; prochain = ⑥.
+**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ ④ ⑤ ⑥ FAITS (densité 8 **BASCULÉE**) ; prochain = ⑦.
 Conception : `docs/rendu/splatting/conception_retours_f5_splats.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` jamais touché).
 
@@ -19,7 +19,7 @@ palette) · R8 D148 dans ce sprint, pas d'indice sur la maison · R9 butineurs g
 | ③ | `03_contraste_nettete.md` — sol nu sombre, allées, ombres, liseré | **fait 2026-12-09** (golden intact, build vert ; liseré +12 % à ×8 [VM, bruité]) |
 | ④ | `04_objets.md` — fruits, pollen, cheminée, porte | **fait 2026-12-09** (golden intact, build vert ; aucun asset recuit) |
 | ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | **fait 2026-12-09** (golden intact, build vert ; DensiteMax 8, lisière haute non cuite) |
-| ⑥ | `06_interface.md` — onglet Semis intérieur (D148), vignette météo, portraits | à faire |
+| ⑥ | `06_interface.md` — onglet Semis intérieur (D148), vignette météo, portraits | **fait 2026-12-09** (golden intact, build vert ; 192 portraits recuits) |
 | ⑦ | `07_vue_cloture.md` — planche jeu ↔ maquette, F5, docs, dette | à faire |
 
 Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densité 8 ne se cuit qu'une fois).
@@ -40,7 +40,10 @@ Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densit�
 `rendre_coin.js` (scène 219 s, 30-84 s par vue [VM, n=1]).
 
 ## §REPRISE
-`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ⑥).
+`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ⑦).
+⑥ : godets intérieurs hors façade, onglet « Semis intérieur », encart ciel pixel-art, ◀ ▶ entre fiches,
+portraits au soleil sud. Pour ⑦ (docs/dette) : D148 et D54 (h) Semis intérieur FAITS (Foyer reste) ; D146
+(q)(i)(r navigation) faits, (r) « arbres laids » NON réglé (cf. journal ⑥) ; constat `serrage` à verser.
 ⑤ a basculé `DensiteMax` à 8 et cuit le ×8 de toutes les familles (sauf `lisiere_*_hauts`, repli agrandi) ;
 `lib/iso.js` cuit désormais ×8 partout où ×4 est cuit (défaut 8) : toute recuisson future garde le ×8.
 Une recuisson partielle passe par `cuire.js --delta` + `fusionner_paliers.js` (README). ⑥ ne recuit rien
@@ -233,3 +236,46 @@ Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
   cadrage, pas du ⑤). F5 : juger ×0,5 (assez « aplat » ?) et ×16/×32 (assez fins ?).
 - Fichiers : `world/WorldView.Camera.cs`, `tools/splat/lib/iso.js`, `lib/soleil.js`, `lib/style.js`, `cuire.js`,
   `fusionner_paliers.js` (neuf), `README.md` ; assets ci-dessus ; planches. Rien dans `data/code/`.
+
+### ⑥ Interface — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 avert.)
+- **D148** : `WorldView.Conteneurs.cs` ne dessine plus un pot `interieur` (ni sa fenêtre) et ne le met plus dans
+  `_containers` (l'index snapshot avance quand même = `target.container`). Onglet **« Semis intérieur »**
+  (`world/SemisInterieurPanel.cs` neuf + `WorldView.SemisInterieur.cs` neuf, branché dans `WorldView.Hub.cs`) :
+  une ligne par godet — portrait jeune (`Portraits.Jeune(classe)`), nom français, stade, pastille + mot.
+  « Repiquer… » = `SelectGeste(repiquer)` + `_grabbedRepiquage = index` (état exact du 1er clic sur le pot) +
+  fermeture ; le 2e clic part par TryAction → `ResoudreRepiquer` inchangé. Vérifié de bout en bout (banc
+  `depart_jardin -Z semis:925,1575`) : pont « Tomate repiqué en pleine terre… », godet 0 vide au snapshot.
+  Façade vues 0-3 sans godets, porte sud visible vues 0-1 (`full`). Pas de clé de pont neuve.
+- **Écart au kickoff (gestes dépendants du clic sur pot de façade)** : `planter_conteneur` (re-semer un godet
+  vide) en dépendait → bouton « Semer : <graine courante> » sur un godet vide (même verbe, mêmes params) ;
+  `deplacer_pot` d'un godet intérieur NON repris (sortir un godet au jardin pour l'endurcir = à rouvrir si le
+  F5 le demande). Un pot posé au pied d'une façade reste cliquable (`PointeUnPot` gardé).
+- **Décision : « prêt à repiquer » = plant VIVANT** (le moteur n'en repique pas d'autre). Aucun signal moteur de
+  maturité : le stade reste `semis` tout le printemps en godet, et `Container.serrage` vaut **1,0 dès
+  l'ouverture** pour un godet de 2 L (`depart_jardin` s3→s18, `full`) — le choc « racines à l'étroit » est donc
+  toujours maximal (constat moteur, à verser en dette au ⑦, pas touché). QUAND repiquer n'est pas dit (philo #6,
+  ça s'apprend par le froid).
+- **Encart ciel (D146 q)** : `world/SkyVignette.cs` (neuf, sorti de `SkyPanel.cs`) : image 60×38 pixels d'art
+  ×4 Nearest, valeurs quantifiées en 8 crans (repeint seulement au changement de cran), fond en 4 aplats,
+  nuages en ellipses d'aplat à bord clair, soleil + anneau peints APRÈS les nuages, brume à lisière en damier,
+  cadre et liseré d'alerte d'un pixel d'art. Hash remplacé (l'ancien djb2 sur l'octet bas empilait les nuages).
+  `PanelH` 150 → 152. Mêmes informations, mêmes libellés.
+- **Portraits (D146 r, i)** : navigation ◀ ▶ (en-tête de fiche), flèches ← → (`_Input`, consommées), molette
+  SUR le portrait (ailleurs elle fait défiler), en boucle dans l'index du règne. Magazine NON touché (composant
+  distinct, pas d'index de fiches à parcourir). **Soleil sud cuit** : `cuire_portraits.js` `SOLEIL_SUD =
+  lib/soleil.vecteur(0,0)` = [0, 0,707, 0,707] (repère ink Y haut, Z sud), repris par `cuire_portraits_fiches.js`.
+  Recuit : 156 portraits de plantes + 36 fiches = **192 PNG** remplacés dans `assets/portraits/` (mêmes noms,
+  `.import` et manifestes inchangés — régénérés et comparés identiques) ; 23 min 41 murales en P12 [VM, n=1,
+  charge `uptime` 1,4 → 17]. Les fiches carpo changent aussi de FORME (chapeau plus étroit, pied plus long) :
+  la recette actuelle diffère de celle cuite au ⑦ précuisson — elle fait foi.
+- **Arbres « laids » : pas réglé.** Sur planche, le cadre est borné par la HAUTEUR (arbres plus hauts que
+  larges) : recadrer ne grossit rien. La laideur vient de la sculpture (couronne clairsemée d'un arbre moteur
+  de 10 ans, feuilles à 1-2 px dans 240 px) → à verser en dette au ⑦ (reliquat D146 r).
+- Bancs : `-Z semis`, `-Z semis:X,Y`, `-Z ciel` (`WorldView.BancCiel.cs` neuf), `-Z encyclo:CLÉ:suivante`.
+  Planches `planche/06_*.png` + README §⑥.
+- Fichiers : `world/SemisInterieurPanel.cs`, `WorldView.SemisInterieur.cs`, `SkyVignette.cs`,
+  `WorldView.BancCiel.cs` (neufs) ; `world/WorldView.Conteneurs.cs`, `WorldView.Controls.cs` (commentaire),
+  `WorldView.Hub.cs`, `SkyPanel.cs`, `EncyclopediePanel.cs`, `WorldView.BancPortraits.cs`,
+  `visuals/Portraits.cs`, `tools/capture_vm.sh`, `tools/splat/cuire_portraits.js`,
+  `cuire_portraits_fiches.js` ; 192 PNG `assets/portraits/`. `ContainerStructure._interieur` /
+  `FenetreSplats` / `ZPotInterieur` désormais sans appelant (gardés, règle « on ne jette rien »). Rien dans `data/code/`.
