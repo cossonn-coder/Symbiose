@@ -42,6 +42,7 @@ namespace Symbiose
 				GetTree().CreateTimer(CaptureRapport).Timeout += () =>
 					GD.Print("[RapportC]\n" + ConstruireRapportPerf(null) + "[/RapportC]");
 			if (CaptureParcours == null || _camera == null) return;
+			AllumerMesureRenduBanc();   // cause de la pire fenêtre : rendu mesuré (CUISSON CADRÉE ①)
 			string[] parts = CaptureParcours.Split(':');
 			float sec = ParseFloat(parts[0]);
 			var suite = new System.Collections.Generic.List<int>();

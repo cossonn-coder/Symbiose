@@ -101,6 +101,16 @@ namespace Symbiose
 		/// <summary>Pixels du rectangle de l'image affichée (toutes poses), 0 sans image — rapport C.</summary>
 		public long PixelsAffiches => _shown == null ? 0 : (long)_shown.Slot.Rect.Size.X * _shown.Slot.Rect.Size.Y;
 
+		// CUISSON CADRÉE ① (D146 t) : ventilation du rectangle affiché pour le rapport C, en
+		// LECTURE seule. Cellules [0, Utiles) = PEINTES ; [Utiles, Poses) = RÉSERVÉES VIDES
+		// (poses jamais atteintes au vent courant) ; le reste du rectangle = bourrage en hauteur.
+		/// <summary>Cellules peintes de l'image affichée (0 sans image).</summary>
+		public int CellulesPeintes => _shown?.Utiles ?? 0;
+		/// <summary>Cellules réservées de l'image affichée, peintes ou non (0 sans image).</summary>
+		public int CellulesReservees => _shown?.Poses ?? 0;
+		/// <summary>Pixels de la cellule de pose `k` de l'image affichée.</summary>
+		public long PixelsCellule(int k) => (long)_shown.Cells[k].Size.X * _shown.Cells[k].Size.Y;
+
 		/// <summary>Lance la cuisson au zoom `zoom` (rendue en fin de frame).
 		/// false = rien à cuire ou trop grand → la plante reste en direct.</summary>
 		public bool Begin(float zoom)

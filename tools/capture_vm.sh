@@ -80,6 +80,10 @@
 #     -V  FAMILLE : planche ancien ↔ splats ×1→×32, même cadrage (-b/-c), splats allumés puis
 #         éteints, composés dans Godot en DOSSIER/FAMILLE_xN.png (6 PNG) — RAPPORT PERF ③.
 #         Sans Movie Maker (temps réel, attente de la file de cuisson) ; le jeu quitte seul.
+#     -N  Z:SEC[:CMS] : BANC DE PAN à palier Z, la caméra traverse le jardin (axe x du monde, centré
+#         sur -c) à CMS cm/s (défaut 150) pendant SEC s après le repos du montage ; distribution +
+#         à-coups dans godot.log (`[BancPan] DEBUT/FIN`), puis sortie ; SANS Movie Maker — CUISSON
+#         CADRÉE ① (ex. -b full -c 1000,1500 -v 0.6 -N 16:10)
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -153,7 +157,8 @@ while [ $# -gt 0 ]; do
     -e) RAPPORT="$2"; shift 2 ;;
     -V) COMPARAISON="$2"; shift 2 ;;
     -y) PARCOURS="$2"; shift 2 ;;
-    -h|--help) sed -n '2,78p' "$0"; exit 0 ;;
+    -N) BANCPAN="$2"; shift 2 ;;
+    -h|--help) sed -n '2,82p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -215,6 +220,10 @@ if [ -n "${PARCOURS:-}" ]; then
   ARGS+=(--capture-paliers="$PARCOURS")
   FILM=()
 fi
+if [ -n "${BANCPAN:-}" ]; then
+  ARGS+=(--capture-banc-pan="$BANCPAN")
+  FILM=()
+fi
 if [ -n "${COMPARAISON:-}" ]; then
   ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
   FILM=()
@@ -238,6 +247,9 @@ if [ -n "${COMPARAISON:-}" ]; then
   N=$(ls "$SORTIE/${COMPARAISON}"_x*.png 2>/dev/null | wc -l)
   echo "$N planche(s) dans $SORTIE (journal : $SORTIE/godot.log)"
   [ "$N" -eq 6 ]; exit
+fi
+if [ -n "${BANCPAN:-}" ]; then
+  grep -q '\[BancPan\] FIN' "$SORTIE/godot.log" && echo "banc de pan dans $SORTIE/godot.log"; exit
 fi
 if [ -n "${PARCOURS:-}" ]; then
   grep -q '\[/RapportC\]' "$SORTIE/godot.log" && echo "rapport C dans $SORTIE/godot.log"; exit

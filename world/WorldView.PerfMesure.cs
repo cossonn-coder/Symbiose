@@ -77,7 +77,7 @@ namespace Symbiose
 		private void MesurerPerfRendu()
 		{
 			ulong now = Time.GetTicksUsec();
-			if (_pmDebutUs == 0) { _pmDebutUs = _pmPrecUs = now; return; }   // 1re frame : ouvre la fenêtre
+			if (_pmDebutUs == 0) { _pmDebutUs = _pmPrecUs = now; OuvrirCause(); return; }   // 1re frame : ouvre la fenêtre
 			_pmFrames++;
 			double frameMs = (now - _pmPrecUs) / 1000.0;
 			_pmPrecUs = now;
@@ -89,6 +89,7 @@ namespace Symbiose
 			if (_distMs != null) EchantillonDistribution(frameMs);
 			EchantillonZoom(frameMs);   // fenêtre après un changement de palier (ZoomJournal.cs)
 			SuivrePalier(now);          // rendu par palier visité (PerfPaliers.cs, RAPPORT PERF ②)
+			EchantillonCause();         // cause de la pire fenêtre (PerfPalierCause.cs, CUISSON CADRÉE ①)
 			double temps = (now - _pmDebutUs) / 1e6;
 			if (temps < PerfFenetreSec) return;
 
@@ -112,6 +113,7 @@ namespace Symbiose
 			_pmGels = 0;
 			_pmDebutUs = now;
 			_pmFrames = 0;
+			OuvrirCause();
 		}
 
 		/// <summary>Ouvre la fenêtre de distribution (et les chronos par poste).</summary>

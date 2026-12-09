@@ -313,6 +313,7 @@ namespace Symbiose
 			LancerBalayageZoom();   // --capture-zoom-balayage (ZoomJournal.cs, FLUIDITÉ PC LEVIERS ①)
 			LancerCaptureRapport(); // --capture-rapport : rapport C au journal (PerfReport.cs, RAPPORT PERF ②)
 			LancerComparaison();    // --capture-comparaison : planche ancien ↔ splats (Comparaison.cs, RAPPORT PERF ③)
+			LancerBancPan();        // --capture-banc-pan : banc de pan (BancPan.cs, CUISSON CADRÉE ①)
 		}
 
 		// Appelé à chaque step consommé (_Process) : décompte des semaines turbo du

@@ -20,6 +20,8 @@
 // par famille et la famille « plantes » détaillée (PrecuissonPlantes) ; et la TRANSITION
 // est mesurée : durée entre le changement de palier et le retour au calme de la file de
 // cuisson (BakeQueue.AuRepos), par palier d'arrivée — max + dernière.
+// CUISSON CADRÉE ① (D146 t) : sous chaque palier, la CAUSE de sa pire fenêtre (postes CPU,
+// rendu, GC, pages, Mpx cuits) — WorldView.PerfPalierCause.cs.
 
 using Godot;
 using System.Collections.Generic;
@@ -45,6 +47,7 @@ namespace Symbiose
 			public PrecuissonPlantes.Releve Plantes;       // au dernier relevé (①)
 			public int Transitions;             // arrivées mesurées jusqu'au calme de la file
 			public double TransMaxMs, TransDerniereMs;
+			public readonly PireFenetre Pire = new();   // cause de la pire fenêtre (PerfPalierCause.cs)
 		}
 
 		private AccuPalier Accu(int i)
@@ -98,6 +101,7 @@ namespace Symbiose
 			a.PrecuissonOctets = BudgetCuisson.Courant;
 			a.Familles = PrecuissonFamilles.Lire();
 			a.Plantes = PrecuissonPlantes.Lire();
+			ReleverCause(a.Pire, _pmFrameMs, images);   // CUISSON CADRÉE ① : qui travaille ?
 		}
 
 		// Bloc du rapport C : une ligne par palier visité, dans l'ordre des paliers.
@@ -120,6 +124,7 @@ namespace Symbiose
 						+ $"· {a.Appels / a.Images:F0} appels · précuisson {a.PrecuissonOctets / 1048576.0:F0} Mo");
 					sb.AppendLine($"      familles : {PrecuissonFamilles.Ligne(a.Familles)}");
 					sb.AppendLine($"      plantes : {PrecuissonPlantes.Ligne(a.Plantes)}");
+					sb.AppendLine($"      {LignePireFenetre(a.Pire)}");
 				}
 				else sb.AppendLine($"  ×{ZoomSteps[i]} : (aucune fenêtre hors transition)");
 				if (a.Transitions > 0)

@@ -102,11 +102,17 @@ namespace Symbiose
 			if (Input.IsKeyPressed(Key.Up))    dir.Y -= 1f;
 			if (Input.IsKeyPressed(Key.Down))  dir.Y += 1f;
 			if (dir == Vector2.Zero) return;
-			NoterCameraBouge();   // plein régime ~1 s (WorldView.Regulateur.cs)
 			// PanSpeedPx est en px ÉCRAN/s ; la Position caméra vit en canvas
 			// → diviser par le zoom donne un ressenti identique à tout palier.
-			_camera.Position = ClampToWorld(_camera.Position
-				+ dir.Normalized() * (PanSpeedPx / _camera.Zoom.X) * delta);
+			DeplacerCamera(_camera.Position + dir.Normalized() * (PanSpeedPx / _camera.Zoom.X) * delta);
+		}
+
+		// Le chemin UNIQUE d'un pan (flèches du joueur, banc de pan CUISSON CADRÉE ①) : régulateur
+		// à plein régime, position bornée au monde, culling (MargeVue.Mettre + file de cuisson).
+		private void DeplacerCamera(Vector2 position)
+		{
+			NoterCameraBouge();   // plein régime ~1 s (WorldView.Regulateur.cs)
+			_camera.Position = ClampToWorld(position);
 			// Culling préventif (tronçon ②) : la caméra a réellement bougé (early-out
 			// plus haut si aucune flèche) → réévaluer quelles plantes cadre le viewport.
 			CullPlants();
