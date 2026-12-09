@@ -100,6 +100,13 @@ paliers · **C** = rapport C · **H** = maison transparente · clic sur la maiso
     arrivée ×1 13-16 s VM → ~1,8 s attendu au PC [extrapolé] ; ×2 ≈ 105 Mo.
 27. Crash ou saccade forte à ×16 / ×32 ? (la précuisson y est 2× celle du F5 précédent, sous le seuil 600 Mo).
 
+**→ Bloc E VALIDÉ au PC le 2026-12-09** (rapport C collé par Nico, i5-4200H + HD 4600 ANGLE, s76 an 2,
+×0,5→×32 visités, n=1) : précuisson ×16 **189 Mo** · ×32 142 Mo · ×8 115 Mo · ×1 98 Mo (seuil 600) ; 0 repli,
+0 évincée ; **arrivée ×1 3,4 s** [PC, n=1] (attendu ~1,8 s) ; ×16 tenu 90 s à 24 FPS **sans crash sur HD 4600** ;
+FPS 24-34, p95 image ~92 ms à ×16/×32 (à-coups) ; réserve 16 Mo restante à chaque palier (remède ② partiel,
+confirmé) ; ×16 : 3 plantes cuites entières, 98 % hors écran (D146 t). Non tranché : coût du liseré (pas de
+comparaison Maj+O). Hors sprint : pinceau max 397 ms (Tournesol). Blocs A-D (visuels) restent à faire.
+
 ## Journal des tronçons
 
 ### ① Outillage rapport C + porte « densité 8 » — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 avert.)
