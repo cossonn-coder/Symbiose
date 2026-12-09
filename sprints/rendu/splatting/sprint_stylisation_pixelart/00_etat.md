@@ -399,3 +399,8 @@ Ensuite : fabrication (splats contraints / grilles / hybride) famille par famill
   agrandie ; `passe_pixelart` close à ③ (contour + filtre majoritaire retirés ; ④⑤ en dette, stash conservé) ;
   toutes les familles splats passent au style (icônes de gestes faites main exclues).
 
+
+## F5 Nico JOUÉ le 2026-12-09 (PC HD 4600, pont 0.6.27) → D145 CLOSE
+×4 charmant, ×8 le plus beau ; ×0,5 / ×2 / ×16-×32 rejetés ; ombres trop légères ; 4 orientations OK ; pas de crash
+×16. Retour complet versé en dette : D146 (k)-(s) style et paliers, D128 forme des houppiers, D119 rapace / bêtes qui
+campent, D136 (i) hôtel à insectes + (j) sécateur, D148 pommier derrière la fenêtre de semis.
