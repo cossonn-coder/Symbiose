@@ -54,6 +54,26 @@ pas dans la copie.
   `purger_densite.js` lit les deux formats et prend des noms de jeux pour restreindre la purge.
 - Portraits : soleil `[-0,55 ; 0,75 ; 0,45]` (ink) = sud-ouest à ~47°, PAS plein sud — noté, non recuits.
 
+## Recuisson décor, faune, carpophores (STYLISATION PIXEL-ART ④)
+
+- **Objets cuits par `cuire.js`** — structures (`structure_*` → `struct_*`), faune, carpophores, objets au sol
+  (`sol_*`), météo, kit de lisière (`lisiere_*`, planche `kit`), pièces de la maison (cheminée, faîtage, fenêtre,
+  lucarne, porte) : recuits au soleil (défaut), 4 vues, ×0,5 → ×4 ; le liseré (`contour: true`) et `elements`
+  sont ignorés au soleil. Même recette parallèle qu'au ③ (`--seulement P --cache D/<recette>`, `xargs -P 14`).
+  La vue lit le jeu de l'orientation par `SplatRangement.NomVue` (`PiecesSol`, `DecorLayer.KitSplats`).
+- **Matériaux PAVÉS à normale codée** — murs et toit de la maison (`cuire_maison.js`, `lib/mur.js`), tapis
+  (`cuire_tapis.js`, `lib/flanc.js`), bois scié (`struct_bois`), voile et filet : **SANS soleil cuit** (comme les
+  écorces au ③) : une même cellule sert plusieurs faces (le mur droit est le MIROIR du gauche, normales
+  permutées) et le sol se pave sous les 4 vues ; le ton reste la saillie / la hauteur (E6, relief des mottes
+  lisible) et le modelé vient du shader. Seuls changent : filtre majoritaire retiré de `lib/mur.js`
+  (`FILTRE_MAJORITAIRE = false`, murs recuits) et ×8 purgés (`purger_densite.js`).
+- **Lisière `_hauts`** (atlas ×8-×32, `--echelles`) : supprimés — la densité plafonne à ×4, `DecorLayer.Hauts`
+  n'en construit plus (k < 2 à tout palier) ; la maille du décor suit la densité (`ZoomMaille`).
+- **Carpophores à taille NATURE** (S7) : le chapeau du gabarit de la vue (`CarpophoreLayer.Gabarit`, lu par
+  `recettes/carpo.js`) est divisé par 2 ; le pied (cm) est inchangé, le cadrage garde ses cm d'avant
+  (`H_AVANT`). Densités cuites ×1, ×2, ×4.
+- `lib/planche.js serialiser` omet une clé `undefined` (avant : JSON invalide, `longueur_cm` des carpophores).
+
 ## Plafond de densité ×4 (STYLISATION ①) — ex-×8 (PASSE PIXEL-ART ②, D145 P1 + D144)
 
 - **STYLISATION ① : plafond ramené à ×4** (`DENSITE_MAX = 4`, `PALIERS` = ×0,5 → ×4) ; trous D5

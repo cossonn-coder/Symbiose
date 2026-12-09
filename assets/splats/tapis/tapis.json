@@ -111,33 +111,6 @@
       12380
      ],
      "ton_moyen": 2.051
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "tapis_terre_motteuse_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      25088,
-      74764,
-      169472,
-      97408,
-      22644
-     ],
-     "ton_moyen": 2.046
     }
    }
   },
@@ -251,33 +224,6 @@
       1422
      ],
      "ton_moyen": 2.088
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "tapis_craquele_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      55028,
-      39056,
-      145532,
-      128690,
-      21070
-     ],
-     "ton_moyen": 2.056
     }
    }
   },
@@ -391,33 +337,6 @@
       1012
      ],
      "ton_moyen": 1.739
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "tapis_sable_gravier_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      10566,
-      152494,
-      184916,
-      16708,
-      24692
-     ],
-     "ton_moyen": 1.724
     }
    }
   },
@@ -531,33 +450,6 @@
       1632
      ],
      "ton_moyen": 2.062
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "tapis_terre_fine_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      15042,
-      85850,
-      181652,
-      91662,
-      15170
-     ],
-     "ton_moyen": 2.016
     }
    }
   },
@@ -671,33 +563,6 @@
       2138
      ],
      "ton_moyen": 2.4
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "tapis_neige_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      2932,
-      52202,
-      174022,
-      145486,
-      14734
-     ],
-     "ton_moyen": 2.3
     }
    }
   },
@@ -831,38 +696,6 @@
       145
      ],
      "ton_moyen": 2.103
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "tapis_flanc_x8.png",
-     "cellule_px": [
-      312,
-      250
-     ],
-     "variantes": 1,
-     "origine_px": [
-      0,
-      0
-     ],
-     "hauteur_cm": 40,
-     "faces": [
-      "gauche (sud) : rangées [0, h/2)",
-      "droite (est) : rangées [h/2, h)"
-     ],
-     "couture_texels": 0,
-     "couture_sur": 19500,
-     "ecart_variantes": 0,
-     "ecart_sur": 0,
-     "vides": 0,
-     "hist_tons": [
-      672,
-      9401,
-      18000,
-      8199,
-      2728
-     ],
-     "ton_moyen": 2.075
     }
    }
   },
@@ -976,33 +809,6 @@
       30
      ],
      "ton_moyen": 1.642
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.4,
-     "planche": "tapis_paille_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 5,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      75903,
-      95018,
-      135053,
-      79666,
-      3736
-     ],
-     "ton_moyen": 1.59
     }
    }
   },
@@ -1116,33 +922,6 @@
       713
      ],
      "ton_moyen": 1.562
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.4,
-     "planche": "tapis_herbe_rase_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 45,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      123652,
-      75696,
-      89191,
-      62724,
-      38113
-     ],
-     "ton_moyen": 1.527
     }
    }
   },
@@ -1256,33 +1035,6 @@
       294
      ],
      "ton_moyen": 1.973
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.4,
-     "planche": "tapis_brf_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 5,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      32630,
-      92588,
-      144141,
-      108454,
-      11563
-     ],
-     "ton_moyen": 1.933
     }
    }
   },
@@ -1396,33 +1148,6 @@
       4494
      ],
      "ton_moyen": 2.206
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.4,
-     "planche": "tapis_aiguilles_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 2,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      40540,
-      67314,
-      119332,
-      149242,
-      12948
-     ],
-     "ton_moyen": 2.069
     }
    }
   },
@@ -1536,33 +1261,6 @@
       53000
      ],
      "ton_moyen": 2.761
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.4,
-     "planche": "tapis_feuilles_mortes_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 2,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      23658,
-      47343,
-      66899,
-      144273,
-      107203
-     ],
-     "ton_moyen": 2.678
     }
    }
   },
@@ -1676,33 +1374,6 @@
       28682
      ],
      "ton_moyen": 2.228
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.8,
-     "planche": "struct_voile_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 0,
-     "hist_tons": [
-      32320,
-      85134,
-      115328,
-      106112,
-      50482
-     ],
-     "ton_moyen": 2.147
     }
    }
   },
@@ -1816,33 +1487,6 @@
       26128
      ],
      "ton_moyen": 2.567
-    },
-    "x8": {
-     "periode_cm": 100,
-     "pas_cm": 0.3,
-     "planche": "struct_filet_x8.png",
-     "cellule_px": [
-      624,
-      312
-     ],
-     "variantes": 2,
-     "origine_px": [
-      312,
-      0
-     ],
-     "couture_texels": 0,
-     "couture_sur": 158184,
-     "ecart_variantes": 0,
-     "ecart_sur": 11072,
-     "vides": 173768,
-     "hist_tons": [
-      30944,
-      19076,
-      57444,
-      42524,
-      65620
-     ],
-     "ton_moyen": 2.43
     }
    }
   }

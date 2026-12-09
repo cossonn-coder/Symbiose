@@ -44,6 +44,18 @@ namespace Symbiose
 		// Pièces splat lues une fois : null = pas encore lues, vide = lecture ratée (repli
 		// définitif sur le kit généré, un seul avertissement).
 		private static Dictionary<(Piece, int, int), byte[]> _kitSplat;
+		private static int _kitVue;   // orientation de vue D35 du kit splat lu (STYLISATION ④)
+
+		/// <summary>STYLISATION ④ (soleil cuit, un jeu par orientation de vue) : appelé par Build (rotation
+		/// D35 comprise). La vue a tourné depuis la lecture du kit → kit oublié, atlas réécrit en place
+		/// (mêmes cases, mailles valides) avec le jeu `recette_o<o>` de la nouvelle vue.</summary>
+		private static void SuivreVueKitDecor()
+		{
+			if (_kitVue == WorldView.OrientationVue) return;
+			_kitVue = WorldView.OrientationVue;
+			_kitSplat = null;
+			BasculerSplats();   // sans effet si l'atlas n'est pas encore construit (il lira la vue)
+		}
 
 		/// <summary>Codes de toutes les pièces (forme, taille, variante), dans l'ordre de
 		/// rangement de l'atlas : splats si l'interrupteur est allumé et le kit complet,
@@ -86,6 +98,7 @@ namespace Symbiose
 		{
 			if (_kitSplat != null) return _kitSplat.Count > 0 ? _kitSplat : null;
 			_kitSplat = new();
+			_kitVue = WorldView.OrientationVue;
 			ulong t0 = Time.GetTicksUsec();
 			var tout = new Dictionary<(Piece, int, int), byte[]>();
 			for (int f = 0; f < NbPieces; f++)
@@ -117,7 +130,8 @@ namespace Symbiose
 		// la planche lue (« kit » = ×4 ; « x8 »… = paliers hauts, DecorLayer.Hauts.cs).
 		private static Dictionary<(int, int), PieceLisiere> LirePlancheLisiere(string recette, Piece forme, string planche = "kit")
 		{
-			string chemin = SplatRangement.Chemin(recette + ".json");
+			// STYLISATION ④ : jeu de l'orientation de vue courante (`recette_o<o>` s'il est cuit).
+			string chemin = SplatRangement.Chemin(SplatRangement.NomVue(recette) + ".json");
 			// Repli annoncé selon l'appelant (LISIÈRE ⑤) : planche « kit » → kit généré ;
 			// paliers hauts → forme ×4 agrandie (DecorLayer.Hauts.cs), pas le kit généré.
 			string repli = planche == "kit" ? "kit généré" : "forme ×4 agrandie";

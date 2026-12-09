@@ -1,219 +1,28 @@
 {
  "recette": "maison_faitage",
  "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"azimut":"sud","elevation_deg":45,"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 4,
  "px_par_cm_x1": 0.39,
  "seuil_plat": 0.3,
  "lacets": 1,
- "inclinaisons_deg": [
-  0
- ],
+ "inclinaisons_deg": [0],
  "variantes": 2,
- "vue": [
-  "HouseNode.faitage"
- ],
- "notes": {
-  "dims_cm": {
-   "troncon": 100,
-   "bande": 16,
-   "attache": "faîte, milieu du tronçon (répété tous les mètres)"
-  },
-  "poses": "gauche = face à normale sud (mur bas-gauche) ; droite = miroir écran (normale est)"
- },
- "poses": {
-  "gauche": 0,
-  "droite": 1
- },
- "couches": [
-  "ardoise"
- ],
+ "vue": ["HouseNode.faitage"],
+ "notes": {"dims_cm":{"troncon":100,"bande":16,"attache":"faîte, milieu du tronçon (répété tous les mètres)"},"poses":"gauche = face à normale sud (mur bas-gauche) ; droite = miroir écran (normale est)"},
+ "poses": {"gauche":0,"droite":1},
+ "couches": ["ardoise"],
  "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
- "planches": {
-  "x0_5": "maison_faitage_x0_5.png",
-  "x1": "maison_faitage_x1.png",
-  "x2": "maison_faitage_x2.png",
-  "x4": "maison_faitage_x4.png",
-  "x8": "maison_faitage_x8.png"
- },
+ "vue_orientation": 0,
+ "planches": {"x0_5":"maison_faitage_x0_5.png","x1":"maison_faitage_x1.png","x2":"maison_faitage_x2.png","x4":"maison_faitage_x4.png"},
  "pieces": [
-  {
-   "palier": 0.5,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x0_5",
-   "rect": [
-    0,
-    0,
-    27,
-    15
-   ],
-   "attache": [
-    13,
-    6
-   ]
-  },
-  {
-   "palier": 0.5,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x0_5",
-   "rect": [
-    28,
-    0,
-    27,
-    15
-   ],
-   "attache": [
-    13,
-    6
-   ]
-  },
-  {
-   "palier": 1,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x1",
-   "rect": [
-    0,
-    0,
-    53,
-    29
-   ],
-   "attache": [
-    26,
-    12
-   ]
-  },
-  {
-   "palier": 1,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x1",
-   "rect": [
-    54,
-    0,
-    53,
-    29
-   ],
-   "attache": [
-    26,
-    12
-   ]
-  },
-  {
-   "palier": 2,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x2",
-   "rect": [
-    0,
-    0,
-    105,
-    57
-   ],
-   "attache": [
-    52,
-    24
-   ]
-  },
-  {
-   "palier": 2,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x2",
-   "rect": [
-    106,
-    0,
-    105,
-    57
-   ],
-   "attache": [
-    52,
-    24
-   ]
-  },
-  {
-   "palier": 4,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x4",
-   "rect": [
-    0,
-    0,
-    211,
-    113
-   ],
-   "attache": [
-    105,
-    48
-   ]
-  },
-  {
-   "palier": 4,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x4",
-   "rect": [
-    212,
-    0,
-    211,
-    113
-   ],
-   "attache": [
-    105,
-    48
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 0,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x8",
-   "rect": [
-    0,
-    0,
-    417,
-    224
-   ],
-   "attache": [
-    208,
-    95
-   ]
-  },
-  {
-   "palier": 8,
-   "inclinaison_deg": 0,
-   "variante": 1,
-   "lacet_deg": 0,
-   "couche": "ardoise",
-   "planche": "x8",
-   "rect": [
-    418,
-    0,
-    417,
-    224
-   ],
-   "attache": [
-    208,
-    95
-   ]
-  }
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x0_5","rect":[0,0,25,13],"attache":[12,5]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x0_5","rect":[26,0,25,13],"attache":[12,5]},
+  {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x1","rect":[0,0,51,27],"attache":[25,11]},
+  {"palier":1,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x1","rect":[52,0,51,27],"attache":[25,11]},
+  {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x2","rect":[0,0,103,55],"attache":[51,23]},
+  {"palier":2,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x2","rect":[104,0,103,55],"attache":[51,23]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ardoise","planche":"x4","rect":[0,0,209,111],"attache":[104,47]},
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"ardoise","planche":"x4","rect":[210,0,209,111],"attache":[104,47]}
  ]
 }

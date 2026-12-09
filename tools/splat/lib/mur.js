@@ -42,6 +42,9 @@ const style = require('./style');
 const { baseEcran, surEchantillon } = require('./iso');
 
 const CM = 0.1, FOV = (38 * Math.PI) / 180;
+// STYLISATION ④ (S2) : le filtre majoritaire de la PASSE PIXEL-ART ③ est RETIRÉ (le pavé garde ses
+// texels sculptés) ; code gardé derrière cet interrupteur, comme `--contour 0` de cuire.js.
+const FILTRE_MAJORITAIRE = false;
 const BASE_ISO = baseEcran(Math.PI / 4);
 const norme = v => { const l = Math.hypot(...v) || 1; return v.map(c => c / l); };
 
@@ -184,7 +187,7 @@ function photographier(ink, sc, rec, cad, P, z, faces) {
     const [miroir, tf] = FACES[nom], rgba = new Uint8Array(w * h * 4), dy = nom.startsWith('droite') ? dec : 0;
     const plein = new Uint8Array(Wn * Hn);
     for (let p = 0; p < Wn * Hn; p++) plein[p] = code(p, tf);
-    style.majoritaire(plein, Wn, Hn, cou);
+    if (FILTRE_MAJORITAIRE) style.majoritaire(plein, Wn, Hn, cou);
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
         const p = (((y + dy) % h) + M) * Wn + M + (miroir ? w - 1 - x : x), c = plein[p], q = (y * w + x) * 4;

@@ -16,15 +16,15 @@ objets taille nature.
 | ① | `01_cuiseur_style_tomate.md` — cuiseur + famille témoin feuilles + mesure → PORTE DE DÉCISION | **fait 2026-12-04** — porte : on continue (limite, cf. ci-dessous) |
 | ② | `02_vue_densite_orientations.md` — table densité, atlas par orientation, shaders ton → palette | **fait 2026-12-04** (golden intact, build vert) |
 | ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | **fait 2026-12-04** (golden intact, build vert ; cuisson 45 min murales) |
-| ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | à faire |
+| ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | **fait 2026-12-09** (golden intact, build vert ; cuisson 2 h 10 murales) |
 | ⑤ | `05_ombres_silhouette.md` — ombres portées en silhouette, soleil fixe | à faire |
 | ⑥ | `06_vue_cloture.md` — planche jeu vs maquette, F5, docs, dette, clôture passe_pixelart | à faire |
 
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier + la conception, puis le kickoff du premier tronçon « à faire ». Après chaque
-tronçon : journal ci-dessous, golden, commit. **①②③ faits** → prochain = ④ (`04_recuisson_decor_faune.md`),
-parallélisé par PRISE (recette de cuisson au journal ③). Lire les journaux ② et ③ (points pour ④ : lisière
-`_hauts` ×8, `struct_bois`, `ZoomMaille`, écorces de lisière ×8 purgées).
+tronçon : journal ci-dessous, golden, commit. **①②③④ faits** → prochain = ⑤ (`05_ombres_silhouette.md`).
+Lire le journal ④ (points pour ⑤⑥ : pavés à normale codée gardent le modelé du shader au soleil MOBILE ;
+arêtes vectorielles de la maison au pixel interne ; butineurs exagérés ×10).
 
 ## Journal des tronçons
 
@@ -115,6 +115,43 @@ parallélisé par PRISE (recette de cuisson au journal ③). Lire les journaux �
 - Planches : `planche/03_organes_avant_apres.png`, `03_plantes_x2_x8_x32.png`, `03_kit_r1.png` + constats
   `planche/README.md`. **À regarder en F5** : tapis de trèfle à ×2 plus pâle et moins contrasté (touffes du kit au
   soleil) ; capitules de tournesol clairs tramés (damier visible à ×8) ; ×32 du banc = sol seul (cadrage).
+
+### ④ Recuisson décor, faune, carpophores — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 avert.)
+- **Recuits au soleil, 4 vues, ×0,5→×4** (`cuire.js`) : 73 recettes — 13 carpo, 22 faune, 10 structures, 8 sol,
+  4 météo, 10 lisière (kit), 5 pièces de maison (cheminée, faîtage, fenêtre, lucarne, porte : RECUITES, pas
+  redessinées — D146 intact, stash non touché). 210 prises `xargs -P 14` + assemblage.
+- **Écart n°1 (prescription réfutée) : pavés SANS soleil cuit.** Murs/toit (`lib/mur.js`), tapis (`cuire_tapis.js`,
+  `lib/flanc.js`), `struct_bois`, voile/filet : une cellule sert plusieurs faces (droite = MIROIR de gauche,
+  normales permutées) et le sol se pave sous les 4 vues ; ton = saillie/hauteur (E6) → le relief des mottes lit
+  par construction (point 3 du kickoff sans objet). Murs recuits SANS filtre majoritaire (`FILTRE_MAJORITAIRE =
+  false`, S2) ; tapis/bois/voile : ×8 purgés seulement (`cuire_tapis.js` non touché : stash D146 compatible).
+  ⚠️ Leur modelé vient du shader au soleil MOBILE (`MajSoleil`) → à fixer au sud au ⑤/⑥ (décision du ②).
+- **Écart n°2 (kickoff incomplet) : la vue de ces familles ne lisait que la vue 0.** `PiecesSol` (faune, carpo, sol,
+  météo, structures, pièces de maison) : `NomVue` + `ChangerDeVue` (jeux oubliés au quart de tour) ;
+  `DecorLayer.KitSplats` : `NomVue` + `SuivreVueKitDecor` (atlas réécrit en place à Build).
+- **Bogue corrigé** : `lib/planche.js serialiser` écrivait `"longueur_cm": undefined` (JSON invalide pour tout
+  manifeste à `poses` sans longueur : carpophores) — clés `undefined` omises.
+- **Taille nature (S7)** : facteur trouvé dans la VUE (`CarpophoreLayer.Gabarit`, lu par `carpo.js`) : chapeau
+  `2,5 + 4·d` → `1,25 + 2·d` px (amanite d = 0,5 : rayon sculpté 9,8 → 4,9 cm, diamètre ~10 cm) ; pied (cm)
+  inchangé, déjà nature → pied plus long que le chapeau (réaliste). Cadrage gardé en cm (`H_AVANT`). Densités
+  ×1/×2/×4 ; `CarpophoreLayer.Splats` : densité min 1 (seuil d'affichage ×2 inchangé). Psilocybe, collybie
+  restent ~2× nature (facteur `Taille` par espèce, non touché).
+- **Lisière** : `ZoomMaille` = densité (×2 lit la maille ×1, ×4 la ×2) → pixel 4 px écran dès ×2 ; détails fins
+  (DetailZoom) désormais dès le palier affiché ×4. Atlas `_hauts` supprimés (30 fichiers : densité ≤ ×4 → k < 2
+  partout, jamais construits). **Météo** : grain de la vitre = `PxVitreParTexel × Agrandissement(min(z, 8))`.
+- **Non traité (consigné)** : arêtes vectorielles de la maison/polygones au pixel INTERNE (2 px écran). Seule
+  vraie correction = SubViewport `StretchShrink` 4 dès ×2 (caméra ÷2) : touche tout site « 1 px interne » →
+  tronçon/décision à part (⑥ ou dette). Butineurs (abeille 13 cm, bourdon 15, papillon 14) exagérés ~×10 :
+  hors kickoff (S7 ne citait que les carpophores) → dette.
+- **Cuisson** : **2 h 10 min murales** [VM, n=1, charge `uptime` 0,75 avant → ~16 pendant] ; chemin critique
+  `lisiere_conifere` (~1 h 45) et `maison_lucarne`. Sous le seuil de repli (6 h) : aucun repli.
+- **Poids** [git HEAD → disque] : carpo 0,84 → 1,62 Mo, faune 1,80 → 2,88, maison 0,60 → 0,90, sol 0,97 → 1,40,
+  structures 0,25 → 0,29, météo 0,02 → 0,04, lisière 0,09 → 0,11, tapis 2,28 → 1,02 (×8 purgés) ; total
+  6,85 → 8,26 Mo. Plus aucune planche > ×4 dans `assets/splats/`.
+- Planches : `planche/04_decor_faune_x2_x8_x32.png` (banc `full`, `-c 1000,1500 -w 14`, r0 ; maison au ×2,
+  butineur + bois au sol ×8, mottes ×32) ; `04_amanite_avant|apres.png` (contrôle carpo, taille nature).
+  Constats `planche/README.md`. **F5** : maison/structures/faune en vues 1-3 (soleil tourne avec la vue) ;
+  lisière ×2/×4 (pixel 4 px, détails fins à ×4) ; pluie ×2-×8 (grain 4 px) ; carpophores petits, à pied long.
 
 ### PORTE DE DÉCISION ① (mesures 2026-12-04)
 - Charge avant mesure (`uptime`) : 0,36 (avant), 0,89 (famille).

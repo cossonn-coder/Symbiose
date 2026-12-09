@@ -35,7 +35,9 @@ namespace Symbiose
 		private const float PousseSec = 1.5f;     // bouton → mi → ouvert (moitié chacun)
 		private const float PutrideSec = 1.5f;    // putréfaction, avant le fondu de sortie
 		private const float Assombri = 0.4f;      // palette putride : couleur assombrie de 40 %
-		private const float MinZoomPieces = 2f;   // plus petit palier cuit au ④
+		private const float MinZoomPieces = 2f;   // palier AFFICHÉ dès lequel les pièces se montrent
+		// STYLISATION ④ : plus petite DENSITÉ cuite (palier affiché ×2 = densité 1, taille nature).
+		private const float DensiteMinPieces = 1f;
 		private const float PxParCmX1 = 0.39f;    // cap (px à ×1) → taille vue cm (classes ④)
 		private static readonly string[] StadesPousse = { "bouton", "mi", "ouvert" };
 
@@ -112,7 +114,7 @@ namespace Symbiose
 		/// <summary>Pose un carpophore en pièces (toutes ses couches, toute sa touffe).</summary>
 		private void PoserSplat(Entry e, Vector2 scr, float alpha, float now)
 		{
-			float palier = Mathf.Clamp(WorldView.ZoomDensite, MinZoomPieces, WorldView.DensiteMax);   // densité (D145 P1)
+			float palier = Mathf.Clamp(WorldView.ZoomDensite, DensiteMinPieces, WorldView.DensiteMax);   // densité (D145 P1)
 			string r = e.Espece != null ? Recette(e.Espece)[0] : null;
 			var jeu = r != null ? Jeu(e.Espece, palier) : null;
 			Gabarit(e.Densite, e.Phase, out float h, out float cap);

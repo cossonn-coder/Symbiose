@@ -177,8 +177,8 @@ namespace Symbiose
 		// (×4 d'abord quand on est au gros plan, décor éteint).
 		private bool ChoisirFond()
 		{
-			int cour = IndexPalier(WorldView.CurrentZoom);
-			if (cour < 0) cour = WorldView.CurrentZoom > MaxZoom ? PaliersDecor.Length - 1 : 0;
+			int cour = IndexPalier(ZoomMaille);   // STYLISATION ④ : maille de la densité affichée
+			if (cour < 0) cour = ZoomMaille > MaxZoom ? PaliersDecor.Length - 1 : 0;
 			for (int d = 0; d < PaliersDecor.Length; d++)
 				foreach (int i in new[] { cour - d, cour + d })
 				{

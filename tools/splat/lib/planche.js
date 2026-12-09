@@ -106,8 +106,10 @@ function ecrire(png, dossier, recette, meta, pieces) {
 // chaque `attache` sur 6 lignes : les 4 jeux d'orientation (①) pesaient 3× les planches PNG. Le
 // contenu relu (JSON.parse) est identique ; un diff git reste lisible pièce par pièce.
 // 📖 Comme un fichier .map d'éditeur de liens : une ligne par symbole, pas d'indentation décorative.
+// STYLISATION ④ : une clé à valeur `undefined` est OMISE, comme JSON.stringify (avant : écrite
+// « undefined », JSON invalide — `longueur_cm` des carpophores, recettes à `poses` sans longueur).
 function serialiser(m) {
-  const lignes = Object.entries(m).map(([k, v]) => ` ${JSON.stringify(k)}: ` + (Array.isArray(v) && v.length && v.every(e => e && typeof e === 'object' && !Array.isArray(e))
+  const lignes = Object.entries(m).filter(([, v]) => v !== undefined).map(([k, v]) => ` ${JSON.stringify(k)}: ` + (Array.isArray(v) && v.length && v.every(e => e && typeof e === 'object' && !Array.isArray(e))
     ? '[\n' + v.map(e => '  ' + JSON.stringify(e)).join(',\n') + '\n ]' : JSON.stringify(v)));
   return '{\n' + lignes.join(',\n') + '\n}\n';
 }

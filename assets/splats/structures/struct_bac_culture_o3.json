@@ -1,0 +1,31 @@
+{
+ "recette": "struct_bac_culture_o3",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"azimut":"sud","elevation_deg":45,"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 4,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 3,
+ "vue": ["Structure.bac_culture"],
+ "notes": {"dims_cm":{"demi_longueur":22,"paroi":28,"epaisseur":2.4,"coin_demi_cote":2.6,"coin_depasse":2}},
+ "poses": {"paroi_gauche":0,"paroi_droite":1,"coin":2},
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 3,
+ "planches": {"x0_5":"struct_bac_culture_o3_x0_5.png","x1":"struct_bac_culture_o3_x1.png","x2":"struct_bac_culture_o3_x2.png","x4":"struct_bac_culture_o3_x4.png"},
+ "pieces": [
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x0_5","rect":[0,0,9,10],"attache":[4,7]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x0_5","rect":[10,0,9,10],"attache":[4,7]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x0_5","rect":[20,0,3,7],"attache":[1,6]},
+  {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x1","rect":[0,0,19,20],"attache":[9,15]},
+  {"palier":1,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x1","rect":[20,0,19,20],"attache":[9,15]},
+  {"palier":1,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x1","rect":[40,0,5,14],"attache":[2,12]},
+  {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x2","rect":[0,0,37,40],"attache":[18,30]},
+  {"palier":2,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x2","rect":[38,0,37,40],"attache":[18,30]},
+  {"palier":2,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x2","rect":[76,0,9,28],"attache":[4,25]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"planche":"x4","rect":[0,0,73,81],"attache":[36,62]},
+  {"palier":4,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"planche":"x4","rect":[74,0,73,81],"attache":[36,62]},
+  {"palier":4,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"planche":"x4","rect":[148,0,17,56],"attache":[8,51]}
+ ]
+}

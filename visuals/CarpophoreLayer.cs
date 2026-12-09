@@ -262,12 +262,15 @@ namespace Symbiose
 
 		// ⑥ : gabarit partagé avec les pièces (classe de taille). Ces deux formules sont
 		// LUES par tools/splat/recettes/carpo.js (regex) : ne pas en changer l'écriture.
+		// STYLISATION ④ (S7, taille NATURE) : le chapeau était ~2× trop grand (amanite tue-mouches à
+		// densité 0,5 : 19,6 cm de diamètre sculpté pour ~10 cm en vrai) → coefficients du rayon
+		// divisés par 2 (avant : 2,5 + 4·d). Le pied (cm) était déjà à l'échelle : inchangé.
 		private static void Gabarit(float densite, uint phase, out float h, out float cap)
 		{
 			float d = Mathf.Clamp(densite, 0f, 1f);
 			float varia = 0.8f + 0.4f * ((phase & 0xff) / 255f);
 			h = (5f + 7f * d) * varia * WorldView.PxPerCmZ;   // hauteur pied
-			cap = (2.5f + 4f * d) * varia;                    // rayon chapeau px
+			cap = (1.25f + 2f * d) * varia;                    // rayon chapeau px
 		}
 	}
 }

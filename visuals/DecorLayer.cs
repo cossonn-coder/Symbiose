@@ -91,7 +91,13 @@ namespace Symbiose
 		// rien » au F5). Sa géométrie est en px canvas, elle grossit donc d'elle-même : ses
 		// pixels internes deviennent juste plus gros, sans une maille de plus.
 		private const float MaxZoom = 4f;
-		private static float ZoomMaille => Mathf.Min(WorldView.CurrentZoom, MaxZoom);
+		// STYLISATION ④ (S6, pixel de dessin 4 px écran dès ×2) : la maille suit la DENSITÉ du palier
+		// affiché, plus le palier lui-même (avant : Min(CurrentZoom, 4)). Le kit pose ses pièces à
+		// 1 texel = 1/ZoomConstr px canvas ; la caméra agrandit ×zoom/densité → 2 px internes = 4 px
+		// écran de ×2 à ×8, 8 / 16 px à ×16 / ×32 (comme les plantes). ×2 lit la maille ×1, ×4 la ×2,
+		// ×8-×32 la ×4. Effet de bord ASSUMÉ : les détails fins (DetailZoom, seuil sur ZoomConstr)
+		// n'apparaissent plus qu'à partir du palier affiché ×4 (densité 2).
+		private static float ZoomMaille => Mathf.Min(WorldView.ZoomDensite, MaxZoom);
 		// LOD DÉTAIL à 2 niveaux (T4) : la MASSE (assises, houppiers, surface d'eau,
 		// face de falaise) se dessine sur toute la plage visible ; les DÉTAILS FINS
 		// (reflets de courant, fleurs de prairie, chevrons du bouleau, éboulis) — 1-2
@@ -176,6 +182,7 @@ namespace Symbiose
 		public void Build(int seed)
 		{
 			_seed = seed;
+			SuivreVueKitDecor();   // STYLISATION ④ : kit de lisière de l'orientation de vue (DecorLayer.KitSplats.cs)
 			// Trois sources, dans cet ordre de priorité :
 			//  1. le banc F10 (force les 4 motifs côte à côte pour valider la
 			//     lisibilité — SANS toucher la distribution normale, philo #7) ;

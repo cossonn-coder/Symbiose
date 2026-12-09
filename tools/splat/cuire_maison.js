@@ -31,7 +31,7 @@ const rangement = require('./lib/rangement');
 const { PALETTE, rampeCouche, GRAINE, AMBIANT, CIEL } = require('./cuire');
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const PALIERS = [0.5, 1, 2, 4, 8];             // D145 ② : plafond de densité ×8 (lib/iso.js)
+const PALIERS = [0.5, 1, 2, 4, 8];             // plafonnés par lib/iso.js (×4 depuis STYLISATION ①) → ×0,5-×4
 const P_CM = 100, PAS_PX = 2.5, PAS_MAX_CM = 0.8, BANDE_TEST_CM = 1.5;
 const GRAINE_COMMUNE = 6100, graineVariante = v => 6200 + 37 * v;
 const nomZ = z => 'x' + String(z).replace('.', '_');

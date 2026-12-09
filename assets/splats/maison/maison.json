@@ -248,62 +248,6 @@
       10460,
       687
      ]
-    },
-    "x8": {
-     "pas_cm": 0.8,
-     "planche": "maison_mur_chainage_x8.png",
-     "taille_px": [
-      188,
-      1248
-     ],
-     "cellule_w": 188,
-     "variantes": 1,
-     "cellules": [
-      {
-       "cadre": "mur",
-       "face": "gauche_coin_g",
-       "y": 0,
-       "h": 312,
-       "periodes": 1
-      },
-      {
-       "cadre": "mur",
-       "face": "gauche_coin_d",
-       "y": 312,
-       "h": 312,
-       "periodes": 1
-      },
-      {
-       "cadre": "mur",
-       "face": "droite_coin_g",
-       "y": 624,
-       "h": 312,
-       "periodes": 1
-      },
-      {
-       "cadre": "mur",
-       "face": "droite_coin_d",
-       "y": 936,
-       "h": 312,
-       "periodes": 1
-      }
-     ],
-     "couture_texels": 0,
-     "couture_sur": 9024,
-     "ecart_variantes": 0,
-     "ecart_sur": 0,
-     "vides": 14186,
-     "hist_tons": [
-      5139,
-      1141,
-      14401,
-      23789,
-      0
-     ],
-     "couches_texels": [
-      41352,
-      3118
-     ]
     }
    }
   },
@@ -488,47 +432,6 @@
      ],
      "couches_texels": [
       24336
-     ]
-    },
-    "x8": {
-     "pas_cm": 0.4,
-     "planche": "maison_mur_essentage_x8.png",
-     "taille_px": [
-      312,
-      624
-     ],
-     "cellule_w": 312,
-     "variantes": 1,
-     "cellules": [
-      {
-       "cadre": "mur",
-       "face": "gauche",
-       "y": 0,
-       "h": 312,
-       "periodes": 1
-      },
-      {
-       "cadre": "mur",
-       "face": "droite",
-       "y": 312,
-       "h": 312,
-       "periodes": 1
-      }
-     ],
-     "couture_texels": 0,
-     "couture_sur": 54756,
-     "ecart_variantes": 0,
-     "ecart_sur": 0,
-     "vides": 0,
-     "hist_tons": [
-      810,
-      15143,
-      37130,
-      44261,
-      0
-     ],
-     "couches_texels": [
-      97344
      ]
     }
    }
@@ -724,49 +627,6 @@
       54890,
       16614,
       25840
-     ]
-    },
-    "x8": {
-     "pas_cm": 0.8,
-     "planche": "maison_mur_moellons_x8.png",
-     "taille_px": [
-      624,
-      624
-     ],
-     "cellule_w": 312,
-     "variantes": 2,
-     "cellules": [
-      {
-       "cadre": "mur",
-       "face": "gauche",
-       "y": 0,
-       "h": 312,
-       "periodes": 1
-      },
-      {
-       "cadre": "mur",
-       "face": "droite",
-       "y": 312,
-       "h": 312,
-       "periodes": 1
-      }
-     ],
-     "couture_texels": 0,
-     "couture_sur": 109512,
-     "ecart_variantes": 0,
-     "ecart_sur": 6140,
-     "vides": 0,
-     "hist_tons": [
-      12536,
-      4251,
-      115888,
-      62013,
-      0
-     ],
-     "couches_texels": [
-      109509,
-      31716,
-      53463
      ]
     }
    }
@@ -1011,61 +871,6 @@
      ],
      "couches_texels": [
       48672
-     ]
-    },
-    "x8": {
-     "pas_cm": 0.4,
-     "planche": "maison_toit_ardoise_x8.png",
-     "taille_px": [
-      312,
-      1248
-     ],
-     "cellule_w": 312,
-     "variantes": 1,
-     "cellules": [
-      {
-       "cadre": "pan_avant",
-       "face": "gauche",
-       "y": 0,
-       "h": 488,
-       "periodes": 1
-      },
-      {
-       "cadre": "pan_avant",
-       "face": "droite",
-       "y": 488,
-       "h": 488,
-       "periodes": 1
-      },
-      {
-       "cadre": "pan_arriere",
-       "face": "gauche",
-       "y": 976,
-       "h": 136,
-       "periodes": 1
-      },
-      {
-       "cadre": "pan_arriere",
-       "face": "droite",
-       "y": 1112,
-       "h": 136,
-       "periodes": 1
-      }
-     ],
-     "couture_texels": 0,
-     "couture_sur": 84872,
-     "ecart_variantes": 0,
-     "ecart_sur": 0,
-     "vides": 0,
-     "hist_tons": [
-      24343,
-      76329,
-      68441,
-      25575,
-      0
-     ],
-     "couches_texels": [
-      194688
      ]
     }
    }

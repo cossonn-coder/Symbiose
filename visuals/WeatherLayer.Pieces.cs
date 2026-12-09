@@ -65,7 +65,11 @@ namespace Symbiose
 			float p = Mathf.Clamp(WorldView.ZoomDensite, plancher, PalierPlafond);
 			_jeu = PiecesSol.JeuDe(nom, recettes, p);
 			if (_jeu == null || !_jeu.A(recettes[0])) { _jeu = null; return false; }
-			_texels = 1f / WorldView.PxVitreParTexel;
+			// STYLISATION ④ (S6) : grain de la vitre = celui du monde au palier de la pièce — 2 px écran
+			// à ×0,5 / ×1, 4 px de ×2 à ×8 (agrandissement Nearest du palier, plafonné à ×8 comme la
+			// taille E2 : à ×16-×32 la goutte garde son grain et sa taille ×8). Avant : 2 px à tout palier.
+			_texels = 1f / (WorldView.PxVitreParTexel
+				* WorldView.Agrandissement(Mathf.Min(WorldView.CurrentZoom, PalierPlafond)));
 			_palEau = PaletteIndexee.Palette(new Color(RainColor.R, RainColor.G, RainColor.B));
 			_palNeige = PaletteIndexee.PaletteNommee("lisiere_neige");
 			_palGlace = PaletteIndexee.Palette(new Color(HailColor.R, HailColor.G, HailColor.B));

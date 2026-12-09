@@ -61,6 +61,8 @@ namespace Symbiose
 			public (int Echelle, float Cm)[] Classes = { (100, 0f) };
 			public string[] Couches = { "" };
 			public bool Presente;
+			// STYLISATION ④ : nom de base des fichiers du jeu lu (`recette` ou `recette_o<o>`, SplatRangement.NomVue).
+			public string Fichier;
 			// FAUNE ⑤ : poses nommées (nom → variante) et teintes par couche ([couleur, ton]) du manifeste.
 			public Dictionary<string, int> Poses = new();
 			public Dictionary<string, (int Couleur, int Ton)> Teintes = new();
@@ -71,6 +73,7 @@ namespace Symbiose
 		private static readonly Dictionary<string, Manifeste> _manifestes = new();
 		private static readonly Dictionary<string, Jeu> _jeux = new();
 		private static readonly HashSet<string> _rates = new();
+		private static int _orientationChargee;   // vue D35 des manifestes/atlas en mémoire (STYLISATION ④)
 		private static ShaderMaterial _mat;
 		private static Vector2 _soleil = new(float.NaN, 0f);
 
@@ -124,6 +127,7 @@ namespace Symbiose
 			// STYLISATION ② : `z` est une DENSITÉ (ZoomDensite, déjà convertie par l'appelant) ;
 			// on la BORNE seulement (Densite n'est plus idempotente : Densite(4) = 2).
 			z = Mathf.Min(z, WorldView.DensiteMax);
+			ChangerDeVue();
 			if (_jeux.TryGetValue(nom, out var j) && j.Palier == z) return j;
 			if (_rates.Contains(nom + "@" + z)) return null;
 			if (j != null) { Octets -= j.Octets; PrecuissonFamilles.Pieces(nom, -j.Octets); j.Tex.Dispose(); _jeux.Remove(nom); }
@@ -223,10 +227,10 @@ namespace Symbiose
 				var gardees = m.Entrees.FindAll(e => e.P2 == p2 && (seule < 0 || e.C.Classe == seule)
 					&& (!uneVariante || e.C.Variante == 0));
 				jeu.Recettes[r] = new Manifeste { Lacets = m.Lacets, Variantes = uneVariante ? 1 : m.Variantes, Classes = m.Classes,
-					Couches = m.Couches, Presente = gardees.Count > 0, Poses = m.Poses, Teintes = m.Teintes };
+					Couches = m.Couches, Presente = gardees.Count > 0, Poses = m.Poses, Teintes = m.Teintes, Fichier = m.Fichier };
 				foreach (var e in gardees)
 				{
-					string fichier = SplatRangement.Chemin($"{r}_{e.Planche}.png");
+					string fichier = SplatRangement.Chemin($"{m.Fichier}_{e.Planche}.png");
 					if (!images.TryGetValue(fichier, out var img))
 					{
 						var lue = SplatPlanches.LireImage(fichier);
@@ -269,11 +273,29 @@ namespace Symbiose
 			return jeu;
 		}
 
-		// Manifeste lu une fois (pièces d'inclinaison 0, saines), null si absent.
+		// STYLISATION ④ (soleil cuit, 4 orientations de vue D35) : un seul jeu d'orientation en mémoire,
+		// comme SplatPlanches.ChangerDeVue. La vue a tourné → manifestes, atlas et échecs oubliés ; les
+		// couches redemandent leur jeu au redessin qui suit la rotation (RebuildWorld, signature d'orientation).
+		private static void ChangerDeVue()
+		{
+			int o = WorldView.OrientationVue;
+			if (o == _orientationChargee) return;
+			_orientationChargee = o;
+			foreach (var (nom, j) in _jeux) { PrecuissonFamilles.Pieces(nom, -j.Octets); j.Tex.Dispose(); }
+			_jeux.Clear();
+			_manifestes.Clear();
+			_rates.Clear();
+			Octets = 0;
+		}
+
+		// Manifeste lu une fois (pièces d'inclinaison 0, saines), null si absent. STYLISATION ④ : celui du
+		// jeu de l'orientation de vue courante (`recette_o<o>` s'il est cuit, SplatRangement.NomVue).
 		private static Manifeste ManifesteDe(string recette)
 		{
+			ChangerDeVue();
 			if (_manifestes.TryGetValue(recette, out var m)) return m;
-			string chemin = SplatRangement.Chemin(recette + ".json");
+			string fichier = SplatRangement.NomVue(recette);
+			string chemin = SplatRangement.Chemin(fichier + ".json");
 			if (!FileAccess.FileExists(chemin))
 			{
 				GD.PushWarning($"[PiecesSol] manifeste absent : {chemin} (ancien dessin).");
@@ -281,7 +303,7 @@ namespace Symbiose
 				return null;
 			}
 			var d = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
-			m = new Manifeste { Lacets = d["lacets"].AsInt32(), Variantes = d["variantes"].AsInt32() };
+			m = new Manifeste { Lacets = d["lacets"].AsInt32(), Variantes = d["variantes"].AsInt32(), Fichier = fichier };
 			if (d.TryGetValue("couches", out var cs)) m.Couches = cs.AsStringArray();
 			if (d.TryGetValue("poses", out var ps))
 				foreach (var kv in ps.AsGodotDictionary()) m.Poses[kv.Key.AsString()] = kv.Value.AsInt32();

@@ -48,7 +48,13 @@ const STADES = ['bouton', 'mi', 'ouvert', 'putride'];
 const CHAMPS = ['Chapeau', 'Ombre', 'Pied', 'Detail'];
 const D_REF = 0.5;
 const K_CLASSES = [0.71, 1, 1.41];
-const PALIERS = [2, 4, 8, 16, 32];   // chapeau ≥ 3 px dès ×2 (plus petit : 7,7 px de large) ; ⑥ tranche ×2
+// STYLISATION ④ : densités cuites ×1, ×2, ×4 (plafond ×4, lib/iso.js). Taille nature (S7) : le chapeau
+// fait moitié moins qu'avant → la densité ×1 (palier affiché ×2) remplace l'ancienne ×2 comme plus petite
+// (chapeau ≈ 2,3..7,3 px de large à ×1 selon l'espèce).
+const PALIERS = [1, 2, 4];
+// Hauteur du pied du gabarit d'AVANT la taille nature, en rayons de chapeau (≈ 1,04, la DA « grosse tête ») :
+// le pied n'a pas changé de taille en cm, seul le chapeau a fondu → le cadrage (rayonCm) garde ses cm d'avant.
+const H_AVANT = 1.04;
 
 // Gabarit de DrawChampignon : `(a + b * d) * varia * WorldView.PxPerCmZ` (pied, cm) et
 // `(c + e * d) * varia;` (chapeau, px à ×1). Échoue bruyamment si la formule change.
@@ -198,6 +204,7 @@ module.exports = (espece, spec) => {
   const st = style(espece), g = gabarit();
   const R = (g.capPx * st.taille) / (PX_PAR_CM_X * Math.SQRT2);   // rayon sculpté (cm), classe k = 1
   const H = (g.piedCm * st.taille) / R;
+  const Rcadre = Math.max(R, (g.piedCm * st.taille) / H_AVANT);   // STYLISATION ④ : cadrage en cm d'avant
   for (const c of spec.couches) {
     const t = spec.teintes[c];
     if (!t || !CHAMPS[t[0]]) throw new Error(`carpo ${espece} : teinte de « ${c} » hors CarpophoreStyles`);
@@ -207,8 +214,8 @@ module.exports = (espece, spec) => {
   CLASSES['carpo_' + espece] = { nominalCm: +R.toFixed(3), rond: true, k: K_CLASSES };
   return recette({
     nom: 'carpo_' + espece,
-    contour: true,   // PASSE PIXEL-ART ③ : liseré P5 (lib/style.js)
-    rayonCm: spec.rayon * R,
+    contour: true,   // PASSE PIXEL-ART ③ : liseré P5 (lib/style.js) — ignoré au soleil cuit (STYLISATION, S2)
+    rayonCm: spec.rayon * Rcadre,
     variantes: STADES.length, lacets: spec.lacets || 1, inclinaisons: [0], paliers: PALIERS,
     couches: spec.couches,
     poses: Object.fromEntries(STADES.map((s, i) => [s, i])),

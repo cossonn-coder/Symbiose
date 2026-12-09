@@ -42,3 +42,11 @@ Constats (lecture de l'image, une phrase par bloc) :
   que le sol (aucune plante : planche non concluante à ce palier, idem au ②).
 - `03_kit_r1.png` : planche du kit (`capture_vm.sh -b full -k -r 1`) en orientation 1 → kit splat chargé (jeu `_o1`),
   2-3 tons par touffe, aucun avertissement de pièce manquante.
+
+## ④ Décor, faune, carpophores (2026-12-09)
+- `04_decor_faune_x2_x8_x32.png` (banc `full`, `-c 1000,1500 -w 14`, vue 0) : ×2 = murs de moellons recuits sans
+  filtre majoritaire, encadrements de fenêtres encore vectoriels au pixel interne (D146 / point consigné) ; ×8 =
+  bois au sol et mottes au soleil sud, bourdon visiblement trop grand (exagéré ~×10, dette) ; ×32 = tapis agrandi
+  (pixel 16 px), relief des mottes lisible (ton = hauteur, non cuit au soleil).
+- `04_amanite_avant|apres.png` : contrôle `controle_carpo.js` (stades × densités). Après : soleil cuit (dessus
+  clair), chapeau ~10 cm (moitié), pied inchangé donc plus long — « rouge à points blancs » lisible dès ×2.
