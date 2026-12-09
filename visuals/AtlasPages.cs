@@ -252,6 +252,25 @@ namespace Symbiose
 		public static long CreeesTotal, CreationUsTotal, ReutiliseesTotal, DetruitesTotal, Rendus;
 		public static long DedieesCreeesTotal, DedieesDetruitesTotal;
 
+		/// <summary>État des pages pour le rapport C (RETOURS F5 SPLATS ①, D146 t) : octets des pages
+		/// PARTAGÉES allouées vs occupés (aire des rectangles × 4 o), pages dédiées, réserve.
+		/// Lecture seule. Contrôle : alloué + dédiées + réserve = TotalBytes.</summary>
+		public static (long Alloue, long Occupe, int Partagees, int Dediees, long DedieesOctets,
+			int Reserve, long ReserveOctets) Etat()
+		{
+			long alloue = 0, occupe = 0, dedOct = 0, resOct = 0;
+			int partagees = 0, dediees = 0;
+			foreach (var p in _pages)
+			{
+				if (p.Dediee) { dediees++; dedOct += p.Bytes; continue; }
+				partagees++;
+				alloue += p.Bytes;
+				occupe += 4L * p.Occupe;
+			}
+			foreach (var r in _reserve) resOct += r.Bytes;
+			return (alloue, occupe, partagees, dediees, dedOct, _reserve.Count, resOct);
+		}
+
 		private static AtlasPage NouvellePage(Vector2I taille, float zoom, bool dediee)
 		{
 			ulong t0 = Time.GetTicksUsec();

@@ -46,24 +46,39 @@ namespace Symbiose
 			return Autres;   // météo (meteo_pluie/neige/grele) et tout nom futur non classé
 		}
 
+		/// <summary>Un relevé des familles (octets) et le total du budget au même instant.</summary>
+		internal readonly record struct Releve(long Plantes, long Maison, long Sol, long Lisiere,
+			long Faune, long Autres, long Total)
+		{
+			public long Somme => Plantes + Maison + Sol + Lisiere + Faune + Autres;
+		}
+
+		/// <summary>Lecture des familles maintenant (RETOURS F5 SPLATS ① : le rapport par palier
+		/// garde un relevé par palier visité). Ne mesure rien de plus qu'Ecrire.</summary>
+		internal static Releve Lire() => new(
+			AtlasPages.TotalBytes + SplatPlanches.OctetsCharges,
+			MaisonSplats.Octets + _pieces[Maison],
+			TapisMateriaux.Octets + _pieces[Sol],
+			DecorLayer.OctetsHauts,
+			_pieces[Faune], _pieces[Autres], BudgetCuisson.Courant);
+
+		/// <summary>Une ligne de familles (Mo) + contrôle somme = total.</summary>
+		internal static string Ligne(Releve r) =>
+			$"plantes {Mo(r.Plantes)} · maison/structures {Mo(r.Maison)} · sol {Mo(r.Sol)} · lisière {Mo(r.Lisiere)} "
+			+ $"· faune/champignons {Mo(r.Faune)} · autres {Mo(r.Autres)} "
+			+ (r.Somme == r.Total ? "(somme des familles = total)" : $"(ÉCART familles − total {r.Somme - r.Total} octets)");
+
 		/// <summary>Bloc « précuisson par famille » du rapport C, avec une ligne de contrôle :
 		/// la somme des familles doit égaler BudgetCuisson.Courant (sinon l'écart s'affiche).</summary>
 		internal static void Ecrire(StringBuilder sb)
 		{
-			long plantes = AtlasPages.TotalBytes + SplatPlanches.OctetsCharges;
-			long maison = MaisonSplats.Octets + _pieces[Maison];
-			long sol = TapisMateriaux.Octets + _pieces[Sol];
-			long lisiere = DecorLayer.OctetsHauts;
-			long somme = plantes + maison + sol + lisiere + _pieces[Faune] + _pieces[Autres];
-			long total = BudgetCuisson.Courant;
-			sb.AppendLine("--- précuisson par famille ---");
-			sb.AppendLine($"  plantes {Mo(plantes)} (pages {Mo(AtlasPages.TotalBytes)}, planches {Mo(SplatPlanches.OctetsCharges)}) "
-				+ $"· maison/structures {Mo(maison)} · sol {Mo(sol)} · lisière {Mo(lisiere)} "
-				+ $"· faune/champignons {Mo(_pieces[Faune])} · autres {Mo(_pieces[Autres])} "
-				+ $"(total {total / 1048576.0:F0}/{BudgetCuisson.BudgetOctets / 1048576} Mo"
-				+ (somme == total ? ", somme des familles = total)" : $", ÉCART familles − total {somme - total} octets)"));
+			var r = Lire();
+			sb.AppendLine("--- précuisson par famille (état courant) ---");
+			sb.AppendLine($"  {Ligne(r)} · total {r.Total / 1048576.0:F0}/{BudgetCuisson.BudgetOctets / 1048576} Mo");
+			sb.AppendLine($"  plantes : pages {Mo(AtlasPages.TotalBytes)}, planches {Mo(SplatPlanches.OctetsCharges)} "
+				+ $"· {PrecuissonPlantes.Ligne(PrecuissonPlantes.Lire())}");
 		}
 
-		private static string Mo(long octets) => $"{octets / 1048576.0:F1} Mo";
+		internal static string Mo(long octets) => $"{octets / 1048576.0:F1} Mo";
 	}
 }

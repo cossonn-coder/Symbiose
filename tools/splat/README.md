@@ -92,6 +92,9 @@ pas dans la copie.
 - **STYLISATION ① : plafond ramené à ×4** (`DENSITE_MAX = 4`, `PALIERS` = ×0,5 → ×4) ; trous D5
   et sur-couches de détail cuits à ×4. Seules les feuilles sont recuites ainsi au ① ; les autres
   familles gardent leurs planches ×8 jusqu'aux ③④. Le texte ci-dessous (×8) est historique.
+- **RETOURS F5 SPLATS ① : `SYMBIOSE_DENSITE_MAX=8`** (variable d'environnement) relève le plafond
+  pour MESURER une cuisson ×8 — toujours avec `--sortie`/`--cache` HORS `assets/` (porte « densité 8 »,
+  `sprints/rendu/splatting/sprint_retours_f5_splats/00_etat.md`). Sans la variable : ×4, inchangé.
 
 - **Rien n'est cuit au-delà de ×8** : `lib/iso.js` (`DENSITE_MAX`, `PALIERS` = ×0,5 → ×8,
   `plafonner`) est la règle unique de `cuire.js`, `cuire_tapis.js`, `cuire_maison.js`,

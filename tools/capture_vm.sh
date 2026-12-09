@@ -71,6 +71,9 @@
 #         fiche et ses portraits (avec -P : niveau 3) — PRÉCUISSON SPLATS ⑦ (-n ≥ 40 à 10 i/s)
 #     -e  SEC : imprime le rapport C (touche C) dans godot.log après SEC s de jeu, entre
 #         `[RapportC]` et `[/RapportC]` — RAPPORT PERF ② (rendu par palier, familles)
+#     -y  SEC:Z1,Z2,… : parcours de paliers au même centre (ex. 20:4,8,16,32,1), SEC s chacun, puis
+#         rapport C dans godot.log (`[RapportC]`) et sortie ; SANS Movie Maker (temps réel, durées
+#         murales) — RETOURS F5 SPLATS ① (précuisson par palier × famille, latence d'arrivée)
 #     -V  FAMILLE : planche ancien ↔ splats ×1→×32, même cadrage (-b/-c), splats allumés puis
 #         éteints, composés dans Godot en DOSSIER/FAMILLE_xN.png (6 PNG) — RAPPORT PERF ③.
 #         Sans Movie Maker (temps réel, attente de la file de cuisson) ; le jeu quitte seul.
@@ -146,7 +149,8 @@ while [ $# -gt 0 ]; do
     -t) TECH=1; shift ;;
     -e) RAPPORT="$2"; shift 2 ;;
     -V) COMPARAISON="$2"; shift 2 ;;
-    -h|--help) sed -n '2,75p' "$0"; exit 0 ;;
+    -y) PARCOURS="$2"; shift 2 ;;
+    -h|--help) sed -n '2,78p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -204,6 +208,10 @@ ARGS=(--capture-banc="$BANC")
 [ -n "${RAPPORT:-}" ] && ARGS+=(--capture-rapport="$RAPPORT")
 # Planche ancien ↔ splats (RAPPORT PERF ③) : pas de Movie Maker, Godot écrit ses PNG et quitte.
 FILM=(--write-movie "$SORTIE/frame.png" --fixed-fps "$FPS" --quit-after "$FRAMES")
+if [ -n "${PARCOURS:-}" ]; then
+  ARGS+=(--capture-paliers="$PARCOURS")
+  FILM=()
+fi
 if [ -n "${COMPARAISON:-}" ]; then
   ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
   FILM=()
@@ -227,6 +235,9 @@ if [ -n "${COMPARAISON:-}" ]; then
   N=$(ls "$SORTIE/${COMPARAISON}"_x*.png 2>/dev/null | wc -l)
   echo "$N planche(s) dans $SORTIE (journal : $SORTIE/godot.log)"
   [ "$N" -eq 6 ]; exit
+fi
+if [ -n "${PARCOURS:-}" ]; then
+  grep -q '\[/RapportC\]' "$SORTIE/godot.log" && echo "rapport C dans $SORTIE/godot.log"; exit
 fi
 N=$(ls "$SORTIE"/frame*.png 2>/dev/null | wc -l)
 echo "$N image(s) dans $SORTIE (journal : $SORTIE/godot.log)"

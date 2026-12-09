@@ -98,6 +98,9 @@ namespace Symbiose
 		/// DÉDIÉE seulement (un rectangle de page partagée ne rend rien), RELIQUATS ①.</summary>
 		public long OctetsDedies => _shown != null && _shown.Slot.Page.Dediee ? _shown.Slot.Page.Bytes : 0;
 
+		/// <summary>Pixels du rectangle de l'image affichée (toutes poses), 0 sans image — rapport C.</summary>
+		public long PixelsAffiches => _shown == null ? 0 : (long)_shown.Slot.Rect.Size.X * _shown.Slot.Rect.Size.Y;
+
 		/// <summary>Lance la cuisson au zoom `zoom` (rendue en fin de frame).
 		/// false = rien à cuire ou trop grand → la plante reste en direct.</summary>
 		public bool Begin(float zoom)

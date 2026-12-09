@@ -91,6 +91,11 @@ namespace Symbiose
 
 		/// <summary>Mémoire vidéo des planches de codes chargées (octets RGBA8).</summary>
 		internal static long OctetsCharges { get; private set; }
+		/// <summary>Planches en mémoire maintenant (rapport C par palier, RETOURS F5 SPLATS ①).</summary>
+		internal static int NbEnMemoire
+		{
+			get { int n = 0; foreach (var pl in _planches.Values) if (pl != null) n++; return n; }
+		}
 		/// <summary>Planches chargées depuis le lancement / temps cumulé de chargement.</summary>
 		internal static int PlanchesChargees { get; private set; }
 		internal static double MsChargement { get; private set; }

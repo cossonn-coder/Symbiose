@@ -30,11 +30,41 @@ namespace Symbiose
 		// Xvfb). Sert à contrôler sur la VM les paliers listés et la somme des familles.
 		private static readonly float CaptureRapport = ParseFloat(ArgCapture("rapport"));
 
+		// --capture-paliers=SEC:Z1,Z2,… (RETOURS F5 SPLATS ①) : PARCOURS de paliers au même
+		// centre (ex. 20:4,8,16,32,1), SEC secondes chacun, puis rapport C au journal et sortie.
+		// Sert à relever la précuisson par palier × famille et la latence d'arrivée (D146 s, t).
+		// À lancer SANS Movie Maker (temps réel) : les durées mesurées sont murales.
+		private static readonly string CaptureParcours = ArgCapture("paliers");
+
 		private void LancerCaptureRapport()
 		{
-			if (float.IsNaN(CaptureRapport)) return;
-			GetTree().CreateTimer(CaptureRapport).Timeout += () =>
+			if (!float.IsNaN(CaptureRapport))
+				GetTree().CreateTimer(CaptureRapport).Timeout += () =>
+					GD.Print("[RapportC]\n" + ConstruireRapportPerf(null) + "[/RapportC]");
+			if (CaptureParcours == null || _camera == null) return;
+			string[] parts = CaptureParcours.Split(':');
+			float sec = ParseFloat(parts[0]);
+			var suite = new System.Collections.Generic.List<int>();
+			foreach (string z in parts[1].Split(','))
+			{
+				int i = System.Array.IndexOf(ZoomSteps, ParseFloat(z));
+				if (i >= 0) suite.Add(i);
+			}
+			GD.Print($"[Parcours] {suite.Count} paliers, {sec} s chacun.");
+			EtapeParcours(suite, 0, sec);
+		}
+
+		private void EtapeParcours(System.Collections.Generic.List<int> suite, int k, float sec)
+		{
+			if (k >= suite.Count)
+			{
 				GD.Print("[RapportC]\n" + ConstruireRapportPerf(null) + "[/RapportC]");
+				GetTree().Quit();
+				return;
+			}
+			PoserCamera(suite[k], _camera.Position);
+			GD.Print($"[Parcours] ×{ZoomSteps[suite[k]]}");
+			GetTree().CreateTimer(sec).Timeout += () => EtapeParcours(suite, k + 1, sec);
 		}
 
 		// Le texte du rapport. `blocBanc` (banc d'étalonnage, touche E — PERF VUE ①)

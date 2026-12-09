@@ -36,7 +36,10 @@ const FOV = (38 * Math.PI) / 180;         // constante de vendor/ink/cli/render.
 // densité z pour z ≤ 1, z/2 de ×2 à ×8 (pixel de dessin = 4 px écran), puis agrandit la cuisson
 // ×4 à ×16/×32. Sur-couches de détail et trous D5 suivent (cuits à ×4). Les familles PAS encore
 // recuites au ③④ gardent leurs planches ×8 sur disque jusqu'à leur recuisson.
-const DENSITE_MAX = 4;
+// RETOURS F5 SPLATS ① (porte « densité 8 ») : plafond surchargeable par l'environnement
+// `SYMBIOSE_DENSITE_MAX=8` pour MESURER une cuisson ×8 dans un dossier hors `assets/` (--sortie,
+// --cache) ; sans la variable, rien ne change (×4). La bascule réelle est la décision du ⑤.
+const DENSITE_MAX = Number(process.env.SYMBIOSE_DENSITE_MAX) || 4;
 const PALIERS = [0.5, 1, 2, 4];
 const plafonner = ps => { const p = ps.filter(z => z <= DENSITE_MAX); return p.length ? p : [DENSITE_MAX]; };
 
