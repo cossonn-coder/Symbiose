@@ -50,3 +50,10 @@ Constats (lecture de l'image, une phrase par bloc) :
   (pixel 16 px), relief des mottes lisible (ton = hauteur, non cuit au soleil).
 - `04_amanite_avant|apres.png` : contrôle `controle_carpo.js` (stades × densités). Après : soleil cuit (dessus
   clair), chapeau ~10 cm (moitié), pied inchangé donc plus long — « rouge à points blancs » lisible dès ×2.
+
+## ⑤ Ombres en silhouette (2026-12-09)
+- `05_ombres_r0_x2|x4|x8.png` : banc `full`, `-c 1000,1500 -w 14 -v 0`, orientation 0 (images 119/119/199).
+  `05_ombres_r2_x4.png` : orientation 2 (maison au premier plan, cadrage du ②). `05_diff_ombres_r0_x4.png` :
+  O ON vs O coupé, image 119 ; magenta = pixel assombri par une ombre (2,4 % [n=1]).
+- Constat : ombres portées au nord (haut-droite) en vue 0, silhouettes des tournesols et du tronc ; très pâles à
+  l'œil (alpha 0,2), loin de la maquette `maquettes/tomate_x4.png` → intensité à trancher au ⑥ / F5.

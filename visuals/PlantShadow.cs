@@ -22,6 +22,18 @@
 // vie macro — hors du tri en Y des plantes, qui ne sont plus coupées en deux
 // lots par leurs ombres.
 //
+// STYLISATION ⑤ (S4, conception §3.3) : l'ombre d'une plante CUITE est sa
+// SILHOUETTE — son image (pose de repos) redessinée au sol par une transformation
+// affine : un pixel à la hauteur h au-dessus du collet (−v / PxPerCmZ) glisse de
+// h × 1/tan(élévation) le long de la direction d'ombre, projetée par la vue
+// (WorldToScreenOffset → suit D35) ; l'abscisse écran reste. Le shader
+// ombre_silhouette ne garde que la forme, en ton d'ombre. Soleil FIXE (sud, celui
+// de la cuisson, WorldView.Soleil.cs) → plus de pas de soleil : le lot se refait à
+// la cuisson/libération d'une image (PlantBaker), au tapis, à la marge, à O.
+// Approximation assumée : la hauteur se lit sur la LIGNE ÉCRAN du pixel (une image
+// cuite n'a plus de 3D), pas organe par organe. Une plante SANS image (naissance,
+// dessin direct) garde la capsule d'avant (code gardé) — jamais de trou.
+//
 // Recalcul (drapeau statique Sale, consommé une fois par image dans _Process) :
 // pas de soleil ≥ 2° (WorldView.Soleil.cs), touche O, plante qui change
 // d'emprise ou de tapis (PlantRenderer.Invalidate), entrée/sortie de la marge
@@ -54,12 +66,18 @@ namespace Symbiose
 		private readonly List<Color> _cols = new();
 		private readonly ArrayMesh _mesh = new();
 		private readonly Vector2[] _capsule = new Vector2[SommetsParCapsule];
+		private readonly List<PlantRenderer> _silhouettes = new();
+
+		// ⑤ : un matériau pour capsules ET silhouettes (forme → ton d'ombre).
+		private const string ShaderPath = "res://visuals/ombre_silhouette.gdshader";
+		private static ShaderMaterial _mat;
 
 		public PlantShadow(IEnumerable<PlantRenderer> plantes)
 		{
 			_plantes = plantes;
 			Name = "Ombres";
 			ZIndex = -2;          // relatif à Objects : sous toutes les plantes ET la maison (−1, D112 ②)
+			Material = _mat ??= new ShaderMaterial { Shader = GD.Load<Shader>(ShaderPath) };
 			MarquerSale();
 		}
 
@@ -84,13 +102,15 @@ namespace Symbiose
 		private void DessinerOmbres()
 		{
 			if (!WorldView.ShadowsOn || _plantes == null) return;
-			_pts.Clear(); _idx.Clear(); _cols.Clear();
+			_pts.Clear(); _idx.Clear(); _cols.Clear(); _silhouettes.Clear();
 			// Soleil bas → lumière faible → ombre plus pâle (et plus longue).
 			var col = ShadowColor;
 			col.A = ShadowColor.A * Mathf.Clamp(WorldView.SunStrength * 1.4f, 0.3f, 1f);
+			_mat.SetShaderParameter("teinte", col);
 			foreach (var p in _plantes)
 			{
 				if (!IsInstanceValid(p) || !p.Visible || p.EnTapis) continue;
+				if (p.HasBakedImage) { _silhouettes.Add(p); continue; }   // ⑤
 				Capsule(p.OmbreSpreadCm, p.OmbreHeightCm);
 				int b = _pts.Count;
 				foreach (var v in _capsule) { _pts.Add(p.Position + v); _cols.Add(col); }
@@ -99,6 +119,7 @@ namespace Symbiose
 					_idx.Add(b); _idx.Add(b + i); _idx.Add(b + i + 1);
 				}
 			}
+			DessinerSilhouettes();
 			if (_idx.Count == 0) return;
 			var arrays = new Godot.Collections.Array();
 			arrays.Resize((int)Mesh.ArrayType.Max);
@@ -108,6 +129,23 @@ namespace Symbiose
 			_mesh.ClearSurfaces();
 			_mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
 			DrawMesh(_mesh, null);
+		}
+
+		// ⑤ : chaque image cuite, cisaillée au sol. Axe X de l'image gardé ; axe Y
+		// (−1 px = +1/PxPerCmZ cm de hauteur) → décalage d'ombre monde projeté.
+		// Les images partagent des pages d'atlas (AtlasPages) : envois regroupés.
+		private void DessinerSilhouettes()
+		{
+			if (_silhouettes.Count == 0) return;
+			Vector2 d = WorldView.SunShadowDir * WorldView.SunInvTan;
+			Vector2 axeY = -WorldView.WorldToScreenOffset(d.X, d.Y) / WorldView.PxPerCmZ;
+			foreach (var p in _silhouettes)
+			{
+				if (!p.OmbreImage(out Texture2D tex, out Rect2 rect, out Rect2 src)) continue;
+				DrawSetTransformMatrix(new Transform2D(new Vector2(1f, 0f), axeY, p.Position));
+				DrawTextureRectRegion(tex, rect, src);
+			}
+			DrawSetTransformMatrix(Transform2D.Identity);
 		}
 
 		// Contour de la capsule (offsets écran autour du collet) dans _capsule.

@@ -72,9 +72,35 @@ namespace Symbiose
 		}
 		private float _angleSoleilLog = float.NaN;
 
+		// STYLISATION ⑤ (S3/S4) : le soleil de l'IMAGE est FIXE AU MONDE — plein sud,
+		// ElevationCuiteDeg au-dessus de l'horizon, LE MÊME que celui cuit dans les
+		// pièces (tools/splat/lib/soleil.js ELEVATION_DEG). Ombres au sol (plantes +
+		// maison) et modelé du shader (PaletteIndexee.MajSoleil, tracés à normale
+		// codée) le suivent ; seule l'orientation de vue (D35) le fait tourner à
+		// l'écran, via WorldToScreenOffset. Le moteur calcule toujours le VRAI soleil
+		// (fields/light.py, LightField) : c'est un choix d'image, pas de simulation.
+		// Le balayage mobile ci-dessous est GARDÉ (ombres mobiles = backlog, carte
+		// graphique) : seul le banc --capture-heure le rallume.
+		private const float ElevationCuiteDeg = 45f;
+		private bool _soleilCuitPose;
+
+		private void PoserSoleilCuit()
+		{
+			if (_soleilCuitPose) return;
+			_soleilCuitPose = true;
+			float e = Mathf.DegToRad(ElevationCuiteDeg);
+			SunShadowDir = new Vector2(0f, -1f);          // soleil au sud → ombre au nord
+			SunInvTan = Mathf.Cos(e) / Mathf.Sin(e);
+			SunStrength = Mathf.Sin(e);
+			if (!ShadowsOn) return;
+			UpdateHouseShadow();
+			PlantShadow.MarquerSale();
+		}
+
 		private void ApplySun()
 		{
 			if (_season == null) return;   // pas encore de snapshot
+			if (float.IsNaN(CaptureHeure)) { PoserSoleilCuit(); return; }
 			float spw = DebugSecondsPerWeek > 0f ? DebugSecondsPerWeek : SecondsPerWeek;
 
 			// Lever/coucher astronomiques : cos H_set = −tan φ · tan δ. C'est

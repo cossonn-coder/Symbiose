@@ -31,6 +31,17 @@ namespace Symbiose
 		private PlantBaker _baker;
 		internal PlantBaker Baker => _baker ??= new PlantBaker(this);
 		internal bool HasBakedImage => _baker != null && _baker.HasImage;
+
+		/// <summary>STYLISATION ⑤ : l'image cuite (pose de repos, 0 — le vent ne
+		/// déplace pas l'ombre fixe) pour l'ombre en silhouette. Faux sans image :
+		/// PlantShadow retombe alors sur la capsule.</summary>
+		internal bool OmbreImage(out Texture2D tex, out Rect2 rect, out Rect2 src)
+		{
+			tex = null; rect = src = default;
+			if (!HasBakedImage) return false;
+			_baker.Region(0, out tex, out rect, out src);
+			return true;
+		}
 		// Coût estimé d'une cuisson (budget de la file) = nombre de segments. Un port n'en a
 		// plus qu'un : il compte pour un buisson de squelette moyen, soit 4 ports par image.
 		// Le port adulte coûte 0,62 ms [`cout_cuisson.py`, banc adulte, ×4, n=7 à 17 coups, 1 passe].

@@ -278,6 +278,7 @@ namespace Symbiose
 			// Re-dessiner le lot d'ombres : OFF → _Draw vide l'efface ;
 			// ON → repartir d'un soleil « sale » force le recalcul immédiat.
 			_lastSunH = float.NaN;
+			_soleilCuitPose = false;   // soleil fixe (⑤) : re-projeter la maison aussi
 			PlantShadow.MarquerSale();
 			GD.Print($"[WorldView] O → ombres {(ShadowsOn ? "ON" : "OFF")}.");
 		}

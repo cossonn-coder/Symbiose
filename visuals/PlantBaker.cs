@@ -190,6 +190,7 @@ namespace Symbiose
 			_shown.Utiles = _nextUtiles;
 			_shown.Indexee = _nextIndexee;
 			_next = null;
+			PlantShadow.MarquerSale();   // ⑤ : la silhouette d'ombre lit cette image
 			// Rendu fait : les pixels restent dans la page, les pinceaux se taisent
 			// (sinon le prochain rendu de la page les rejouerait pour rien).
 			foreach (var b in _shown.Brushes) b.Visible = false;
@@ -200,7 +201,7 @@ namespace Symbiose
 		public void Release()
 		{
 			if (_next != null && _next != _shown) Free(_next);
-			if (_shown != null) Free(_shown);
+			if (_shown != null) { Free(_shown); PlantShadow.MarquerSale(); }   // ⑤ : retour capsule
 			_shown = _next = null;
 		}
 
@@ -210,13 +211,21 @@ namespace Symbiose
 		/// qui vient de forcir, recuisson en file) → la plus couchée PEINTE.</summary>
 		public void DrawImage(int pose = 0)
 		{
+			Region(pose, out Texture2D tex, out Rect2 rect, out Rect2 src);
+			_owner.DrawTextureRectRegion(tex, rect, src);
+		}
+
+		/// <summary>Où lire la pose `pose` : page, rectangle LOCAL (collet = origine),
+		/// région source. Lu aussi par l'ombre en silhouette (PlantShadow, ⑤).</summary>
+		public void Region(int pose, out Texture2D tex, out Rect2 rect, out Rect2 src)
+		{
 			Cell c = _shown;
 			pose = Mathf.Min(pose, c.Utiles - 1);
 			Rect2I cell = c.Cells[pose];
 			// Ancrage PROPRE à la pose : le collet tombe toujours au même endroit.
-			var rect = new Rect2(-(Vector2)c.Origins[pose] / c.Zoom, (Vector2)cell.Size / c.Zoom);
-			var src = new Rect2I(cell.Position + c.Slot.Rect.Position, cell.Size);
-			_owner.DrawTextureRectRegion(c.Slot.Page.Vp.GetTexture(), rect, (Rect2)src);
+			rect = new Rect2(-(Vector2)c.Origins[pose] / c.Zoom, (Vector2)cell.Size / c.Zoom);
+			src = new Rect2(cell.Position + c.Slot.Rect.Position, cell.Size);
+			tex = c.Slot.Page.Vp.GetTexture();
 		}
 
 		private Cell NewCell(Rect2I[] cells, Vector2I[] origins, Vector2I atlas, float zoom)

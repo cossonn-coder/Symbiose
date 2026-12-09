@@ -17,14 +17,14 @@ objets taille nature.
 | ② | `02_vue_densite_orientations.md` — table densité, atlas par orientation, shaders ton → palette | **fait 2026-12-04** (golden intact, build vert) |
 | ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | **fait 2026-12-04** (golden intact, build vert ; cuisson 45 min murales) |
 | ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | **fait 2026-12-09** (golden intact, build vert ; cuisson 2 h 10 murales) |
-| ⑤ | `05_ombres_silhouette.md` — ombres portées en silhouette, soleil fixe | à faire |
+| ⑤ | `05_ombres_silhouette.md` — ombres portées en silhouette, soleil fixe | **fait 2026-12-09** (golden intact, build vert) |
 | ⑥ | `06_vue_cloture.md` — planche jeu vs maquette, F5, docs, dette, clôture passe_pixelart | à faire |
 
 ## §REPRISE
 Lire `CLAUDE.md` + ce fichier + la conception, puis le kickoff du premier tronçon « à faire ». Après chaque
-tronçon : journal ci-dessous, golden, commit. **①②③④ faits** → prochain = ⑤ (`05_ombres_silhouette.md`).
-Lire le journal ④ (points pour ⑤⑥ : pavés à normale codée gardent le modelé du shader au soleil MOBILE ;
-arêtes vectorielles de la maison au pixel interne ; butineurs exagérés ×10).
+tronçon : journal ci-dessous, golden, commit. **①②③④⑤ faits** → prochain = ⑥ (`06_vue_cloture.md`).
+Points pour ⑥ (journaux ④⑤) : arêtes vectorielles de la maison au pixel interne ; butineurs exagérés ×10 ;
+ombres en silhouette peu lisibles (alpha 0,2 hérité) ; ombre lue sur la ligne écran (approximation).
 
 ## Journal des tronçons
 
@@ -152,6 +152,35 @@ arêtes vectorielles de la maison au pixel interne ; butineurs exagérés ×10).
   butineur + bois au sol ×8, mottes ×32) ; `04_amanite_avant|apres.png` (contrôle carpo, taille nature).
   Constats `planche/README.md`. **F5** : maison/structures/faune en vues 1-3 (soleil tourne avec la vue) ;
   lisière ×2/×4 (pixel 4 px, détails fins à ×4) ; pluie ×2-×8 (grain 4 px) ; carpophores petits, à pied long.
+
+### ⑤ Ombres en silhouette, soleil fixe — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 erreur)
+- **Soleil de l'IMAGE fixe** (`world/WorldView.Soleil.cs` `PoserSoleilCuit`) : sud, élévation 45° (= `soleil.js`
+  `ELEVATION_DEG`), posé une fois ; `SunShadowDir (0,−1)`, `SunInvTan 1`, `SunStrength sin 45°`. Lecteurs vérifiés
+  au `grep` : seuls `PlantShadow`, l'ombre de la maison et `PaletteIndexee.MajSoleil` → **l'ombre de la maison
+  ET le modelé du shader (branche `orient < 8` : murs, tapis, bois, écorces, limbes, tracés) suivent désormais
+  le soleil cuit**, tourné par la vue via `WorldToScreenOffset` (point hérité du ②/④ réglé ; branche gardée,
+  commentaire du shader mis à jour). Balayage mobile GARDÉ, rallumé seulement par le banc `--capture-heure`
+  (`-j`) ; ombres mobiles = backlog. Touche O : remet aussi la maison (`_soleilCuitPose = false`). Moteur
+  (LightField, ombre maison Python) non touché.
+- **Silhouettes** (`visuals/PlantShadow.cs` + `visuals/ombre_silhouette.gdshader` neuf) : chaque plante À IMAGE
+  CUITE redessine sa pose de repos (`PlantRenderer.OmbreImage` → `PlantBaker.Region`, extrait de `DrawImage`) au
+  sol par une transformation affine : axe X gardé, axe Y = −`WorldToScreenOffset(dir·invTan)`/`PxPerCmZ` ; le
+  shader garde la forme (alpha ≥ 0,5) en ton `ShadowColor` vert-noir. Plante sans image → capsule d'avant (code
+  gardé, jamais de trou). Redessin : `MarquerSale` ajouté à `PlantBaker.Commit`/`Release` ; plus de pas de soleil.
+- **Écart au kickoff (prescription réfutée)** : « chaque organe à sa position 3D » impossible sans recuire —
+  la vue n'a que l'image CUITE de la plante (aucune 3D par organe). Hauteur lue sur la LIGNE ÉCRAN du pixel
+  (approximation : un organe en avant du collet compte « plus bas ») ; pose 0 → le vent ne bouge pas l'ombre.
+- **Mesures** (banc `full`, `-c 1000,1500 -w 14 -v 0 -e 15`, r0) [VM llvmpipe, n=1] : ×8 image **343,7 ms**
+  ON / 341,1 ms O coupé / 342 ms au ② → dans le budget (10 %) [n=1, charge 59-63 % autres processus pendant ON] ;
+  ×4 738,1 ms ON / 688,6 ms O coupé [n=1, VM chargée 70-75 % par d'autres processus : écart non conclusif].
+  Appels de dessin +16 à +19 (pages d'atlas partagées). ×4 non mesuré au ②.
+- Captures : `planche/05_ombres_r0_x2|x4|x8.png`, `05_ombres_r2_x4.png`, `05_diff_ombres_r0_x4.png` (magenta =
+  assombri par les ombres, O ON vs OFF, 2,4 % des px [n=1 image]). Constat (Read) : ombres vers le haut-droite
+  (nord) en vue 0, silhouette des tournesols et du tronc du pommier lisibles au diff ; **à l'œil, ombres très
+  pâles** (alpha 0,2 hérité, sur sol moucheté) — bien moins marquées que `maquettes/tomate_x4/x8.png`. r2 = la
+  maison masque le jardin à ce cadrage (connu ②) : contrôle visuel des ombres en vue 2 non concluant → F5.
+- **F5** : direction des ombres dans les 4 vues ; ombre maison fixe au nord ; murs/tapis/troncs éclairés du sud
+  et cohérents avec les pièces cuites en vues 1-3 ; intensité des ombres (relever l'alpha ? décision ⑥) ; O.
 
 ### PORTE DE DÉCISION ① (mesures 2026-12-04)
 - Charge avant mesure (`uptime`) : 0,36 (avant), 0,89 (famille).

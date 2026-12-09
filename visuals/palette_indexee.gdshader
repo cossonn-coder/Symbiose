@@ -9,7 +9,9 @@
 // ÉCLAIRÉ et l'orientation 8 (plat) → ton → LUT seulement, sans modelé. La branche
 // `orient < 8` reste active pour l'ANCIEN format (familles pas encore recuites ③④) et
 // pour les tracés procéduraux qui codent encore une normale (tubes, flancs du houppier) :
-// à retirer quand plus rien n'écrit d'orientation 0..7 (décision ⑤/⑥).
+// à retirer quand plus rien n'écrit d'orientation 0..7. ⑤ : branche GARDÉE (la retirer
+// aplatirait troncs, murs, tapis) mais `soleil` = le soleil CUIT fixe au sud
+// (WorldView.Soleil.cs PoserSoleilCuit), tourné par la vue — plus le soleil mobile.
 //
 // 📖 Pédagogie : texelFetch lit UN texel par coordonnées ENTIÈRES, sans filtrage
 // ni normalisation — l'équivalent d'un accès tableau `lut[y][x]` en C.
