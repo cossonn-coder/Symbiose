@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/home/nico/Nextcloud/projects/symbiose/sprints/rendu/splatting/sprint_stylisation_pixelart/maquettes/outil')
+import sys; sys.path.insert(0,'/home/nico/Nextcloud/projects/symbiose/sprints/_clos/sprint_stylisation_pixelart/maquettes/outil')
 from png import lire, ecrire
-M='/home/nico/Nextcloud/projects/symbiose/sprints/rendu/splatting/sprint_stylisation_pixelart/maquettes/'
+M='/home/nico/Nextcloud/projects/symbiose/sprints/_clos/sprint_stylisation_pixelart/maquettes/'
 S='/tmp/claude-1000/s/996821855075/scratchpad/maq/'
 def cote(paths,out):
     ims=[lire(p) for p in paths]; H=540; W=sum(960 for _ in ims)+12*(len(ims)+1)

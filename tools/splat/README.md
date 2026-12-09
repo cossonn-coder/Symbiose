@@ -17,6 +17,18 @@ pas dans la copie.
 `tools/splat/.gdignore` : Godot n'importe rien de ce dossier (fichiers `.obj`,
 `.js` d'ink-studio).
 
+## État courant (clôture RETOURS F5 SPLATS ⑦, 2026-12-09) — à lire avant les sections historiques
+
+- **Densité max ×8** (`lib/iso.js DENSITE_MAX`, `SYMBIOSE_DENSITE_MAX=4` = l'ancien plafond) ; `plafonner`
+  ajoute ×8 partout où ×4 est cuit → une recuisson ne perd plus le ×8. Toutes les familles lues par la vue
+  ont leurs planches ×8, **sauf** `lisiere_*_hauts` (repli atlas ×4 agrandi, D146 (w)). La vue lit : palier
+  ×0,5 ×1 ×2 ×4 ×8 ×16 ×32 → densité 0,5 1 2 2 4 8 8 (`world/WorldView.Camera.cs`, table).
+- **×0,5 en aplats** par défaut (`--aplats 0` = ancien ×0,5 tramé). Recuisson partielle : `--delta` +
+  `fusionner_paliers.js`. Une recette modifiée se recuit ENTIÈRE (×0,5 → ×8, ~1,8× le temps d'avant ×4).
+- **Portraits au soleil sud** (`cuire_portraits.js SOLEIL_SUD`, repris par `cuire_portraits_fiches.js`).
+- Les mentions « densité max ×4 », « les ×8 disparaissent à la recuisson », « portraits sud-ouest » des
+  sections STYLISATION ci-dessous sont **historiques**.
+
 ## Soleil cuit « style tomate » (STYLISATION PIXEL-ART ①, conception `docs/rendu/splatting/conception_stylisation_pixelart.md`)
 
 - **Par défaut, `cuire.js` cuit AU SOLEIL** (`lib/soleil.js`) : soleil **plein sud, 45°**, fixe au

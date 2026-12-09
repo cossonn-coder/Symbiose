@@ -1,8 +1,8 @@
 # Conception — stylisation pixel-art « style tomate » (suite de D145)
 
 > Figée le 2026-12-04 (`/conception`, dialogue avec Nico, carnet :
-> `sprints/rendu/splatting/sprint_stylisation_pixelart/00_etat.md`).
-> Sprint : `sprints/rendu/splatting/sprint_stylisation_pixelart/` (6 tronçons).
+> `sprints/_clos/sprint_stylisation_pixelart/00_etat.md`).
+> Sprint : `sprints/_clos/sprint_stylisation_pixelart/` (6 tronçons).
 > **Golden `bce813af…` intact partout** : vue + outillage de cuisson ; `data/code/` et le pont ne sont pas touchés.
 > **Remplace** la stylisation de `conception_passe_pixelart.md` (§ contour et filtre anti-moucheté du ③) et
 > **amende** son plafond P1 (densité max ×8 → ×4, pixel de 4 px écran dès ×2). `sprint_passe_pixelart` est

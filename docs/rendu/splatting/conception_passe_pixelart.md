@@ -4,7 +4,7 @@
 > majoritaire retirés, plafond de densité ×8 → ×4 (pixel 4 px écran dès ×2) ; §D146 rendu à la dette.
 >
 > Figée le 2026-12-03 (`/conception D145`, Nico : toutes les recommandations retenues).
-> Sprint : `sprints/rendu/splatting/sprint_passe_pixelart/` (6 tronçons).
+> Sprint : `sprints/_clos/sprint_passe_pixelart/` (6 tronçons).
 > **Golden `bce813af…` intact partout** (vue + outillage ; `data/code/` et pont jamais touchés).
 > Amende la décision **D4** de `conception_precuisson_splats.md`. Base de jugement : la planche D147
 > `sprints/meta/outillage/sprint_rapport_perf/planche/README.md`.

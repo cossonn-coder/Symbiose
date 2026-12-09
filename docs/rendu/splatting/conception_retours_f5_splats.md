@@ -3,6 +3,10 @@
 > Conçue le 2026-12-09 (`/conception D146`). Suite de `conception_stylisation_pixelart.md` (D145, close au F5
 > du 2026-12-09). Sprint : `sprints/rendu/splatting/sprint_retours_f5_splats/`. **Pure vue + outillage** :
 > `data/code/` non touché, golden `bce813af…` intact à chaque tronçon.
+>
+> **Sprint CLOS côté code le 2026-12-09** (①→⑦, golden intact) — porte densité 8 OUVERTE et basculée (⑤).
+> Écarts au plan et reliquats : `00_etat.md` du sprint (journal + §F5) ; dette restante D146 (r)(t)(u)(v)(w),
+> D148 (déplacer un godet, « prêt » = vivant), D143 (`serrage`).
 
 ## 1. Point de départ
 

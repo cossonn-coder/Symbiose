@@ -5,7 +5,7 @@
 > tous les tronçons de rendu. Les adaptations à Symbiose (iso 2:1, soleil réel, palette
 > indexée…) vivent dans `conception_casse_ecran.md` §2 — ce fichier-ci ne se modifie pas.
 
-> **Amendement du 2026-12-09 (stylisation « style tomate », `sprints/rendu/splatting/sprint_stylisation_pixelart/`,
+> **Amendement du 2026-12-09 (stylisation « style tomate », `sprints/_clos/sprint_stylisation_pixelart/`,
 > conception `docs/rendu/splatting/conception_stylisation_pixelart.md` S2-S4).** Pour toutes les pièces en splats,
 > la lumière vient d'un **soleil plein sud à 45°, cuit dans la pièce et fixe au monde** (4 orientations de vue
 > cuites, contre-jour assumé en vue de dos) : la règle 2 (« éclat haut-gauche ») et la règle 8 (halo d'ancrage,

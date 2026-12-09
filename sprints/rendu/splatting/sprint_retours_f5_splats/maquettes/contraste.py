@@ -1,7 +1,7 @@
-import sys; sys.path.insert(0,'/home/nico/Nextcloud/projects/symbiose/sprints/rendu/splatting/sprint_stylisation_pixelart/maquettes/outil')
+import sys; sys.path.insert(0,'/home/nico/Nextcloud/projects/symbiose/sprints/_clos/sprint_stylisation_pixelart/maquettes/outil')
 from png import lire, ecrire
 from maq import texte
-P='/home/nico/Nextcloud/projects/symbiose/sprints/rendu/splatting/sprint_stylisation_pixelart/planche/06_jeu_vs_maquette_x%s.png'
+P='/home/nico/Nextcloud/projects/symbiose/sprints/_clos/sprint_stylisation_pixelart/planche/06_jeu_vs_maquette_x%s.png'
 def sol(c):
     r,g,b=c; return r>g+6 and g>=b-4 and r<235 and not (r>200 and g>180)
 def traite(img, ombre=True):

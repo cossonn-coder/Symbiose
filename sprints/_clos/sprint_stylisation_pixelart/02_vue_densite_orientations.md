@@ -3,7 +3,7 @@
 Lire d'abord : `CLAUDE.md`, `00_etat.md` (verdict du ①, format des 4 orientations), 
 `docs/rendu/splatting/conception_stylisation_pixelart.md` (§3.1, §3.2), `world/WorldView.Camera.cs`
 (`DensiteMax`, `Densite`, `Agrandissement`, `ZoomDensite`, rotation `_orientation`), le journal du ① de
-`sprints/rendu/splatting/sprint_passe_pixelart/00_etat.md` (règle ÉCHELLE vs SEUIL, liste des lecteurs de
+`sprints/_clos/sprint_passe_pixelart/00_etat.md` (règle ÉCHELLE vs SEUIL, liste des lecteurs de
 `ZoomDensite`), `visuals/SplatPlanches.cs`, `visuals/palette_indexee.gdshader`.
 Golden attendu : **`bce813af…` INTACT**. Filet : `dotnet build Symbiose.csproj` vert.
 

@@ -92,11 +92,18 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
 - **D145 (2026-12-03)** : passe pixel-art de toutes les familles + poids des atlas ×16/×32 (« tas de patates »,
   images trop lourdes) → `/conception` dédiée après (f).
   Passe pixel-art close à ③ (2026-12-04) ; stylisation « style tomate » conçue le 2026-12-04 →
-  `sprints/rendu/splatting/sprint_stylisation_pixelart/` (`conception_stylisation_pixelart.md`).
+  `sprints/_clos/sprint_stylisation_pixelart/` (`conception_stylisation_pixelart.md`).
   **Stylisation FAITE côté code le 2026-12-09** (①→⑥, golden intact) : soleil sud cuit, 4 orientations,
   densité max ×4, ×16/×32 agrandis, ombres en silhouette ; planche jeu vs maquette
-  `sprints/rendu/splatting/sprint_stylisation_pixelart/planche/06_jeu_vs_maquette_x*.png` ; F5 attendu
+  `sprints/_clos/sprint_stylisation_pixelart/planche/06_jeu_vs_maquette_x*.png` ; F5 attendu
   (nouveau PC) ; reliquats → D146 (g)-(j).
+- **D146 + D148 (2026-12-09)** : retours F5 au nouveau style → `sprints/rendu/splatting/sprint_retours_f5_splats/`
+  (`conception_retours_f5_splats.md`). **CLOS côté code le 2026-12-09** (①→⑦, golden intact) : rapport C par
+  palier × famille + porte « densité 8 » (①), ×2 en densité 2 + réserve rendue (②), sol nu sombre, allées en
+  gravier, ombres 0,45, liseré du vivant Maj+O (③), fruits, pollen, cheminée (④), **densité 8 cuite** — ×16/×32
+  agrandis ×2/×4 de la densité 8 — et ×0,5 en aplats (⑤), onglet Semis intérieur, encart ciel pixel-art,
+  navigation des portraits (⑥) ; planche jeu ↔ maquette `planche/07_jeu_vs_maquette_x*.png` (⑦). F5 complet
+  attendu (liste au §F5 de son `00_etat.md`) ; reliquats → D146 (r)(t)(u)(v)(w), D148, D143.
 - **Soleil mobile + ombres recalculées à l'écran** (Nico, 2026-12-04) : la stylisation cuit un soleil fixe
   sud et des ombres au sol fixes ; faire suivre au rendu le soleil réel du moteur (modelé + ombres portées)
   demande une carte graphique → avec le nouveau PC (cf. horizon vraie 3D ci-dessous).

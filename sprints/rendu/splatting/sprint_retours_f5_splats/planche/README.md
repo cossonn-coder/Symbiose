@@ -60,3 +60,25 @@ Lignes de haut en bas (gauche = avant HEAD `9645b7d1`, droite = après ④ ; cap
 - **`06_navigation_fiches.png`** (`full -P -Z encyclo:tomate:suivante`) : fiche tomate, puis flèche → = fiche
   poivron (◀ ▶ en en-tête).
 - **`06_portraits_avant_apres.png`** : voir §journal ⑥ (soleil sud cuit).
+
+## ⑦ Planche finale jeu ↔ maquette — `07_jeu_vs_maquette_x0_5|x1|x2|x4|x8|x16|x32.png`
+Gauche = jeu (capture VM llvmpipe, `tools/capture_vm.sh -b full -c 1000,1500 -w 14 -v 0 -z N -n 40`, dernière
+image réduite de moitié en Nearest) ; droite = maquette « style tomate »
+(`sprints/_clos/sprint_stylisation_pixelart/maquettes/tomate_x*.png` ; ×16/×32 : agrandie puis recuite). Script :
+`python3 planche/jeu_vs_maquette.py DOSSIER_CAPTURES` (~1 min). n=1 par palier, état du code après ⑥.
+- **×0,5** : sol nu brun sombre, allées grises, maison nette. La friche/ceinture reste un moucheté vert-orangé
+  très chargé (prairie + sol) : c'est elle, plus que les plantes, qui fait « agrégats » — à juger au F5 (k).
+- **×1** : tuiles brun sombre en relief de plots, allées grises lisibles le long de la maison, ombres visibles.
+  Une bande vert uni subsiste au bord des tuiles côté ceinture (hors allées) — à juger au F5.
+- **×2** : net (pixel 2 px), liseré sombre sur pousses et feuilles, paillis jaune bien distinct du sol nu ;
+  le contraste sol ↔ vivant approche la maquette.
+- **×4** : conforme au style figé ; liseré visible sur les plantes ; le sol est plus clair et plus strié que la
+  maquette (brindilles / litière pâles) mais le vivant s'en détache.
+- **×8** : même constat, le sol nu porte un marbré clair (traits pâles de litière) absent de la maquette, qui
+  est un brun uni à cailloux. Point F5 n° 9.
+- **×16 / ×32** : grain conforme à la densité 8 (pixel 4 / 8 px écran) ; ce cadrage (-c 1000,1500) ne montre
+  que du sol, du bois mort et un pot — le **sol y est nettement plus moucheté** que la maquette (taches claires
+  et sombres). Pas de rupture de grain entre familles. Le vivant au ×16/×32 se juge au F5 (n° 5).
+- **Écart principal à la maquette** : le sol nu (traits clairs sur brun — litière au sol ou tapis, origine NON vérifiée) reste plus chargé que le
+  brun calme visé ; le reste (contraste du vivant, liseré, ombres, grain par palier) est conforme. Rien retouché
+  (consigne ⑦) : versé en point F5.

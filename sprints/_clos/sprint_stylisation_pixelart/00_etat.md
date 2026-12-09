@@ -247,7 +247,7 @@ HD 4600). Après le F5 : D145 → `DETTE_ARCHIVE.md` ; écarts → D146 (déjà 
 
 ## Matière de départ
 - Planche D147 : `sprints/meta/outillage/sprint_rapport_perf/planche/` (ancien | splats, ×1→×32).
-- Planche ③ : `sprints/rendu/splatting/sprint_passe_pixelart/planche/`.
+- Planche ③ : `sprints/_clos/sprint_passe_pixelart/planche/`.
 - Grilles faites main (référence de beauté) : `visuals/icones/Icones*.cs` (16×16, alphabet `Palette16.Maitre`,
   contour K, 2-3 tons par matière). Anciens carpophores : `visuals/CarpophoreStyles.cs` (silhouette + 3 couleurs).
 - Échelle : 0,39 px de dessin/cm × zoom de densité (`WorldView.Projection.cs`), affiché ×2 à l'écran.

@@ -1,6 +1,6 @@
 # Sprint RETOURS F5 DES SPLATS (D146 + D148) — état partagé
 
-**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ ④ ⑤ ⑥ FAITS (densité 8 **BASCULÉE**) ; prochain = ⑦.
+**État** : **SPRINT CLOS CÔTÉ CODE le 2026-12-09** (①→⑦, densité 8 **BASCULÉE**) ; reste le **F5 complet de Nico** (§F5).
 Conception : `docs/rendu/splatting/conception_retours_f5_splats.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` jamais touché).
 
@@ -20,7 +20,7 @@ palette) · R8 D148 dans ce sprint, pas d'indice sur la maison · R9 butineurs g
 | ④ | `04_objets.md` — fruits, pollen, cheminée, porte | **fait 2026-12-09** (golden intact, build vert ; aucun asset recuit) |
 | ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | **fait 2026-12-09** (golden intact, build vert ; DensiteMax 8, lisière haute non cuite) |
 | ⑥ | `06_interface.md` — onglet Semis intérieur (D148), vignette météo, portraits | **fait 2026-12-09** (golden intact, build vert ; 192 portraits recuits) |
-| ⑦ | `07_vue_cloture.md` — planche jeu ↔ maquette, F5, docs, dette | à faire |
+| ⑦ | `07_vue_cloture.md` — planche jeu ↔ maquette, F5, docs, dette | **fait 2026-12-09** (golden intact, build vert ; sol ×8-×32 plus chargé que la maquette → F5) |
 
 Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densité 8 ne se cuit qu'une fois).
 
@@ -40,7 +40,9 @@ Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densit�
 `rendre_coin.js` (scène 219 s, 30-84 s par vue [VM, n=1]).
 
 ## §REPRISE
-`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ⑦).
+**Sprint CLOS côté code.** Suite = F5 complet de Nico au nouveau PC (§F5 ci-dessous, 27 points) ; ses retours
+se versent en D146 / D148 / D143 (pas de dette neuve sans en fermer). Les notes ⑤⑥ ci-dessous restent la
+mémoire technique (recuisson, onglet semis).
 ⑥ : godets intérieurs hors façade, onglet « Semis intérieur », encart ciel pixel-art, ◀ ▶ entre fiches,
 portraits au soleil sud. Pour ⑦ (docs/dette) : D148 et D54 (h) Semis intérieur FAITS (Foyer reste) ; D146
 (q)(i)(r navigation) faits, (r) « arbres laids » NON réglé (cf. journal ⑥) ; constat `serrage` à verser.
@@ -49,6 +51,54 @@ portraits au soleil sud. Pour ⑦ (docs/dette) : D148 et D54 (h) Semis intérieu
 Une recuisson partielle passe par `cuire.js --delta` + `fusionner_paliers.js` (README). ⑥ ne recuit rien
 a priori ; si une recette change, la recuire ENTIÈRE (×0,5 → ×8, ~1,8× le temps d'avant).
 Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
+
+## F5 — liste exhaustive pour Nico (nouveau PC ; style splat désormais homogène → F5 COMPLET)
+Avant : `git pull`, ouvrir Godot (réimport des ~1 000 PNG ×8 neufs, quelques minutes la 1ʳᵉ fois), F5 sur
+`WorldView.tscn`, monde `full`. Pour chaque point : **ressenti** (beau / à revoir), pas de mesure à faire —
+sauf le rapport C (touche **C** = copié dans le presse-papiers, à me coller tel quel).
+Rappel des touches : molette = palier · PgUp/PgDn = orientation · **Maj+O** = liseré on/off · **O** = ombres
+on/off · **F11** = palette indexée on/off · **Maj+F11** = splats on/off (ancien dessin) · **L** = planche des
+paliers · **C** = rapport C · **H** = maison transparente · clic sur la maison = consultation (onglets).
+
+**A. Paliers et grain du pixel (D146 k m n, R2)** — pixel écran attendu 2 2 2 4 4 4 8 px de ×0,5 à ×32.
+1. **×0,5 (k)** : aplats sans tramage — moins d'agrégats qu'avant ? « assez aplat » ou encore laid ?
+2. **×1** : comme avant (rien changé exprès) ; au passage ×4 → ×1, la latence (s) se sent-elle ? (C : ligne « arrivée »).
+3. **×2 (m)** : n'est plus « hyper myope » ? merles, abeilles, pousses lisibles ; resterais-tu à ce palier ?
+4. **×4 / ×8** : inchangés de style (×8 = référence) — confirmer qu'aucun recul.
+5. **×16 / ×32 (n)** : grain 2× plus fin qu'au F5 du 09/12 (densité 8 cuite) — « assez fins » ou encore trop pixelisés ?
+6. **Bords du monde à ×16 / ×32** : la lisière haute reste l'atlas ×4 agrandi (D146 w) — l'écart de grain se voit-il ?
+7. **4 orientations** (PgUp/PgDn) à ×8 et ×16 : rien de cassé, soleil cuit cohérent.
+
+**B. Contraste et netteté (D146 c d o, R7)** — décision « chaque élément se distingue facilement ».
+8. **Sol nu (c)** : brun sombre et calme, ne ressemble plus à du paillis ; un plot paillé se distingue d'un nu ; argile orangé sombre, sable taupe.
+9. À ×4-×32 : le sol nu reste strié/moucheté (traits clairs), plus chargé que le brun calme de la maquette (planche ⑦) — gênant ?
+10. **Allées (d)** : gravier gris entre les tuiles (pas de dalles) — suffisant, ou dalles près de la maison ?
+11. Neige : les allées prennent le manteau (F12 défilé, situation neige).
+12. **Ombres (o)** : plantes et maison à 0,45 — nettement visibles sans boucher le sol ? (O compare).
+13. **Liseré du vivant (R7)** dès ×2 : plantes, faune, champignons se détachent ; tiges fines épargnées ; **Maj+O** avant/après à ×2, ×4, ×8. Couvre-sols à trous : liseré trop chargé ?
+14. Liseré faune/champignons : seulement le corps / chapeau (D146 v) — ailes, taches, voile sans liseré : gênant ?
+15. **Coût du liseré (D146 u)** : à ×8, rapport C avec Maj+O allumé puis éteint (2 rapports) — me les coller.
+
+**C. Objets (D146 a e l p)**
+16. **Fruits (p)** : à ×1 cerises/pommes = points de 1-2 px, l'arbre redevient feuillage ; à ×2-×8 taille juste, grappes séparées. Encore « mangent l'arbre » ?
+17. **Pollen (e)** : grains déposés = mêmes pièces que le pollen des butineurs, plus de losange (verger en fleur, ×8).
+18. **Cheminée (l)** : le toit ne la recouvre plus, vues 0 à 3 ; vue 2 : petit chapeau de faîte au pied — gênant ?
+19. **Porte (a)** : visible au mur sud en vues 0 et 1, plus cachée par des godets.
+
+**D. Interface (D148, D146 q r i)**
+20. **Façade (D148)** : plus aucun godet ni petite fenêtre de semis ; le pommier ne se voit plus « derrière la vitre ».
+21. **Onglet « Semis intérieur »** (clic maison) : une ligne par godet (portrait jeune, nom, stade, pastille) ; « Repiquer… » arme le geste, 2ᵉ clic au jardin = repiquage ; godet vide → « Semer : <graine> ».
+22. Plant repiqué : survit-il ? (D143 : `serrage` = 1,0 dès l'ouverture → choc toujours maximal ; si mort, c'est D143).
+23. Absence ressentie : sortir un godet au jardin (`deplacer_pot`) n'est plus possible (D148 reliquat) — manque ?
+24. **Encart ciel (q)** : pixel-art (aplats, nuages à bord clair, soleil devant les nuages) — dans le style ?
+25. **Portraits (r)** : ◀ ▶ dans l'en-tête, flèches ← →, molette sur le portrait ; éclairés du sud ; **arbres** toujours peu beaux (couronne clairsemée, reliquat D146 r) — confirmer.
+
+**E. Rapport C (D146 s t, outillage ①)** — une seule session, monde `full`, centre jardin, sans toucher la souris :
+26. Rapport **C** à ×1, ×4, ×8, ×16, ×32 (attendre ~5 s à chaque palier) : me coller les 5. Lignes à lire :
+    précuisson par famille (plantes / maison / sol / faune / lisière), réserve, pages dédiées, % hors écran,
+    **arrivée** (latence de transition). Repères VM [llvmpipe, n=1] : ×8 142 Mo · ×16 349 Mo · ×32 223 Mo ;
+    arrivée ×1 13-16 s VM → ~1,8 s attendu au PC [extrapolé] ; ×2 ≈ 105 Mo.
+27. Crash ou saccade forte à ×16 / ×32 ? (la précuisson y est 2× celle du F5 précédent, sous le seuil 600 Mo).
 
 ## Journal des tronçons
 
@@ -279,3 +329,22 @@ Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
   `visuals/Portraits.cs`, `tools/capture_vm.sh`, `tools/splat/cuire_portraits.js`,
   `cuire_portraits_fiches.js` ; 192 PNG `assets/portraits/`. `ContainerStructure._interieur` /
   `FenetreSplats` / `ZPotInterieur` désormais sans appelant (gardés, règle « on ne jette rien »). Rien dans `data/code/`.
+
+### ⑦ Vue / clôture — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 err.)
+- **Planche finale** `planche/07_jeu_vs_maquette_x*.png` (7 paliers, vue 0, `full -c 1000,1500 -w 14 -v 0`,
+  script `planche/jeu_vs_maquette.py`) + constats `planche/README.md` §⑦ : contraste du vivant, liseré, ombres
+  et grain par palier conformes ; **écart** = sol nu ×4-×32 plus strié/moucheté que le brun calme de la
+  maquette (origine non vérifiée), friche ×0,5 encore chargée → points F5 n° 1, 9 ; rien retouché.
+- **F5** : liste exhaustive §F5 (27 points, A paliers · B contraste · C objets · D interface · E rapport C).
+- **Docs** : `tools/splat/README.md` (section « État courant » : densité 8, aplats, portraits sud ; mentions ×4
+  marquées historiques) ; `WorldView.Camera.cs` (ligne « px écran » ajoutée à la table, commentaire seul) ;
+  `backlog_splatting.md`, `BACKLOG.md`, conception (statut clos).
+- **Dette** : D146 → close côté code, reliquats (r) portraits d'arbres, (t) cuisson par morceaux + réserve
+  partielle, (u) liseré +12 % ×8, (v) liseré couche 0 faune/champi, (w) lisière haute non recuite ; D148 → close
+  côté code, reliquats `deplacer_pot` intérieur + « prêt » = vivant ; D143 ← constat `serrage` = 1,0 ; D54 (h)
+  Semis intérieur fait. Aucune dette neuve.
+- **Rangement** : `sprint_stylisation_pixelart` et `sprint_passe_pixelart` → `sprints/_clos/` (`git mv`) ;
+  chemins réécrits hors `journal/` (DETTE, BACKLOG, docs, scripts `maquettes/`). **3 entrées `journal/`
+  (214, 215, 216) citent encore l'ancien chemin** — non touchées (consigne), à réécrire par l'orchestrateur.
+- **Stash `pixelart④ partiel` GARDÉ** : le ③ n'a pas tout repris (galets `polyedre` de `sable_gravier`,
+  géométrie `gravier`).

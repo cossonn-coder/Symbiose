@@ -32,6 +32,7 @@ namespace Symbiose
 		//   palier  ×0,5  ×1  ×2  ×4  ×8  ×16  ×32 (×64 banc)
 		//   densité  0,5   1   2   2   4   8    8    8      (DensiteMax = 8, depuis le ⑤)
 		//   agrand.   1    1   1   2   2   2    4    8
+		//   px écran  2    2   2   4   4   4    8   16      (= agrand. × 2 du SubViewport)
 		//   (avant le ⑤ : DensiteMax = 4 → ×16/×32 agrandis ×4/×8 de la densité 4.)
 		// RETOURS F5 SPLATS ⑤ (R3, porte du ① OUVERTE) : toutes les familles lues par la densité
 		// (pièces de plantes, écorces, limbes, faune, carpophores, sol, structures, maison, tapis,
