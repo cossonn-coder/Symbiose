@@ -49,7 +49,9 @@ namespace Symbiose
 	{
 		// CASSÉ À L'ÉCRAN ③ : ombre TEINTÉE vert-noir (#071010, brief DA : jamais de
 		// noir), alpha 0,2 ≈ même assombrissement qu'un noir à 0,18 sur un sol moyen.
-		private static readonly Color ShadowColor = new Color(0.027f, 0.063f, 0.063f, 0.2f);
+		// RETOURS F5 SPLATS ③ (D146 o) : alpha 0,2 → 0,45 — sur le sol nu devenu brun sombre,
+		// 0,2 ne se lisait plus ; 0,45 la détache sans boucher le sol (calé sur planche).
+		private static readonly Color ShadowColor = new Color(0.027f, 0.063f, 0.063f, 0.45f);
 		private const int N = 8;                     // sommets par demi-cercle (+1)
 		private const int SommetsParCapsule = 2 * (N + 1);
 

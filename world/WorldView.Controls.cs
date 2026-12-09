@@ -108,7 +108,10 @@ namespace Symbiose
 					// (×8, continu 3 s/semaine — PLANTE ASSEMBLÉE ③). Re-E = abandon.
 					case Key.E:        ToggleEtalonnage(k.ShiftPressed); break;
 					case Key.H:        ToggleHouseGhost(); break;
-					case Key.O:        ToggleShadows();   break;
+					case Key.O:   // Maj+O = liseré du vivant avant/après (RETOURS F5 SPLATS ③)
+						if (k.ShiftPressed) Lisere.Basculer();
+						else ToggleShadows();
+						break;
 					case Key.X:        ToggleParametresJeu(); break;  // panneau Paramètres en jeu
 					case Key.I:        ToggleMacroLife(); break;
 					case Key.F6:

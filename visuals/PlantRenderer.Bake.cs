@@ -159,7 +159,7 @@ namespace Symbiose
 			// shader de la LUT (partagé → envois toujours regroupés) ; le dessin
 			// direct et les images littérales (paliers hauts, F11 OFF) gardent
 			// l'ancien matériau. Affectation seulement au changement.
-			Material mat = HasBakedImage && _baker.ImageIndexee ? PaletteIndexee.Materiau : BakeQueue.Unpremultiply;
+			Material mat = HasBakedImage && _baker.ImageIndexee ? PaletteIndexee.MateriauPlantes : BakeQueue.Unpremultiply;   // + liseré (RETOURS F5 ③)
 			if (Material != mat) Material = mat;
 			if (!HasBakedImage) { DrawVector(); return; }
 			_baker.DrawImage(_pose);   // T3 : la pose de flexion courante (WindWave)

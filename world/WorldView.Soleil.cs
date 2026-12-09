@@ -62,6 +62,7 @@ namespace Symbiose
 		{
 			ApplySun();
 			PaletteIndexee.MajSoleil();   // chaque image : suit aussi la rotation D35
+			Lisere.Maj();                 // liseré du vivant selon palier + Maj+O (RETOURS F5 ③)
 			// Banc : angle ÉCRAN du soleil (convention mesure_da.py --soleil) au changement.
 			float ang = PaletteIndexee.AngleSoleilDeg;
 			if (!float.IsNaN(CaptureHeure) && !float.IsNaN(ang) && (float.IsNaN(_angleSoleilLog) || Mathf.Abs(ang - _angleSoleilLog) > 0.5f))

@@ -28,8 +28,55 @@ namespace Symbiose
 		/// <summary>Paliers de zoom (le tapis en charge un jeu par palier).</summary>
 		internal static float[] ZoomPaliers => ZoomSteps;
 
-		/// <summary>Teinte d'un type de sol (palette du tapis = même source que l'ancien sol).</summary>
-		internal static Color CouleurSol(string sol) => SoilColor(sol);
+		/// <summary>Teinte du SOL NU d'un type de sol dans le tapis. RETOURS F5 SPLATS ③
+		/// (D146 c) : brun sombre et calme (Palette16.SolNu*), plus l'ancienne teinte
+		/// placeholder (SoilColor, gardée pour l'ancien sol Maj+F11).</summary>
+		internal static Color CouleurSol(string sol) => sol switch
+		{
+			"terre"  => Palette16.SolNuTerre,
+			"argile" => Palette16.SolNuArgile,
+			"sable"  => Palette16.SolNuSable,
+			SolAllee => Palette16.FondPierre,
+			_        => SoilColor(sol),
+		};
+
+		/// <summary>« Type de sol » des ALLÉES (décor non simulé, PoserAllees).</summary>
+		internal const string SolAllee = "allee";
+
+		// RETOURS F5 SPLATS ③ (D146 d, repris du stash « pixelart④ partiel ») — les ALLÉES : les
+		// chemins de 50 cm entre tuiles (décor NON simulé) laissaient voir le fond de fenêtre
+		// vert uni (FondChemin). Un seul quad au niveau du sol, sur le rectangle englobant des
+		// tuiles, peint AVANT elles (premier enfant de _ground) : les tuiles le recouvrent, il
+		// ne reste visible qu'entre elles. Il passe par le MÊME shader que les tuiles (tuile
+		// « allees » du tapis, géométrie sable_gravier, palette « pierre ») : aucun bloc du
+		// snapshot ne la cite → cartes de champs vides = gravier nu ; la neige y prend le plus
+		// épais manteau des tuiles (TapisSol.SetNeige).
+		// 📖 Pourquoi pas une bande par chemin : un quad = 2 triangles, et l'ordre de peinture
+		// est gratuit (dessiné en premier) — les chemins se déduisent des trous entre tuiles.
+		private void PoserAllees(Node2D ground, Godot.Collections.Array tuiles)
+		{
+			if (!TapisSol.Actif || tuiles.Count == 0) return;
+			float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+			foreach (var tv in tuiles)
+			{
+				var t = tv.AsGodotDictionary();
+				float ox = (float)t["origin_x_cm"].AsDouble(), oy = (float)t["origin_y_cm"].AsDouble();
+				x0 = Mathf.Min(x0, ox); y0 = Mathf.Min(y0, oy);
+				x1 = Mathf.Max(x1, ox + t["cols"].AsInt32() * PlotCm);
+				y1 = Mathf.Max(y1, oy + t["rows"].AsInt32() * PlotCm);
+			}
+			var m = _maillageReutilise;
+			m.Vider();
+			m.AjouterQuad(WorldToScreen(x0, y0), WorldToScreen(x1, y0), WorldToScreen(x1, y1), WorldToScreen(x0, y1),
+				new(x0, y0), new(x1, y0), new(x1, y1), new(x0, y1), Colors.White);
+			ground.AddChild(new MeshInstance2D
+			{
+				Name = "Allees",
+				Mesh = m.Construire(),
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+				Material = MateriauSol("allees", SolAllee, new Vector2(x0, y0), 1, 1),
+			});
+		}
 
 		// Matériau d'une tuile de sol : celui du tapis s'il est actif, sinon l'ancien.
 		private Material MateriauSol(string tileId, string sol, Vector2 origine, int rows, int cols)

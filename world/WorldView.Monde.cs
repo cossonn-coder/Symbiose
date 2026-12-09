@@ -45,6 +45,7 @@ namespace Symbiose
 			var ground = _ground;
 			ResetRelief();   // D57 ② : le sol est reconstruit (rotation) → repartir à vide
 
+			PoserAllees(ground, world["tiles"].AsGodotArray());   // RETOURS F5 ③ : sous les tuiles
 			int nPlots = 0;
 			foreach (var tv in world["tiles"].AsGodotArray())
 			{

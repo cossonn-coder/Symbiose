@@ -138,7 +138,7 @@ namespace Symbiose
 				int classe = PiecesSol.Classe(jeu, r, cap * k / PxParCmX1);
 				for (int c = 0; c < m.Couches.Length; c++)
 					PiecesSol.Poser(lot, jeu, new PiecesSol.Cle(r, classe, c, lacet, v), scr + o,
-						PiecesSol.Code(Palette(e.Espece, s, m, c, putride), alpha));
+						PiecesSol.CodeVivant(Palette(e.Espece, s, m, c, putride), alpha, c == 0));   // liseré (RETOURS F5 ③)
 			}
 		}
 

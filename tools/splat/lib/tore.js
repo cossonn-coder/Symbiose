@@ -27,6 +27,7 @@
 
 const { pxParUnite, surEchantillon, baseEcran, CM_PAR_UNITE } = require('./iso');
 const codes = require('./codes');
+const style = require('./style');
 
 const LACET_ISO = Math.PI / 4, TANGAGE_ISO = Math.PI / 6, FOV = (38 * Math.PI) / 180;
 const SOLEIL_KIT = [0, 1];
@@ -103,7 +104,11 @@ function repliquer(monde, P, ecran, fenetre, unAxe = false) {
 // Photographie la cellule au palier z (+ marge M px autour, pour mesurer la couture).
 // `tonDe(i)` = ton du splat i du monde CUIT (avant réplication). Retourne la grille des codes de
 // la fenêtre (0 = vide) et la cellule extraite { w, h, rgba, hist, vides, couture, coutureSur }.
-function photographier(ink, monde, P, z, periodeCm, tonDe) {
+// `filtre` (opt-in de la recette, RETOURS F5 SPLATS ③ — repris du stash « pixelart④ ») :
+// anti-moucheté de lib/style.js APRÈS la mesure de couture, sur la grille ENTIÈRE : le débord
+// étant la copie périodique de la cellule, chaque texel de la cellule vote avec ses vrais
+// voisins du tore (pavage sans couture ; seul le cadre extérieur du débord, jeté, vote à moins).
+function photographier(ink, monde, P, z, periodeCm, tonDe, filtre = false) {
   const { w, h } = cellule(z, periodeCm), M = Math.max(2, Math.round(h / 8));
   const ss = surEchantillon(z), k = pxParUnite(z) * ss, W = (w + 2 * M) * ss, H = (h + 2 * M) * ss;
   // Cible = point du sol (y = 0) projeté au centre de la cellule : proj(0,0) + (0, h/2).
@@ -145,6 +150,7 @@ function photographier(ink, monde, P, z, periodeCm, tonDe) {
       if (grille[Y * Wn + X] !== grille[Yc * Wn + Xc] && ++couture <= 4) coutureOu.push([X - M, Y - M, grille[Y * Wn + X], grille[Yc * Wn + Xc]]);
       coutureSur++;
     }
+  if (filtre) style.majoritaire(grille, Wn, Hn);
   const rgba = new Uint8Array(w * h * 4), hist = [0, 0, 0, 0, 0];
   let vides = 0;
   for (let y = 0; y < h; y++)

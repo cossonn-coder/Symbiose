@@ -76,6 +76,22 @@ namespace Symbiose
 			}
 		}
 
+		/// <summary>RETOURS F5 ③ : matériau de lecture des PLANTES (image cuite entière) — même
+		/// shader, plus le liseré du vivant (Lisere, uniform `lisere`). Séparé de Materiau : les
+		/// icônes de faune (atlas sans garde garantie) ne doivent pas lire un voisin étranger.
+		/// Toujours partagé par toutes les plantes → envois regroupés.</summary>
+		public static ShaderMaterial MateriauPlantes
+		{
+			get
+			{
+				if (_matPlantes != null) return _matPlantes;
+				_matPlantes = (ShaderMaterial)Materiau.Duplicate();
+				Lisere.Inscrire(_matPlantes);
+				return _matPlantes;
+			}
+		}
+		private static ShaderMaterial _matPlantes;
+
 		private static void Assurer()
 		{
 			if (_lut != null) return;
@@ -178,6 +194,7 @@ namespace Symbiose
 			if (s.IsEqualApprox(_soleil)) return;
 			_soleil = s;
 			_mat?.SetShaderParameter("soleil", s);
+			_matPlantes?.SetShaderParameter("soleil", s);
 		}
 
 		/// <summary>Angle écran du soleil (0° = droite, 90° = haut : convention de

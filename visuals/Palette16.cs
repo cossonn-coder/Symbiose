@@ -81,6 +81,14 @@ namespace Symbiose
 		public static readonly Color SolSable    = new Color("f1e9bb");
 		public static readonly Color SolInconnu  = new Color("777777");
 		public static readonly Color FondPierre  = new Color("8d8881"); // chemins (fond de fenêtre)
+		// RETOURS F5 SPLATS ③ (D146 c) : SOL NU du tapis (TapisSol, palette de la terre nue),
+		// BRUN SOMBRE ET CALME — plus sombre que tout le vivant, pour que pousses, bêtes et
+		// champignons s'en détachent (cible : maquette tomate). Argile et sable gardent leur
+		// teinte (orangée, blonde) mais suivent la même règle de VALEUR. Les Sol* ci-dessus
+		// restent ceux de l'ancien sol (Maj+F11, SolTexture).
+		public static readonly Color SolNuTerre  = new Color("5a3f2c");
+		public static readonly Color SolNuArgile = new Color("74452a");
+		public static readonly Color SolNuSable  = new Color("7d6c4c");
 
 		// === MAISON — façades (cycle horaire monde : nord, est, sud, ouest) ===
 		// Sud = plein soleil (la plus claire), nord = jamais éclairée (la plus sombre).

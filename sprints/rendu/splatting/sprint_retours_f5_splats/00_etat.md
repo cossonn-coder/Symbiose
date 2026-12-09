@@ -1,6 +1,6 @@
 # Sprint RETOURS F5 DES SPLATS (D146 + D148) — état partagé
 
-**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② FAITS (porte densité 8 **OUVERTE**) ; prochain = ③.
+**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② ③ FAITS (porte densité 8 **OUVERTE**) ; prochain = ④.
 Conception : `docs/rendu/splatting/conception_retours_f5_splats.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` jamais touché).
 
@@ -16,7 +16,7 @@ palette) · R8 D148 dans ce sprint, pas d'indice sur la maison · R9 butineurs g
 |---|---|---|
 | ① | `01_outillage_rapport_porte.md` — rapport C par palier × famille, diagnostic (t), PORTE densité 8 | **fait 2026-12-09** (golden intact, build vert ; porte OUVERTE) |
 | ② | `02_paliers_vue.md` — ×2 densité 2, latence ×1, sites densité 8 listés (sans activer) | **fait 2026-12-09** (golden intact, build vert ; remède réserve partiel) |
-| ③ | `03_contraste_nettete.md` — sol nu sombre, allées, ombres, liseré | à faire |
+| ③ | `03_contraste_nettete.md` — sol nu sombre, allées, ombres, liseré | **fait 2026-12-09** (golden intact, build vert ; liseré +12 % à ×8 [VM, bruité]) |
 | ④ | `04_objets.md` — fruits, pollen, cheminée, porte | à faire |
 | ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | à faire |
 | ⑥ | `06_interface.md` — onglet Semis intérieur (D148), vignette météo, portraits | à faire |
@@ -40,10 +40,11 @@ Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densit�
 `rendre_coin.js` (scène 219 s, 30-84 s par vue [VM, n=1]).
 
 ## §REPRISE
-`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ③).
+`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ④).
 Porte densité 8 OUVERTE ; ② a livré ×2 en densité 2 et la table DensiteMax=8 (commentée, NON activée) ;
 ⑤ cuit la densité 8 (`SYMBIOSE_DENSITE_MAX=8`, cf. ①) PUIS passe `DensiteMax` à 8 en traitant la liste
 « sites densité 8 » du journal ② (repli par famille absent : à poser au ⑤ ou à cuire TOUTES les familles d'un coup).
+③ a recuit `tapis_terre_fine` (≤ densité 4) avec `filtre` : ⑤ doit la cuire à ×8 avec la MÊME recette.
 Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
 
 ## Journal des tronçons
@@ -135,3 +136,39 @@ Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
     sûr demanderait un « palier réellement lu » rendu par chaque chargeur (comme MaisonSplats) — non fait ici.
 - Fichiers : `world/WorldView.Camera.cs`, `visuals/AtlasPages.cs`, `visuals/BakeQueue.cs`, `visuals/DecorLayer.cs`
   (commentaire), `visuals/CarpophoreLayer.Splats.cs` (commentaire). Rien dans `assets/` ni `data/code/`.
+
+### ③ Contraste et netteté — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 avert.)
+- **Sol nu (D146 c)** : `TapisSol.GeometrieSol` « terre » → `terre_fine` (motteuse = compost/pots seuls) ;
+  palette du tapis = `Palette16.SolNuTerre|Argile|Sable` (brun sombre `5a3f2c`, argile `74452a`, sable
+  `7d6c4c`) via `WorldView.CouleurSol` (l'ancien sol Maj+F11 garde `SoilColor`). Recette `tapis_terre_fine`
+  calmée (octaves 0,1/0,1/0,07, 380 miettes/m², `filtre` anti-moucheté) ; `filtre` porté du stash dans
+  `lib/tore.js` + `cuire_tapis.js` (opt-in). Recuite ×0,5→×4 : tons ≤ 1 = 7-12 % (la flaque garde ses
+  creux). Repris du stash : terre_fine, `filtre`, `PoserAllees`, neige des allées. **Non repris** : galets
+  `polyedre` de `sable_gravier` (P2 D145, hors périmètre) et la géométrie `gravier` (aucune recette ne la cuit).
+- **Allées (D146 d)** : `WorldView.PoserAllees` (quad sous les tuiles, tuile de tapis « allees »),
+  géométrie `sable_gravier` + palette nommée « pierre ». **Choix : gravier partout**, pas de dalles —
+  sépare déjà tuiles et chemins, aucun tapis neuf à cuire ; dalles près de la maison = à rouvrir si le F5
+  le demande. Neige : les allées prennent le manteau le plus épais des tuiles.
+- **Ombres (D146 o)** : `PlantShadow` α 0,2 → 0,45 ; maison (`WorldView.Maison.OmbreColor`) 0,18 → 0,45
+  (pâle à côté sur le sol sombre). `Palette16.Ombre` intact (HabitatAuxiliaire).
+- **Liseré (R7)** : `visuals/Lisere.cs` (neuf, interrupteur : densité ≥ 2 = ×2 et plus, Maj+O,
+  `SYMBIOSE_LISERE=0`). Liseré **intérieur** (le pixel opaque bordé prend le ton 0 de SA palette), règle
+  « un voisin vide ET deux pleins à l'opposé » → tiges de 1-2 px épargnées. Bornes de texture = vide
+  (jamais de repli). Plantes : `PaletteIndexee.MateriauPlantes` (copie du matériau, seule à porter le
+  liseré ; les icônes de faune gardent `Materiau`). Le pinceau qui CUIT n'utilise aucun de ces matériaux
+  (vérifié : `PlantRenderer.Bake` ne pose le matériau que hors pinceau) → rien n'entre dans l'image cuite.
+- **Écarts au kickoff** : (1) en mode splats, faune ET carpophores passent par `PiecesSol.Materiau`
+  (`objets_sol`), pas par `PaletteIndexee` ; (2) leurs pièces sont cuites **par couche** (rectangles
+  distincts) : aucune silhouette assemblée dans le shader. Remède : drapeau « vivant » = bit 7 du canal B du
+  sommet (`PiecesSol.CodeVivant`, posé par `FaunePieces` et `CarpophoreLayer` sur la **couche 0** seule :
+  corps, chapeau) ; les autres couches (taches, ailes, voile) sans liseré. Sol, maison, météo jamais.
+- **Mesures** : planche `planche/03_contraste_x1|x2|x4|x8.png` + `planche/README.md`. `mesure_da.py` ne
+  mesure pas un contraste sol ↔ vivant (il mesure les sprites) → non utilisé. Temps d'image ×8
+  (`-y 20:8`, 5 derniers relevés) : liseré ON ~117 ms ↔ OFF ~104 ms = **+12 %** [VM llvmpipe, rendu
+  logiciel, n=1 run chacun, relevés ON 91-139 ms, charge `uptime` ~1] — au-dessus du budget +10 % mais
+  dans le bruit ; à relire au PC (GPU : 8 lectures de texel par pixel opaque, coût négligeable attendu).
+- Fichiers : `visuals/Lisere.cs` (neuf), `PaletteIndexee.cs`, `PiecesSol.cs`, `FaunePieces.cs`,
+  `CarpophoreLayer.Splats.cs`, `PlantRenderer.Bake.cs`, `PlantShadow.cs`, `Palette16.cs`, `TapisSol.cs`,
+  `palette_indexee.gdshader`, `objets_sol.gdshader`, `world/WorldView.TapisSol|Monde|Maison|Soleil|Controls.cs`,
+  `tools/splat/lib/tore.js`, `cuire_tapis.js`, `recettes/tapis_terre_fine.js` ; assets :
+  `assets/splats/tapis/tapis.json` + `tapis_terre_fine_x0_5|x1|x2|x4.png`. Stash `stash@{0}` gardé.

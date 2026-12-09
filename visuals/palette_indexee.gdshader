@@ -21,6 +21,11 @@ shader_type canvas_item;
 uniform sampler2D lut : filter_nearest;
 // Direction ÉCRAN vers le soleil (normalisée), posée par PaletteIndexee.MajSoleil.
 uniform vec2 soleil = vec2(0.0, -1.0);
+// RETOURS F5 SPLATS ③ (R7) : LISERÉ DU VIVANT, posé à l'AFFICHAGE (jamais cuit) — seul le
+// matériau des plantes (PaletteIndexee.MateriauPlantes) l'allume, selon le palier et Maj+O
+// (visuals/Lisere.cs). Un pixel opaque au BORD de la silhouette prend le ton 0 (le plus sombre)
+// de SA palette : liseré INTÉRIEUR, la silhouette ne grossit pas et le quad suffit.
+uniform bool lisere = false;
 
 // Seuils du modelé sur cos(face, soleil) : au-delà de 0,3 la face est « au soleil »
 // (+1 ton), au-delà de 0,8 franchement en face (+2 = éclat), sous −0,3 à l'ombre.
@@ -31,6 +36,23 @@ const int PALETTES_PAR_LIGNE = 64;
 const int TEXELS_PAR_PALETTE = 8;
 
 varying vec4 v_mod;
+
+// Texel opaque ? Hors de la texture = transparent (jamais de repli : la garde de 1 px des
+// rectangles d'atlas, AtlasPages.Garde, sépare déjà deux plantes voisines dans une page).
+bool plein(sampler2D tex, ivec2 p, ivec2 n) {
+	if (p.x < 0 || p.y < 0 || p.x >= n.x || p.y >= n.y) return false;
+	return texelFetch(tex, p, 0).a >= 0.5;
+}
+
+// Bord de silhouette : un voisin (4-connexe) vide ET, à l'opposé, deux pixels pleins.
+// 📖 La condition « deux pleins derrière » épargne les PIÈCES FINES : une tige de 1-2 px
+// garderait sinon toute sa longueur en ton sombre ; dès 3 px, seuls ses bords s'assombrissent.
+bool bord(sampler2D tex, ivec2 p, ivec2 n) {
+	ivec2 d[4] = ivec2[4](ivec2(1, 0), ivec2(-1, 0), ivec2(0, 1), ivec2(0, -1));
+	for (int k = 0; k < 4; k++)
+		if (!plein(tex, p + d[k], n) && plein(tex, p - d[k], n) && plein(tex, p - 2 * d[k], n)) return true;
+	return false;
+}
 
 void vertex() {
 	// COLOR (sommet) = couleur de dessin × modulate × self_modulate du nœud.
@@ -43,7 +65,9 @@ void fragment() {
 	// des cellules le texel voisin : contour 1 px perdu, yeux d'une autre palette
 	// (mesuré ⑦ : 2 480 px changés à ×4, tous sur la faune ; plantes 0 px). Même
 	// leçon que decor_indexe.gdshader (⑥).
-	vec4 t = texelFetch(TEXTURE, ivec2(floor(UV * vec2(textureSize(TEXTURE, 0)))), 0);
+	ivec2 n = textureSize(TEXTURE, 0);
+	ivec2 p = ivec2(floor(UV * vec2(n)));
+	vec4 t = texelFetch(TEXTURE, p, 0);
 	if (t.a < 0.5) {
 		COLOR = vec4(0.0);
 	} else if (int(round(t.b * 255.0)) < 128) {
@@ -61,6 +85,7 @@ void fragment() {
 			ton += d > SEUIL_ECLAT ? 2 : (d > SEUIL ? 1 : (d < -SEUIL ? -1 : 0));
 		}
 		ton = clamp(ton, 0, 4);
+		if (lisere && bord(TEXTURE, p, n)) ton = 0;   // R7 : ton le plus sombre de SA palette
 		ivec2 px = ivec2((id % PALETTES_PAR_LIGNE) * TEXELS_PAR_PALETTE + ton, id / PALETTES_PAR_LIGNE);
 		COLOR = vec4(texelFetch(lut, px, 0).rgb, 1.0) * v_mod;
 	}

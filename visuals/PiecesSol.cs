@@ -88,6 +88,7 @@ namespace Symbiose
 				if (_mat != null) return _mat;
 				_mat = new ShaderMaterial { Shader = GD.Load<Shader>(ShaderPath) };
 				_mat.SetShaderParameter("lut", PaletteIndexee.Lut);
+				Lisere.Inscrire(_mat);   // RETOURS F5 ③ : seules les pièces CodeVivant le portent
 				return _mat;
 			}
 		}
@@ -108,6 +109,13 @@ namespace Symbiose
 		/// <summary>Couleur de SOMMET d'une pièce : n° de palette en R/G, opacité en A.</summary>
 		internal static Color Code(int palette, float alpha = 1f) =>
 			new((palette & 255) / 255f, (palette >> 8) / 255f, 0f, alpha);
+
+		/// <summary>RETOURS F5 ③ (R7) : Code d'une pièce VIVANTE — `lisere` lève le bit 7 du canal
+		/// B (drapeau lu par objets_sol.gdshader). Couche 0 seulement chez l'appelant : les pièces
+		/// d'une bête sont cuites PAR COUCHE (rectangles distincts), la couche 0 (corps, chapeau)
+		/// porte la silhouette ; liserer les autres noircirait taches et ailes.</summary>
+		internal static Color CodeVivant(int palette, float alpha, bool lisere) =>
+			new((palette & 255) / 255f, (palette >> 8) / 255f, lisere ? 128f / 255f : 0f, alpha);
 
 		/// <summary>Hook LotTriangles.Encodeur : un aplat (triangle sans texture) prend la
 		/// palette de sa couleur et pointe le texel plat (0, 0) — UvUni du lot.</summary>

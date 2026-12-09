@@ -23,7 +23,9 @@ namespace Symbiose
 	{
 		// Ombre portée (maison → nord). L'ombre EXACTE vit dans le champ lumière
 		// Python ; ici c'est une enveloppe animée (volet C), teintée depuis Palette16.
-		private static readonly Color OmbreColor = Palette16.Ombre;
+		// RETOURS F5 SPLATS ③ (D146 o) : même opacité que l'ombre des plantes (PlantShadow,
+		// 0,45) — à 0,18 elle paraissait pâle à côté d'elles sur le sol nu sombre.
+		private static readonly Color OmbreColor = Palette16.Ombre with { A = 0.45f };
 
 		private Node2D _house;     // pour le mode transparent (touche H)
 		// Ombre maison ANIMÉE (volet C) : le polygone est recalculé quand le

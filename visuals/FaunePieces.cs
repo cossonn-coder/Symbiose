@@ -139,7 +139,7 @@ namespace Symbiose
 			bool pose1 = false;
 			for (int c = 0; c < m.Couches.Length; c++)
 				pose1 |= PiecesSol.Poser(lot, jeu, new PiecesSol.Cle(r, 100, c, lacet, v), centre,
-					PiecesSol.Code(FaunePieces.Palette(espece, m, c), alpha), texels);
+					PiecesSol.CodeVivant(FaunePieces.Palette(espece, m, c), alpha, c == 0), texels);   // liseré (RETOURS F5 ③)
 			return pose1;
 		}
 

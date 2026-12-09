@@ -131,7 +131,7 @@ function cuireTache(L, rec, t, cache) {
     for (const z of t.paliers.filter(z => v < variantes(z))) {
       t0 = process.hrtime.bigint();
       const c = rec.flanc ? flanc.photographier(ink, monde, P, z, t.periodeCm, rec.hauteurCm, tonDe)
-        : tore.photographier(ink, monde, P, z, t.periodeCm, tonDe);
+        : tore.photographier(ink, monde, P, z, t.periodeCm, tonDe, rec.filtre);   // filtre : RETOURS F5 ③
       const ref = !rec.flanc && cellules.find(q => q.palier === z && q.variante === 0);
       [c.ecartVariante, c.ecartSur] = ref ? tore.ecartBord(c, ref, z, t.periodeCm, BANDE_TEST_CM) : [0, 0];
       cellules.push({ ...c, palier: z, variante: v });

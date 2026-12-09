@@ -112,13 +112,22 @@ namespace Symbiose
 		/// <summary>Bloc `temperature` : `snow` par tuile (uniform, pas de carte).</summary>
 		public void SetNeige(GDict temperature)
 		{
+			// RETOURS F5 ③ (idée du stash « pixelart④ ») : une tuile hors du bloc (les allées,
+			// non simulées) prend le plus épais manteau des tuiles — la neige ne s'arrête pas
+			// au bord du gravier.
+			float max = 0f;
+			foreach (var kv in temperature)
+			{
+				var td = kv.Value.AsGodotDictionary();
+				if (td.ContainsKey("snow")) max = Mathf.Max(max, Mathf.Clamp((float)td["snow"].AsDouble(), 0f, 1f));
+			}
 			foreach (var (id, t) in _tuiles)
 			{
-				float s = 0f;
+				float s = max;
 				if (temperature.ContainsKey(id))
 				{
 					var td = temperature[id].AsGodotDictionary();
-					if (td.ContainsKey("snow")) s = Mathf.Clamp((float)td["snow"].AsDouble(), 0f, 1f);
+					s = td.ContainsKey("snow") ? Mathf.Clamp((float)td["snow"].AsDouble(), 0f, 1f) : 0f;
 				}
 				if (s != t.Neige) { t.Neige = s; t.Mat.SetShaderParameter("neige", s); }
 			}
@@ -205,11 +214,13 @@ namespace Symbiose
 			foreach (var t in _tuiles.Values) t.Mat.SetShaderParameter("mat_terre", j.Tex[GeometrieSol(t.Sol)]);
 		}
 
-		/// <summary>E5 : une géométrie par famille de sol, la palette fait la teinte.</summary>
+		/// <summary>E5 : une géométrie par famille de sol, la palette fait la teinte.
+		/// RETOURS F5 ③ (D146 c) : la terre NUE est de la terre FINE (la motteuse la faisait
+		/// paraître paillée partout ; elle reste au compost et aux pots) ; les allées
+		/// (WorldView.PoserAllees) sont du gravier (géométrie sable_gravier, palette pierre).</summary>
 		private static string GeometrieSol(string sol) => sol switch
 		{
-			"terre" => "terre_motteuse",
-			"sable" => "sable_gravier",
+			"sable" or WorldView.SolAllee => "sable_gravier",
 			_ => "terre_fine",
 		};
 
@@ -227,7 +238,9 @@ namespace Symbiose
 			Partout("pal_paillis", pail);
 			Partout("pal_neige", neige);
 			foreach (var t in _tuiles.Values)
-				t.Mat.SetShaderParameter("pal_terre", PaletteIndexee.Palette(WorldView.CouleurSol(t.Sol)));
+				t.Mat.SetShaderParameter("pal_terre", t.Sol == WorldView.SolAllee
+					? PaletteIndexee.PaletteNommee("pierre")   // allées : gravier gris chaud (RETOURS F5 ③)
+					: PaletteIndexee.Palette(WorldView.CouleurSol(t.Sol)));
 			PoserPalettesEau();   // ④ : sol sec, tourbe, vase, eau
 		}
 

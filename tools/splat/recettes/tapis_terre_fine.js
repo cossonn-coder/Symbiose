@@ -13,9 +13,15 @@
 
 const { fond, seuils, parM2, grain } = require('../lib/tapis');
 
-const MIETTES_M2 = 900;
+// RETOURS F5 SPLATS ③ (D146 c « le sol a l'air paillé partout », repris du stash « pixelart④ ») :
+// c'est désormais LE sol nu de la terre ET de l'argile (la terre motteuse n'est plus posée par la
+// vue sur le sol nu : compost et pots seulement). Grain discret, presque uni de ×1 à ×4 : grande
+// ondulation quasi éteinte (elle marbrait le sol en camouflage), miettes plus rares, anti-moucheté
+// (`filtre`, lib/style.js). Les creux (tons 0-1) restent ~10 % : la flaque naissante a encore où
+// se loger (TapisSol.Eau.cs, « creux d'abord »).
+const MIETTES_M2 = 380;
 
-const sol = fond([[6, 0.35], [20, 0.3], [56, 0.18]]);
+const sol = fond([[6, 0.1], [20, 0.1], [56, 0.07]]);
 
 function objets(K, g, P) {
   const out = [];
@@ -23,4 +29,4 @@ function objets(K, g, P) {
   return out;
 }
 
-module.exports = { nom: 'tapis_terre_fine', geometrie: 'terre_fine', sol, objets, ton: seuils([-0.35, -0.1, 0.18, 0.4]) };
+module.exports = { nom: 'tapis_terre_fine', geometrie: 'terre_fine', sol, objets, filtre: true, ton: seuils([-0.3, -0.08, 0.16, 0.4]) };
