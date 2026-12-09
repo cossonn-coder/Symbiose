@@ -14,5 +14,5 @@ Cause principale de l'écart jeu ↔ tomate (lue au code) : la cuisson du jeu es
 (`tools/splat/cuire.js` `sunK = 0`, `dither 0`) ; la tomate a un vrai soleil et un léger tramage.
 
 Conception : `docs/rendu/splatting/conception_stylisation_pixelart.md`. Sprint :
-`sprints/rendu/splatting/sprint_stylisation_pixelart/` (6 tronçons, porte de décision au ① sur le temps de
+`sprints/_clos/sprint_stylisation_pixelart/` (6 tronçons, porte de décision au ① sur le temps de
 cuisson, golden `bce813af…` intact). `passe_pixelart` close à ③ ; ses ④⑤ retournent à D146.

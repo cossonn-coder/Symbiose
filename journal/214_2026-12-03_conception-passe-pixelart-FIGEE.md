@@ -1,7 +1,7 @@
 ## 2026-12-03 — Conception PASSE PIXEL-ART des splats (D145, absorbe D146 + D144) FIGÉE
 
 `/conception D145`, sur la base de la planche ancien ↔ splats de D147. Doc :
-`docs/rendu/splatting/conception_passe_pixelart.md`. Sprint : `sprints/rendu/splatting/sprint_passe_pixelart/`
+`docs/rendu/splatting/conception_passe_pixelart.md`. Sprint : `sprints/_clos/sprint_passe_pixelart/`
 (6 tronçons, golden `bce813af…` intact prévu partout).
 
 Diagnostic : poids et « tas de patates » ont la même cause, D4 cuisait chaque palier en pixels natifs

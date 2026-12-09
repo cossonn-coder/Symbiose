@@ -24,4 +24,4 @@ Refactor de fin de sprint : aucun fichier touché au-dessus de 300 LDC → rien 
 Retour Nico pendant le sprint : godets de semis d'intérieur dessinés sur la maison jugés laids → **D148** (onglet
 « Semis intérieur » du `ConsultationPanel`).
 
-État et checklist F5 : `sprints/rendu/splatting/sprint_stylisation_pixelart/00_etat.md` §F5.
+État et checklist F5 : `sprints/_clos/sprint_stylisation_pixelart/00_etat.md` §F5.
