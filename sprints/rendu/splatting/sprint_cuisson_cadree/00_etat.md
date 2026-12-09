@@ -1,6 +1,6 @@
 # Sprint CUISSON CADRÉE (D146 t) — état partagé
 
-**État** : conception figée le 2026-12-09 ; **① FAIT 2026-12-10** (porte ② OUVERTE, porte ③ FERMÉE [VM]) ; **② FAIT 2026-12-10**.
+**État** : **SPRINT CLOS CÔTÉ CODE le 2026-12-10** (① fait, ② fait, ③ sauté (porte fermée [VM]), ④ fait) ; reste le **F5 de Nico** (§F5).
 Conception : `docs/rendu/splatting/conception_cuisson_cadree.md`. Pure vue C# + outillage ; golden
 **`bce813af…` INTACT partout** (`data/code/` jamais touché).
 
@@ -27,15 +27,47 @@ Conception : `docs/rendu/splatting/conception_cuisson_cadree.md`. Pure vue C# + 
 |---|---|---|
 | ① | `01_outillage_cause_pan.md` — cause pire fenêtre par palier, ventilation pixels, banc pan, mesure VM, portes | **fait 2026-12-10** |
 | ② | `02_poses_atteignables.md` — réserver seulement les poses atteignables (SOUS PORTE ②) | **fait 2026-12-10** (réservés vides 72-75 % → 0 %, rectangles ×16 210→42 Mo) |
-| ③ | `03_cuisson_cadree.md` — recadrage sur `MargeVue.Cadre`, interrupteur, garde-fou pan (SOUS PORTE ③) | **sauté (porte fermée [VM])** — sauf si le rapport C du PC la rouvre (cf. ① verdict) |
-| ④ | `04_vue_cloture.md` — §F5 pour Nico, docs, DETTE D146 (t), BACKLOG, journal | à faire |
+| ③ | `03_cuisson_cadree.md` — recadrage sur `MargeVue.Cadre`, interrupteur, garde-fou pan (SOUS PORTE ③) | **sauté (porte fermée [VM])** — aucun code écrit, pas d'interrupteur ; rouvrable si le rapport C du PC le justifie (§F5 point 2) |
+| ④ | `04_vue_cloture.md` — §F5 pour Nico, docs, DETTE D146 (t), BACKLOG, journal | **fait 2026-12-10** |
 
 Un tronçon sous porte fermée se marque « sauté (porte fermée) », ce n'est pas un échec.
 
 ## §REPRISE
-Prochain : **④** (② fait ; ③ à marquer « sauté (porte fermée [VM]) »). ③ sauté (porte FERMÉE [VM]) ; ④ doit faire lire au PC la ligne « pire fenêtre »
-du rapport C à ×16/×32 immobile + le banc de pan à la main, et verser le constat « pinceau CPU au pan » en dette.  ④ ajoute au §F5 : vent qui forcit puis faiblit à ×16 (pas de plante figée/qui saute, pas d’à-coup neuf au pan) [②].
-Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
+**Sprint CLOS côté code.** Suite = **F5 de Nico au PC** (§F5 ci-dessous) ; ses retours se versent dans
+D146 (t) (`DETTE.md`), pas en dette neuve. Si la ligne « pire fenêtre » du PC à ×16/×32 est dominée par le
+rendu GPU / les pages neuves avec des postes CPU faibles → la porte ③ peut être rouverte : relancer
+`03_cuisson_cadree.md` tel quel (kickoff intact). Sinon le remède des à-coups de pan est le **pinceau CPU**
+(D146 (t)), à concevoir dans une `/conception` dédiée. Puis archiver le sprint sous `sprints/_clos/`.
+
+## F5 — liste pour Nico (PC, après `git pull` + build)
+③ est **sauté** (porte fermée [VM]) : **aucun recadrage n'existe** — pas d'interrupteur, pas de trou au bord,
+pas d'ombre rognée, pas de faux contour dus à ce sprint. Seul ② (poses réservées = atteignables) change le jeu.
+Lancer le monde habituel (vent présent si possible ; le banc VM utilisait `full` seed 42).
+
+**Rapports à coller (touche C = rapport C, touche Z = rapport Z)**
+1. **Rapport C immobile** : rester ~20 s **sans bouger** à ×8, puis ×16, puis ×32, puis appuyer sur C.
+   Lignes à lire sous chaque palier : **« pire fenêtre : … »** (cause : postes CPU dont `plantes _Draw`,
+   `cuisson (file)`, GC, rendu, pages neuves, Mpx) et **« plantes »** (peints / réservés vides / bourrage ;
+   parmi les peints : hors cadre / hors écran). Attendu après ② : « réservés vides » proche de 0 % (VM :
+   72-75 % → 0 % [VM llvmpipe, n=1]).
+2. **Porte ③ (à relire par moi sur ce rapport)** : en F5 la ligne dit « rendu non mesuré » (mesure GPU allumée
+   seulement au banc) → regarder le **« reste »**. Si à ×16/×32 la pire fenêtre est dominée par le reste /
+   les pages neuves avec des postes CPU faibles → ③ pourrait être rouverte. Si elle est dominée par
+   `plantes _Draw` / `cuisson (file)` → c'est le pinceau CPU (verdict VM confirmé), ③ reste fermée.
+3. **Pan à la main** (~20 s de flèches continues) à ×16 puis à ×32, puis C : relire « pire fenêtre » et
+   « plantes ». Le p95 du pan à ×16 est monté 424 → 500 ms au ② [VM, n=1, charges différentes] : dire si
+   le pan ×16 a un **à-coup nouveau** par rapport à avant.
+4. **Rapport Z** : quelques zooms ×8 ↔ ×16 ↔ ×32 aller-retour, puis Z.
+
+**Ressenti**
+5. **Vent qui forcit puis faiblit à ×16** (attendre un coup de vent, ou une saison venteuse) : aucune plante
+   **figée** (qui ne se balance plus) ni qui **saute** (change brusquement de pose) quand le vent change.
+6. **Pan ×16 et ×32** : plus fluide, pareil, ou pire qu'avant ce sprint ?
+7. Pas de **crash** à ×16/×32 (précuisson attendue plus basse au vent : ×16 rectangles 210 → 42 Mo [VM, n=1]).
+
+**Optionnel (outillage, VM ou PC sous Linux)** : le nouveau banc de pan `--capture-banc-pan=Z:SEC[:CMS]`
+(`tools/capture_vm.sh -N 16:10`, avec `-v 0.6` pour le vent — pas `-v 0,6`) rejoue une traversée à vitesse
+constante ; utile seulement si Nico veut comparer deux versions à l'identique.
 
 ## Journal des tronçons
 
@@ -122,3 +154,12 @@ pan -N Z:10 (moy · méd · p95 · >100 ms / images)  avant [charge 4,6-6,0]  �
   Images > 33 ms : 100 % avant comme après (llvmpipe). Une 1ʳᵉ série « avant » sous charge 13 (moy. ×16 392, ×32 450)
   a été écartée (machine occupée). Le p95 ×16 au pan monte (424 → 500 [n=1, charges différentes]) : à relire au PC ;
   les pires images restent le pinceau CPU (`plantes _Draw` / `vectoriel`), conforme au verdict ③ du ①.
+
+### ③ Cuisson recadrée — SAUTÉ 2026-12-10 (porte fermée [VM])
+Pas un échec : la porte ③ exige des à-coups dominés par raster GPU / pages / Mpx ; au pan ils viennent du pinceau
+CPU (verdict ①). Aucun code écrit ; kickoff `03_cuisson_cadree.md` conservé intact pour une réouverture éventuelle.
+
+### ④ Vue / clôture — FAIT 2026-12-10 (golden `bce813af…` intact, aucun C# touché)
+§F5 ci-dessus ; `docs/rendu/splatting/conception_cuisson_cadree.md` §8 « Résultat » ; `DETTE.md` D146 (t) =
+partiellement résolu (gaspillage « réservé vide » supprimé ; à-coups de pan = pinceau CPU, ouvert dans (t), pas de
+dette neuve) ; `BACKLOG.md` ; journal (entrée 220).

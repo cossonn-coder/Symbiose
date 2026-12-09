@@ -262,6 +262,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-09 — conception **RETOURS F5 DES SPLATS** (D146 + D148) FIGÉE : paliers ×2 d2 / ×16-×32 d8 sous porte chiffrée, sol nu sombre, ombres, liseré du vivant, onglet Semis intérieur ; 7 tronçons, golden intact](journal/217_2026-12-09_conception-retours-f5-splats-FIGEE.md)
 - [2026-12-09 — sprint **RETOURS F5 DES SPLATS** (D146 + D148) CLOS côté code (①→⑦) : densité 8 cuite (×16/×32), ×2 en densité 2, sol nu sombre + allées + ombres 0,45 + liseré du vivant, onglet Semis intérieur ; golden `bce813af…` intact ; F5 au nouveau PC](journal/218_2026-12-09_sprint-retours-f5-splats-CLOS.md)
 - [2026-12-09 — conception **CUISSON CADRÉE** (D146 t) FIGÉE : critère fluidité ×16/×32, outillage d'abord (cause des à-coups par palier, banc de pan), poses atteignables + recadrage sous portes ; 4 tronçons, golden intact](journal/219_2026-12-09_conception-cuisson-cadree-FIGEE.md)
+- [2026-12-10 — sprint **CUISSON CADRÉE** (D146 t) CLOS côté code : outillage « pire fenêtre » + banc de pan, poses réservées = atteignables (réservés vides 72-75 % → 0 % [VM, n=1]), ③ sauté (porte fermée [VM] : à-coups de pan = pinceau CPU, reste en D146 t) ; golden `bce813af…` intact ; F5 au PC](journal/220_2026-12-10_sprint-cuisson-cadree-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

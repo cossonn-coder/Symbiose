@@ -103,3 +103,24 @@ trou au bord, ombre rognée), docs, DETTE D146 (t), BACKLOG, journal.
 - N'optimise pas le pinceau CPU (`DrawVector`) : s'il est la cause, c'est une dette séparée.
 - Ne change pas la densité de cuisson par palier (R2/R3 de `conception_retours_f5_splats.md`).
 - Pas de cuisson par tuiles fixes : chaque tuile rejouerait le dessin entier de la plante (CPU × tuiles).
+
+## 8. Résultat (sprint clos côté code le 2026-12-10)
+
+- **Outillage (①)** : ligne « pire fenêtre » par palier au rapport C (`world/WorldView.PerfPalierCause.cs`),
+  ventilation peints / réservés vides / bourrage puis hors cadre / hors écran (`visuals/PrecuissonPlantes.cs`,
+  remplace l'ancien « % hors écran »), banc de pan `--capture-banc-pan=Z:SEC[:CMS]` (`tools/capture_vm.sh -N`).
+  Écart de prémisse : le pinceau de cuisson (`DrawVector`) est chronométré dans « plantes _Draw », pas dans
+  « cuisson (file) ».
+- **Porte ② OUVERTE** : réservés vides sous vent 0,6 = 72 % à ×16, 75 % à ×32 [VM llvmpipe, n=1] (seuil 25 %).
+- **② fait** (`PlantBaker.Begin` réserve les poses atteignables, hystérésis à géométrie identique) : réservés
+  vides 72-75 % → 0 %, rectangles ×16 210 → 42 Mo, ×32 97 → 15 Mo, pire fenêtre immobile ×16 863 → 213 ms
+  [VM llvmpipe, n=1, charge ~6]. Pan ×16 p95 424 → 500 ms [VM, n=1, charges 4,6-6,0 puis 7,2-7,7] : non
+  conclusif, à relire au PC.
+- **Porte ③ FERMÉE [VM]** : hors cadre ≥ 50 % (82-90 % immobile, 95-100 % au pan) mais les pires images du
+  pan sont le **pinceau CPU** (`plantes _Draw` 374-838 ms, `plantes vectoriel` jusqu'à 618 ms [VM, n=1 par
+  case]) ; recadrer recuirait au pan → contraire à C1. **③ sauté, aucun code écrit, pas d'interrupteur
+  `CuissonCadree.Active`** ; kickoff `03_cuisson_cadree.md` conservé, rouvrable si le rapport C du PC montre
+  des à-coups dominés par le rendu / les pages neuves (llvmpipe rastérise sur CPU : le verdict VM n'est pas
+  une preuve côté GPU).
+- **Reste** : les à-coups de pan ×8-×32 viennent du pinceau CPU (dessin vectoriel de la plante entière à chaque
+  cuisson + tracé vectoriel des plantes en attente d'image) — versé dans DETTE D146 (t), remède hors sprint (§7).
