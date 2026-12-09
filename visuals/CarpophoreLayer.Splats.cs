@@ -36,7 +36,8 @@ namespace Symbiose
 		private const float PutrideSec = 1.5f;    // putréfaction, avant le fondu de sortie
 		private const float Assombri = 0.4f;      // palette putride : couleur assombrie de 40 %
 		private const float MinZoomPieces = 2f;   // palier AFFICHÉ dès lequel les pièces se montrent
-		// STYLISATION ④ : plus petite DENSITÉ cuite (palier affiché ×2 = densité 1, taille nature).
+		// STYLISATION ④ : plus petite DENSITÉ cuite (palier affiché ×2 = densité 1, taille nature ;
+		// densité 2 depuis RETOURS F5 ② : plancher sans effet, gardé pour la table DensiteMax).
 		private const float DensiteMinPieces = 1f;
 		private const float PxParCmX1 = 0.39f;    // cap (px à ×1) → taille vue cm (classes ④)
 		private static readonly string[] StadesPousse = { "bouton", "mi", "ouvert" };

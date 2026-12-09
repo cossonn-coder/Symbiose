@@ -94,7 +94,7 @@ namespace Symbiose
 		// STYLISATION ④ (S6, pixel de dessin 4 px écran dès ×2) : la maille suit la DENSITÉ du palier
 		// affiché, plus le palier lui-même (avant : Min(CurrentZoom, 4)). Le kit pose ses pièces à
 		// 1 texel = 1/ZoomConstr px canvas ; la caméra agrandit ×zoom/densité → 2 px internes = 4 px
-		// écran de ×2 à ×8, 8 / 16 px à ×16 / ×32 (comme les plantes). ×2 lit la maille ×1, ×4 la ×2,
+		// écran de ×2 à ×8, 8 / 16 px à ×16 / ×32 (comme les plantes). ×2 lit la maille ×1 (×2 depuis RETOURS F5 ②), ×4 la ×2,
 		// ×8-×32 la ×4. Effet de bord ASSUMÉ : les détails fins (DetailZoom, seuil sur ZoomConstr)
 		// n'apparaissent plus qu'à partir du palier affiché ×4 (densité 2).
 		private static float ZoomMaille => Mathf.Min(WorldView.ZoomDensite, MaxZoom);

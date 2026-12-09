@@ -296,6 +296,22 @@ namespace Symbiose
 		private const int ReserveMax = 2;
 		private static readonly List<AtlasPage> _reserve = new();
 
+		/// <summary>RETOURS F5 SPLATS ② (remède D146 t) : rend la réserve à la mémoire vidéo.
+		/// Appelé par BakeQueue quand le cadre d'un NOUVEAU palier est prêt : la réserve,
+		/// remplie par les pages vidées pendant la transition, ne sert plus (mesuré au ① :
+		/// 2 pages = 32 Mo, 20 % de la précuisson ×16 [VM, n=1]). Elle se reforme d'elle-même
+		/// si les recuissons du palier vident à nouveau des pages.</summary>
+		public static void RendreReserve()
+		{
+			foreach (var p in _reserve)
+			{
+				TotalBytes -= p.Bytes;
+				DetruitesTotal++;
+				if (GodotObject.IsInstanceValid(p.Vp)) p.Vp.QueueFree();
+			}
+			_reserve.Clear();
+		}
+
 		private static AtlasPage CreerPage(Vector2I taille, float zoom, bool dediee)
 		{
 			if (!dediee && _reserve.Count > 0)

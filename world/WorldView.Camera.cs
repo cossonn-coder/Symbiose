@@ -24,18 +24,26 @@ namespace Symbiose
 		//    la densité et posée en coordonnées canvas est grossie par la Camera2D, en filtre
 		//    Nearest (défaut projet) : gros pixels francs.
 		// STYLISATION ② (D145 suite, conception §3.1) : pixel de dessin de 4 px ÉCRAN dès ×2
-		// (le SubViewport double déjà : 1 px interne = 2 px écran) → la densité est la MOITIÉ
-		// du palier de ×2 à ×8, plafonnée à ×4 au-delà :
+		// (le SubViewport double déjà : 1 px interne = 2 px écran) → la densité était la MOITIÉ
+		// du palier de ×2 à ×8, plafonnée à ×4 au-delà (×2 en densité 1 : révisé ci-dessous).
+		// RETOURS F5 SPLATS ② (D146, R2) : ×2 lit la DENSITÉ 2 (sa planche ×2, déjà sur disque,
+		// lue jusque-là par ×4) au lieu de la densité 1 agrandie (la « myopie » du F5) : pixel de
+		// 2 px écran comme ×1. La densité suit le palier jusqu'à ×2, sa moitié au-delà :
 		//   palier  ×0,5  ×1  ×2  ×4  ×8  ×16  ×32 (×64 banc)
-		//   densité  0,5   1   1   2   4   4    4    4
-		//   agrand.   1    1   2   2   2   4    8    16
+		//   densité  0,5   1   2   2   4   4    4    4      (DensiteMax = 4, aujourd'hui)
+		//   agrand.   1    1   1   2   2   4    8    16
+		//   densité  0,5   1   2   2   4   8    8    8      (DensiteMax = 8, au ⑤ : planches ×8)
+		//   agrand.   1    1   1   2   2   2    4    8
+		// ⚠️ DensiteMax reste à 4 tant que les planches ×8 ne sont pas cuites (⑤) : les sites
+		// qui lisent une planche à la densité (TapisMateriaux, PiecesSol, SplatPlanches…) sont
+		// listés au journal du ② (sprint_retours_f5_splats/00_etat.md) avec leur repli.
 		// ⚠️ Densite n'est PAS idempotente (Densite(4) = 2) : on l'applique à un PALIER
 		// affiché, jamais à une densité. Pour borner une densité : Min(z, DensiteMax).
 		// 📖 Pédagogie (embarqué) : c'est un écran 16 bits piloté en « pixel doubling » — la
 		// mémoire image reste à la résolution native, le contrôleur d'affichage duplique.
 		public const float DensiteMax = 4f;
 		/// <summary>Zoom de densité d'un PALIER affiché (table ci-dessus).</summary>
-		public static float Densite(float z) => z <= 1f ? z : Mathf.Min(z / 2f, DensiteMax);
+		public static float Densite(float z) => z <= 2f ? z : Mathf.Min(z / 2f, DensiteMax);
 		/// <summary>Facteur entier d'agrandissement Nearest d'un palier (table ci-dessus).</summary>
 		public static int Agrandissement(float z) => Mathf.Max(1, Mathf.RoundToInt(z / Densite(z)));
 		/// <summary>Zoom de densité du palier courant (échelle de cuisson et de lecture).</summary>

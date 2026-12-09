@@ -1,6 +1,6 @@
 # Sprint RETOURS F5 DES SPLATS (D146 + D148) — état partagé
 
-**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① FAIT (porte densité 8 **OUVERTE**) ; prochain = ②.
+**État** : conception FIGÉE le 2026-12-09 (`/conception D146`). ① ② FAITS (porte densité 8 **OUVERTE**) ; prochain = ③.
 Conception : `docs/rendu/splatting/conception_retours_f5_splats.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage ; `data/code/` jamais touché).
 
@@ -15,7 +15,7 @@ palette) · R8 D148 dans ce sprint, pas d'indice sur la maison · R9 butineurs g
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_outillage_rapport_porte.md` — rapport C par palier × famille, diagnostic (t), PORTE densité 8 | **fait 2026-12-09** (golden intact, build vert ; porte OUVERTE) |
-| ② | `02_paliers_vue.md` — ×2 densité 2, latence ×1, sites densité 8 listés (sans activer) | à faire |
+| ② | `02_paliers_vue.md` — ×2 densité 2, latence ×1, sites densité 8 listés (sans activer) | **fait 2026-12-09** (golden intact, build vert ; remède réserve partiel) |
 | ③ | `03_contraste_nettete.md` — sol nu sombre, allées, ombres, liseré | à faire |
 | ④ | `04_objets.md` — fruits, pollen, cheminée, porte | à faire |
 | ⑤ | `05_recuisson_densite8.md` — densité 8 (si porte), ×0,5 aplats, bascule ×16/×32 | à faire |
@@ -40,9 +40,10 @@ Ordre voulu : les recettes changent au ③④ AVANT la recuisson ⑤ (la densit�
 `rendre_coin.js` (scène 219 s, 30-84 s par vue [VM, n=1]).
 
 ## §REPRISE
-`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ②).
-Porte densité 8 OUVERTE → ② prépare la table densité 8 à ×16/×32 (R2) ; ⑤ cuit la densité 8
-(`SYMBIOSE_DENSITE_MAX=8` existe déjà, cf. ①). ② reprend aussi le remède (t) « réserve rendue au changement de palier ».
+`/sprint-auto sprint_retours_f5_splats` : lire `CLAUDE.md` + ce fichier + le premier kickoff « à faire » (= ③).
+Porte densité 8 OUVERTE ; ② a livré ×2 en densité 2 et la table DensiteMax=8 (commentée, NON activée) ;
+⑤ cuit la densité 8 (`SYMBIOSE_DENSITE_MAX=8`, cf. ①) PUIS passe `DensiteMax` à 8 en traitant la liste
+« sites densité 8 » du journal ② (repli par famille absent : à poser au ⑤ ou à cuire TOUTES les familles d'un coup).
 Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
 
 ## Journal des tronçons
@@ -93,3 +94,44 @@ Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
 - Fichiers : `visuals/PrecuissonPlantes.cs` (neuf), `PrecuissonFamilles.cs`, `AtlasPages.cs`, `SplatPlanches.cs`,
   `PlantBaker.cs`, `world/WorldView.PerfPaliers.cs`, `WorldView.PerfReport.cs`, `tools/capture_vm.sh` (`-y`),
   `tools/splat/lib/iso.js`, `tools/splat/README.md`, `DETTE.md` (D146 t). Rien dans `assets/` ni `data/code/`.
+
+### ② Paliers côté vue — FAIT 2026-12-09 (golden `bce813af…` intact, build vert 0 avert.)
+- **×2 en densité 2** : `Densite(z) = z ≤ 2 ? z : min(z/2, DensiteMax)` (`world/WorldView.Camera.cs`), table
+  pédagogique refaite (2 lignes : DensiteMax 4 aujourd'hui, 8 au ⑤). ×4/×8 inchangés par construction
+  (Densite(4)=2, Densite(8)=4). Captures `-b full -c 1000,1500 -w 14 -v 0 -z 2|4` lues : ×2 net (pixel 2 px,
+  merles et pousses lisibles), ×4 conforme au style figé. Commentaires périmés retouchés (DecorLayer, Carpophore).
+- **Coût ×2** (rapport C, parcours `-y 20:4,2,16,1`, même banc, avant = densité 1 rétablie le temps d'un run) :
+  précuisson **34 → 105 Mo**, plantes 32,6 → 98,5 Mo (2 → 6 pages), 143 → 219 appels, 11 → 9 FPS, p95 130 →
+  420 ms [VM llvmpipe, charge `uptime` 6,6 → 7,4, n=1 par mesure]. Reste ≤ ×16 (108 Mo) : accepté (R2), à relire au PC.
+- **Remède (t) réserve** : `AtlasPages.RendreReserve()` + `BakeQueue.RendreReserveAuPalier()` (≥ 2 images après un
+  changement de palier ET file au repos → réserve rendue ; elle se reforme si le palier revide des pages).
+  Parcours du ① rejoué (`-y 20:4,8,16,32,1`, charge 6,8 → 12,2) : ×8 158 → **142 Mo** (réserve 16 → 0),
+  ×16 161 → **145 Mo** (réserve 2 → **1** page) [VM, n=1]. **Partiel** : à ×16 une vidange après l'arrivée
+  (pages partagées à 44 %) re-remplit une page de réserve — gain −16 Mo, pas −32. Le reste = cuisson par morceaux,
+  déjà en dette D146 (t). Pour ⑤ : la marge précuisson densité 8 ×16 passe de ~548 à ~532 Mo [extrapolé].
+- **Latence ×1 (D146 s)** : arrivée 13,3-15,6 s [VM, 3 runs, charge 7-12] = « 138 plantes en 107 images
+  (15,4 s) » : la file cuit ~1,3 plante/image, bornée par le budget 80 segments / 4 ms par image (pinceau
+  1,9 ms/plante) à ~7 FPS. **Pas de cause locale** (ni rafale, ni bug : c'est le budget anti-saccade voulu) →
+  rien changé ; au PC (60 FPS, pinceau plus rapide) ≈ 107 images ≈ 1,8 s [extrapolé]. À relire au rapport C du PC.
+- **Sites densité 8 pour ⑤** (passer `DensiteMax` 4 → 8 SANS planches ×8 casserait ceux-ci) :
+  - `TapisMateriaux.Lire` (boucle `z ≤ DensiteMax` sur `ZoomPaliers`) : un `x8` absent de `tapis.json` →
+    **tout le tapis retombe à l'ancien sol** (return). Cuire les tapis ×8 AVANT la bascule.
+  - `SplatPlanches.Trouver` (feuilles/organes `PlantRenderer.Splats|SplatsOrganes|SplatsDetails`, `Limbes`,
+    `Ecorce`, `EcorceBas`) : pièce ×8 absente → false → **ancien dessin généré** (pas de trou, rupture de style).
+    Aucun repli ×4-agrandi : la pièce est posée à 1 texel = 1/densité canvas → un repli doit aussi doubler l'échelle.
+  - `PiecesSol.JeuDe` (sol, litières, bois mort, traces, structures, faune `FaunePieces`, carpophores, éclaboussures,
+    météo) : borne à DensiteMax ; jeu ×8 absent → `_rates` → **ancien dessin**. `Poser` pose au grain du jeu
+    (`j.Palier`) SAUF les appelants qui passent `texelsParUnite` (MaisonSplats `Tpu`) : un repli générique
+    « ×4 si ×8 absent » dans JeuDe serait juste pour les premiers, faux pour ceux-là.
+  - **Repli existant** : `MaisonSplats.Piece` (planche absente → palier `z/2`, texels doublés) = le modèle.
+    `MaisonSplats.ChargerMateriau`, `StructuresSplats.Bois|Pave` : clé `x8` absente → null → ancien dessin.
+  - `PlantRenderer.KitSplats` / `DecorLayer` : `ZoomMaille = min(densité, 4)` et `k = round(densité/4)` → à
+    densité 8, k = 2 : l'atlas haut lisière ×8 se construit (code D145 déjà prêt). Lisière non recuite (①).
+  - `WeatherSky` : `PalierPlafond = 8` et `Agrandissement(min(z, 8))` → inchangé (×8 = densité 4 dans les deux tables).
+  - `CarpophoreLayer`, `EclaboussuresLayer` : `Clamp(…, DensiteMax)` → suivent seuls.
+  - `PlantBaker` : `MaxSidePx = 16384` (une plante > 2048 px cuit en page dédiée, plus fréquent à densité 8 —
+    compté dans l'extrapolation ①). Outillage : `PALIERS_TROUS = [iso.DENSITE_MAX]` (cuire.js) suit la variable.
+  - Conclusion : le plus simple au ⑤ = **cuire toutes les familles ×8 puis basculer** ; un repli par famille
+    sûr demanderait un « palier réellement lu » rendu par chaque chargeur (comme MaisonSplats) — non fait ici.
+- Fichiers : `world/WorldView.Camera.cs`, `visuals/AtlasPages.cs`, `visuals/BakeQueue.cs`, `visuals/DecorLayer.cs`
+  (commentaire), `visuals/CarpophoreLayer.Splats.cs` (commentaire). Rien dans `assets/` ni `data/code/`.

@@ -45,6 +45,12 @@ namespace Symbiose
 		private static int BudgetSegments => ModeChargement ? SegmentsPerFrameChargement : SegmentsPerFrame;
 		/// <summary>Plus rien à cuire qui puisse l'être, et rien en vol : le cadre est prêt.</summary>
 		internal static bool AuRepos { get; private set; }
+		// RETOURS F5 SPLATS ② (remède D146 t) : palier vu par la file et image de son changement ;
+		// la réserve de pages est rendue quand le cadre du nouveau palier est prêt (≥ 2 images
+		// après, comme la mesure d'arrivée de WorldView.PerfPaliers : pas un repos d'avant la salissure).
+		private static float _palierVu = -1f;
+		private static ulong _imagePalier;
+		private static bool _reserveARendre;
 		// Libération des images hors champ : balayage espacé (pas chaque frame).
 		private const int ReleaseEveryFrames = 15;
 
@@ -172,6 +178,7 @@ namespace Symbiose
 			AtlasPages.Creees = 0;
 			ProcessFile();
 			AuRepos = _inFlight.Count == 0 && (_eligibles.Count == 0 || _pick.Count == 0);
+			RendreReserveAuPalier();
 			long us = (long)(Time.GetTicksUsec() - u0);
 			if (us > ImageLenteUs)
 				GD.Print($"[Cuisson] image lente {us / 1000.0:F1} ms : rendu→affiché {_commitUs / 1000.0:F1} ms, "
@@ -179,6 +186,21 @@ namespace Symbiose
 					+ $"{_beginUsMax / 1000.0:F1} ms ({_beginMaxSegs} seg.), {AtlasPages.Creees} page(s) "
 					+ $"créée(s) en {AtlasPages.CreationUs / 1000.0:F1} ms, {AtlasPages.Pages} pages.");
 			PerfPostes.Fin(PerfPostes.Poste.CuissonFile, t0);
+		}
+
+		private static void RendreReserveAuPalier()
+		{
+			ulong image = Engine.GetProcessFrames();
+			if (WorldView.CurrentZoom != _palierVu)
+			{
+				_reserveARendre = _palierVu >= 0f;   // le montage n'est pas un changement
+				_palierVu = WorldView.CurrentZoom;
+				_imagePalier = image;
+				return;
+			}
+			if (!_reserveARendre || !AuRepos || image < _imagePalier + 2) return;
+			_reserveARendre = false;
+			AtlasPages.RendreReserve();
 		}
 
 		private void ProcessFile()
