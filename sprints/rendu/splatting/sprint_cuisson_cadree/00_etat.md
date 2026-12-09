@@ -1,6 +1,6 @@
 # Sprint CUISSON CADRÉE (D146 t) — état partagé
 
-**État** : conception figée le 2026-12-09 ; **① FAIT 2026-12-10** (porte ② OUVERTE, porte ③ FERMÉE [VM]).
+**État** : conception figée le 2026-12-09 ; **① FAIT 2026-12-10** (porte ② OUVERTE, porte ③ FERMÉE [VM]) ; **② FAIT 2026-12-10**.
 Conception : `docs/rendu/splatting/conception_cuisson_cadree.md`. Pure vue C# + outillage ; golden
 **`bce813af…` INTACT partout** (`data/code/` jamais touché).
 
@@ -26,15 +26,15 @@ Conception : `docs/rendu/splatting/conception_cuisson_cadree.md`. Pure vue C# + 
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_outillage_cause_pan.md` — cause pire fenêtre par palier, ventilation pixels, banc pan, mesure VM, portes | **fait 2026-12-10** |
-| ② | `02_poses_atteignables.md` — réserver seulement les poses atteignables (SOUS PORTE ②) | à faire |
+| ② | `02_poses_atteignables.md` — réserver seulement les poses atteignables (SOUS PORTE ②) | **fait 2026-12-10** (réservés vides 72-75 % → 0 %, rectangles ×16 210→42 Mo) |
 | ③ | `03_cuisson_cadree.md` — recadrage sur `MargeVue.Cadre`, interrupteur, garde-fou pan (SOUS PORTE ③) | **sauté (porte fermée [VM])** — sauf si le rapport C du PC la rouvre (cf. ① verdict) |
 | ④ | `04_vue_cloture.md` — §F5 pour Nico, docs, DETTE D146 (t), BACKLOG, journal | à faire |
 
 Un tronçon sous porte fermée se marque « sauté (porte fermée) », ce n'est pas un échec.
 
 ## §REPRISE
-Prochain : **②** (porte OUVERTE). ③ sauté (porte FERMÉE [VM]) ; ④ doit faire lire au PC la ligne « pire fenêtre »
-du rapport C à ×16/×32 immobile + le banc de pan à la main, et verser le constat « pinceau CPU au pan » en dette.
+Prochain : **④** (② fait ; ③ à marquer « sauté (porte fermée [VM]) »). ③ sauté (porte FERMÉE [VM]) ; ④ doit faire lire au PC la ligne « pire fenêtre »
+du rapport C à ×16/×32 immobile + le banc de pan à la main, et verser le constat « pinceau CPU au pan » en dette.  ④ ajoute au §F5 : vent qui forcit puis faiblit à ×16 (pas de plante figée/qui saute, pas d’à-coup neuf au pan) [②].
 Après chaque tronçon : ligne du tableau + entrée au journal ci-dessous.
 
 ## Journal des tronçons
@@ -94,3 +94,31 @@ vent  ×32 460 · 1030 · 24/24 · pires : plantes _Draw 821 + vectoriel 368, ve
   (le rendu y est mesuré seulement au banc : en F5 la ligne dit « rendu non mesuré » → regarder le « reste »). Verser
   en DETTE : **les à-coups de pan à ×8-×32 viennent du pinceau CPU** (`DrawVector` de la plante entière à chaque
   cuisson + tracé vectoriel des plantes en attente d'image) — remède hors sprint (§7).
+
+### ② Poses réservées = poses atteignables — FAIT 2026-12-10 (golden `bce813af…` intact, build vert 0 erreur)
+- `visuals/PlantBaker.cs` `Begin` : réserve `max(BakePosesUtiles, garder)` cellules, `garder` = cellules de l'image
+  affichée si même zoom et page hors vidange (plafonné à `BakePoseCount`). **Hystérésis** : géométrie identique →
+  recuisson sur place, cellules gardées (vides au-delà des peintes) ; géométrie changée → tronqué aux poses utiles
+  (cellules posées de gauche à droite : tronquer = recalculer moins de poses, `x`/`h` recalculés). Jamais plus de
+  `PoseBounds` qu'avant (≤ `BakePoseCount`). Commentaires `BakePoseCount` (= plafond) / `BakePosesUtiles` mis à jour.
+- **Prémisses vérifiées au code** : vent qui FORCIT → `WindWave.Apply` salit toutes les plantes (`forcit`) → Begin
+  voit plus de poses → nouvelle cellule, l'ancienne affichée jusqu'au Commit. `_maxPoseLive` ne change que par
+  `ComputeStiffness`, toujours suivi d'`Invalidate()` (Organs.cs:65, PlantRenderer.cs:418). **Non couvert (préexistant,
+  inchangé)** : l'abri (`SetWindAnchor`, snapshot) qui monte n'invalide pas → `Region` retombe sur la plus couchée
+  peinte jusqu'à la prochaine cuisson, comme avant ② avec `Utiles`.
+- **Mesures** [VM llvmpipe, n=1 par case, `full` seed 42, `-c 1000,1500 -v 0.6`, charge notée] :
+```
+immobile -y 20:16,32   avant [charge 6,2]                         → après [charge 6,1]
+  ×16  p95 355 · pire fen. 863 ms (2 pages DÉDIÉES 479 ms)         → p95 213 · pire 213 ms (1 dédiée 84 ms)
+       21 cuites, 210 Mo rect. : peints 20 % / vides 72 % / bourrage 8 %, 19 dédiées 208 Mo → 41,8 Mo : peints 100 % / vides 0 %, 1 dédiée 16 Mo
+  ×32  p95 276 · pire 312 ms                                       → p95 114 · pire 114 ms
+       10 cuites, 97 Mo : vides 75 %, 10 dédiées                    → 15 Mo : vides 0 %, 0 dédiée
+  précuisson totale ×16 348 → 236 Mo ; ×32 237 → 220 Mo
+pan -N Z:10 (moy · méd · p95 · >100 ms / images)  avant [charge 4,6-6,0]  → après [charge 7,2-7,7]
+  ×16  248 · 182 · 424 · 31/42 (FPS 4,0)                           → 180 · 119 · 500 · 38/56 (FPS 5,6)
+  ×32  275 · 176 · 693 · 38/38 (FPS 3,6)                           → 176 · 101 · 485 · 31/57 (FPS 5,7)
+  fin de pan ×32 : 14 dédiées 215 Mo, vides 64 %                   → 2 dédiées 38 Mo, vides 0 %
+```
+  Images > 33 ms : 100 % avant comme après (llvmpipe). Une 1ʳᵉ série « avant » sous charge 13 (moy. ×16 392, ×32 450)
+  a été écartée (machine occupée). Le p95 ×16 au pan monte (424 → 500 [n=1, charges différentes]) : à relire au PC ;
+  les pires images restent le pinceau CPU (`plantes _Draw` / `vectoriel`), conforme au verdict ③ du ①.

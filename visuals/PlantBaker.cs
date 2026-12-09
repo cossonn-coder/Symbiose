@@ -115,7 +115,17 @@ namespace Symbiose
 		/// false = rien à cuire ou trop grand → la plante reste en direct.</summary>
 		public bool Begin(float zoom)
 		{
-			int poses = _owner.BakePoseCount;
+			// CUISSON CADRÉE ② (D146 t) : on ne RÉSERVE que les poses atteignables au vent
+			// courant (avant : BakePoseCount, jusqu'à 8 cellules dont ~72 % jamais peintes
+			// [VM, n=1]). Hystérésis : quand le vent faiblit, une image de même géométrie
+			// GARDE ses cellules (recuire sur place, sans rendre de mémoire) ; elles ne sont
+			// rendues qu'à un changement de géométrie (palier, croissance, direction, calme).
+			// Le vent qui FORCIT salit déjà toutes les plantes (WindWave.Apply) : plus de
+			// cellules → nouvelle image, l'ancienne reste affichée jusqu'au Commit.
+			int utiles = _owner.BakePosesUtiles;
+			int garder = _shown != null && _shown.Zoom == zoom && !_shown.Slot.Page.Vidange
+				? Mathf.Min(_shown.Poses, _owner.BakePoseCount) : 0;
+			int poses = Mathf.Max(utiles, garder);
 			var cells = new Rect2I[poses];
 			var origins = new Vector2I[poses];
 			int x = 0, h = 0;
@@ -151,6 +161,17 @@ namespace Symbiose
 			}
 
 			bool memeCellule = _shown != null && _shown.Matches(cells, origins, zoom);
+			// Géométrie changée : l'hystérésis ne tient plus → la taille COURANTE. Les
+			// cellules sont posées de gauche à droite : tronquer = recalculer moins de poses.
+			if (!memeCellule && poses > utiles)
+			{
+				poses = utiles;
+				System.Array.Resize(ref cells, poses);
+				System.Array.Resize(ref origins, poses);
+				x = cells[poses - 1].End.X;
+				h = 0;
+				foreach (Rect2I c in cells) h = Mathf.Max(h, c.Size.Y);
+			}
 			// RELIQUATS ① : une nouvelle image doit tenir sous le budget global ; sinon
 			// on rend d'abord la nôtre (périmée), puis on renonce → dessin direct.
 			long besoin = memeCellule ? 0 : 4L * x * h;
@@ -165,8 +186,8 @@ namespace Symbiose
 			}
 			BudgetCuisson.Sortir(_owner);
 			Cell cell = memeCellule ? _shown : NewCell(cells, origins, new Vector2I(x, h), zoom);
-			// D109 (c) : seules les poses ATTEIGNABLES sont peintes ; les cellules
-			// au-delà restent vides (pinceau masqué), jamais affichées (DrawImage).
+			// D109 (c) : seules les poses ATTEIGNABLES sont peintes ; les cellules gardées
+			// au-delà (hystérésis ②) restent vides (pinceau masqué), jamais affichées.
 			// Recuisson SUR PLACE : jusqu'au Commit, on n'affiche que les cellules
 			// peintes à la fois avant et après (jamais une cellule vidée cette frame).
 			_nextUtiles = Mathf.Min(_owner.BakePosesUtiles, poses);
