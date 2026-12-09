@@ -57,3 +57,25 @@ Constats (lecture de l'image, une phrase par bloc) :
   O ON vs O coupé, image 119 ; magenta = pixel assombri par une ombre (2,4 % [n=1]).
 - Constat : ombres portées au nord (haut-droite) en vue 0, silhouettes des tournesols et du tronc ; très pâles à
   l'œil (alpha 0,2), loin de la maquette `maquettes/tomate_x4.png` → intensité à trancher au ⑥ / F5.
+
+## ⑥ Planche finale : jeu vs maquette (2026-12-09)
+- `06_jeu_vs_maquette_x0_5|x1|x2|x4|x8|x16|x32.png` : à gauche, le jeu (`tools/capture_vm.sh -b full -c 1000,1500
+  -w 14 -v 0 -n 200 -z N`, image 199, orientation 0, centre 960×540 de l'écran) ; à droite, la maquette
+  `maquettes/tomate_x*.png` (×16/×32 : `tomate_x*_agrandi.png`, S5). Scènes différentes : on juge le STYLE.
+- **×0,5** : même famille de rendu (pixel 2 px, maison texturée, feuillages en taches) ; le jeu est plus clair et
+  moins contrasté, aucune ombre au sol lisible alors que la maquette pose une flaque sombre sous chaque objet.
+- **×1** : pixel 2 px des deux côtés ; murs et fenêtres lisibles ; le sol du jeu est moucheté fin et pâle là où la
+  maquette a un aplat brun sombre ; tournesols du jeu (sem. 14) en boutons gris-brun, pas en capitules.
+- **×2** : pixel 4 px atteint (S6) ; ombres des tournesols de la maquette franches et sombres, celles du jeu à
+  peine visibles ; grandes plages vert uni (pelouse, bande au pied de la maison) sans texture (D146 (d)).
+- **×4** : anneau en damier tramé au pied du pommier (origine non identifiée à l'œil : ombre, halo de sol ou
+  survol — à confirmer au F5) ; bourdon
+  trop grand (D146 (h)) ; le tramage Bayer du sol reste plus fin et plus « camouflage » que les aplats de la maquette.
+- **×8** : pixel 4 px identique des deux côtés ; capitules en disques ternes, feuilles du jeu peu contrastées ;
+  la maquette garde 3 tons nets par matière + ombre sombre portée.
+- **×16 / ×32** : agrandissement pur des deux côtés (pixel 8 / 16 px) — conforme S5 ; le cadrage du jeu ne montre
+  que le sol (non concluant pour les plantes, idem ②③) ; le losange de survol reste tracé en traits vectoriels
+  de 1 px, hors grille de pixel.
+- **Bilan agent** : géométrie du pixel (taille, agrandissement, densité ×4) conforme ; l'écart restant est de
+  VALEUR — jeu plus clair, moins contrasté, ombres trop pâles (alpha 0,2) — à trancher par Nico au F5, sans
+  retouche de réglage dans ce tronçon (consigne du kickoff).

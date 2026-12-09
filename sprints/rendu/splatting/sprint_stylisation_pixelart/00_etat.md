@@ -1,6 +1,6 @@
 # Sprint STYLISATION PIXEL-ART « style tomate » (suite D145) — état partagé
 
-**État** : conception **FIGÉE le 2026-12-04** → prêt pour `/sprint-auto sprint_stylisation_pixelart`.
+**État** : ✅ **CLOS côté code le 2026-12-09** (①→⑥) — F5 complet attendu au nouveau PC (§F5). Conception figée le 2026-12-04.
 Conception : `docs/rendu/splatting/conception_stylisation_pixelart.md`. Golden attendu : **`bce813af…` INTACT
 partout** (vue + outillage de cuisson ; `data/code/` et pont jamais touchés). Clôt `sprint_passe_pixelart` à ③.
 
@@ -18,13 +18,37 @@ objets taille nature.
 | ③ | `03_recuisson_plantes.md` — toutes les pièces de plantes, purge ×8 | **fait 2026-12-04** (golden intact, build vert ; cuisson 45 min murales) |
 | ④ | `04_recuisson_decor_faune.md` — maison, structures, lisière, sol, faune, carpophores | **fait 2026-12-09** (golden intact, build vert ; cuisson 2 h 10 murales) |
 | ⑤ | `05_ombres_silhouette.md` — ombres portées en silhouette, soleil fixe | **fait 2026-12-09** (golden intact, build vert) |
-| ⑥ | `06_vue_cloture.md` — planche jeu vs maquette, F5, docs, dette, clôture passe_pixelart | à faire |
+| ⑥ | `06_vue_cloture.md` — planche jeu vs maquette, F5, docs, dette, clôture passe_pixelart | **fait 2026-12-09** (golden intact, aucun C# touché) |
 
 ## §REPRISE
-Lire `CLAUDE.md` + ce fichier + la conception, puis le kickoff du premier tronçon « à faire ». Après chaque
-tronçon : journal ci-dessous, golden, commit. **①②③④⑤ faits** → prochain = ⑥ (`06_vue_cloture.md`).
-Points pour ⑥ (journaux ④⑤) : arêtes vectorielles de la maison au pixel interne ; butineurs exagérés ×10 ;
-ombres en silhouette peu lisibles (alpha 0,2 hérité) ; ombre lue sur la ligne écran (approximation).
+**Sprint clos côté code (①→⑥).** Reste : le F5 de Nico (liste §F5 ci-dessous), au nouveau PC (crash ×16 sur
+HD 4600). Après le F5 : D145 → `DETTE_ARCHIVE.md` ; écarts → D146 (déjà enrichie (g)-(j)). Prochain sprint =
+`/conception` D146 au nouveau style (BACKLOG.md). Dossier à ranger sous `sprints/_clos/` (avec `sprint_passe_pixelart`).
+
+## §F5 — checklist pour Nico (banc `full`, puis monde normal)
+1. **Paliers ×0,5 → ×32** (molette) : pixel 2 px écran à ×0,5/×1, 4 px de ×2 à ×8, 8 px à ×16, 16 px à ×32 ;
+   aucun palier flou ni « tas de patates » ; ×16/×32 = agrandissement net, sans détail neuf.
+2. **Comparer à `maquettes/tomate_x*.png`** (planche `planche/06_jeu_vs_maquette_x*.png`) : lumière, tramage,
+   contraste. Constat agent : le jeu est plus clair et moins contrasté que la maquette → **à trancher**.
+3. **Intensité des ombres au sol** (silhouettes, alpha 0,2 hérité, très pâles vs maquette) : **décision Nico** —
+   garder, ou relever (valeur à choisir) ; touche O pour comparer avec/sans.
+4. **Rotation de vue (4 orientations)** : le soleil reste au sud du MONDE ; vue de dos = contre-jour assumé (S3) ;
+   aucune pièce éclairée « du mauvais côté » (plantes, kit, faune, carpophores, structures, maison, lisière).
+5. **Ombres** : vers le nord dans les 4 vues, ombre de la maison fixe au nord, plus de balayage pendant la saison ;
+   silhouettes reconnaissables (tournesol, tronc) ; anneau tramé au pied du pommier (×4/×8) : à identifier.
+6. **Maison** : murs/toit éclairés du sud, cohérents avec les pièces cuites (fenêtres, porte, lucarne) en vues 1-3 ;
+   arêtes des encadrements en escalier fin 2 px (D146 (g)).
+7. **Pavés au modelé shader** (murs, tapis de sol, bois scié, voile/filet, écorces, limbes) : cohérents avec les
+   pièces cuites, en vue 0 ET vues 1-3 (D146 (j)).
+8. **Faune** : lisible, soleil sud ; butineurs trop grands (~×10, D146 (h)) — confirmer la gêne.
+9. **Carpophores taille nature** : amanite ~10 cm, pied plus long que le chapeau ; visibles dès ×2.
+10. **Sol** : tramage et relief des mottes ; plages vert uni entre tuiles (D146 (d)) ; sol nu vs paillé (D146 (c)).
+11. **Lisière** : pixel 4 px dès ×2, détails fins à ×4 ; **météo** : pluie/neige au grain 4 px de ×2 à ×8.
+12. **Losange de survol** à ×16/×32 : traits vectoriels 1 px hors grille de pixel — gênant ou non ?
+13. **Portraits** (encyclopédie, magazine) : encore éclairés sud-ouest (D146 (i)) — gênant ou non ?
+14. **Rapport C** (touche C) à ×1, ×8, ×32 : FPS et mémoire vidéo de précuisson (VM : ×8 105 Mo, ×32 62 Mo
+   [llvmpipe, n=1]) ; **aucun crash à ×16** sur le nouveau PC.
+15. Touche O (ombres coupées / rallumées) et banc `-j` (soleil mobile de mesure) fonctionnent encore.
 
 ## Journal des tronçons
 
@@ -181,6 +205,22 @@ ombres en silhouette peu lisibles (alpha 0,2 hérité) ; ombre lue sur la ligne 
   maison masque le jardin à ce cadrage (connu ②) : contrôle visuel des ombres en vue 2 non concluant → F5.
 - **F5** : direction des ombres dans les 4 vues ; ombre maison fixe au nord ; murs/tapis/troncs éclairés du sud
   et cohérents avec les pièces cuites en vues 1-3 ; intensité des ombres (relever l'alpha ? décision ⑥) ; O.
+
+### ⑥ Vue / clôture — FAIT 2026-12-09 (golden `bce813af…` intact, aucun C# touché)
+- **Planche** `planche/06_jeu_vs_maquette_x0_5…x32.png` (jeu à gauche, centre 960×540 ; maquette `tomate_x*` à
+  droite, `_agrandi` à ×16/×32) + constats par palier `planche/README.md`. Capture : 7 paliers, 82-139 s chacune
+  [VM llvmpipe, n=1, charge `uptime` ~5-8]. Composition par `maquettes/outil/png.py` (pas de PIL sur la VM).
+- **Verdict agent** : géométrie du pixel conforme (2/4/8/16 px, densité ×4, agrandissement pur) ; écart de VALEUR
+  (jeu plus clair, moins contrasté, ombres pâles) laissé au F5 — aucune retouche de réglage (consigne).
+- **Docs** : `tools/splat/README.md` (bilan des réglages) ; amendement en tête de
+  `docs/rendu/pixelart/etude_brief_da_16bits.md` (soleil sud cuit, règles 2 et 8 caduques pour les splats, pas de
+  contour confirmé) ; `docs/rendu/splatting/backlog_splatting.md` (D145 faite).
+- **Dette** : D145 close côté code (F5 attendu, puis archive) ; reliquats versés dans D146 (g) arêtes de la maison
+  au pixel interne, (h) butineurs ×10, (i) portraits sud-ouest, (j) pavés au modelé shader — **aucune dette neuve**.
+  Intensité des ombres = point F5 (§F5 n° 3), pas une dette. Soleil mobile + ombres mobiles : déjà au backlog
+  splatting (nouveau PC). `BACKLOG.md` : prochain = `/conception` D146 au nouveau style.
+- **`sprint_passe_pixelart`** : déjà marqué CLOS à ③ ; lignes ⑤ (rendu à D146) et ⑥ (sans objet) mises à jour.
+- **Écart au kickoff** : l'entrée `journal/` + `journal.md` est laissée à l'orchestrateur (consigne de lancement).
 
 ### PORTE DE DÉCISION ① (mesures 2026-12-04)
 - Charge avant mesure (`uptime`) : 0,36 (avant), 0,89 (famille).

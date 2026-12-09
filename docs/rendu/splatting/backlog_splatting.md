@@ -93,6 +93,10 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   images trop lourdes) → `/conception` dédiée après (f).
   Passe pixel-art close à ③ (2026-12-04) ; stylisation « style tomate » conçue le 2026-12-04 →
   `sprints/rendu/splatting/sprint_stylisation_pixelart/` (`conception_stylisation_pixelart.md`).
+  **Stylisation FAITE côté code le 2026-12-09** (①→⑥, golden intact) : soleil sud cuit, 4 orientations,
+  densité max ×4, ×16/×32 agrandis, ombres en silhouette ; planche jeu vs maquette
+  `sprints/rendu/splatting/sprint_stylisation_pixelart/planche/06_jeu_vs_maquette_x*.png` ; F5 attendu
+  (nouveau PC) ; reliquats → D146 (g)-(j).
 - **Soleil mobile + ombres recalculées à l'écran** (Nico, 2026-12-04) : la stylisation cuit un soleil fixe
   sud et des ombres au sol fixes ; faire suivre au rendu le soleil réel du moteur (modelé + ombres portées)
   demande une carte graphique → avec le nouveau PC (cf. horizon vraie 3D ci-dessous).

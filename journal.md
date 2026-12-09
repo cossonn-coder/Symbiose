@@ -258,6 +258,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-03 — sprint **RAPPORT PERF** (D147, outillage) CLOS côté code ①→③ : ticks propres/contaminés + fenêtre 52 sem., chronique sur Maj+C, rendu par palier, précuisson par famille, planche ancien ↔ splats 30 PNG (base de D145) ; golden `bce813af…` intact](journal/213_2026-12-03_sprint-rapport-perf-CLOS.md)
 - [2026-12-03 — conception **PASSE PIXEL-ART** (D145 + D146 + D144) FIGÉE : plafond de densité ×8 pour tout (×16/×32 agrandis en Nearest), sol retravaillé, D146 entier, 6 tronçons](journal/214_2026-12-03_conception-passe-pixelart-FIGEE.md)
 - [2026-12-04 — conception **STYLISATION PIXEL-ART « style tomate »** FIGÉE : passe pixel-art close à ③, cible = tomate prototype en splats ; soleil cuit fixe sud (4 orientations), ombres en silhouette fixes, pas de contour, ×16/×32 agrandis, densité max ×4 ; 6 tronçons](journal/215_2026-12-04_conception-stylisation-pixelart-FIGEE.md)
+- [2026-12-09 — sprint **STYLISATION PIXEL-ART** CLOS côté code (①→⑥) : soleil cuit fixe sud ×4 orientations, toutes familles recuites, densité max ×4, ombres en silhouette ; golden `bce813af…` intact ; F5 au nouveau PC ; D148 semis d'intérieur ouverte](journal/216_2026-12-09_sprint-stylisation-pixelart-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

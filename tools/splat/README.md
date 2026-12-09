@@ -74,6 +74,19 @@ pas dans la copie.
   (`H_AVANT`). Densités cuites ×1, ×2, ×4.
 - `lib/planche.js serialiser` omet une clé `undefined` (avant : JSON invalide, `longueur_cm` des carpophores).
 
+## Bilan des réglages à la clôture (STYLISATION PIXEL-ART ⑤⑥, 2026-12-09)
+
+- **Ce que la cuisson produit désormais** : soleil cuit par défaut (`lib/soleil.js`, sud 45°, `--soleil 0` =
+  ancienne cuisson), **4 orientations de vue** (`_o1` … `_o3`, la vue 0 garde les noms d'avant), densité
+  **max ×4** (`lib/iso.js DENSITE_MAX`, `PALIERS` ×0,5 → ×4), aucun contour, aucun filtre majoritaire.
+  Aucune planche > ×4 dans `assets/splats/` : ×8, ×16, ×32 sont des agrandissements Nearest faits par la vue.
+- **Côté vue (pas un réglage d'outil, rappelé pour la cohérence)** : le soleil de l'IMAGE est le même sud 45°
+  (`WorldView.Soleil.cs PoserSoleilCuit`) — l'ombre de la maison, le modelé shader des pavés (murs, tapis,
+  bois, écorces, limbes) et les ombres en silhouette (`PlantShadow` + `ombre_silhouette.gdshader`) le suivent.
+  Toute recette recuite doit garder `ELEVATION_DEG` de `lib/soleil.js` aligné avec ce soleil.
+- **Hors style tomate (consigné en D146)** : portraits (`cuire_portraits*.js`, soleil ink sud-ouest),
+  butineurs (taille ~×10 nature), pavés sans soleil cuit (modelé du shader au soleil fixe).
+
 ## Plafond de densité ×4 (STYLISATION ①) — ex-×8 (PASSE PIXEL-ART ②, D145 P1 + D144)
 
 - **STYLISATION ① : plafond ramené à ×4** (`DENSITE_MAX = 4`, `PALIERS` = ×0,5 → ×4) ; trous D5

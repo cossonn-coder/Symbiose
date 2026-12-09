@@ -27,8 +27,8 @@ PNG `assets/splats/` : 70 Mo / 1 550 fichiers ; ×32 45,0 · ×16 16,9 · ×8 5,
 | ② | `02_cuiseurs_purge_rangement.md` — cuiseurs ≤ ×8, trous à ×8, purge ×16/×32, D144 | **fait** |
 | ③ | `03_stylisation_contour.md` — anti-moucheté + contour (essai), planche avant/après | **fait** |
 | ④ | `04_sol_allees.md` — sol nu ≠ paillis, galets anguleux, allées dalles/gravier | ⏸ interrompu (stash) |
-| ⑤ | `05_porte_fenetres_pollen.md` — D146 a, b, e | à faire |
-| ⑥ | `06_vue_cloture.md` — planche finale, bilan, liste F5, docs, dette (tronçon vue) | à faire |
+| ⑤ | `05_porte_fenetres_pollen.md` — D146 a, b, e | rendu à D146 (à refaire au nouveau style) |
+| ⑥ | `06_vue_cloture.md` — planche finale, bilan, liste F5, docs, dette (tronçon vue) | sans objet — repris par `sprint_stylisation_pixelart` ⑥ (2026-12-09) |
 
 ## Journal des tronçons
 ### ① vue densité ×8 (2026-12-03) — golden `bce813af…` intact, `dotnet build` vert
