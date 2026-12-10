@@ -19,6 +19,12 @@
 //  - RichTextLabel + BBCode : on ÉCHAPPE d'abord tout crochet du verbatim
 //    (`[` → `[lb]`) pour qu'aucun caractère du texte Python ne soit pris pour une
 //    balise — comme dans PagesPanel / CarnetPanel.
+//  - FENÊTRE MÉTÉO ⑥ : une lettre « sans désir » porte un LIEN d'action (`action
+//    {id, libelle}`, pont 0.6.28 — « regarder le ciel », « dresser l'anémomètre »).
+//    Seule exception au « lecteur pur » : le clic envoie `lettre_action {id}` ; le
+//    pont pose le marqueur et clôt la lettre, la réponse (3 booléens) remonte au
+//    monde par `SurInstruments` (l'instrument paraît aussitôt), puis le panneau se
+//    relit. Le libellé du bouton est celui du pont, verbatim.
 
 using Godot;
 
@@ -26,6 +32,9 @@ namespace Symbiose
 {
 	public partial class CourrierPanel : VoicePanel
 	{
+		/// <summary>Réponse de `lettre_action` → monde (WorldView.Instruments.cs).</summary>
+		public System.Action<Godot.Collections.Dictionary> SurInstruments;
+
 		protected override void Remplir()
 		{
 			// `Courrier()` = liste de {id, donneur, texte_lettre, avancement,
@@ -83,7 +92,29 @@ namespace Symbiose
 			corps.Text = $"[i]{sur}[/i]";
 			Contenu.AddChild(corps);
 
+			// Lien d'action (lettre sans désir, tant qu'elle est ouverte) : libellé du pont.
+			if (!accomplie && l.ContainsKey("action") && l["action"].VariantType == Variant.Type.Dictionary)
+			{
+				var a = l["action"].AsGodotDictionary();
+				string id = a["id"].AsString();
+				var lien = new Button { Text = $"→ {a["libelle"].AsString()}", Flat = true,
+										Alignment = HorizontalAlignment.Left };
+				lien.Pressed += () => Agir(id);
+				Contenu.AddChild(lien);
+			}
+
 			Contenu.AddChild(new HSeparator());
+		}
+
+		// Clic sur un lien : le pont agit TOUT DE SUITE ; le monde montre l'instrument,
+		// le courrier se relit (la lettre est close → coche ☑, lien disparu).
+		private void Agir(string id)
+		{
+			var resp = Bridge.LettreAction(id);
+			GD.Print($"[CourrierPanel] lettre_action {id} : fait={(resp != null && resp.ContainsKey("fait") && resp["fait"].AsBool())}.");
+			SurInstruments?.Invoke(resp);
+			foreach (Node enfant in Contenu.GetChildren()) enfant.QueueFree();
+			Remplir();
 		}
 	}
 }

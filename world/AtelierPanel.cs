@@ -35,6 +35,17 @@ namespace Symbiose
 		private double _vigueur = -1;
 		private double _vigueurMax = -1;
 
+		/// <summary>FENÊTRE MÉTÉO ⑥ : réponse d'un achat → monde (le coq paraît sans attendre
+		/// la semaine, WorldView.Instruments.cs lit le snapshot joint).</summary>
+		public System.Action<GDict> SurInstruments;
+
+		// L'onglet est bâti à l'ouverture du conteneur ; un lien de lettre cliqué ensuite
+		// (Courrier) peut ouvrir une offre (girouette) → la vitrine se relit à chaque affichage.
+		public override void _Ready()
+		{
+			VisibilityChanged += () => { if (IsVisibleInTree() && Bridge != null) AfficherVitrine(); };
+		}
+
 		protected override void Remplir()
 		{
 			AfficherVitrine();
@@ -160,6 +171,7 @@ namespace Symbiose
 				_vigueurMax = r["vigueur_max"].AsDouble();
 				GD.Print($"[AtelierPanel] {quoi} : achete={r["achete"].AsBool()}.");
 			}
+			SurInstruments?.Invoke(resp);   // ⑥ : girouette achetée → coq sur la cheminée
 			// Recharge la vitrine (le pont a mis à jour possession/stock) + feedback.
 			AfficherVitrine();
 			InsererFeedback(message, position: 0);

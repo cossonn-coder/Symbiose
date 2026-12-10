@@ -502,11 +502,18 @@ namespace Symbiose
 
 		/// <summary>
 		/// Raccourci DEBUG (0.5.12, retour F5) : `op` ∈ {"palier3", "observer_tout",
-		/// "reset"}. Force la maîtrise pour tester magazine/pages/carnet sans jouer
-		/// jusqu'au palier 3. Hors golden (pont opt-in). Étiqueté debug côté vue.
+		/// "reset", "instruments_meteo" (0.6.28 : réponse = les 3 booléens)}. Force la
+		/// maîtrise pour tester magazine/pages/carnet sans jouer jusqu'au palier 3.
+		/// Hors golden (pont opt-in). Étiqueté debug côté vue.
 		/// </summary>
-		public void Debug(string op)
+		public GDict Debug(string op)
 			=> Request(new GDict { ["cmd"] = "debug", ["op"] = op });
+
+		/// <summary>FENÊTRE MÉTÉO ⑥ (pont 0.6.28) : clic sur le lien d'une lettre sans désir
+		/// (`id` = `action.id` du courrier). Réponse `{fait, fenetre_meteo, girouette, anemometre}`
+		/// (l'instrument se montre sans attendre le snapshot), ou null.</summary>
+		public GDict LettreAction(string id)
+			=> Request(new GDict { ["cmd"] = "lettre_action", ["id"] = id });
 
 		/// <summary>DEBUG (D112 ②, pont ≥ 0.6.1) : fait pousser un carpophore
 		/// `espece` au plot `(r, c)` de `tile` pour la semaine affichée. Réponse =

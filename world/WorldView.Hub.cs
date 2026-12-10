@@ -86,8 +86,8 @@ namespace Symbiose
 				OngletVoix("Encyclopédie", new EncyclopediePanel()),
 				OngletVoix("Magazine",     new MagazinePanel()),
 				OngletVoix("Pages",        new PagesPanel()),
-				OngletVoix("Courrier",     new CourrierPanel()),
-				OngletVoix("Atelier",      new AtelierPanel()),
+				OngletVoix("Courrier",     new CourrierPanel { SurInstruments = InstrumentsDepuisReponse }),
+				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse }),
 				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};
 

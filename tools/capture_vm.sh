@@ -88,6 +88,10 @@
 #         0,8→0,2 après le repos du montage ; sauts de pose / plantes figées / suivi dans godot.log
 #         (`[BancVent] DEBUT/FIN`), puis sortie ; SANS Movie Maker — FENÊTRE MÉTÉO ①
 #         (ex. -b full -c 1000,1500 -z 8 -u 10)
+#     -i  BANC DES INSTRUMENTS : girouette + anémomètre forcés visibles (op debug instruments_meteo),
+#         vent d'ouest/nord/est/sud × forces 0,3 et 1,0 × 4 vues ; planche DOSSIER/instruments.png
+#         (palier -z, défaut ×4), lacets au journal `[BancInstruments]` ; SANS Movie Maker, le jeu
+#         quitte seul — FENÊTRE MÉTÉO ⑥ (ex. -b smoke -i)
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -163,7 +167,8 @@ while [ $# -gt 0 ]; do
     -y) PARCOURS="$2"; shift 2 ;;
     -N) BANCPAN="$2"; shift 2 ;;
     -u) VENTRAMPE="$2"; shift 2 ;;
-    -h|--help) sed -n '2,94p' "$0"; exit 0 ;;
+    -i) INSTRUMENTS=1; shift ;;
+    -h|--help) sed -n '2,98p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -233,6 +238,10 @@ if [ -n "${VENTRAMPE:-}" ]; then
   ARGS+=(--capture-vent-rampe="$VENTRAMPE")
   FILM=()
 fi
+if [ -n "${INSTRUMENTS:-}" ]; then
+  ARGS+=(--capture-instruments="$(cd "$SORTIE" && pwd)")
+  FILM=()
+fi
 if [ -n "${COMPARAISON:-}" ]; then
   ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
   FILM=()
@@ -256,6 +265,9 @@ if [ -n "${COMPARAISON:-}" ]; then
   N=$(ls "$SORTIE/${COMPARAISON}"_x*.png 2>/dev/null | wc -l)
   echo "$N planche(s) dans $SORTIE (journal : $SORTIE/godot.log)"
   [ "$N" -eq 6 ]; exit
+fi
+if [ -n "${INSTRUMENTS:-}" ]; then
+  grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit
 fi
 if [ -n "${BANCPAN:-}" ]; then
   grep -q '\[BancPan\] FIN' "$SORTIE/godot.log" && echo "banc de pan dans $SORTIE/godot.log"; exit

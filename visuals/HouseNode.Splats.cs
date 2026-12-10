@@ -30,7 +30,7 @@ namespace Symbiose
 		private const string RFenetre = "maison_fenetre", RPorte = "maison_porte", RLucarne = "maison_lucarne",
 			RCheminee = "maison_cheminee", RFaitage = "maison_faitage";
 		private const float CourseLucarne = 0.42f;   // pied de la lucarne : 42 % de la course du pan (ancien dessin)
-		private const float PosCheminee = 0.3f;      // souche à 30 % du faîte depuis apexA (ancien dessin)
+		internal const float PosCheminee = 0.3f;     // souche à 30 % du faîte depuis apexA (ancien dessin ; girouette ⑥)
 
 		private readonly Passes _passes = new();
 		private int _signature = int.MinValue;

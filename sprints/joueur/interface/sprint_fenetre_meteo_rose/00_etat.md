@@ -21,7 +21,7 @@ Sources : D146 (q)(x), D54 (a). Golden **`bce813af…` intact à tous les tronç
 | ③ | `03_moteur_pont.md` — palier 1 météo, lettres Gaston à action, girouette Atelier, pont 0.6.28, banc chaîne | **FAIT** 2026-12-10 (golden intact, pas de C#) — voir §③ ; ⚠ palier 1 aussi automatique (s28) |
 | ④ | `04_cuisson_pieces.md` — splats ciel + coq (16 lacets × 4 vues) + anémomètre | **FAIT** 2026-12-10 (golden intact, build vert) — voir §④ |
 | ⑤ | `05_vue_encart.md` — encart splats, languette, masqué avant déblocage | **FAIT** 2026-12-10 (golden intact, build vert) — voir §⑤ |
-| ⑥ | `06_vue_instruments_cloture.md` — girouette, anémomètre, liens lettres, Atelier, banc, clôture + §F5 | à faire |
+| ⑥ | `06_vue_instruments_cloture.md` — girouette, anémomètre, liens lettres, Atelier, banc, clôture + §F5 | **FAIT** 2026-12-10 (golden intact, build vert) — voir §⑥ ; **sprint CLOS côté code** |
 
 ## Points de vigilance
 - Palier 2 `météo` = stagnations `froid` levées : le ③ mesure s'il est atteignable ; s'il ne l'est presque
@@ -194,29 +194,73 @@ Poids ajouté (PNG + .import + JSON) : ciel 9,6 Ko, girouette coq 270 Ko + croix
   (calibrage F5 : base de `rampeBrume`). LDC : SkyVignette 150, SkyPanel 102, CielSplats 55.
 - Écart : aucun au kickoff (la note F5 du ④ « base sombre au ciel clair » appliquée : `NuageClair` L ≈ 0,8).
 
-## §F5
-(liste exhaustive écrite au ⑥) — points ajoutés au ② :
-- Changement de semaine venteux : le vent se LÈVE en ~3 s (pas de claquement) ; trop lent / trop mou → `LissageTauSec`.
-- Calme → vent : aucune plante ne reste droite pendant que les autres plient (recuisson anticipée).
-- Pendant la montée du vent, les fronts d'onde gardent leur vitesse (pas d'emballement), plantes ET lisière.
-- Vent qui retombe au calme : les plantes se redressent en douceur, puis l'image redevient fixe.
+### ⑥ Vue des instruments + clôture (2026-12-10)
+- **Girouette** `visuals/GirouetteNode.cs` (neuf) : enfant de `House` posé APRÈS `HouseNode` (peint par-dessus la
+  souche), pied = attache de la cheminée (`HouseNode.PosCheminee`, devenu `internal`) + 168 cm ; croix à 32 cm, coq au
+  pivot 55 cm (`dims_cm`). Nez au vent = lacet de `−Downwind` projeté (même retour au repère que `LacetEcran`, mais
+  continu) ; inertie τ `InertieTauSec` 0,5 s par le plus court chemin ; frémissement ±0,6 pas × min(1, force × risée),
+  horloge `WindWave.Temps` ; au calme : figé. Redessin au changement de lacet ou de signature seulement.
+- **Anémomètre** `visuals/AnemometreNode.cs` (neuf) : dans `Objects` (tri Y, `ZObjet`), pied devant le mur sud à
+  +170 cm à l'est du milieu et 80 cm du mur (à 120 cm le mât passait devant l'encadrement de porte, banc). Coupelles :
+  phase += dt × 10 poses/s × min(1,5, force × risée), pose = phase mod 4 ; au calme : arrêt.
+- `WindWave.RiseeEn(wx, wy)` (neuf, public) : risée du front au point, même indice que `PoseFor`.
+- **État** `world/WorldView.Instruments.cs` (neuf) : `AppliquerInstruments` lit les 3 booléens d'où qu'ils viennent
+  (bloc `player`, réponse `lettre_action`, op debug, snapshot joint d'un achat). **Écart au kickoff** (trouvé au banc) :
+  une réponse de commande est reportée dans `_lastSnap["player"]`, sinon une rotation de vue (RebuildWorld ré-applique
+  `_lastSnap`) re-cachait l'instrument jusqu'à la semaine suivante.
+- **Lettres** : `CourrierPanel` affiche le lien `→ <libellé du pont>` sous une lettre ouverte qui porte `action` ; clic =
+  `SimBridge.LettreAction(id)` (neuf) → monde (`SurInstruments`) → courrier relu. Seul texte C# : la flèche.
+- **Atelier** : l'achat d'un outil relaie le snapshot joint (`SurInstruments`) → le coq paraît sans attendre la semaine ;
+  la vitrine se relit à chaque affichage de l'onglet (`VisibilityChanged`) — un lien cliqué au Courrier y ouvre la girouette.
+- **Debug** : **Maj+P** = op `instruments_meteo` (P seul = palier3, inchangé) ; `SimBridge.Debug` rend désormais la réponse.
+- **Banc** `tools/capture_vm.sh -b smoke -i` (`world/WorldView.BancInstruments.cs`, sans Movie Maker) : op debug, puis
+  vent d'ouest/nord/est/sud × forces 0,3/1,0 × 4 vues, ×4 ; planche `planche/instruments.png` + journal
+  `[BancInstruments]`. Verdict [VM llvmpipe, n=1] : lacet du coq = lacet attendu **16/16** à force 0,3 ; à force 1,0 :
+  10/16 exacts, 6/16 à ±1 pose (frémissement voulu). Coq lisible et tourné à chaque vent, croix fixe, posé sur le chapeau aux 4 vues ;
+  anémomètre devant le mur sud aux vues 0-1, caché par la maison aux vues 2-3 (mur sud à l'arrière : tri juste).
+  Coupelles : poses différentes d'un état à l'autre (elles tournent) ; leur cadence n'est pas mesurée (F5).
+- LDC : GirouetteNode 59, AnemometreNode 45, Instruments 53, BancInstruments 66 ; SimBridge 353 (🟡, était 351 ;
+  une responsabilité : le pont), WorldView.Controls 234. Aucun fichier > 400 : pas de `/refactor`.
+- Pas vérifié sur la VM (pas de clic simulé) : le lien de lettre et l'achat à l'Atelier → F5.
 
-- (③) Survoler une plante sous la pluie puis la semaine d'après : la lettre du vieux Gaston arrive au pas
-  suivant ; son lien « regarder le ciel » ouvre la fenêtre aussitôt (⑤ la montrera), la girouette apparaît à l'Atelier.
-- (③) Op debug `instruments_meteo` : fenêtre + girouette + anémomètre d'un coup.
-- (④) Coq : silhouette lisible ? la queue en faucille (3 plumes tubulaires) peut se lire « pattes » de biais → retoucher `girouette.js` si oui.
-- (④) Nuages de l'encart : modelé haut-gauche lisible au plomb ; au ciel clair, choisir une couleur de base assez sombre pour que les tons 3-4 restent distincts.
-- (⑤) Encart ABSENT au lancement tant que la lettre de Gaston n'est pas venue ; présent dès qu'elle l'est (et au défilé F12).
-- (⑤) Clic sur l'encart → onglet étroit contre le bord droit, libellés repliés ; clic sur l'onglet → rouvert ; aucun geste ne part dans le jardin sous le clic.
-- (⑤) Composé qui approche avec l'encart replié : le liseré rouge bat autour de l'onglet.
-- (⑤) Ciel gris/bas : la brume (bandes claires en bas) est-elle trop blanche ? → base `rampeBrume` (`SkyVignette.Peindre`).
-- (⑤) Halo du ciel voilé : anneau lisible sans ressembler à un nuage rond ? → base du halo.
+## §F5 — checklist exhaustive (nouveau PC ; ⚠ Vigueur infinie ON à repasser OFF avant packaging)
+**A. Déblocage (debug)**
+1. Lancement : encart du ciel ABSENT, pas de coq sur la cheminée, pas d'anémomètre devant la porte.
+2. **Maj+P** : encart, coq ET anémomètre apparaissent tout de suite (sans changer de semaine) ; P seul = palier 3 comme avant.
+3. Tourner la vue (PgUp/PgDn) juste après Maj+P : les trois restent visibles.
+**B. Encart du ciel (⑤)**
+4. Les 6 états (dégagé, voilé avec halo, couvert, bas et lourd, plomb, composé imminent) en nuages splats modelés (lumière haut-gauche).
+5. Plomb net au composé ; le liseré rouge bat autour de l'encart (et de l'onglet s'il est replié).
+6. Ciel gris/bas : la brume (bandes claires en bas) est-elle trop blanche ? → base `rampeBrume` (`SkyVignette.Peindre`).
+7. Ciel voilé : halo lisible sans ressembler à un nuage rond ? → base du halo.
+8. Ciel clair : les tons 3-4 des nuages restent distincts (couleur de base `NuageClair`).
+9. Clic sur l'encart → onglet étroit contre le bord droit, libellés repliés ; re-clic → rouvert ; aucun geste ne part dans le jardin sous le clic.
+10. Défilé F12 : l'encart s'y montre même non débloqué, puis revient à son état réel.
+**C. Lettres du vieux Gaston (③④⑥)**
+11. Partie neuve : survoler une plante sous la pluie puis la semaine d'après (ou une plante flétrie qui se redresse après la pluie) → la lettre arrive au pas suivant (au plus tard au 1er automne : palier 1 automatique à la 1ʳᵉ stagnation froid, décision ouverte).
+12. Courrier : sous la lettre, le lien « → regarder le ciel » ; clic → l'encart s'ouvre aussitôt, la lettre passe ☑, le lien disparaît.
+13. 2ᵉ lettre (palier 2 `météo` : agir sur une plante gelée qui repart, automne/hiver) → lien « → dresser l'anémomètre » → l'anémomètre se dresse devant la porte aussitôt. Atteignable en jouant ? (banc ③ : jamais pour un joueur passif).
+**D. Girouette (⑥)**
+14. Atelier (même onglet ouvert pendant le clic de la lettre : rouvrir l'onglet Atelier) : la girouette est offerte (35 Vigueur) ; achat → le coq paraît sur la cheminée sans attendre la semaine ; fiche « girouette » à l'encyclopédie.
+15. Silhouette du coq lisible ? La queue en faucille peut-elle se lire « pattes » de biais ? (→ `girouette.js`.)
+16. **Sens** : le coq pointe D'OÙ vient le vent (la flèche face au vent, la queue sous le vent) — comparer avec la direction où se couchent les plantes (le coq regarde à l'opposé).
+17. Changement de semaine avec changement de direction : le coq tourne **sans sauter**, par le plus court chemin, en ~1,5 s (trop vif / trop mou → `InertieTauSec`).
+18. Vent fort : léger frémissement (±1 cran) ; vent faible : presque immobile ; calme : immobile (amplitude → `FremissementPas`).
+19. Tri : rien du toit ne passe devant le coq ; un arbre haut devant la maison le couvre normalement ; maison fantôme (H) : le coq devient transparent avec elle.
+**E. Anémomètre (⑥)**
+20. Posé devant le mur sud, à côté de la porte sans la masquer ; échelle crédible (mât ≈ 2/3 de la porte) ; caché par la maison quand le mur sud est à l'arrière.
+21. Coupelles : tournent au vent, s'arrêtent au calme ; aucune valeur chiffrée nulle part.
+**F. Vent qui forcit puis faiblit (D146 (t), point resté ouvert)**
+22. Changement de semaine venteux : le vent se LÈVE en ~3 s (pas de claquement) ; trop lent / trop mou → `LissageTauSec`.
+23. Calme → vent : aucune plante ne reste droite pendant que les autres plient (recuisson anticipée).
+24. Pendant la montée : les fronts d'onde gardent leur vitesse (pas d'emballement), plantes ET lisière.
+25. **Ensemble** : le vent forcit → les coupelles accélèrent, le coq frémit davantage, les plantes plient plus, sans saut ni plante figée ; il faiblit → les coupelles ralentissent, les plantes se redressent en douceur, puis l'image redevient fixe.
+**G. Orientations de vue**
+26. Aux 4 orientations : coq sur la souche et nez au vent (même direction monde), croix cardinale fixe ; anémomètre à la même place monde.
+27. Op debug sans effet de bord : aucune autre clé du joueur ne change (Vigueur, gestes).
 
 ## REPRISE
-`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (⑥ `06_vue_instruments_cloture.md`).
-⑤ fait (encart splats, languette, `SkyPanel.SetDebloquee` à appeler par ⑥ sur la réponse `lettre_action`) — commit du ⑤ à faire par l'orchestrateur.
-④ fait (pièces `ciel_*`, `girouette_coq`/`girouette_croix`, `anemometre_mat`/`anemometre_tete` ; famille `ciel` au
-rangement JS+C#) — commit du ④ à faire par l'orchestrateur, assets compris (`.png.import` versionnés).
-③ fait (pont 0.6.28 : `player.fenetre_meteo/girouette/anemometre`, `lettre_action {id}`, `courrier`
-`action {id, libelle}`, op debug `instruments_meteo`). Commit du ③ à faire par l'orchestrateur.
-Décision ouverte pour Nico : palier 1 `météo` automatique à la 1ʳᵉ stagnation froid (voir §③ ⚠).
+**Sprint CLOS côté code le 2026-12-10** (①→⑥, golden `bce813af…` intact, build vert). Reste : **F5 de Nico** au nouveau
+PC (checklist §F5 ci-dessus, 27 points) ; commit du ⑥ à faire par l'orchestrateur (④ et ⑤ déjà commités ; planche
+`planche/instruments.png` du ⑥ comprise). Décision ouverte pour Nico : palier 1 `météo` automatique à la 1ʳᵉ stagnation
+froid (voir §③ ⚠). Suite : D149 (outils incarnés + usure) à concevoir.

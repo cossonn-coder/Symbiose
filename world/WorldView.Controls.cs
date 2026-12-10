@@ -139,7 +139,9 @@ namespace Symbiose
 					//     pour tester magazine/pages/carnet sans jouer. LETTRES libres
 					//     (⚠️ F5=Run, F8=Stop sont réservés par l'éditeur Godot et
 					//     ferment/relancent le jeu — retour F5 Nico). ---
-					case Key.P:        DebugMaitrise("palier3");       break;  // Palier 3
+					case Key.P:   // Palier 3 ; Maj+P = fenêtre + girouette + anémomètre (FENÊTRE MÉTÉO ⑥)
+						DebugMaitrise(k.ShiftPressed ? "instruments_meteo" : "palier3");
+						break;
 					case Key.V:        DebugMaitrise("observer_tout"); break;  // Voir tout
 					case Key.R:        DebugMaitrise("reset");         break;  // Reset maîtrise
 					case Key.U:        DebugPsilocybe();               break;  // champignon psilocybe au plot visé (D112 ②)
@@ -331,7 +333,8 @@ namespace Symbiose
 		private void DebugMaitrise(string op)
 		{
 			if (_bridge == null) return;
-			_bridge.Debug(op);
+			var resp = _bridge.Debug(op);
+			if (op == "instruments_meteo") AppliquerInstruments(resp);   // montrés sans attendre la semaine (⑥)
 			// Reset : vider aussi la dédup de survol, sinon les espèces déjà
 			// survolées ne se ré-observeraient plus (encyclopédie muette au survol).
 			if (op == "reset") { _especesObservees.Clear(); _signesObserves.Clear(); _especesMacroObservees.Clear(); }

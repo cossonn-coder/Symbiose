@@ -82,6 +82,8 @@
 //                            (PRÉCUISSON SPLATS ⑦, WorldView.BancPortraits.cs)
 //   --capture-vent-rampe=<R> banc du vent : marches et rampes de force (R s par rampe),
 //                            sauts / plantes figées au journal `[BancVent]` (WorldView.BancVent.cs)
+//   --capture-instruments=<dir> banc girouette + anémomètre : 4 vents × 2 forces × 4 vues, planche
+//                            <dir>/instruments.png, lacets au journal `[BancInstruments]` (WorldView.BancInstruments.cs)
 //   --capture-comparaison=<famille> [--capture-comparaison-dir=<d>]  planche ancien ↔
 //                            splats ×1→×32, PNG composées (RAPPORT PERF ③, WorldView.Comparaison.cs)
 
@@ -317,6 +319,7 @@ namespace Symbiose
 			LancerComparaison();    // --capture-comparaison : planche ancien ↔ splats (Comparaison.cs, RAPPORT PERF ③)
 			LancerBancPan();        // --capture-banc-pan : banc de pan (BancPan.cs, CUISSON CADRÉE ①)
 			LancerBancVent();       // --capture-vent-rampe : sauts / figées au vent (BancVent.cs, FENÊTRE MÉTÉO ①)
+			LancerBancInstruments(); // --capture-instruments : coq + anémomètre au vent (BancInstruments.cs, FENÊTRE MÉTÉO ⑥)
 		}
 
 		// Appelé à chaque step consommé (_Process) : décompte des semaines turbo du

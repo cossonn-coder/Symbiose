@@ -102,6 +102,14 @@ namespace Symbiose
 		public static float Phase => (float)(((_phase % 4.0) + 4.0) % 4.0);
 		public static float Risee(int i) => _gusts[i & 3] / _gustMean;
 		public const float OndeLambdaCm = LambdaCm;
+		/// <summary>FENÊTRE MÉTÉO ⑥ : risée du front qui passe au point MONDE (wx, wy) — même indice
+		/// que PoseFor (sans retard ni enveloppe) ; lue par la girouette et l'anémomètre.</summary>
+		public static float RiseeEn(float wx, float wy)
+		{
+			double s = (wx * Downwind.X + wy * Downwind.Y) / (LambdaCm * (0.5f + Force));
+			long n = (long)System.Math.Floor(_phase - s);
+			return _gusts[(int)((n % 4 + 4) % 4)] / _gustMean;
+		}
 
 		// Forçage du banc de capture (--capture-vent) : NaN = inactif.
 		private static float _overForce = float.NaN, _overDir = float.NaN;

@@ -134,6 +134,8 @@ namespace Symbiose
 			var node = new HouseNode();
 			node.Setup(c, upWall, apexA, apexB, front, westWall: 3);
 			_house.AddChild(node);
+			// FENÊTRE MÉTÉO ⑥ : girouette sur la souche, anémomètre devant la porte (WorldView.Instruments.cs).
+			BuildInstruments(apexA.Lerp(apexB, HouseNode.PosCheminee), x0, y0, x1, y1);
 
 			_objects.AddChild(_house);
 			ApplyHouseGhost();   // ré-applique la transparence après un rebuild
