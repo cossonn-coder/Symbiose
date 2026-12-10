@@ -1,6 +1,6 @@
 # Sprint CUISSON CADRÉE (D146 t) — état partagé
 
-**État** : **SPRINT CLOS CÔTÉ CODE le 2026-12-10** (① fait, ② fait, ③ sauté (porte fermée [VM]), ④ fait) ; reste le **F5 de Nico** (§F5).
+**État** : **SPRINT CLOS CÔTÉ CODE le 2026-12-10** (① fait, ② fait, ③ sauté (porte fermée [VM]), ④ fait) ; **F5 VALIDÉ le 2026-12-10** (pan fluide, porte ③ reste fermée ; retours → D146 (q)(t)(x), D148). Sprint archivé.
 Conception : `docs/rendu/splatting/conception_cuisson_cadree.md`. Pure vue C# + outillage ; golden
 **`bce813af…` INTACT partout** (`data/code/` jamais touché).
 

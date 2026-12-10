@@ -60,13 +60,8 @@ Si une seule échoue : **stop net**, explique à Nico, ne lance rien.
 
 Annonce à Nico la liste des tronçons que tu vas enchaîner, puis démarre.
 
-> **Délégation DeepSeek en `/sprint-auto`** — si tu envisages un appel, lis
-> d'abord `docs/meta/agent/deepseek_protocol.md` **§5**, qui est bien plus
-> restrictif qu'en `/conception` : ici on **modifie** des fichiers déjà désignés
-> par le kickoff, et pour éditer il faut le texte exact — un résumé est
-> inutilisable. Les appels te sont **réservés** (les sous-agents n'y recourent
-> que pour une cartographie d'impact imprévue) ; jamais pour diagnostiquer un
-> golden qui a bougé, jamais pour générer du code moteur ou un test.
+> **Pas de DeepSeek** — DeepSeek (`ask-deepseek`) est **arrêté** depuis le 2026-12-10 (décision Nico : jugé peu utile). Aucun appel, ni toi ni
+> les sous-agents.
 
 ## 2. Boucle orchestrateur — STRICTEMENT séquentielle
 
@@ -85,15 +80,9 @@ Prompt autosuffisant (le sous-agent démarre à froid, il ne sait rien) :
 > français, GDScript interdit / C# namespace Symbiose, moteur Python source de
 > vérité).
 >
-> **Pas d'appel DeepSeek** (`ask-deepseek` / `write-deepseek`) sans nécessité :
-> ils sont réservés à l'orchestrateur (clé plafonnée, il ne voit pas ta
-> consommation). Seule exception : une **cartographie d'impact imprévue**
-> (« qui d'autre lit ce champ ? »). Jamais sur le code que tu vas modifier —
-> pour éditer il te faut le texte exact, un résumé est inutilisable. Jamais pour
-> diagnostiquer un golden qui bouge ou un test rouge : c'est du jugement.
+> **Pas de DeepSeek** (arrêté le 2026-12-10) : n'appelle jamais `ask-deepseek`.
 > Si tu as *besoin* de fouiller, c'est que le kickoff est incomplet → signale-le
 > dans ton rapport et consigne-le dans `00_etat.md`.
-> Protocole complet : `docs/meta/agent/deepseek_protocol.md` §5.
 >
 > **Les prescriptions d'implémentation du kickoff sont des hypothèses réfutables,
 > pas des ordres.** Avant de bâtir dessus, vérifie tôt les points *transversaux*
@@ -150,14 +139,11 @@ jamais `git add -A` aveugle (ajoute les fichiers du tronçon nommément).
    ont émergé (sinon, rien — pas de bruit).
 4. Supprime `HANDOFF.md` s'il existe et est devenu obsolète.
 5. **Mesure de coût du run (automatique).** Lance l'analyseur :
-   `python3 ~/.claude/skills/analyzer/scripts/report.py --latest --deep`. Il recolle
+   `python3 ~/.claude/skills/analyzer/scripts/report.py --latest`. Il recolle
    l'orchestrateur + tous les sous-agents de **ce** run (le coût que tu ne vois
    pas), écrit le JSON d'historique dans `~/skills-lab/` (permet l'avant/après
    entre sprints) et imprime la ventilation, par arithmétique pure sur les `usage`.
-   `--deep` confie à **DeepSeek** le *pourquoi* des maillons anormaux (> 2× la médiane
-   des tronçons, ou grappe d'échecs d'outil), sur leurs transcripts allégés, et verse
-   sa réponse en `.deepseek.md`. Rien d'anormal = aucun appel, il affiche « coûts
-   nominaux ». **Commit ces fichiers** dans `~/skills-lab` (dépôt git dédié), message
+   **Pas de `--deep`** : il appelait DeepSeek, arrêté le 2026-12-10. **Commit ces fichiers** dans `~/skills-lab` (dépôt git dédié), message
    court. **Jamais** de `Read` direct sur un `.jsonl` de transcript (des dizaines de M
    de tokens).
 6. **Push** : `git push origin main` (règle Nico 2026-10-23 : on pousse quand le

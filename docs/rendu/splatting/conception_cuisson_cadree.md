@@ -1,7 +1,7 @@
 # Conception — CUISSON CADRÉE des grandes plantes (D146 t)
 
 > Figée le 2026-12-09 (`/conception`, accord de Nico). Sprint :
-> `sprints/rendu/splatting/sprint_cuisson_cadree/` (4 tronçons). Pure vue C# + outillage de mesure :
+> `sprints/_clos/sprint_cuisson_cadree/` (4 tronçons). Pure vue C# + outillage de mesure :
 > `data/code/` jamais touché, golden `bce813af…` hors sujet.
 
 ## 1. Le problème, tel qu'il est vraiment

@@ -104,6 +104,9 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   agrandis ×2/×4 de la densité 8 — et ×0,5 en aplats (⑤), onglet Semis intérieur, encart ciel pixel-art,
   navigation des portraits (⑥) ; planche jeu ↔ maquette `planche/07_jeu_vs_maquette_x*.png` (⑦). F5 complet
   attendu (liste au §F5 de son `00_etat.md`) ; reliquats → D146 (r)(t)(u)(v)(w), D148, D143.
+- **D146 (t) cuisson cadrée** → `sprints/_clos/sprint_cuisson_cadree/` : **CLOS + F5 validé le 2026-12-10**
+  (poses réservées = atteignables, ③ recadrage non retenu, pan fluide au PC) ; reste le pinceau CPU des à-coups de
+  zoom (D146 (t)), fenêtre météo en splats ×32 + rose des vents (D146 (q)(x)).
 - **Soleil mobile + ombres recalculées à l'écran** (Nico, 2026-12-04) : la stylisation cuit un soleil fixe
   sud et des ombres au sol fixes ; faire suivre au rendu le soleil réel du moteur (modelé + ombres portées)
   demande une carte graphique → avec le nouveau PC (cf. horizon vraie 3D ci-dessous).

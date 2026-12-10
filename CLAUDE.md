@@ -10,25 +10,12 @@ ingénieur électronique embarqué à Grenoble.
 > roguelike (run, shop inter-run, extinction terminale, héritage entre
 > runs).
 
-## Délégation DeepSeek — lire avant tout appel
+## DeepSeek — arrêté
 
-Spec : **[`docs/meta/agent/deepseek_protocol.md`](docs/meta/agent/deepseek_protocol.md)**.
-*DeepSeek localise, Claude lit et juge.* `ask-deepseek` = **repérage factuel**
-(inventaire, anti-doublon, couplages, voix narratives), revérifié par `grep` dès
-que ça se grave ; **jamais** de jugement écologique, de trou de conception, de
-golden qui bouge, ni de code `data/code/` ou de test moteur généré. **La clé
-(`~/.config/deepseek.env`) ne s'affiche ni ne se copie jamais** — fuite avérée
-le 2026-07-22.
-
-**En `/sprint-auto` : les appels sont réservés à l'ORCHESTRATEUR.** Un sous-agent
-de tronçon n'appelle DeepSeek que pour une **cartographie d'impact imprévue**
-(« qui d'autre lit ce champ ? ») — jamais en routine d'ouverture, jamais sur le
-code qu'il va modifier : la clé est plafonnée et l'orchestrateur ne voit pas la
-consommation de ses sous-agents. Un sous-agent qui *a besoin* de fouiller révèle
-un **kickoff incomplet** → le consigner dans `00_etat.md` au lieu de l'absorber.
-Et `ask-deepseek` **n'est pas exhaustif sur un gros corpus** (constaté le
-2026-07-22, §7.1) : faire le balayage soi-même au `grep`, ne lui déléguer que la
-lecture des candidats.
+DeepSeek (`ask-deepseek`) est **arrêté** depuis le 2026-12-10 (décision Nico : jugé peu utile).
+**Aucun appel**, ni par l'orchestrateur ni par un sous-agent : le repérage
+(inventaire, anti-doublon, couplages) se fait au `grep` et par lecture ciblée.
+`docs/meta/agent/deepseek_protocol.md` reste comme archive.
 
 ## Source de vérité
 
