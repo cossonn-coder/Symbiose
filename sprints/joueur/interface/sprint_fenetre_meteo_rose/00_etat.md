@@ -259,6 +259,12 @@ Poids ajouté (PNG + .import + JSON) : ciel 9,6 Ko, girouette coq 270 Ko + croix
 26. Aux 4 orientations : coq sur la souche et nez au vent (même direction monde), croix cardinale fixe ; anémomètre à la même place monde.
 27. Op debug sans effet de bord : aucune autre clé du joueur ne change (Vigueur, gestes).
 
+### Verdict F5 partiel (Nico, 2026-12-10)
+- ✅ Girouette coq (« cool »), nouvel encart météo, anémomètre (« marrant ») ; coq et anémomètre corrects aux 4 orientations.
+- ❌→✅ Lien « regarder le ciel » inerte : id d'action envoyé au lieu de l'id de lettre — **corrigé** (`sim/quetes.etat_courrier`,
+  test du trajet courrier → pont) ; à recliquer au F5 (lettre du ciel ET de l'anémomètre).
+- Retours → **D150** : (b) jamais de ciel bleu avec gros soleil, (c) anémomètre sur le toit. Arroser un pot → **D148 (3)**.
+
 ## REPRISE
 **Sprint CLOS côté code le 2026-12-10** (①→⑥, golden `bce813af…` intact, build vert). Reste : **F5 de Nico** au nouveau
 PC (checklist §F5 ci-dessus, 27 points) ; commit du ⑥ à faire par l'orchestrateur (④ et ⑤ déjà commités ; planche

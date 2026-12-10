@@ -128,7 +128,7 @@ def test_lettre_ciel():
     ouvertes = _lettre_ciel(gs)
     check("lettre_ciel_gaston arrive au palier 1", "lettre_ciel_gaston" in ouvertes, f"{ouvertes}")
     item = next(l for l in Q.etat_courrier(gs) if l["id"] == "lettre_ciel_gaston")
-    check("le courrier porte le lien", item.get("action") == {"id": "regarder_ciel",
+    check("le courrier porte le lien", item.get("action") == {"id": "lettre_ciel_gaston",
                                                               "libelle": "regarder le ciel"})
     check("atteignable, pas accomplie", item["atteignable"] and not item["accomplie"])
     check("fenêtre fermée avant le clic", not bloc_instruments(gs, P)["fenetre_meteo"])
@@ -185,8 +185,11 @@ def test_pont():
     joueur = gs["current_player"]
     M.decouvrir(gs, joueur, CONCEPT)
     Q.evaluer_declencheurs(gs, joueur)
-    rep = srv.cmd_lettre_action({"id": "lettre_ciel_gaston"})
-    check("lettre_action → fenêtre", rep["fait"] and rep["fenetre_meteo"])
+    # Trajet RÉEL de la vue : l'id envoyé est celui que le courrier met dans le lien
+    # (bug F5 2026-12-10 : le lien portait l'id de l'action, le moteur ne trouvait rien).
+    lien = next(l["action"]["id"] for l in Q.etat_courrier(gs) if "action" in l)
+    rep = srv.cmd_lettre_action({"id": lien})
+    check("lien du courrier → fenêtre", rep["fait"] and rep["fenetre_meteo"], f"id={lien}")
     rep = srv.cmd_debug({"op": "instruments_meteo"})
     check("op debug : les trois d'un coup", rep["ok"] and rep["girouette"] and rep["anemometre"])
     snap = srv.cmd_snapshot({})["snapshot"]

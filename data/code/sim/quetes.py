@@ -585,7 +585,9 @@ def etat_courrier(game_state: dict, debug: bool = False) -> list:
             "atteignable": est_atteignable(quete.condition),
         }
         if quete.condition[0] == "action" and not item["accomplie"]:
-            item["action"] = {"id": quete.condition[1], "libelle": quete.condition[2]}
+            # `id` = celui de la LETTRE (`qid`), que `lettres_action.declencher` cherche
+            # au registre — pas l'id interne de l'action (bug F5 du 2026-12-10).
+            item["action"] = {"id": qid, "libelle": quete.condition[2]}
         if debug:                                  # chiffre exact réservé au debug (#5)
             item["progression"] = progression(game_state, qid)
             item["condition"] = _decrire_condition(quete.condition)
