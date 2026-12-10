@@ -1,6 +1,6 @@
 // SYMBIOSE — tools/splat/recettes/ciel.js (sprint FENÊTRE MÉTÉO & GIROUETTE ④)
 // Fabrique des PIÈCES DU CIEL de l'encart météo (world/SkyVignette.cs, composé au ⑤) :
-// nuages (cumulus bombé, banc étiré, lambeau), astre (disque), halo (anneau voilé), bande
+// nuages (cumulus bombé, banc étiré, lambeau), astre (disque), soleil plein (gros disque), halo (anneau voilé), bande
 // de brume. Une recette par forme : recettes/ciel_<forme>.js = require('./ciel')('<forme>')
 // (ce fichier ne se cuit pas seul, comme meteo.js).
 //
@@ -80,6 +80,9 @@ const FORMES = {
   },
   // Astre (disque de ~10 px) : ellipsoïde très aplati face à l'œil → teinte presque égale.
   astre(ctx) { bulle(ctx, 0, 0, 5, 5, 1.2); },
+  // Soleil plein du beau temps (disque de ~16 px, sprint BEAU TEMPS ①) : même principe que l'astre,
+  // plus gros, sans anneau — un ciel nu n'a pas de voile qui diffracte la lumière.
+  soleil(ctx) { bulle(ctx, 0, 0, 8, 8, 1.6); },
   // Halo (anneau voilé, ~24 px de diamètre) : chapelet de petites bulles dans le plan de l'écran,
   // épaisseur qui respire (voile irrégulier), quelques trous.
   halo(ctx, h) {
@@ -100,13 +103,13 @@ const FORMES = {
 };
 
 // Demi-emprise (px d'art) → rayon de cadrage en cm (1 px = PX unités, 1 unité = 10 cm).
-const RAYON_PX = { cumulus: 13, banc: 16, lambeau: 9, astre: 7, halo: 14, brume: 36 };
-const COUCHE = { cumulus: 'nuage', banc: 'nuage', lambeau: 'nuage', astre: 'astre', halo: 'halo', brume: 'brume' };
+const RAYON_PX = { cumulus: 13, banc: 16, lambeau: 9, astre: 7, soleil: 10, halo: 14, brume: 36 };
+const COUCHE = { cumulus: 'nuage', banc: 'nuage', lambeau: 'nuage', astre: 'astre', soleil: 'astre', halo: 'halo', brume: 'brume' };
 
 module.exports = forme => recette({
   nom: 'ciel_' + forme,
   rayonCm: RAYON_PX[forme] * PX * 10,
-  variantes: { cumulus: 2, banc: 2, lambeau: 2, astre: 1, halo: 1, brume: 2 }[forme],
+  variantes: { cumulus: 2, banc: 2, lambeau: 2, astre: 1, soleil: 1, halo: 1, brume: 2 }[forme],
   lacets: 1, inclinaisons: [0], paliers: [8],
   couches: [COUCHE[forme]], soleilFixe: SOLEIL,
   vue: ['Ciel.' + forme],

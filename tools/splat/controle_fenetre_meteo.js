@@ -83,7 +83,7 @@ function ecrire(f, lignes) {
 const CIELS = [
   { nom: 'clair', fond: hex('#8db8dc'), r: { nuage: rampe('#d6dce4'), astre: rampe('#fff2c0'), halo: rampe('#e4ecf4'), brume: rampe('#d4dae0') } },
   { nom: 'plomb', fond: hex('#4e5664'), r: { nuage: rampe('#7c8390'), astre: rampe('#d8d4c0'), halo: rampe('#a4acb8'), brume: rampe('#8a909a') } }];
-const FORMES = ['cumulus', 'banc', 'lambeau', 'astre', 'halo', 'brume'];
+const FORMES = ['cumulus', 'banc', 'lambeau', 'astre', 'soleil', 'halo', 'brume'];
 function ciel(dossier) {
   const lignes = [];
   for (const c of CIELS) {

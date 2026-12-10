@@ -5,6 +5,7 @@
 // joueur ; inactif sans l'argument `--capture-portraits=ciel` (`-Z ciel`).
 // FENÊTRE MÉTÉO ⑤ : vignettes en pièces splat ; un 7ᵉ exemplaire REPLIÉ en onglet (bas-droit) ;
 // l'encart réel est forcé visible (sinon masqué tant que la fenêtre n'est pas débloquée).
+// BEAU TEMPS ① : 7ᵉ état « beau mais ça converge », 3ᵉ rangée à gauche (l'onglet reste à droite).
 //
 // 📖 Une SkyVignette peint au coin haut-droit du viewport : on la décale par sa
 // `Position` (Node2D) pour en poser plusieurs ; même code que l'encart du jeu.
@@ -20,6 +21,7 @@ namespace Symbiose
 			("dégagé", 0.05f, 0f, false), ("voilé (halo)", 0.40f, 0f, false),
 			("couvert", 0.60f, 0f, false), ("bas et lourd", 0.92f, 0f, false),
 			("plomb", 0.55f, 1.2f, false), ("composé imminent", 0.80f, 1.8f, true),
+			("beau mais ça converge", 0.08f, 0.5f, false),   // BEAU TEMPS ① : soleil plein + nuages revenus
 		};
 
 		private void BancCiel()
@@ -49,7 +51,7 @@ namespace Symbiose
 			lo.AddThemeColorOverride("font_outline_color", Colors.Black);
 			lo.AddThemeConstantOverride("outline_size", 6);
 			calque.AddChild(lo);
-			GD.Print("[Capture] planche du ciel : 6 états + 1 onglet.");
+			GD.Print("[Capture] planche du ciel : 7 états + 1 onglet.");
 		}
 	}
 }

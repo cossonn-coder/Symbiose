@@ -51,12 +51,19 @@ namespace Symbiose
 		private static readonly Color NuageGris   = new Color(0.50f, 0.52f, 0.57f);
 		private static readonly Color NuagePlomb  = new Color(0.30f, 0.29f, 0.36f);
 		private static readonly Color Astre       = new Color(1f, 0.98f, 0.88f);
+		// Soleil plein du beau temps : plus chaud et plus franc que l'astre voilé, posé tel
+		// quel (pas mélangé au ciel) — c'est lui qui dit « il fait beau ».
+		private static readonly Color SoleilPlein = new Color(1f, 0.93f, 0.62f);
 		private static readonly Color Brume       = new Color(0.80f, 0.82f, 0.85f);
 		private static readonly Color Cadre       = new Color(0.08f, 0.08f, 0.10f);
 		private static readonly Color Alerte      = new Color(0.55f, 0.10f, 0.10f);
 		// Convergence de RÉFÉRENCE = seuil du composé (sim/ciel.COMPOSE_SEUIL) : à ce
 		// niveau, l'encart est PLEINEMENT au plomb. Calibrage F5 (miroir du seuil moteur).
 		private const float ConvRef = 1.8f;
+		// BEAU TEMPS (sprint beau temps & anémomètre ①) : sous ce seuil, ciel NU (charge des
+		// nuages) et soleil PLEIN sans halo (nébulosité). Même valeur que la borne basse du
+		// soleil voilé : les deux astres se relaient sans trou ni chevauchement.
+		private const float BeauTempsSeuil = 0.18f;
 
 		private float _nebul, _conv;
 		private bool _compose;
@@ -158,8 +165,10 @@ namespace Symbiose
 
 			// Nuages : plus NOMBREUX et plus SOURDS avec nébulosité et convergence. Forme par
 			// hash : cumulus au beau temps, bancs étirés quand le ciel se charge, lambeaux partout.
+			// Sous le seuil du beau temps : AUCUN nuage. `charge` mêle la convergence : un air
+			// qui converge ramène les nuages même par beau temps (préavis du composé, voulu).
 			float charge = Mathf.Clamp(neb + conv * 0.5f, 0f, 1f);
-			int n = Mathf.RoundToInt(1 + 7 * charge);
+			int n = charge < BeauTempsSeuil ? 0 : Mathf.RoundToInt(1 + 7 * charge);
 			Color[] rampeNuage = RampesDa.Deriver(NuageClair.Lerp(NuageGris, neb).Lerp(NuagePlomb, conv));
 			float pBanc = 0.8f * Mathf.Clamp((charge - 0.35f) / 0.6f, 0f, 1f);
 			for (int i = 0; i < n; i++)
@@ -171,9 +180,17 @@ namespace Symbiose
 				Poser(CielSplats.De(forme), (int)(h >> 20), cx, cy, rampeNuage);
 			}
 
+			// Soleil PLEIN du beau temps : gros disque franc, sans halo (un ciel nu ne diffracte
+			// rien), posé après les nuages. Pièce non cuite → l'astre (jamais de beau temps sans astre).
+			if (neb < BeauTempsSeuil)
+			{
+				var soleil = CielSplats.De("soleil");
+				Poser(soleil.Length > 0 ? soleil : CielSplats.De("astre"), 0, 44, 11, RampesDa.Deriver(SoleilPlein));
+			}
+
 			// Soleil voilé et son halo (signe météo classique, §4) : ciel à demi couvert. Posé
 			// APRÈS les nuages : c'est le signe à lire, aucun banc ne doit le cacher.
-			if (neb > 0.18f && neb < 0.72f)
+			if (neb > BeauTempsSeuil && neb < 0.72f)
 			{
 				float halo = 1f - Mathf.Abs(neb - 0.45f) / 0.27f;   // pic à 0.45
 				Poser(CielSplats.De("halo"), 0, 43, 11, RampesDa.Deriver(sky.Lerp(Astre, 0.05f + 0.15f * halo)));
