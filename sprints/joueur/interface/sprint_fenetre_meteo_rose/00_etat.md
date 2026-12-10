@@ -17,7 +17,7 @@ Sources : D146 (q)(x), D54 (a). Golden **`bce813af…` intact à tous les tronç
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_banc_vent.md` — banc VM sauts / plantes figées + portes | **FAIT** 2026-12-10 (golden intact, build vert) — 2 portes OUVERTES |
-| ② | `02_remedes_vent.md` — lissage de la force, pose pendant recuisson (sous portes) | à faire |
+| ② | `02_remedes_vent.md` — lissage de la force, pose pendant recuisson (sous portes) | **FAIT** 2026-12-10 (golden intact, build vert) — (a) lissage + (b) par anticipation |
 | ③ | `03_moteur_pont.md` — palier 1 météo, lettres Gaston à action, girouette Atelier, pont 0.6.28, banc chaîne | à faire |
 | ④ | `04_cuisson_pieces.md` — splats ciel + coq (16 lacets × 4 vues) + anémomètre | à faire |
 | ⑤ | `05_vue_encart.md` — encart splats, languette, masqué avant déblocage | à faire |
@@ -64,9 +64,48 @@ durée dépend de la vitesse de cuisson VM (charge 12–16) — au PC elle sera 
 Note ② : le lissage (a) rend chaque image de montée « forcit » → `Apply` salit TOUTES les plantes à
 chaque image de la rampe (observé sans dommage : figées ≤ 16,7 % pendant 0,33 s sur la rampe 10 s).
 
+### ② Remèdes du vent (2026-12-10)
+Fait (vue seule, `visuals/WindWave.cs`) :
+- (a) **Lissage** : `Force` (affichée, lue par onde/décor/flaques/feuilles/météo) rejoint la force
+  **cible** (`SetWind`) par approche exponentielle τ = `LissageTauSec` 1 s (95 % en ~3 s, calibrage F5).
+  Un seul point de lissage, au `_Process` (temps = accumulateur). `SetCaptureOverride(f, d, lisser)` :
+  sans lissage par défaut (captures `-v`, défilé F12 inchangés) ; le banc `-u` passe `lisser: true`.
+- **Écart au kickoff** (non prévu) : la phase de l'onde était `f·échelle·t` → sous une force qui GLISSE,
+  elle s'emballe ∝ t (après 15 min de jeu : des dizaines de cycles/s pendant chaque rampe). Phase désormais
+  **intégrée** (`dΦ = f·échelle·dt + CentreCm·dK`, le 2ᵉ terme fige la phase au centre du jardin quand
+  λ·échelle change). Régime établi identique à avant. Le shader du décor lit `onde_phase` (= `WindWave.Phase`,
+  mod 4) au lieu de `onde_f × temps` (uniforme `onde_f` et `OndeFreqHz` retirés, orphelins).
+- (b) **Anticipation** : invalidations (`forcit`) et dimension des atlas (`PoseMaxAtteignable`,
+  `BakePoseCount` via `ActiveCuisson`) portent sur `max(affichée, cible)` → la file recuit PENDANT que la
+  force monte ; la descente garde ses poses jusqu'au calme affiché. Aucune priorisation de file ajoutée :
+  la mesure ne la demande pas. Densité et budget inchangés.
+
+Banc `-u 10`, mêmes cadrages, avant = HEAD 27173f53 rejoué juste avant/après [VM llvmpipe, n=1 chacun ;
+charge `uptime` 2,2→9,7 après, 8,9→12,3 avant — FPS 5-12 i/s] :
+
+| Cadrage · événement | sauts affichés 1ʳᵉ s avant → après | figées pic / s > 10 % / rattrapage avant → après |
+|---|---|---|
+| ×4 c 1500,700 · marche ↑ 0,6 (calme→vent) | 29,2 % → 0 % | 41,7 % / 0,91 s / 1,37 s → 12,5 % / 0,11 s / 0,15 s |
+| ×4 · marche ↓ 0,2 | 29,2 % → 4,2 % (1 plante) | 0 → 0 |
+| ×4 · marche ↑ 0,8 | 37,5 % → 0 % | 0 → 0 |
+| ×4 · marche ↓ 0,2 (2ᵉ) | 29,2 % → 4,2 % (1 plante) | 0 → 0 |
+| ×4 · rampes 10 s ↑/↓ | 0 / 0 → 0 / 8,3 % (2 plantes, dont 1 d'atlas) | 12,5 % / 0,59 s → 4,2 % / 0 s |
+| ×8 c 1000,1500 · marche ↑ 0,6 | 0 % → 0 % | 10,0 % / 0 s / 1,54 s → 5,0 % / 0 s / 0,11 s |
+| ×8 · autres marches | 2,5–5,0 % → 0 % | 0 → 0 |
+
+Coût `[Vent]` onde : ×4 0,098–0,101 → 0,073–0,081 ms/frame moy. ; ×8 0,081–0,096 → 0,078–0,080
+[VM llvmpipe, n=3 fenêtres de 5 s, charges différentes] — lissage + phase : coût négligeable.
+Verdict : porte (a) tenue (sauts aux marches ≤ 4,2 % < 5 %) ; porte (b) tenue (figées > 10 % pendant
+0,11 s < 1 s). Le 8,3 % de la rampe ↓ (2 plantes [n=1]) est sous le front d'onde normal, à surveiller au F5.
+
 ## §F5
-(liste exhaustive écrite au ⑥)
+(liste exhaustive écrite au ⑥) — points ajoutés au ② :
+- Changement de semaine venteux : le vent se LÈVE en ~3 s (pas de claquement) ; trop lent / trop mou → `LissageTauSec`.
+- Calme → vent : aucune plante ne reste droite pendant que les autres plient (recuisson anticipée).
+- Pendant la montée du vent, les fronts d'onde gardent leur vitesse (pas d'emballement), plantes ET lisière.
+- Vent qui retombe au calme : les plantes se redressent en douceur, puis l'image redevient fixe.
 
 ## REPRISE
-`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (② : les DEUX portes
-sont ouvertes ; banc de contrôle = `-u 10` aux deux cadrages ci-dessus, avant/après).
+`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (③ `03_moteur_pont.md`).
+② fait : lissage τ 1 s + phase intégrée + cuisson sur la force cible ; banc de contrôle = `-u 10` aux deux
+cadrages (×8 c 1000,1500 et ×4 c 1500,700). Commit du ② à faire par l'orchestrateur.

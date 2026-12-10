@@ -47,7 +47,7 @@ uniform float vent_force = 0.0;
 uniform vec2 vent_dir = vec2(1.0, 0.0);  // direction ÉCRAN aval (normalisée)
 uniform vec2 onde_k = vec2(0.0);         // cycles par px canvas (projection inverse incluse)
 uniform float onde_c = 0.0;              // terme constant (origine du monde)
-uniform float onde_f = 0.2;              // fréquence × échelle de force (Hz)
+uniform float onde_phase = 0.0;          // WindWave.Phase : phase intégrée (cycles, [0,4))
 uniform float temps = 0.0;               // WindWave.Temps (s)
 uniform vec4 risees = vec4(1.0);         // risées normées (cycle n → risees[n mod 4])
 
@@ -120,7 +120,7 @@ void vertex() {
 	if (vent_force > 0.0 && amp > 0.0) {
 		float ph = COLOR.b;
 		float f = vent_force;
-		float cyc = onde_f * temps - (dot(VERTEX, onde_k) + onde_c) - ph * 0.15;
+		float cyc = onde_phase - (dot(VERTEX, onde_k) + onde_c) - ph * 0.15;
 		float n = floor(cyc);
 		float fond = 0.6 * min(f, 1.2);
 		float sway = 0.08 * f * sin(2.6 * (0.8 + 0.4 * ph) * temps + ph * 6.2831853);

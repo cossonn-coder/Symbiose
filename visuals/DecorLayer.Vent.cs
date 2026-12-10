@@ -81,7 +81,7 @@ namespace Symbiose
 			Vector2 d = WorldView.WorldToScreenOffset(dw.X, dw.Y);   // suit la rotation D35
 			d = d.LengthSquared() > 1e-8f ? d.Normalized() : Vector2.Right;
 			if (d != _uDir) { _uDir = d; m.SetShaderParameter("vent_dir", d); }
-			// Phase = (monde · aval) / (λ × échelle) − f × échelle × t, comme PoseFor.
+			// Phase = WindWave.Phase (intégrée, FENÊTRE MÉTÉO ②) − (monde · aval) / (λ × échelle), comme PoseFor.
 			float echelle = 0.5f + force;
 			float lam = WindWave.OndeLambdaCm * echelle;
 			float c0 = WorldView.ScreenToWorld(Vector2.Zero).Dot(dw);
@@ -89,7 +89,7 @@ namespace Symbiose
 			float ky = WorldView.ScreenToWorld(Vector2.Down).Dot(dw) - c0;
 			m.SetShaderParameter("onde_k", new Vector2(kx, ky) / lam);
 			m.SetShaderParameter("onde_c", c0 / lam);
-			m.SetShaderParameter("onde_f", WindWave.OndeFreqHz * echelle);
+			m.SetShaderParameter("onde_phase", WindWave.Phase);
 			m.SetShaderParameter("temps", (float)WindWave.Temps);
 			m.SetShaderParameter("risees", new Vector4(WindWave.Risee(0), WindWave.Risee(1),
 													   WindWave.Risee(2), WindWave.Risee(3)));

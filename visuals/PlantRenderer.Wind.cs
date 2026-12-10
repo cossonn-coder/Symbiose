@@ -46,7 +46,7 @@ namespace Symbiose
 
 		/// <summary>PLAFOND des cellules de l'atlas (toutes les poses du port) : 1 au calme ou pour un squelette.</summary>
 		internal int BakePoseCount =>
-			WindWave.Active && string.IsNullOrEmpty(_deadStade) ? _maxPoseLive + 1 : 1;
+			WindWave.ActiveCuisson && string.IsNullOrEmpty(_deadStade) ? _maxPoseLive + 1 : 1;
 
 		/// <summary>Cellules PEINTES (D109 c, PERF VUE ④) et, depuis CUISSON CADRÉE ②,
 		/// cellules RÉSERVÉES : jusqu'à la pose la plus couchée que le vent courant peut

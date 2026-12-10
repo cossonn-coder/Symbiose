@@ -58,6 +58,7 @@ namespace Symbiose
 		private readonly List<BvEvenement> _bvEvts = new();
 		private BvEvenement _bvCourant;
 		private int _bvEtape = -1;
+		private float _bvConsigne;
 
 		// Courbe de suivi et cumul de la tranche.
 		private readonly StringBuilder _bvCourbe = new();
@@ -127,11 +128,12 @@ namespace Symbiose
 				_bvEtape = e;
 				if (e > 0)   // l'état « calme » initial n'est pas un événement
 				{
-					_bvCourant = new BvEvenement { Nom = et.Nom, T = et.T, Forcit = et.F1 > WindWave.Force };
+					_bvCourant = new BvEvenement { Nom = et.Nom, T = et.T, Forcit = et.F1 > _bvConsigne };
 					_bvEvts.Add(_bvCourant);
 				}
 			}
-			if (f != WindWave.Force) WindWave.SetCaptureOverride(f, float.NaN);
+			// FENÊTRE MÉTÉO ② : consigne LISSÉE, comme le vent du jeu (SetWind) — on compare la cible.
+			if (f != _bvConsigne) { _bvConsigne = f; WindWave.SetCaptureOverride(f, float.NaN, lisser: true); }
 		}
 
 		private void MesurerVent(double t)

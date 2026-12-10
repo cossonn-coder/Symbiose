@@ -53,9 +53,22 @@ namespace Symbiose
 		private const float SwayOmega = 2.6f;
 		// Re-cuisson des poses quand la direction aval dérive de plus de ce seuil.
 		private const float ReBakeAngleRad = 0.26f;   // ≈ 15°
+		// FENÊTRE MÉTÉO ② (a) : la force AFFICHÉE rejoint la force du snapshot par une
+		// approche exponentielle de constante τ (95 % en 3τ ≈ 3 s) au lieu de sauter au
+		// changement de semaine. Calibrage F5 (« le vent se lève, il ne claque pas »).
+		private const float LissageTauSec = 1f;
+		// Centre du jardin (monde 20×20 m) : point où le lissage ne déplace PAS la phase
+		// de l'onde (cf. ProcessVent, intégration de la phase).
+		private const float CentreCm = 1000f;
 
 		// --- État global (dernier snapshot) ---
+		/// <summary>Force AFFICHÉE (lissée) : celle que lisent l'onde, le décor, les flaques.</summary>
 		public static float Force { get; private set; }
+		// Force CIBLE (snapshot ou banc) vers laquelle Force glisse ; les invalidations
+		// d'atlas portent sur elle (le vent qui VA souffler) pour que l'atlas soit prêt
+		// avant que la force lissée n'arrive (② b : pas de plante figée).
+		private static float _cible;
+		private static bool _lisser;
 		/// <summary>Direction AVAL (vers où va le vent), vecteur unitaire monde
 		/// (x_cm, y_cm) — celle de la masse d'air courante.</summary>
 		public static Vector2 Downwind { get; private set; } = new(0f, 1f);
@@ -63,16 +76,32 @@ namespace Symbiose
 		/// de ReBakeAngleRad). La flexion des pinceaux la lit.</summary>
 		public static Vector2 BakedDir { get; private set; } = new(0f, 1f);
 		public static bool Active => Force >= CalmForce;
+		/// <summary>Force qui DIMENSIONNE les atlas : la plus forte de l'affichée et de la
+		/// cible (montée : prêt d'avance ; descente : les poses restent jusqu'au calme).</summary>
+		private static float ForceCuisson => Mathf.Max(Force, _cible);
+		/// <summary>Atlas à plusieurs poses (vent affiché OU à venir) : lu par la cuisson.</summary>
+		public static bool ActiveCuisson => ForceCuisson >= CalmForce;
+		private static bool _cuissonActive;
 
 		private static readonly float[] _gusts = { 1f, 1f, 1f, 1f };
 		private static float _gustMean = 1f;
 		private static double _t;   // temps animé (s), accumulateur déterministe
+		// Phase de l'onde (cycles), INTÉGRÉE frame à frame (② a). 📖 Avant : f·échelle·t,
+		// juste tant que la force est constante ; mais si la force GLISSE, d(f·échelle·t)/dt
+		// gagne un terme f·t·d(échelle)/dt qui grandit avec t (après 15 min de jeu, des
+		// dizaines de cycles par seconde : l'onde s'emballerait pendant chaque rampe).
+		// Intégrer dΦ = f·échelle·dt garde la vitesse naturelle ; le terme CentreCm·dK
+		// compense la dérive du terme spatial (s/λ·échelle) au centre du jardin.
+		private static double _phase, _kPrec = double.NaN;
 
 		// ⑥ (décor animé au vent) : le shader du décor rejoue PoseFor côté GPU — il lit
-		// ici les MÊMES constantes, le même temps et les mêmes risées (mêmes fronts).
+		// ici les MÊMES constantes, le même temps, la même phase et les mêmes risées.
 		public static double Temps => _t;
+		/// <summary>Phase de l'onde ramenée dans [0, 4) (garde l'indice de risée n mod 4 ;
+		/// précision float du shader).</summary>
+		public static float Phase => (float)(((_phase % 4.0) + 4.0) % 4.0);
 		public static float Risee(int i) => _gusts[i & 3] / _gustMean;
-		public const float OndeLambdaCm = LambdaCm, OndeFreqHz = FreqHz;
+		public const float OndeLambdaCm = LambdaCm;
 
 		// Forçage du banc de capture (--capture-vent) : NaN = inactif.
 		private static float _overForce = float.NaN, _overDir = float.NaN;
@@ -95,39 +124,51 @@ namespace Symbiose
 				for (int i = 0; i < _gusts.Length; i++) sum += _gusts[i] = (float)gusts[i].AsDouble();
 				_gustMean = Mathf.Max(0.1f, sum / _gusts.Length);
 			}
+			_lisser = true;   // le vent du jeu glisse (② a)
 			Apply();
 		}
 
-		/// <summary>Banc de capture : impose force (et direction si non NaN).</summary>
-		public static void SetCaptureOverride(float force, float dirFrom)
+		/// <summary>Banc de capture : impose force (et direction si non NaN). Par défaut
+		/// SANS lissage (captures figées, défilé F12) ; `lisser` = comme le vent du jeu
+		/// (banc du vent, FENÊTRE MÉTÉO ②).</summary>
+		public static void SetCaptureOverride(float force, float dirFrom, bool lisser = false)
 		{
 			_overForce = force;
 			_overDir = dirFrom;
+			_lisser = lisser;
 			Apply();
 		}
 
 		private static void Apply()
 		{
-			bool wasActive = Active;
-			Force = float.IsNaN(_overForce) ? _lastForce : _overForce;
+			_cible = float.IsNaN(_overForce) ? _lastForce : _overForce;
+			if (!_lisser) Force = _cible;
 			float d = float.IsNaN(_overDir) ? _lastDir : _overDir;
 			// Le vent VIENT de d → il VA vers (sin d, cos d) en (x, y) monde : même
 			// convention que le sillage d'abri de fields/abri.py (gx, gy).
 			Downwind = new Vector2(Mathf.Sin(d), Mathf.Cos(d));
 			bool drift = Mathf.Abs(BakedDir.AngleTo(Downwind)) > ReBakeAngleRad;
 			if (drift) BakedDir = Downwind;
-			// D109 (c) : le vent FORCIT (force ou plus forte risée) → des poses plus
-			// couchées deviennent atteignables, absentes des atlas déjà cuits.
+			// D109 (c) : le vent FORCIT (force CIBLE ou plus forte risée) → des poses plus
+			// couchées deviennent atteignables, absentes des atlas déjà cuits. Sur la
+			// cible (② b) : la file recuit PENDANT que la force lissée monte.
 			float risee = RiseeMax();
-			bool forcit = Force > _forcePrec || risee > _riseePrec;
-			_forcePrec = Force;
+			bool forcit = _cible > _forcePrec || risee > _riseePrec;
+			_forcePrec = _cible;
 			_riseePrec = risee;
-			drift |= forcit;
-			// Le nombre de poses cuites (1 au calme, jusqu'à 8 au vent) ou leur
-			// direction change → toutes les plantes sont salies ; la FILE (T2) les
-			// recuit quelques-unes par frame, l'écran d'abord.
-			if (Active != wasActive || (Active && drift))
+			Salir(drift || forcit);
+		}
+
+		// Le nombre de poses cuites (1 au calme, jusqu'à 8 au vent) ou leur direction
+		// change → toutes les plantes sont salies ; la FILE (T2) les recuit quelques-unes
+		// par frame, l'écran d'abord. Bascule calme↔vent lue sur ActiveCuisson : la
+		// descente lissée garde ses poses jusqu'à ce que la force affichée soit calme.
+		private static void Salir(bool change)
+		{
+			bool act = ActiveCuisson;
+			if (act != _cuissonActive || (act && change))
 				foreach (var p in BakeQueue.All) p.Invalidate();
+			_cuissonActive = act;
 		}
 
 		// --- D109 (c), PERF VUE ④ : ne cuire que les poses ATTEIGNABLES ---------
@@ -150,7 +191,7 @@ namespace Symbiose
 		/// d'abri `abri` et de raideur `raideur` sous le vent courant.</summary>
 		public static int PoseMaxAtteignable(float abri, float raideur)
 		{
-			float f = Force * abri;
+			float f = ForceCuisson * abri;   // ② b : la force qui VA souffler aussi
 			float flex = raideur * f * (FondCoef * Mathf.Min(f, FondCap) + EnvGain * RiseeMax())
 						 + SwayAmp * raideur * f;
 			return Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(flex + 1e-3f, 1f) * 7f), 0, 7);
@@ -167,6 +208,7 @@ namespace Symbiose
 		private void ProcessVent(double delta)
 		{
 			_t += delta;
+			Lisser(delta);
 			if (!Active)
 			{
 				// Retour au calme : une seule passe pour redresser tout le monde.
@@ -186,6 +228,22 @@ namespace Symbiose
 			Measure(Stopwatch.GetElapsedTime(t0).TotalMilliseconds, n, delta);
 		}
 
+		// ② a : la force affichée glisse vers la cible, puis la phase avance (intégrée).
+		private static void Lisser(double delta)
+		{
+			if (Force != _cible)
+			{
+				Force += (_cible - Force) * (1f - Mathf.Exp(-(float)delta / LissageTauSec));
+				if (Mathf.Abs(_cible - Force) < 1e-3f) Force = _cible;
+				Salir(false);   // descente arrivée au calme → atlas à 1 pose
+			}
+			float scale = 0.5f + Force;
+			double k = 1.0 / (LambdaCm * scale);
+			double s0 = CentreCm * (Downwind.X + Downwind.Y);
+			_phase += FreqHz * scale * delta + (double.IsNaN(_kPrec) ? 0.0 : s0 * (k - _kPrec));
+			_kPrec = k;
+		}
+
 		/// <summary>Pose (0..maxPose) d'une plante à l'instant courant. `wx/wy` =
 		/// position MONDE (cm), `abri` = facteur local, `raideur` ∈ ]0,1] (port),
 		/// `lag` = retard (s) des grands ports, `swayPhase` = hash de son identité.</summary>
@@ -196,7 +254,7 @@ namespace Symbiose
 			float f = Force * abri;
 			float scale = 0.5f + Force;
 			double s = (wx * Downwind.X + wy * Downwind.Y) / (LambdaCm * scale);
-			double cyc = FreqHz * scale * (_t - lag) - s;
+			double cyc = _phase - FreqHz * scale * lag - s;
 			double n = System.Math.Floor(cyc);
 			float u = (float)(cyc - n);
 			float risee = _gusts[(int)(((long)n % 4 + 4) % 4)] / _gustMean;
