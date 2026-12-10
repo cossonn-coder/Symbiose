@@ -962,7 +962,17 @@ from __future__ import annotations
 #       `worst` = `propres` (gardé pour la vue d'avant ②). Chaque dump (et `current`)
 #       perd `par_espece` au profit de `dominantes` ([[nom, n]] ×3) + `n_especes`.
 #       Seuls les records PROPRES s'écrivent dans `perf_dumps/`. Snapshot inchangé.
-ENGINE_VERSION = "0.6.27"
+# 0.6.28 (FENÊTRE MÉTÉO ③, D146 q/x, D54 a) : `player` gagne `fenetre_meteo`,
+#       `girouette`, `anemometre` (booléens, lecture des marqueurs). Commande NEUVE
+#       `lettre_action {id}` → `{fait, fenetre_meteo, girouette, anemometre}` : le lien
+#       d'une lettre sans désir pose son marqueur et clôt la lettre aussitôt. `courrier` :
+#       une lettre sans désir encore ouverte porte `action {id, libelle}`. Deux lettres de
+#       Gaston (`lettre_ciel_gaston` au palier 1 `météo`, `lettre_anemometre_gaston` au
+#       palier 2). `atelier` : la `girouette` n'est offerte qu'une fois `fenetre_meteo`
+#       posé. `observer` (survol de plante, `signe` optionnel) peut faire découvrir le
+#       concept `météo` (pluie observée, `sim/observation_pluie.py`). `debug` gagne l'op
+#       `instruments_meteo` (pose les trois marqueurs). Golden neutre.
+ENGINE_VERSION = "0.6.28"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

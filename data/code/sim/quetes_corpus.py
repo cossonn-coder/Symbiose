@@ -48,6 +48,9 @@ jamais donné sans désir comblé :
                                         `lettre_essaim`) que la PORTE de la technique
                                         lit : l'essaim suffit à ouvrir l'apiculture,
                                         la greffe attend en plus le greffoir de l'Atelier.
+LETTRES SANS DÉSIR (FENÊTRE MÉTÉO ③) : condition `("action", id, libelle, marqueur[,
+fiche])`, aucune récompense — le lien de la lettre pose le marqueur
+(`sim/lettres_action.py`).
 """
 from __future__ import annotations
 
@@ -239,4 +242,36 @@ QUETES_CORPUS: dict[str, Quete] = {
         condition=("floraison_min", "phacelie", 4),
         recompense=("technique", "apiculture", "lettre_essaim"),
         declencheur=("saison", 24)),
+
+    # --- Lettres SANS DÉSIR (FENÊTRE MÉTÉO ③, `sim/lettres_action.py`) -----------
+    # Gaston n'attend rien : il invite. La lettre porte un LIEN (`action`) ; le
+    # cliquer pose le marqueur et clôt la lettre aussitôt. Arrivée au palier de
+    # maîtrise `météo` : on ne reçoit l'invitation qu'après avoir regardé la pluie.
+    "lettre_ciel_gaston": Quete(
+        id="lettre_ciel_gaston",
+        donneur="Gaston",
+        texte_lettre=(
+            "Voisin, je t'ai vu l'autre jour au jardin, le nez dans tes plantes, à "
+            "guetter ce que le temps leur fait. Mon père disait qu'un jardinier qui ne lève "
+            "jamais le nez sème à l'aveugle. Le ciel se lit comme une page : les "
+            "nuages qui s'épaississent, le vent qui tourne, la lune qui se cerne. "
+            "Le jour où tu prendras le temps de le regarder avant de semer, il te "
+            "dira bien des choses.\n"
+            "— Le vieux Gaston"),
+        condition=("action", "regarder_ciel", "regarder le ciel", "fenetre_meteo"),
+        declencheur=("palier", "météo", 1)),
+
+    "lettre_anemometre_gaston": Quete(
+        id="lettre_anemometre_gaston",
+        donneur="Gaston",
+        texte_lettre=(
+            "En vidant le grenier, je suis tombé sur le vieil anémomètre de mon père, "
+            "ses quatre coupelles toutes cabossées. Il tourne encore, pourvu qu'on le "
+            "dresse là où le vent passe franc. Toi qui lis le ciel maintenant, il "
+            "sera mieux chez toi que dans ma poussière. Devant ta porte, il ferait "
+            "bien : on y saurait d'un coup d'œil si le vent se lève.\n"
+            "— Le vieux Gaston"),
+        condition=("action", "dresser_anemometre", "dresser l'anémomètre",
+                   "anemometre", "anémomètre"),
+        declencheur=("palier", "météo", 2)),
 }

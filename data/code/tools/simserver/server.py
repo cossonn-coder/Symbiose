@@ -18,13 +18,14 @@ from .maitrise_cmds import MaitriseCmdsMixin
 from .palette_cmd import PaletteCmdMixin
 from .automate_cmd import AutomateCmdMixin
 from .vision_cmds import VisionCmdsMixin
+from .fenetre_meteo_pont import LettreActionMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
 
 
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
-                VisionCmdsMixin):
+                VisionCmdsMixin, LettreActionMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -62,6 +63,9 @@ def main() -> int:
                 # accomplies du joueur, avec avancement diégétique. Le DRIVER (arrivée
                 # + clôture + récompenses) vit hors tick dans step_week, pas ici.
                 "courrier": server.cmd_courrier,
+                # Lien d'une lettre sans désir (FENÊTRE MÉTÉO ③, 0.6.28) : l'action a
+                # lieu tout de suite (marqueur posé, lettre close) ; écriture joueur.
+                "lettre_action": server.cmd_lettre_action,
                 # Atelier (acquisition des moyens d'agir ②/③) : vitrine READ-ONLY
                 # des outils/matériaux à acquérir + possession des outils. L'achat
                 # passe par `action` (acheter_outil/acheter_materiau).

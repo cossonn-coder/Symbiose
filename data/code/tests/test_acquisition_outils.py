@@ -76,8 +76,11 @@ def test_offre():
     # → on n'assertion plus une liste figée, mais l'invariant : le sécateur y est, et
     # l'offre est exactement l'ensemble des outils marqués `offre` (ordre du registre).
     check("le sécateur est présenté à l'Atelier", "secateur" in offre, f"{offre}")
-    check("offre = les outils marqués `offre`, dans l'ordre du registre",
-          offre == [o for o, spec in outils.OUTILS.items() if spec.get("offre")])
+    # FENÊTRE MÉTÉO ③ : un outil à porte `requiert` (la girouette) n'est présenté
+    # qu'une fois sa condition remplie — absent ici, joueur vierge.
+    check("offre = les outils marqués `offre` sans porte `requiert`, ordre du registre",
+          offre == [o for o, spec in outils.OUTILS.items()
+                    if spec.get("offre") and "requiert" not in spec])
 
 
 # ---------------------------------------------------------------------------

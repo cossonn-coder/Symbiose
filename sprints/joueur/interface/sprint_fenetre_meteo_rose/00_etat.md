@@ -18,7 +18,7 @@ Sources : D146 (q)(x), D54 (a). Golden **`bce813af…` intact à tous les tronç
 |---|---|---|
 | ① | `01_banc_vent.md` — banc VM sauts / plantes figées + portes | **FAIT** 2026-12-10 (golden intact, build vert) — 2 portes OUVERTES |
 | ② | `02_remedes_vent.md` — lissage de la force, pose pendant recuisson (sous portes) | **FAIT** 2026-12-10 (golden intact, build vert) — (a) lissage + (b) par anticipation |
-| ③ | `03_moteur_pont.md` — palier 1 météo, lettres Gaston à action, girouette Atelier, pont 0.6.28, banc chaîne | à faire |
+| ③ | `03_moteur_pont.md` — palier 1 météo, lettres Gaston à action, girouette Atelier, pont 0.6.28, banc chaîne | **FAIT** 2026-12-10 (golden intact, pas de C#) — voir §③ ; ⚠ palier 1 aussi automatique (s28) |
 | ④ | `04_cuisson_pieces.md` — splats ciel + coq (16 lacets × 4 vues) + anémomètre | à faire |
 | ⑤ | `05_vue_encart.md` — encart splats, languette, masqué avant déblocage | à faire |
 | ⑥ | `06_vue_instruments_cloture.md` — girouette, anémomètre, liens lettres, Atelier, banc, clôture + §F5 | à faire |
@@ -98,6 +98,45 @@ Coût `[Vent]` onde : ×4 0,098–0,101 → 0,073–0,081 ms/frame moy. ; ×8 0,
 Verdict : porte (a) tenue (sauts aux marches ≤ 4,2 % < 5 %) ; porte (b) tenue (figées > 10 % pendant
 0,11 s < 1 s). Le 8,3 % de la rampe ↓ (2 plantes [n=1]) est sous le front d'onde normal, à surveiller au F5.
 
+### ③ Moteur + pont (2026-12-10)
+Formes choisies :
+- **Palier 1** : `sim/observation_pluie.py` (`noter_survol`), appelé par `cmd_observer` pour un survol de
+  PLANTE. Semaine = `week − 1`. Pluie = `champignon_role.semaine_pluvieuse` (prédicat des carpophores, sorti
+  en fonction partagée ; `pluie_semaine_precedente` l'appelle). État borné
+  `game_state["observation_pluie"][joueur] = {pluie: w, sec: [tile, r, c, s0]}`, créé au 1er survol utile.
+  (B) « sans le signe » = signe dominant envoyé ≠ `secheresse` (la vue n'envoie que le dominant visible).
+- **Lettre sans désir** : tag de condition `("action", id, libelle, marqueur[, fiche])` dans `sim/quetes.py`
+  (avancement "", atteignable, `etat_courrier` → `action {id, libelle}` tant qu'ouverte) ; clic =
+  `sim/lettres_action.declencher` (marqueur `marqueurs_ecolo`, fiche découverte, lettre close,
+  `recompense_versee`, ✉ au log, portes relues). Compte dans le plafond de 6.
+- **Girouette** : `OUTILS["girouette"]` 35 Vigueur, clés génériques `requiert` (grammaire de `deblocage`,
+  ici `("evenement", "fenetre_meteo")`, filtrée par `offre_outils` donc re-vérifiée par `acquerir_outil`)
+  et `fiche` (découverte à l'achat). **Fiches** `girouette` + `anémomètre` dans `outil_corpus` ; classées
+  outil via `INSTRUMENTS` (`encyclopedie_types`), sinon le test d'alignement les rejette. L'anémomètre se
+  découvre au clic de sa lettre (5ᵉ élément de l'action).
+- **Pont 0.6.28** (`tools/simserver/fenetre_meteo_pont.py`) : `player.{fenetre_meteo, girouette, anemometre}` ;
+  commande `lettre_action {id}` → `{fait, fenetre_meteo, girouette, anemometre}` ; `debug {op:
+  "instruments_meteo"}`. Snapshot/courrier/atelier comparés HEAD vs après sur 12 semaines `full` (clés neuves
+  filtrées) : **identiques**.
+- Tests : `tests/test_fenetre_meteo.py` 39/39 ; quêtes 52, courrier_enseigne 42, outils 32 (offre : outils
+  sans `requiert`), encyclopédie 70, pressentis 49, déblocage 24, vision 38, périphérie_voix 91, pont 367/367
+  (version attendue → 0.6.28 dans 4 suites). Golden `bce813af…` intact.
+
+Banc `python3 -m tools.banc_fenetre_meteo --voie A|B [--geste-froid]`, `full`, seed 1521550718, 104 sem.
+depuis s10 [n=1 seed] :
+- voie A (1 survol/semaine) : pluie s16 → **palier 1 s17** → lettre du ciel s18 (4/6 lettres actives) → clic →
+  girouette offerte + achetée (Vigueur 73).
+- voie B (plantes assoiffées, jamais sous la pluie) : rien avant **s28**, où le palier vient d'ailleurs (voir ⚠).
+- ⚠ **Prémisse fausse** : le concept `météo` n'est pas découvert en LEVANT une stagnation `froid` mais dès
+  la 1ʳᵉ `❄ stagne (froid)` du log (`maitrise_pont._observer`, hook A, sans geste ni survol). Ici s28
+  (1er automne) → la lettre du ciel arrive à tout joueur, même sans avoir observé la pluie. Non modifié
+  (décision Nico) : A/B ne font que l'avancer (printemps/été).
+- **Palier 2** : `detecter` exige un geste joueur sur la zone dans les 4 sem. puis la plante qui repart.
+  Monde : 4051 stagnations `froid` en 2 ans [n=1 seed], 262 zones, dès s28 ; 200 repartent dans la fenêtre.
+  Sans geste : jamais. Borne haute (`--geste-froid`, geste fictif sur chaque zone) : palier 2 à **s38**,
+  lettre de l'anémomètre la même semaine. → atteignable pour un joueur qui agit sur ses plantes gelées en
+  automne/hiver, inatteignable pour un joueur passif. À juger au F5.
+
 ## §F5
 (liste exhaustive écrite au ⑥) — points ajoutés au ② :
 - Changement de semaine venteux : le vent se LÈVE en ~3 s (pas de claquement) ; trop lent / trop mou → `LissageTauSec`.
@@ -105,7 +144,12 @@ Verdict : porte (a) tenue (sauts aux marches ≤ 4,2 % < 5 %) ; porte (b) tenue 
 - Pendant la montée du vent, les fronts d'onde gardent leur vitesse (pas d'emballement), plantes ET lisière.
 - Vent qui retombe au calme : les plantes se redressent en douceur, puis l'image redevient fixe.
 
+- (③) Survoler une plante sous la pluie puis la semaine d'après : la lettre du vieux Gaston arrive au pas
+  suivant ; son lien « regarder le ciel » ouvre la fenêtre aussitôt (⑤ la montrera), la girouette apparaît à l'Atelier.
+- (③) Op debug `instruments_meteo` : fenêtre + girouette + anémomètre d'un coup.
+
 ## REPRISE
-`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (③ `03_moteur_pont.md`).
-② fait : lissage τ 1 s + phase intégrée + cuisson sur la force cible ; banc de contrôle = `-u 10` aux deux
-cadrages (×8 c 1000,1500 et ×4 c 1500,700). Commit du ② à faire par l'orchestrateur.
+`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (④ `04_cuisson_pieces.md`).
+③ fait (pont 0.6.28 : `player.fenetre_meteo/girouette/anemometre`, `lettre_action {id}`, `courrier`
+`action {id, libelle}`, op debug `instruments_meteo`). Commit du ③ à faire par l'orchestrateur.
+Décision ouverte pour Nico : palier 1 `météo` automatique à la 1ʳᵉ stagnation froid (voir §③ ⚠).

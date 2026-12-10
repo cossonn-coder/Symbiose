@@ -26,6 +26,9 @@ FAMILLES DE CONDITIONS (conception §4, mini-catalogue déclaratif FERMÉ) :
     `("nombre_vivant_min", cible, n)` — lues sur le SNAPSHOT hors tick, à la
     demande (passage de saison / ouverture du panneau), JAMAIS dans le tick moteur
     → golden intact. Aucun hook : un balayage borné `tiles → plants`.
+  - ③ `("action", action_id, libelle, marqueur[, fiche])` — lettre « SANS DÉSIR »
+    (FENÊTRE MÉTÉO ③) : rien à combler, la lettre porte un LIEN que le joueur clique ;
+    ni le hook ni `evaluer_etat` ne la touchent, seul `sim/lettres_action.py` la clôt.
 L'aiguillage se fait sur le TAG (1er élément de la condition) : le hook geste ne
 sert QUE `recolte_cumulee` ; `evaluer_etat()` ne sert QUE les tags d'état (registre
 `_EVALUATEURS_ETAT`). Les deux familles cohabitent sans se marcher dessus.
@@ -192,6 +195,8 @@ def _decrire_condition(condition: tuple) -> str:
     if tag == "nombre_vivant_min":
         _t, cible, n = condition
         return f"{cible} vivant ×{n}"
+    if tag == "action":
+        return f"action {condition[1]}"
     return tag
 
 
@@ -338,6 +343,8 @@ def avancement(game_state: dict, quete_id: str) -> str:
     if rec["semaine_fin"] is not None:
         return _PHRASE_ACCOMPLIE
     cond = rec["quete"].condition
+    if cond[0] == "action":
+        return ""                            # lettre sans désir : la vue montre le lien
     evalr = _EVALUATEURS_ETAT.get(cond[0])
     if evalr is not None:
         return evalr(cond, game_state)[1]
@@ -356,7 +363,9 @@ def est_atteignable(condition: tuple) -> bool:
     """Vrai ssi l'espèce visée existe au catalogue. Une lettre qui rêve du « kiwi »
     (grimpante absente, D26/F3) est INATTEIGNABLE : elle reste ouverte sans jamais
     s'accomplir (#4 — pas d'échec), et le panneau ⑤ peut le signaler diégétiquement.
-    Read-only, aucun effet."""
+    Read-only, aucun effet. Une lettre à ACTION ne vise aucune espèce : atteignable."""
+    if condition[0] == "action":
+        return True
     return _classe_cible(_cible_de_condition(condition)) is not None
 
 
@@ -557,7 +566,8 @@ def etat_courrier(game_state: dict, debug: bool = False) -> list:
     les lettres posées (actives ET accomplies), triées par `id` (déterminisme, philo
     #3), chacune : `id`, `donneur`, `texte_lettre`, `avancement` (phrase DIÉGÉTIQUE
     V2), `accomplie` (→ la vue coche la lettre), `atteignable` (→ la vue signale un
-    rêve hors catalogue, F3). Le CHIFFRE exact (`progression` + `condition` brute) n'est
+    rêve hors catalogue, F3), et `action` {id, libelle} pour une lettre sans désir
+    encore ouverte (FENÊTRE MÉTÉO ③ : le lien à cliquer). Le CHIFFRE exact (`progression` + `condition` brute) n'est
     joint QUE si `debug` (V2/#5 : jamais de chiffre en primaire). No-op → liste vide sans
     quête (opt-in). Ne verse AUCUNE récompense (c'est le driver `remettre_recompenses`
     au passage de semaine qui honore)."""
@@ -574,6 +584,8 @@ def etat_courrier(game_state: dict, debug: bool = False) -> list:
             "accomplie": est_accomplie(game_state, qid),
             "atteignable": est_atteignable(quete.condition),
         }
+        if quete.condition[0] == "action" and not item["accomplie"]:
+            item["action"] = {"id": quete.condition[1], "libelle": quete.condition[2]}
         if debug:                                  # chiffre exact réservé au debug (#5)
             item["progression"] = progression(game_state, qid)
             item["condition"] = _decrire_condition(quete.condition)

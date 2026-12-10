@@ -343,4 +343,36 @@ FICHES_OUTIL: dict[str, dict[int, str]] = {
            "appui, elle appelle l'exubérance — la voûte qu'on désire l'été peut, non "
            "conduite, condamner à l'ombre perpétuelle tout ce qui l'entoure.",
     },
+
+    # --- Instruments d'OBSERVATION (sprint FENÊTRE MÉTÉO ③) ----------------------
+    # Ni l'un ni l'autre n'ouvre de geste : ils ne sont pas dans `OBJETS_TOUCHES` et
+    # se rangent à l'onglet outil par `INSTRUMENTS` (`sim/encyclopedie_types.py`).
+    # La girouette se découvre à l'achat (Atelier), l'anémomètre en le dressant
+    # (lettre du vieux Gaston).
+    "girouette": {
+        1: "Un coq de métal découpé, monté sur un pivot au faîte du toit, que le vent "
+           "fait tourner. Sa queue large prend le vent, son bec pointe d'où il vient.",
+        2: "La girouette dit la DIRECTION du vent. Le vent qui tourne annonce souvent "
+           "le temps qui change : celui de la mer porte les nuages et la pluie, celui "
+           "du nord sèche l'air et prépare les nuits claires et froides. Lue chaque "
+           "matin, elle donne un jour d'avance sur le ciel.",
+        3: "La girouette ne fait que montrer ce que le jardin sait déjà : les herbes "
+           "couchées, la fumée qui file, les feuilles qui retournent leur revers pâle. "
+           "Qui a appris à lire ces signes-là lève encore les yeux vers le coq, mais "
+           "par plaisir plus que par besoin.",
+    },
+
+    "anémomètre": {
+        1: "Un mât léger coiffé d'une croix de bras, au bout desquels tournent des "
+           "coupelles creuses. Plus le vent est fort, plus elles tournent vite.",
+        2: "L'anémomètre dit la FORCE du vent, là où la girouette n'en dit que le sens. "
+           "Un vent qui forcit dessèche le sol et les feuilles, couche les tiges hautes, "
+           "casse les rameaux chargés ; un vent qui tombe à la nuit annonce souvent le "
+           "froid. Ses coupelles disent quand une haie, un voile ou un tuteur feront "
+           "leur office.",
+        3: "Les coupelles qui s'emballent un jour de tempête rappellent ce qu'une haie "
+           "épaisse fait sans bruit : derrière elle, le vent n'est plus qu'une brise. "
+           "Un jardin bien abrité finit par regarder l'anémomètre tourner au loin sans "
+           "plus craindre ce qu'il annonce.",
+    },
 }

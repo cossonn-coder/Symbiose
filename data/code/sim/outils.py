@@ -27,8 +27,8 @@ jamais sollicité → no-op strict (golden intact).
 """
 from __future__ import annotations
 
-from sim import vigueur
-from sim.actions.deblocage import marquer_action, evaluer_deblocages
+from sim import maitrise, vigueur
+from sim.actions.deblocage import marquer_action, evaluer_deblocages, condition_remplie
 from sim.actions.paillage import mulch_stock   # canal 3 : l'import matériau crédite le STOCK de mulch
 from fields.ecofields import PAILLAGE_DOSE      # unité du stock (une dose = un geste `pailler`)
 
@@ -107,6 +107,21 @@ OUTILS: dict[str, dict] = {
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
         "offre": True,
     },
+    # --- Instrument d'OBSERVATION (sprint FENÊTRE MÉTÉO ③, conception
+    # `docs/joueur/interface/conception_fenetre_meteo_rose.md` §3.3) ---------------
+    # La girouette n'ouvre AUCUN geste : c'est un coq de métal sur la cheminée qui
+    # montre d'où vient le vent. Deux clés optionnelles, génériques :
+    #   - `requiert` : condition (grammaire de `deblocage`) sans laquelle l'outil n'est
+    #     pas présenté — ici, la fenêtre météo ouverte par la lettre de Gaston ;
+    #   - `fiche` : l'objet d'encyclopédie découvert à l'achat (il n'a pas de geste
+    #     par lequel se découvrir à l'usage, comme le sécateur).
+    "girouette": {
+        "marqueur": "posseder_girouette",
+        "cout_vigueur": 35.0,   # placeholder, calibrage F5
+        "offre": True,
+        "requiert": ("evenement", "fenetre_meteo"),
+        "fiche": "girouette",
+    },
 }
 
 
@@ -124,12 +139,15 @@ def _possede(game_state: dict, player: str, marqueur: str) -> bool:
 
 def offre_outils(game_state: dict, player: str) -> list[str]:
     """Outils présentés à l'Atelier pour ce joueur (spec §B) : ceux dont le drapeau
-    `offre` est ouvert. Porte Vigueur-SEULE → aucune maîtrise à vérifier ici, la
-    liste est STABLE (ici : toujours `["secateur"]`). Tri STABLE = ordre du registre
+    `offre` est ouvert ET dont la condition `requiert` (optionnelle) est remplie —
+    la girouette attend la fenêtre météo (FENÊTRE MÉTÉO ③). Sans `requiert`, porte
+    Vigueur-SEULE, aucune maîtrise à vérifier. Tri STABLE = ordre du registre
     (déterminisme, pas de RNG). Lecture PURE. Le `game_state`/`player` sont acceptés
     pour figer la signature (parité `magazine_offres`) et brancher un futur gating
     par état sans casser l'appelant."""
-    return [outil for outil, spec in OUTILS.items() if spec.get("offre")]
+    return [outil for outil, spec in OUTILS.items() if spec.get("offre")
+            and ("requiert" not in spec
+                 or condition_remplie(game_state, player, spec["requiert"]))]
 
 
 def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
@@ -166,6 +184,8 @@ def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
     if vigueur.spend(game_state, player, cost) < 1.0:
         return False                          # fonds insuffisants → acquisition annulée
     marquer_action(game_state, player, marqueur)
+    if "fiche" in OUTILS[outil]:
+        maitrise.decouvrir(game_state, player, OUTILS[outil]["fiche"])
     evaluer_deblocages(game_state, player)
     return True
 

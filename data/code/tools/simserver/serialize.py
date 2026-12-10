@@ -31,6 +31,7 @@ from fields.population import peindre_presence
 from sim.champignon_role import pluie_semaine_precedente   # D111 ③
 from .champignon_route import carpophores_compacts   # format compact (D112 ② : partagé avec le debug)
 from .vision_cmds import bloc_vision, bloc_voix   # vision du jardinier (sol qui respire ⑥)
+from .fenetre_meteo_pont import bloc_instruments   # fenêtre météo ③ (0.6.28)
 # LOD des émetteurs d'ombre (D67, sprint perf-lod-ombre ③) : on relit le SEUIL de
 # pouvoir ombrageant pour DÉRIVER, par plante, si elle émet une ombre (miroir exact
 # de la métrique de fields/light.py:compute). Lecture pure d'une constante de module
@@ -589,7 +590,10 @@ class SerializeMixin:
                                if q >= PAILLAGE_DOSE),
                            "palette": palette_layout,
                            "appris": signes_appris(gs, player),
-                           "vision": bloc_vision(gs, player)},
+                           "vision": bloc_vision(gs, player),
+                           # Fenêtre météo ③ (0.6.28) : `fenetre_meteo`, `girouette`,
+                           # `anemometre` — booléens, lecture pure des marqueurs.
+                           **bloc_instruments(gs, player)},
                 "perf": perf,
                 "plants": plants, "sprites": sprites, "foragers": foragers,
                 "carpophores": carpophores,

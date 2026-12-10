@@ -93,7 +93,11 @@ TECHNIQUES: frozenset[str] = frozenset({
 _MEMBRES_OBJETS: frozenset[str] = frozenset(
     membre for tuple_objets in OBJETS_TOUCHES.values() for membre in tuple_objets
 )
-OUTILS: frozenset[str] = _MEMBRES_OBJETS - TECHNIQUES
+# Instruments d'OBSERVATION (sprint FENÊTRE MÉTÉO ③) : des objets qu'aucun geste ne
+# touche (absents d'`OBJETS_TOUCHES`), mais qui ont leur fiche à l'onglet outil. La
+# girouette se découvre à l'achat, l'anémomètre en le dressant.
+INSTRUMENTS: frozenset[str] = frozenset({"girouette", "anémomètre"})
+OUTILS: frozenset[str] = (_MEMBRES_OBJETS - TECHNIQUES) | INSTRUMENTS
 
 # --- geste : les verbes d'action (clés de COUTS) -----------------------------
 GESTES: frozenset[str] = frozenset(COUTS)

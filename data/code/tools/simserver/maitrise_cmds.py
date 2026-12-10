@@ -16,6 +16,7 @@ from sim.signes_corpus import SIGNES, FAUNE_VU
 from sim import signes_corpus as SC
 from sim.champignon_encyclo import FICHES_CHAMPIGNON
 from fields.population.perception import CARPO_DENS_REF
+from sim.observation_pluie import noter_survol as noter_survol_pluie
 from .maitrise_pont import observer_espece, _CLE_DE_NOM
 from . import debug_pont as D
 
@@ -51,7 +52,10 @@ class MaitriseCmdsMixin:
         nouveau = observer_espece(gs, gs["current_player"], species, gs["week"] - 1,
                                   zone=self._zone(msg))
         rep = {"ok": True, "observed": bool(nouveau)}
-        if species not in _CLE_DE_NOM:   # bête ou champignon : crédit saisonnier possible
+        if species in _CLE_DE_NOM:       # FENÊTRE MÉTÉO ③ : voir la pluie → palier 1 `météo`
+            noter_survol_pluie(gs, gs["current_player"], gs["week"] - 1,
+                               self._zone(msg), msg.get("signe"))
+        else:                            # bête ou champignon : crédit saisonnier possible
             rep["appris"] = signes_appris(gs, gs["current_player"])
         signe = msg.get("signe")
         if signe:
@@ -116,7 +120,7 @@ class MaitriseCmdsMixin:
 
     def cmd_debug(self, msg: dict) -> dict:
         """Raccourcis DEBUG (F5) : `msg.op` ∈ {palier3, observer_tout, reset,
-        carpophore}. `carpophore` (D112 ②) : `tile`, `r`, `c`, `espece` (défaut
+        carpophore, instruments_meteo}. `carpophore` (D112 ②) : `tile`, `r`, `c`, `espece` (défaut
         psilocybe) → un champignon pousse au plot pour la semaine affichée.
         Hors golden (pont opt-in). Étiqueté debug côté vue."""
         if self.engine is None:
@@ -132,6 +136,8 @@ class MaitriseCmdsMixin:
         if op == "reset":
             D.reset_maitrise(gs, player)
             return {"ok": True, "op": op}
+        if op == "instruments_meteo":    # fenêtre météo ③ : fenêtre + girouette + anémomètre
+            return {"ok": True, "op": op, **D.ouvrir_instruments_meteo(gs, player)}
         if op == "carpophore":
             return {"op": op, **D.pousser_carpophore(
                 gs, msg.get("tile"), msg.get("r"), msg.get("c"),

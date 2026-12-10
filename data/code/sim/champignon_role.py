@@ -71,13 +71,20 @@ def role_carpophore(eco, racines: set, r: int, c: int) -> str:
 PLUIE_FRUCTIFIANTE = 0.05
 
 
+def semaine_pluvieuse(gs, semaine: int) -> bool:
+    """La semaine `semaine` a-t-elle été une VRAIE pluie (pluie ordinaire D111 ou
+    aléa `Pluie prolongée`/`Orage`) ? Même prédicat que les carpophores, sorti ici
+    pour être partagé (FENÊTRE MÉTÉO ③ : le palier 1 `météo` se mérite en observant
+    la pluie). Météo PURE recalculée → golden NEUTRE. Semaine < 1 → non."""
+    if semaine < 1:
+        return False
+    ev = weather_state(gs["seed"], semaine, gs.get("pluie_forcee", False))[0]
+    return PLUIE_APPORT.get(ev.kind, 0.0) >= PLUIE_FRUCTIFIANTE
+
+
 def pluie_semaine_precedente(gs) -> bool:
     """La semaine AVANT la dernière simulée a-t-elle été pluvieuse ? Le snapshot
     montre l'état après la semaine `week − 1` ; un carpophore perce ~3 jours après
     la pluie → visible la semaine qui SUIT l'épisode (`week − 2`). Météo PURE
     recalculée (rien de stocké) → golden NEUTRE. Banc `pluie_forcee` : toujours."""
-    prec = gs["week"] - 2
-    if prec < 1:
-        return False
-    ev = weather_state(gs["seed"], prec, gs.get("pluie_forcee", False))[0]
-    return PLUIE_APPORT.get(ev.kind, 0.0) >= PLUIE_FRUCTIFIANTE
+    return semaine_pluvieuse(gs, gs["week"] - 2)

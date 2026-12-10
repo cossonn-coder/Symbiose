@@ -24,6 +24,7 @@ from fields.fongique import REGISTRE_FONGIQUE
 from sim.champignon_manger import pousser_debug
 
 from .champignon_route import carpophores_compacts
+from .fenetre_meteo_pont import MARQUEUR_FENETRE, MARQUEUR_ANEMOMETRE, bloc_instruments
 
 from .maitrise_pont import _CLE_DE_CLASSE, _CONCEPT_REPRO_BIPARENTAL
 
@@ -76,6 +77,18 @@ def observer_toutes_presentes(game_state: dict, player: str) -> int:
             if cle and observer(game_state, player, cle):
                 n += 1
     return n
+
+
+def ouvrir_instruments_meteo(game_state: dict, player: str) -> dict:
+    """DEBUG (fenêtre météo ③) : pose d'un coup les marqueurs de la fenêtre météo, de
+    la girouette et de l'anémomètre — pour voir les trois instruments au F5 sans
+    attendre la pluie ni la lettre. Renvoie les trois booléens du bloc joueur."""
+    from sim.actions.deblocage import marquer_action, marquer_evenement
+    from sim.outils import OUTILS
+    marquer_evenement(game_state, player, MARQUEUR_FENETRE)
+    marquer_evenement(game_state, player, MARQUEUR_ANEMOMETRE)
+    marquer_action(game_state, player, OUTILS["girouette"]["marqueur"])
+    return bloc_instruments(game_state, player)
 
 
 def pousser_carpophore(game_state: dict, tile_id, r, c, espece: str = "psilocybe") -> dict:
