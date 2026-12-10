@@ -141,3 +141,19 @@ anémomètre (quelques poses × 4).
 
 - D149 outils incarnés et usure (D11 étendu).
 - Le reste de D54 (a) (autres éléments du HUD diégétique).
+
+## 7. Retours F5 (D150 b, c) — beau temps et anémomètre sur le toit (Nico, 2026-12-10)
+
+Sprint `sprints/joueur/interface/sprint_beau_temps_toit/`, vue pure, golden `bce813af…` intact.
+
+- **Constat** : le moteur dit « Beau temps » à nébulosité ≈ 0,05-0,10, soit 131/208 et 142/208 semaines
+  sous 0,18 [n=2 seeds × 4 ans]. L'encart y montrait 1-2 nuages et aucun soleil (astre réservé au soleil
+  voilé 0,18-0,72 ; `n = round(1 + 7·charge)` ≥ 1).
+- **Beau temps** (charge = neb + ½·conv < 0,18) : **zéro nuage**, ciel bleu, **gros soleil plein sans halo**
+  = pièce neuve `ciel_soleil` (disque ~16 px d'art). Dès que la convergence monte, la charge dépasse le seuil
+  et les nuages reviennent : le préavis du composé reste lisible. Le soleil plein tient tant que neb < 0,18.
+- **Soleil voilé** (0,18-0,72) inchangé : astre 10 px + halo (voile de cirrostratus, signe de pluie proche).
+  Les deux soleils se distinguent à l'œil : gros et net = beau, petit et cerclé = ça va tourner.
+- **Anémomètre** : sur le faîtage, au bout opposé à la cheminée (~75 % du faîte depuis `apexA`, la souche est
+  à 30 %), enfant de la maison comme le coq → peint par-dessus le toit, visible aux 4 orientations ; risée lue
+  au centre de la maison (comme le coq). Remplace la pose devant la porte (§3.5).
