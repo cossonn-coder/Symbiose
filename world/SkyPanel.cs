@@ -17,6 +17,14 @@
 // la caméra) tient un Node2D peintre (le CanvasLayer ne sait pas _Draw) + un Label
 // pour le texte net. Positions/nuages dérivés d'un HASH d'indice → stables, jamais de
 // Random (philo #3). L'encart ne calcule aucune météo : il PEINT la donnée du pont.
+//
+// FENÊTRE MÉTÉO ⑤ : l'encart (vignette, libellés, onglet) est MASQUÉ tant que le joueur
+// n'a pas reçu la fenêtre (`player.fenetre_meteo`, pont 0.6.28, lettre du vieux Gaston) —
+// `SetDebloquee`. Le défilé F12 et le banc `-Z ciel` le forcent (`ForcerAffichage`). Un clic
+// sur l'encart le REPLIE en languette contre le bord droit, un clic sur l'onglet le rouvre
+// (état de session, jamais sauvé) ; le clic est CONSOMMÉ (il ne traverse pas vers le monde).
+// 📖 `_Input` est appelé sur les enfants AVANT leur parent (WorldView, qui lit ses clics
+// monde en `_UnhandledInput`) : `SetInputAsHandled` suffit à couper la propagation.
 
 using Godot;
 using GDict = Godot.Collections.Dictionary;
@@ -28,6 +36,8 @@ namespace Symbiose
 		private SkyVignette _vignette;
 		private Label _readLabel;    // perceptif (toujours) — ce que le ciel donne à voir
 		private Label _nameLabel;    // interprétation NOMMÉE (gatée maîtrise) — ou vide
+		private bool _debloquee;     // le joueur a la fenêtre (snapshot ou lien de lettre)
+		private bool _forcee;        // défilé F12 / banc : affiché quoi qu'il en soit
 
 		public override void _Ready()
 		{
@@ -42,6 +52,43 @@ namespace Symbiose
 			AddChild(_readLabel);
 			AddChild(_nameLabel);
 			LayoutLabels();
+			MajVisible();
+		}
+
+		/// <summary>Fenêtre débloquée ? Lu au snapshot (`player.fenetre_meteo`) et, sans
+		/// attendre, à la réponse de la commande `lettre_action` (⑥).</summary>
+		public void SetDebloquee(bool oui)
+		{
+			if (oui == _debloquee) return;
+			_debloquee = oui;
+			MajVisible();
+		}
+
+		/// <summary>Défilé F12 / banc `-Z ciel` : affiche l'encart même non débloqué.</summary>
+		public void ForcerAffichage(bool oui)
+		{
+			_forcee = oui;
+			MajVisible();
+		}
+
+		private void MajVisible()
+		{
+			if (_vignette == null) return;   // avant _Ready : appliqué au _Ready
+			Visible = _debloquee || _forcee;
+		}
+
+		// Languette : bouton gauche sur l'encart (ou l'onglet) → replie / rouvre. Pression ET
+		// relâchement consommés dans la zone, pour qu'aucun geste ne parte dans le jardin.
+		public override void _Input(InputEvent ev)
+		{
+			if (!Visible || ev is not InputEventMouseButton b || b.ButtonIndex != MouseButton.Left) return;
+			if (!_vignette.ZoneClic().HasPoint(b.Position)) return;
+			if (b.Pressed)
+			{
+				_vignette.Repliee = !_vignette.Repliee;
+				_readLabel.Visible = _nameLabel.Visible = !_vignette.Repliee;
+			}
+			GetViewport().SetInputAsHandled();
 		}
 
 		private static Label MakeLabel(int size, Color color)
@@ -115,6 +162,6 @@ namespace Symbiose
 		}
 	}
 
-	// Le peintre (SkyVignette) vit dans world/SkyVignette.cs depuis les retours F5 splats ⑥
-	// (redessiné au style pixel-art, D146 q).
+	// Le peintre (SkyVignette) vit dans world/SkyVignette.cs (pièces splat du ciel depuis
+	// FENÊTRE MÉTÉO ⑤, chargées par visuals/CielSplats.cs).
 }

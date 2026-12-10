@@ -479,6 +479,9 @@ namespace Symbiose
 				_vigueurMax = pl["vigueur_max"].AsDouble();
 				LireAppris(pl);   // signes / bêtes appris → info-bulle (⑦)
 				LireVision(pl);   // vision psychédélique (sol qui respire ⑧, Vision.cs)
+				// Fenêtre météo (0.6.28, lettre du vieux Gaston) : encart du ciel masqué tant
+				// que faux. Lecture TOLÉRANTE : clé absente (vieux pont) → masqué.
+				_skyPanel?.SetDebloquee(pl.ContainsKey("fenetre_meteo") && pl["fenetre_meteo"].AsBool());
 				// Graines plantables (0.3.3) → choix d'espèce pour `planter`.
 				// Lecture tolérante : un snapshot pré-0.3.3 n'a pas la clé.
 				// Nom d'espèce de chaque graine (0.6.13) — AVANT ApplySeeds, qui redessine.

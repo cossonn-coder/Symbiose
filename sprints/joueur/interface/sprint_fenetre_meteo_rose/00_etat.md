@@ -20,7 +20,7 @@ Sources : D146 (q)(x), D54 (a). Golden **`bce813af…` intact à tous les tronç
 | ② | `02_remedes_vent.md` — lissage de la force, pose pendant recuisson (sous portes) | **FAIT** 2026-12-10 (golden intact, build vert) — (a) lissage + (b) par anticipation |
 | ③ | `03_moteur_pont.md` — palier 1 météo, lettres Gaston à action, girouette Atelier, pont 0.6.28, banc chaîne | **FAIT** 2026-12-10 (golden intact, pas de C#) — voir §③ ; ⚠ palier 1 aussi automatique (s28) |
 | ④ | `04_cuisson_pieces.md` — splats ciel + coq (16 lacets × 4 vues) + anémomètre | **FAIT** 2026-12-10 (golden intact, build vert) — voir §④ |
-| ⑤ | `05_vue_encart.md` — encart splats, languette, masqué avant déblocage | à faire |
+| ⑤ | `05_vue_encart.md` — encart splats, languette, masqué avant déblocage | **FAIT** 2026-12-10 (golden intact, build vert) — voir §⑤ |
 | ⑥ | `06_vue_instruments_cloture.md` — girouette, anémomètre, liens lettres, Atelier, banc, clôture + §F5 | à faire |
 
 ## Points de vigilance
@@ -172,6 +172,28 @@ Poids ajouté (PNG + .import + JSON) : ciel 9,6 Ko, girouette coq 270 Ko + croix
 → **~0,39 Mo** [mesuré `du -b`]. CPU de cuisson (mural, 4 recettes en parallèle, charge VM 3-7) : coq
 1 171 s, mât 287 s, tête 251 s, croix 68 s, ciel ~1-2 s chacune [VM, n=1, charge variable].
 
+### ⑤ Vue de l'encart (2026-12-10)
+- **Pièces** : `visuals/CielSplats.cs` (neuf) charge les `ciel_*` au palier ×8 (1 texel = 1 px d'art de l'encart,
+  affiché ×4 Nearest), ne garde que le TON par pixel (255 = vide), mémoïsé. Pièce absente → fond seul.
+- **Peintre** `world/SkyVignette.cs` : même image 60×38, mêmes crans (repeint au changement de cran seulement),
+  mêmes lois nébulosité/convergence. Fond = 4 bandes aux tons de `RampesDa.Deriver(ciel)` (2,2,2,1) ; nuages =
+  n = 1 + 7·charge, forme par hash (banc ∝ charge, lambeau 30 %, sinon cumulus), variante et position par hash ;
+  halo + astre pour nébulosité 0,18-0,72 (posés après les nuages) ; brume = 1 à 3 rangs ∝ brume. **Plomb par la
+  couleur de base** des rampes (nuage : clair → gris → plomb ; brume/halo proches du ciel car cuits en tons 3-4),
+  0 recuisson. Choix de teinte : rampe dérivée calculée au cran (pas la LUT `PaletteIndexee` : l'encart est une
+  image CPU, pas un matériau indexé). Liseré du composé conservé, il bat aussi autour de l'onglet.
+- **Languette** : `SkyVignette.Repliee` (onglet de 3 px d'art = tranche droite du ciel courant) ; `SkyPanel._Input`
+  bascule au clic gauche dans `ZoneClic()` (cadre compris), consomme pression ET relâchement ; libellés repliés avec.
+- **Déblocage** : `SkyPanel.SetDebloquee(bool)` (public, à appeler par ⑥ sur la réponse `lettre_action`) ;
+  snapshot `player.fenetre_meteo` lu dans `WorldView.Snapshot.cs` (clé absente → masqué) ; `ForcerAffichage(bool)`
+  au défilé F12 (début/fin, `WorldView.Defile.cs`) et au banc `-Z ciel`. CanvasLayer `Visible` coupé = encart,
+  libellés, onglet et clic masqués d'un coup.
+- **Banc** `-Z ciel` : 6 états en splats + un onglet replié (couvert) bas-droit. Planches
+  `planche/encart_avant.png` (HEAD, pixel-art) / `planche/encart_apres.png` [VM llvmpipe, `-b smoke -n 40`].
+  Lues : nuages modelés lisibles, plomb net au composé, halo lisible au voilé ; brume encore claire au ciel gris
+  (calibrage F5 : base de `rampeBrume`). LDC : SkyVignette 150, SkyPanel 102, CielSplats 55.
+- Écart : aucun au kickoff (la note F5 du ④ « base sombre au ciel clair » appliquée : `NuageClair` L ≈ 0,8).
+
 ## §F5
 (liste exhaustive écrite au ⑥) — points ajoutés au ② :
 - Changement de semaine venteux : le vent se LÈVE en ~3 s (pas de claquement) ; trop lent / trop mou → `LissageTauSec`.
@@ -184,9 +206,15 @@ Poids ajouté (PNG + .import + JSON) : ciel 9,6 Ko, girouette coq 270 Ko + croix
 - (③) Op debug `instruments_meteo` : fenêtre + girouette + anémomètre d'un coup.
 - (④) Coq : silhouette lisible ? la queue en faucille (3 plumes tubulaires) peut se lire « pattes » de biais → retoucher `girouette.js` si oui.
 - (④) Nuages de l'encart : modelé haut-gauche lisible au plomb ; au ciel clair, choisir une couleur de base assez sombre pour que les tons 3-4 restent distincts.
+- (⑤) Encart ABSENT au lancement tant que la lettre de Gaston n'est pas venue ; présent dès qu'elle l'est (et au défilé F12).
+- (⑤) Clic sur l'encart → onglet étroit contre le bord droit, libellés repliés ; clic sur l'onglet → rouvert ; aucun geste ne part dans le jardin sous le clic.
+- (⑤) Composé qui approche avec l'encart replié : le liseré rouge bat autour de l'onglet.
+- (⑤) Ciel gris/bas : la brume (bandes claires en bas) est-elle trop blanche ? → base `rampeBrume` (`SkyVignette.Peindre`).
+- (⑤) Halo du ciel voilé : anneau lisible sans ressembler à un nuage rond ? → base du halo.
 
 ## REPRISE
-`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (⑤ `05_vue_encart.md`).
+`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (⑥ `06_vue_instruments_cloture.md`).
+⑤ fait (encart splats, languette, `SkyPanel.SetDebloquee` à appeler par ⑥ sur la réponse `lettre_action`) — commit du ⑤ à faire par l'orchestrateur.
 ④ fait (pièces `ciel_*`, `girouette_coq`/`girouette_croix`, `anemometre_mat`/`anemometre_tete` ; famille `ciel` au
 rangement JS+C#) — commit du ④ à faire par l'orchestrateur, assets compris (`.png.import` versionnés).
 ③ fait (pont 0.6.28 : `player.fenetre_meteo/girouette/anemometre`, `lettre_action {id}`, `courrier`

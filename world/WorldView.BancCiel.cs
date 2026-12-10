@@ -3,6 +3,8 @@
 // état type du ciel (dégagé, voilé avec halo, couvert, bas et lourd, plomb, composé
 // imminent), sous l'encart réel. « Yeux » de l'agent avant le F5, pas un livrable
 // joueur ; inactif sans l'argument `--capture-portraits=ciel` (`-Z ciel`).
+// FENÊTRE MÉTÉO ⑤ : vignettes en pièces splat ; un 7ᵉ exemplaire REPLIÉ en onglet (bas-droit) ;
+// l'encart réel est forcé visible (sinon masqué tant que la fenêtre n'est pas débloquée).
 //
 // 📖 Une SkyVignette peint au coin haut-droit du viewport : on la décale par sa
 // `Position` (Node2D) pour en poser plusieurs ; même code que l'encart du jeu.
@@ -37,7 +39,17 @@ namespace Symbiose
 				l.AddThemeConstantOverride("outline_size", 6);
 				calque.AddChild(l);
 			}
-			GD.Print("[Capture] planche du ciel : 6 états.");
+			_skyPanel?.ForcerAffichage(true);
+			// Languette : l'état « couvert » replié contre le bord droit, sous les 6 vignettes.
+			var onglet = new SkyVignette { Position = new Vector2(0f, 260f + 2 * 230f), Repliee = true };
+			calque.AddChild(onglet);
+			onglet.SetSky(0.60f, 0f, "", false);
+			var lo = new Label { Text = "replié (onglet)", Position = new Vector2(
+				GetViewport().GetVisibleRect().Size.X - 160f, 260f + 2 * 230f + SkyVignette.TopPx + SkyVignette.PanelH + 6f) };
+			lo.AddThemeColorOverride("font_outline_color", Colors.Black);
+			lo.AddThemeConstantOverride("outline_size", 6);
+			calque.AddChild(lo);
+			GD.Print("[Capture] planche du ciel : 6 états + 1 onglet.");
 		}
 	}
 }

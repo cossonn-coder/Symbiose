@@ -52,9 +52,11 @@ namespace Symbiose
 				WindWave.SetCaptureOverride(float.NaN, float.NaN);
 				if (_lastWeather != null) ApplyWeather(_lastWeather);
 				if (_lastCiel != null) _skyPanel?.SetSky(_lastCiel);
+				_skyPanel?.ForcerAffichage(false);   // FENÊTRE MÉTÉO ⑤ : retour au déblocage réel
 				GD.Print("[Défilé] F12 → arrêt, météo du snapshot.");
 				return;
 			}
+			_skyPanel?.ForcerAffichage(true);   // FENÊTRE MÉTÉO ⑤ : l'encart se montre au défilé
 			DefileEtape(0, _defileGen);
 		}
 
