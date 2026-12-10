@@ -19,7 +19,7 @@ Sources : D146 (q)(x), D54 (a). Golden **`bce813af…` intact à tous les tronç
 | ① | `01_banc_vent.md` — banc VM sauts / plantes figées + portes | **FAIT** 2026-12-10 (golden intact, build vert) — 2 portes OUVERTES |
 | ② | `02_remedes_vent.md` — lissage de la force, pose pendant recuisson (sous portes) | **FAIT** 2026-12-10 (golden intact, build vert) — (a) lissage + (b) par anticipation |
 | ③ | `03_moteur_pont.md` — palier 1 météo, lettres Gaston à action, girouette Atelier, pont 0.6.28, banc chaîne | **FAIT** 2026-12-10 (golden intact, pas de C#) — voir §③ ; ⚠ palier 1 aussi automatique (s28) |
-| ④ | `04_cuisson_pieces.md` — splats ciel + coq (16 lacets × 4 vues) + anémomètre | à faire |
+| ④ | `04_cuisson_pieces.md` — splats ciel + coq (16 lacets × 4 vues) + anémomètre | **FAIT** 2026-12-10 (golden intact, build vert) — voir §④ |
 | ⑤ | `05_vue_encart.md` — encart splats, languette, masqué avant déblocage | à faire |
 | ⑥ | `06_vue_instruments_cloture.md` — girouette, anémomètre, liens lettres, Atelier, banc, clôture + §F5 | à faire |
 
@@ -137,6 +137,41 @@ depuis s10 [n=1 seed] :
   lettre de l'anémomètre la même semaine. → atteignable pour un joueur qui agit sur ses plantes gelées en
   automne/hiver, inatteignable pour un joueur passif. À juger au F5.
 
+### ④ Cuisson des pièces (2026-12-10)
+Recettes (toutes cuites par `tools/splat/cuire.js`, assets sous `assets/splats/`) :
+- **Ciel** `recettes/ciel.js` + `ciel_{cumulus,banc,lambeau,astre,halo,brume}.js` → `assets/splats/ciel/`
+  (famille NEUVE `ciel`, ajoutée à `lib/rangement.js` ET au miroir C# `visuals/SplatRangement.cs`).
+  Cumulus/banc/lambeau/brume × 2 variantes (forme choisie par la vue), astre et halo × 1. Sculptés en px
+  d'art à densité 8 dans le repère écran : cumulus ~20×12, banc ~24×6, lambeau ~13×5, astre 10, halo ~24,
+  brume ~60×5 [px d'art ×8, lus sur la planche]. Cuits ×8 (+ ×4 que `plafonner` ajoute, inutilisé).
+  **Une seule vue** : option de recette neuve `soleilFixe` dans `cuire.js` (vue 0 seule, ce soleil-là :
+  haut-gauche, un peu vers l'œil). Manque avéré : `cuire.js` imposait 4 vues au sud 45°. Sorties des
+  recettes existantes inchangées à l'octet (`meteo_grelon` HEAD vs après).
+- **Matériau de teinte** : couche unique par pièce (`nuage`, `astre`, `halo`, `brume`), ton 0-4 cuit,
+  orientation plate ; la couleur = `PaletteIndexee.Palette(couleur)` (rampe dérivée, mémoïsée) → gris
+  couvert → plomb = changer la couleur de base (palette quantifiée 6 bits/canal), 0 recuisson ; ou le
+  `modulate` (appliqué par-dessus par le shader). Aucune palette nommée neuve. Choix laissé au ⑤.
+- **Girouette** `recettes/girouette.js` + `girouette_coq.js` (16 lacets × 4 vues, attache = pivot) et
+  `girouette_croix.js` (axe + croix cardinale FIXE, 1 lacet × 4 vues, attache = centre de la croix).
+  **Écart au kickoff** : 2 recettes au lieu d'une (une croix cuite avec le coq tournerait avec lui).
+  Hauteurs au-dessus du dessus du chapeau (`notes.dims_cm`) : croix 32 cm, pivot 55 cm ; chapeau =
+  168 cm au-dessus du faîte (`maison_cheminee`). Lacet 0 = flèche/tête vers l'est, la flèche pointe D'OÙ
+  vient le vent. Rangés dans `maison/` (préfixe `girouette` → famille maison).
+- **Anémomètre** `recettes/anemometre.js` + `anemometre_mat.js` (fixe, attache = MILIEU du mât, 75 cm)
+  et `anemometre_tete.js` (moyeu + 3 coupelles, 4 poses r0/r30/r60/r90, attache = haut du mât 150 cm),
+  4 vues ; couches `mat` + `coupelles` ; rangés dans `structures/`. **Écart** : scindé en 2, et attaches
+  centrées (croix, mât) : le coût d'une photo suit la surface de la toile carrée centrée sur l'attache
+  (mât avec attache au pied : 84 s/photo à ×8 ; scindé : 19 s mât, 3 s tête [VM, n=1]).
+- `recettes/structure.js` : `prefixe ?? 'struct_'` (préfixe vide permis ; recettes existantes inchangées).
+- Planche : `tools/splat/controle_fenetre_meteo.js DOSSIER` → `planche/planche_ciel.png` (clair + plomb +
+  encart témoin 60×38 ×4), `planche_coq.png` (16 lacets × 4 vues ×8, puis souche + croix + coq ×2/×4/×8),
+  `planche_anemometre.png` (tête 4 poses × 4 vues, puis devant la porte ×2/×4/×8). Lues : échelles
+  cohérentes (coq ≈ moitié de la souche, mât aux 2/3 de la porte), rotation lisible, nuages modelés.
+
+Poids ajouté (PNG + .import + JSON) : ciel 9,6 Ko, girouette coq 270 Ko + croix 21 Ko, anémomètre 87 Ko
+→ **~0,39 Mo** [mesuré `du -b`]. CPU de cuisson (mural, 4 recettes en parallèle, charge VM 3-7) : coq
+1 171 s, mât 287 s, tête 251 s, croix 68 s, ciel ~1-2 s chacune [VM, n=1, charge variable].
+
 ## §F5
 (liste exhaustive écrite au ⑥) — points ajoutés au ② :
 - Changement de semaine venteux : le vent se LÈVE en ~3 s (pas de claquement) ; trop lent / trop mou → `LissageTauSec`.
@@ -147,9 +182,13 @@ depuis s10 [n=1 seed] :
 - (③) Survoler une plante sous la pluie puis la semaine d'après : la lettre du vieux Gaston arrive au pas
   suivant ; son lien « regarder le ciel » ouvre la fenêtre aussitôt (⑤ la montrera), la girouette apparaît à l'Atelier.
 - (③) Op debug `instruments_meteo` : fenêtre + girouette + anémomètre d'un coup.
+- (④) Coq : silhouette lisible ? la queue en faucille (3 plumes tubulaires) peut se lire « pattes » de biais → retoucher `girouette.js` si oui.
+- (④) Nuages de l'encart : modelé haut-gauche lisible au plomb ; au ciel clair, choisir une couleur de base assez sombre pour que les tons 3-4 restent distincts.
 
 ## REPRISE
-`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (④ `04_cuisson_pieces.md`).
+`/sprint-auto sprint_fenetre_meteo_rose` — reprend au premier tronçon « à faire » (⑤ `05_vue_encart.md`).
+④ fait (pièces `ciel_*`, `girouette_coq`/`girouette_croix`, `anemometre_mat`/`anemometre_tete` ; famille `ciel` au
+rangement JS+C#) — commit du ④ à faire par l'orchestrateur, assets compris (`.png.import` versionnés).
 ③ fait (pont 0.6.28 : `player.fenetre_meteo/girouette/anemometre`, `lettre_action {id}`, `courrier`
 `action {id, libelle}`, op debug `instruments_meteo`). Commit du ③ à faire par l'orchestrateur.
 Décision ouverte pour Nico : palier 1 `météo` automatique à la 1ʳᵉ stagnation froid (voir §③ ⚠).

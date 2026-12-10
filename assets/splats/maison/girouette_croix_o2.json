@@ -1,0 +1,24 @@
+{
+ "recette": "girouette_croix_o2",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"azimut":"sud","elevation_deg":45,"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 4,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 1,
+ "vue": ["Girouette.croix"],
+ "notes": {"dims_cm":{"pivot":55,"croix":32,"bras":20,"fleche":40,"attache_croix":"centre de la croix (croix cm au-dessus du pied)","attache_coq":"pivot (pivot cm au-dessus du pied)","pied":"centre du dessus du chapeau de la cheminée"},"lacet_0":"flèche et tête vers l'est ; la flèche pointe d'où vient le vent"},
+ "couches": ["metal"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 2,
+ "planches": {"x0_5":"girouette_croix_o2_x0_5.png","x1":"girouette_croix_o2_x1.png","x2":"girouette_croix_o2_x2.png","x4":"girouette_croix_o2_x4.png","x8":"girouette_croix_o2_x8.png"},
+ "pieces": [
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x0_5","rect":[0,0,9,12],"attache":[4,4]},
+  {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x1","rect":[0,0,17,23],"attache":[8,8]},
+  {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x2","rect":[0,0,35,46],"attache":[17,17]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x4","rect":[0,0,69,93],"attache":[34,35]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x8","rect":[0,0,139,184],"attache":[69,70]}
+ ]
+}

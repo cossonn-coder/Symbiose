@@ -171,8 +171,14 @@ const idPrise = (trou, variante, inclinaison) => `i${inclinaison}_v${variante}${
 
 // STYLISATION ① : les couples (lacet k, vue) d'une prise, groupés par soleil DISTINCT dans le repère
 // de l'organe (ordre d'apparition, déterministe). Sans soleil : un seul groupe, vue 0.
-function groupesSoleil(lacets, avecSoleil) {
+// FENÊTRE MÉTÉO ④ : `fixe` (recette.soleilFixe, vecteur ink VERS la lumière) → une seule vue (0), ce
+// soleil-là tel quel : pièce qui ne tourne pas avec D35 (encart du ciel), lumière choisie par la recette.
+function groupesSoleil(lacets, avecSoleil, fixe = null) {
   if (!avecSoleil) return [{ sun: null, couples: Array.from({ length: lacets }, (_, k) => [k, 0]) }];
+  if (fixe) {
+    const n = Math.hypot(...fixe);
+    return [{ sun: fixe.map(v => Math.round((v / n) * 1e6) / 1e6), couples: Array.from({ length: lacets }, (_, k) => [k, 0]) }];
+  }
   const g = new Map();
   for (const vue of soleil.VUES)
     for (let k = 0; k < lacets; k++) {
@@ -203,7 +209,7 @@ function cuireRecette(recette, o) {
       continue;
     }
     const debut = pieces.length;
-    for (const { sun, couples } of groupesSoleil(o.lacets, avecSoleil)) {
+    for (const { sun, couples } of groupesSoleil(o.lacets, avecSoleil, recette.soleilFixe)) {
       let t = process.hrtime.bigint();
       const monde = cuireMonde(L, recette, variante, inclinaison, trou, o.details, sun);
       const tonSplat = avecSoleil ? null : tonsElements(recette, monde, tons);
@@ -374,11 +380,12 @@ function principal() {
   // --details : seules les couches de détail sont écrites ; la base sert au contrôle.
   const pieces = o.details ? tout.pieces.filter(p => !p.couche.startsWith('base:')) : tout.pieces;
   const avecSoleil = o.soleil !== '0';
+  const vues = avecSoleil && !recette.soleilFixe ? soleil.VUES : [0];   // FENÊTRE MÉTÉO ④ : soleil fixe = vue 0 seule
   const meta = {
     format: 'R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé',
     // STYLISATION ① : ton cuit au soleil (orientation toujours 8 = plate), jeu de la vue D35 `vue_orientation`.
-    ...(avecSoleil ? { soleil: { azimut: 'sud', elevation_deg: soleil.ELEVATION_DEG, sunK: soleil.SUNK, amb: soleil.AMB,
-      sky: soleil.SKY, seuils: soleil.SEUILS, trame: soleil.TRAME }, vues: soleil.VUES.length } : {}),
+    ...(avecSoleil ? { soleil: { ...(recette.soleilFixe ? { fixe: recette.soleilFixe } : { azimut: 'sud', elevation_deg: soleil.ELEVATION_DEG }),
+      sunK: soleil.SUNK, amb: soleil.AMB, sky: soleil.SKY, seuils: soleil.SEUILS, trame: soleil.TRAME }, vues: vues.length } : {}),
     px_par_cm_x1: iso.PX_PAR_CM_X, seuil_plat: codes.SEUIL_PLAT,
     lacets: o.lacets, inclinaisons_deg: o.inclinaisons, variantes: recette.variantes,
     ...(o.echelles ? { echelles: o.echelles } : {}),
@@ -395,7 +402,7 @@ function principal() {
   };
   const nom = recette.nom + (o.details ? '_details' : o.echelles ? '_hauts' : '');
   // Un manifeste (+ ses planches) par orientation de vue : vue 0 sous le nom d'avant, vue o sous `_o<o>`.
-  const fichiers = (avecSoleil ? soleil.VUES : [0]).flatMap(v => planche.ecrire(png, path.resolve(RACINE, o.sortie),
+  const fichiers = vues.flatMap(v => planche.ecrire(png, path.resolve(RACINE, o.sortie),
     v ? `${nom}_o${v}` : nom, avecSoleil ? { ...meta, vue_orientation: v } : meta, pieces.filter(p => p.vue === v)));
   const vue0 = p => p.vue === 0;
   if (o.controle) fichiers.push(ecrireControle(path.resolve(RACINE, o.controle), nom, (o.details ? tout.pieces : pieces).filter(vue0), o));

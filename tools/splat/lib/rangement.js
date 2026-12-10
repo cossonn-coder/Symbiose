@@ -27,6 +27,8 @@ const FAMILLES = {
   bouquet: 'plantes/organes', rameau: 'plantes/organes', limbes: 'plantes/organes',
   ecorces: 'ecorces', tapis: 'tapis', sol: 'sol', meteo: 'meteo', lisiere: 'lisiere',
   maison: 'maison', struct: 'structures', faune: 'faune', carpo: 'carpo',
+  // FENÊTRE MÉTÉO ④ : pièces de l'encart du ciel ; girouette rangée avec la maison, anémomètre avec les structures.
+  ciel: 'ciel', girouette: 'maison', anemometre: 'structures',
 };
 
 // Sous-dossier (relatif à assets/splats) d'un nom de fichier ou de recette ; '' = racine.
