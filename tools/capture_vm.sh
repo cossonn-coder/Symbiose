@@ -84,6 +84,10 @@
 #         sur -c) à CMS cm/s (défaut 150) pendant SEC s après le repos du montage ; distribution +
 #         à-coups dans godot.log (`[BancPan] DEBUT/FIN`), puis sortie ; SANS Movie Maker — CUISSON
 #         CADRÉE ① (ex. -b full -c 1000,1500 -v 0.6 -N 16:10)
+#     -u  R : BANC DU VENT, marches 0→0,6→0,2, rampes 0,2→1,0→0,2 (R s chacune, défaut 10), marches
+#         0,8→0,2 après le repos du montage ; sauts de pose / plantes figées / suivi dans godot.log
+#         (`[BancVent] DEBUT/FIN`), puis sortie ; SANS Movie Maker — FENÊTRE MÉTÉO ①
+#         (ex. -b full -c 1000,1500 -z 8 -u 10)
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -158,7 +162,8 @@ while [ $# -gt 0 ]; do
     -V) COMPARAISON="$2"; shift 2 ;;
     -y) PARCOURS="$2"; shift 2 ;;
     -N) BANCPAN="$2"; shift 2 ;;
-    -h|--help) sed -n '2,82p' "$0"; exit 0 ;;
+    -u) VENTRAMPE="$2"; shift 2 ;;
+    -h|--help) sed -n '2,94p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -224,6 +229,10 @@ if [ -n "${BANCPAN:-}" ]; then
   ARGS+=(--capture-banc-pan="$BANCPAN")
   FILM=()
 fi
+if [ -n "${VENTRAMPE:-}" ]; then
+  ARGS+=(--capture-vent-rampe="$VENTRAMPE")
+  FILM=()
+fi
 if [ -n "${COMPARAISON:-}" ]; then
   ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
   FILM=()
@@ -250,6 +259,9 @@ if [ -n "${COMPARAISON:-}" ]; then
 fi
 if [ -n "${BANCPAN:-}" ]; then
   grep -q '\[BancPan\] FIN' "$SORTIE/godot.log" && echo "banc de pan dans $SORTIE/godot.log"; exit
+fi
+if [ -n "${VENTRAMPE:-}" ]; then
+  grep -q '\[BancVent\] FIN' "$SORTIE/godot.log" && echo "banc du vent dans $SORTIE/godot.log"; exit
 fi
 if [ -n "${PARCOURS:-}" ]; then
   grep -q '\[/RapportC\]' "$SORTIE/godot.log" && echo "rapport C dans $SORTIE/godot.log"; exit

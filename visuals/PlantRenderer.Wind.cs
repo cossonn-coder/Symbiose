@@ -104,6 +104,16 @@ namespace Symbiose
 			QueueRedraw();
 		}
 
+		// Banc du vent (FENÊTRE MÉTÉO ①, WorldView.BancVent.cs) : LECTURE seule.
+		/// <summary>Pose demandée par l'onde (plafonnée au seul port, pas à l'atlas).</summary>
+		internal int PoseDemandee => _pose;
+		/// <summary>Pose réellement dessinée : celle demandée, ramenée à la plus couchée
+		/// PEINTE de l'image affichée (PlantBaker.Region) ; dessin direct = demandée.</summary>
+		/// <summary>Abri local et raideur du port (diagnostic du banc : pourquoi une plante plie peu).</summary>
+		internal float AbriVent => _abri;
+		internal float RaideurVent => _raideur;
+		internal int PoseAffichee => HasBakedImage ? Mathf.Min(_pose, _baker.CellulesPeintes - 1) : _pose;
+
 		/// <summary>Pinceau de la cellule `pose` de l'atlas.</summary>
 		internal void SetBrushPose(int pose) => _bendFlex = pose / (float)(MaxPoses - 1);
 

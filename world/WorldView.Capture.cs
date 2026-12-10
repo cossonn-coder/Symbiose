@@ -80,6 +80,8 @@
 //                            ou d'un carpophore (INFO-BULLE ③, WorldView.BancVivant.cs)
 //   --capture-portraits=encyclo:<clé>|magazine:<clé>  fiche ouverte et ses portraits
 //                            (PRÉCUISSON SPLATS ⑦, WorldView.BancPortraits.cs)
+//   --capture-vent-rampe=<R> banc du vent : marches et rampes de force (R s par rampe),
+//                            sauts / plantes figées au journal `[BancVent]` (WorldView.BancVent.cs)
 //   --capture-comparaison=<famille> [--capture-comparaison-dir=<d>]  planche ancien ↔
 //                            splats ×1→×32, PNG composées (RAPPORT PERF ③, WorldView.Comparaison.cs)
 
@@ -314,6 +316,7 @@ namespace Symbiose
 			LancerCaptureRapport(); // --capture-rapport : rapport C au journal (PerfReport.cs, RAPPORT PERF ②)
 			LancerComparaison();    // --capture-comparaison : planche ancien ↔ splats (Comparaison.cs, RAPPORT PERF ③)
 			LancerBancPan();        // --capture-banc-pan : banc de pan (BancPan.cs, CUISSON CADRÉE ①)
+			LancerBancVent();       // --capture-vent-rampe : sauts / figées au vent (BancVent.cs, FENÊTRE MÉTÉO ①)
 		}
 
 		// Appelé à chaque step consommé (_Process) : décompte des semaines turbo du
