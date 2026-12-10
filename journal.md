@@ -265,6 +265,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-10 — sprint **CUISSON CADRÉE** (D146 t) CLOS côté code : outillage « pire fenêtre » + banc de pan, poses réservées = atteignables (réservés vides 72-75 % → 0 % [VM, n=1]), ③ sauté (porte fermée [VM] : à-coups de pan = pinceau CPU, reste en D146 t) ; golden `bce813af…` intact ; F5 au PC](journal/220_2026-12-10_sprint-cuisson-cadree-CLOS.md)
 - [2026-12-10 — F5 **CUISSON CADRÉE** validé (pan fluide, porte ③ reste fermée) ; retours → D146 (q)(x), D148 bug semis ; **DeepSeek arrêté** (CLAUDE.md + skills)](journal/221_2026-12-10_f5-cuisson-cadree-et-arret-deepseek.md)
 - [2026-12-10 — conception **FENÊTRE MÉTÉO & GIROUETTE** (D146 q/x, D54 a) FIGÉE : encart splats réductible débloqué par une lettre du vieux Gaston (palier 1 `météo`), girouette coq sur la cheminée, anémomètre devant la porte (palier 2), banc du vent ; 6 tronçons, golden intact ; D149 outils incarnés ouverte](journal/222_2026-12-10_conception-fenetre-meteo-girouette-FIGEE.md)
+- [2026-12-10 — sprint **FENÊTRE MÉTÉO & GIROUETTE** CLOS côté code (①→⑥) : banc + lissage du vent (sauts ×4 29-37 % → 0-4,2 % [VM, n=1]), lettres de Gaston à action, encart splats réductible, coq sur la cheminée, anémomètre ; pont 0.6.28, golden `bce813af…` intact ; F5 27 points ; palier 1 météo automatique à trancher](journal/223_2026-12-10_sprint-fenetre-meteo-girouette-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
