@@ -2,7 +2,7 @@
 // Les INSTRUMENTS du ciel au jardin (principe D11 : tout ce qui est débloqué se voit) :
 //  • la FENÊTRE MÉTÉO (encart SkyPanel, ⑤), ouverte par la lettre du vieux Gaston ;
 //  • la GIROUETTE coq sur la souche de cheminée (GirouetteNode), achetée à l'Atelier ;
-//  • l'ANÉMOMÈTRE devant la porte (AnemometreNode), dressé par la 2ᵉ lettre.
+//  • l'ANÉMOMÈTRE sur le faîtage (AnemometreNode), dressé par la 2ᵉ lettre (D150 c).
 // Trois booléens du pont 0.6.28 (`fenetre_meteo`, `girouette`, `anemometre`), lus d'où qu'ils
 // viennent — bloc `player` du snapshot, réponse de `lettre_action`, de l'op debug
 // `instruments_meteo` (Maj+P) ou du snapshot joint à un achat d'Atelier — par UNE méthode,
@@ -24,10 +24,10 @@ namespace Symbiose
 		// Pied de l'axe de la girouette : dessus du chapeau de la cheminée (`maison_cheminee` :
 		// HAUT 160 + CHAPEAU 8 cm au-dessus du faîte ; cf. notes de girouette_coq.json).
 		private const float GirouettePiedCm = 168f;
-		// Anémomètre : devant le mur SUD (celui de la porte), décalé vers l'est entre la porte
-		// (u = 0,5) et la fenêtre (u = 0,77, ~2,2 m du milieu) pour ne masquer ni l'une ni son
-		// encadrement (à 1,2 m le mât passait devant l'encadrement, banc ⑥), à 80 cm du mur.
-		private const float AnemometreDecalCm = 170f, AnemometreAvantCm = 80f;
+		// Anémomètre (D150 c) : pied SUR LE FAÎTE, au bout opposé à la souche (celle-ci est à
+		// HouseNode.PosCheminee = 0,3 depuis apexA). Devant la porte il était caché par la maison
+		// aux vues 2-3 ; sur le toit il se voit des 4 côtés et ne croise ni la souche ni le coq.
+		private const float PosAnemometre = 0.75f;
 
 		private bool _aGirouette, _aAnemometre;
 		private GirouetteNode _girouette;
@@ -64,24 +64,26 @@ namespace Symbiose
 			else AppliquerInstruments(resp);   // lettre_action : les booléens à la racine
 		}
 
-		/// <summary>Appelé par BuildHouse : coq au sommet de la souche (après la maison dans `_house`,
-		/// donc peint par-dessus elle), anémomètre dans "Objects" (trié en Y avec le jardin).
-		/// `souche` = attache de la cheminée, locale à `_house`.</summary>
-		private void BuildInstruments(Vector2 souche, float x0, float y0, float x1, float y1)
+		/// <summary>Appelé par BuildHouse : coq au sommet de la souche et anémomètre sur le faîte,
+		/// tous deux ajoutés après la maison dans `_house` (donc peints par-dessus le toit).
+		/// `apexA`/`apexB` = extrémités du faîte, locales à `_house` (comme la souche).</summary>
+		private void BuildInstruments(Vector2 apexA, Vector2 apexB, float x0, float y0, float x1, float y1)
 		{
+			// Risée lue au centre de la maison : les deux instruments sentent le même vent.
+			var centre = new Vector2((x0 + x1) / 2f, (y0 + y1) / 2f);
+			Vector2 souche = apexA.Lerp(apexB, HouseNode.PosCheminee);
 			_girouette = new GirouetteNode
 			{
 				Name = "Girouette", Position = souche + new Vector2(0f, -GirouettePiedCm * PxPerCmZ),
-				MondeCm = new Vector2((x0 + x1) / 2f, (y0 + y1) / 2f), Visible = _aGirouette,
+				MondeCm = centre, Visible = _aGirouette,
 			};
 			_house.AddChild(_girouette);
-			float wx = (x0 + x1) / 2f + AnemometreDecalCm, wy = y1 + AnemometreAvantCm;
 			_anemometre = new AnemometreNode
 			{
-				Name = "Anemometre", Position = WorldToScreen(wx, wy), ZIndex = ZObjet(wx, wy),
-				MondeCm = new Vector2(wx, wy), Visible = _aAnemometre,
+				Name = "Anemometre", Position = apexA.Lerp(apexB, PosAnemometre),
+				MondeCm = centre, Visible = _aAnemometre,
 			};
-			_objects.AddChild(_anemometre);
+			_house.AddChild(_anemometre);
 		}
 	}
 }

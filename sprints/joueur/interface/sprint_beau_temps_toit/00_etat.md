@@ -21,7 +21,7 @@ corrigé : à recliquer au F5, hors de ce sprint.
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_encart_beau_temps.md` — cuisson `ciel_soleil` + `SkyVignette` + banc `-Z ciel` | **FAIT** 2026-12-10 (golden intact, build vert) — voir §① |
-| ② | `02_anemometre_toit.md` — anémomètre au faîtage + banc `-i` 4 vues + §F5 + clôture | à faire |
+| ② | `02_anemometre_toit.md` — anémomètre au faîtage + banc `-i` 4 vues + §F5 + clôture | **FAIT** 2026-12-10 (golden intact, build vert) — voir §② |
 
 ## ① Encart beau temps (2026-12-10)
 - Cuisson : forme `soleil` dans `recettes/ciel.js` (ellipsoïde 8×8×1,6 px, couche `astre`, `RAYON_PX` 10,
@@ -36,6 +36,27 @@ corrigé : à recliquer au F5, hors de ce sprint.
   `encart_apres.png` capturées avec `-n 30` (les 3 frames par défaut = 0,3 s, transitions des crans pas finies) :
   « dégagé » = ciel nu + gros soleil ; 6 autres états identiques à l'avant.
 
+## ② Anémomètre sur le faîtage (2026-12-10)
+- `world/WorldView.Instruments.cs` : `BuildInstruments(apexA, apexB, x0, y0, x1, y1)` calcule la souche
+  (`HouseNode.PosCheminee`) ET le pied de l'anémomètre (`PosAnemometre = 0.75f`, constante locale) ; l'anémomètre
+  est enfant de `_house` après le coq (plus de `ZIndex`), `MondeCm` = centre de la maison (risée commune au coq).
+  Constantes `AnemometreDecalCm/AvantCm` retirées. Appel mis à jour dans `WorldView.Maison.cs`. En-têtes « devant la
+  porte » → « sur le faîtage » (Instruments + `AnemometreNode.cs`). LDC 54 code 🟢. Prescription kickoff vérifiée :
+  `apexA/apexB` sont bien locaux à `_house` (`- anchor`, même repère que la souche).
+- Banc `-b smoke -i` (×4, défaut) → `planche/instruments.png` : coupelles bien sur fond de toit aux 4 vues, poses qui
+  changent ; coq inchangé (lacets = attendus, ±1 pose à force 1). Vignette recadrée sur la tête → pied hors champ :
+  2ᵉ passe `-z 1` → `planche/instruments_x1.png` : verdict par vue [VM llvmpipe, n=1] —
+  vue 0 : pied sur la ligne de faîte, mât dressé, cheminée loin (bord gauche) ✔ ; vue 1 : idem, faîte au pied ✔ ;
+  vue 2 : pied sur le faîte, visible (caché avant) ✔ ; vue 3 : pied sur le faîte, visible (caché avant) ✔.
+  Aucun chevauchement cheminée/coq. Mât 150 cm : proportion plausible sur le toit, pas démesuré → calibrage F5 seul.
+
+## §F5 (Nico)
+1. Par beau temps (encart météo) : gros soleil plein, SANS halo, ciel nu (aucun nuage).
+2. Quand un composé approche (convergence) : les nuages reviennent ; soleil voilé + halo inchangé en temps couvert.
+3. Anémomètre (Maj+P) sur le faîtage, au bout opposé à la cheminée, aux 4 orientations ; coupelles qui tournent
+   plus vite quand le vent forcit ; taille du mât crédible sur le toit.
+4. Recliquer les liens des lettres de Gaston « regarder le ciel » et « dresser l'anémomètre » (D150 a).
+
 ## REPRISE
-① FAIT (non commité par le sous-agent). Suite : ② `02_anemometre_toit.md`. Chaque tronçon : build vert, golden intact,
-planche lue, maj de ce fichier, commit.
+①② FAITS côté code (golden `bce813af…` intact, build vert). ② non commité par le sous-agent. Reste : **F5 de Nico**
+(§F5 ci-dessus) ; DETTE D150 (b)(c) et BACKLOG mis à jour ; journal à écrire par l'orchestrateur.

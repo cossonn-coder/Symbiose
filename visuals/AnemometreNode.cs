@@ -1,8 +1,8 @@
 // SYMBIOSE — AnemometreNode.cs (sprint FENÊTRE MÉTÉO & GIROUETTE ⑥, conception §3.3, D9/D13)
-// L'ANÉMOMÈTRE à coupelles dressé devant la porte : mât fixe + tête à 4 poses (pièces cuites au ④,
+// L'ANÉMOMÈTRE à coupelles dressé sur le faîtage (D150 c) : mât fixe + tête à 4 poses (pièces cuites au ④,
 // `anemometre_mat` et `anemometre_tete` r0/r30/r60/r90 — la pose 4 = la pose 0, symétrie d'ordre 3).
-// Visible ssi `player.anemometre` (2ᵉ lettre du vieux Gaston, pont 0.6.28). Il est DANS le jardin :
-// WorldView.Instruments.cs le pose dans "Objects", trié en Y avec les plantes.
+// Visible ssi `player.anemometre` (2ᵉ lettre du vieux Gaston, pont 0.6.28). Il est SUR LE TOIT :
+// WorldView.Instruments.cs le pose enfant de la maison, après elle (comme le coq), pied sur le faîte.
 //
 //  • VITESSE : les coupelles défilent leurs poses à une cadence ∝ force EFFECTIVE = WindWave.Force
 //    (déjà lissée, ② a) × risée locale — la même valeur qui couche les plantes à cet endroit. Au
