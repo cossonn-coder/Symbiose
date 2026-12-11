@@ -975,7 +975,18 @@ from __future__ import annotations
 # 0.6.29 (ENCART MUET ①, D151) : `ciel` gagne `lisible` (bool, palier météo ≥ 3 —
 #       `sim.ciel.LECTURE_PALIER`) ; sous ce palier l'encart n'écrit aucun texte.
 #       Ajout rétro-compatible. Golden neutre.
-ENGINE_VERSION = "0.6.29"
+# 0.6.30 (OUTILS INCARNÉS ①, D149) : l'outil devient un OBJET. `player` gagne `outils`
+#       (liste {id, lieu ∈ jardin|atelier|main|boite, x_cm, y_cm MONDE, provenance,
+#       gestes}) et `gestes_outil` ({verbe: outil tenu exigé}). Commandes NEUVES
+#       `saisir_outil {outil}`, `reposer_outil`, `ranger_outil` → `{result: {applied,
+#       message, vigueur, vigueur_max, en_main}, snapshot}`. `action` : un geste à outil
+#       sans l'outil en main est refusé SANS dépense (`result.refus = "outil_absent"`,
+#       `result.outil_requis`). Mondes `full`/`propre` : arrosoir, sécateur, bêche posés
+#       au jardin (hash du seed) ; `arroser`/`becher`/`grelinette`/`creuser`/`drainer`
+#       restent su d'emblée mais quittent les gestes à mains nues. Smoke et bancs : pas
+#       d'outils-objets, aucune exigence. `debug palier3` donne les outils d'office.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.30"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

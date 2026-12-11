@@ -119,7 +119,7 @@ def point_fixe(portes=None):
     permet de rejouer le calcul SANS la table des portes (preuve que le test voit
     bien l'impasse d'avant le sprint)."""
     portes = D.PORTES_TECHNIQUE if portes is None else portes
-    ouverts = set(D.GESTES_BASE)
+    ouverts = set(D.GESTES_OUVERTS_DEPART)   # mains nues ∪ su sans maîtrise (outils incarnés ①)
     techniques: set[str] = set()
     while True:
         avant = (len(ouverts), len(techniques))
@@ -138,7 +138,7 @@ def point_fixe(portes=None):
 def _techniques_gatantes() -> set[str]:
     """Techniques citées par un `("maitrise", t, 1)` de `GESTE_UNLOCK`, hors concepts
     du tick et hors techniques qu'un geste de BASE fait découvrir à l'usage."""
-    par_base = {o for v in D.GESTES_BASE for o in OBJETS_TOUCHES.get(v, ())}
+    par_base = {o for v in D.GESTES_OUVERTS_DEPART for o in OBJETS_TOUCHES.get(v, ())}
     citees = {a[1] for conds in D.GESTE_UNLOCK.values() for c in conds
               for a in D._atomes(c) if a[0] == "maitrise" and a[2] == 1}
     return citees - CONCEPTS_DU_TICK - par_base

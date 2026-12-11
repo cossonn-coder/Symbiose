@@ -47,6 +47,8 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_secateur",
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("couper", "tailler", "bouturer"), "en_main": True,
+        "pieces": ("lame",), "provenance": "jardin",
     },
     # --- Outils de PAYSAGE (sprint PÉRIPHÉRIE ④, conception §4.3) --------------
     # Trois entrées, zéro logique : `GESTE_UNLOCK` lit les marqueurs, la porte reste
@@ -58,11 +60,15 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_serpe",
         "cout_vigueur": 50.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("receper", "eteter"), "en_main": True,
+        "pieces": ("lame", "manche"), "provenance": "catalogue",
     },
     "hache": {
         "marqueur": "posseder_hache",
         "cout_vigueur": 70.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("abattre",), "en_main": True,
+        "pieces": ("lame", "manche"), "provenance": "catalogue",
     },
     # La pioche n'ouvre encore AUCUN geste : elle sera l'outil d'`entailler` au
     # tronçon ⑤ (entaille de falaise). Posée ici pour que le registre soit complet
@@ -71,6 +77,8 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_pioche",
         "cout_vigueur": 60.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("entailler",), "en_main": True,
+        "pieces": ("metal", "manche"), "provenance": "catalogue",
     },
     # --- Outils des PORTES de technique (sprint ACCÈS AUX GESTES ②, conception
     # `docs/joueur/gestes/conception_refonte_palette.md` §3.2) -------------------
@@ -84,16 +92,22 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_broyeur",    # ouvre `broyer` directement (l'outil fait le geste)
         "cout_vigueur": 60.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("broyer",), "en_main": True,
+        "pieces": ("metal",), "provenance": "catalogue",
     },
     "pots": {
         "marqueur": "posseder_pots",       # porte de `jardinage_hors_sol`
         "cout_vigueur": 30.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("poser_pot", "poser_bac_culture"), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
     },
     "tuteurs": {
         "marqueur": "posseder_tuteurs",    # porte de `palissage`
         "cout_vigueur": 30.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("poser_tuteur",), "en_main": False,
+        "pieces": (), "provenance": "atelier",
     },
     # Le greffoir seul n'ouvre RIEN : la porte de la greffe demande aussi le savoir,
     # qui vient d'une lettre (`lettre_greffe`, `sim/quetes_corpus.py`).
@@ -101,11 +115,15 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_greffoir",
         "cout_vigueur": 45.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("greffer",), "en_main": True,
+        "pieces": ("lame", "manche"), "provenance": "catalogue",
     },
     "voile": {
         "marqueur": "posseder_voile",      # porte de `protection-climatique`
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
         "offre": True,
+        "gestes": ("poser_voile",), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
     },
     # --- Instrument d'OBSERVATION (sprint FENÊTRE MÉTÉO ③, conception
     # `docs/joueur/interface/conception_fenetre_meteo_rose.md` §3.3) ---------------
@@ -121,7 +139,66 @@ OUTILS: dict[str, dict] = {
         "offre": True,
         "requiert": ("evenement", "fenetre_meteo"),
         "fiche": "girouette",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
     },
+    # --- Outils INCARNÉS (sprint OUTILS INCARNÉS ①, D149, conception
+    # `docs/joueur/outils/conception_outils_incarnes.md` §2.2) ------------------
+    # Quatre entrées neuves. L'arrosoir et la bêche ne s'achètent pas (`offre`
+    # False) : ils sont TROUVÉS au jardin, comme le sécateur (posés à l'ouverture
+    # par `sim/outils_objets.py`). Leurs marqueurs ne sont lus par aucune table :
+    # ils ne servent qu'à dire « possédé » de la même façon que les autres.
+    # La grelinette sera COMMANDÉE au catalogue (④) ; d'ici là l'Atelier la vend,
+    # sinon son geste resterait inaccessible entre ① et ④. Le composteur est
+    # l'objet qui sert `poser_bac` (geste inchangé : il reste ouvert par la maîtrise
+    # du compostage) ; il n'est pas tenu en main et ne se vend qu'au ④.
+    "arrosoir": {
+        "marqueur": "posseder_arrosoir",
+        "cout_vigueur": 0.0,    # trouvé, jamais vendu
+        "offre": False,
+        "gestes": ("arroser",), "en_main": True,
+        "pieces": ("metal",), "provenance": "jardin",
+    },
+    "beche": {
+        "marqueur": "posseder_beche",
+        "cout_vigueur": 0.0,    # trouvée, jamais vendue
+        "offre": False,
+        "gestes": ("becher", "creuser", "drainer", "endiguer", "deriver"),
+        "en_main": True,
+        "pieces": ("lame", "manche"), "provenance": "jardin",
+    },
+    "grelinette": {
+        "marqueur": "posseder_grelinette",
+        "cout_vigueur": 50.0,   # placeholder, calibrage F5 (commande au ④)
+        "offre": True,
+        "gestes": ("grelinette",), "en_main": True,
+        "pieces": ("metal", "manche"), "provenance": "catalogue",
+    },
+    "composteur": {
+        "marqueur": "posseder_composteur",
+        "cout_vigueur": 40.0,   # placeholder, calibrage F5 (commande au ④)
+        "offre": False,
+        "gestes": ("poser_bac",), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
+}
+
+# Champs ajoutés par OUTILS INCARNÉS ① à chaque entrée :
+#   - `gestes`     : verbes que l'outil sert (la table §2.2 du doc, vérifiée au code) ;
+#   - `en_main`    : le geste exige-t-il l'outil TENU ? Vrai pour les outils à main ;
+#                    faux pour les objets de POSE (pots, tuteurs, voile, composteur) et
+#                    la girouette, qui restent gérés comme avant (posséder suffit) ;
+#   - `pieces`     : `lame` / `manche` / `metal`, préparées pour l'usure du ② (rien ne
+#                    s'use encore) ;
+#   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③).
+# Gestes restés aux MAINS (pas d'outil plausible ou décision D2) : planter, recolter,
+# manger, ecraser, deraciner, pincer, arracher, glaner, favoriser_auxiliaire, et les
+# gestes de pose/compost/ruche/paillage dont l'outil n'est pas modélisé ici.
+
+# Index inverse verbe → outil TENU qu'il exige (dérivé, jamais saisi à la main).
+OUTIL_DU_GESTE: dict[str, str] = {
+    geste: outil for outil, spec in OUTILS.items() if spec["en_main"]
+    for geste in spec["gestes"]
 }
 
 
@@ -184,6 +261,11 @@ def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
     if vigueur.spend(game_state, player, cost) < 1.0:
         return False                          # fonds insuffisants → acquisition annulée
     marquer_action(game_state, player, marqueur)
+    # OUTILS INCARNÉS ① : l'outil acheté devient un OBJET rangé à l'Atelier (no-op
+    # dans un monde sans outils incarnés). Import différé : `outils_objets` lit ce
+    # registre, l'importer en tête ferait un cycle.
+    from sim.outils_objets import livrer
+    livrer(game_state, player, outil, "atelier")
     if "fiche" in OUTILS[outil]:
         maitrise.decouvrir(game_state, player, OUTILS[outil]["fiche"])
     evaluer_deblocages(game_state, player)

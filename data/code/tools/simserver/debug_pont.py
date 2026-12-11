@@ -22,6 +22,7 @@ from sim.signes_corpus import SIGNES
 from fields.faune_encyclo import FAUNE_ENCYCLO
 from fields.fongique import REGISTRE_FONGIQUE
 from sim.champignon_manger import pousser_debug
+from sim.outils_objets import dispenser   # outils d'office au forçage (outils incarnés ①)
 
 from .champignon_route import carpophores_compacts
 from .fenetre_meteo_pont import MARQUEUR_FENETRE, MARQUEUR_ANEMOMETRE, bloc_instruments
@@ -54,6 +55,9 @@ def forcer_palier_3(game_state: dict, player: str) -> int:
     for concept in _CONCEPTS:
         pages.reveler_page(game_state, player, robinet="récompense",
                            contexte={"concept": concept})
+    # OUTILS INCARNÉS ① : ce raccourci ouvre des gestes savants d'un coup ; il donne
+    # aussi les outils d'office (drapeau explicite), sinon ils resteraient inertes.
+    dispenser(game_state, player)
     return len(objets)
 
 

@@ -1,0 +1,104 @@
+"""
+SYMBIOSE — tools/simserver/outils_pont.py
+Pont des OUTILS INCARNÉS (sprint OUTILS INCARNÉS ①, D149, protocole 0.6.30).
+
+Trois commandes neuves, mixin de `SimServer` :
+  - `saisir_outil {outil}` : met l'outil en main (clic sur l'objet au jardin, ou
+    clic dans la palette s'il est rangé à l'Atelier) — 0 Vigueur ;
+  - `reposer_outil`        : repose l'outil tenu au point du dernier clic de son geste
+    (la vue l'envoie quand on arme un geste qui demande un autre outil, ou les mains) ;
+  - `ranger_outil`         : range l'outil tenu à l'Atelier (coût Vigueur faible).
+Chacune répond `{ok, result: {applied, message, vigueur, vigueur_max, en_main},
+snapshot}` — snapshot frais joint, comme `action`.
+
+Et deux aides pour la commande `action` (`actions.py`) :
+  - `refus_sans_outil` : le refus « pas l'outil en main », AVANT toute dépense ;
+  - `retenir_point`    : après un geste réussi, l'outil tenu retient le point cliqué.
+
+Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
+que traduire la désignation (tuile + point local → point MONDE) et le JSON.
+Opt-in joueur, hors tick → golden neutre.
+"""
+from __future__ import annotations
+
+from constants import PLOT_CM
+from sim import vigueur as V
+from sim import outils_objets as OO
+
+from .pont_delta import mode_delta
+
+
+def point_monde(gs: dict, target: dict):
+    """Point (x_cm, y_cm) MONDE d'une cible d'action : origine de la tuile + point
+    local cliqué (ou centre du plot `r`/`c`). None si la cible n'est pas un point
+    d'une tuile (secteur de lisière, structure, tuile inconnue)."""
+    if "cote" in target:
+        return None
+    tile = next((t for t in gs["tiles"] if t.tile_id == target.get("tile")), None)
+    if tile is None:
+        return None
+    x, y = target.get("x_cm"), target.get("y_cm")
+    if not (isinstance(x, (int, float)) and isinstance(y, (int, float))):
+        r, c = target.get("r"), target.get("c")
+        if not (isinstance(r, int) and isinstance(c, int)):
+            return None
+        x, y = (c + 0.5) * PLOT_CM, (r + 0.5) * PLOT_CM
+    return tile.origin_x_cm + x, tile.origin_y_cm + y
+
+
+def refus_sans_outil(gs: dict, player: str, verb: str, bilan):
+    """Le `bilan` de refus si `verb` demande un outil qui n'est pas en main, sinon
+    None. Aucune Vigueur dépensée. `refus = "outil_absent"` + `outil_requis` = clés
+    métier stables que la vue exploite (message diégétique, objet à aller chercher)."""
+    outil = OO.refus_outil(gs, player, verb)
+    if outil is None:
+        return None
+    b = bilan(False, 0.0, 0.0, f"pas l'outil en main ({outil})")
+    b["refus"] = "outil_absent"
+    b["outil_requis"] = outil
+    return b
+
+
+def retenir_point(gs: dict, player: str, verb: str, target: dict) -> None:
+    """Après un geste APPLIQUÉ : l'outil tenu retient le point cliqué (où le reposer)."""
+    p = point_monde(gs, target)
+    if p is not None:
+        OO.noter_usage(gs, player, verb, *p)
+
+
+class OutilsCmdMixin:
+    """Commandes `saisir_outil` / `reposer_outil` / `ranger_outil`."""
+
+    def _reponse_outil(self, msg: dict, fait: bool, message: str) -> dict:
+        gs = self.engine.game_state
+        player = gs["current_player"]
+        result = {"applied": fait, "message": message,
+                  "vigueur": V.ensure_player(gs, player)["courante"],
+                  "vigueur_max": V.vigueur_max(gs, player),
+                  "en_main": OO.en_main(gs, player)}
+        return {"ok": True, "result": result,
+                "snapshot": self._snapshot(mode_delta(self, msg))}
+
+    def cmd_saisir_outil(self, msg: dict) -> dict:
+        if self.engine is None:
+            return {"ok": False, "error": "saisir_outil avant init"}
+        outil = msg.get("outil")
+        if not isinstance(outil, str):
+            return {"ok": False, "error": f"outil non fourni : {outil!r}"}
+        gs = self.engine.game_state
+        fait, message = OO.saisir(gs, gs["current_player"], outil)
+        return self._reponse_outil(msg, fait, message)
+
+    def cmd_reposer_outil(self, msg: dict) -> dict:
+        if self.engine is None:
+            return {"ok": False, "error": "reposer_outil avant init"}
+        gs = self.engine.game_state
+        fait, message = OO.reposer(gs, gs["current_player"])
+        return self._reponse_outil(msg, fait, message)
+
+    def cmd_ranger_outil(self, msg: dict) -> dict:
+        if self.engine is None:
+            return {"ok": False, "error": "ranger_outil avant init"}
+        gs = self.engine.game_state
+        fait, message = OO.ranger(gs, gs["current_player"])
+        return self._reponse_outil(msg, fait, message)

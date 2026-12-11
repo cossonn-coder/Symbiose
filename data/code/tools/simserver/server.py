@@ -19,13 +19,14 @@ from .palette_cmd import PaletteCmdMixin
 from .automate_cmd import AutomateCmdMixin
 from .vision_cmds import VisionCmdsMixin
 from .fenetre_meteo_pont import LettreActionMixin
+from .outils_pont import OutilsCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
 
 
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
-                VisionCmdsMixin, LettreActionMixin):
+                VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -70,6 +71,11 @@ def main() -> int:
                 # des outils/matériaux à acquérir + possession des outils. L'achat
                 # passe par `action` (acheter_outil/acheter_materiau).
                 "atelier": server.cmd_atelier,
+                # Outils incarnés ① (0.6.30) : l'outil est un OBJET — le saisir (jardin
+                # ou atelier), le reposer au point du dernier clic, le ranger à l'abri.
+                "saisir_outil": server.cmd_saisir_outil,
+                "reposer_outil": server.cmd_reposer_outil,
+                "ranger_outil": server.cmd_ranger_outil,
                 # Aide au jardinier (retour F5, debug d'abord) : remèdes des
                 # problèmes récents d'une espèce, gatables par la maîtrise.
                 "aide": server.cmd_aide,

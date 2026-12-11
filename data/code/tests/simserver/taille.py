@@ -37,6 +37,15 @@ def test_taille_au_segment():
                      if p["tile"] == pos["tile"] and p["x_cm"] == pos["x_cm"]
                      and p["y_cm"] == pos["y_cm"]), None)
 
+    # Outils incarnés ① (0.6.30) : sans sécateur en main, tailler est refusé sans
+    # dépense ; le jardinier ramasse d'abord le sécateur qui traîne au jardin.
+    r = s7.send(cmd="action", verb="tailler", target={**pos, "segment": 0})
+    check("tailler sans sécateur en main → refus métier `outil_absent`",
+          r["result"].get("refus") == "outil_absent"
+          and r["result"].get("outil_requis") == "secateur", r["result"])
+    r = s7.send(cmd="saisir_outil", outil="secateur")
+    check("saisir_outil secateur → en main",
+          r["result"]["applied"] and r["result"]["en_main"] == "secateur", r["result"])
     # Refus de désignation = ne coûte RIEN (validé serveur, façade jamais payée).
     vig0 = s7.send(cmd="snapshot")["snapshot"]["player"]["vigueur"]
     r = s7.send(cmd="action", verb="tailler", target={**pos, "segment": 999})

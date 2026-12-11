@@ -99,8 +99,9 @@ def main():
     p = Partie()
 
     print("\n[A] départ : rien n'est ouvert d'avance")
-    check("gestes ouverts = gestes de base", p.ouverts() == set(D.GESTES_BASE),
-          sorted(p.ouverts() - D.GESTES_BASE))
+    # Outils incarnés ① : départ = mains nues ∪ gestes à outil sus sans maîtrise.
+    check("gestes ouverts = gestes de base", p.ouverts() == set(D.GESTES_OUVERTS_DEPART),
+          sorted(p.ouverts() - D.GESTES_OUVERTS_DEPART))
     check("aucune maîtrise, aucun marqueur, aucun outil",
           not p.gs.get("maitrise") and not p.marqueurs()
           and not p.gs.get("actions_faites"))
@@ -134,6 +135,7 @@ def main():
         "voile": ("poser_voile", "poser_cloche", "poser_ombriere"),
         "hache": ("abattre",), "serpe": ("receper",), "pioche": ("entailler",),
         "greffoir": (),                      # il lui faut encore la lettre
+        "grelinette": (),                    # outils incarnés ① : son geste est déjà su
     }
     check("l'oracle couvre tous les outils en vente",
           set(attendu) == {o for o, spec in OUTILS.items() if spec.get("offre")},

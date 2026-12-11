@@ -94,7 +94,7 @@ def test_delta_pont():
     # meurent de froid à l'équinoxe → plus de plante à 3 segments à tailler.
     ref.send(cmd="init", seed=42, config="full")
     init = dlt.send(cmd="init", seed=42, config="full")
-    check("engine_version 0.6.29", init.get("engine_version") == "0.6.29",
+    check("engine_version 0.6.30", init.get("engine_version") == "0.6.30",
           init.get("engine_version"))
     # Opt-in : SANS la clé, le serveur delta répond au format complet historique.
     brut = dlt.send(cmd="snapshot")["snapshot"]
@@ -114,6 +114,8 @@ def test_delta_pont():
     check("une plante à ≥ 3 segments pour la taille", proie is not None)
     pos = {"tile": proie["tile"], "x_cm": proie["x_cm"], "y_cm": proie["y_cm"]}
     vise = next(i for i, sg in enumerate(proie["segments"]) if sg["parent"] is not None)
+    # Outils incarnés ① (0.6.30) : on ramasse le sécateur avant de tailler.
+    deux("saisir sécateur", cmd="saisir_outil", outil="secateur")
     r, d = deux("taille", cmd="action", verb="tailler", target={**pos, "segment": vise})
     check("taille au segment appliquée (liste réindexée)", r["result"]["applied"])
     for w in range(3):

@@ -79,7 +79,7 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | à faire |
+| ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | **FAIT** 2026-12-11 (non commité) |
 | ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | à faire |
 | ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | à faire |
 | ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | à faire |
@@ -90,7 +90,43 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 fruits à l'appentis.
 
 ## Mesures / verdicts
-(à remplir par chaque tronçon)
+
+### ① Objets-outils (2026-12-11)
+- **Formes choisies** : registre `sim/outils.py` étendu (`gestes`, `en_main`, `pieces`, `provenance`) +
+  4 entrées (arrosoir, bêche trouvés `offre` False ; grelinette vendue à l'Atelier jusqu'au ④ ; composteur
+  `offre` False, sert `poser_bac` sans le changer) ; index dérivé `OUTIL_DU_GESTE`. Module NEUF
+  `sim/outils_objets.py` (état `game_state["outils_objets"][player][outil] = {lieu, x_cm, y_cm, retour,
+  pieces}`, positions MONDE, saisir/reposer/ranger, `refus_outil`, `noter_usage`, `ramasser_pour`,
+  `dispenser`, `bloc_outils`). `deblocage` : `GESTES_BASE` = 9 gestes mains nues ;
+  `GESTES_SU_SANS_MAITRISE` = arroser/becher/grelinette/creuser/drainer ; `GESTES_OUVERTS_DEPART` =
+  l'union (init, `est_debloque`, `gestes_debloques`) → la palette reste honnête (su) et l'outil en main
+  est une info séparée (`player.outils` + `player.gestes_outil`).
+- **Objets de pose** (pots, tuteurs, voile, composteur) et girouette : `en_main` False → aucune exigence
+  en main (posséder suffit, comme avant, doc §2.2).
+- **Opt-in** : l'état n'est créé qu'en `full`/`propre` (pont `cmd_init`, même périmètre que la ceinture).
+  Smoke, bancs et tests de façades : aucune exigence d'outil (comportement d'avant). `acquerir_outil`
+  livre à `atelier` seulement si l'état existe.
+- **Gate** : en tête de `_do_action` (après les achats, avant tout routage) → refus SANS Vigueur,
+  `result.refus = "outil_absent"`, `result.outil_requis`. Les façades `sim/actions` ne sont PAS gatées
+  (l'automate et les tests les appellent directement) : la règle vit en Python (`refus_outil`), elle est
+  appliquée à l'entrée joueur.
+- **Écarts au kickoff** : (a) marqueur `posseder_*` des 3 outils de départ posé au **premier ramassage**
+  (« trouvé »), pas à l'init ; (b) `reposer` est une commande appelée par la vue en armant un autre
+  geste, pas un effet implicite d'`action` ; (c) `ranger` n'agit que sur l'outil EN MAIN (coût 2,
+  placeholder) ; (d) automate : `ramasser_pour` va chercher un outil possédé, il joue sans l'outil qu'il
+  n'a pas (façades non gatées = dispense de fait) ; (e) `debug palier3` pose le drapeau
+  `options.outils_d_office` (aucun autre banc/op concerné au grep).
+- **Pont 0.6.30** : `player.outils`, `player.gestes_outil`, commandes `saisir_outil`, `reposer_outil`,
+  `ranger_outil`. Suites ajustées : test_deblocage, test_atteignabilite (départ = union),
+  test_gestes_lisibles (dispense), tests/simserver taille + delta (saisir le sécateur) + versions,
+  tests/bancs/test_acces_gestes (départ = union, grelinette en vente). Échecs PRÉEXISTANTS (vérifiés sur
+  HEAD, hors sprint) : test_acces_gestes « l'oracle couvre tous les outils en vente » (girouette, depuis
+  0.6.28) ; test_peripherie 70/71 (guildes à 0.0).
+- **Golden** `bce813af…` **intact**. Suite neuve `tests/test_outils_objets.py` 36/36 ; test_sim_server 369/369.
+- **Taille** : `tools/simserver/actions.py` 337 LDC et `serialize.py` 341 LDC = 🟡 (déjà 332/337 avant ;
+  +5/+4 lignes ici) — à surveiller au `/refactor` de fin de sprint.
 
 ## REPRISE
-Sprint figé, rien d'implémenté. Lancer `/sprint-auto sprint_outils_incarnes` (commence au ①).
+① fait (non commité au moment de l'écriture). Prochain : ② `02_usure_pieces.md` — les `pieces`
+({lame|manche|metal: 1.0}) existent déjà dans chaque objet ; l'usure s'y branche. Le refus « outil
+inutilisable » (manche cassé) se greffe dans `outils_objets.refus_outil`.

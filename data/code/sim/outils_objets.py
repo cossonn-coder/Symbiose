@@ -1,0 +1,247 @@
+"""
+SYMBIOSE — sim/outils_objets.py
+L'OUTIL DEVIENT UN OBJET (sprint OUTILS INCARNÉS ①, dette D149).
+Spec : `docs/joueur/outils/conception_outils_incarnes.md` §2.
+
+Avant ce sprint, posséder un outil n'était qu'un MARQUEUR (`posseder_secateur`) :
+l'outil n'existait nulle part. Ici chaque outil possédé a un LIEU :
+  - `jardin`  : posé au sol, position continue (x_cm, y_cm) dans le repère MONDE ;
+  - `atelier` : rangé, à l'abri (l'usure du ② en tiendra compte) ;
+  - `main`    : tenu — un seul à la fois ;
+  - `boite`   : colis livré pas encore pris (le ④ s'en servira).
+
+État JSON lisible, par avatar : `game_state["outils_objets"][player][outil] =
+{lieu, x_cm, y_cm, retour, pieces}`. `retour` = où l'outil retourne quand on le
+repose (`jardin` au point du dernier clic, ou `atelier` s'il n'a jamais servi
+dehors). `pieces` = {lame|manche|metal: 1.0}, préparées pour le ② (rien ne s'use).
+
+LA RÈGLE (gate « en main », §2.1) : un geste qui demande un outil TENU
+(`OUTIL_DU_GESTE`, dérivé du registre `sim/outils.py`) est REFUSÉ sans dépense de
+Vigueur si l'outil n'est pas en main. Le savoir (palette, `deblocage`) reste une
+question DISTINCTE : un geste peut être su et pourtant impossible faute d'outil.
+
+OPT-IN (patron de toute la couche joueur) : l'état n'existe que dans les mondes de
+JEU (`full`/`propre`, posé par le pont à l'init). Sans état → aucune exigence
+d'outil (smoke, bancs, tests de façades : comportement d'avant, inchangé). Le golden
+tourne sans joueur → ce module n'est jamais appelé → golden intact.
+
+COUCHES : vit au niveau `sim`, au-dessus du tick ; importe `fields.noise` (hash),
+`sim.vigueur`, `sim.actions.deblocage` et le registre `sim.outils`. Rien ne
+l'importe en dessous. Aucun RNG : les positions de départ viennent d'un hash du seed.
+"""
+from __future__ import annotations
+
+from constants import PLOT_CM
+from fields.noise import _hash_noise
+from sim import vigueur
+from sim.actions.deblocage import marquer_action, evaluer_deblocages
+from sim.outils import OUTILS, OUTIL_DU_GESTE
+
+CLE = "outils_objets"
+
+# Les trois outils TROUVÉS au jardin à l'ouverture (décision D5).
+OUTILS_DEPART: tuple[str, ...] = ("arrosoir", "secateur", "beche")
+
+# Distance au MUR de la maison où ils traînent : « à quelques mètres », jamais
+# dessous. Placeholders de calibrage F5 (trouvables vite, pas collés au mur).
+DISTANCE_MUR_CM = (100.0, 300.0)
+MARGE_MONDE_CM = 50.0      # jamais au ras du bord du monde
+
+# Ranger à l'Atelier = un aller-retour à la maison : coût FAIBLE (§2.3).
+COUT_RANGER = 2.0          # placeholder, calibrage F5
+
+# Canal de hash propre au placement des outils (≠ des autres usages du bruit).
+_CANAL = 7919
+
+
+# --- Lecture ------------------------------------------------------------------
+def objets(game_state: dict, player: str) -> dict | None:
+    """Les outils-objets de l'avatar, ou None dans un monde sans outils incarnés.
+    Lecture pure : ne crée aucune clé."""
+    return (game_state.get(CLE) or {}).get(player)
+
+
+def en_main(game_state: dict, player: str) -> str | None:
+    """L'outil tenu (au plus un), ou None si les mains sont libres."""
+    for outil, obj in (objets(game_state, player) or {}).items():
+        if obj["lieu"] == "main":
+            return outil
+    return None
+
+
+def _dispense(game_state: dict, player: str) -> bool:
+    """Drapeau explicite « outils d'office » (ops debug) : la règle en main est levée."""
+    return bool(((game_state.get("options") or {}).get(player) or {})
+                .get("outils_d_office"))
+
+
+def dispenser(game_state: dict, player: str) -> None:
+    """Pose le drapeau « outils d'office » : les gestes à outil passent sans l'outil
+    en main. Réservé aux raccourcis DEBUG qui ouvrent des gestes d'un coup."""
+    game_state.setdefault("options", {}).setdefault(player, {})["outils_d_office"] = True
+
+
+def refus_outil(game_state: dict, player: str, verbe: str) -> str | None:
+    """L'outil qui MANQUE en main pour faire `verbe`, ou None si rien ne manque.
+    None aussi pour un geste à mains nues, dans un monde sans outils incarnés, ou
+    sous dispense. Lecture pure — à appeler AVANT toute dépense de Vigueur."""
+    outil = OUTIL_DU_GESTE.get(verbe)
+    if outil is None:
+        return None
+    objs = objets(game_state, player)
+    if objs is None or _dispense(game_state, player):
+        return None
+    obj = objs.get(outil)
+    if obj is not None and obj["lieu"] == "main":
+        return None
+    return outil
+
+
+# --- Création -----------------------------------------------------------------
+def _objet(outil: str, lieu: str, x_cm=None, y_cm=None) -> dict:
+    return {"lieu": lieu, "x_cm": x_cm, "y_cm": y_cm, "retour": lieu,
+            "pieces": {p: 1.0 for p in OUTILS[outil]["pieces"]}}
+
+
+def _etendue_monde(game_state: dict) -> tuple[float, float]:
+    """Taille (x, y) du monde en cm, lue sur les tuiles (le monde de jeu fait 20 m)."""
+    tuiles = game_state.get("tiles") or []
+    lx = max((t.origin_x_cm + t.grid_cols * PLOT_CM for t in tuiles), default=2000.0)
+    ly = max((t.origin_y_cm + t.grid_rows * PLOT_CM for t in tuiles), default=2000.0)
+    return lx, ly
+
+
+def position_depart(seed: int, rang: int, house, monde: tuple[float, float]):
+    """Point (x_cm, y_cm) MONDE d'un outil de départ : un côté de la maison, un point
+    le long de ce mur, une distance au mur — trois tirages de hash du seed (philo #7 :
+    deux jardins n'ont pas leurs outils au même endroit). Hors de l'emprise de la
+    maison par construction (on part du mur vers l'extérieur), puis borné au monde."""
+    u_cote, u_long, u_dist = (_hash_noise(seed, k, _CANAL, rang) for k in range(3))
+    d = DISTANCE_MUR_CM[0] + u_dist * (DISTANCE_MUR_CM[1] - DISTANCE_MUR_CM[0])
+    if house is None:   # monde sans maison : autour du centre du monde
+        x0 = x1 = monde[0] / 2.0
+        y0 = y1 = monde[1] / 2.0
+    else:
+        x0, y0, x1, y1 = house.footprint_bounds
+    cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    t = 2.0 * u_long - 1.0   # position le long du mur, ∈ [-1, 1]
+    cote = int(u_cote * 4) % 4
+    if cote == 0:     # nord
+        x, y = cx + t * (x1 - x0) / 2.0, y0 - d
+    elif cote == 1:   # sud
+        x, y = cx + t * (x1 - x0) / 2.0, y1 + d
+    elif cote == 2:   # ouest
+        x, y = x0 - d, cy + t * (y1 - y0) / 2.0
+    else:             # est
+        x, y = x1 + d, cy + t * (y1 - y0) / 2.0
+    x = min(max(x, MARGE_MONDE_CM), monde[0] - MARGE_MONDE_CM)
+    y = min(max(y, MARGE_MONDE_CM), monde[1] - MARGE_MONDE_CM)
+    return round(x, 1), round(y, 1)
+
+
+def init_outils_depart(game_state: dict, player: str) -> dict:
+    """OPT-IN : crée l'état des outils de l'avatar et pose les trois outils de départ
+    au jardin. Idempotent (un outil déjà présent n'est pas déplacé). Le marqueur
+    `posseder_*` n'est PAS posé ici : un outil qui traîne au jardin n'est à soi
+    qu'une fois ramassé (voir `saisir`)."""
+    objs = game_state.setdefault(CLE, {}).setdefault(player, {})
+    seed = int(game_state.get("seed", 0))
+    monde = _etendue_monde(game_state)
+    for rang, outil in enumerate(OUTILS_DEPART):
+        if outil not in objs:
+            x, y = position_depart(seed, rang, game_state.get("house"), monde)
+            objs[outil] = _objet(outil, "jardin", x, y)
+    return objs
+
+
+def livrer(game_state: dict, player: str, outil: str, lieu: str) -> bool:
+    """Fait exister un outil acquis à `lieu` (`atelier` pour l'achat de l'Atelier,
+    `boite` au ④). No-op (False) dans un monde sans outils incarnés, ou si l'outil
+    existe déjà (on ne double pas un objet)."""
+    objs = objets(game_state, player)
+    if objs is None or outil in objs:
+        return False
+    objs[outil] = _objet(outil, lieu)
+    return True
+
+
+# --- Gestes sur l'objet ---------------------------------------------------------
+def saisir(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
+    """Met `outil` en main (0 Vigueur). D'où qu'il vienne (jardin : la vue a cliqué
+    l'objet ; atelier : la palette), l'outil tenu jusque-là est d'abord REPOSÉ. Le
+    premier ramassage d'un outil trouvé pose son marqueur `posseder_*` et rouvre la
+    chaîne de savoir (le sécateur ouvre `couper`). Renvoie (fait, message)."""
+    objs = objets(game_state, player)
+    if objs is None:
+        return False, "pas d'outils dans ce jardin"
+    obj = objs.get(outil)
+    if obj is None:
+        return False, f"{outil} : pas à toi"
+    if obj["lieu"] == "main":
+        return True, f"{outil} déjà en main"
+    if obj["lieu"] == "boite":
+        return False, f"{outil} : le colis attend à la boîte aux lettres"
+    reposer(game_state, player)
+    obj["retour"] = obj["lieu"]
+    obj["lieu"] = "main"
+    marquer_action(game_state, player, OUTILS[outil]["marqueur"])
+    evaluer_deblocages(game_state, player)
+    return True, f"{outil} en main"
+
+
+def reposer(game_state: dict, player: str) -> tuple[bool, str]:
+    """Repose l'outil tenu là où on s'en est servi en dernier (`retour`) : au jardin
+    au point du dernier clic, ou à l'Atelier s'il n'en est jamais sorti."""
+    outil = en_main(game_state, player)
+    if outil is None:
+        return False, "rien en main"
+    obj = objets(game_state, player)[outil]
+    obj["lieu"] = obj["retour"]
+    return True, f"{outil} reposé ({obj['lieu']})"
+
+
+def ranger(game_state: dict, player: str) -> tuple[bool, str]:
+    """Range l'outil tenu à l'Atelier, à l'abri. Coût Vigueur FAIBLE, payé en
+    entier ou refusé (un outil n'est pas « à moitié rangé »)."""
+    outil = en_main(game_state, player)
+    if outil is None:
+        return False, "rien en main à ranger"
+    if vigueur.spend(game_state, player, COUT_RANGER) < 1.0:
+        return False, "trop las pour aller ranger"
+    obj = objets(game_state, player)[outil]
+    obj.update(lieu="atelier", retour="atelier", x_cm=None, y_cm=None)
+    return True, f"{outil} rangé à l'atelier"
+
+
+def noter_usage(game_state: dict, player: str, verbe: str, x_cm, y_cm) -> None:
+    """Après un geste RÉUSSI : l'outil tenu qui l'a servi retiendra ce point (MONDE)
+    comme lieu où le reposer. Point absent (geste sur un secteur de lisière) →
+    l'ancien point est gardé."""
+    outil = OUTIL_DU_GESTE.get(verbe)
+    if outil is None or x_cm is None or en_main(game_state, player) != outil:
+        return
+    obj = objets(game_state, player)[outil]
+    obj.update(x_cm=round(float(x_cm), 1), y_cm=round(float(y_cm), 1), retour="jardin")
+
+
+def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
+    """Pour l'AUTOMATE : s'il possède l'outil du geste et ne le tient pas, il va le
+    chercher (où qu'il soit, hors colis). Il ne reçoit rien qu'il ne possède pas."""
+    outil = OUTIL_DU_GESTE.get(verbe)
+    objs = objets(game_state, player)
+    if outil is None or objs is None or outil not in objs:
+        return
+    if objs[outil]["lieu"] not in ("main", "boite"):
+        saisir(game_state, player, outil)
+
+
+# --- Exposition au pont ---------------------------------------------------------
+def bloc_outils(game_state: dict, player: str) -> list[dict]:
+    """`player.outils` du snapshot : un objet par outil possédé, dans l'ordre du
+    registre (déterministe). Liste vide hors monde à outils incarnés. Lecture pure."""
+    objs = objets(game_state, player) or {}
+    return [{"id": outil, "lieu": objs[outil]["lieu"],
+             "x_cm": objs[outil]["x_cm"], "y_cm": objs[outil]["y_cm"],
+             "provenance": OUTILS[outil]["provenance"],
+             "gestes": list(OUTILS[outil]["gestes"])}
+            for outil in OUTILS if outil in objs]

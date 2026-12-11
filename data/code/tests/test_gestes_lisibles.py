@@ -20,6 +20,7 @@ import re
 import sys
 
 from sim import vigueur as V
+from sim.outils_objets import dispenser
 from sim.traces_sol import DUREE_SEMAINES, PLAFOND_TRACES, ecrire_trace, traces_par_tuile
 from tools.simserver.server import SimServer
 
@@ -37,6 +38,8 @@ def _serveur():
     srv = SimServer()
     with contextlib.redirect_stdout(sys.stderr):
         srv.cmd_init({"config": "full", "seed": 42})
+    # Outils incarnés ① : ce banc teste les TRACES, pas l'outil en main → outils d'office.
+    dispenser(srv.engine.game_state, J)
     return srv
 
 

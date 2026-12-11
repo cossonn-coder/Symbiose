@@ -32,6 +32,8 @@ from sim.champignon_role import pluie_semaine_precedente   # D111 ③
 from .champignon_route import carpophores_compacts   # format compact (D112 ② : partagé avec le debug)
 from .vision_cmds import bloc_vision, bloc_voix   # vision du jardinier (sol qui respire ⑥)
 from .fenetre_meteo_pont import bloc_instruments   # fenêtre météo ③ (0.6.28)
+from sim.outils import OUTIL_DU_GESTE             # outils incarnés ① (0.6.30)
+from sim.outils_objets import bloc_outils          # outils incarnés ① (0.6.30)
 # LOD des émetteurs d'ombre (D67, sprint perf-lod-ombre ③) : on relit le SEUIL de
 # pouvoir ombrageant pour DÉRIVER, par plante, si elle émet une ombre (miroir exact
 # de la métrique de fields/light.py:compute). Lecture pure d'une constante de module
@@ -597,6 +599,12 @@ class SerializeMixin:
                            "vision": bloc_vision(gs, player),
                            # Fenêtre météo ③ (0.6.28) : `fenetre_meteo`, `girouette`,
                            # `anemometre` — booléens, lecture pure des marqueurs.
+                           # Outils incarnés ① (0.6.30) : `outils` = les outils possédés
+                           # (id, lieu, position MONDE, provenance, gestes) ; `gestes_outil`
+                           # = {verbe: outil tenu exigé}, statique. Savoir (gestes_debloques)
+                           # et outil en main restent deux informations distinctes.
+                           "outils": bloc_outils(gs, player),
+                           "gestes_outil": OUTIL_DU_GESTE,
                            **bloc_instruments(gs, player)},
                 "perf": perf,
                 "plants": plants, "sprites": sprites, "foragers": foragers,

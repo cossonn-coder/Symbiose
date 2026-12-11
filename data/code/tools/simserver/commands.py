@@ -32,6 +32,7 @@ from sim.bois_initial import poser_bois_initial   # D111 ②bis : bois mort dès
 # l'âge de leur 1ʳᵉ fructification, graines semées, départ semaine 10.
 from sim.monde_complet import ouvrir_monde_complet, pots_interieur, SEMAINE_OUVERTURE
 from sim.actions.deblocage import marquer_action, evaluer_deblocages   # godets de la fabrique (départ ⑤)
+from sim.outils_objets import init_outils_depart   # outils trouvés au jardin (outils incarnés ①)
 # Registre des bancs d'essai (sprint dédié) : mondes paramétrés montés par
 # `init config="<banc>"` pour forcer/observer un signe. Import au niveau module
 # (paquet `bancs/` au sommet, peut tout importer) ; jamais monté pour smoke/full.
@@ -260,6 +261,12 @@ class CommandsMixin:
         # régen hebdo + le plein au passage de saison — rien d'autre à câbler.
         # Le golden écolo reste intact : il n'init jamais via ce serveur.
         V.ensure_player(game_state, game_state["current_player"])
+        # OUTILS INCARNÉS ① (D149) : dans les mondes de JEU, aucun outil au départ —
+        # arrosoir, sécateur et bêche traînent au jardin près de la maison (hash du
+        # seed). Même périmètre que la ceinture : smoke (golden) et bancs n'ont pas
+        # d'outils-objets → aucune exigence d'outil en main, comportement d'avant.
+        if config in ("full", "propre"):
+            init_outils_depart(game_state, game_state["current_player"])
         # Départ du jardin ⑤ : les godets posés par la fabrique sont AU joueur —
         # « posséder vaut avoir posé » (patron du bac offert, sim/quetes.py) → la porte
         # `poser_pot` est franchie, `repiquer` est ouvert dès l'ouverture (joueur et

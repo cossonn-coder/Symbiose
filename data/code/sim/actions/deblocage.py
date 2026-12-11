@@ -48,16 +48,25 @@ from sim import maitrise as M
 # (④). No-op golden : le smoke tourne sans joueur → clé `gestes_debloques` jamais
 # créée → ce set n'est jamais matérialisé.
 GESTES_BASE: frozenset[str] = frozenset({
-    "planter", "arroser", "recolter", "manger",
-    "ecraser", "becher", "favoriser_auxiliaire",
-    "deraciner", "grelinette",
+    "planter", "recolter", "manger",
+    "ecraser", "favoriser_auxiliaire",
+    "deraciner",
     "pincer", "arracher", "glaner",
-    # Terrassement (hydrologie ⑦) : gestes rustiques à la bêche, du même registre que
-    # `becher`/`deraciner` — amorçables dès le 1ᵉ avatar (creuser une cuvette, ouvrir
-    # un fossé de drainage n'exige aucune maîtrise). No-op golden (set jamais matérialisé
-    # hors joueur). Découverte à l'usage (D60) via le pont, comme les autres.
-    "creuser", "drainer",
 })
+
+# OUTILS INCARNÉS ① (D149, décision D2) : `GESTES_BASE` = les gestes d'une personne
+# À MAINS NUES, sans savoir maraîcher. `arroser`, `becher`, `grelinette`, `creuser`,
+# `drainer` en SORTENT (ils étaient de base avant ce sprint) : ils restent OUVERTS au
+# savoir dès le 1ᵉ avatar — ils ne demandent aucune maîtrise — mais exigent leur
+# OUTIL EN MAIN (arrosoir, bêche, grelinette ; règle dans `sim/outils_objets.py`).
+# Deux informations distinctes donc : « je sais le faire » (ce module) et « j'ai
+# l'outil en main » (`outils_objets.refus_outil`), exposées séparément au pont.
+GESTES_SU_SANS_MAITRISE: frozenset[str] = frozenset({
+    "arroser", "becher", "grelinette", "creuser", "drainer",
+})
+
+# Gestes ouverts au savoir dès le 1ᵉ avatar = mains nues ∪ gestes à outil sans maîtrise.
+GESTES_OUVERTS_DEPART: frozenset[str] = GESTES_BASE | GESTES_SU_SANS_MAITRISE
 
 
 # --- Table data-driven `GESTE_UNLOCK` (§3.3) ---------------------------------
@@ -227,7 +236,7 @@ def init_gestes_debloques(game_state: dict, player: str) -> set[str]:
     n'a pas de clé `gestes_debloques` → le tick reste un no-op strict (golden
     intact). Tout nouvel avatar démarre au set de BASE (D9)."""
     debl = game_state.setdefault("gestes_debloques", {})
-    return debl.setdefault(player, set(GESTES_BASE))
+    return debl.setdefault(player, set(GESTES_OUVERTS_DEPART))
 
 
 def _actions_faites(game_state: dict, player: str) -> set[str]:
@@ -241,7 +250,7 @@ def est_debloque(game_state: dict, player: str, verbe: str) -> bool:
     """Lecture pure : le geste est-il ouvert pour cet avatar ? Un geste de BASE
     l'est toujours ; un geste GATED l'est une fois `evaluer_deblocages` l'a
     ouvert. Ne crée RIEN (un joueur sans couche déblocage → BASE par défaut)."""
-    if verbe in GESTES_BASE:
+    if verbe in GESTES_OUVERTS_DEPART:
         return True
     debl = game_state.get("gestes_debloques")
     if not debl:
@@ -374,5 +383,5 @@ def gestes_debloques(game_state: dict, player: str) -> list[str]:
     debl = game_state.get("gestes_debloques")
     ouverts = (debl or {}).get(player)
     if not ouverts:
-        return sorted(GESTES_BASE)
+        return sorted(GESTES_OUVERTS_DEPART)
     return sorted(ouverts)

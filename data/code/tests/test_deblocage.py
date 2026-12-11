@@ -42,11 +42,16 @@ def test_base():
     print("\n[1] nouvel avatar → set de BASE, rien de plus")
     gs = {}
     ouverts = D.init_gestes_debloques(gs, "j1")
-    check("BASE exact", ouverts == set(D.GESTES_BASE), f"{sorted(ouverts)}")
+    check("BASE exact (mains nues ∪ su sans maîtrise)",
+          ouverts == set(D.GESTES_OUVERTS_DEPART), f"{sorted(ouverts)}")
+    # OUTILS INCARNÉS ① : les gestes à outil quittent les mains nues, restent sus.
+    check("arroser/becher/grelinette/creuser/drainer hors mains nues, mais sus",
+          not (D.GESTES_SU_SANS_MAITRISE & D.GESTES_BASE)
+          and all(D.est_debloque(gs, "j1", v) for v in D.GESTES_SU_SANS_MAITRISE))
     check("planter dans BASE", "planter" in ouverts)
     check("poser_bac PAS dans BASE (gated)", "poser_bac" not in ouverts)
     check("gestes_debloques() = BASE triée",
-          D.gestes_debloques(gs, "j1") == sorted(D.GESTES_BASE))
+          D.gestes_debloques(gs, "j1") == sorted(D.GESTES_OUVERTS_DEPART))
 
 
 def test_voie_savoir():

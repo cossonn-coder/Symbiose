@@ -19,6 +19,7 @@ from __future__ import annotations
 from constants import PLOT_CM
 from sim import actions as ACT
 from sim.magazine import acheter_au_magazine
+from sim.outils_objets import ramasser_pour   # outils incarnés ①
 from sim.traces_sol import SORTE_DU_VERBE, ecrire_trace
 
 # Gestes sur le VIVANT d'autrui : le point visé est celui de `plan.cible_obj`, pas
@@ -58,6 +59,11 @@ def executer(game_state: dict, player: str, eco, plant, plan) -> str:
     l'automate passe par les façades, pas par la route du pont qui écrit celle du
     joueur — sans ceci ses gestes ne marqueraient pas le sol). Hors tick, comme
     le reste de l'automate → golden neutre. Renvoie "ok" | "tronque" | "echec"."""
+    # OUTILS INCARNÉS ① : l'automate va chercher l'outil du geste s'il le possède
+    # (où qu'il traîne). Il appelle les façades, pas le pont : la règle « en main »
+    # ne le bloque pas : un geste dont il n'a pas l'outil, il le joue comme avant
+    # (dispense de fait, assumée — l'automate est un banc, pas un joueur).
+    ramasser_pour(game_state, player, plan.verbe)
     resultat = _jouer(game_state, player, eco, plant, plan)
     sorte = SORTE_DU_VERBE.get(plan.verbe)
     point = point_vise(plant, plan) if sorte and resultat != "echec" else None
