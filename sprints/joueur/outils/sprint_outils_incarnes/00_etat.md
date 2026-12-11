@@ -1,0 +1,96 @@
+# Sprint OUTILS INCARNÉS & USURE (D149) — état partagé
+
+Conception **FIGÉE le 2026-12-11** : `docs/joueur/outils/conception_outils_incarnes.md`. Golden **`bce813af…`
+intact** à tous les tronçons **sauf ⑤** (frêne : re-figeage possible, prévu et annoncé). Pas de DeepSeek.
+
+## Source
+D149 (DETTE.md) : tout élément débloqué se voit (D11 de `conception_fenetre_meteo_rose.md`) ; un outil = OBJET
+posé ; clic = saisir (arme le geste) ; changer de geste = reposé là où on s'en servait, sauf rangé à l'Atelier
+où il s'abîme moins (usure, moteur). Croise BACKLOG `outils_atelier` (trouver/fabriquer/réparer, mini-jeu,
+brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
+
+## Constats au code (2026-12-11)
+- `sim/outils.py` `OUTILS` : secateur, serpe, hache, pioche, broyeur, pots, tuteurs, greffoir, voile, girouette
+  (marqueur `posseder_*` dans `actions_faites`, Vigueur seule). Aucun état d'objet, aucune usure.
+- Gestes de BASE (`deblocage.GESTES_BASE`) dont `arroser`, `becher`, `grelinette`, `glaner` : AUCUN outil.
+- Gradient main/outil (`conception_acquisition_outils.md` §A) : `arracher` = NET + `erode()` ; `couper`/`tailler`
+  = NET sans erode. Levier naturel d'une lame émoussée.
+- Aucune usure existante dans le moteur.
+
+## Décisions arrêtées (Nico, 2026-12-11, lot 1)
+- **D1 Périmètre** : D149 + réparation minimale (pas toute la fabrication/brouette d'`outils_atelier`).
+- **D2 Tout outil est un objet** (tout ce qui n'est pas la main). AUCUN outil au départ : les premiers
+  (sécateur, arrosoir…) sont **posés dans le jardin** ; les cliquer les **équipe**. Les gestes de BASE
+  deviennent ceux d'un homme **à mains nues, sans savoir maraîcher** (arracher, écraser…) → `GESTES_BASE`
+  à réviser (`arroser`, `becher`, `grelinette`, `creuser`, `drainer` en sortent a priori).
+- **D3 Atelier = CONSTRUIRE** (ex. vannerie : panier en branches de saule récupérées) ; **catalogue =
+  COMMANDER** (ex. composteur, qu'on ne fabrique pas). L'Atelier actuel (achat Vigueur d'`OUTILS`) est à
+  redistribuer.
+- **D4 Usure PAR PIÈCE** : le manche se casse et se remplace, la lame de hache s'émousse et s'affûte, etc.
+  **La Vigueur paie l'action**, pas l'usure (pas de surcoût Vigueur d'un outil usé).
+- **Hors sprint → D152 (à créer)** : **fenêtre de plantation** (profondeur de la graine, arrosage, substrat
+  selon l'espèce, « paint » de terres/pierres/bois) ; un palier de maîtrise plus élevé l'automatise ; moment
+  d'intimité avec la plante. Conception séparée.
+
+## Décisions arrêtées (Nico, 2026-12-11, lot 2)
+- **D5 Provenance** : trouvés au jardin = arrosoir, sécateur, **bêche** ; commandés au catalogue (= magazine
+  étendu aux objets, Vigueur) = hache, serpe, pioche, broyeur, greffoir, voile, pots, composteur, girouette,
+  **grelinette** ; construits à l'Atelier (ce sprint) = panier en osier (glaner), tuteurs, **manche de rechange**.
+- **D6 Pièces** : lame / manche bois / métal. Manche : usure à l'effort + pourrit dehors humide → cassé = outil
+  inutilisable (refus sans Vigueur), remplacé à l'Atelier avec du bois. Métal rouille dehors (arrosoir percé →
+  moins d'eau livrée ; lame rouillée s'émousse plus vite). Rangé à l'Atelier = abri. Zéro RNG (casse au seuil).
+- **D7 Lame émoussée = le geste coûte PLUS de Vigueur** (effort physique du joueur ; pas de blessure ajoutée à
+  la plante) ; on l'**affûte**.
+- **D8 Lisible à l'œil** : icône (et objet) en versions **avec manche / sans manche / manche cassé**, et **lame
+  nette / émoussée** visible. Pas de chiffre.
+- **D9 Saisie** : rangé à l'Atelier → palette (1 clic) ; au jardin → cliquer l'objet (grisé « au jardin » dans la
+  palette) ; changer de geste repose l'outil au dernier clic.
+- **D10 Appentis** : nouvel onglet = stock des ressources récoltées/glanées (branches, fruits, légumes…) que
+  l'Atelier consomme pour construire (ex. pergola contre Vigueur).
+- **Hors sprint → D153 (à créer)** : l'Atelier devient un **bâtiment du jardin**, à débloquer et construire.
+
+## Décisions arrêtées (Nico, 2026-12-11, lot 3)
+- **D11 Appentis (ce sprint)** : branches, osier, feuilles (`mulch_stock` affiché) ; fruits/légumes → D137 ;
+  pergola & autres constructions → D153. Chaque lot de bois porte **tout ce qui compte** : espèce d'origine
+  (densité/poids, solidité), diamètre, etc. (attributs proposés lot 4).
+- **D12 Rendu** : icônes en grilles faites main (variantes manche entier/absent/cassé, lame nette/émoussée,
+  teinte rouille) ; objets au jardin en splats cuits PAR PIÈCE, composés à l'affichage, rouille = teinte.
+- **D13 Commande** : colis livré la semaine suivante à une **boîte aux lettres** devant la maison, en lisière,
+  desservie par un **petit chemin carrosable en terre** ; on le prend puis on le range.
+- **D14 Outil ≠ savoir** : un geste demande l'outil en main ET la maîtrise/le savoir (chaîne de déblocage et
+  portes de technique existantes conservées). Glaner = base ; bouturer = appris.
+
+## Constat au code (lot 3)
+- La litière `bois` FUSIONNE par plot (`_fusion_parcelle` : masse, âge, diam moyennés) : **l'espèce d'origine est
+  perdue**. La tracer dans la litière toucherait le tick (golden). → proposition lot 4 : le bois coupé par un
+  geste peut aller en FAGOT tracé à l'appentis ; le bois mort glané au sol = « bois mêlé » anonyme, âgé.
+- Ligneux au catalogue : chêne, hêtre, charme, noisetier, bouleau, sapin, aulne, saule, pommier, cerisier,
+  noyer, figuier. **Pas de frêne** (bois de manche par excellence).
+
+## Décisions arrêtées (Nico, 2026-12-11, lot 4)
+- **D15 Bois tracé** : réglage « laisser / garder le bois » sur les gestes qui coupent ; gardé → FAGOT à
+  l'appentis (espèce, diamètre, longueur, droiture, vert→sec) ; laissé → litière comme aujourd'hui ; bois mort
+  glané = « bois mêlé » anonyme, vieilli, moins solide. Qualités par espèce : densité (poids → Vigueur du
+  geste), résistance aux chocs, tenue dehors, souplesse. Vannerie apprise par une lettre de Gaston.
+- **D16 Frêne** ajouté au catalogue avec ses 5 voix (bois de manche).
+- **D17 Chemin + boîte aux lettres** : couloir dessiné en lisière (côté fixé par le seed), NON simulé ; boîte
+  dont le drapeau se lève quand lettre/colis attend ; clic = prendre le colis / ouvrir le courrier.
+
+## Tronçons
+| # | Kickoff | État |
+|---|---|---|
+| ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | à faire |
+| ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | à faire |
+| ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | à faire |
+| ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | à faire |
+| ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | à faire |
+| ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | à faire |
+| ⑦ | `07_vue_cloture.md` — vue Godot, palette, onglets, boîte + chemin, banc, §F5, clôture | à faire |
+
+Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 fruits à l'appentis.
+
+## Mesures / verdicts
+(à remplir par chaque tronçon)
+
+## REPRISE
+Sprint figé, rien d'implémenté. Lancer `/sprint-auto sprint_outils_incarnes` (commence au ①).
