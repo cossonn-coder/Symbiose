@@ -100,9 +100,11 @@ def main() -> int:
                 print(f"s{s:4d}  lettre {lettre['id']} reçue → « {lettre['action']['libelle']} » "
                       f"→ fenêtre={rep['fenetre_meteo']} anémomètre={rep['anemometre']}")
                 if lettre["id"] == "lettre_ciel_gaston":
-                    offre = [o["cle"] for o in srv.cmd_atelier({})["outils"]]
+                    # Outils incarnés ④ : la girouette se commande au catalogue
+                    # (clé `objets` du magazine) ; ce banc la reçoit tout de suite.
+                    offre = [o["objet"] for o in srv.cmd_magazine({})["objets"]]
                     achat = outils.acquerir_outil(gs, p, "girouette")
-                    print(f"s{s:4d}  Atelier : girouette offerte={'girouette' in offre} "
+                    print(f"s{s:4d}  catalogue : girouette offerte={'girouette' in offre} "
                           f"achat={achat} (Vigueur {gs['vigueur'][p]['courante']:.0f})")
         actives = [l["id"] for l in srv.cmd_courrier({})["lettres"] if not l["accomplie"]]
         if pal >= 1 and etat["p1"] == s:

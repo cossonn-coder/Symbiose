@@ -34,6 +34,7 @@ from sim.monde_complet import ouvrir_monde_complet, pots_interieur, SEMAINE_OUVE
 from sim.actions.deblocage import marquer_action, evaluer_deblocages   # godets de la fabrique (départ ⑤)
 from sim.outils_objets import init_outils_depart   # outils trouvés au jardin (outils incarnés ①)
 from sim.appentis import etat as appentis_etat     # appentis des bois (outils incarnés ③)
+from sim.catalogue import etat as boite_etat       # boîte aux lettres (outils incarnés ④)
 # Registre des bancs d'essai (sprint dédié) : mondes paramétrés montés par
 # `init config="<banc>"` pour forcer/observer un signe. Import au niveau module
 # (paquet `bancs/` au sommet, peut tout importer) ; jamais monté pour smoke/full.
@@ -269,6 +270,7 @@ class CommandsMixin:
         if config in ("full", "propre"):
             init_outils_depart(game_state, game_state["current_player"])
             appentis_etat(game_state, game_state["current_player"])   # ③ : l'appentis, vide
+            boite_etat(game_state, game_state["current_player"])      # ④ : la boîte, vide
         # Départ du jardin ⑤ : les godets posés par la fabrique sont AU joueur —
         # « posséder vaut avoir posé » (patron du bac offert, sim/quetes.py) → la porte
         # `poser_pot` est franchie, `repiquer` est ouvert dès l'ouverture (joueur et

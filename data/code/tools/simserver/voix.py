@@ -22,9 +22,7 @@ from __future__ import annotations
 from sim.carnet import carnet_lire
 from sim.encyclopedie import encyclopedie_index, encyclopedie_lire
 from sim.magazine import magazine_offres, magazine_fiche, magazine_articles
-from sim.outils import (
-    OUTILS, MATERIAUX, offre_outils, offre_materiaux, _possede,
-)   # Atelier (acquisition des moyens d'agir ②/③) : registres + offres + possession
+from sim.catalogue import offre_objets   # catalogue d'objets (outils incarnés ④)
 from sim.pages import pages_trouvees
 from sim.pages_corpus import PAGES, ORDRE
 from sim.aide import aide_espece
@@ -90,45 +88,18 @@ class VoixMixin:
         if espece:
             return {"ok": True, "fiche": magazine_fiche(espece)}
         return {"ok": True, "offres": magazine_offres(gs, player),
-                "articles": magazine_articles(gs, player)}
+                "articles": magazine_articles(gs, player),
+                # ④ (0.6.33) : le catalogue d'OBJETS (outils, matériaux) à commander.
+                "objets": offre_objets(gs, player)}
 
     def cmd_atelier(self, msg: dict) -> dict:
-        """L'ATELIER de la maison normande (acquisition des moyens d'agir ②/③) : la
-        VITRINE lecture-seule des OUTILS et MATÉRIAUX à acquérir contre Vigueur, plus
-        l'état de POSSESSION des outils (pour que la vue masque/révèle la chaîne taille).
-        Read-only pur — l'ACQUISITION passe par les verbes `acheter_outil`/
-        `acheter_materiau` de la commande `action` (chemin Vigueur unique). Miroir de
-        `cmd_magazine` : ici on n'a pas de « fiche produit » distincte, on expose le
-        registre complet (marqueur/dose/coût) que la vue met en page.
-
-        `outils` = liste de {cle, cout_vigueur, possede} pour les outils OFFERTS ;
-        `materiaux` = liste de {cle, nature, dose, cout_vigueur} pour les matériaux
-        OFFERTS. « Godot bête » : la vue LIT ces champs, ne calcule ni coût ni
-        possession (Python source de vérité). Le coût reste un placeholder de
-        calibrage F5 (comme le magazine)."""
+        """L'ATELIER de la maison : vitrine lecture-seule, VIDE depuis OUTILS INCARNÉS ④
+        (0.6.33). L'Atelier ne vend plus — il construit (`construire`, ③) ; outils et
+        matériaux se commandent au catalogue (clé `objets` de `magazine`). Les clés
+        `outils`/`materiaux` restent (listes vides) pour la vue jusqu'à sa refonte (⑦)."""
         if self.engine is None:
             return {"ok": False, "error": "atelier avant init"}
-        gs = self.engine.game_state
-        player = gs["current_player"]
-        # Possession = le MARQUEUR de l'outil est posé (`outils._possede`, lecture pure
-        # de `actions_faites`) — la même question que se pose `acquerir_outil` pour
-        # refuser un second achat. Avant le sprint ACCÈS AUX GESTES ② elle n'était
-        # calculée que pour le sécateur (dérivée de `couper` ouvert) et valait False en
-        # dur pour tous les autres : la vitrine reproposait un outil déjà acheté.
-        outils = [
-            {"cle": cle,
-             "cout_vigueur": OUTILS[cle]["cout_vigueur"],
-             "possede": _possede(gs, player, OUTILS[cle]["marqueur"])}
-            for cle in offre_outils(gs, player)
-        ]
-        materiaux = [
-            {"cle": cle,
-             "nature": MATERIAUX[cle]["nature"],
-             "dose": round(MATERIAUX[cle]["dose"], 4),
-             "cout_vigueur": MATERIAUX[cle]["cout_vigueur"]}
-            for cle in offre_materiaux(gs, player)
-        ]
-        return {"ok": True, "outils": outils, "materiaux": materiaux}
+        return {"ok": True, "outils": [], "materiaux": []}
 
     def cmd_aide(self, msg: dict) -> dict:
         """Aide (retour F5, « debug d'abord ») : `msg.espece` → remèdes des

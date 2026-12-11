@@ -817,6 +817,11 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
         if "appentis" in self.game_state:
             from sim.appentis import tick_sechage
             tick_sechage(self.game_state)
+        # OUTILS INCARNÉS ④ : ce qui a été commandé arrive en colis à la boîte aux
+        # lettres (même pas hebdo joueur, GARDÉ par la clé `boite` → no-op golden).
+        if "boite" in self.game_state:
+            from sim.catalogue import livrer_colis
+            livrer_colis(self.game_state)
 
         self.game_state["week"] += 1
         for line in log: self._log(line)

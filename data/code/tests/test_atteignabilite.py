@@ -83,7 +83,10 @@ SOURCE_STOCK = {"feuilles": "glaner", "paille": None}
 
 
 def _marqueurs_outils() -> frozenset:
-    return frozenset(spec["marqueur"] for spec in OUTILS.values() if spec.get("offre"))
+    # OUTILS INCARNÉS ④ : un outil s'obtient COMMANDÉ (`offre` = au catalogue), TROUVÉ
+    # au jardin (marqueur au ramassage) ou CONSTRUIT à l'Atelier (`construire`).
+    return frozenset(spec["marqueur"] for spec in OUTILS.values()
+                     if spec.get("offre") or spec["provenance"] in ("jardin", "atelier"))
 
 
 def _franchissable(cond, ouverts, techniques) -> bool:
@@ -146,10 +149,11 @@ def _techniques_gatantes() -> set[str]:
 
 def test_hypotheses():
     print("\n[0] hypothèses du test encore justes")
-    # Tout marqueur d'outil cité par les tables est VENDU à l'Atelier.
+    # Tout marqueur d'outil cité par les tables est OBTENABLE (commandé, trouvé, construit).
     cites = {a for a in D._cites("action") if a.startswith("posseder_")}
     non_vendus = sorted(cites - _marqueurs_outils())
-    check("tout marqueur `posseder_*` cité est vendu à l'Atelier", not non_vendus,
+    check("tout marqueur `posseder_*` cité est obtenable (catalogue, jardin, Atelier)",
+          not non_vendus,
           f"{non_vendus}")
     # Tout événement cité par les tables a un POSEUR dans le code.
     sans_poseur = sorted(D._cites("evenement") - _evenements_poses())

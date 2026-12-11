@@ -46,7 +46,7 @@ OUTILS: dict[str, dict] = {
     "secateur": {
         "marqueur": "posseder_secateur",
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
-        "offre": True,
+        "offre": False,         # ④ : trouvé au jardin, plus vendu
         "gestes": ("couper", "tailler", "bouturer"), "en_main": True,
         "pieces": ("lame", "metal"), "provenance": "jardin",
     },
@@ -105,7 +105,7 @@ OUTILS: dict[str, dict] = {
     "tuteurs": {
         "marqueur": "posseder_tuteurs",    # porte de `palissage`
         "cout_vigueur": 30.0,   # placeholder, calibrage F5
-        "offre": True,
+        "offre": False,         # ④ : construits à l'Atelier (③), plus vendus
         "gestes": ("poser_tuteur",), "en_main": False,
         "pieces": (), "provenance": "atelier",
     },
@@ -148,20 +148,19 @@ OUTILS: dict[str, dict] = {
     # False) : ils sont TROUVÉS au jardin, comme le sécateur (posés à l'ouverture
     # par `sim/outils_objets.py`). Leurs marqueurs ne sont lus par aucune table :
     # ils ne servent qu'à dire « possédé » de la même façon que les autres.
-    # La grelinette sera COMMANDÉE au catalogue (④) ; d'ici là l'Atelier la vend,
-    # sinon son geste resterait inaccessible entre ① et ④. Le composteur est
-    # l'objet qui sert `poser_bac` (geste inchangé : il reste ouvert par la maîtrise
-    # du compostage) ; il n'est pas tenu en main et ne se vend qu'au ④.
+    # La grelinette et le composteur se COMMANDENT au catalogue (④). Le composteur
+    # est l'objet qui sert `poser_bac` (geste inchangé : il reste ouvert par la
+    # maîtrise du compostage) ; il n'est pas tenu en main.
     "arrosoir": {
         "marqueur": "posseder_arrosoir",
-        "cout_vigueur": 0.0,    # trouvé, jamais vendu
+        "cout_vigueur": 25.0,   # trouvé ; prix du RACHAT s'il est percé (④), placeholder F5
         "offre": False,
         "gestes": ("arroser",), "en_main": True,
         "pieces": ("metal",), "provenance": "jardin",
     },
     "beche": {
         "marqueur": "posseder_beche",
-        "cout_vigueur": 0.0,    # trouvée, jamais vendue
+        "cout_vigueur": 40.0,   # trouvée ; prix du RACHAT (④), placeholder F5
         "offre": False,
         "gestes": ("becher", "creuser", "drainer", "endiguer", "deriver"),
         "en_main": True,
@@ -177,7 +176,7 @@ OUTILS: dict[str, dict] = {
     "composteur": {
         "marqueur": "posseder_composteur",
         "cout_vigueur": 40.0,   # placeholder, calibrage F5 (commande au ④)
-        "offre": False,
+        "offre": True,
         "gestes": ("poser_bac",), "en_main": False,
         "pieces": (), "provenance": "catalogue",
     },
@@ -191,6 +190,9 @@ OUTILS: dict[str, dict] = {
 #   - `pieces`     : `lame` / `manche` / `metal`, usées par `sim/outils_usure.py` (②).
 #                    Toute lame porte aussi `metal` : elle rouille dehors (doc §3) ;
 #   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③).
+# OUTILS INCARNÉS ④ : `offre` veut désormais dire « au CATALOGUE » (commande livrée
+# par colis, `sim/catalogue.py`) ; `cout_vigueur` = prix de la commande. L'Atelier ne
+# vend plus rien.
 # Gestes restés aux MAINS (pas d'outil plausible ou décision D2) : planter, recolter,
 # manger, ecraser, deraciner, pincer, arracher, glaner, favoriser_auxiliaire, et les
 # gestes de pose/compost/ruche/paillage dont l'outil n'est pas modélisé ici.
@@ -228,7 +230,11 @@ def offre_outils(game_state: dict, player: str) -> list[str]:
 
 
 def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
-    """Acquiert un outil à l'Atelier : gate offre → (idempotence) → dépense Vigueur
+    """OBSOLÈTE depuis OUTILS INCARNÉS ④ : l'Atelier ne vend plus, le pont commande au
+    catalogue (`sim/catalogue.py`, livraison par colis). Gardée comme ACHAT À LIVRAISON
+    IMMÉDIATE pour les tests et bancs qui ne passent pas par la boîte aux lettres.
+
+    Acquiert un outil à l'Atelier : gate offre → (idempotence) → dépense Vigueur
     → pose le marqueur → rouvre la chaîne de déblocage (spec §B). Renvoie `True` ssi
     l'acquisition a eu lieu, `False` SANS aucun effet sinon. Jumeau
     d'`acheter_au_magazine` : event-driven HORS TICK (appelé par le pont/UI, jamais
@@ -302,7 +308,10 @@ def offre_materiaux(game_state: dict, player: str) -> list[str]:
 
 
 def acquerir_materiau(game_state: dict, player: str, materiau: str) -> bool:
-    """Acquiert un matériau (mulch) à l'Atelier : gate offre → dépense Vigueur →
+    """OBSOLÈTE depuis OUTILS INCARNÉS ④ (même raison qu'`acquerir_outil`) : la botte se
+    commande au catalogue. Gardée pour les tests (livraison immédiate).
+
+    Acquiert un matériau (mulch) à l'Atelier : gate offre → dépense Vigueur →
     crédite le STOCK de mulch de sa nature (moyens d'agir ③, canal 3). Renvoie `True`
     ssi l'acquisition a eu lieu, `False` SANS aucun effet sinon. Jumeau
     d'`acquerir_outil` (event-driven HORS TICK), à ceci près qu'il n'est PAS

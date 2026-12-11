@@ -19,7 +19,6 @@ from plants import PLANT_CATALOGUE  # validation d'espèce plantable (planter)
 from sim import actions as A      # les 10 gestes joueur (façades, sprint Vigueur/D31.3)
 from sim import vigueur as V      # état Vigueur joueur (ensure/spend/gain, D11)
 from sim.magazine import acheter_au_magazine  # achat magazine (voix ①, verbe Q3)
-from sim.outils import acquerir_outil, acquerir_materiau  # Atelier : outil (D82, ②) + matériau mulch (③, canal 3)
 
 from .conteneurs_route import route_conteneur, VERBES as CONTENEUR_VERBES
 from .multiplication_route import (
@@ -140,45 +139,15 @@ class ActionsMixin:
             b["achete"] = achete
             return b
 
-        # Acquisition d'un OUTIL à l'Atelier (D82, tronçon ②) : chemin Vigueur
-        # UNIQUE, aucune tuile/plot — l'outil vient de `params.outil`.
-        # `acquerir_outil` gate l'offre + (idempotence) + débite la Vigueur + pose
-        # le marqueur `posseder_secateur` + rouvre la chaîne taille (`couper`→
-        # `tailler`) via `evaluer_deblocages` (bool, jamais d'exception : refus si
-        # hors offre, outil déjà possédé, ou fonds insuffisants). Le `bilan`
-        # rafraîchit vigueur/vigueur_max ; `cmd_action` réévaluera de toute façon
-        # les déblocages en aval (verb `posseder_secateur` non déclencheur — le
-        # marquage/rouverture se fait ici, dans la façade). Miroir d'`acheter_magazine`.
-        if verb == "acheter_outil":
-            outil = params.get("outil")
-            if not isinstance(outil, str):
-                return bilan(False, 0.0, 0.0, f"outil non fourni : {outil!r}")
-            achete = acquerir_outil(gs, player, outil)
-            b = bilan(achete, 0.0, 0.0,
-                      f"{outil} acquis à l'atelier"
-                      if achete
-                      else f"acquisition refusée : {outil} "
-                           "(hors offre, déjà possédé ou Vigueur insuffisante)")
-            b["achete"] = achete
-            return b
-
-        # Acquisition d'un MATÉRIAU (mulch) à l'Atelier (moyens d'agir ③, canal 3) :
-        # chemin Vigueur UNIQUE, aucune tuile/plot — le matériau vient de
-        # `params.materiau`. `acquerir_materiau` gate l'offre + débite la Vigueur +
-        # crédite le STOCK de mulch de sa nature (bool, jamais d'exception : refus si
-        # hors offre ou fonds insuffisants). Import EXTERNE parallèle au magazine de
-        # graines (miroir d'`acheter_outil`, mais consommable → PAS idempotent).
-        if verb == "acheter_materiau":
-            materiau = params.get("materiau")
-            if not isinstance(materiau, str):
-                return bilan(False, 0.0, 0.0, f"matériau non fourni : {materiau!r}")
-            achete = acquerir_materiau(gs, player, materiau)
-            b = bilan(achete, 0.0, 0.0,
-                      f"{materiau} acquis à l'atelier (mulch ajouté au stock)"
-                      if achete
-                      else f"acquisition refusée : {materiau} "
-                           "(hors offre ou Vigueur insuffisante)")
-            b["achete"] = achete
+        # L'Atelier ne VEND plus (OUTILS INCARNÉS ④, 0.6.33) : les anciens verbes
+        # d'achat `acheter_outil` / `acheter_materiau` sont refusés sans dépense, avec
+        # une clé métier stable ; on commande au catalogue (`commander_objet`, livré
+        # par colis). Les façades `sim.outils.acquerir_*` restent pour les tests.
+        if verb in ("acheter_outil", "acheter_materiau"):
+            b = bilan(False, 0.0, 0.0,
+                      "l'atelier ne vend plus : commande au catalogue")
+            b["achete"] = False
+            b["refus"] = "atelier_ne_vend_plus"
             return b
 
         # OUTILS INCARNÉS ① (0.6.30) : un geste à outil sans l'outil EN MAIN est

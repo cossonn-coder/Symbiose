@@ -21,13 +21,15 @@ from .vision_cmds import VisionCmdsMixin
 from .fenetre_meteo_pont import LettreActionMixin
 from .outils_pont import OutilsCmdMixin
 from .appentis_pont import AppentisCmdMixin
+from .catalogue_pont import CatalogueCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
 
 
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
-                VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin):
+                VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin,
+                CatalogueCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -68,9 +70,8 @@ def main() -> int:
                 # Lien d'une lettre sans désir (FENÊTRE MÉTÉO ③, 0.6.28) : l'action a
                 # lieu tout de suite (marqueur posé, lettre close) ; écriture joueur.
                 "lettre_action": server.cmd_lettre_action,
-                # Atelier (acquisition des moyens d'agir ②/③) : vitrine READ-ONLY
-                # des outils/matériaux à acquérir + possession des outils. L'achat
-                # passe par `action` (acheter_outil/acheter_materiau).
+                # Atelier : vitrine READ-ONLY, VIDE depuis outils incarnés ④ (0.6.33) —
+                # l'Atelier ne vend plus, on commande au catalogue (ci-dessous).
                 "atelier": server.cmd_atelier,
                 # Outils incarnés ① (0.6.30) : l'outil est un OBJET — le saisir (jardin
                 # ou atelier), le reposer au point du dernier clic, le ranger à l'abri.
@@ -81,6 +82,10 @@ def main() -> int:
                 "affuter": server.cmd_affuter,
                 # Outils incarnés ③ (0.6.32) : l'Atelier construit depuis l'appentis.
                 "construire": server.cmd_construire,
+                # Outils incarnés ④ (0.6.33) : commander au catalogue (= magazine étendu
+                # aux objets) ; le colis arrive S+1 à la boîte aux lettres, on le prend.
+                "commander_objet": server.cmd_commander_objet,
+                "prendre_colis": server.cmd_prendre_colis,
                 # Aide au jardinier (retour F5, debug d'abord) : remèdes des
                 # problèmes récents d'une espèce, gatables par la maîtrise.
                 "aide": server.cmd_aide,

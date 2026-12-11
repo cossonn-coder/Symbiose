@@ -27,6 +27,7 @@ sans lettre posée).
 from __future__ import annotations
 
 from sim import quetes
+from sim.boite_aux_lettres import marquer_lues   # drapeau de la boîte (outils incarnés ④)
 
 
 class CourrierMixin:
@@ -37,11 +38,15 @@ class CourrierMixin:
         avancement DIÉGÉTIQUE et leur coche. `msg.debug` (bool) → joint le chiffre
         exact (progression/condition, mode debug seulement, #5). Read-only côté
         protocole ; l'ouverture peut clore une quête d'état comblée (évaluation
-        légitime hors tick), jamais verser de récompense (le driver s'en charge)."""
+        légitime hors tick), jamais verser de récompense (le driver s'en charge).
+        Depuis 0.6.33, l'ouverture marque aussi les lettres LUES (drapeau de la boîte)."""
         if self.engine is None:
             return {"ok": False, "error": "courrier avant init"}
         gs = self.engine.game_state
         lettres = quetes.etat_courrier(gs, debug=bool(msg.get("debug")))
+        # ④ (0.6.33) : ouvrir le Courrier LIT les lettres → le drapeau de la boîte
+        # retombe (s'il n'y a pas de colis). Écriture bornée à l'état joueur.
+        marquer_lues(gs, gs["current_player"])
         return {"ok": True, "lettres": lettres}
 
     def avancer_quetes(self, game_state: dict, player: str) -> None:

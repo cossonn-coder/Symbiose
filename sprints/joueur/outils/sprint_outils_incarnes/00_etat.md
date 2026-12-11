@@ -81,8 +81,8 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 |---|---|---|
 | ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | **FAIT** 2026-12-11 (commit `185e7d49`) |
 | ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | **FAIT** 2026-12-11 (commit `c3a90b9b`) |
-| ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | **FAIT** 2026-12-11 (non commité) |
-| ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | à faire |
+| ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | **FAIT** 2026-12-11 (commit `37d173d7`) |
+| ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | **FAIT** 2026-12-11 (non commité) |
 | ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | à faire |
 | ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | à faire |
 | ⑦ | `07_vue_cloture.md` — vue Godot, palette, onglets, boîte + chemin, banc, §F5, clôture | à faire |
@@ -210,9 +210,51 @@ Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 
 - **Golden** `bce813af…` **intact**. Taille : `tools/simserver/actions.py` 340 LDC, `serialize.py` 343 =
   🟡 (+3/+2) ; nouveaux modules ≤ 96 LDC.
 
+### ④ Catalogue, colis, boîte aux lettres (2026-12-11)
+- **Modules NEUFS** : `sim/catalogue.py` (86 LDC : `offre_objets`, `commander`, hook `livrer_colis`,
+  `prendre_colis`, état `game_state["boite"][player] = {en_route, colis, lues}`) ;
+  `sim/boite_aux_lettres.py` (50 LDC : `geometrie`, `drapeau`, `marquer_lues`, `bloc_boite`) ; pont
+  `tools/simserver/catalogue_pont.py` (commandes `commander_objet {objet}`, `prendre_colis`).
+  Hook boucle juste après `tick_sechage`, gardé par la clé `boite`, import paresseux.
+- **Registre** : `offre` veut désormais dire « au CATALOGUE ». `secateur` et `tuteurs` → `offre` False
+  (trouvé / construit) ; `composteur` → True ; `arrosoir` 25 et `beche` 40 = prix du RACHAT (avant 0).
+  `acquerir_outil` / `acquerir_materiau` GARDÉES, marquées OBSOLÈTES (achat à livraison immédiate pour
+  tests/bancs : test_fenetre_meteo, courrier_enseigne, outils_objets, ravitaillement_mulch,
+  banc_fenetre_meteo).
+- **Règles tranchées** : (a) Vigueur payée en entier ou refus (patron `acheter_au_magazine` : `spend`
+  draine quand même ce qu'il y a, comme partout) ; (b) refus d'un objet déjà en route / en colis ;
+  (c) **rachat** : un outil possédé se recommande seulement si `metal < SEUIL_RACHAT` (0,25, placeholder)
+  — le neuf REMPLACE l'ancien à la prise (l'ancien est jeté), jusque-là l'ancien reste utilisable ;
+  (d) l'outil n'est À SOI (marqueur, déblocages, fiche girouette) qu'à la **prise** du colis ; à la
+  livraison il existe comme objet `lieu = boite` (abri, `saisir` refuse) ; (e) `prendre_colis` prend
+  TOUS les colis (ordre d'arrivée) ; outil à main → en main, `retour = atelier` ; celui qu'on tenait part
+  à l'Atelier (rangé, 0 Vigueur) ; objets de pose → Atelier ; **girouette** → aucun objet (cheminée),
+  marqueur seul ; matériau → `mulch_stock` ; (f) **monde sans outils incarnés** (bancs) : le catalogue
+  offre AUSSI les outils `jardin`/`atelier` (comportement d'avant, sinon sécateur/tuteurs y seraient
+  inobtenables).
+- **Drapeau / « non lu »** : constat au code, AUCUN état « lu » n'existait (`etat_courrier` = actives/
+  accomplies). Ajouté : `boite.lues` ; `cmd_courrier` marque toutes les lettres posées comme lues.
+  Drapeau = colis OU lettre de `gs["quetes"]` absente de `lues`.
+- **Géométrie** : côté de la maison = hash du seed (canal 7927) ; chemin = 2 points, milieu de la
+  façade → bord du monde (20 m) ; boîte à 50 cm du bord, décalée de 100 cm du chemin (placeholders F5).
+  Non simulé (rien écrit). **Écart doc** : §5 dit « chemin qui traverse la ceinture » ; le kickoff dit
+  « de la façade au bord du monde » — suivi le kickoff, la vue (⑦) peut prolonger le tracé dans la
+  ceinture.
+- **Pont 0.6.33** : `acheter_outil`/`acheter_materiau` → refus sans dépense `refus =
+  "atelier_ne_vend_plus"` ; `atelier` → listes vides (la vue C# AtelierPanel affichera « aucun outil »
+  jusqu'au ⑦) ; `magazine` + `objets [{objet, type, cout_vigueur, rachat}]` ; `player.boite {drapeau,
+  colis}` ; `world.boite_aux_lettres {x_cm, y_cm, cote, chemin}` (init). Snapshot HEAD vs après, full
+  seed 42, 12 semaines delta + snapshot complet, hors clés neuves : **identique** (script scratch).
+- **Tests** : `tests/test_catalogue_objets.py` 45/45. Ajustés : test_acquisition_outils (serpe au lieu
+  du sécateur, tuteurs construits, vitrine vide) 31/31 ; test_atteignabilite (marqueurs obtenables =
+  catalogue ∪ jardin ∪ atelier) 36/36 ; tests/bancs/test_acces_gestes (commande groupée + 1 semaine +
+  prise ; Augustin peut venir pendant l'attente du colis [seed 42]) **63/63 — l'échec préexistant
+  girouette est résolu** (l'offre du catalogue filtre `requiert`) ; versions 0.6.33 (tests/simserver).
+- **Golden** `bce813af…` **intact**. Taille : `serialize.py` 346 LDC 🟡 (+3), `actions.py` 321 (−19).
+
 ## REPRISE
-① `185e7d49`, ② `c3a90b9b` commités ; ③ fait (non commité au moment de l'écriture). Prochain : ④
-`04_catalogue_boite.md` — c'est lui qui RETIRE les ventes de l'Atelier (`OUTILS[*].offre`, y compris
-`tuteurs` désormais constructible : `sim/atelier_construire.py`) au profit du catalogue. Le frêne (⑤) a
-déjà ses qualités dans `sim/bois_qualites.py` et un nom de repli dans `tools/simserver/appentis_pont._NOMS`
-(à retirer quand l'espèce entre au catalogue).
+①②③ commités (`185e7d49`, `c3a90b9b`, `37d173d7`) ; ④ fait (non commité au moment de l'écriture).
+Prochain : ⑤ `05_frene.md` (frêne au catalogue + 5 voix ; retirer `_NOMS["frene"]` de
+`tools/simserver/appentis_pont.py` ; golden re-figé possible, annoncé). À garder pour ⑦ : la vue doit
+remplacer `acheter_outil` (AtelierPanel, BancAccesGestes C#) par `commander_objet`/`prendre_colis` et
+lire `magazine.objets`, `player.boite`, `world.boite_aux_lettres`.

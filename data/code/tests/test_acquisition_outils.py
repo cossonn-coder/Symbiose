@@ -18,6 +18,12 @@ Propriétés exigées (« Tests ciblés » du kickoff) :
   E. IDEMPOTENCE — ré-acquérir un outil possédé ne re-débite pas.
   F. HORS OFFRE — outil inconnu → refus sans effet.
 
+OUTILS INCARNÉS ④ (D149) : l'Atelier ne vend plus. `offre` = « au catalogue » ; le
+sécateur est TROUVÉ au jardin (marqueur posé au ramassage) et les tuteurs CONSTRUITS
+à l'Atelier (marqueur posé par `construire`) — ils sortent de l'offre. `acquerir_outil`
+reste comme achat à livraison immédiate (obsolète) : C/D/E passent à la serpe, la
+chaîne `couper`→`tailler` part du marqueur de ramassage, la vitrine H est vide.
+
 Event-driven HORS TICK → déterminisme total, aucun RNG. La Vigueur est posée
 directement (raccourci de test, comme test_magazine).
 
@@ -37,7 +43,7 @@ def check(name, cond, detail=""):
 
 
 P = "joueur_test"
-COUT = outils.OUTILS["secateur"]["cout_vigueur"]
+COUT = outils.OUTILS["serpe"]["cout_vigueur"]   # ④ : la serpe remplace le sécateur
 
 
 def _gs(vig: float):
@@ -75,7 +81,8 @@ def test_offre():
     # Le registre GRANDIT avec les sprints (PÉRIPHÉRIE ④ y a ajouté serpe/hache/pioche)
     # → on n'assertion plus une liste figée, mais l'invariant : le sécateur y est, et
     # l'offre est exactement l'ensemble des outils marqués `offre` (ordre du registre).
-    check("le sécateur est présenté à l'Atelier", "secateur" in offre, f"{offre}")
+    check("le sécateur n'est plus offert (trouvé au jardin, ④)",
+          "secateur" not in offre and "serpe" in offre, f"{offre}")
     # FENÊTRE MÉTÉO ③ : un outil à porte `requiert` (la girouette) n'est présenté
     # qu'une fois sa condition remplie — absent ici, joueur vierge.
     check("offre = les outils marqués `offre` sans porte `requiert`, ordre du registre",
@@ -88,14 +95,18 @@ def test_offre():
 # ---------------------------------------------------------------------------
 
 def test_acquisition_valide():
-    print("\n[②C] acquisition valide — sécateur → couper, puis couper → tailler")
+    print("\n[②C] acquisition valide — serpe → receper ; sécateur trouvé → couper → tailler")
     gs = _gs(100.0)
-    ok = outils.acquerir_outil(gs, P, "secateur")
+    ok = outils.acquerir_outil(gs, P, "serpe")
     check("acquisition réussie (Vigueur suffisante)", ok)
     check("Vigueur débitée du cout_vigueur",
           vigueur.ensure_player(gs, P)["courante"] == 100.0 - COUT,
           f"courante={vigueur.ensure_player(gs, P)['courante']} (coût {COUT})")
-    check("couper DÉVERROUILLÉ par l'acquisition", deblocage.est_debloque(gs, P, "couper"))
+    check("receper DÉVERROUILLÉ par l'acquisition", deblocage.est_debloque(gs, P, "receper"))
+    # ④ : le sécateur se TROUVE ; son ramassage pose le marqueur (`outils_objets.saisir`).
+    deblocage.marquer_action(gs, P, "posseder_secateur")
+    deblocage.evaluer_deblocages(gs, P)
+    check("couper DÉVERROUILLÉ par le sécateur ramassé", deblocage.est_debloque(gs, P, "couper"))
     check("tailler ENCORE fermé (attend une coupe PRATIQUÉE)",
           not deblocage.est_debloque(gs, P, "tailler"))
     # Voie action de la chaîne : PRATIQUER `couper` ouvre `tailler`
@@ -114,10 +125,10 @@ def test_acquisition_valide():
 def test_fonds_insuffisants():
     print("\n[②D] Vigueur insuffisante — refus, chaîne toujours morte")
     gs = _gs(COUT - 1.0)   # juste en-dessous du coût
-    ok = outils.acquerir_outil(gs, P, "secateur")
+    ok = outils.acquerir_outil(gs, P, "serpe")
     check("acquisition REFUSÉE (fonds insuffisants)", not ok)
-    check("couper toujours verrouillé",
-          not deblocage.est_debloque(gs, P, "couper"))
+    check("receper toujours verrouillé",
+          not deblocage.est_debloque(gs, P, "receper"))
 
 
 # ---------------------------------------------------------------------------
@@ -127,9 +138,9 @@ def test_fonds_insuffisants():
 def test_idempotence():
     print("\n[②E] idempotence — pas de seconde dépense")
     gs = _gs(100.0)
-    outils.acquerir_outil(gs, P, "secateur")
+    outils.acquerir_outil(gs, P, "serpe")
     apres_1 = vigueur.ensure_player(gs, P)["courante"]
-    ok2 = outils.acquerir_outil(gs, P, "secateur")
+    ok2 = outils.acquerir_outil(gs, P, "serpe")
     apres_2 = vigueur.ensure_player(gs, P)["courante"]
     check("2e acquisition refusée (déjà possédé)", not ok2)
     check("aucune seconde dépense", apres_2 == apres_1,
@@ -158,14 +169,18 @@ def test_hors_offre():
 def test_outils_des_portes():
     print("\n[②G] outils des portes — l'achat découvre la technique et ouvre ses gestes")
     from sim import maitrise as M
-    for outil in ("broyeur", "pots", "tuteurs", "greffoir", "voile"):
+    for outil in ("broyeur", "pots", "greffoir", "voile"):
         check(f"{outil} est offert, payable sur la Vigueur de base",
               outil in outils.offre_outils({}, P)
               and outils.OUTILS[outil]["cout_vigueur"] <= vigueur.MAX_BASE)
     # Chaîne complète du palissage — la fermeture de D133 (`poser_perchoir` ne
     # s'ouvrait jamais) : tuteurs → poser_tuteur → (pose) → palisser + poser_perchoir.
+    check("les tuteurs ne sont plus offerts (construits à l'Atelier, ④)",
+          "tuteurs" not in outils.offre_outils({}, P))
     gs = _gs(100.0)
-    check("achat des tuteurs réussi", outils.acquerir_outil(gs, P, "tuteurs"))
+    # ④ : `construire tuteurs` pose ce marqueur puis réévalue (sim/atelier_construire).
+    deblocage.marquer_action(gs, P, "posseder_tuteurs")
+    deblocage.evaluer_deblocages(gs, P)
     check("la technique palissage est découverte", M.palier(gs, P, "palissage") == 1)
     check("poser_tuteur, poser_treillis, poser_pergola ouverts",
           all(deblocage.est_debloque(gs, P, v)
@@ -198,7 +213,7 @@ def test_outils_des_portes():
 
 
 def test_possession_vitrine():
-    print("\n[②H] vitrine de l'Atelier — `possede` vrai pour tout outil acquis")
+    print("\n[②H] vitrine de l'Atelier — vide depuis outils incarnés ④")
     from tools.simserver.voix import VoixMixin
 
     class _Moteur:
@@ -209,13 +224,8 @@ def test_possession_vitrine():
     gs = _gs(100.0)
     gs["current_player"] = P
     srv.engine.game_state = gs
-    avant = {o["cle"]: o["possede"] for o in srv.cmd_atelier({})["outils"]}
-    check("rien n'est possédé au départ", not any(avant.values()), f"{avant}")
-    outils.acquerir_outil(gs, P, "tuteurs")
-    outils.acquerir_outil(gs, P, "secateur")
-    apres = {o["cle"]: o["possede"] for o in srv.cmd_atelier({})["outils"]}
-    check("tuteurs et sécateur possédés, les autres non",
-          {k for k, v in apres.items() if v} == {"tuteurs", "secateur"}, f"{apres}")
+    check("l'Atelier ne vend plus rien (on commande au catalogue)",
+          srv.cmd_atelier({}) == {"ok": True, "outils": [], "materiaux": []})
 
 
 if __name__ == "__main__":

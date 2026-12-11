@@ -1003,7 +1003,17 @@ from __future__ import annotations
 #       Commande NEUVE `construire {recette ∈ manche|panier|tuteurs, lot?, outil?}` → même
 #       réponse que `saisir_outil`. Lettre `lettre_vannerie_gaston` (osier à l'appentis),
 #       technique `vannerie`. Golden neutre.
-ENGINE_VERSION = "0.6.32"
+# 0.6.33 (OUTILS INCARNÉS ④, D149) : CATALOGUE, COLIS, BOÎTE AUX LETTRES. L'Atelier ne
+#       vend plus : `action` `acheter_outil`/`acheter_materiau` → refus sans dépense,
+#       `result.refus = "atelier_ne_vend_plus"` ; `atelier` → `{outils: [], materiaux: []}`.
+#       `magazine` (sans `espece`) gagne `objets: [{objet, type ∈ outil|materiau,
+#       cout_vigueur, rachat}]`. Commandes NEUVES `commander_objet {objet}` et
+#       `prendre_colis` (réponse de `saisir_outil`, + `result.pris`). `player.boite` =
+#       {drapeau, colis: [{objet, type}]} (None hors mondes de jeu) ; `world` (init) gagne
+#       `boite_aux_lettres` = {x_cm, y_cm, cote, chemin: [[x, y], [x, y]]} MONDE (chemin
+#       en terre NON simulé ; None hors jeu). `player.outils[*].lieu` peut valoir `boite`.
+#       `courrier` marque les lettres lues (drapeau). Golden neutre.
+ENGINE_VERSION = "0.6.33"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

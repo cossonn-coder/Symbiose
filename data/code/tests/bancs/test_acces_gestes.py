@@ -15,7 +15,9 @@ preuve serait creuse : `bouturer` envoyé à la main s'ouvrirait tout seul.
 Les quatre familles de portes sont franchies :
   A. départ : gestes de base seulement, aucun état de maîtrise ;
   B. geste de base voisin : glaner ×3, stock de feuilles, creuser, pincer + semer ;
-  C. Atelier : les neuf outils ;
+  C. catalogue : tous les outils commandés, colis pris à la boîte la semaine suivante
+     (outils incarnés ④ : l'Atelier ne vend plus ; banc sans outils-objets → le
+     sécateur et les tuteurs s'y commandent aussi, comportement d'avant) ;
   D. chaînes internes : poser ouvre l'usage (bac, pile, pot, tuteur), couper, recéper ;
   E. courrier : Gaston comblé à l'ouverture, Augustin (+ greffoir), Bertrand ;
   F. observation : grimpante sans appui (le jasmin, une fois survolé), merle ;
@@ -70,10 +72,12 @@ class Partie:
         return self._geste(verbe, {"tile": B.NOM, "x_cm": (rc[1] + 0.5) * PLOT_CM,
                                    "y_cm": (rc[0] + 0.5) * PLOT_CM}, **params)
 
-    def acheter(self, outil):
-        r = self.srv.cmd_action({"cmd": "action", "verb": "acheter_outil",
-                                 "params": {"outil": outil}})
+    def commander(self, objet):                     # outils incarnés ④ : le catalogue
+        r = self.srv.cmd_commander_objet({"cmd": "commander_objet", "objet": objet})
         return r["result"]["applied"]
+
+    def prendre_colis(self) -> list:
+        return self.srv.cmd_prendre_colis({"cmd": "prendre_colis"})["result"]["pris"]
 
     def semaine(self):
         assert self.srv.cmd_step_week({"cmd": "step_week"})["ok"]
@@ -127,7 +131,7 @@ def main():
     _ouvre(p, "pincer et semer → bouturer", avant, ("bouturer",),)
     print(f"      (taille et semis au palier 2 après {pinces} pincements et {semis} semis)")
 
-    print("\n[C] porte « Atelier »")
+    print("\n[C] porte « catalogue » (commande, colis la semaine suivante)")
     attendu = {
         "secateur": ("couper",), "broyeur": ("broyer",),
         "pots": ("poser_pot", "poser_bac_culture"),
@@ -136,16 +140,25 @@ def main():
         "hache": ("abattre",), "serpe": ("receper",), "pioche": ("entailler",),
         "greffoir": (),                      # il lui faut encore la lettre
         "grelinette": (),                    # outils incarnés ① : son geste est déjà su
+        "composteur": (), "arrosoir": (), "beche": (),   # gestes déjà sus / ouverts
     }
-    check("l'oracle couvre tous les outils en vente",
-          set(attendu) == {o for o, spec in OUTILS.items() if spec.get("offre")},
-          sorted(set(OUTILS) ^ set(attendu)))
+    offerts = {a["objet"] for a in p.srv.cmd_magazine({"cmd": "magazine"})["objets"]
+               if a["type"] == "outil"}
+    check("l'oracle couvre tous les outils du catalogue", set(attendu) == offerts,
+          sorted(set(attendu) ^ offerts))
+    avant = p.ouverts()
+    check("tout est commandé", all(p.commander(o) for o in attendu))
+    check("rien n'est à soi avant le colis", p.ouverts() == avant)
+    p.semaine()
+    check("les colis sont pris à la boîte", sorted(p.prendre_colis()) == sorted(attendu))
+    neufs = p.ouverts() - avant
     for outil, gestes in attendu.items():
-        avant = p.ouverts()
-        ok = p.acheter(outil)
-        check(f"{outil} acheté → {', '.join(gestes) or 'rien encore'}",
-              ok and set(gestes) <= p.ouverts() - avant, sorted(p.ouverts() - avant))
-    check("greffoir seul : greffer reste fermé", "greffer" not in p.ouverts())
+        check(f"{outil} reçu → {', '.join(gestes) or 'rien encore'}",
+              set(gestes) <= neufs, sorted(neufs))
+    # La semaine d'attente du colis peut amener Augustin (pommier ≥ 1,5 m) [seed 42] :
+    # greffer n'est alors ouvert QUE parce que la lettre est venue.
+    check("greffoir seul : greffer fermé tant que la lettre n'est pas venue",
+          "greffer" not in p.ouverts() or "lettre_greffe" in p.marqueurs())
 
     print("\n[D] chaînes internes : poser ouvre l'usage")
     avant = p.ouverts()
@@ -175,7 +188,7 @@ def main():
     avant = p.ouverts()
     n = p.attendre("lettre_greffe")
     check("Augustin vient (pommier bien en tige)", n >= 0, f"{n} semaine(s)")
-    _ouvre(p, "lettre + greffoir → greffer", avant, ("greffer",))
+    check("lettre + greffoir → greffer", "greffer" in p.ouverts())
     avant = p.ouverts()
     n = p.attendre("lettre_essaim")
     check("Bertrand apporte l'essaim (phacélies en fleur)", n >= 0,
