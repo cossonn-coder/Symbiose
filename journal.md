@@ -269,6 +269,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-10 — sprint **BEAU TEMPS & ANÉMOMÈTRE SUR LE TOIT** CLOS côté code (①→②) : gros soleil plein + ciel nu par beau temps, nuages ramenés par la convergence ; anémomètre au faîtage ; golden `bce813af…` intact ; F5 4 points](journal/224_2026-12-10_sprint-beau-temps-toit-CLOS.md)
 - [2026-12-11 — F5 **BEAU TEMPS & ANÉMOMÈTRE** validé, sprint archivé ; D150 fermée → D151 (deux noms pour « ciel dégagé », pas de texte sous l'encart météo)](journal/225_2026-12-11_f5-beau-temps-toit-valide.md)
 - [2026-12-11 — sprint **ENCART MUET** (D151) CLOS côté code (①→②) : encart muet aux paliers 1-2, lecture au palier 3 tirée de l'état peint (5 noms aux seuils du dessin), gate moteur `ciel.lisible`, pont 0.6.29 ; golden `bce813af…` intact ; F5 7 points](journal/226_2026-12-11_sprint-encart-muet-CLOS.md)
+- [2026-12-11 — sprint **OUTILS INCARNÉS & USURE** (D149) CLOS côté code (①→⑦) : outils = objets posés/saisis/rangés, gestes de base à mains nues, usure par pièce (lame/manche/rouille → Vigueur), appentis à fagots tracés, Atelier qui construit, catalogue + colis à la boîte aux lettres, frêne + 5 voix ; pont 0.6.33 ; golden `bce813af…` intact ; F5 15 points](journal/227_2026-12-11_sprint-outils-incarnes-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
