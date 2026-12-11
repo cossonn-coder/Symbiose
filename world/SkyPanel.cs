@@ -7,11 +7,15 @@
 // S'ASSOMBRIT VISIBLEMENT (vire au plomb) à l'approche du COMPOSÉ catastrophe (la
 // `convergence` de ②) → le préavis dramatique rendu perceptible AVANT la frappe.
 //
-// Masque de maîtrise (§4.2) : l'encart montre TOUJOURS le ciel (signal parfait) ;
-// ce qui dépend du palier météo, c'est s'il le NOMME. Le nommage est déjà gaté CÔTÉ
-// MOTEUR (`ciel.nom_compose` n'est joint qu'au palier ≥ seuil) : Godot reste bête, il
-// affiche le nom s'il est là, rien sinon. Le libellé PERCEPTIF (« le ciel se plombe »)
-// est, lui, toujours montré dès qu'un composé approche.
+// Masque de maîtrise (§4.2, ENCART MUET D151) : l'encart montre TOUJOURS le ciel (signal
+// parfait, plomb et liseré rouge compris) ; ce qui dépend du palier météo, ce sont les MOTS.
+//  - paliers 1-2 : MUET, aucun texte sous l'encart (le joueur lit l'image, rien d'autre) ;
+//  - palier ≥ 3 (`ciel.lisible`, pont 0.6.29) : ligne de lecture — le libellé du composé s'il
+//    approche, sinon le nom de ce que la vignette vient de PEINDRE (SkyVignette.Lecture) ;
+//  - palier ≥ 4 (`ciel.nom_compose`) : nom du composé, ligne ambre.
+// Les deux gates sont décidés CÔTÉ MOTEUR : Godot reste bête, il écrit ce que le pont autorise.
+// La ligne de lecture suit l'image PEINTE (crans lissés), pas la valeur brute du snapshot :
+// le texte change en même temps que le dessin, jamais avant (événement `Repeinte`).
 //
 // 📖 Pédagogie Godot — comme WeatherLayer : un CanvasLayer (coordonnées ÉCRAN, ignore
 // la caméra) tient un Node2D peintre (le CanvasLayer ne sait pas _Draw) + un Label
@@ -34,16 +38,19 @@ namespace Symbiose
 	public partial class SkyPanel : CanvasLayer
 	{
 		private SkyVignette _vignette;
-		private Label _readLabel;    // perceptif (toujours) — ce que le ciel donne à voir
+		private Label _readLabel;    // lecture (palier ≥ 3) — ce que le ciel donne à voir
 		private Label _nameLabel;    // interprétation NOMMÉE (gatée maîtrise) — ou vide
 		private bool _debloquee;     // le joueur a la fenêtre (snapshot ou lien de lettre)
 		private bool _forcee;        // défilé F12 / banc : affiché quoi qu'il en soit
+		private bool _lisible;       // `ciel.lisible` : le joueur lit le ciel en mots
+		private string _libelleCompose = "";   // libellé médian du composé (priorité), ou vide
 
 		public override void _Ready()
 		{
 			Layer = 2;   // au-dessus de l'ambiance météo (1) et du monde, avec le HUD
 			_vignette = new SkyVignette { Name = "Vignette" };
 			AddChild(_vignette);
+			_vignette.Repeinte += MajLecture;   // le texte suit l'image repeinte
 
 			// Deux libellés nets SOUS la vignette (le texte dans la grille pixel-art est
 			// illisible → on le pose en clair, comme les étiquettes hors SubViewport).
@@ -133,32 +140,29 @@ namespace Symbiose
 				? ciel["evenement_courant"].AsString() : "";
 			var compose = ciel.ContainsKey("signe_compose")
 				? ciel["signe_compose"].AsGodotArray() : new Godot.Collections.Array();
+			_lisible = ciel.ContainsKey("lisible") && ciel["lisible"].AsBool();   // absente → muet
 			string nom = ciel.ContainsKey("nom_compose")
 						 && ciel["nom_compose"].VariantType != Variant.Type.Nil
 				? ciel["nom_compose"].AsString() : null;
 
 			_vignette.SetSky(nebul, conv, evenement, compose.Count > 0);
 
-			// Ligne PERCEPTIVE (toujours) : le libellé intensifié du composé s'il
-			// approche (le ciel « se plombe » pour tous, §5), sinon une lecture sobre
-			// du fond de ciel (pure observation, jamais un nommage d'événement).
-			_readLabel.Text = compose.Count > 0
-				? compose[compose.Count / 2].AsString()   // le libellé médian, franc
-				: SkyRead(nebul);
+			// Ligne de LECTURE (palier ≥ 3) : le libellé médian du composé s'il approche,
+			// sinon le nom de l'image peinte — relue aussi à chaque repeinte (MajLecture).
+			_libelleCompose = compose.Count > 0 ? compose[compose.Count / 2].AsString() : "";
+			MajLecture();
 
 			// Ligne NOMMÉE (gatée maîtrise, côté moteur) : le nom du composé si le pont
 			// l'a joint ; vide sinon → l'encart reste BRUT sous le palier (§4.2).
 			_nameLabel.Text = nom != null ? nom : "";
 		}
 
-		// Lecture SOBRE du ciel de fond ∝ nébulosité — observation, pas interprétation
-		// (aucun événement nommé ici : le nommage est gaté par la maîtrise).
-		private static string SkyRead(float nebul)
+		// Réécrit la ligne de lecture : vide sous le palier (muet), sinon le composé en
+		// priorité, puis ce que montre la dernière image peinte (aucun nommage d'événement).
+		private void MajLecture()
 		{
-			if (nebul < 0.20f) return "ciel dégagé";
-			if (nebul < 0.45f) return "ciel voilé";
-			if (nebul < 0.70f) return "ciel couvert";
-			return "ciel bas et lourd";
+			_readLabel.Text = !_lisible ? ""
+				: _libelleCompose != "" ? _libelleCompose : _vignette.Lecture;
 		}
 	}
 

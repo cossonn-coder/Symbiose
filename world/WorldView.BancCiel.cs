@@ -6,6 +6,10 @@
 // FENÊTRE MÉTÉO ⑤ : vignettes en pièces splat ; un 7ᵉ exemplaire REPLIÉ en onglet (bas-droit) ;
 // l'encart réel est forcé visible (sinon masqué tant que la fenêtre n'est pas débloquée).
 // BEAU TEMPS ① : 7ᵉ état « beau mais ça converge », 3ᵉ rangée à gauche (l'onglet reste à droite).
+// ENCART MUET ② : sous chaque nom d'état type, en ambre, la LECTURE que la vignette tire de
+// l'image qu'elle a peinte (SkyVignette.Lecture) — vérifie l'alignement texte ↔ dessin. Le banc
+// la force ; en jeu elle n'apparaît qu'au palier météo ≥ 3 (`ciel.lisible`). Les 7 états
+// couvrent les 5 noms (grand ciel bleu, beau quelques nuages, voilé, couvert, bas et lourd).
 //
 // 📖 Une SkyVignette peint au coin haut-droit du viewport : on la décale par sa
 // `Position` (Node2D) pour en poser plusieurs ; même code que l'encart du jeu.
@@ -40,6 +44,12 @@ namespace Symbiose
 				l.AddThemeColorOverride("font_outline_color", Colors.Black);
 				l.AddThemeConstantOverride("outline_size", 6);
 				calque.AddChild(l);
+				var lu = new Label { Position = l.Position + new Vector2(0f, 30f) };
+				lu.AddThemeColorOverride("font_color", new Color(1f, 0.86f, 0.55f));
+				lu.AddThemeColorOverride("font_outline_color", Colors.Black);
+				lu.AddThemeConstantOverride("outline_size", 6);
+				calque.AddChild(lu);
+				v.Repeinte += () => lu.Text = "→ " + v.Lecture;   // suit l'image, cran lissé compris
 			}
 			_skyPanel?.ForcerAffichage(true);
 			// Languette : l'état « couvert » replié contre le bord droit, sous les 6 vignettes.

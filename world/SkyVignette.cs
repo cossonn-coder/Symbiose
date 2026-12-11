@@ -64,6 +64,11 @@ namespace Symbiose
 		// nuages) et soleil PLEIN sans halo (nébulosité). Même valeur que la borne basse du
 		// soleil voilé : les deux astres se relaient sans trou ni chevauchement.
 		private const float BeauTempsSeuil = 0.18f;
+		// HALO du soleil voilé (ENCART MUET ②) : il culmine à `PicHalo` et s'éteint à `FinHalo`.
+		// Bornes PARTAGÉES par le dessin (`Peindre`) et les mots (`Lire`) : le texte ne peut
+		// pas dire « voilé » quand l'image montre un ciel couvert. `DemiHalo` = FinHalo − PicHalo,
+		// gardé en littéral : la soustraction en float tombe un ulp à côté et l'image changerait.
+		private const float PicHalo = 0.45f, FinHalo = 0.72f, DemiHalo = 0.27f;
 
 		private float _nebul, _conv;
 		private bool _compose;
@@ -73,6 +78,24 @@ namespace Symbiose
 		private ImageTexture _tex;
 		private (int, int) _cranPeint = (-1, -1);   // crans de la dernière image peinte
 		private bool _repliee;
+
+		/// <summary>Émis quand l'image vient d'être REPEINTE (un cran a changé) : le texte
+		/// qui la décrit se relit à ce moment-là, ni avant ni à chaque image.</summary>
+		public event System.Action Repeinte;
+
+		/// <summary>Ce que montre la DERNIÈRE image peinte, en mots (vide avant la 1ʳᵉ).</summary>
+		public string Lecture => _cranPeint.Item1 < 0 ? ""
+			: Lire(_cranPeint.Item1 / (float)Crans, _cranPeint.Item2 / (float)Crans);
+
+		// Nom du ciel PEINT pour des crans (neb, conv normalisée) — mêmes seuils que `Peindre`.
+		private static string Lire(float neb, float conv)
+		{
+			if (Mathf.Clamp(neb + conv * 0.5f, 0f, 1f) < BeauTempsSeuil) return "grand ciel bleu";
+			if (neb < BeauTempsSeuil) return "beau, quelques nuages";   // soleil plein, nuages revenus
+			if (neb < PicHalo) return "ciel voilé";
+			if (neb < FinHalo) return "ciel couvert";
+			return "ciel bas et lourd";
+		}
 
 		/// <summary>Languette : repliée = petit onglet contre le bord droit (état de session,
 		/// tenu par le SkyPanel).</summary>
@@ -128,6 +151,7 @@ namespace Symbiose
 				if (_tex == null) _tex = ImageTexture.CreateFromImage(_img);
 				else _tex.Update(_img);
 				_cranPeint = cran;
+				Repeinte?.Invoke();
 			}
 			DrawRect(rect.Grow(Px), Cadre);   // cadre d'un pixel d'art, pierre sombre
 			if (_repliee)   // l'onglet montre la tranche droite du ciel courant
@@ -190,9 +214,9 @@ namespace Symbiose
 
 			// Soleil voilé et son halo (signe météo classique, §4) : ciel à demi couvert. Posé
 			// APRÈS les nuages : c'est le signe à lire, aucun banc ne doit le cacher.
-			if (neb > BeauTempsSeuil && neb < 0.72f)
+			if (neb > BeauTempsSeuil && neb < FinHalo)
 			{
-				float halo = 1f - Mathf.Abs(neb - 0.45f) / 0.27f;   // pic à 0.45
+				float halo = 1f - Mathf.Abs(neb - PicHalo) / DemiHalo;   // pic à PicHalo
 				Poser(CielSplats.De("halo"), 0, 43, 11, RampesDa.Deriver(sky.Lerp(Astre, 0.05f + 0.15f * halo)));
 				Poser(CielSplats.De("astre"), 0, 43, 11, RampesDa.Deriver(sky.Lerp(Astre, 0.60f)));
 			}
