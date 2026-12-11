@@ -80,8 +80,8 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | **FAIT** 2026-12-11 (commit `185e7d49`) |
-| ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | **FAIT** 2026-12-11 (non commité) |
-| ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | à faire |
+| ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | **FAIT** 2026-12-11 (commit `c3a90b9b`) |
+| ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | **FAIT** 2026-12-11 (non commité) |
 | ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | à faire |
 | ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | à faire |
 | ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | à faire |
@@ -161,8 +161,58 @@ Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 
   test_sim_server 369/369, deblocage 25/25, atteignabilite 36/36, gestes_lisibles 36/36,
   automate (determinisme, visible, troncon2) verts ; test_acces_gestes 56/57 (échec préexistant).
 
+### ③ Appentis, bois tracé, Atelier qui construit (2026-12-11)
+- **Modules NEUFS** : `sim/bois_qualites.py` (data : densite/chocs/dehors/souplesse ×13 ligneux dont
+  `frene`, + `DEFAUT` moyen) ; `sim/appentis.py` (état `game_state["appentis"][player]` = fagots
+  {id, espece, diam_cm, longueur_cm, droit, sec, masse} + `bois_mele` {masse, solidite} + `paniers` ;
+  séchage `tick_sechage` 1/8 par sem., hook boucle juste après `tick_usure_outils`, gardé) ;
+  `sim/atelier_construire.py` (`construire(recette, lot, outil)`) ; pont `tools/simserver/appentis_pont.py`
+  (`bloc_appentis` EN MOTS + `cmd_construire`).
+- **Gestes qui coupent** (vérifié au code) : `tailler` (et `couper`, qui le réutilise) ; `abattre`,
+  `receper`, `eteter` (paysage, `_couper`). `arracher`/`ecraser` NON (main nue, hors doc §4.1).
+  Gardé : la masse va au fagot, rien n'est déposé (test jumeau : masse fagot = masse litière de l'autre
+  monde). **Ligneux** = classe dans `PERENNIAL_CATALOGUE` ; herbacée/lierre/jasmin : réglage sans effet.
+- **Règle `droit`** : taille = TOUS les segments retirés montent à < 30° de la verticale (dir z ≥ 0,866) ;
+  recépage = droit (rejets de taillis) ; abattre/étêter = tordu. `longueur_cm` = distance base de coupe →
+  pointe la plus éloignée. **Secteurs de lisière** : espèce = `secteur["essence"]` ; friche sans essence →
+  `espece None` = « bois de lisière mêlé ». Diamètre : abattre/étêter et recépage d'un peuplement mûr =
+  `BOIS_COUPE_DIAM_CM` (6) ; recépage d'un taillis en repousse = `0,8 + 0,6 × années` (1 an → 1,4 cm =
+  **osier** sur saule ; 3 ans → 2,6 cm = manche). Longueur = hauteur retirée bornée à 400 cm.
+- **Glaner** : dans les mondes à appentis (opt-in `full`/`propre`), prend AUSSI une BRASSÉE de bois mort
+  (`BRASSEE_BOIS` 1,0 ; ×2 avec un panier) via `retirer_litiere` → bois mêlé, solidité `1 − âge/104 sem`
+  (plancher 0,1). Sans appentis : comportement d'avant (bois au sol).
+- **Recettes / coûts** (placeholders F5) : manche 8 (fagot droit 2,5-4 cm, ≥ 80 cm, masse 1 ; outil RANGÉ
+  à l'atelier ; `obj["bois"]` = qualités du fagot, vert → chocs/dehors × (1 − 0,5·(1−sec))) ;
+  panier 10 (marqueur `lettre_vannerie` + osier 3) ; tuteurs 6 (fagot droit ≤ 2,5 cm, ≥ 100 cm, masse 2).
+  Matière/savoir/outil manquant → refus sans Vigueur ; Vigueur insuffisante → patron `affuter`.
+- **Tuteurs** : `poser_tuteur` ne consomme AUCUN stock (constat au code) ; les tuteurs = le marqueur
+  `posseder_tuteurs` (porte `palissage` inchangée). Construire les tuteurs pose ce marqueur (+ réévalue
+  les déblocages) ; refus s'ils sont déjà possédés. L'Atelier **vend encore** tuteurs & co : le retrait des
+  ventes est laissé au ④ (catalogue), sinon des tests d'atteignabilité casseraient entre ③ et ④.
+- **Vannerie** : lettre `lettre_vannerie_gaston` (déclencheur NEUF `("appentis", "osier")` dans
+  `quetes._declencheur_satisfait` ; désir `("nombre_vivant_min", "saule", 1)` ; récompense
+  `("technique", "vannerie", "lettre_vannerie")`). `vannerie` ajoutée à `TECHNIQUES` + fiche
+  `FICHES_TECHNIQUE` (3 niveaux). **Pas de porte** `PORTES_TECHNIQUE` (le test d'atteignabilité exige un
+  nom d'`OBJETS_TOUCHES`, et vannerie n'a pas de geste de palette) : la recette lit le marqueur, la
+  technique est DÉCOUVERTE au premier panier (découverte à l'usage).
+- **Panier** : compteur `appentis.paniers`, pas un objet-outil (pas d'entrée `OUTILS`) — il sert `glaner`
+  qui est un geste de base à mains nues.
+- **Pont 0.6.32** : `player.appentis` (None hors mondes de jeu) = {fagots [{id, texte, quantite,
+  recettes}], bois_mele, osier, feuilles, paniers} — formatage en mots CÔTÉ PONT ; `params.garder_bois`
+  sur tailler/couper/abattre/receper/eteter ; commande `construire {recette, lot?, outil?}` (pas de
+  `remplacer_manche` distinct : recette `manche`). `glaner` : message « … et du bois mort ».
+- **Tests** : `tests/test_appentis.py` 33/33. Ajustés : test_courrier_enseigne (5 lettres enseignent, jalon
+  saison OU appentis) 42/42, test_peripherie_voix (lettres saule ≥ 1) 91/91, versions 0.6.32
+  (tests/simserver delta/conteneurs/structures/voix). Verts : test_sim_server 369/369, usure_outils,
+  outils_objets, ravitaillement_mulch, atteignabilite 36/36, deblocage 25/25, gestes_lisibles 36/36,
+  encyclopedie 70/70, greffe 31/31, pressentis 49/49, automate troncon2/visible ;
+  test_acces_gestes 56/57 (échec préexistant girouette).
+- **Golden** `bce813af…` **intact**. Taille : `tools/simserver/actions.py` 340 LDC, `serialize.py` 343 =
+  🟡 (+3/+2) ; nouveaux modules ≤ 96 LDC.
+
 ## REPRISE
-① commité (`185e7d49`), ② fait (non commité au moment de l'écriture). Prochain : ③
-`03_appentis_atelier.md` — le bois du manche se lit via `obj.get("bois")` (forme `BOIS_DEFAUT` de
-`sim/outils_usure.py`) : le remplacement de manche pose `obj["bois"]` et `pieces["manche"] = 1`
-(+ bois VERT qui s'use plus vite, doc §3). `etat_lisible` sait déjà dire `sans_manche`.
+① `185e7d49`, ② `c3a90b9b` commités ; ③ fait (non commité au moment de l'écriture). Prochain : ④
+`04_catalogue_boite.md` — c'est lui qui RETIRE les ventes de l'Atelier (`OUTILS[*].offre`, y compris
+`tuteurs` désormais constructible : `sim/atelier_construire.py`) au profit du catalogue. Le frêne (⑤) a
+déjà ses qualités dans `sim/bois_qualites.py` et un nom de repli dans `tools/simserver/appentis_pont._NOMS`
+(à retirer quand l'espèce entre au catalogue).

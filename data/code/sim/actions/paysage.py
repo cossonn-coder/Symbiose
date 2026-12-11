@@ -59,6 +59,7 @@ from fields.peripherie import (COTES, NOMS_COTES, couper_secteur, plots_de_bord,
 from sim.vigueur import spend
 from .couts import cout_action, OBJETS_TOUCHES
 from .deblocage import est_debloque
+from sim import appentis   # bois gardé en fagot (outils incarnés ③)
 
 # Masse de litière `bois` déposée sur un plot de bord AU CONTACT, par cm de hauteur
 # retirée et à densité ligneuse 1.0. PLACEHOLDER de calibrage F5, du même ordre que
@@ -96,7 +97,8 @@ def _secteur(game_state: dict, cote: int) -> dict | None:
     return None
 
 
-def _deposer_bois(game_state: dict, cote: int, masse_contact: float) -> float:
+def _deposer_bois(game_state: dict, cote: int, masse_contact: float,
+                  poser: bool = True) -> float:
     """Fait tomber le bois coupé au SOL, en parcelles de litière typées `bois`, sur
     les plots du bord concerné de chaque tuile (poids décroissant avec la distance
     au bord, `plots_de_bord`). Renvoie la masse totale déposée.
@@ -110,7 +112,10 @@ def _deposer_bois(game_state: dict, cote: int, masse_contact: float) -> float:
     une matière qu'on VOIT par un compteur qu'on lit (philo #5).
 
     Une tuile qui ne touche pas ce bord ne reçoit RIEN (`plots_de_bord` rend un
-    générateur vide) — on ne balaie jamais la grille (réflexe D32)."""
+    générateur vide) — on ne balaie jamais la grille (réflexe D32).
+
+    `poser=False` (outils incarnés ③, bois GARDÉ) : même parcours, rien n'est déposé —
+    on renvoie la masse qui SERAIT tombée, elle part en fagot à l'appentis."""
     if masse_contact <= 0.0:
         return 0.0
     total = 0.0
@@ -123,7 +128,8 @@ def _deposer_bois(game_state: dict, cote: int, masse_contact: float) -> float:
                                          (tile.origin_x_cm, tile.origin_y_cm),
                                          BOIS_PORTEE_CM):
             masse = masse_contact * poids
-            eco.deposer_litiere(r, c, "bois", masse, BOIS_COUPE_DIAM_CM)
+            if poser:
+                eco.deposer_litiere(r, c, "bois", masse, BOIS_COUPE_DIAM_CM)
             total += masse
     return total
 
@@ -144,7 +150,29 @@ def _consigner(game_state: dict, verbe: str, secteur: dict, cinetique: str) -> N
                f"souche {secteur['souche_memory']}{note}")
 
 
-def _couper(game_state: dict, player: str, verbe: str, cote: int) -> bool:
+# OUTILS INCARNÉS ③ — le bois de lisière GARDÉ (fagot). L'essence dominante du
+# secteur fait l'espèce du fagot ; friche sans essence → `None` = bois de lisière
+# mêlé. Recépage = REJETS de taillis : droits, d'autant plus fins que la dernière
+# coupe est récente (le taillis qu'on recoupe donne des perches). Abattage/étêtage =
+# houppier et branches : tordus, gros (`BOIS_COUPE_DIAM_CM`). Placeholders F5.
+REJET_DIAM_BASE_CM = 0.8     # rejet de l'année
+REJET_DIAM_PAR_AN_CM = 0.6   # + par année de repousse
+FAGOT_LONG_MAX_CM = 400.0    # on fagote en longueurs transportables
+
+
+def _garder_lisiere(game_state: dict, player: str, verbe: str, secteur: dict,
+                    annees, masse: float, retiree_cm: float) -> None:
+    if verbe == "receper":
+        diam = BOIS_COUPE_DIAM_CM if annees is None else min(
+            BOIS_COUPE_DIAM_CM, REJET_DIAM_BASE_CM + REJET_DIAM_PAR_AN_CM * annees)
+    else:
+        diam = BOIS_COUPE_DIAM_CM
+    appentis.garder_fagot(game_state, player, secteur.get("essence"), masse, diam,
+                          min(FAGOT_LONG_MAX_CM, retiree_cm), verbe == "receper")
+
+
+def _couper(game_state: dict, player: str, verbe: str, cote: int,
+            garder_bois: bool = False) -> bool:
     """Tronc commun des trois gestes forestiers. Renvoie True si le geste a été
     pleinement payé (et donc appliqué).
 
@@ -177,17 +205,21 @@ def _couper(game_state: dict, player: str, verbe: str, cote: int) -> bool:
 
     densite = secteur["densite_ligneuse"]     # ce qui est DEBOUT au moment du coup
     hauteur = secteur["hauteur_canopee"]
+    annees = secteur.get("annees_depuis_coupe") if secteur.get("geste_coupe") else None
     cinetique = couper_secteur(secteur, verbe)
     # Retour de matière ∝ au volume réellement retiré (densité × hauteur retirée) :
     # abattre et recéper prennent la même chose (c'est tout l'intérêt du taillis),
     # étêter n'en prend que la tête.
     retiree = max(0.0, hauteur - secteur["hauteur_canopee"])
-    _deposer_bois(game_state, cote, BOIS_COUPE_PAR_CM * densite * retiree)
+    masse = _deposer_bois(game_state, cote, BOIS_COUPE_PAR_CM * densite * retiree,
+                          poser=not garder_bois)
+    if garder_bois:
+        _garder_lisiere(game_state, player, verbe, secteur, annees, masse, retiree)
     _consigner(game_state, verbe, secteur, cinetique)
     return True
 
 
-def abattre(game_state: dict, player: str, cote: int) -> bool:
+def abattre(game_state: dict, player: str, cote: int, garder_bois: bool = False) -> bool:
     """Abattre la lisière d'un bord (hache, coût TRÈS ÉLEVÉ). La trouée s'ouvre :
     densité effondrée, canopée à terre, souche MORTE. La lumière et le vent entrent
     au jardin dès le tick suivant (`light`/`abri` relisent la ceinture, leurs caches
@@ -196,26 +228,26 @@ def abattre(game_state: dict, player: str, cote: int) -> bool:
     sur les plots du bord.
 
     Geste destructeur JAMAIS bloqué (philo #6) : on peut raser les quatre côtés."""
-    return _couper(game_state, player, "abattre", cote)
+    return _couper(game_state, player, "abattre", cote, garder_bois)
 
 
-def receper(game_state: dict, player: str, cote: int) -> bool:
+def receper(game_state: dict, player: str, cote: int, garder_bois: bool = False) -> bool:
     """Recéper la lisière d'un bord (serpe, coût ÉLEVÉ) — couper au ras pour que ça
     repousse plus fort. Sur charme, aulne ou saule la souche est VIVANTE et le
     peuplement revient en 10 ans : un flux de bois renouvelable, l'inverse d'une
     ressource qu'on épuise. Sur hêtre ou bouleau, la souche ne rejette pas et
     **le geste est un abattage** — 30 ans. Rien ne le dit avant, rien ne l'empêche :
     ça s'apprend en le faisant, ou à l'encyclopédie une fois la maîtrise acquise."""
-    return _couper(game_state, player, "receper", cote)
+    return _couper(game_state, player, "receper", cote, garder_bois)
 
 
-def eteter(game_state: dict, player: str, cote: int) -> bool:
+def eteter(game_state: dict, player: str, cote: int, garder_bois: bool = False) -> bool:
     """Étêter la lisière d'un bord (serpe, coût ÉLEVÉ) — la TROGNE : on prend la
     tête, le tronc reste. La densité ligneuse est CONSERVÉE (aucune tige retirée),
     seule la hauteur est rabattue de ~40 %, et la tête revient en 5 ans. C'est le
     prélèvement le plus fréquentable — l'arbre étêté vit plus vieux que l'arbre
     libre, son tronc se creuse et devient un habitat."""
-    return _couper(game_state, player, "eteter", cote)
+    return _couper(game_state, player, "eteter", cote, garder_bois)
 
 
 # ---------------------------------------------------------------------------

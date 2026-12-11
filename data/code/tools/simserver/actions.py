@@ -30,6 +30,7 @@ from .plante_route import route_plante, VERBES as PLANTE_VERBES
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .sol_canvas_pont import noter_trace_geste   # traces de gestes au sol (0.6.14)
 from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
+from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots   # quantités dites en mots, pas en chiffres (0.6.14)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
@@ -441,9 +442,11 @@ class ActionsMixin:
                 return bilan(False, 0.0, 0.0,
                              f"plot hors tuile : r={r!r}, c={c!r}")
             cost = A.cout_action(gs, player, "glaner", A.OBJETS_TOUCHES["glaner"])
+            avant = masse_bois_mele(gs, player)   # outils incarnés ③ : bois mort ramassé ?
             credit = A.glaner(gs, player, eco, r, c)
+            bois = " et du bois mort" if masse_bois_mele(gs, player) > avant else ""
             return bilan(credit > 0.0, cost, 0.0,
-                         f"litière glanée : {quantite_en_mots(credit)} de feuilles"
+                         f"litière glanée : {quantite_en_mots(credit)} de feuilles{bois}"
                          if credit > 0.0
                          else "rien à glaner ici (sol propre) "
                               "ou Vigueur insuffisante")

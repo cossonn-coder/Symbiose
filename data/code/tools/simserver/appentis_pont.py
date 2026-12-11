@@ -1,0 +1,99 @@
+"""
+SYMBIOSE — tools/simserver/appentis_pont.py
+Pont de l'APPENTIS et de l'ATELIER QUI CONSTRUIT (sprint OUTILS INCARNÉS ③, D149,
+protocole 0.6.32).
+
+  - `bloc_appentis` : `player.appentis` du snapshot, EN MOTS (philo #5, pas de
+    chiffre) — « fagot de noisetier, droit, gros comme un manche à balai, encore
+    vert ». Le formatage vit ICI, côté pont : le moteur garde des nombres, la vue
+    affiche des phrases sans rien recalculer. Chaque fagot garde son `id` (la vue le
+    renvoie comme `lot` de `construire`) et une liste `recettes` des constructions
+    qu'il permet (la vue n'a pas à connaître les seuils) ;
+  - commande `construire {recette, lot?, outil?}` (mixin de `SimServer`) → même
+    réponse que `saisir_outil` (`{result: {applied, message, vigueur, …}, snapshot}`).
+    Le remplacement de manche est la recette `manche` (pas de commande distincte).
+
+Lecture pure pour le snapshot (aucune clé créée). Opt-in joueur, hors tick → golden
+neutre.
+"""
+from __future__ import annotations
+
+from plants import PERENNIAL_CATALOGUE
+from sim import appentis as AP
+from sim import atelier_construire as AC
+
+from .mots import quantite_en_mots
+
+# Espèces dont le nom n'est pas (encore) au catalogue : le frêne arrive au ⑤.
+_NOMS = {"frene": "frêne"}
+
+_GROSSEUR = ((1.5, "fin comme un brin"), (2.5, "gros comme le doigt"),
+             (4.5, "gros comme un manche à balai"), (8.0, "gros comme le poignet"))
+
+
+def _nom(espece: str | None) -> str:
+    if espece is None:
+        return "bois de lisière mêlé"
+    cls = PERENNIAL_CATALOGUE.get(espece)
+    nom = cls.name.lower() if cls else _NOMS.get(espece, espece)
+    return f"fagot d'{nom}" if nom[0] in "aeiouyéèêh" else f"fagot de {nom}"
+
+
+def _grosseur(d: float) -> str:
+    return next((mot for borne, mot in _GROSSEUR if d < borne), "gros comme la cuisse")
+
+
+def _sec(s: float) -> str:
+    return "encore vert" if s < 0.3 else ("qui sèche" if s < 0.9 else "sec")
+
+
+def fagot_en_mots(f: dict) -> str:
+    if AP.est_osier(f):
+        return f"osier, {_sec(f['sec'])}"
+    longueur = "court" if f["longueur_cm"] < 80.0 else "long"
+    return (f"{_nom(f['espece'])}, {'droit' if f['droit'] else 'tordu'}, "
+            f"{_grosseur(f['diam_cm'])}, {longueur}, {_sec(f['sec'])}")
+
+
+def masse_bois_mele(gs: dict, player: str) -> float:
+    ap = AP.lire(gs, player)
+    return ap["bois_mele"]["masse"] if ap else 0.0
+
+
+def bloc_appentis(gs: dict, player: str) -> dict | None:
+    """`player.appentis` : None sans appentis (smoke, bancs)."""
+    ap = AP.lire(gs, player)
+    if ap is None:
+        return None
+    fagots = [{"id": f["id"], "texte": fagot_en_mots(f),
+               "quantite": quantite_en_mots(f["masse"]),
+               "recettes": [r for r in ("manche", "tuteurs") if AC.convient(r, f)]}
+              for f in ap["fagots"]]
+    bm = ap["bois_mele"]
+    mele = None
+    if bm["masse"] > 0.0:
+        etat = "encore solide" if bm["solidite"] >= 0.5 else "vermoulu"
+        mele = f"bois mort mêlé, {etat} — {quantite_en_mots(bm['masse'])}"
+    feuilles = (gs.get("mulch_stock") or {}).get("feuilles", 0.0)
+    return {"fagots": fagots, "bois_mele": mele,
+            "osier": AP.masse_osier(gs, player) >= AC.MASSE_PANIER,
+            "feuilles": quantite_en_mots(feuilles) if feuilles > 0.0 else None,
+            "paniers": ap["paniers"]}
+
+
+class AppentisCmdMixin:
+    """Commande `construire` (l'Atelier construit depuis l'appentis)."""
+
+    def cmd_construire(self, msg: dict) -> dict:
+        if self.engine is None:
+            return {"ok": False, "error": "construire avant init"}
+        recette = msg.get("recette")
+        if recette not in AC.RECETTES:
+            return {"ok": False, "error": f"recette inconnue : {recette!r}"}
+        lot = msg.get("lot")
+        if lot is not None and (not isinstance(lot, int) or isinstance(lot, bool)):
+            return {"ok": False, "error": f"lot non entier : {lot!r}"}
+        gs = self.engine.game_state
+        fait, message = AC.construire(gs, gs["current_player"], recette, lot,
+                                      msg.get("outil"))
+        return self._reponse_outil(msg, fait, message)

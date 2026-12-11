@@ -34,6 +34,7 @@ from .vision_cmds import bloc_vision, bloc_voix   # vision du jardinier (sol qui
 from .fenetre_meteo_pont import bloc_instruments   # fenêtre météo ③ (0.6.28)
 from sim.outils import OUTIL_DU_GESTE             # outils incarnés ① (0.6.30)
 from sim.outils_objets import bloc_outils          # outils incarnés ① (0.6.30)
+from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
 # LOD des émetteurs d'ombre (D67, sprint perf-lod-ombre ③) : on relit le SEUIL de
 # pouvoir ombrageant pour DÉRIVER, par plante, si elle émet une ombre (miroir exact
 # de la métrique de fields/light.py:compute). Lecture pure d'une constante de module
@@ -605,6 +606,7 @@ class SerializeMixin:
                            # et outil en main restent deux informations distinctes.
                            "outils": bloc_outils(gs, player),
                            "gestes_outil": OUTIL_DU_GESTE,
+                           "appentis": bloc_appentis(gs, player),   # ③ (0.6.32), en mots
                            **bloc_instruments(gs, player)},
                 "perf": perf,
                 "plants": plants, "sprites": sprites, "foragers": foragers,

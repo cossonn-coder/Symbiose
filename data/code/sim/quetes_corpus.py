@@ -243,6 +243,23 @@ QUETES_CORPUS: dict[str, Quete] = {
         recompense=("technique", "apiculture", "lettre_essaim"),
         declencheur=("saison", 24)),
 
+    # OUTILS INCARNÉS ③ : de l'osier à l'appentis fait venir Gaston. Le désir : que
+    # le saule vive chez toi (l'osier se recoupe chaque hiver sur la même souche). Il
+    # apporte le SAVOIR (marqueur `lettre_vannerie`), que l'Atelier lit pour tresser.
+    "lettre_vannerie_gaston": Quete(
+        id="lettre_vannerie_gaston",
+        donneur="Gaston",
+        texte_lettre=(
+            "Voisin, j'ai vu des brins de saule sécher sous ton appentis. Mon père "
+            "en tressait des paniers l'hiver, au coin du feu, et les siens duraient "
+            "plus que lui. Garde ton saule bien vivant, qu'il te redonne des brins "
+            "chaque année : ce jour-là je viendrai avec mes vieux doigts, et je te "
+            "montrerai comment on fait courir l'osier.\n"
+            "— Le vieux Gaston"),
+        condition=("nombre_vivant_min", "saule", 1),
+        recompense=("technique", "vannerie", "lettre_vannerie"),
+        declencheur=("appentis", "osier")),
+
     # --- Lettres SANS DÉSIR (FENÊTRE MÉTÉO ③, `sim/lettres_action.py`) -----------
     # Gaston n'attend rien : il invite. La lettre porte un LIEN (`action`) ; le
     # cliquer pose le marqueur et clôt la lettre aussitôt. Arrivée au palier de

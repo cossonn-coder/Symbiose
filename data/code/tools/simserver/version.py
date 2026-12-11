@@ -994,7 +994,16 @@ from __future__ import annotations
 #       d'un geste à outil monte avec la lame émoussée et la densité du manche ; un
 #       arrosoir rouillé livre moins d'eau. Commande NEUVE `affuter {outil}` (outil rangé
 #       à l'Atelier) → même réponse que `saisir_outil`. Golden neutre.
-ENGINE_VERSION = "0.6.31"
+# 0.6.32 (OUTILS INCARNÉS ③, D149) : APPENTIS et ATELIER QUI CONSTRUIT. `player` gagne
+#       `appentis` (None hors mondes de jeu) = {fagots: [{id, texte, quantite, recettes}],
+#       bois_mele, osier (bool : de quoi tresser un panier), feuilles, paniers} — tout en
+#       MOTS. `params.garder_bois` (bool, défaut faux = litière comme avant) sur `tailler`,
+#       `couper`, `abattre`, `receper`, `eteter` : le bois part en fagot à l'appentis.
+#       `glaner` ramasse aussi une brassée de bois mort (bois mêlé) dans les mondes de jeu.
+#       Commande NEUVE `construire {recette ∈ manche|panier|tuteurs, lot?, outil?}` → même
+#       réponse que `saisir_outil`. Lettre `lettre_vannerie_gaston` (osier à l'appentis),
+#       technique `vannerie`. Golden neutre.
+ENGINE_VERSION = "0.6.32"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

@@ -120,8 +120,9 @@ def test_saule_cinq_voix():
           and entree["cause"] == "eteter" and entree["espece"] == "saule", f"{entree}")
     # Voix épistolaire (§E) : une lettre le désire, SANS condition neuve
     lettres = [q for q in QUETES_CORPUS.values() if "saule" in str(q.condition)]
+    # (+ la lettre de vannerie, outils incarnés ③ : même famille de condition)
     check("bonus : une lettre vise le saule, famille de condition existante",
-          len(lettres) == 1 and lettres[0].condition[0] == "nombre_vivant_min",
+          lettres and all(q.condition[0] == "nombre_vivant_min" for q in lettres),
           f"{[q.id for q in lettres]}")
 
 

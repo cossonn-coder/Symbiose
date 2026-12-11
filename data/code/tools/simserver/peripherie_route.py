@@ -144,7 +144,12 @@ def route_peripherie(game_state: dict, player: str, verb: str, target: dict,
 
     nom = NOMS_COTES[cote]
     cost = A.cout_action(game_state, player, verb, A.OBJETS_TOUCHES[verb])
-    ok = _FACADES[verb](game_state, player, cote)
+    # Outils incarnés ③ (0.6.32) : `params.garder_bois` sur les trois coupes.
+    if verb in ("abattre", "receper", "eteter"):
+        ok = _FACADES[verb](game_state, player, cote,
+                            garder_bois=bool(params.get("garder_bois", False)))
+    else:
+        ok = _FACADES[verb](game_state, player, cote)
     if not ok:
         # Un seul message pour tous les refus métier : la vue n'a pas à deviner
         # LEQUEL (outil, bord à sec, roche rasée, Vigueur). L'apprentissage passe

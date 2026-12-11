@@ -27,6 +27,7 @@ from sim.vigueur import spend
 from fields.ecofields import (NATURES_MULCH, BROYAGE_RENDEMENT,
                               RECOLTE_MULCH_RENDEMENT, STRUCTURE_ACCEPTE)
 from .couts import cout_action, OBJETS_TOUCHES, _objets_action
+from sim import appentis   # bois mort glané → bois mêlé (outils incarnés ③)
 
 # Tissus de litière TENDRE glanables (acquisition des moyens d'agir ③, canal 1) —
 # feuille/fleur/herbace/fruit, EXACTEMENT ce qu'un bac à compost accepte
@@ -42,6 +43,13 @@ TISSUS_GLANABLES = STRUCTURE_ACCEPTE["bac"]
 # neutre. Mesuré (seed 42, fin d'été) : un plot ordinaire glané = ~1,07 dose à 1.0
 # → ~2,1 doses à 2.0 (`sprints/joueur/gestes/sprint_gestes_lisibles/mesures/`).
 GLANAGE_RENDEMENT = 2.0
+
+# OUTILS INCARNÉS ③ — le BOIS MORT se glane aussi, dans les mondes qui ont un
+# appentis (opt-in : ailleurs le bois reste au sol, comportement d'avant). Une
+# BRASSÉE par geste à mains nues ; le panier d'osier en porte le double.
+# Placeholders F5 (même unité que la litière `bois` : 1,0 ≈ 33 cm de branche).
+BRASSEE_BOIS = 1.0
+PANIER_FACTEUR = 2.0
 
 
 def mulch_stock(game_state: dict) -> dict:
@@ -139,15 +147,28 @@ def glaner(game_state: dict, player: str, eco, r: int, c: int) -> float:
     Coût FAIBLE (geste rustique). **Refus EN AMONT** (aucune Vigueur dépensée) si le
     plot n'a rien de tendre à glaner (`total ≤ 0` — sol propre) : ce n'est pas une
     maladresse, il n'y a simplement rien à ramasser (patron `broyer`/`epandre`).
-    Renvoie le stock de feuilles crédité (masse × `GLANAGE_RENDEMENT`, 0.0 = rien fait)."""
+    OUTILS INCARNÉS ③ : si le joueur a un appentis, le geste ramasse AUSSI une brassée
+    de bois mort (`retirer_litiere`, masse conservée) → BOIS MÊLÉ à l'appentis, sa
+    solidité réduite selon l'âge de la parcelle.
+    Renvoie le stock de feuilles crédité (masse × `GLANAGE_RENDEMENT`) + la masse de
+    bois ramassée (0.0 = rien fait)."""
     cell = eco.litiere[r][c]
     total = sum(p.masse for p in cell if p.masse > 0.0 and p.tissu in TISSUS_GLANABLES)
-    if total <= 0.0:
-        return 0.0                            # rien de tendre à glaner → aucune Vigueur dépensée
+    ap = appentis.lire(game_state, player)
+    bois = next((p for p in cell if p.tissu == "bois" and p.masse > 0.0), None) if ap else None
+    if total <= 0.0 and bois is None:
+        return 0.0                            # rien à glaner → aucune Vigueur dépensée
     cost = cout_action(game_state, player, "glaner", OBJETS_TOUCHES["glaner"])
     if spend(game_state, player, cost) < 1.0:
         return 0.0                            # Vigueur insuffisante → litière intacte
-    eco.litiere[r][c] = [p for p in cell if p.tissu not in TISSUS_GLANABLES]
+    pris = 0.0
+    if bois is not None:
+        age = bois.age_sem
+        brassee = BRASSEE_BOIS * (PANIER_FACTEUR if ap["paniers"] > 0 else 1.0)
+        pris = eco.retirer_litiere(r, c, "bois", brassee)
+        appentis.ajouter_bois_mele(game_state, player, pris, age)
+    eco.litiere[r][c] = [p for p in eco.litiere[r][c] if p.tissu not in TISSUS_GLANABLES]
     credit = total * GLANAGE_RENDEMENT
-    mulch_stock(game_state)["feuilles"] += credit
-    return credit
+    if credit > 0.0:
+        mulch_stock(game_state)["feuilles"] += credit
+    return credit + pris

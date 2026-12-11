@@ -20,13 +20,14 @@ from .automate_cmd import AutomateCmdMixin
 from .vision_cmds import VisionCmdsMixin
 from .fenetre_meteo_pont import LettreActionMixin
 from .outils_pont import OutilsCmdMixin
+from .appentis_pont import AppentisCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
 
 
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
-                VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin):
+                VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -78,6 +79,8 @@ def main() -> int:
                 "ranger_outil": server.cmd_ranger_outil,
                 # Outils incarnés ② (0.6.31) : affûter la lame d'un outil rangé.
                 "affuter": server.cmd_affuter,
+                # Outils incarnés ③ (0.6.32) : l'Atelier construit depuis l'appentis.
+                "construire": server.cmd_construire,
                 # Aide au jardinier (retour F5, debug d'abord) : remèdes des
                 # problèmes récents d'une espèce, gatables par la maîtrise.
                 "aide": server.cmd_aide,

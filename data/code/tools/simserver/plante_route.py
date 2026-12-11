@@ -101,7 +101,8 @@ def route_plante(gs: dict, player: str, verb: str,
     if verb == "couper":
         cost = A.cout_action(gs, player, "couper",
                              A._objets_action("couper", plant))
-        ok = A.tailler(gs, player, plant, eco, cible="apex", segment_id=None)
+        ok = A.tailler(gs, player, plant, eco, cible="apex", segment_id=None,
+                       garder_bois=bool(params.get("garder_bois", False)))
         return bilan(ok, cost, 0.0,
                      f"branche coupée : {plant.name}" if ok
                      else "Vigueur insuffisante — rien coupé")
@@ -159,7 +160,9 @@ def route_plante(gs: dict, player: str, verb: str,
         if plant.segments[seg].parent is None:
             return bilan(False, 0.0, 0.0,
                          "le collet est protégé — rien à couper ici")
-    ok = A.tailler(gs, player, plant, eco, cible=cible, segment_id=seg)
+    # Outils incarnés ③ (0.6.32) : `params.garder_bois` → fagot à l'appentis.
+    ok = A.tailler(gs, player, plant, eco, cible=cible, segment_id=seg,
+                   garder_bois=bool(params.get("garder_bois", False)))
     quoi = "la branche visée" if seg is not None else cible
     return bilan(ok, cost, 0.0,
                  f"taillé ({quoi}) : {plant.name}" if ok

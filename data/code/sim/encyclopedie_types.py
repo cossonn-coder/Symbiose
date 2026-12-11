@@ -85,6 +85,9 @@ TECHNIQUES: frozenset[str] = frozenset({
     # Nucléation par les oiseaux (zoochorie ④) : planter un perchoir pour que les
     # frugivores sèment dessous. Un savoir-faire, pas un outil.
     "perchoir",
+    # Tresser l'osier (outils incarnés ③) : savoir appris par une lettre, exercé à
+    # l'Atelier (recette `panier`), sans geste de palette.
+    "vannerie",
 })
 
 # Tous les membres statiques touchés par un geste (union des tuples), puis les

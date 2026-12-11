@@ -369,4 +369,21 @@ FICHES_TECHNIQUE: dict[str, dict[int, str]] = {
            "palissée finit par ombrager tout ce qu'elle domine. L'appui bien placé "
            "range la croissance ; mal placé, il la déchaîne.",
     },
+
+    # OUTILS INCARNÉS ③ : apprise par une lettre de Gaston, découverte au premier
+    # panier tressé à l'Atelier.
+    "vannerie": {
+        1: "Tresser des brins de saule fins et souples en un panier qui tient. Les "
+           "montants dressés, l'osier court entre eux, rang après rang.",
+        2: "Seuls des brins jeunes se plient sans casser : un saule recoupé chaque "
+           "hiver en redonne de droits et de fins, quand une vieille branche ne "
+           "donnerait que du bois cassant. On travaille l'osier encore vert, ou trempé "
+           "s'il a séché. Le panier porte plus qu'une brassée : le bois mort se "
+           "ramasse à moins d'allers-retours.",
+        3: "La vannerie tient le saule en TÊTARD ou en oseraie : coupé au ras chaque "
+           "année, il ne vieillit pas, rejette, et nourrit la berge où il pousse. "
+           "C'est un prélèvement qui entretient l'arbre au lieu de l'épuiser — à "
+           "condition de laisser la souche reprendre. Un saule rasé trop souvent, "
+           "sans repos, s'épuise comme tout autre.",
+    },
 }

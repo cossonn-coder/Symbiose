@@ -25,6 +25,7 @@ from sim.lignee import ligne_semis   # voix « lignée » : ressemis d'une grain
 from sim import gout   # goût de l'organe mangé : valeur signée + note du carnet (D139 caractères ②)
 from sim.souche import noter_perte_couronne   # taille sévère = recépage émergent (rejets ③)
 from sim.effects import deposer_mort   # mort → squelette persistant (②B), point d'entrée unique
+from sim import appentis   # bois gardé en fagot (outils incarnés ③)
 from fields.ecofields import BOIS_PAR_CM, ECRASER_FRAG_BOOST   # litière `bois` (taille/écimage) + boost fragmentation (②)
 from fields.ecofields.litiere import diam_pondere, BOIS_DIAM_DEFAUT   # grosseur du bois déposé (⑦bis)
 from fields.ecofields import VITALITE_STEP   # pas d'érosion de vitalité (écimage NET, sprint santé ①)
@@ -347,7 +348,7 @@ def _noter_geste_vu(game_state: dict, plant, champ: str) -> None:
 
 
 def tailler(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
-            segment_id: int | None = None) -> bool:
+            segment_id: int | None = None, garder_bois: bool = False) -> bool:
     """Tailler (écimage si `cible='apex'`, égourmandage si `'branche'`) — geste DIRECT
     sur le vivant (philo #1 : permis mais coûteux), à RÉPONSE ÉMERGENTE (philo #2 :
     on appelle le seam structurel `atteindre_segment`, et c'est le tick de croissance
@@ -369,6 +370,10 @@ def tailler(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
     BOIS_PAR_CM`) retombe en litière `bois` au plot-foyer (philo #2 : on dépose,
     le tick décompose). On récupère ET on rend au sol — le gain Vigueur est
     inchangé. Rien retiré (DOUX/collet) → rien déposé.
+
+    OUTILS INCARNÉS ③ : `garder_bois` (défaut False = comportement d'avant) range
+    le bois d'un LIGNEUX en fagot à l'appentis au lieu de la litière — même masse,
+    qui n'est alors PAS déposée (`sim/appentis.py`). Herbacée : réglage sans effet.
     Renvoie True si le geste a été pleinement payé (et donc appliqué)."""
     cost = cout_action(game_state, player, "tailler", _objets_action("tailler", plant))
     if spend(game_state, player, cost) < 1.0:
@@ -387,8 +392,13 @@ def tailler(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
         removed = atteindre_segment(plant, seg_id, intensite=1.0)   # ≥ COUPE_NETTE → écimage du sous-arbre ciblé
         noter_perte_couronne(plant, removed)   # grosse taille → la souche rejettera (③, `sim.souche`)
         masse_bois = sum(s.length_cm for s in removed) * BOIS_PAR_CM
-        eco.deposer_litiere(*plant.position, "bois", masse_bois,    # no-op si masse_bois ≤ 0
-                            diam_pondere(removed))                   # grosseur ⑦bis
+        espece = appentis.espece_ligneuse(plant) if garder_bois else None
+        if espece is not None and masse_bois > 0.0:                  # gardé → fagot, pas de litière
+            appentis.garder_fagot(game_state, player, espece, masse_bois, diam_pondere(removed),
+                                  appentis.longueur_brin(removed), appentis.brin_droit(removed))
+        else:
+            eco.deposer_litiere(*plant.position, "bois", masse_bois,    # no-op si masse_bois ≤ 0
+                                diam_pondere(removed))                   # grosseur ⑦bis
     gain(game_state, player, HARVEST_GAIN_FULL * maturite(plant) * GAIN_TAILLE_RATIO)
     return True
 

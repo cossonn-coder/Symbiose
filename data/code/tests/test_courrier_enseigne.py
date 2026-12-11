@@ -168,10 +168,11 @@ def test_jamais_sans_desir():
     print("\n[E] aucune lettre ne donne un geste sans désir comblé")
     enseignent = {qid: q for qid, q in QUETES_CORPUS.items()
                   if q.recompense and q.recompense[0] == "technique"}
-    check("quatre lettres enseignent", len(enseignent) == 4, f"{sorted(enseignent)}")
-    check("chacune porte un désir atteignable et un jalon de saison",
+    # Outils incarnés ③ : la vannerie (Gaston) arrive quand l'osier est à l'appentis.
+    check("cinq lettres enseignent", len(enseignent) == 5, f"{sorted(enseignent)}")
+    check("chacune porte un désir atteignable et un jalon (saison, ou osier à l'appentis)",
           all(Q.est_atteignable(q.condition) and q.declencheur
-              and q.declencheur[0] == "saison" for q in enseignent.values()))
+              and q.declencheur[0] in ("saison", "appentis") for q in enseignent.values()))
     gs = {"week": 30, "log": []}
     for q in enseignent.values():
         Q.ajouter_quete(gs, q)               # lettres arrivées, désirs NON comblés

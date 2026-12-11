@@ -1,0 +1,142 @@
+"""
+SYMBIOSE — sim/atelier_construire.py
+L'ATELIER CONSTRUIT (sprint OUTILS INCARNÉS ③, D149) — à partir du bois de
+l'appentis (`sim/appentis.py`), contre Vigueur.
+Spec : `docs/joueur/outils/conception_outils_incarnes.md` §4.3.
+
+Trois recettes :
+  - `manche`  : un fagot DROIT, gros comme un manche (2,5-4 cm), long d'au moins
+                80 cm, remplace le manche d'un outil RANGÉ à l'Atelier. Le manche
+                neuf prend les qualités du bois du fagot (`sim/bois_qualites.py`) ;
+                du bois encore VERT donne un manche qui s'use plus vite (chocs et
+                tenue dehors réduits, lus par `sim/outils_usure.py`) ;
+  - `panier`  : de l'osier (saule fin), et le SAVOIR de la vannerie (la lettre de
+                Gaston, marqueur `lettre_vannerie`). Le premier panier fait
+                découvrir la technique `vannerie` (découverte à l'usage) ;
+  - `tuteurs` : un fagot droit et fin, assez long : pose le marqueur
+                `posseder_tuteurs` que lit la porte `palissage` (inchangée).
+
+Portes « refuser sans rien coûter » : recette inconnue, outil absent/pas rangé,
+matière insuffisante, savoir manquant → aucun débit. Puis la Vigueur, payée en
+entier ou rien n'est construit (patron `affuter`). Zéro RNG ; hors tick.
+"""
+from __future__ import annotations
+
+from sim import appentis as AP
+from sim import maitrise, vigueur
+from sim.bois_qualites import qualites
+from sim.outils import OUTILS
+from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
+                                   _a_evenement, condition_remplie)
+
+RECETTES = ("manche", "panier", "tuteurs")
+
+# --- Placeholders de calibrage F5 (coût MODÉRÉ, sous `couts.MODERE` = 15) --------
+COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0}
+MANCHE_DIAM_CM = (2.5, 4.0)
+MANCHE_LONG_MIN_CM = 80.0
+MASSE_MANCHE = 1.0          # ~ 30 cm de brin au barème `BOIS_PAR_CM`
+TUTEURS_DIAM_MAX_CM = 2.5
+TUTEURS_LONG_MIN_CM = 100.0
+MASSE_TUTEURS = 2.0
+MASSE_PANIER = 3.0
+VERT_MALUS = 0.5            # bois tout vert : chocs et tenue dehors × 0,5
+
+
+def convient(recette: str, f: dict) -> bool:
+    if recette == "manche":
+        lo, hi = MANCHE_DIAM_CM
+        return (f["droit"] and lo <= f["diam_cm"] <= hi
+                and f["longueur_cm"] >= MANCHE_LONG_MIN_CM and f["masse"] >= MASSE_MANCHE)
+    return (f["droit"] and f["diam_cm"] <= TUTEURS_DIAM_MAX_CM
+            and f["longueur_cm"] >= TUTEURS_LONG_MIN_CM and f["masse"] >= MASSE_TUTEURS)
+
+
+def _fagot(game_state: dict, player: str, recette: str, lot) -> dict | None:
+    """Le fagot désigné (`lot` = id) s'il convient, sinon le premier qui convient."""
+    ap = AP.lire(game_state, player)
+    if ap is None:
+        return None
+    for f in ap["fagots"]:
+        if (lot is None or f["id"] == lot) and convient(recette, f):
+            return f
+    return None
+
+
+def _payer(game_state: dict, player: str, recette: str) -> bool:
+    return vigueur.spend(game_state, player, COUT[recette]) >= 1.0
+
+
+def bois_du_manche(f: dict) -> dict:
+    """Qualités du manche taillé dans le fagot `f` (bois vert → plus fragile)."""
+    q = qualites(f["espece"])
+    k = 1.0 - VERT_MALUS * (1.0 - f["sec"])
+    return {"densite": q["densite"], "chocs": round(q["chocs"] * k, 6),
+            "dehors": round(q["dehors"] * k, 6), "espece": f["espece"]}
+
+
+def _manche(game_state: dict, player: str, lot, outil) -> tuple[bool, str]:
+    obj = ((game_state.get("outils_objets") or {}).get(player) or {}).get(outil)
+    if obj is None:
+        return False, f"{outil} : pas à toi"
+    if "manche" not in OUTILS[outil]["pieces"]:
+        return False, f"{outil} : pas de manche à refaire"
+    if obj["lieu"] != "atelier":
+        return False, f"{outil} : à ranger à l'atelier pour l'emmancher"
+    f = _fagot(game_state, player, "manche", lot)
+    if f is None:
+        return False, "pas de bois droit de la bonne grosseur à l'appentis"
+    if not _payer(game_state, player, "manche"):
+        return False, "trop las pour emmancher"
+    obj["bois"] = bois_du_manche(f)
+    obj["pieces"]["manche"] = 1.0
+    AP.retirer(game_state, player, f, MASSE_MANCHE)
+    return True, f"{outil} emmanché à neuf"
+
+
+def _panier(game_state: dict, player: str) -> tuple[bool, str]:
+    if not _a_evenement(game_state, player, "lettre_vannerie"):
+        return False, "tu ne sais pas encore tresser l'osier"
+    if AP.masse_osier(game_state, player) < MASSE_PANIER:
+        return False, "pas assez d'osier à l'appentis"
+    if not _payer(game_state, player, "panier"):
+        return False, "trop las pour tresser"
+    reste = MASSE_PANIER
+    for f in [f for f in AP.etat(game_state, player)["fagots"] if AP.est_osier(f)]:
+        pris = min(reste, f["masse"])
+        AP.retirer(game_state, player, f, pris)
+        reste -= pris
+        if reste <= 1e-9:
+            break
+    AP.etat(game_state, player)["paniers"] += 1
+    maitrise.decouvrir(game_state, player, "vannerie")
+    return True, "un panier d'osier tressé"
+
+
+def _tuteurs(game_state: dict, player: str, lot) -> tuple[bool, str]:
+    if condition_remplie(game_state, player, ("action", "posseder_tuteurs")):
+        return False, "tu as déjà des tuteurs"
+    f = _fagot(game_state, player, "tuteurs", lot)
+    if f is None:
+        return False, "pas de brins droits et fins à l'appentis"
+    if not _payer(game_state, player, "tuteurs"):
+        return False, "trop las pour appointer des tuteurs"
+    AP.retirer(game_state, player, f, MASSE_TUTEURS)
+    marquer_action(game_state, player, "posseder_tuteurs")
+    evaluer_deblocages(game_state, player)
+    return True, "une botte de tuteurs appointés"
+
+
+def construire(game_state: dict, player: str, recette: str, lot=None,
+               outil: str | None = None) -> tuple[bool, str]:
+    """Construit `recette` à l'Atelier. `lot` = id d'un fagot (sinon le premier qui
+    convient) ; `outil` = l'outil à emmancher (recette `manche`). → (fait, message)."""
+    if recette == "manche":
+        if outil not in OUTILS:
+            return False, f"outil inconnu : {outil!r}"
+        return _manche(game_state, player, lot, outil)
+    if recette == "panier":
+        return _panier(game_state, player)
+    if recette == "tuteurs":
+        return _tuteurs(game_state, player, lot)
+    return False, f"recette inconnue : {recette!r}"

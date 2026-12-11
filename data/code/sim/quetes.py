@@ -375,7 +375,8 @@ def _declencheur_satisfait(game_state: dict, player: str, declencheur) -> bool:
     `random` (philo #3) :
       - `None` → toujours (la lettre arrive d'emblée) ;
       - `("palier", objet, seuil)` → `maitrise.palier(...) >= seuil` (D12.2) ;
-      - `("saison", semaine_min)` → semaine courante `>= semaine_min`.
+      - `("saison", semaine_min)` → semaine courante `>= semaine_min` ;
+      - `("appentis", "osier")` → de l'osier est rangé à l'appentis (outils incarnés ③).
     Un déclencheur inconnu reste muet (`False`) — jamais d'ouverture par défaut."""
     if declencheur is None:
         return True
@@ -386,6 +387,9 @@ def _declencheur_satisfait(game_state: dict, player: str, declencheur) -> bool:
     if tag == "saison":
         _t, semaine_min = declencheur
         return game_state.get("week", 0) >= semaine_min
+    if declencheur == ("appentis", "osier"):
+        from sim.appentis import masse_osier   # local : `quetes` reste léger à importer
+        return masse_osier(game_state, player) > 0.0
     return False
 
 
