@@ -82,8 +82,8 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 | ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | **FAIT** 2026-12-11 (commit `185e7d49`) |
 | ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | **FAIT** 2026-12-11 (commit `c3a90b9b`) |
 | ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | **FAIT** 2026-12-11 (commit `37d173d7`) |
-| ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | **FAIT** 2026-12-11 (non commité) |
-| ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | à faire |
+| ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | **FAIT** 2026-12-11 (commit `30070f82`) |
+| ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | **FAIT** 2026-12-11 (non commité, golden INTACT) |
 | ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | à faire |
 | ⑦ | `07_vue_cloture.md` — vue Godot, palette, onglets, boîte + chemin, banc, §F5, clôture | à faire |
 
@@ -252,9 +252,43 @@ Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 
   girouette est résolu** (l'offre du catalogue filtre `requiert`) ; versions 0.6.33 (tests/simserver).
 - **Golden** `bce813af…` **intact**. Taille : `serialize.py` 346 LDC 🟡 (+3), `actions.py` 321 (−19).
 
+### ⑤ Le frêne (2026-12-11)
+- **Espèce** : `AshTree` (*Fraxinus excelsior*, Oleaceae — famille DÉJÀ déclarée par le jasmin, rien à
+  créer ; `SOIL_SIGNATURE["Oleaceae"]` microbiome +0,04 s'applique aussi au frêne = litière douce, assumé ;
+  goûts Oleaceae des butineurs sans prise car `nectar = 0`) dans `plants/perennials/forestiers.py` (après le
+  noisetier), clé catalogue `frene` (= clé de `sim/bois_qualites`, vérifiée). Anémophile, samares
+  `anemochore` (canal existant `seed_dispersal`), `bloom_forcing_gdd` 8 (mi-avril, avant les feuilles),
+  `rejet_souche` 0,8, `foliage_density` 0,45 (houppier clair), pH 7,0 ± 1,5, asphyxie 1,5, maturité 20 ans,
+  procédural (vitesse 1,3, dominance 2,2, angle 50°, 13 × 4,5 m) — placeholders F5.
+- **Limite moteur NOTÉE (pas de gène neuf)** : feuillaison TARDIVE et chute PRÉCOCE des feuilles n'ont aucun
+  levier PAR ESPÈCE (`foliage_density_at` saisonnier commun ; abscission = tempo de vie individuel sur une
+  fenêtre commune). Écrit dans la docstring et dit par l'encyclopédie N2 ; pas modélisé.
+- **5 voix** : encyclopédie 3 niveaux (`sim/encyclopedie_corpus/ligneux.py`) ; carnet = concept EXISTANT
+  `rejet_de_souche` via `("rejet", "perte_couronne"/"souche")` (aucune ligne neuve à `CONCEPT_DE`) ; page
+  **P51** « Le frêne des manches et des charrons » (voix C, concept `rejet_de_souche`) ; magazine = sœur du
+  jasmin (offert à la maîtrise Oleaceae) ; ledger = parseur générique par `cls.name` (« Frêne » → `frene`).
+- **Monde full** : `PLACEMENTS` + `("frene", "E", 3, 8)` (argile, à ~4 m du noyer). Suivi 60 sem. [seed 42] :
+  vivant, ~7,5 m à 20 ans, fleurit au printemps 2.
+- **Pont** : `_NOMS` retiré de `tools/simserver/appentis_pont.py` (le nom vient du catalogue : « fagot de
+  frêne »). Aucune clé de pont neuve.
+- **Tests** : `tests/test_frene.py` NEUF 14/14. Ajustés : test_encyclopedie (52 → 53 fiches) 70/70 ;
+  tests/simserver/base.py (136 → 137 plantes posées) → test_sim_server 369/369. Verts : monde_full_complet
+  7/7, pages 78/78, magazine 23/23, peripherie_voix 91/91, noisetier, appentis 33/33, evenements, carnet,
+  maitrise, atteignabilite, chronique, courrier_enseigne, quêtes… (lot de 33 suites).
+- **Golden** `bce813af…` **INTACT** (pas de re-figeage) : le frêne n'est ni archétype (`WEED_CATALOGUE`) ni
+  semé par `build_world` ; rien dans le smoke n'itère le catalogue de façon à le voir.
+- **Taille** : `forestiers.py` 246 LDC 🟢 ; `pages_corpus.py` 171 (corpus) ; ligneux 112.
+- **Besoins de rendu pour ⑥/⑦** (rien écrit en C#) : la vue indexe par NOM DE CLASSE `AshTree` —
+  `visuals/PlantRenderer.Leaf.cs` / `.LeafOutline.cs` (feuille composée pennée, folioles dentées),
+  `.Organs.cs` (palette : vert moyen, bourgeons noirs, samares brunes en grappes), `.FleurSnes.cs` (fleurs
+  nues anémophiles, avant feuilles), `.Rameaux.cs`, `.Arbres.cs`, `visuals/RampesDa.cs` ; écorce
+  `tools/splat/recettes/ecorce.js` (gris clair lisse → crevassé en losanges) + re-cuisson `ecorces.json` ;
+  portraits `assets/portraits/AshTree_{jeune,mure,fin}.png` + `portraits.json`. Optionnel : bancs
+  `bancs/croissance.py` / `bancs/houppiers.py` (forêt de ports, 12 ligneux → 13) pour juger le port au F5.
+
 ## REPRISE
-①②③ commités (`185e7d49`, `c3a90b9b`, `37d173d7`) ; ④ fait (non commité au moment de l'écriture).
-Prochain : ⑤ `05_frene.md` (frêne au catalogue + 5 voix ; retirer `_NOMS["frene"]` de
-`tools/simserver/appentis_pont.py` ; golden re-figé possible, annoncé). À garder pour ⑦ : la vue doit
-remplacer `acheter_outil` (AtelierPanel, BancAccesGestes C#) par `commander_objet`/`prendre_colis` et
-lire `magazine.objets`, `player.boite`, `world.boite_aux_lettres`.
+①②③④ commités (`185e7d49`, `c3a90b9b`, `37d173d7`, `30070f82`) ; ⑤ fait (non commité au moment de
+l'écriture, golden `bce813af…` intact). Prochain : ⑥ `06_cuisson_icones.md` — y ajouter les besoins de
+rendu du frêne (§⑤ ci-dessus). À garder pour ⑦ : la vue doit remplacer `acheter_outil` (AtelierPanel,
+BancAccesGestes C#) par `commander_objet`/`prendre_colis` et lire `magazine.objets`, `player.boite`,
+`world.boite_aux_lettres` ; tables C# par classe pour `AshTree`.

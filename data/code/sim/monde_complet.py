@@ -5,7 +5,7 @@ docs/vegetal/genetique/conception_depart_jardin.md §2 C).
 
 Responsabilité : à l'INIT, amener le jardin de `main.build_world_full` à l'état d'un
 jardin qui VIT déjà quand le joueur arrive, fin mai :
-  1. au moins UNE plante MATURE de chaque espèce du catalogue (52), chacune posée
+  1. au moins UNE plante MATURE de chaque espèce du catalogue (53), chacune posée
      dans une tuile à sa niche (`PLACEMENTS`) ;
   2. tous les arbres pré-vieillis à l'âge de LEUR première fructification
      (`maturity_years`, au moins `AGE_ARBRES_DEMO`) — structure comprise ;
@@ -69,6 +69,7 @@ PLACEMENTS = [
     ("chene",      "NO",  8, 5),    # argile profonde, coin nord-ouest
     ("hetre",      "N",   8, 8),    # tolère l'ombre de la maison (sciaphile 1,3)
     ("noyer",      "E",  11, 5),    # isolé dans sa tuile (juglone : il tient ses voisins à distance)
+    ("frene",      "E",   3, 8),    # argile fraîche et riche, haie est, à 4 m du noyer (outils incarnés ⑤)
     ("noisetier",  "O",   7, 8),    # sous-bois de lisière, mi-ombre
     ("sapin",      "SO",  4, 9),    # sable acide (pH 5,8, sa fenêtre 5,5 ± 1,3)
     ("saule",      "NE",  8, 2),    # rive ouest de la mare, sol gorgé (asphyxie 3)

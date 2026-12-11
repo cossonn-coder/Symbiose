@@ -18,8 +18,8 @@ Aucun import moteur, aucun RNG : on lit, on n'écrit rien.
 """
 from __future__ import annotations
 
-# Clé = clé d'espèce du catalogue (`plants.PERENNIAL_CATALOGUE`). Le frêne est déjà
-# là (bois de manche par excellence) : l'espèce n'arrive qu'au tronçon ⑤.
+# Clé = clé d'espèce du catalogue (`plants.PERENNIAL_CATALOGUE`). Le frêne (bois de
+# manche par excellence) est au catalogue depuis le tronçon ⑤.
 QUALITES: dict[str, dict[str, float]] = {
     # Frêne et charme : les bois de manche — durs, très résistants aux chocs.
     "frene":     {"densite": 0.65, "chocs": 0.95, "dehors": 0.40, "souplesse": 0.60},

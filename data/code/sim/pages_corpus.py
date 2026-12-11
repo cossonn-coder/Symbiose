@@ -435,11 +435,28 @@ _ENTREES = [
      "regardait surtout où poussaient les joncs. Toujours est-il que le noisetier aime "
      "les pieds frais, et qu'on trouve de l'eau plus souvent sous une haie de coudriers "
      "que sous une lande d'ajoncs."),
+
+    # Frêne (sprint OUTILS INCARNÉS ⑤) : le bois des manches, des charrons et des
+    # fourches — savoir d'atelier. Concept `rejet_de_souche` : les perches droites
+    # viennent de la souche recépée (le fagot droit du ③).
+    ("P51", "C", "rejet_de_souche", 3, "hasard",
+     "Le charron du village ne prenait que du frêne pour les brancards et les timons, "
+     "et le père n'emmanchait rien d'autre : la bêche, la hache, la fourche. Le chêne "
+     "est plus dur, mais il casse net ; le frêne plie, gémit et revient. On allait le "
+     "chercher dans la haie, sur les têtards qu'on recépait tous les dix ans : les "
+     "rejets montent droits comme des cierges, et le meilleur manche est celui qui a "
+     "poussé vite, serré au milieu des autres. Coupé en hiver, sève basse, il séchait "
+     "deux ans sous l'appentis avant de passer à la plane. Les fourches, on les "
+     "faisait d'une seule pièce : on fendait le bout d'une perche, on l'ouvrait au "
+     "feu, on la liait sur un gabarit, et l'été suivant elle avait pris sa forme pour "
+     "la vie. Ne laisse jamais un manche de frêne dehors : il est fort, pas fier, et "
+     "la pluie en vient à bout plus vite que le travail."),
 ]
 
 # Titres recopiés du doc §7 (gras de chaque entrée), indexés par id — gardés à
 # part pour ne pas alourdir le tuple éditorial et rester relisibles.
 _TITRES = {
+    "P51": "Le frêne des manches et des charrons",
     "P50": "La baguette de coudrier",
     "P48": "L'herbe aux cinq coutures",
     "P49": "Celui qu'on ne cherche pas",

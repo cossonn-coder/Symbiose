@@ -14,7 +14,7 @@ from plants.species import (Tomato, Pepper, Bean, Clover, Sunflower, Basil,
                             Molene, Dactyle, FetuqueRouge, PlantainLanceole)
 from plants.perennials import (Fig, AppleTree, CherryTree, WalnutTree, OakTree,
                                FirTree, BeechTree, BirchTree, HornbeamTree, Alder,
-                               Willow, HazelTree)
+                               Willow, HazelTree, AshTree)
 
 
 PLANT_CATALOGUE: dict[str, type] = {
@@ -148,4 +148,8 @@ PERENNIAL_CATALOGUE: dict[str, type] = {
     # Arbuste des CACHES (sprint ZOOCHORIE ③, D42) — Noisetier (Betulaceae) : cépée de
     # taillis, chatons précoces, noisettes traçables que geai, écureuil et mulot cachent.
     "noisetier": HazelTree,
+    # Arbre de haie, BOIS DE MANCHE (sprint OUTILS INCARNÉS ⑤, D149) — Frêne
+    # (Oleaceae, comme le jasmin) : rejette de souche en tiges droites, samares au vent,
+    # houppier clair. Qualités du bois déjà dans `sim/bois_qualites` (clé `frene`).
+    "frene":    AshTree,
 }

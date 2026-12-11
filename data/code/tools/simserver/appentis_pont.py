@@ -24,9 +24,6 @@ from sim import atelier_construire as AC
 
 from .mots import quantite_en_mots
 
-# Espèces dont le nom n'est pas (encore) au catalogue : le frêne arrive au ⑤.
-_NOMS = {"frene": "frêne"}
-
 _GROSSEUR = ((1.5, "fin comme un brin"), (2.5, "gros comme le doigt"),
              (4.5, "gros comme un manche à balai"), (8.0, "gros comme le poignet"))
 
@@ -35,7 +32,7 @@ def _nom(espece: str | None) -> str:
     if espece is None:
         return "bois de lisière mêlé"
     cls = PERENNIAL_CATALOGUE.get(espece)
-    nom = cls.name.lower() if cls else _NOMS.get(espece, espece)
+    nom = cls.name.lower() if cls else espece
     return f"fagot d'{nom}" if nom[0] in "aeiouyéèêh" else f"fagot de {nom}"
 
 

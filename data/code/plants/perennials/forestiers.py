@@ -1,7 +1,8 @@
 """
 SYMBIOSE — plants/perennials/forestiers.py
-Les arbres de forêt : chêne, hêtre, bouleau, charme, sapin ; et le noisetier
-(arbuste de haie et de sous-bois, zoochorie ③).
+Les arbres de forêt : chêne, hêtre, bouleau, charme, sapin ; le noisetier
+(arbuste de haie et de sous-bois, zoochorie ③) ; le frêne (arbre de haie, bois de
+manche, outils incarnés ⑤).
 """
 
 from __future__ import annotations
@@ -292,6 +293,79 @@ class HazelTree(PerennialWoody):
 # ---------------------------------------------------------------------------
 # CONIFÈRE PERSISTANT (sprint équilibre invasion ⑤, D10) — source de BRF/aiguilles
 # ---------------------------------------------------------------------------
+
+class AshTree(PerennialWoody):
+    """
+    Fraxinus excelsior — Frêne commun (Oleaceae, comme le jasmin : famille déjà
+    déclarée par le sprint Grimpantes ⑤ — le magazine ouvre donc le frêne à qui
+    maîtrise le jasmin, rapprochement botanique réel et inattendu).
+
+    Ajouté par le sprint OUTILS INCARNÉS ⑤ (règle « le catalogue grandit avec les
+    idées ») : c'est LE bois de manche — dur, nerveux, qui encaisse les chocs sans
+    se fendre (`sim/bois_qualites.QUALITES["frene"]`, posé dès le ③). Arbre de haie
+    et de lisière, sol frais et riche (frênaie-aulnaie des fonds humides, sans être
+    hélophyte). Trois signatures, toutes portées par des leviers EXISTANTS :
+
+      • REJET DE SOUCHE fort — frêne têtard, émondé pour le fourrage et recépé pour
+        les perches : la souche coupée repart en tiges DROITES (le recépage donne un
+        fagot droit au ③ → manches).
+      • SAMARES au vent (`seed_dispersal="anemochore"`) : graine ailée en grappes,
+        semée sous le vent ; anémophile, il fleurit AVANT de feuiller (mi-avril).
+      • HOUPPIER CLAIR (`foliage_density` bas) : feuilles composées qui laissent
+        passer la lumière — sous un frêne, l'herbe pousse (prés-vergers, haies).
+
+    Limites du moteur, NOTÉES (pas de gène neuf, règle du kickoff) : la feuillaison
+    TARDIVE (mai) et la chute PRÉCOCE des feuilles vertes n'ont pas de levier par
+    espèce — `foliage_density_at` est saisonnière commune, l'abscission est portée
+    par le tempo de vie (gène `phenologie_florale`) sur une fenêtre commune.
+    HORS scénario smoke (`archetype=None`, jamais semé par `build_world`) → golden
+    NEUTRE.
+    """
+    family = "Oleaceae"
+    genus  = "Fraxinus"
+    name   = "Frêne"
+    # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
+    # Débourrement tardif = il échappe aux gelées tardives (le gel tendre reste celui
+    # d'un feuillu tempéré : le levier de date n'existe pas par espèce).
+    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 35.0, 33.0, 45.0
+    feuillage = "moyen"  # transpiration (D111 ①) : feuilles composées, folioles minces
+    nectar = 0.0         # anémophile : aucun nectar (D111 ⑦) — les goûts Oleaceae des butineurs restent sans prise
+    shade_tolerance = 1.0  # D111 ②ter : semis tolérant l'ombre du sous-bois, adulte de lumière → intermédiaire [odg]
+    rarity = "Établie"
+    keywords = ["Haie", "Lisière", "Bois de manche", "Têtard"]
+    foliage_density = 0.45           # houppier CLAIR : l'herbe pousse dessous
+    fragilite_bois = 0.6           # D111 ②bis : bois dur et élastique (encaisse les chocs)
+    pollination_mode = "wind"        # anémophile (fleurs nues en bouquets, avant les feuilles)
+    pollination_radius_cm = 700.0
+    reproduction_rate = 0.18         # samares abondantes en grappes
+    seed_dispersal = "anemochore"    # SAMARE ailée : semée sous le vent
+    bloom_forcing_gdd = 8.0          # mi-avril, avant les feuilles (entre cerisier 5 et pommier 15)
+    bloom_duration = 2
+    ph_opt = 7.0                     # sols neutres à calcaires, frais et riches
+    ph_tol = 1.5
+    asphyxie_tolerance_base = 1.5    # supporte le sol frais et l'engorgement passager (≠ hélophyte 3,0)
+    t_germ_opt = 10.0                # samare qui a passé l'hiver : lève au frais du printemps
+    t_germ_tol = 10.0
+    longevity_years = 200
+    rejet_souche = 0.8       # souche ② (D130) : frêne têtard et recépé, rejette fort [ordre de grandeur]
+    maturity_years = 20      # premières samares vers 20-25 ans [odg]
+    girth_max_cm = 30.0        # tronc mûr ~30 cm (pipe model, procédural) ; placeholder → F5
+    age_curve = [(0, 30, 15), (5, 300, 100), (10, 600, 180),
+                 (20, 1100, 300), (50, 2000, 480), (100, 2800, 620)]
+    # --- Croissance procédurale — grand arbre élancé, branches ascendantes ---------
+    # Croissance assez rapide (H(10) ≈ 550 → vitesse ≈ 1,3), flèche tenue (dominance
+    # haute, relâchement moyen) et branches qui REMONTENT (angle 50°, le « candélabre »
+    # du frêne). Gabarit jardin comme le chêne/hêtre. Placeholders → F5.
+    procedural_growth     = True
+    port_archetype        = "ovoide_eleve"
+    growth_speed          = 1.3
+    apical_dominance_base = 2.2
+    auxin_release_scale   = 500.0
+    branch_angle          = 50.0
+    max_height_cm         = 1300.0
+    max_extent_cm         = 450.0
+    foliage_halfwidth     = 55.0      # houppier clair porté par les branches
+
 
 class FirTree(PerennialWoody):
     """

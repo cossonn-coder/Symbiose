@@ -129,8 +129,8 @@ def test_alignement_cles():
     check("toutes les espèces catalogue ont une fiche",
           sans_fiche == [], f"muettes : {sans_fiche}")
     # 48 depuis le sprint PÉRIPHÉRIE ⑥ (ajout du saule, décision D-5) ; 52 depuis
-    # ZOOCHORIE ③ (ajout du noisetier).
-    check("corpus = 52 fiches", len(FICHES) == 52, f"{len(FICHES)}")
+    # ZOOCHORIE ③ (ajout du noisetier) ; 53 depuis OUTILS INCARNÉS ⑤ (frêne).
+    check("corpus = 53 fiches", len(FICHES) == 53, f"{len(FICHES)}")
 
 
 # ---------------------------------------------------------------------------

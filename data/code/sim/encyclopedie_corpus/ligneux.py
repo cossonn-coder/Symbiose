@@ -129,6 +129,29 @@ FICHES_LIGNEUX: dict[str, dict[int, str]] = {
            "passent pas le demi-siècle. Ses chatons précoces sont aussi la première "
            "manne de pollen des abeilles à la sortie de l'hiver.",
     },
+    # Arbre de haie, bois de manche (sprint OUTILS INCARNÉS ⑤, D149). N1 = la
+    # silhouette ; le recépage et le bois de manche ne viennent qu'aux niveaux suivants.
+    "frene": {
+        1: "Grand arbre élancé à l'écorce gris clair, lisse puis finement crevassée, "
+           "aux branches qui remontent en candélabre ; feuilles composées de folioles "
+           "dentées, bourgeons d'un NOIR de velours ; tout l'hiver pendent des grappes "
+           "de graines ailées, brunes et sèches comme du papier.",
+        2: "Pérenne caduc de haie et de lisière, il aime les sols frais, riches, plutôt "
+           "calcaires, et supporte que l'eau y passe sans y croupir. C'est le dernier à "
+           "feuiller au printemps et l'un des premiers à perdre ses feuilles, souvent "
+           "encore vertes. Anémophile : ses fleurs nues, sans pétales, s'ouvrent avant "
+           "les feuilles et lâchent leur pollen au vent. Ses samares mûrissent en "
+           "grappes et partent sous le vent ; elles passent un hiver au sol avant de "
+           "lever. Cousin inattendu du jasmin et de l'olivier.",
+        3: "Le bois des manches : dur, nerveux, il plie sous le choc sans se fendre — "
+           "bêche, hache, fourche, brancard et timon sortaient du frêne. Recépé ou "
+           "étêté, la souche repart en tiges droites qu'on laisse grossir pour les "
+           "manches ; émondé, il nourrissait les bêtes de ses feuilles en été sec. Son "
+           "houppier clair laisse pousser l'herbe dessous, d'où sa place dans les prés "
+           "et les haies. Sa litière, riche et vite décomposée, fait un humus doux où "
+           "travaillent les vers. Mais un manche de frêne laissé dehors pourrit vite : "
+           "on le range.",
+    },
     "charme": {
         1: "Arbre moyen au tronc CANNELÉ, sinueux et « musclé », écorce grise lisse, "
            "feuilles ovales plissées et doublement dentées, fruits en grappes d'ailettes.",
