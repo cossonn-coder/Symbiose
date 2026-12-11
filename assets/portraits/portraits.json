@@ -45,6 +45,22 @@
     "libelle": "hiver (nu)"
    }
   },
+  "AshTree": {
+   "cle": "frene",
+   "port": "arbre",
+   "jeune": {
+    "fichier": "AshTree_jeune.png",
+    "libelle": "jeune"
+   },
+   "mure": {
+    "fichier": "AshTree_mure.png",
+    "libelle": "mûre, pleine saison"
+   },
+   "fin": {
+    "fichier": "AshTree_fin.png",
+    "libelle": "hiver (nu)"
+   }
+  },
   "Basil": {
    "cle": "basilic",
    "port": "Tige",

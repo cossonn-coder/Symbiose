@@ -116,6 +116,7 @@ namespace Symbiose
 				["Fig"]        = new(1.0f, LeafMargin.Lobee,  5, 0.6f, 0.5f, 0.7f, 0), // grande palmatilobée profonde
 				["CherryTree"] = new(1.9f, LeafMargin.Dentee, 0, 0f,  0.9f, 0.1f, 0), // ovale-lancéolé denté, acuminé
 				["WalnutTree"] = new(1.7f, LeafMargin.Entiere, 0, 0f, 0.8f, 0.1f, 5), // composée pennée à folioles entières
+				["AshTree"]    = new(1.9f, LeafMargin.Dentee, 0, 0f,  0.8f, 0.2f, 7), // frêne : composée pennée, folioles dentées
 				["OakTree"]    = new(1.6f, LeafMargin.Lobee,  5, 0.45f,0.2f, 0.3f, 0), // chêne : lobes arrondis + sinus
 				["BeechTree"]  = new(1.7f, LeafMargin.Dentee, 0, 0f,  0.7f, 0.1f, 0), // hêtre : ovale ondulé-denté
 				["BirchTree"]  = new(1.2f, LeafMargin.Dentee, 0, 0f,  0.8f, 0.3f, 0), // bouleau : triangulaire denté

@@ -1,0 +1,30 @@
+{
+ "recette": "outil_broyeur_o1",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"azimut":"sud","elevation_deg":45,"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 4,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 1,
+ "vue": ["Outil.broyeur"],
+ "notes": {"dims_cm":{"haut":72,"large":44,"attache":"milieu de la hauteur (36 cm au-dessus du sol)"},"pieces":"tete* puis manche|moignon à la même attache ; sans manche = tête seule ; rouille = teinte de `metal`"},
+ "poses": {"tete":0},
+ "couches": ["metal","caisse"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 1,
+ "planches": {"x0_5":"outil_broyeur_o1_x0_5.png","x1":"outil_broyeur_o1_x1.png","x2":"outil_broyeur_o1_x2.png","x4":"outil_broyeur_o1_x4.png","x8":"outil_broyeur_o1_x8.png"},
+ "pieces": [
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x0_5","rect":[0,0,15,22],"attache":[9,12]},
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"caisse","planche":"x0_5","rect":[16,0,13,9],"attache":[7,3]},
+  {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x1","rect":[0,0,29,44],"attache":[18,24]},
+  {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"caisse","planche":"x1","rect":[30,0,26,18],"attache":[14,6]},
+  {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x2","rect":[0,0,58,88],"attache":[36,48]},
+  {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"caisse","planche":"x2","rect":[59,0,50,35],"attache":[28,13]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x4","rect":[0,0,117,176],"attache":[72,97]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"caisse","planche":"x4","rect":[118,0,100,71],"attache":[56,27]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x8","rect":[0,0,231,350],"attache":[143,194]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"caisse","planche":"x8","rect":[232,0,198,142],"attache":[111,54]}
+ ]
+}

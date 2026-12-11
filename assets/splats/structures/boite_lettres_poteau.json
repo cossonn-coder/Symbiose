@@ -1,0 +1,24 @@
+{
+ "recette": "boite_lettres_poteau",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"azimut":"sud","elevation_deg":45,"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 4,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 1,
+ "vue": ["BoiteAuxLettres.poteau"],
+ "notes": {"dims_cm":{"haut":100,"cote":8,"attache":"milieu du poteau (50 cm au-dessus du sol)"}},
+ "couches": ["bois"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
+ "planches": {"x0_5":"boite_lettres_poteau_x0_5.png","x1":"boite_lettres_poteau_x1.png","x2":"boite_lettres_poteau_x2.png","x4":"boite_lettres_poteau_x4.png","x8":"boite_lettres_poteau_x8.png"},
+ "pieces": [
+  {"palier":0.5,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"bois","planche":"x0_5","rect":[0,0,3,21],"attache":[1,10]},
+  {"palier":1,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"bois","planche":"x1","rect":[0,0,7,43],"attache":[3,21]},
+  {"palier":2,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"bois","planche":"x2","rect":[0,0,13,85],"attache":[6,42]},
+  {"palier":4,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"bois","planche":"x4","rect":[0,0,27,169],"attache":[13,84]},
+  {"palier":8,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"bois","planche":"x8","rect":[0,0,51,339],"attache":[25,169]}
+ ]
+}

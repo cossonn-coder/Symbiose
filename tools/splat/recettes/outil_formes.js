@@ -1,0 +1,108 @@
+// SYMBIOSE — tools/splat/recettes/outil_formes.js (sprint OUTILS INCARNÉS ⑥)
+// LES FORMES des outils à main (fabrique : recettes/outil.js). Un outil = { couches, lame?, manche?,
+// debout?, o (décalage cm : l'attache en 0), rayon, emprise, dims, tete(ctx, h), manche(ctx, casse, h) }.
+// Repère cm : x est, y haut, z sud (caméra au sud-est : le liseré de tranchant est mis du côté +z,
+// celui qu'on voit). Un outil couché a son axe long ∥ est, la tête à l'ouest (−x), le manche à l'est.
+// Pièces de l'outil (sim/outils.py `pieces`) ↔ couches : lame → `tranchant` (liseré), métal → `metal`,
+// manche → `bois` ; `poignee` (gaines rouges du sécateur) et `caisse` (carter peint du broyeur)
+// ne rouillent pas.
+//
+// 📖 Pédagogie : une lame lue de loin, c'est son FIL — la ligne claire où l'acier a été affûté et
+// renvoie la lumière. Émoussée, le fil s'arrondit et ne brille plus : c'est le seul indice qu'on garde.
+'use strict';
+const { tube, plaque, caisse, lame, manche } = require('./outil');
+
+const M = ['metal', 'bois', 'tranchant'];
+
+module.exports = {
+  // Sécateur 20 cm : lame + contre-lame en crochet, boulon, deux poignées gainées qui s'écartent.
+  secateur: { couches: ['metal', 'poignee', 'tranchant'], lame: true, o: [0, 0, 0], rayon: 13, emprise: 20,
+    dims: { long: 20 },
+    tete(c) {
+      lame(c, [[-1, 0.7, 0.3], [-5, 0.7, 0.6], [-8.5, 0.7, 0.4], [-10, 0.7, -0.2]], [2.4, 2.2, 1.6, 0.6], 0.3, -1);
+      plaque(c, [-5.5, 0.6, -0.9], [1, 0, 0.12], [3.8, 0.35, 0.9], 'metal');
+      plaque(c, [-1.3, 1.1, 0], [1, 0, 0], [0.9, 0.6, 0.9], 'metal');
+      tube(c, [[2.5, 0.9, 1], [2.5, 0.9, -1]], 0.25, 0.25, 'metal');   // ressort
+      for (const s of [1, -1]) tube(c, [[-0.5, 0.9, 0.4 * s], [4, 0.9, 1.3 * s], [10, 0.9, 2.7 * s]], 0.85, 0.95, 'poignee');
+    } },
+
+  // Greffoir 18 cm : lame droite à pointe, mitre de laiton (métal), manche plat de bois.
+  greffoir: { couches: M, lame: true, manche: true, o: [0, 0, 0], rayon: 12, emprise: 18, dims: { long: 18, manche: 9 },
+    tete(c) {
+      lame(c, [[-0.5, 0.5, 0], [-4, 0.5, 0.1], [-7.5, 0.5, 0], [-9, 0.5, -0.4]], [1.8, 1.8, 1.3, 0.3], 0.22, -1);
+      tube(c, [[-0.6, 0.9, 0], [0.8, 0.9, 0]], 1.0, 1.0, 'metal');
+    },
+    manche(c, casse, h) { manche(c, [0.6, 0.9, 0], [9, 0.9, 0], 0.9, 1.05, casse, h); } },
+
+  // Serpe 35 cm : lame large qui se recourbe en BEC vers le sud, virole, manche de bois.
+  serpe: { couches: M, lame: true, manche: true, o: [0, 0, 0], rayon: 22, emprise: 35, dims: { long: 35, manche: 15 },
+    tete(c) {
+      lame(c, [[0, 0.5, 0], [-6, 0.5, 0], [-12, 0.5, 0.2], [-16, 0.5, 1.4]], [4, 4.2, 4, 3.4], 0.3, -1);
+      lame(c, [[-16, 0.5, 1.4], [-18, 0.5, 3.4], [-17.2, 0.5, 5.2]], [3.4, 2, 0.6], 0.28);
+      tube(c, [[-0.5, 1.6, 0], [2.5, 1.6, 0]], 1.8, 1.8, 'metal');
+    },
+    manche(c, casse, h) { manche(c, [2, 1.6, 0], [17, 1.6, 0], 1.6, 1.85, casse, h); } },
+
+  // Hache 75 cm : fer couché à plat (œil, joues, taillant arrondi vers le sud), manche de frêne.
+  hache: { couches: M, lame: true, manche: true, o: [0, 0, -4], rayon: 42, emprise: 75, dims: { long: 75, fer: 18 },
+    tete(c) {
+      for (let i = 0; i < 4; i++) {   // du talon (nord) au taillant (sud) : le fer s'évase et s'amincit
+        const t = i / 3, z = -2 + 12 * t;   // plaques longues qui se recouvrent (sinon : un chapelet de perles)
+        plaque(c, [-33, 1.8 - 1.1 * t, z], [0, 0, 1], [5, 1.8 - 1.1 * t, 2.4 + 4 * t * t], 'metal');
+      }
+      if (c.nette) tube(c, [[-38.5, 1.1, 13], [-36, 1.1, 14.3], [-33, 1.1, 14.8], [-30, 1.1, 14.3], [-27.5, 1.1, 13]], 0.3, 0.3, 'tranchant');
+    },
+    manche(c, casse, h) { manche(c, [-35, 1.8, 0], [38, 1.9, 0], 1.6, 2.1, casse, h); } },
+
+  // Pioche 90 cm : fer en T couché (pointe au nord, panne plate au sud), manche épais.
+  pioche: { couches: ['metal', 'bois'], manche: true, o: [-2, 0, 0], rayon: 50, emprise: 90, dims: { long: 90, fer: 50 },
+    tete(c) {
+      plaque(c, [-44, 2.2, 0], [1, 0, 0], [3.2, 2.2, 3.6], 'metal');
+      tube(c, [[-44, 2, -2], [-44, 1.6, -14], [-44, 1, -25]], 2, 0.3, 'metal');
+      for (let i = 0; i < 4; i++) plaque(c, [-44, 1.6 - 0.25 * i, 5 + 5.5 * i], [0, 0, 1], [5, 1.6 - 0.25 * i, 1.8 + 0.6 * i], 'metal');
+    },
+    manche(c, casse, h) { manche(c, [-46, 2.2, 0], [48, 2.2, 0], 2, 2.2, casse, h); } },
+
+  // Bêche 100 cm : fer plat rectangulaire (fil au bout, à l'ouest), douille, manche, poignée en T.
+  beche: { couches: M, lame: true, manche: true, o: [0, 0, 0], rayon: 55, emprise: 100, dims: { long: 100, fer: 28 },
+    tete(c) {
+      caisse(c, [-36, 0.4, 0], [14, 0.35, 9], 'metal', 1.2);
+      plaque(c, [-22.5, 0.9, 0], [0, 0, 1], [1.2, 0.9, 9.5], 'metal');   // marchepied
+      tube(c, [[-23, 1.3, 0], [-14, 2, 0]], 2.5, 2.0, 'metal');           // douille
+      if (c.nette) tube(c, [[-50.2, 0.8, -8.2], [-50.4, 0.8, 0], [-50.2, 0.8, 8.2]], 0.3, 0.3, 'tranchant');
+    },
+    manche(c, casse, h) {
+      manche(c, [-16, 2, 0], [44, 2, 0], 1.7, 1.7, casse, h);
+      if (!casse) tube(c, [[45, 2, -6], [45, 2, 6]], 1.6, 1.6, 'bois');
+    } },
+
+  // Grelinette 110 cm : traverse, 5 dents, deux douilles, DEUX manches qui s'écartent.
+  grelinette: { couches: ['metal', 'bois'], manche: true, o: [0, 0, 0], rayon: 62, emprise: 110, dims: { long: 110, large: 50 },
+    tete(c) {
+      tube(c, [[-33, 1.6, -22], [-33, 1.6, 22]], 1.6, 1.6, 'metal');
+      for (const z of [-20, -10, 0, 10, 20]) tube(c, [[-33, 1.2, z], [-55, 0.6, z]], 0.9, 0.35, 'metal');
+      for (const s of [-1, 1]) tube(c, [[-33, 1.8, 16 * s], [-26, 1.9, 17 * s]], 2, 1.9, 'metal');
+    },
+    manche(c, casse, h) { for (const s of [-1, 1]) manche(c, [-27, 1.9, 17 * s], [55, 1.9, 27 * s], 1.8, 1.8, casse, h, s + 2); } },
+
+  // Arrosoir 40 cm (debout) : panse ronde, dôme, anse en arc, long bec et sa pomme.
+  arrosoir: { couches: ['metal'], debout: true, o: [11, -18, 0], rayon: 28, emprise: 40, dims: { long: 40, haut: 36 },
+    tete(c) {
+      tube(c, [[0, 0, 0], [0, 26, 0]], 10, 9.6, 'metal');
+      plaque(c, [0, 26, 0], [1, 0, 0], [9.6, 2.5, 9.6], 'metal');
+      tube(c, [[9, 22, 0], [7.5, 32, 0], [0, 35, 0], [-6, 28, 0]], 1, 1, 'metal');
+      tube(c, [[-8, 4, 0], [-20, 18, 0], [-28, 30, 0]], 1.8, 1.0, 'metal');
+      plaque(c, [-29.5, 31.5, 0], [1, 0, 0], [1.2, 2.8, 2.8], 'metal');
+    } },
+
+  // Broyeur 80 cm (debout) : trémie conique, carter peint, pieds, deux roues, timon.
+  broyeur: { couches: ['metal', 'caisse'], debout: true, o: [-4, -36, 0], rayon: 46, emprise: 50, dims: { haut: 72, large: 44 },
+    tete(c) {
+      caisse(c, [0, 32, 0], [18, 11, 15], 'caisse', 2);
+      tube(c, [[0, 43, 0], [0, 72, 0]], 9, 17, 'metal');
+      caisse(c, [0, 18, 15.5], [6, 4, 2], 'metal');                          // goulotte de sortie
+      for (const [x, z] of [[14, 12], [14, -12]]) tube(c, [[x, 22, z], [x + 2, 0, z]], 1.2, 1.2, 'metal');
+      for (const z of [-15, 15]) plaque(c, [-16, 9, z * 1.1], [1, 0, 0], [9, 9 / 0.816, 2.5], 'metal');
+      tube(c, [[16, 38, 0], [30, 60, 0]], 1.3, 1.3, 'metal');
+    } },
+};

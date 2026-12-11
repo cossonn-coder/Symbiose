@@ -36,6 +36,8 @@ namespace Symbiose
 			["faune"] = "faune/", ["carpo"] = "carpo/",
 			// FENÊTRE MÉTÉO ④ : encart du ciel ; girouette avec la maison, anémomètre avec les structures.
 			["ciel"] = "ciel/", ["girouette"] = "maison/", ["anemometre"] = "structures/",
+			// OUTILS INCARNÉS ⑥ : outils posés au jardin, boîte aux lettres (poteau + boîte) et colis.
+			["outil"] = "structures/", ["boite"] = "structures/", ["colis"] = "structures/",
 		};
 
 		/// <summary>Chemin `res://` du fichier `nom` (planche ou manifeste) d'assets/splats.</summary>

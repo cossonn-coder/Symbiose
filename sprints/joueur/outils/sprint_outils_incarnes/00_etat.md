@@ -83,8 +83,8 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 | ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | **FAIT** 2026-12-11 (commit `c3a90b9b`) |
 | ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | **FAIT** 2026-12-11 (commit `37d173d7`) |
 | ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | **FAIT** 2026-12-11 (commit `30070f82`) |
-| ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | **FAIT** 2026-12-11 (non commité, golden INTACT) |
-| ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | à faire |
+| ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | **FAIT** 2026-12-11 (commit `50e65ecd`, golden INTACT) |
+| ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | **FAIT** 2026-12-11 (non commité, golden intact, build vert) — voir §⑥ |
 | ⑦ | `07_vue_cloture.md` — vue Godot, palette, onglets, boîte + chemin, banc, §F5, clôture | à faire |
 
 Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 fruits à l'appentis.
@@ -286,9 +286,48 @@ Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 
   portraits `assets/portraits/AshTree_{jeune,mure,fin}.png` + `portraits.json`. Optionnel : bancs
   `bancs/croissance.py` / `bancs/houppiers.py` (forêt de ports, 12 ligneux → 13) pour juger le port au F5.
 
+### ⑥ Cuisson des pièces, icônes à variantes, rendu du frêne (2026-12-11)
+- **Splats** (`tools/splat/recettes/`, cuits par `cuire.js` au soleil, 4 vues, ×0,5 → ×8, rangés dans
+  `assets/splats/structures/` — préfixes NEUFS `outil`, `boite`, `colis` ajoutés à `lib/rangement.js` ET
+  `visuals/SplatRangement.cs`) : fabrique `outil.js` + formes `outil_formes.js` + 9 enveloppes
+  `outil_{secateur,greffoir,serpe,hache,pioche,beche,grelinette,arrosoir,broyeur}.js`. **Pièce = pose**, toutes
+  à la MÊME attache : `tete_nette`/`tete_emoussee` (outil à lame ; la nette porte le liseré, couche
+  `tranchant`) ou `tete` ; + `manche`/`moignon` (outil à manche ; moignon = 35 % côté tête + 3 éclats au hash).
+  Sans manche = tête seule. Couches : `metal` (rouille = sa teinte à l'affichage, 0 recuisson), `bois`,
+  `tranchant`, `poignee` (sécateur), `caisse` (broyeur). Attache : centre au sol (outil couché, axe ∥ est,
+  tête à l'ouest) ; arrosoir/broyeur DEBOUT → milieu de la hauteur (`dims_cm.attache`).
+  `boite_lettres.js` (boîte tunnel + drapeau, poses `bas`/`leve`, attache = haut du poteau 100 cm) +
+  `boite_lettres_poteau.js` (attache = milieu) ; `colis.js` (carton ficelé, attache au sol).
+- **Écarts** : aucun objet de pose recuit ; `struct_*` existants intacts. `cuire.js` non touché ;
+  `controle_fenetre_meteo.js` : exports ajoutés seulement. Le broyeur est dessiné en machine debout (le
+  registre le dit `en_main` — à trancher au ⑦ : il ne se « tient » pas).
+- **Poids** ajouté (PNG + .import + JSON, 528 fichiers) : **0,51 Mo** [`du -b`]. **CPU** : prises 83 min CPU,
+  7 min 50 s murales (14 en parallèle) + assemblage 8 s ; recuisson hache+pioche (fer en perles corrigé)
+  15 min CPU / 2 min 32 s [VM, n=1, charge 0,3 → 14].
+- **Planches** (lues) : `planche/planche_outils.png` (états × outil ×8, 4 vues ×4),
+  `planche/planche_echelle_outils.png` (porte, boîte bas/levée, colis, outils au sol ×2/×4/×8 — échelles
+  cohérentes : boîte ≈ ½ porte, bêche ≈ ½ porte couchée), outil `tools/splat/controle_outils.js DOSSIER`.
+  Réserves F5 : arrosoir un peu « gélule », roues du broyeur peu lisibles, liseré du sécateur/greffoir à peine
+  visible sous ×8.
+- **Icônes** : `visuals/icones/IconesOutils.cs` (données, 314 LDC 🟡 — pure donnée, une responsabilité : 9
+  grilles + 9 MASQUES `m`/`c`/`t`) + `visuals/IconeOutil.cs` (93 LDC : `Grille(outil, etats)` avec les mots
+  du pont — emousse, rouille, manche_casse, sans_manche ; `manche_use` sans effet visuel (D8) ; `Texture` en
+  cache ; `Variantes` ; `Defauts` branché dans `IconeGeste.Defauts` ; `Liberer` dans `IconeGeste.Liberer`).
+  Rouille = taches S→O, M→B au motif `(x+2y)%3`. Planche `PlancheIcones` étendue (bloc outils sous les
+  familles ; `planche/planche_icones.png`, capture `-I` : 0 défaut).
+- **Frêne** (`AshTree`) : entrées C# ajoutées — `RampesDa.Arbres`, `PlantRenderer.Arbres` (ovoïde, écorce gris
+  clair), `.Leaf` + `.LeafOutline` (composée pennée, 7 folioles dentées), `.Organs` (palette), `.Rameaux` ;
+  portraits `assets/portraits/AshTree_{jeune,mure,fin}.png` (28 Ko, 80 s CPU) + `portraits.json` (+1 espèce,
+  rien d'autre ne bouge ; `.import` à générer par Godot). **Non faits (reliquats)** : écorce `ecorce.js`
+  (l'atlas `ecorces.json` se ré-assemble ENTIER = recuisson des essences existantes, interdite ici) ; fleurs
+  nues (`FleurSnes` : ni chaton ni fleur dédiée) ; samares (`FruitsArbre`) ; bancs de ports.
+- **Golden** `bce813af…` **intact** ; `dotnet build` **vert** (0 avertissement).
+
 ## REPRISE
-①②③④ commités (`185e7d49`, `c3a90b9b`, `37d173d7`, `30070f82`) ; ⑤ fait (non commité au moment de
-l'écriture, golden `bce813af…` intact). Prochain : ⑥ `06_cuisson_icones.md` — y ajouter les besoins de
-rendu du frêne (§⑤ ci-dessus). À garder pour ⑦ : la vue doit remplacer `acheter_outil` (AtelierPanel,
-BancAccesGestes C#) par `commander_objet`/`prendre_colis` et lire `magazine.objets`, `player.boite`,
-`world.boite_aux_lettres` ; tables C# par classe pour `AshTree`.
+①→⑤ commités ; ⑥ fait (non commité, golden `bce813af…` intact, build vert). Prochain : ⑦
+`07_vue_cloture.md`. À garder pour ⑦ : composer les pièces `outil_<nom>` (manche|moignon PUIS tête, même
+attache ; `metal` teinté rouille selon `etat`) aux positions `player.outils` ; boîte = poteau (attache milieu,
+50 cm) + `boite_lettres` (attache 100 cm, pose `leve` si `player.boite.drapeau`) ; colis au pied ; icônes
+d'outil par `IconeOutil.Texture(outil, etat, échelle)` ; remplacer `acheter_outil` (AtelierPanel,
+BancAccesGestes C#) par `commander_objet`/`prendre_colis`, lire `magazine.objets`, `player.boite`,
+`world.boite_aux_lettres`. Reliquats frêne : écorce, fleurs nues, samares.

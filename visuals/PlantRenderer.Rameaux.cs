@@ -37,6 +37,7 @@ namespace Symbiose
 			["AppleTree"]    = new(7f, 60f, 0.95f, -0.10f, 3, 7, FormeFeuille.Dentee, 10f, 0.5f),      // étalé ; ovale denté, 5-10 cm
 			["CherryTree"]   = new(6f, 65f, 0.70f,  0.20f, 3, 6, FormeFeuille.Scie, 13f, 0.42f),       // ovoïde étagé ; pointue dentée, 7-14 cm
 			["WalnutTree"]   = new(6f, 75f, 0.90f,  0.00f, 3, 2, FormeFeuille.Composee, 32f, 0.4f),    // composée, 20-40 cm : peu de feuilles
+			["AshTree"]      = new(5f, 70f, 0.75f,  0.20f, 3, 2, FormeFeuille.Composee, 28f, 0.4f),    // frêne : rameaux gros, opposés ; composée, 20-35 cm
 			["OakTree"]      = new(7f, 65f, 1.05f, -0.05f, 3, 6, FormeFeuille.Lobee, 13f, 0.5f),       // tortueux ; lobée, 7-14 cm
 			["BeechTree"]    = new(8f, 60f, 1.15f, -0.15f, 3, 7, FormeFeuille.Ovale, 10f, 0.55f),      // plans horizontaux ; ovale, 5-10 cm
 			["BirchTree"]    = new(8f, 75f, 0.55f, -0.85f, 3, 9, FormeFeuille.Scie, 7f, 0.6f),         // pendant ; triangulaire, 3-7 cm

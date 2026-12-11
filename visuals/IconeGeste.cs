@@ -194,6 +194,7 @@ namespace Symbiose
 			foreach (string verbe in IconesSplats.Verbes())
 				if (GrilleCs(verbe) == null) defauts.Add($"{verbe} : icône cuite sans grille C# de repli");
 			foreach (string e in IconesSplats.Ecartees) defauts.Add($"splats {e} (repli sur la grille C#)");
+			defauts.AddRange(IconeOutil.Defauts());   // OUTILS INCARNÉS ⑥ : icônes d'outils à variantes
 			return defauts;
 		}
 
@@ -215,6 +216,7 @@ namespace Symbiose
 		{
 			foreach (ImageTexture tex in _cache.Values) tex.Dispose();
 			_cache.Clear();
+			IconeOutil.Liberer();   // OUTILS INCARNÉS ⑥ : cache des icônes d'outils à variantes
 		}
 	}
 }

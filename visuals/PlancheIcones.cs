@@ -10,6 +10,9 @@
 // Les fonds sont ceux sur lesquels l'icône vivra : gazon et terre (curseur posé
 // sur le jardin), plaque sombre (case de la palette et du tiroir). Aucun nom
 // affiché : l'ordre des blocs et des colonnes est imprimé au journal.
+// OUTILS INCARNÉS ⑥ : sous les blocs, les ICÔNES D'OUTILS dans leurs états (IconeOutil) —
+// un groupe par outil, une colonne par état (neuf, émoussé, rouillé, manche cassé, sans
+// manche, pire cumul), ×3 sur le gazon puis ×2 sur la plaque sombre ; 5 outils par ligne.
 // Banc VM : `tools/capture_vm.sh -I` (= --capture-icones=1). Pas un livrable
 // joueur. C'est l'outil de contrôle des tronçons ② à ④ du sprint.
 //
@@ -40,6 +43,10 @@ namespace Symbiose
 				blocs.Add($"{nom} [{string.Join(", ", grilles.Keys)}]");
 			GD.Print($"[PlancheIcones] blocs (haut → bas, puis colonne de droite) : {string.Join(" ; ", blocs)}. "
 				+ "Par bloc : ×4, silhouette ×4, puis ×2 et silhouette ×2.");
+			var outils = new List<string>();
+			foreach (string o in IconesOutils.Outils.Keys)
+				outils.Add($"{o} [{string.Join(" | ", IconeOutil.Variantes(o).ConvertAll(v => string.Join("+", v)))}]");
+			GD.Print($"[PlancheIcones] outils (sous les blocs, 5 par ligne) : {string.Join(" ; ", outils)}.");
 		}
 
 		public override void _Draw()
@@ -52,6 +59,28 @@ namespace Symbiose
 				int i = 0;
 				foreach (string verbe in IconeGeste.Familles[b].Grilles.Keys)
 					DessinerGeste(verbe, x0 + i++ * PasColonne, y0);
+			}
+			DessinerOutils(Marge + BlocsParColonne * HautBloc + Ecart);
+		}
+
+		// OUTILS INCARNÉS ⑥ : chaque outil, chaque état lisible (cf. en-tête).
+		private void DessinerOutils(float y0)
+		{
+			const int Moyen = 3;
+			float pas = IconeGeste.Cote * Moyen + 4f, haut = IconeGeste.Cote * Moyen + 4f + CotePetit + Ecart;
+			int k = 0;
+			foreach (string outil in IconesOutils.Outils.Keys)
+			{
+				float x = Marge + (k % 5) * (6 * pas + 2f * Ecart), y = y0 + (k / 5) * haut;
+				int i = 0;
+				foreach (string[] etats in IconeOutil.Variantes(outil))
+				{
+					float xi = x + i++ * pas;
+					DrawTexture(IconeOutil.Texture(outil, etats, Moyen), new Vector2(xi, y));
+					Plaque(xi, y + pas, CotePetit, Palette16.MaitreSombre);
+					DrawTexture(IconeOutil.Texture(outil, etats, Petit), new Vector2(xi, y + pas));
+				}
+				k++;
 			}
 		}
 

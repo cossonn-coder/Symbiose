@@ -169,4 +169,6 @@ function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { ciel, girouette, anemometre, init: d => { SPLATS = d; } };
+module.exports = { ciel, girouette, anemometre, init: d => { SPLATS = d; },
+  // OUTILS INCARNÉS ⑥ : briques de scène reprises par controle_outils.js.
+  scene, poser, boite, ecrire, manifeste: n => manifeste(n) };

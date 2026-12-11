@@ -29,6 +29,8 @@ const FAMILLES = {
   maison: 'maison', struct: 'structures', faune: 'faune', carpo: 'carpo',
   // FENÊTRE MÉTÉO ④ : pièces de l'encart du ciel ; girouette rangée avec la maison, anémomètre avec les structures.
   ciel: 'ciel', girouette: 'maison', anemometre: 'structures',
+  // OUTILS INCARNÉS ⑥ : outils posés au jardin, boîte aux lettres (poteau + boîte) et colis.
+  outil: 'structures', boite: 'structures', colis: 'structures',
 };
 
 // Sous-dossier (relatif à assets/splats) d'un nom de fichier ou de recette ; '' = racine.

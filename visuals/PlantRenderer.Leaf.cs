@@ -86,6 +86,7 @@ namespace Symbiose
 				["Fig"]        = new(LeafShape.Lobee,     1.0f, 5, true),  // grande feuille palmilobée
 				["CherryTree"] = new(LeafShape.Elliptique, 1.9f, 0, true), // limbe ovale-lancéolé
 				["WalnutTree"] = new(LeafShape.Composee,  1.7f, 5, false), // feuille composée pennée
+				["AshTree"]    = new(LeafShape.Composee,  1.9f, 7, true),  // frêne : composée pennée, folioles dentées
 				["OakTree"]    = new(LeafShape.Lobee,     1.6f, 5, false), // limbe lobé caractéristique
 				// --- Essences migrées en croissance procédurale (D91 T4) -----
 				["BeechTree"]  = new(LeafShape.Elliptique, 1.7f, 0, true),  // hêtre : ovale ondulé-denté
