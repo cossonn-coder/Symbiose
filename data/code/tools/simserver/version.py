@@ -972,7 +972,10 @@ from __future__ import annotations
 #       posé. `observer` (survol de plante, `signe` optionnel) peut faire découvrir le
 #       concept `météo` (pluie observée, `sim/observation_pluie.py`). `debug` gagne l'op
 #       `instruments_meteo` (pose les trois marqueurs). Golden neutre.
-ENGINE_VERSION = "0.6.28"
+# 0.6.29 (ENCART MUET ①, D151) : `ciel` gagne `lisible` (bool, palier météo ≥ 3 —
+#       `sim.ciel.LECTURE_PALIER`) ; sous ce palier l'encart n'écrit aucun texte.
+#       Ajout rétro-compatible. Golden neutre.
+ENGINE_VERSION = "0.6.29"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

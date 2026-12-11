@@ -14,11 +14,15 @@ Source : D151 (a)(b), rattaché à D54 (a). Golden **`bce813af…` intact à tou
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_moteur_pont.md` — `LECTURE_PALIER`, `CielSemaine.lisible`, `ciel.lisible` au pont 0.6.29, tests | à faire |
+| ① | `01_moteur_pont.md` — `LECTURE_PALIER`, `CielSemaine.lisible`, `ciel.lisible` au pont 0.6.29, tests | **FAIT** 2026-12-11 (golden `bce813af…` intact) |
 | ② | `02_vue_encart.md` — libellés gatés, lecture tirée de l'état peint, banc `-Z ciel`, §F5, clôture | à faire |
 
 ## Mesures / verdicts
-(à remplir par les tronçons)
+- ① : `sim/ciel.py` `LECTURE_PALIER = 3` + `CielSemaine.lisible` ; pont `ciel.lisible`, version **0.6.29**
+  (attendus de version bumpés dans `tests/simserver/{voix,conteneurs,structures,delta}.py`).
+  `tests.test_ciel_compose` vert (nouveau `test_lisible_gate_par_palier` : paliers 0-4, signe du composé
+  présent partout, nom au 4). Aucune suite simserver ne teste le bloc `ciel` → pas de test pont ajouté.
+  `signe_compose` NON vidé sous le palier (liseré rouge). Golden `bce813af…` inchangé.
 
 ## REPRISE
-Lancer `/sprint-auto sprint_encart_muet` (① puis ②). Après ② : F5 de Nico (checklist §F5 écrite par ②).
+① FAIT (non commité au moment de l'écriture). Prochain : ② `02_vue_encart.md`. Après ② : F5 de Nico (checklist §F5 écrite par ②).

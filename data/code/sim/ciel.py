@@ -47,6 +47,13 @@ COMPOSE_SEUIL = 1.8
 # QUE la lecture, jamais l'événement (déterminisme simulatoire intact).
 NOMMAGE_PALIER = 4
 
+# Palier de maîtrise « météo » à partir duquel le joueur LIT le ciel en mots (D151, E1-E6).
+# 3 = « maîtrise », le palier où le carnet bascule en interprétatif. Sous ce palier,
+# l'encart est MUET : aucun texte, le préavis passe uniquement par l'image (ciel plombé,
+# liseré rouge). Gate CÔTÉ MOTEUR, même modèle que NOMMAGE_PALIER : la vue reste bête,
+# elle reçoit `lisible` et n'en décide rien. Lecture seule — l'événement n'est pas touché.
+LECTURE_PALIER = 3
+
 # Signe diégétique INTENSIFIÉ du composé (§3.b) — donnée, voix naturaliste, français
 # accentué. Aucune logique de rendu, aucun chiffre (philo #5) : la couche d'affichage
 # (encart ④) traduira ces libellés en ciel qui vire au plomb.
@@ -97,6 +104,7 @@ class CielSemaine:
     signes: tuple[WeatherSign, ...]   # signes lisibles 1-2 sem en avant (par événement)
     signe_compose: tuple[str, ...]    # signe intensifié SI composé, () sinon (perceptif)
     nom_compose: str | None           # nom du composé — seulement si palier ≥ seuil
+    lisible: bool                     # le joueur lit le ciel en mots (palier ≥ LECTURE_PALIER)
 
 
 def ciel_semaine(seed: int, week: int, palier_climat: int = 0,
@@ -111,8 +119,12 @@ def ciel_semaine(seed: int, week: int, palier_climat: int = 0,
       - `signes` : les signes des événements qui tombent dans 1..`horizon` semaines
         (`weather_signs`, chacun avec son masque `signed` §4.3) ;
       - `convergence` + `signe_compose` : le préavis du composé (a/b). Le signe
-        intensifié est TOUJOURS présent dès qu'un composé approche (le ciel s'assombrit
-        pour tous, §5) — seul le `nom_compose` dépend du palier de maîtrise climat.
+        intensifié est TOUJOURS présent dès qu'un composé approche : la vue s'en sert
+        pour allumer son EFFET visuel (ciel plombé, liseré rouge), montré à tous (§5).
+        Son LIBELLÉ, lui, n'est plus affiché sous le palier de lecture (D151) ;
+      - `lisible` : vrai au palier ≥ `LECTURE_PALIER` — l'encart peut écrire sa ligne
+        de lecture ; faux dessous, l'encart reste muet (seule l'image parle) ;
+      - `nom_compose` : le nom du composé, joint seulement au palier ≥ `NOMMAGE_PALIER`.
 
     Le filtrage fin des `signes` selon le palier reste à la charge de l'appelant
     (couche UI / D12), comme pour `weather_signs`.
@@ -132,4 +144,5 @@ def ciel_semaine(seed: int, week: int, palier_climat: int = 0,
         signes=signes,
         signe_compose=signe_compose,
         nom_compose=nom,
+        lisible=palier_climat >= LECTURE_PALIER,
     )

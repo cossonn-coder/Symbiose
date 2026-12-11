@@ -10,13 +10,15 @@ On vérifie la LECTURE agrégée de la météo (aucun champ de simulation touch�
   3. Masque de maîtrise (§4.3/§5) : le NOM du composé n'apparaît qu'au palier ≥ seuil ;
      sous le seuil, le ciel s'assombrit quand même (signe intensifié présent) mais rien
      ne le nomme.
+  4. Encart muet (D151) : `lisible` faux aux paliers 0-2, vrai à 3-4 ; le signe du
+     composé reste présent à tous les paliers (il allume le liseré côté vue).
 
 Lancement : python3 -m tests.test_ciel_compose   (depuis data/code/)
 """
 
 from sim.ciel import (
     convergence, ciel_semaine, est_compose,
-    COMPOSE_SEUIL, NOMMAGE_PALIER, NOM_COMPOSE,
+    COMPOSE_SEUIL, NOMMAGE_PALIER, NOM_COMPOSE, LECTURE_PALIER,
 )
 
 SEED = 12345
@@ -63,11 +65,25 @@ def test_nom_compose_masque_par_palier():
     assert novice.convergence == expert.convergence >= COMPOSE_SEUIL
 
 
+def test_lisible_gate_par_palier():
+    """D151 : l'encart ne lit le ciel en mots qu'au palier ≥ LECTURE_PALIER (3). Le
+    signe du composé, lui, reste transmis à tous les paliers (effet visuel pour tous) ;
+    le nom du composé garde son propre seuil (palier 4)."""
+    assert LECTURE_PALIER == 3
+    for palier in range(0, 5):
+        cs = ciel_semaine(SEED, WEEK_APPROCHE, palier_climat=palier)
+        assert cs.lisible is (palier >= 3), f"palier {palier} : lisible={cs.lisible}"
+        assert cs.signe_compose, f"palier {palier} : le signe du composé doit rester"
+        attendu = NOM_COMPOSE if palier >= NOMMAGE_PALIER else None
+        assert cs.nom_compose == attendu, f"palier {palier} : nom={cs.nom_compose}"
+
+
 def main():
     test_convergence_superieure_a_semaine_calme()
     test_ciel_semaine_pur()
     test_nom_compose_masque_par_palier()
-    print("[ciel_compose] PASS — convergence + pureté + masque de maîtrise")
+    test_lisible_gate_par_palier()
+    print("[ciel_compose] PASS — convergence + pureté + masque de maîtrise + encart muet")
     return 0
 
 

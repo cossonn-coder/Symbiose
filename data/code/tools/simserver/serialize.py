@@ -507,6 +507,9 @@ class SerializeMixin:
         # calendrier (philo #5). Le NOMMAGE est masqué CÔTÉ MOTEUR : `ciel_semaine`
         # ne joint `nom_compose` que si le palier maîtrise météo suffit (§4.2) —
         # la vue reçoit un nom déjà gaté, elle ne décide rien (« Godot bête »).
+        # Même gate pour la LECTURE en mots (D151, 0.6.29) : `lisible` vrai au palier
+        # météo ≥ 3 ; dessous l'encart reste muet (seule l'image et le liseré parlent —
+        # `signe_compose` reste donc transmis à tous pour allumer le liseré).
         # Évalué au front courant `last` (= dernière semaine simulée, même repère
         # que `weather`) → les signes portent sur les semaines À VENIR. PURE lecture
         # (fonctions météo pures, zéro RNG) → golden NEUTRE. À l'init (rien simulé)
@@ -525,6 +528,7 @@ class SerializeMixin:
             ],
             "signe_compose": list(cs.signe_compose),
             "nom_compose": cs.nom_compose,
+            "lisible": cs.lisible,
         }
         # Bloc joueur (tranche 4, lecture seule) : la vue affiche la Vigueur
         # au HUD. vigueur_max passe par la façade (bonus maîtrise compris).
