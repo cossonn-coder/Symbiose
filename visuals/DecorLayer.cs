@@ -273,15 +273,17 @@ namespace Symbiose
 				// FLUIDITÉ PC ③ : tapis du kit (DecorLayer.Patchwork.cs) sous les arbres.
 				// LEVIERS ⑤ : EnHaut = pièces hautes, devant le jardin si le bord est côté
 				// caméra (DecorLayer.Devant.cs) ; le tapis reste au sol, derrière.
-				case Motif.Foret:   DrawTapis(s, Tapis.OurletForet); EnHaut(s, () => DrawForet(s)); break;
+				// OUTILS INCARNÉS ⑦ : le chemin de la boîte aux lettres (DecorLayer.Chemin.cs),
+				// peint sur le tapis et sous les arbres.
+				case Motif.Foret:   DrawTapis(s, Tapis.OurletForet); DrawChemin(s); EnHaut(s, () => DrawForet(s)); break;
 				case Motif.Riviere: DrawRiviere(s);     break;
 				case Motif.Falaise: DrawTapis(s, Tapis.Pierrier); EnHaut(s, () => DrawFalaise(s)); break;
 				// FRICHE (D73 ⑦) : l'ourlet fleuri de la prairie PLUS les ligneux
 				// épars (DrawForet, dont la densité et la taille viennent du moteur —
 				// une friche à 0.20 de densité et sans canopée donne des ronciers
 				// rabougris, pas une futaie).
-				case Motif.Friche:  DrawTapis(s, Tapis.Friche); EnHaut(s, () => DrawForet(s)); break;
-				default:            DrawTapis(s, Tapis.Prairie); break;
+				case Motif.Friche:  DrawTapis(s, Tapis.Friche); DrawChemin(s); EnHaut(s, () => DrawForet(s)); break;
+				default:            DrawTapis(s, Tapis.Prairie); DrawChemin(s); break;
 			}
 		}
 

@@ -31,6 +31,9 @@ namespace Symbiose
 		private double _vigueur = -1;
 		private double _vigueurMax = -1;
 
+		/// <summary>OUTILS INCARNÉS ⑦ : réponse d'une commande d'objet (snapshot joint) → monde.</summary>
+		public System.Action<Godot.Collections.Dictionary> SurReponse;
+
 		protected override void Remplir()
 		{
 			AfficherOffres();
@@ -45,6 +48,7 @@ namespace Symbiose
 			ViderContenu();
 			AjouterBandeauVigueur();
 
+			AfficherCatalogueObjets();   // outils et matériaux à commander (⑦)
 			var offres = Bridge.MagazineOffres();
 			if (offres.Count == 0)
 			{
@@ -69,6 +73,51 @@ namespace Symbiose
 				b.Pressed += () => AfficherFiche(espece);
 				Contenu.AddChild(b);
 			}
+		}
+
+		// ---------------------------------------------------------------------
+		// CATALOGUE D'OBJETS (OUTILS INCARNÉS ⑦, conception §5, D13) — le magazine étendu
+		// aux objets : chaque commande part par la poste, le colis arrive la SEMAINE
+		// SUIVANTE à la boîte aux lettres (drapeau levé). Le pont dit l'offre, le coût et
+		// si c'est un rachat (outil très rouillé) ; la vue relaie le verdict.
+		// ---------------------------------------------------------------------
+
+		private void AfficherCatalogueObjets()
+		{
+			var objets = Bridge.MagazineObjets();
+			if (objets.Count == 0) return;
+			var titre = new Label { Text = "Catalogue d'objets (livrés à la boîte aux lettres)" };
+			titre.AddThemeFontSizeOverride("font_size", 22);
+			Contenu.AddChild(titre);
+			foreach (var ov in objets)
+			{
+				var o = ov.AsGodotDictionary();
+				string cle = o["objet"].AsString();
+				string rachat = o["rachat"].AsBool() ? " — remplacer l'ancien" : "";
+				var b = new Button
+				{
+					Text = $"Commander : {WorldView.NomObjet(cle)}{rachat}  (Vigueur {o["cout_vigueur"].AsDouble():F0})",
+					Alignment = HorizontalAlignment.Left,
+				};
+				b.Pressed += () => Commander(cle);
+				Contenu.AddChild(b);
+			}
+			Contenu.AddChild(new HSeparator());
+		}
+
+		private void Commander(string objet)
+		{
+			var resp = Bridge.CommanderObjet(objet);
+			string message = "commande impossible (moteur injoignable)";
+			if (resp != null && resp.ContainsKey("result"))
+			{
+				var r = resp["result"].AsGodotDictionary();
+				message = r["message"].AsString();
+				_vigueur = r["vigueur"].AsDouble();
+				_vigueurMax = r["vigueur_max"].AsDouble();
+			}
+			SurReponse?.Invoke(resp);
+			AfficherOffresAvecFeedback(message);
 		}
 
 		// ---------------------------------------------------------------------

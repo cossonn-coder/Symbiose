@@ -207,6 +207,10 @@ namespace Symbiose
 					// Idem pot > maison quand un geste de pot est armé (pot posé au pied
 					// d'une façade ; les godets DANS la maison passent par l'onglet
 					// « Semis intérieur » depuis D148 — WorldView.SemisInterieur.cs).
+					// Outils incarnés ⑦ : la boîte aux lettres (colis + Courrier) et un outil
+					// posé au jardin (le saisir) passent avant le geste (WorldView.Boite/.Outils.cs).
+					if (ClicSurBoite(canvas) || ClicSurOutil(canvas))
+						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");
 					else

@@ -84,8 +84,8 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 | ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | **FAIT** 2026-12-11 (commit `37d173d7`) |
 | ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | **FAIT** 2026-12-11 (commit `30070f82`) |
 | ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | **FAIT** 2026-12-11 (commit `50e65ecd`, golden INTACT) |
-| ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | **FAIT** 2026-12-11 (non commité, golden intact, build vert) — voir §⑥ |
-| ⑦ | `07_vue_cloture.md` — vue Godot, palette, onglets, boîte + chemin, banc, §F5, clôture | à faire |
+| ⑥ | `06_cuisson_icones.md` — splats pièces/boîte/colis, icônes grilles à variantes | **FAIT** 2026-12-11 (commit `5dd482b7`) |
+| ⑦ | `07_vue_cloture.md` — vue Godot, palette, onglets, boîte + chemin, banc, §F5, clôture | **FAIT** 2026-12-11 (non commité, golden intact, build vert) — voir §⑦ |
 
 Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 fruits à l'appentis.
 
@@ -323,11 +323,77 @@ Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 
   nues (`FleurSnes` : ni chaton ni fleur dédiée) ; samares (`FruitsArbre`) ; bancs de ports.
 - **Golden** `bce813af…` **intact** ; `dotnet build` **vert** (0 avertissement).
 
+### ⑦ Vue Godot, banc, clôture (2026-12-11)
+- **Fichiers NEUFS** : `core/SimBridge.Outils.cs` (SimBridge devient `partial` ; 7 commandes + `MagazineObjets` ;
+  leurs snapshots passent en DELTA comme `action`), `world/WorldView.Outils.cs` (objets au jardin, clic = saisir,
+  armement d'un geste = saisir l'outil rangé / reposer le tenu, palette grisée « au jardin », icône de l'outil
+  tenu au curseur, `garder_bois`, `NomObjet` en français), `world/WorldView.Boite.cs` (boîte + clic = prendre
+  les colis ET ouvrir le Courrier, chemin posé au décor), `visuals/OutilNode.cs` (manche|moignon PUIS tête,
+  rouille = teinte du métal, repli en aplats), `visuals/BoiteAuxLettresNode.cs` (poteau, boîte bas/levé, colis
+  au pied le long du bord), `visuals/DecorLayer.Chemin.cs` (bande de terre + 2 ornières + herbe, arbres et
+  sous-bois sautés sur la bande), `world/AppentisPanel.cs` (onglet NEUF, en mots), `world/AtelierPanel.cs`
+  refondu (outils : lieu + état en mots, affûter, emmancher avec un fagot choisi, ranger ; construire panier
+  / tuteurs par fagot), `world/AtelierPanel.Vitrine.cs` (ancienne vitrine CONSERVÉE, plus appelée),
+  `world/WorldView.BancOutils.cs` + option `tools/capture_vm.sh -X`.
+- **Retouches** (une ligne chacune) : Snapshot (`AppliquerOutils`, `AppliquerBoite`), Controls (boîte puis
+  outil avant le geste), Curseur, Actions (`SelectGeste` → `OutilAuChangementDeGeste`), ActionDispatch
+  (`garder_bois`), Palette, Maison (`BuildBoiteAuxLettres`), WorldView (`PoserCheminDansLaLisiere` avant le
+  Build du décor ; `cost` lu tolérant : les réponses d'outil n'en ont pas), Hub (onglets), MagazinePanel
+  (section « Catalogue d'objets » en tête, bouton Commander), GesteIcon (`AuJardin`), Reglages +
+  ReglagePastille (réglage Bois : brins épars / fagot lié), DecorLayer (`DrawChemin` sous les arbres),
+  DecorLayer.Arbres/.Houppiers (filtre `SurChemin`).
+- **Décisions / écarts** : (a) **broyeur** : le registre reste `en_main` (moteur intouché) — lu comme
+  « poussé avec soi » : au jardin il est DEBOUT (pièce cuite), en main il est l'icône au curseur ; à juger F5.
+  (b) **Chemin** : peint SEULEMENT dans la lisière (de 0 à 9 m hors du monde, dans l'axe du pont) — dans le
+  jardin il passerait sur une tuile simulée (seed 42 : tuile O traversée), la vue mentirait ; pas peint côté
+  rivière/falaise (ni gué ni rampe). (c) La boîte est À L'INTÉRIEUR du monde (50 cm du bord, géométrie du ④),
+  sur la tuile de bord. (d) Drapeau : ouvrir le Courrier marque lu côté moteur, le drapeau ne retombe qu'au
+  snapshot suivant (la vue ne décide pas). (e) Commandes d'outil depuis le monde = créneau `_pendingAction`
+  (une à la fois ; occupé → « un geste est en cours ») ; depuis un panneau = appel synchrone + snapshot
+  appliqué aussitôt. (f) Palette grisée seulement sur les CASES de la barre (pas dans le tiroir). (g) Affûter
+  n'est proposé que si la lame est émoussée ; le manche que s'il est fatigué/cassé/absent.
+- **Banc** `tools/capture_vm.sh --no-build -b full -X -o DIR` : 1 min 23 s murales [VM, n=1, charge ~3] →
+  `planche/banc_07/` (outils_o{0-3}_x{4,8}.png, boite_o{0-3}_{bas,leve}.png), lues : 9 outils × 5 états
+  lisibles à ×4 (rouille brune, moignon, sans manche), tri correct derrière la maison (vue 2), drapeau rouge
+  levé visible, bande de chemin visible ; réserves : boîte en partie masquée par la végétation de lisière
+  devant elle (vue 0), grille dense (les bêches de 100 cm se chevauchent — artefact du banc).
+- **Golden** `bce813af…` **intact** (moteur non touché) ; `dotnet build` **vert** (0 avertissement).
+- **Taille (LDC)** : `SimBridge.cs` 354 🟡 (+1), `WorldView.cs` 315 🟡 (+1), `WorldView.Snapshot.cs` 309 🟡 (+4),
+  `ActionDispatch` 289, `MagazinePanel` 180, `WorldView.Outils.cs` 165 ; nouveaux ≤ 165. Aucun > 400.
+
+## F5 (checklist exhaustive pour Nico — monde `full`)
+⚠ **Vigueur infinie ON à repasser OFF avant packaging.**
+1. **Départ** : arrosoir, sécateur, bêche posés au jardin près de la maison (pièces visibles, couchés ; arrosoir
+   debout). Aucun outil en main ; gestes à mains nues (arracher, écraser, glaner…) marchent.
+2. **Palette** : `arroser`/`couper`/`tailler`/`becher` grisés tant que leur outil est au jardin, info-bulle « —
+   outil au jardin » ; les armer dit « … : au jardin, va le chercher » ; cliqués, le moteur refuse sans Vigueur
+   (animation de refus).
+3. **Saisir** : clic sur l'outil au sol → il disparaît du sol, son icône suit le curseur (en bas à gauche) ; le
+   geste fonctionne ; zone de clic assez large aux paliers ×4/×8 ?
+4. **Reposer** : armer un geste d'un autre outil (ou à mains nues) → l'outil retombe au dernier point d'usage.
+5. **Ranger** : onglet Atelier → « Ranger … à l'abri » (outil en main) ; ensuite armer son geste le saisit
+   en un clic depuis la palette (pas grisé).
+6. **Usure visible** : lame émoussée (fil clair disparu, icône et sol), rouille brune au métal laissé dehors,
+   manche cassé = moignon, sans manche = tête seule ; un geste à lame émoussée coûte plus (ressenti) ; manche
+   cassé → refus sans Vigueur.
+7. **Affûter** : outil émoussé rangé → bouton « Affûter » à l'Atelier, l'icône redevient nette.
+8. **Bois** : tailler/couper/abattre/recéper/étêter montrent le réglage (brins épars / fagot lié) ; « garder »
+   → l'onglet **Appentis** liste le fagot en mots (espèce, grosseur, droit/tordu, vert→sec en ~8 semaines) ;
+   glaner ajoute du bois mort mêlé ; feuilles affichées.
+9. **Manche** : bêche au manche cassé rangée + fagot droit 2,5-4 cm ≥ 80 cm → « Emmancher avec : … » ;
+   tuteurs depuis un fagot fin ; panier d'osier après la lettre de vannerie de Gaston (saule recépé fin).
+10. **Catalogue** : onglet Magazine, section « Catalogue d'objets » en tête : commander (Vigueur payée) →
+    semaine suivante, drapeau levé + colis au pied de la boîte → clic sur la boîte : colis pris (outil en main)
+    et Courrier ouvert ; drapeau baissé au snapshot suivant. Rachat d'un outil très rouillé proposé.
+11. **Girouette** par le catalogue (après la fenêtre météo) → coq sur la cheminée à la prise du colis.
+12. **Boîte + chemin** aux 4 orientations (touche de rotation) : boîte à sa place, lisible, pas noyée dans la
+    lisière ; chemin de terre dans l'axe, sans arbres dessus ; côté rivière/falaise : pas de chemin (accepté ?).
+13. **Broyeur** : commandé, il se tient « en main » (icône) et se pose DEBOUT au jardin — ça te va ?
+14. **Frêne** au monde full (tuile est, argile) : port, feuille composée, portraits (écorce/fleurs/samares en
+    reliquat).
+15. Rotation de vue : outils et boîte restent à leur place ; aucun outil fantôme.
+
 ## REPRISE
-①→⑤ commités ; ⑥ fait (non commité, golden `bce813af…` intact, build vert). Prochain : ⑦
-`07_vue_cloture.md`. À garder pour ⑦ : composer les pièces `outil_<nom>` (manche|moignon PUIS tête, même
-attache ; `metal` teinté rouille selon `etat`) aux positions `player.outils` ; boîte = poteau (attache milieu,
-50 cm) + `boite_lettres` (attache 100 cm, pose `leve` si `player.boite.drapeau`) ; colis au pied ; icônes
-d'outil par `IconeOutil.Texture(outil, etat, échelle)` ; remplacer `acheter_outil` (AtelierPanel,
-BancAccesGestes C#) par `commander_objet`/`prendre_colis`, lire `magazine.objets`, `player.boite`,
-`world.boite_aux_lettres`. Reliquats frêne : écorce, fleurs nues, samares.
+**Sprint clos côté code** (①→⑦ ; ⑦ non commité, golden `bce813af…` intact, build vert). Reste : F5 de Nico
+(§F5 ci-dessus) ; reliquats frêne (écorce, fleurs nues, samares) ; D152, D153 ouvertes. L'orchestrateur
+écrit l'entrée `journal/` et lance la passe `/refactor`.

@@ -1,27 +1,21 @@
-// SYMBIOSE — AtelierPanel.cs (acquisition des moyens d'agir ④)
-// Spécialisation de VoicePanel : l'ATELIER de la maison normande, 5ᵉ fonction du
-// hub. VITRINE des OUTILS (sécateur) et MATÉRIAUX (botte de paille) à acquérir
-// contre Vigueur. Deux listes dans le même panneau, chacune avec son bouton
-// « Acquérir » qui va JUSQU'AU BOUT (débit de Vigueur + effet moteur : marqueur
-// `posseder_secateur` pour l'outil, stock de mulch pour le matériau).
+// SYMBIOSE — AtelierPanel.cs (acquisition ④ ; refondu au sprint OUTILS INCARNÉS ⑦, §4.3, D3)
+// L'ATELIER de la maison normande ne VEND plus (on commande au catalogue, onglet Magazine) :
+// il CONSTRUIT depuis l'appentis et ENTRETIENT les outils, contre Vigueur.
+//   • Outils : chacun dit où il est (en main, rangé, au jardin, au colis) et son état EN
+//     MOTS (lame émoussée, rouillé, manche cassé…). Rangé ici : AFFÛTER une lame émoussée,
+//     REMPLACER le manche avec un fagot de l'appentis (la matière se choisit : un bouton par
+//     fagot qui convient). En main : le RANGER à l'abri.
+//   • Construire : un panier d'osier (savoir de vannerie, appris par lettre), des tuteurs
+//     (un bouton par fagot qui convient).
+// Les fagots qui conviennent à une recette sont DITS par le pont (`appentis.fagots[*].recettes`) :
+// la vue ne connaît aucune règle. Le moteur juge tout (savoir, matière, Vigueur) et répond par
+// un message affiché en tête.
 //
-// Jumeau du MagazinePanel (patron kickoff §Patron) : l'offre + un bouton d'achat
-// Vigueur. Différences : deux catégories (outils/matériaux) au lieu d'une, pas de
-// « fiche produit » à déplier (le pont expose déjà tout le registre au clic — cf.
-// cmd_atelier), possession affichée pour l'outil (masque la re-acquisition).
-//
-// 📖 Pédagogie Godot/C# :
-//  - On surcharge Remplir() (ossature de VoicePanel déjà posée) et on n'agit que
-//    sur `Contenu`. Un seul panneau, on vide/re-peuple après un achat.
-//  - L'ACQUISITION est la SEULE opération qui MUTE l'état, et elle passe par le
-//    pont (SimBridge.AcheterOutil/AcheterMateriau → verbes `acheter_outil`/
-//    `acheter_materiau`, chemin Vigueur UNIQUE). La vue ne pré-valide RIEN : le
-//    pont gate l'offre + débite la Vigueur (hors offre / fonds → `achete=false`).
-//  - Le `result` renvoyé porte `vigueur`/`vigueur_max` frais + `achete` : on ne
-//    les recalcule pas, on les LIT (téléonomie stricte, « Godot bête »).
-//
-// Les seules chaînes fabriquées ici sont des ÉTIQUETTES de mise en page (coûts,
-// feedback d'achat) — jamais du texte de voix.
+// 📖 Pédagogie Godot/C# : chaque bouton appelle le pont (synchrone, comme un achat), puis
+// `SurReponse` fait appliquer le snapshot joint au monde (WorldView) ; on relit ensuite le
+// bloc joueur frais via `Joueur` et on redessine l'onglet. L'ancienne vitrine d'achat
+// (`acheter_outil`, refusé par le pont depuis 0.6.33) est retirée de la vue ; le pont garde
+// ses méthodes (SimBridge.AcheterOutil/AcheterMateriau).
 
 using Godot;
 using GDict = Godot.Collections.Dictionary;
@@ -30,187 +24,121 @@ namespace Symbiose
 {
 	public partial class AtelierPanel : VoicePanel
 	{
-		// Ligne d'état Vigueur en tête (rafraîchie après un achat). Les valeurs
-		// viennent du bilan du pont ; -1 = « pas encore lu » (bandeau muet).
-		private double _vigueur = -1;
-		private double _vigueurMax = -1;
-
-		/// <summary>FENÊTRE MÉTÉO ⑥ : réponse d'un achat → monde (le coq paraît sans attendre
-		/// la semaine, WorldView.Instruments.cs lit le snapshot joint).</summary>
+		/// <summary>FENÊTRE MÉTÉO ⑥ : conservé (le Courrier et l'Atelier le branchent encore) ;
+		/// plus aucun achat ici ne l'appelle.</summary>
 		public System.Action<GDict> SurInstruments;
+		/// <summary>Bloc joueur affiché (WorldView `_lastSnap.player`).</summary>
+		public System.Func<GDict> Joueur;
+		/// <summary>Réponse d'une commande (snapshot joint) → monde (WorldView).</summary>
+		public System.Action<GDict> SurReponse;
 
-		// L'onglet est bâti à l'ouverture du conteneur ; un lien de lettre cliqué ensuite
-		// (Courrier) peut ouvrir une offre (girouette) → la vitrine se relit à chaque affichage.
+		private string _message;
+
 		public override void _Ready()
 		{
-			VisibilityChanged += () => { if (IsVisibleInTree() && Bridge != null) AfficherVitrine(); };
+			VisibilityChanged += () => { if (IsVisibleInTree() && Bridge != null) Afficher(); };
 		}
 
-		protected override void Remplir()
+		protected override void Remplir() => Afficher();
+
+		private void Afficher()
 		{
-			AfficherVitrine();
+			foreach (Node n in Contenu.GetChildren()) n.QueueFree();
+			if (_message != null) Ligne(_message);
+			var pl = Joueur?.Invoke();
+			var outils = pl != null && pl.ContainsKey("outils") && pl["outils"].VariantType == Variant.Type.Array
+				? pl["outils"].AsGodotArray() : new Godot.Collections.Array();
+			var ap = pl != null && pl.ContainsKey("appentis") && pl["appentis"].VariantType == Variant.Type.Dictionary
+				? pl["appentis"].AsGodotDictionary() : null;
+			Titre("Outils");
+			if (outils.Count == 0) Ligne("aucun outil à toi pour l'instant");
+			foreach (var ov in outils) AfficherOutil(ov.AsGodotDictionary(), ap);
+			Titre("Construire");
+			if (ap == null) { Ligne("(pas d'appentis dans ce jardin)"); return; }
+			Bouton("Tresser un panier d'osier", () => Bridge.Construire("panier"));
+			foreach (var (id, texte) in Fagots(ap, "tuteurs"))
+				Bouton($"Tailler des tuteurs dans : {texte}", () => Bridge.Construire("tuteurs", id));
 		}
 
-		// ---------------------------------------------------------------------
-		// VITRINE — outils puis matériaux, un bouton d'acquisition par entrée
-		// ---------------------------------------------------------------------
-
-		private void AfficherVitrine()
+		private void AfficherOutil(GDict o, GDict ap)
 		{
-			ViderContenu();
-			AjouterBandeauVigueur();
+			string id = o["id"].AsString(), lieu = o["lieu"].AsString();
+			var etat = o["etat"].AsGodotArray();
+			var pieces = o["pieces"].AsGodotDictionary();
+			Ligne($"• {WorldView.NomObjet(id)} — {Lieu(lieu)} — {EtatEnMots(etat)}");
+			if (lieu == "main") Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil());
+			if (lieu != "atelier") return;
+			if (Contient(etat, "emousse")) Bouton($"Affûter le {WorldView.NomObjet(id)}", () => Bridge.Affuter(id));
+			bool abime = Contient(etat, "manche_casse") || Contient(etat, "sans_manche") || Contient(etat, "manche_use");
+			if (!pieces.ContainsKey("manche") || !abime || ap == null) return;
+			var lots = Fagots(ap, "manche");
+			if (lots.Count == 0) Ligne("   pas de fagot droit à la bonne grosseur pour un manche");
+			foreach (var (lot, texte) in lots)
+				Bouton($"   Emmancher avec : {texte}", () => Bridge.Construire("manche", lot, id));
+		}
 
-			var resp = Bridge.Atelier();
-			if (resp == null)
+		// Fagots de l'appentis qui conviennent à `recette` (dit par le pont).
+		private static System.Collections.Generic.List<(int, string)> Fagots(GDict ap, string recette)
+		{
+			var l = new System.Collections.Generic.List<(int, string)>();
+			foreach (var fv in ap["fagots"].AsGodotArray())
 			{
-				Contenu.AddChild(new Label
+				var f = fv.AsGodotDictionary();
+				if (Contient(f["recettes"].AsGodotArray(), recette)) l.Add((f["id"].AsInt32(), f["texte"].AsString()));
+			}
+			return l;
+		}
+
+		private static bool Contient(Godot.Collections.Array a, string mot)
+		{
+			foreach (var v in a) if (v.AsString() == mot) return true;
+			return false;
+		}
+
+		private static string Lieu(string lieu) => lieu switch
+		{
+			"main" => "en main", "atelier" => "rangé ici", "jardin" => "laissé au jardin",
+			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
+		};
+
+		private static string EtatEnMots(Godot.Collections.Array etat)
+		{
+			var mots = new System.Collections.Generic.List<string>();
+			foreach (var v in etat)
+				mots.Add(v.AsString() switch
 				{
-					Text = "(atelier indisponible : moteur injoignable ou binaire "
-						 + "trop ancien)",
-					AutowrapMode = TextServer.AutowrapMode.WordSmart,
-					CustomMinimumSize = new Vector2(660, 0),
+					"neuf" => "en bon état", "emousse" => "lame émoussée", "rouille" => "rouillé",
+					"manche_use" => "manche fatigué", "manche_casse" => "manche cassé",
+					"sans_manche" => "sans manche", var m => m,
 				});
-				return;
-			}
-
-			AfficherOutils(resp["outils"].AsGodotArray());
-			AfficherMateriaux(resp["materiaux"].AsGodotArray());
+			return string.Join(", ", mots);
 		}
 
-		// OUTILS : chacun {cle, cout_vigueur, possede}. Possédé → étiquette inerte
-		// (on n'offre pas de re-acquérir) ; sinon bouton « Acquérir ».
-		private void AfficherOutils(Godot.Collections.Array outils)
+		// Un bouton qui appelle le pont, relaie la réponse au monde puis relit l'onglet.
+		private void Bouton(string texte, System.Func<GDict> appel)
 		{
-			var titre = new Label { Text = "Outils" };
-			titre.AddThemeFontSizeOverride("font_size", 22);
-			Contenu.AddChild(titre);
-
-			if (outils.Count == 0)
+			var b = new Button { Text = texte, Alignment = HorizontalAlignment.Left };
+			b.Pressed += () =>
 			{
-				Contenu.AddChild(new Label { Text = "(aucun outil à l'atelier)" });
-				return;
-			}
-
-			foreach (var ov in outils)
-			{
-				var o = ov.AsGodotDictionary();
-				string cle = o["cle"].AsString();
-				double cout = o["cout_vigueur"].AsDouble();
-				bool possede = o["possede"].AsBool();
-
-				if (possede)
-				{
-					Contenu.AddChild(new Label { Text = $"{cle} — déjà possédé" });
-					continue;
-				}
-				var b = new Button
-				{
-					Text = $"{cle}  (Vigueur {cout:F0})",
-					Alignment = HorizontalAlignment.Left,
-				};
-				b.Pressed += () => AcquerirOutil(cle);
-				Contenu.AddChild(b);
-			}
-		}
-
-		// MATÉRIAUX : chacun {cle, nature, dose, cout_vigueur}. Consommable → jamais
-		// « possédé » (on peut en racheter). Bouton « Acquérir ».
-		private void AfficherMateriaux(Godot.Collections.Array materiaux)
-		{
-			var titre = new Label { Text = "Matériaux" };
-			titre.AddThemeFontSizeOverride("font_size", 22);
-			Contenu.AddChild(titre);
-
-			if (materiaux.Count == 0)
-			{
-				Contenu.AddChild(new Label { Text = "(aucun matériau à l'atelier)" });
-				return;
-			}
-
-			foreach (var mv in materiaux)
-			{
-				var m = mv.AsGodotDictionary();
-				string cle = m["cle"].AsString();
-				string nature = m["nature"].AsString();
-				double dose = m["dose"].AsDouble();
-				double cout = m["cout_vigueur"].AsDouble();
-
-				var b = new Button
-				{
-					Text = $"{cle}  ({nature} ×{dose:0.##}, Vigueur {cout:F0})",
-					Alignment = HorizontalAlignment.Left,
-				};
-				b.Pressed += () => AcquerirMateriau(cle);
-				Contenu.AddChild(b);
-			}
-		}
-
-		// ---------------------------------------------------------------------
-		// ACQUISITION — le SEUL geste qui mute l'état, délégué au pont
-		// ---------------------------------------------------------------------
-
-		private void AcquerirOutil(string cle)
-			=> Acquerir(Bridge.AcheterOutil(cle), $"outil {cle}");
-
-		private void AcquerirMateriau(string cle)
-			=> Acquerir(Bridge.AcheterMateriau(cle), $"matériau {cle}");
-
-		// Traite le `result` d'un `acheter_*` : lit `achete`/`message`/Vigueur (le
-		// pont possède la règle), rafraîchit le bandeau Vigueur puis recharge la
-		// vitrine coiffée du feedback. On ne décide RIEN — on relaie le verdict.
-		private void Acquerir(GDict resp, string quoi)
-		{
-			var result = resp?["result"];
-			string message = $"acquisition impossible ({quoi} — moteur injoignable)";
-			if (result != null && result.Value.VariantType == Variant.Type.Dictionary)
-			{
-				var r = result.Value.AsGodotDictionary();
-				message = r["message"].AsString();
-				// Vigueur rafraîchie depuis le bilan (jamais recalculée en C#).
-				_vigueur = r["vigueur"].AsDouble();
-				_vigueurMax = r["vigueur_max"].AsDouble();
-				GD.Print($"[AtelierPanel] {quoi} : achete={r["achete"].AsBool()}.");
-			}
-			SurInstruments?.Invoke(resp);   // ⑥ : girouette achetée → coq sur la cheminée
-			// Recharge la vitrine (le pont a mis à jour possession/stock) + feedback.
-			AfficherVitrine();
-			InsererFeedback(message, position: 0);
-		}
-
-		// ---------------------------------------------------------------------
-		// Utilitaires de mise en page (calqués sur MagazinePanel)
-		// ---------------------------------------------------------------------
-
-		private void InsererFeedback(string message, int position)
-		{
-			var fb = new Label
-			{
-				Text = message,
-				AutowrapMode = TextServer.AutowrapMode.WordSmart,
-				CustomMinimumSize = new Vector2(660, 0),
+				var resp = appel();
+				_message = resp != null && resp.ContainsKey("result")
+					? resp["result"].AsGodotDictionary()["message"].AsString() : "le moteur ne répond pas";
+				SurReponse?.Invoke(resp);
+				Afficher();
 			};
-			Contenu.AddChild(fb);
-			Contenu.MoveChild(fb, position);
+			Contenu.AddChild(b);
 		}
 
-		// Bandeau Vigueur en tête (muet tant qu'aucun achat n'a livré de bilan —
-		// l'info Vigueur primaire vit au HUD, D54). Miroir de MagazinePanel.
-		private void AjouterBandeauVigueur()
+		private void Titre(string t)
 		{
-			if (_vigueur < 0)
-				return;
-			var bandeau = new Label
-			{
-				Text = $"Vigueur : {_vigueur:F0} / {_vigueurMax:F0}",
-			};
-			bandeau.AddThemeFontSizeOverride("font_size", 15);
-			Contenu.AddChild(bandeau);
+			var l = new Label { Text = t };
+			l.AddThemeFontSizeOverride("font_size", 22);
+			Contenu.AddChild(l);
 		}
 
-		private void ViderContenu()
+		private void Ligne(string t) => Contenu.AddChild(new Label
 		{
-			foreach (Node enfant in Contenu.GetChildren())
-				enfant.QueueFree();
-		}
+			Text = t, AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(660, 0),
+		});
 	}
 }

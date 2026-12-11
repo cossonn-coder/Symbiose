@@ -252,6 +252,7 @@ namespace Symbiose
 			_grabbedMother = null;
 			_grabbedScion = null;
 			GD.Print($"[WorldView] geste : {Gestes[idx].Nom} [{idx + 1}].");
+			OutilAuChangementDeGeste(Gestes[idx].Verb);   // saisir / reposer l'outil (OUTILS INCARNÉS ⑦)
 			UpdateActionHud();
 			UpdatePaletteSelection();   // met à jour l'entrée active de la palette gauche
 		}

@@ -185,6 +185,7 @@ namespace Symbiose
 			AvancerAnimationCurseur();   // image suivante d'une animation de geste (④)
 			SuivreTemoinCurseur();   // capture VM seulement (WorldView.CurseurTemoin.cs)
 			SuivreObjetEnMain();     // ce qu'on tient entre deux clics (GESTES LISIBLES ④)
+			SuivreOutilEnMain();     // l'outil tenu, dans son état (OUTILS INCARNÉS ⑦)
 			if (_plotHover == null)
 			{
 				// Enfant DIRECT du SubViewport : survit à RebuildWorld (rotation),

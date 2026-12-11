@@ -142,6 +142,7 @@ namespace Symbiose
 					float u = (iu + 0.5f + ((h >> 8 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
 					float d = OurletCm + (id + 0.5f + ((h >> 16 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
 					if (u < 0f || u > WorldView.WorldCm || d > DepthCm - 10f) continue;
+					if (SurChemin(s.Cote, u)) continue;   // chemin de la boîte aux lettres (⑦)
 					float m = Mathf.Lerp(0.95f, 0.70f, d / DepthCm);
 					Piece f = (h >> 24 & 3u) == 0u ? Piece.Roncier : Piece.SousBois;
 					_poses.Add(new Pose(EdgePoint(s.Cote, u, d + AmplitudeCm), f, TailleZoom(f),

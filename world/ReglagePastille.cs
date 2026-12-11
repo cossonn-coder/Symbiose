@@ -8,7 +8,8 @@
 //  - Graine   : un disque à la couleur du feuillage, un point à celle du fruit ;
 //  - Substrat : un carré plein (une motte vue de dessus) ;
 //  - Paillis  : trois brins couchés ;
-//  - Vide     : un cadre seul (banque vide — rien à choisir).
+//  - Vide     : un cadre seul (banque vide — rien à choisir) ;
+//  - BoisLaisse / BoisGarde (outils incarnés ⑦) : trois brins épars / trois brins liés en fagot.
 //
 // 📖 Pédagogie Godot/C# :
 //  - Même patron que GesteIcon : on hérite de Button (clic + info-bulle gratuits)
@@ -23,7 +24,7 @@ namespace Symbiose
 {
 	public partial class ReglagePastille : Button
 	{
-		public enum Forme { Graine, Substrat, Paillis, Vide }
+		public enum Forme { Graine, Substrat, Paillis, Vide, BoisLaisse, BoisGarde }
 
 		public const int Taille = 32;      // côté (px écran) — plus petit qu'une case de geste
 
@@ -85,6 +86,16 @@ namespace Symbiose
 						float y = 10f + i * 6f;
 						DrawLine(new Vector2(6f, y + 2f), new Vector2(t - 6f, y - 2f), fond, 3f);
 					}
+					break;
+				case Forme.BoisLaisse:
+					DrawLine(new Vector2(6f, 22f), new Vector2(18f, 14f), fond, 3f);
+					DrawLine(new Vector2(12f, 25f), new Vector2(26f, 21f), fond, 3f);
+					DrawLine(new Vector2(9f, 10f), new Vector2(20f, 8f), fond, 3f);
+					break;
+				case Forme.BoisGarde:
+					for (int i = 0; i < 3; i++)
+						DrawLine(new Vector2(6f, 12f + i * 4f), new Vector2(t - 6f, 12f + i * 4f), fond, 3f);
+					DrawLine(new Vector2(mid, 9f), new Vector2(mid, 23f), accent, 2f);   // le lien
 					break;
 				case Forme.Vide:
 					DrawRect(new Rect2(8f, 8f, t - 16f, t - 16f),

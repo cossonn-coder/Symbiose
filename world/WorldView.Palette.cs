@@ -190,6 +190,7 @@ namespace Symbiose
 			}
 			ReposerBoutonTiroir();   // tout en bas, après les cases (WorldView.Tiroir.cs)
 			SynchroniserReglages();  // la rangée suit la case du geste actif (WorldView.Reglages.cs)
+			MarquerPaletteOutils();  // gestes dont l'outil est « au jardin » (WorldView.Outils.cs)
 		}
 
 		// -------------------------------------------------------------------

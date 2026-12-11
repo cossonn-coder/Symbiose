@@ -340,6 +340,7 @@ namespace Symbiose
 			// tôt pour qu'il existe au 1er dessin. Build depuis le SEED du terrain.
 			_decorLayer = new DecorLayer { Name = "Decor", ZIndex = -5 };
 			AddWorld(_decorLayer);
+			PoserCheminDansLaLisiere(world);   // OUTILS INCARNÉS ⑦ : avant le Build (WorldView.Boite.cs)
 			_decorLayer.Build(Seed);
 
 			BuildGround(world);
@@ -570,7 +571,7 @@ namespace Symbiose
 					bool applied = res["applied"].AsBool();
 					_lastActionMsg = res["message"].AsString();
 					GD.Print($"[WorldView] action {(applied ? "OK" : "REFUSÉE")} : "
-							 + $"{_lastActionMsg} (coût {res["cost"].AsDouble():F1}, "
+							 + $"{_lastActionMsg} (coût {(res.ContainsKey("cost") ? res["cost"].AsDouble() : 0.0):F1}, "
 							 + $"Vigueur {res["vigueur"].AsDouble():F1}).");
 					if (!applied) FlashActionLabel();
 					// Le curseur-geste répond : son mouvement, ou le « non » (④).

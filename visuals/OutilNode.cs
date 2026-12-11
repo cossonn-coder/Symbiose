@@ -1,0 +1,106 @@
+// SYMBIOSE — OutilNode.cs (sprint OUTILS INCARNÉS ⑦, conception §2.3, §7, D8/D12)
+// UN OUTIL POSÉ AU JARDIN : ses pièces cuites au ⑥ (`outil_<nom>`, une pose = une pièce,
+// toutes à la MÊME attache) composées à l'affichage selon l'état LU au pont
+// (`player.outils[*].etat`, mots de sim/outils_usure.py `etat_lisible`) :
+//   • manche : `manche` entier, `moignon` si manche_casse, rien si sans_manche ;
+//   • tête   : `tete_emoussee` si emousse, sinon `tete_nette` (outil à lame) ou `tete` ;
+//   • rouille: la couche `metal` prend la teinte rouille — aucune recuisson (D12).
+// Ordre : le manche PUIS la tête (la tête se lit par-dessus). Couchés au sol, axe ∥ est ;
+// l'arrosoir et le broyeur sont DEBOUT : leur attache est au milieu de leur hauteur.
+// WorldView.Outils.cs pose un nœud par outil au lieu `jardin` et le retire sinon.
+//
+// 📖 Pédagogie Godot : un Node2D à _Draw, enfant de "Objects" (tri en Y = profondeur
+// iso). Il ne se redessine que si l'état lu ou la signature de vue (palier, soleil,
+// interrupteur Maj+F11) change — jamais par image.
+//
+// Repli : splats coupés ou planche absente → un trait (manche) et un pavé (tête) en
+// aplats, pour que l'outil reste trouvable. Purement visuel : golden non concerné.
+
+using System.Collections.Generic;
+using Godot;
+
+namespace Symbiose
+{
+	public partial class OutilNode : Node2D
+	{
+		internal static readonly string[] Outils =
+			{ "secateur", "greffoir", "serpe", "hache", "pioche", "beche", "grelinette", "arrosoir", "broyeur" };
+		private static readonly string[] Recettes = System.Array.ConvertAll(Outils, o => "outil_" + o);
+		// Hauteur de l'attache (cm au-dessus du sol) des outils DEBOUT (notes.dims_cm du ⑥).
+		private static readonly Dictionary<string, float> AttacheDebout = new() { ["arrosoir"] = 18f, ["broyeur"] = 36f };
+		// Teintes de base des couches (celles de la planche de contrôle du ⑥,
+		// tools/splat/controle_outils.js) ; la rouille ne change QUE le métal.
+		private static readonly Color Metal = new("9aa0a8"), Rouille = new("8a4a2a"), Fil = new("eef0f2"),
+			Bois = new("a57a4c"), Poignee = new("b8402c"), Caisse = new("d0702c");
+
+		/// <summary>Clé du registre (`beche`, `secateur`…).</summary>
+		public string Outil;
+		/// <summary>Point MONDE (cm) de l'objet : sert au clic (WorldView.Outils.cs).</summary>
+		public Vector2 MondeCm;
+
+		private HashSet<string> _etat = new();
+		private string _etatCle = "";
+		private int _signature = int.MinValue;
+		private readonly Passes _passes = new();
+
+		/// <summary>État lisible du pont (liste de mots). Redessine seulement s'il change.</summary>
+		public void PoserEtat(IEnumerable<string> mots)
+		{
+			var e = new HashSet<string>(mots);
+			var tri = new List<string>(e);
+			tri.Sort(System.StringComparer.Ordinal);
+			string cle = string.Join(",", tri);
+			if (cle == _etatCle) return;
+			_etat = e;
+			_etatCle = cle;
+			QueueRedraw();
+		}
+
+		public override void _Process(double delta)
+		{
+			int s = StructuresSplats.Signature();
+			if (s == _signature) return;
+			_signature = s;
+			QueueRedraw();
+		}
+
+		public override void _Draw()
+		{
+			string r = "outil_" + Outil;
+			var j = StructuresSplats.Jeu("outils", Recettes);
+			if (!StructuresSplats.Complet(j, r)) { Material = null; DessinerRepli(); return; }
+			Material = PiecesSol.Materiau;
+			var poses = j.Recettes[r].Poses;
+			Vector2 attache = new(0f, -(AttacheDebout.TryGetValue(Outil, out float h) ? h : 0f) * WorldView.PxPerCmZ);
+			var lot = _passes.Lot(j.Tex);
+			string manche = _etat.Contains("sans_manche") ? null : _etat.Contains("manche_casse") ? "moignon" : "manche";
+			if (manche != null && poses.ContainsKey(manche))
+				StructuresSplats.Poser(lot, j, r, manche, attache, Teinte);
+			string tete = poses.ContainsKey("tete_nette")
+				? (_etat.Contains("emousse") ? "tete_emoussee" : "tete_nette") : "tete";
+			StructuresSplats.Poser(lot, j, r, tete, attache, Teinte);
+			_passes.Dessiner(this);
+		}
+
+		// Teinte d'une couche cuite ; la rouille ne touche que le métal.
+		private Color Teinte(string couche) => couche switch
+		{
+			"metal" => _etat.Contains("rouille") ? Rouille : Metal,
+			"tranchant" => Fil,
+			"bois" => Bois,
+			"poignee" => Poignee,
+			"caisse" => Caisse,
+			_ => Metal,
+		};
+
+		// Repli sans splats : un manche (trait) et une tête (pavé), couchés vers l'est.
+		private void DessinerRepli()
+		{
+			Vector2 axe = WorldView.WorldToScreenOffset(40f, 0f);
+			Color metal = _etat.Contains("rouille") ? Rouille : Metal;
+			if (!_etat.Contains("sans_manche"))
+				DrawLine(Vector2.Zero, _etat.Contains("manche_casse") ? axe * 0.35f : axe, Bois, 2f);
+			DrawRect(new Rect2(-axe * 0.15f - new Vector2(3f, 2f), new Vector2(6f, 4f)), metal);
+		}
+	}
+}

@@ -38,6 +38,8 @@ namespace Symbiose
 		private bool _actif;
 		private bool _verrouille;
 		private bool _pressenti;
+		private bool _auJardin;
+		private string _nom;
 
 		// Callback d'ÉDITION (T1) : le clic DROIT sur un slot ouvre le menu
 		// assigner/vider (branché par la palette, cf. WorldView.Palette.cs). On
@@ -65,6 +67,21 @@ namespace Symbiose
 			}
 		}
 
+		/// <summary>OUTILS INCARNÉS ⑦ (D9) : l'outil de ce geste est resté AU JARDIN — l'icône
+		/// s'estompe et l'info-bulle le dit ; le geste reste cliquable (le moteur refusera
+		/// tant qu'on n'est pas allé chercher l'outil).</summary>
+		public bool AuJardin
+		{
+			get => _auJardin;
+			set
+			{
+				if (_auJardin == value) return;
+				_auJardin = value;
+				if (!_pressenti) TooltipText = value ? $"{_nom} — outil au jardin" : _nom;
+				QueueRedraw();
+			}
+		}
+
 		/// <summary>Geste PRESSENTI (palette & tiroir ③) : le joueur en a entrevu
 		/// l'existence sans pouvoir l'employer. Une silhouette d'une seule teinte
 		/// sombre, inerte ; au survol, la PHRASE d'ambiance du pont et rien d'autre
@@ -88,6 +105,7 @@ namespace Symbiose
 		{
 			Verb = verb;
 			_kind = kind;
+			_nom = nom;
 			TooltipText = nom;             // libellé au survol seulement (philo #5)
 			Flat = true;                   // pas de skin de bouton : on peint tout
 			CustomMinimumSize = new Vector2(Taille, Taille);
@@ -133,13 +151,13 @@ namespace Symbiose
 			{
 				float bord = (Taille - IconeGeste.Cote * EchelleIcone) / 2f;
 				DrawTexture(icone, new Vector2(bord, bord),
-							_verrouille ? new Color(0.5f, 0.5f, 0.5f, 0.55f) : Colors.White);
+							_verrouille || _auJardin ? new Color(0.5f, 0.5f, 0.5f, 0.55f) : Colors.White);
 				return;
 			}
 
 			// Le pictogramme, dans la teinte de la famille — estompé si verrouillé.
 			Color c = CouleurFamille(_verrouille ? '·' : PictoKind());
-			if (_verrouille) c = c.Darkened(0.5f) with { A = 0.55f };
+			if (_verrouille || _auJardin) c = c.Darkened(0.5f) with { A = 0.55f };
 			// Pressenti : une seule teinte sombre, quelle que soit la famille.
 			if (_pressenti) c = new Color(0.75f, 0.75f, 0.75f);   // gris, assombri par SelfModulate
 			DessinerPicto(PictoKind(), c);

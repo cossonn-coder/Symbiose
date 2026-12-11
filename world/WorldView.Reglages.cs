@@ -47,7 +47,7 @@ namespace Symbiose
 			(new Color("a89c86"), new Color("ece6d6")),   // mycélium usé : beige piqué de blanc
 		};
 
-		private enum Reglage { Aucun, Graine, Substrat, Paillis }
+		private enum Reglage { Aucun, Graine, Substrat, Paillis, Bois }
 
 		// Quel réglage demande le geste actif ? (Table unique : c'est ICI qu'on
 		// ajoute un geste à réglage.)
@@ -59,6 +59,8 @@ namespace Symbiose
 				"planter" or "planter_conteneur" => Reglage.Graine,
 				"poser_pot" or "poser_bac_culture" => Reglage.Substrat,
 				"pailler" => Reglage.Paillis,
+				// OUTILS INCARNÉS ⑦ : laisser le bois au sol / le garder en fagot à l'appentis.
+				var v when GestesQuiCoupent.Contains(v) => Reglage.Bois,
 				_ => Reglage.Aucun,
 			};
 		}
@@ -118,6 +120,7 @@ namespace Symbiose
 			{
 				Reglage.Graine => _catalogueOuvert ? _seedIndex : 0,   // fermé : la seule pastille
 				Reglage.Substrat => _substratIndex,
+				Reglage.Bois => _garderBois ? 1 : 0,
 				_ => _natureIndex,
 			};
 			for (int i = 0; i < _reglagesPastilles.Count; i++)
@@ -138,6 +141,8 @@ namespace Symbiose
 					return (_catalogueOuvert ? "g+:" : $"g-{_seedIndex}:") + string.Join(",", cles);
 				case Reglage.Paillis:
 					return "p:" + (_paillisDispo == null ? "*" : string.Join(",", Sorted(_paillisDispo)));
+				case Reglage.Bois:
+					return "b";
 				default:
 					return "s";
 			}
@@ -196,8 +201,18 @@ namespace Symbiose
 						p.Estompe = _paillisDispo != null && !_paillisDispo.Contains(Natures[i]);
 					}
 					break;
+				case Reglage.Bois:
+					// Deux choix muets : brins épars (le bois reste au sol, litière) ou fagot
+					// lié (il part à l'appentis). Le nom au survol seulement.
+					AjouterPastille(ReglagePastille.Forme.BoisLaisse, "laisser le bois au sol",
+									CheminBois, Colors.Transparent, () => { _garderBois = false; });
+					AjouterPastille(ReglagePastille.Forme.BoisGarde, "garder le bois (fagot à l'appentis)",
+									CheminBois, LienFagot, () => { _garderBois = true; });
+					break;
 			}
 		}
+
+		private static readonly Color CheminBois = new("a57a4c"), LienFagot = new("e0d4b0");
 
 		// Pose une pastille ; `choisir` écrit l'index concerné, puis on rafraîchit le
 		// texte du HUD et le cadre de la rangée.

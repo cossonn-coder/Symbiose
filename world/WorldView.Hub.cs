@@ -84,10 +84,13 @@ namespace Symbiose
 			{
 				OngletVoix("Carnet",       new CarnetPanel()),
 				OngletVoix("Encyclopédie", new EncyclopediePanel()),
-				OngletVoix("Magazine",     new MagazinePanel()),
+				OngletVoix("Magazine",     new MagazinePanel { SurReponse = ReponseOutilDepuisPanneau }),
 				OngletVoix("Pages",        new PagesPanel()),
 				OngletVoix("Courrier",     new CourrierPanel { SurInstruments = InstrumentsDepuisReponse }),
-				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse }),
+				// OUTILS INCARNÉS ⑦ : l'Atelier construit et entretient ; l'Appentis montre le stock.
+				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse,
+														   Joueur = JoueurAffiche, SurReponse = ReponseOutilDepuisPanneau }),
+				OngletVoix("Appentis",     new AppentisPanel { Joueur = JoueurAffiche }),
 				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};
 

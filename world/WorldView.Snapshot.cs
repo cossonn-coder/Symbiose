@@ -482,6 +482,10 @@ namespace Symbiose
 				// Fenêtre météo, girouette, anémomètre (0.6.28) : masqués tant que faux.
 				// Lecture TOLÉRANTE : clé absente (vieux pont) → masqué (WorldView.Instruments.cs).
 				AppliquerInstruments(pl);
+				// Outils incarnés ⑦ (0.6.30+) : objets au jardin, outil en main, palette
+				// grisée « au jardin », boîte aux lettres (WorldView.Outils.cs, .Boite.cs).
+				AppliquerOutils(pl);
+				AppliquerBoite(pl);
 				// Graines plantables (0.3.3) → choix d'espèce pour `planter`.
 				// Lecture tolérante : un snapshot pré-0.3.3 n'a pas la clé.
 				// Nom d'espèce de chaque graine (0.6.13) — AVANT ApplySeeds, qui redessine.

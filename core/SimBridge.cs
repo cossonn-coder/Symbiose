@@ -41,7 +41,7 @@ using GDict = Godot.Collections.Dictionary;
 
 namespace Symbiose
 {
-	public sealed class SimBridge : System.IDisposable
+	public sealed partial class SimBridge : System.IDisposable
 	{
 		// Le serveur s'importe depuis data/code/ (imports absolus du moteur) →
 		// on lance python3 AVEC ce répertoire courant.
@@ -642,7 +642,8 @@ namespace Symbiose
 			// Delta (0.6.0) : demande posée et rang pris SOUS le verrou → l'ordre des
 			// tickets est l'ordre du tube, quel que soit le fil qui parse ensuite.
 			string cmd = msg["cmd"].AsString();
-			bool delta = ModeDelta && (cmd == "step_week" || cmd == "snapshot" || cmd == "action");
+			bool delta = ModeDelta && (cmd == "step_week" || cmd == "snapshot" || cmd == "action"
+				|| CommandesOutils.Contains(cmd));   // outils incarnés ⑦ (SimBridge.Outils.cs)
 			long ticket = -1;
 			lock (_ioLock)
 			{

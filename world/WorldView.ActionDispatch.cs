@@ -367,6 +367,7 @@ namespace Symbiose
 				// '-' : grelinette, pas de cible.
 			}
 
+			AjouterGarderBois(verb, prms);   // réglage « garder le bois » (OUTILS INCARNÉS ⑦)
 			// Signal à la vie macro (PERF VUE ②) : les bêtes proches du geste sursautent.
 			_macroLife?.Signal(w);
 			// Pipe occupé (step, action ou fields en vol) → l'intention est
