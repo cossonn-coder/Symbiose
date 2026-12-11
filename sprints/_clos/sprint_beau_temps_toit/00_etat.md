@@ -58,5 +58,8 @@ corrigé : à recliquer au F5, hors de ce sprint.
 4. Recliquer les liens des lettres de Gaston « regarder le ciel » et « dresser l'anémomètre » (D150 a).
 
 ## REPRISE
+**F5 VALIDÉ par Nico le 2026-12-11 → sprint archivé** : anémomètre, girouette, liens de Gaston OK. Retours → **D151**
+(deux noms pour « ciel dégagé », pas de texte sous l'encart météo).
+
 ①② FAITS côté code (golden `bce813af…` intact, build vert). ② non commité par le sous-agent. Reste : **F5 de Nico**
 (§F5 ci-dessus) ; DETTE D150 (b)(c) et BACKLOG mis à jour ; journal à écrire par l'orchestrateur.

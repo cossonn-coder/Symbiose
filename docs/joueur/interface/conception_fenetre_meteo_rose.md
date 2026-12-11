@@ -144,7 +144,7 @@ anémomètre (quelques poses × 4).
 
 ## 7. Retours F5 (D150 b, c) — beau temps et anémomètre sur le toit (Nico, 2026-12-10)
 
-Sprint `sprints/joueur/interface/sprint_beau_temps_toit/`, vue pure, golden `bce813af…` intact.
+Sprint `sprints/_clos/sprint_beau_temps_toit/`, vue pure, golden `bce813af…` intact.
 
 - **Constat** : le moteur dit « Beau temps » à nébulosité ≈ 0,05-0,10, soit 131/208 et 142/208 semaines
   sous 0,18 [n=2 seeds × 4 ans]. L'encart y montrait 1-2 nuages et aucun soleil (astre réservé au soleil
