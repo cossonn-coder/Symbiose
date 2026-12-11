@@ -29,7 +29,7 @@ from .peripherie_route import route_peripherie, VERBES as PERIPHERIE_VERBES
 from .plante_route import route_plante, VERBES as PLANTE_VERBES
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .sol_canvas_pont import noter_trace_geste   # traces de gestes au sol (0.6.14)
-from .outils_pont import refus_sans_outil, retenir_point   # outils incarnés ① (0.6.30)
+from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
 from .mots import quantite_en_mots   # quantités dites en mots, pas en chiffres (0.6.14)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
@@ -102,8 +102,8 @@ class ActionsMixin:
             # Sol-canvas (GESTES LISIBLES ①) : le geste PAYÉ laisse sa trace au sol,
             # au point cliqué. Un refus n'écrit rien. Hors tick → golden neutre.
             noter_trace_geste(gs, verb, target, self._plot_at)
-            # OUTILS INCARNÉS ① : l'outil tenu retient le point cliqué (où le reposer).
-            retenir_point(gs, player, verb, target)
+            # OUTILS INCARNÉS ①② : l'outil tenu s'use et retient le point cliqué.
+            apres_geste(gs, player, verb, target)
         # Snapshot frais TOUJOURS joint : l'effet (plante disparue, etc.) est
         # visible en un seul aller-retour — pas de 2e requête à inventer.
         return {"ok": True, "result": result,

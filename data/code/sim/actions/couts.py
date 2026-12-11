@@ -237,4 +237,12 @@ def cout_action(game_state: dict, player: str, action: str,
     base = COUTS[action]
     if base == 0.0:
         return 0.0
-    return base * f_globale(game_state, player) * f_objets(game_state, player, objets_touches)
+    cout = base * f_globale(game_state, player) * f_objets(game_state, player, objets_touches)
+    # OUTILS INCARNÉS ② : l'état de l'outil tenu (lame émoussée, manche lourd) pèse
+    # sur l'EFFORT du jardinier — facteur SÉPARÉ, multiplié après la maîtrise (comme
+    # l'urgence), jamais dans f_globale/f_objets. Import paresseux et gardé : sans
+    # outils incarnés (golden, bancs) rien n'est lu → coût d'avant, bit-identique.
+    if "outils_objets" in game_state:
+        from sim.outils_usure import facteur_vigueur   # paresseux : sim.outils importe sim.actions
+        cout *= facteur_vigueur(game_state, player, action)
+    return cout

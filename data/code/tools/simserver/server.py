@@ -76,6 +76,8 @@ def main() -> int:
                 "saisir_outil": server.cmd_saisir_outil,
                 "reposer_outil": server.cmd_reposer_outil,
                 "ranger_outil": server.cmd_ranger_outil,
+                # Outils incarnés ② (0.6.31) : affûter la lame d'un outil rangé.
+                "affuter": server.cmd_affuter,
                 # Aide au jardinier (retour F5, debug d'abord) : remèdes des
                 # problèmes récents d'une espèce, gatables par la maîtrise.
                 "aide": server.cmd_aide,

@@ -986,7 +986,15 @@ from __future__ import annotations
 #       restent su d'emblée mais quittent les gestes à mains nues. Smoke et bancs : pas
 #       d'outils-objets, aucune exigence. `debug palier3` donne les outils d'office.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.30"
+# 0.6.31 (OUTILS INCARNÉS ②, D149) : usure PAR PIÈCE. Chaque entrée de `player.outils`
+#       gagne `etat` (liste de mots ⊂ neuf|emousse|rouille|manche_use|manche_casse|
+#       sans_manche — ce que la vue lit) et `pieces` ({lame|manche|metal: [0,1]}, DEBUG
+#       seulement, jamais en HUD). Toute lame porte aussi `metal`. `action` : manche cassé
+#       → refus SANS dépense (`result.refus = "outil_casse"`, `outil_requis`) ; le coût
+#       d'un geste à outil monte avec la lame émoussée et la densité du manche ; un
+#       arrosoir rouillé livre moins d'eau. Commande NEUVE `affuter {outil}` (outil rangé
+#       à l'Atelier) → même réponse que `saisir_outil`. Golden neutre.
+ENGINE_VERSION = "0.6.31"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

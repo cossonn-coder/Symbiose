@@ -12,8 +12,12 @@ Chacune répond `{ok, result: {applied, message, vigueur, vigueur_max, en_main},
 snapshot}` — snapshot frais joint, comme `action`.
 
 Et deux aides pour la commande `action` (`actions.py`) :
-  - `refus_sans_outil` : le refus « pas l'outil en main », AVANT toute dépense ;
-  - `retenir_point`    : après un geste réussi, l'outil tenu retient le point cliqué.
+  - `refus_sans_outil` : le refus « pas l'outil en main » ou « manche cassé » (②),
+                         AVANT toute dépense ;
+  - `apres_geste`      : après un geste réussi, l'outil tenu retient le point cliqué
+                         et s'use (②, `sim/outils_usure.py`).
+
+OUTILS INCARNÉS ② (0.6.31) : commande `affuter {outil}` (outil rangé à l'Atelier).
 
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
@@ -24,6 +28,7 @@ from __future__ import annotations
 from constants import PLOT_CM
 from sim import vigueur as V
 from sim import outils_objets as OO
+from sim import outils_usure as OU
 
 from .pont_delta import mode_delta
 
@@ -51,23 +56,32 @@ def refus_sans_outil(gs: dict, player: str, verb: str, bilan):
     None. Aucune Vigueur dépensée. `refus = "outil_absent"` + `outil_requis` = clés
     métier stables que la vue exploite (message diégétique, objet à aller chercher)."""
     outil = OO.refus_outil(gs, player, verb)
+    if outil is not None:
+        b = bilan(False, 0.0, 0.0, f"pas l'outil en main ({outil})")
+        b["refus"] = "outil_absent"
+        b["outil_requis"] = outil
+        return b
+    # ② : en main, mais manche cassé → inutilisable, refus SANS Vigueur aussi.
+    outil = OU.casse(gs, player, verb)
     if outil is None:
         return None
-    b = bilan(False, 0.0, 0.0, f"pas l'outil en main ({outil})")
-    b["refus"] = "outil_absent"
+    b = bilan(False, 0.0, 0.0, f"le manche est cassé ({outil})")
+    b["refus"] = "outil_casse"
     b["outil_requis"] = outil
     return b
 
 
-def retenir_point(gs: dict, player: str, verb: str, target: dict) -> None:
-    """Après un geste APPLIQUÉ : l'outil tenu retient le point cliqué (où le reposer)."""
+def apres_geste(gs: dict, player: str, verb: str, target: dict) -> None:
+    """Après un geste APPLIQUÉ : l'outil tenu s'use (②) et retient le point cliqué
+    (où le reposer)."""
+    OU.user_au_geste(gs, player, verb)
     p = point_monde(gs, target)
     if p is not None:
         OO.noter_usage(gs, player, verb, *p)
 
 
 class OutilsCmdMixin:
-    """Commandes `saisir_outil` / `reposer_outil` / `ranger_outil`."""
+    """Commandes `saisir_outil` / `reposer_outil` / `ranger_outil` / `affuter`."""
 
     def _reponse_outil(self, msg: dict, fait: bool, message: str) -> dict:
         gs = self.engine.game_state
@@ -101,4 +115,14 @@ class OutilsCmdMixin:
             return {"ok": False, "error": "ranger_outil avant init"}
         gs = self.engine.game_state
         fait, message = OO.ranger(gs, gs["current_player"])
+        return self._reponse_outil(msg, fait, message)
+
+    def cmd_affuter(self, msg: dict) -> dict:
+        if self.engine is None:
+            return {"ok": False, "error": "affuter avant init"}
+        outil = msg.get("outil")
+        if not isinstance(outil, str):
+            return {"ok": False, "error": f"outil non fourni : {outil!r}"}
+        gs = self.engine.game_state
+        fait, message = OU.affuter(gs, gs["current_player"], outil)
         return self._reponse_outil(msg, fait, message)

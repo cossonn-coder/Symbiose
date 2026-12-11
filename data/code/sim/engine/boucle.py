@@ -804,6 +804,14 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
                 refill_saison(self.game_state)
             else:
                 tick_player_vigueur(self.game_state)
+        # OUTILS INCARNÉS ② : les outils laissés dehors pourrissent/rouillent une fois
+        # par semaine. GARDÉ par la présence de l'état des outils (mondes de jeu) → no-op
+        # golden. Après le tick écolo : l'humidité lue est celle de la semaine écoulée.
+        # Import PARESSEUX : `sim.outils` importe `sim.actions` (→ `world`), un import
+        # en tête de l'engine ferme un cycle `world → sim → engine → actions → world`.
+        if "outils_objets" in self.game_state:
+            from sim.outils_usure import tick_usure_outils
+            tick_usure_outils(self.game_state)
 
         self.game_state["week"] += 1
         for line in log: self._log(line)

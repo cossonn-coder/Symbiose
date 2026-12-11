@@ -244,12 +244,18 @@ def arroser(game_state: dict, player: str, eco, r: int, c: int,
             * (URGENCE_MULT if urgence else 1.0))
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → champ ET aspersion intacts
+    # OUTILS INCARNÉS ② : un arrosoir rouillé est PERCÉ, il livre moins (le reste est
+    # perdu en chemin, aucune eau ailleurs). Sans outils incarnés : dose pleine.
+    dose = DOSE_ARROSAGE
+    if "outils_objets" in game_state:
+        from sim.outils_usure import facteur_eau   # paresseux : sim.outils importe sim.actions
+        dose *= facteur_eau(game_state, player)
     h = eco.humidite.at_plot(r, c)
-    eco.humidite.set(r, c, min(3.0, h + DOSE_ARROSAGE))
+    eco.humidite.set(r, c, min(3.0, h + dose))
     if feuillage:
         # Asperger le feuillage : humectation foliaire au plot cliqué (③). Carte
         # transiente lue par `_update_physiology` puis effacée par le tick.
-        eco.aspersion_last.set(r, c, DOSE_ARROSAGE)
+        eco.aspersion_last.set(r, c, dose)
     return True
 
 

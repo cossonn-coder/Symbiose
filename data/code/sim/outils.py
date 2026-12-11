@@ -48,7 +48,7 @@ OUTILS: dict[str, dict] = {
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
         "offre": True,
         "gestes": ("couper", "tailler", "bouturer"), "en_main": True,
-        "pieces": ("lame",), "provenance": "jardin",
+        "pieces": ("lame", "metal"), "provenance": "jardin",
     },
     # --- Outils de PAYSAGE (sprint PÉRIPHÉRIE ④, conception §4.3) --------------
     # Trois entrées, zéro logique : `GESTE_UNLOCK` lit les marqueurs, la porte reste
@@ -61,14 +61,14 @@ OUTILS: dict[str, dict] = {
         "cout_vigueur": 50.0,   # placeholder, calibrage F5
         "offre": True,
         "gestes": ("receper", "eteter"), "en_main": True,
-        "pieces": ("lame", "manche"), "provenance": "catalogue",
+        "pieces": ("lame", "manche", "metal"), "provenance": "catalogue",
     },
     "hache": {
         "marqueur": "posseder_hache",
         "cout_vigueur": 70.0,   # placeholder, calibrage F5
         "offre": True,
         "gestes": ("abattre",), "en_main": True,
-        "pieces": ("lame", "manche"), "provenance": "catalogue",
+        "pieces": ("lame", "manche", "metal"), "provenance": "catalogue",
     },
     # La pioche n'ouvre encore AUCUN geste : elle sera l'outil d'`entailler` au
     # tronçon ⑤ (entaille de falaise). Posée ici pour que le registre soit complet
@@ -116,7 +116,7 @@ OUTILS: dict[str, dict] = {
         "cout_vigueur": 45.0,   # placeholder, calibrage F5
         "offre": True,
         "gestes": ("greffer",), "en_main": True,
-        "pieces": ("lame", "manche"), "provenance": "catalogue",
+        "pieces": ("lame", "manche", "metal"), "provenance": "catalogue",
     },
     "voile": {
         "marqueur": "posseder_voile",      # porte de `protection-climatique`
@@ -165,7 +165,7 @@ OUTILS: dict[str, dict] = {
         "offre": False,
         "gestes": ("becher", "creuser", "drainer", "endiguer", "deriver"),
         "en_main": True,
-        "pieces": ("lame", "manche"), "provenance": "jardin",
+        "pieces": ("lame", "manche", "metal"), "provenance": "jardin",
     },
     "grelinette": {
         "marqueur": "posseder_grelinette",
@@ -188,8 +188,8 @@ OUTILS: dict[str, dict] = {
 #   - `en_main`    : le geste exige-t-il l'outil TENU ? Vrai pour les outils à main ;
 #                    faux pour les objets de POSE (pots, tuteurs, voile, composteur) et
 #                    la girouette, qui restent gérés comme avant (posséder suffit) ;
-#   - `pieces`     : `lame` / `manche` / `metal`, préparées pour l'usure du ② (rien ne
-#                    s'use encore) ;
+#   - `pieces`     : `lame` / `manche` / `metal`, usées par `sim/outils_usure.py` (②).
+#                    Toute lame porte aussi `metal` : elle rouille dehors (doc §3) ;
 #   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③).
 # Gestes restés aux MAINS (pas d'outil plausible ou décision D2) : planter, recolter,
 # manger, ecraser, deraciner, pincer, arracher, glaner, favoriser_auxiliaire, et les

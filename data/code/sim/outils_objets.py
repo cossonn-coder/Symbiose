@@ -13,7 +13,7 @@ l'outil n'existait nulle part. Ici chaque outil possédé a un LIEU :
 État JSON lisible, par avatar : `game_state["outils_objets"][player][outil] =
 {lieu, x_cm, y_cm, retour, pieces}`. `retour` = où l'outil retourne quand on le
 repose (`jardin` au point du dernier clic, ou `atelier` s'il n'a jamais servi
-dehors). `pieces` = {lame|manche|metal: 1.0}, préparées pour le ② (rien ne s'use).
+dehors). `pieces` = {lame|manche|metal: [0, 1]}, usées par `sim/outils_usure.py` (②).
 
 LA RÈGLE (gate « en main », §2.1) : un geste qui demande un outil TENU
 (`OUTIL_DU_GESTE`, dérivé du registre `sim/outils.py`) est REFUSÉ sans dépense de
@@ -36,6 +36,7 @@ from fields.noise import _hash_noise
 from sim import vigueur
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTIL_DU_GESTE
+from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
 
 CLE = "outils_objets"
 
@@ -238,10 +239,14 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
 # --- Exposition au pont ---------------------------------------------------------
 def bloc_outils(game_state: dict, player: str) -> list[dict]:
     """`player.outils` du snapshot : un objet par outil possédé, dans l'ordre du
-    registre (déterministe). Liste vide hors monde à outils incarnés. Lecture pure."""
+    registre (déterministe). Liste vide hors monde à outils incarnés. Lecture pure.
+    `etat` = mots lus à l'œil (②, ce que la vue affiche) ; `pieces` = nombres bruts,
+    réservés au DEBUG (philo #5 : jamais en HUD)."""
     objs = objets(game_state, player) or {}
     return [{"id": outil, "lieu": objs[outil]["lieu"],
              "x_cm": objs[outil]["x_cm"], "y_cm": objs[outil]["y_cm"],
              "provenance": OUTILS[outil]["provenance"],
-             "gestes": list(OUTILS[outil]["gestes"])}
+             "gestes": list(OUTILS[outil]["gestes"]),
+             "etat": etat_lisible(outil, objs[outil]),
+             "pieces": dict(objs[outil]["pieces"])}
             for outil in OUTILS if outil in objs]

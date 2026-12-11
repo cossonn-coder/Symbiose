@@ -79,8 +79,8 @@ brouette) et D136 Q8 (arrosoir à prendre « avec tous les outils »).
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | **FAIT** 2026-12-11 (non commité) |
-| ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | à faire |
+| ① | `01_objets_outils.md` — lieux, outils de départ, saisir/reposer/ranger, gate en main, mains nues | **FAIT** 2026-12-11 (commit `185e7d49`) |
+| ② | `02_usure_pieces.md` — lame/manche/métal, Vigueur, arrosoir percé, affûter | **FAIT** 2026-12-11 (non commité) |
 | ③ | `03_appentis_atelier.md` — fagots tracés, bois mêlé, séchage, construire, lettre vannerie | à faire |
 | ④ | `04_catalogue_boite.md` — commander, colis S+1, boîte aux lettres + chemin (géométrie) | à faire |
 | ⑤ | `05_frene.md` — frêne + 5 voix + monde full (golden re-figé possible, annoncé) | à faire |
@@ -126,7 +126,43 @@ Hors sprint : **D152** fenêtre de plantation, **D153** Atelier bâtiment, D137 
 - **Taille** : `tools/simserver/actions.py` 337 LDC et `serialize.py` 341 LDC = 🟡 (déjà 332/337 avant ;
   +5/+4 lignes ici) — à surveiller au `/refactor` de fin de sprint.
 
+### ② Usure par pièce (2026-12-11)
+- **Module NEUF** `sim/outils_usure.py` (129 LDC) : `user_au_geste` (lame −`U_LAME×dureté`, manche
+  −`U_MANCHE×dureté÷(0,5+chocs)`), `tick_usure_outils` (hors abri atelier/boîte : manche
+  −`P_POURRI×h÷(0,5+dehors)`, métal −`R_ROUILLE×h`, lame −`R_LAME×(1−metal)`), `facteur_vigueur`,
+  `facteur_eau`, `casse`, `etat_lisible`, `affuter`. `h` = humidité du plot ÷ 2,0 bornée à 1 (plot
+  de l'objet ; en main = plot du dernier usage ; sinon moyenne du jardin). Dureté = constante PAR
+  VERBE (`DURETE`) — la masse coupée n'est pas lue (le ③ pourra la brancher). Bois du manche =
+  `obj.get("bois")` ou `BOIS_DEFAUT` {densite, chocs, dehors: 0,5} : le ③ posera `obj["bois"]`.
+- **Coefficients retenus** (placeholders F5) : U_LAME 0,006 · U_MANCHE 0,001 · P_POURRI 0,01 ·
+  R_ROUILLE 0,02 · R_LAME 0,02 · K_LAME 1,0 · K_DENS 0,1 · EAU_MIN 0,4 · COUT_AFFUTER 3 · seuils
+  emousse <0,6, rouille <0,75, manche_use <0,5, manche_casse ≤0.
+- **Banc** (`mesures/banc_usure.py`, lancé depuis `data/code/`, seed 42 full, départ semaine 10, 5 tailles + 5 bêchages/sem) : sécateur
+  RANGÉ émoussé à la sem. 14 [n=1 seed] ; arrosoir dehors `rouille` sem. 14 [n=1 seed, départ
+  printemps — hiver non isolé] ; bêche dehors : rouille sem. 19, `manche_use` sem. 42, manche cassé
+  sem. 77 (≈ 1,5 an) [n=1 seed]. Humidité mesurée : moyenne tuiles 1,3–1,85, max 2,15 sur 1 an
+  [n=1 seed] — les outils au pied de la maison voient ~0,9-1 en normalisé.
+- **Branchements** : `cout_action` × `facteur_vigueur` APRÈS f_globale·f_objets (gardé par la clé
+  `outils_objets`, import paresseux) ; `A.arroser` dose × `facteur_eau` (humidité ET aspersion) ;
+  boucle : couche joueur, après la Vigueur, gardé ; pont : `refus_sans_outil` ajoute
+  `refus = "outil_casse"` (sans dépense), `retenir_point` → `apres_geste` (usure + point) ;
+  automate (`execution.executer`) use l'outil après un geste non échoué.
+- **Pont 0.6.31** : `player.outils[*].etat` (mots) + `pieces` (nombres, DEBUG seul) ; commande
+  `affuter {outil}` (outil RANGÉ à l'atelier, sinon refus).
+- **Écarts au kickoff** : (a) toute lame porte AUSSI `metal` (sécateur, serpe, hache, greffoir,
+  bêche) — sans ça un sécateur ne pouvait pas rouiller (doc §3 : « Métal (arrosoir, lames) ») ;
+  (b) **cycle d'import** : `sim.outils` importe `sim.actions` (→ `world`) ; un import en tête de
+  `sim/engine/boucle.py` cassait `import world` → imports PARESSEUX dans la boucle, `couts` et
+  `gestes` ; (c) normalisations `÷(0,5+qualité)` (bois moyen → ÷1) au lieu de `÷qualité` (évite
+  la division par ~0) ; (d) `K_DENS×densité` s'applique même neuf : bêche/serpe/hache/greffoir/
+  grelinette/pioche coûtent +5 % en monde de jeu ; (e) l'automate ne refuse pas un manche cassé
+  (façades non gatées, même dispense de fait qu'au ①).
+- **Golden** `bce813af…` **intact**. Suites : test_usure_outils 20/20, test_outils_objets 36/36,
+  test_sim_server 369/369, deblocage 25/25, atteignabilite 36/36, gestes_lisibles 36/36,
+  automate (determinisme, visible, troncon2) verts ; test_acces_gestes 56/57 (échec préexistant).
+
 ## REPRISE
-① fait (non commité au moment de l'écriture). Prochain : ② `02_usure_pieces.md` — les `pieces`
-({lame|manche|metal: 1.0}) existent déjà dans chaque objet ; l'usure s'y branche. Le refus « outil
-inutilisable » (manche cassé) se greffe dans `outils_objets.refus_outil`.
+① commité (`185e7d49`), ② fait (non commité au moment de l'écriture). Prochain : ③
+`03_appentis_atelier.md` — le bois du manche se lit via `obj.get("bois")` (forme `BOIS_DEFAUT` de
+`sim/outils_usure.py`) : le remplacement de manche pose `obj["bois"]` et `pieces["manche"] = 1`
+(+ bois VERT qui s'use plus vite, doc §3). `etat_lisible` sait déjà dire `sans_manche`.
