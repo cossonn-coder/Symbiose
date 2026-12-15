@@ -130,8 +130,7 @@ namespace Symbiose
 			_distDraw = _distPrim = _distRenduCpu = _distRenduGpu = 0;
 			_distHjImages = 0;
 			_distHjMs = 0;
-			RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
-			RenderingServer.ViewportSetMeasureRenderTime(_worldVp.GetViewportRid(), true);
+			PoserMesureRendu(true);   // déjà allumée si permanente (D154 D2, PerfPalierCause.cs)
 			PerfPostes.Reset();
 			DemarrerAcoups();   // pires images + GC (WorldView.PerfAcoups.cs, ④)
 		}
@@ -187,8 +186,7 @@ namespace Symbiose
 			PerfPostes.Ecrire(sb, n, sec, moy);
 			EcrireAcoups(sb, n);
 			_distMs = null;
-			RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), false);
-			RenderingServer.ViewportSetMeasureRenderTime(_worldVp.GetViewportRid(), false);
+			PoserMesureRendu(RenduMesureVoulu(Time.GetTicksUsec()));   // permanente : reste allumée
 			return (moy, inexpl, sup100, n / sec);
 		}
 

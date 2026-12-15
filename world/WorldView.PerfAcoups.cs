@@ -8,6 +8,8 @@
 //  - le pire passage et les octets alloués par FAMILLE d'étalement, les collectes
 //    GC par génération (+ le dernier GC : pause, finaliseurs en attente), les
 //    cuissons de plantes et leurs poses (D109 c).
+// RAPPORT DES GELS ③ : chaque pire image porte aussi son « reste » ventilé (attente pont,
+// hors _Process, inexpliqué, CPU du processus / mur — WorldView.PerfReste.cs).
 // Les suspects du kickoff ④ (application de la semaine, parsing du snapshot,
 // cuisson, GC) se départagent ainsi par mesure et non par intuition.
 //
@@ -47,7 +49,12 @@ namespace Symbiose
 			public double Ms, GcMs, RenduMs;
 			public bool Etale, Step;
 			public readonly long[] Postes = new long[PerfPostes.Nombre];
+			public ChronosReste Reste;   // reste ventilé de l'image (RAPPORT DES GELS ③, PerfReste.cs)
+			public double CpuMs;         // CPU du processus pendant l'image
 		}
+		// Photos du reste ventilé et du CPU à l'image précédente (banc E : lu à chaque image).
+		private ChronosReste _acResteP;
+		private double _acCpuP;
 		private readonly List<PireImage> _acPires = new();
 
 		// Pire passage d'UNE famille d'étalement dans une image (µs), par famille.
@@ -85,6 +92,14 @@ namespace Symbiose
 			_acOctets0 = System.GC.GetTotalAllocatedBytes(false);
 			_acCuissons0 = PlantBaker.Cuissons;
 			_acPoses0 = PlantBaker.PosesCuites;
+			RecalerResteAcoups();
+		}
+
+		/// <summary>Reprend les photos du reste et du CPU (ouverture, image hors jeu exclue).</summary>
+		private void RecalerResteAcoups()
+		{
+			_acResteP = LireReste();
+			_acCpuP = CpuProcessusMs();
 		}
 
 		/// <summary>Une image mesurée : deltas de postes et de GC sur son intervalle.</summary>
@@ -97,6 +112,8 @@ namespace Symbiose
 			bool gcIci = gcNb != _acGcNbPrec;
 			_acGcTotalMs += gcMs;
 			bool etale = _etale != null, step = _pendingStep != null;
+			var reste = LireReste();
+			double cpu = CpuProcessusMs();   // banc E seulement : son coût n'importe pas
 			if (frameMs > 33.0)
 			{
 				_acLongues++;
@@ -111,12 +128,16 @@ namespace Symbiose
 				_acPires.Remove(p);
 				p.Ms = frameMs; p.GcMs = gcMs; p.RenduMs = RenduCpuDerniere(); p.Etale = etale; p.Step = step;
 				for (int i = 0; i < PerfPostes.Nombre; i++) p.Postes[i] = _acCour[i] - _acPrec[i];
+				p.Reste = reste.Moins(_acResteP);
+				p.CpuMs = cpu - _acCpuP;
 				int k = _acPires.FindIndex(q => q.Ms < frameMs);
 				_acPires.Insert(k < 0 ? _acPires.Count : k, p);
 			}
 			System.Array.Copy(_acCour, _acPrec, PerfPostes.Nombre);
 			_acGcPrecMs = gc;
 			_acGcNbPrec = gcNb;
+			_acResteP = reste;
+			_acCpuP = cpu;
 		}
 
 		// Rendu CPU de la dernière image dessinée (fenêtre + SubViewport monde), ms.
@@ -157,9 +178,15 @@ namespace Symbiose
 					+ $"épinglés {gi.PinnedObjectsCount} · finaliseurs en attente {gi.FinalizationPendingCount} · "
 					+ $"compacté {gi.Compacted} · concurrent {gi.Concurrent}"));
 			foreach (var p in _acPires)
+			{
+				long somme = 0;
+				foreach (long t in p.Postes) somme += t;
+				double reste = p.Ms - somme * 1000.0 / System.Diagnostics.Stopwatch.Frequency - p.GcMs - p.RenduMs;
 				sb.AppendLine(string.Create(ci,
 					$"    pire {p.Ms:F1} ms : rendu CPU {p.RenduMs:F1} ms · {PerfPostes.Detail(p.Postes, 0.5)} · GC {p.GcMs:F1} ms"
-					+ $"{(p.Etale ? " · étalement" : "")}{(p.Step ? " · step en vol" : "")}"));
+					+ $"{(p.Etale ? " · étalement" : "")}{(p.Step ? " · step en vol" : "")} · ")
+					+ VentilerReste(reste, p.Reste, p.RenduMs, true, 1, p.CpuMs, p.Ms));
+			}
 		}
 	}
 }

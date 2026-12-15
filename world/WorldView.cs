@@ -462,7 +462,18 @@ namespace Symbiose
 		// pilotent vivent dans WorldView.Controls.cs.
 		// -------------------------------------------------------------------
 
+		// Le _Process de Godot ENCADRE le corps par deux horodatages (RAPPORT DES GELS ③,
+		// WorldView.PerfReste.cs) : le temps mural ENTRE deux _Process = ce que Godot fait
+		// hors de notre code (rendu, entrées, attente pilote/vsync). Le corps a plusieurs
+		// `return` : l'encadrer ici garantit que la fin est toujours notée.
 		public override void _Process(double delta)
+		{
+			DebutProcessChrono();
+			ProcessCorps(delta);
+			FinProcessChrono();
+		}
+
+		private void ProcessCorps(double delta)
 		{
 			// Écran de sélection (⑤) : rien à animer tant que le monde n'est pas
 			// construit (StartSimulation pose _started). L'écran de chargement, lui, avance.

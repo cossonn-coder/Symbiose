@@ -85,12 +85,18 @@ namespace Symbiose
 			sb.AppendLine($"[moteur] lancé par « {_bridge?.Lanceur ?? "?"} » · pont {_bridge?.EngineVersion ?? "?"} "
 				+ $"· {_bridge?.Interpreteur ?? "?"}");
 			if (blocBanc != null) sb.Append(blocBanc);
+			// Rapport serveur lu D'ABORD (RAPPORT DES GELS ③) : son `emission` ventile le tick
+			// client ci-dessous. Un step en vol fait attendre cet appel (verrou du pont).
+			bool stepEnVol = _pendingStep != null;
+			var rep = _bridge?.PerfReport();
 			// Ligne CLIENT (ce que la vue mesure : pipe+parse inclus).
 			string tick = _lastTickMs < 0 ? "—" : $"{_lastTickMs:F0} ms";
 			string cad = _lastWeekGapSec <= 0 ? "—"
 				: $"{_lastWeekGapSec:F1} s/sem ({7.0 / _lastWeekGapSec:F1} j/s)";
 			sb.AppendLine($"[client] FPS {Engine.GetFramesPerSecond():F0} · tick {tick} "
 				+ $"· cadence {cad}");
+			sb.AppendLine($"  {LigneTickVentile(rep, stepEnVol)}");
+			sb.AppendLine($"  {LignePontPrincipal()}");   // WorldView.PerfReste.cs
 			sb.AppendLine($"  plantes {_plantNodes.Count} (+{_nPousses} pousses) · "
 				+ $"segments {_nSegments} · "
 				+ $"vie macro {(_macroLife == null ? "—" : $"{_macroLife.Count} entrées dont {_macroLife.CountMourantes} mourantes, {(_macroLife.IsVisibleInTree() ? "AFFICHÉE" : "MASQUÉE")}")} · "
@@ -111,7 +117,6 @@ namespace Symbiose
 
 			// Rapport serveur (pont ≥ 0.6.27, D147 : propres / contaminés / fenêtre d'un an).
 			// Une clé absente (pont plus ancien) → son bloc est omis, rien ne casse.
-			var rep = _bridge?.PerfReport();
 			if (rep == null)
 				sb.AppendLine("\n(rapport serveur indisponible — moteur muet)");
 			else
@@ -166,6 +171,33 @@ namespace Symbiose
 				_lastActionMsg = message;
 				UpdateActionHud();
 			}
+		}
+
+		// Tick client VENTILÉ (D154 D5) : tick = moteur + sérialisation (snapshot + JSON) +
+		// transport + parse + vue. moteur = `ms_tick` du dernier snapshot appliqué ; sérialisation
+		// = `perf_report.emission` (dernier step ÉMIS, pont ≥ 0.6.34) ; pipe/parse/octets = chronos
+		// du dernier StepWeek (SimBridge). transport = pipe − moteur − sérialisation ; vue = tick −
+		// pipe − parse (lecture des plantes sur le thread du pool + attente du _Process suivant).
+		// Un step en vol pendant le rapport peut décaler l'appariement d'une semaine : signalé.
+		private string LigneTickVentile(Godot.Collections.Dictionary rep, bool stepEnVol)
+		{
+			if (_lastTickMs < 0 || _bridge == null) return "tick ventilé : — (aucun step encore)";
+			double pipe = _bridge.StepPipeMs, parse = _bridge.StepParseMs;
+			double moteur = System.Math.Max(0, _srvMsTick);
+			double snap = -1, json = -1;
+			if (rep != null && rep.ContainsKey("emission"))
+			{
+				var em = rep["emission"].AsGodotDictionary();
+				if (em["ms_snapshot"].VariantType != Variant.Type.Nil) snap = em["ms_snapshot"].AsDouble();
+				if (em["ms_json"].VariantType != Variant.Type.Nil) json = em["ms_json"].AsDouble();
+			}
+			var ci = System.Globalization.CultureInfo.InvariantCulture;
+			string ser = snap < 0 || json < 0 ? "sérialisation — (pont < 0.6.34)"
+				: string.Create(ci, $"sérialisation {snap + json:F0} (snapshot {snap:F0} + JSON {json:F0})");
+			double transport = pipe - moteur - System.Math.Max(0, snap) - System.Math.Max(0, json);
+			return string.Create(ci, $"tick {_lastTickMs:F0} ms = moteur {moteur:F0} + {ser} + transport {transport:F0} ")
+				+ string.Create(ci, $"+ parse {parse:F0} (octets {_bridge.StepOctets}) + vue {_lastTickMs - pipe - parse:F0} ms")
+				+ (stepEnVol ? " [step en vol au rapport : appariement à ±1 semaine]" : "");
 		}
 
 		// Met en forme UN dump diagnostique (pire tick ou état courant) : ligne de

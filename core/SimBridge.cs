@@ -644,9 +644,10 @@ namespace Symbiose
 			string cmd = msg["cmd"].AsString();
 			bool delta = ModeDelta && (cmd == "step_week" || cmd == "snapshot" || cmd == "action"
 				|| CommandesOutils.Contains(cmd));   // outils incarnés ⑦ (SimBridge.Outils.cs)
-			long ticket = -1;
+			long ticket = -1, tVerrou;
 			lock (_ioLock)
 			{
+				tVerrou = Stopwatch.GetTimestamp();   // verrou pris (SimBridge.Chronos.cs)
 				if (delta) _delta.Marquer(msg);
 				_proc.StandardInput.WriteLine(Json.Stringify(msg));
 				_proc.StandardInput.Flush();     // symétrique du flush=True Python
@@ -679,7 +680,9 @@ namespace Symbiose
 			// sinon les suivantes attendraient leur tour pour toujours. Le temps de
 			// reconstitution des segments est compté dans `parse` (coût de la réponse).
 			if (ticket >= 0) _delta.Appliquer(ticket, resp);
-			parseMs = (Stopwatch.GetTimestamp() - t1) * 1000.0 / Stopwatch.Frequency;
+			long tFin = Stopwatch.GetTimestamp();
+			parseMs = (tFin - t1) * 1000.0 / Stopwatch.Frequency;
+			NoterFilPrincipal(t0, tVerrou, t1, tFin);   // fil principal bloqué (RAPPORT DES GELS ③)
 			return resp;
 		}
 

@@ -117,6 +117,7 @@ namespace Symbiose
 			PerfPostes.Retirer(_acCour);   // après retrait, les cumuls valent de nouveau _acPrec
 			_acGcPrecMs = GcPauseMs();
 			_acGcNbPrec = GcNombre();
+			RecalerResteAcoups();          // reste ventilé : l'image exclue ne compte pas (③)
 		}
 
 		/// <summary>Ligne du rapport C (bloc « rendu par palier visité »).</summary>

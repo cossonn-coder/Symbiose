@@ -8,8 +8,8 @@
 // lente de son palier, ses DELTAS sont gardés :
 //  • postes CPU (PerfPostes, même méthode de copie/delta que le rapport Z) ;
 //  • pause GC .NET (GC.GetTotalPauseDuration) ;
-//  • rendu CPU/GPU du serveur de rendu — SEULEMENT si sa mesure est allumée (bancs :
-//    distribution, `--capture-paliers`) ; en F5 elle est éteinte → « non mesuré » ;
+//  • rendu CPU/GPU du serveur de rendu — mesure allumée EN PERMANENCE depuis RAPPORT DES
+//    GELS ③ (D154 D2) ; « non mesuré » seulement en repli (voir RenduMesurePermanent) ;
 //  • compteurs « GPU » du rapport Z (CompteursGpu : pages créées / resservies / détruites,
 //    rendus de page, cuissons, Mpx cuits, mémoire vidéo).
 //
@@ -17,8 +17,12 @@
 // FIXE : on ne déclenche pas sur un événement, on garde le PIRE échantillon (un « peak
 // hold » d'oscilloscope) de la grandeur « durée moyenne d'image d'une fenêtre ».
 // Zéro allocation par image : tableaux préalloués, CompteursGpu est une struct.
-// ⚠️ La mesure du temps de rendu (`ViewportSetMeasureRenderTime`) n'est PAS allumée hors banc :
-// son coût en F5 n'a pas été mesuré, on ne l'allume donc pas (kickoff ①, « ne pas deviner »).
+//  • RAPPORT DES GELS ③ : le « reste » ventilé (attente pont / hors _Process / inexpliqué,
+//    CPU du processus / mur) — WorldView.PerfReste.cs.
+// D154 D2 : la mesure du temps de rendu (`ViewportSetMeasureRenderTime`) est allumée pour TOUTE
+// la partie. Garde : le ④ mesure son coût ; s'il dépasse 1 ms/image au PC, passer
+// `RenduMesurePermanent` à false → repli « allumée 1 s après un changement de palier + après
+// une fenêtre déjà lente ».
 // ⚠️ Sur la VM, llvmpipe rastérise sur CPU : un « rendu » gonflé n'y prouve rien du GPU du PC.
 
 using Godot;
@@ -38,6 +42,8 @@ namespace Symbiose
 			public double GcMs, RenduCpuMs, RenduGpuMs;                     // totaux sur la fenêtre
 			public bool RenduMesure;
 			public CompteursGpu Gpu;                                        // deltas sur la fenêtre
+			public ChronosReste Reste;                                      // deltas (PerfReste.cs)
+			public double CpuMs, MurMs;                                     // CPU du processus / mur
 		}
 
 		// Photo des compteurs à l'ouverture de la fenêtre en cours.
@@ -46,17 +52,37 @@ namespace Symbiose
 		private double _pcGc0, _pcRenduCpu, _pcRenduGpu;
 		private CompteursGpu _pcGpu0;
 		private bool _pcRendu;                 // rendu mesuré sur TOUTE la fenêtre
+		private ChronosReste _pcReste0;
+		private double _pcCpu0;
 		// `--capture-paliers` allume la mesure du rendu (banc : son coût n'importe pas).
 		private bool _pcRenduBanc;
 
-		private bool RenduMesureActif => _distMs != null || _pcRenduBanc;
+		// D154 D2 — mesure du rendu permanente ; false = repli (readonly et non const : pas
+		// d'avertissement « code inaccessible » sur la branche de repli).
+		private static readonly bool RenduMesurePermanent = true;
+		private const double RenduRepliSec = 1.0;       // repli : allumée 1 s après un changement de palier
+		private const double RenduRepliLenteMs = 33.0;  // repli : … et après une fenêtre plus lente [non calibré]
+		private bool _pcRenduAllume;                    // état posé sur les 2 viewports
+
+		private bool RenduMesureActif => _pcRenduAllume;
+
+		private bool RenduMesureVoulu(ulong nowUs) =>
+			RenduMesurePermanent || _distMs != null || _pcRenduBanc
+			|| nowUs + (ulong)((PalierIgnoreSec - RenduRepliSec) * 1e6) < _ppIgnoreJusqueUs   // < change + 1 s
+			|| _pmFrameMs > RenduRepliLenteMs;
+
+		private void PoserMesureRendu(bool on)
+		{
+			_pcRenduAllume = on;
+			RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), on);
+			RenderingServer.ViewportSetMeasureRenderTime(_worldVp.GetViewportRid(), on);
+		}
 
 		/// <summary>Le banc de parcours allume la mesure du temps de rendu (2 viewports).</summary>
 		private void AllumerMesureRenduBanc()
 		{
 			_pcRenduBanc = true;
-			RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
-			RenderingServer.ViewportSetMeasureRenderTime(_worldVp.GetViewportRid(), true);
+			PoserMesureRendu(true);
 		}
 
 		/// <summary>Ouverture d'une fenêtre ~1 s (PerfMesure.cs) : photo des compteurs.</summary>
@@ -67,11 +93,15 @@ namespace Symbiose
 			_pcGpu0 = CompteursGpu.Lire();
 			_pcRenduCpu = _pcRenduGpu = 0;
 			_pcRendu = RenduMesureActif;
+			_pcReste0 = LireReste();        // reste ventilé (PerfReste.cs)
+			_pcCpu0 = CpuProcessusMs();     // ~1 lecture par seconde
 		}
 
 		/// <summary>Une image de la fenêtre : cumule le rendu s'il est mesuré.</summary>
 		private void EchantillonCause()
 		{
+			bool voulu = RenduMesureVoulu(Time.GetTicksUsec());
+			if (voulu != _pcRenduAllume) PoserMesureRendu(voulu);   // ne bascule qu'au changement
 			if (!RenduMesureActif) { _pcRendu = false; return; }
 			Rid w = GetViewport().GetViewportRid(), m = _worldVp.GetViewportRid();
 			_pcRenduCpu += RenderingServer.ViewportGetMeasuredRenderTimeCpu(w)
@@ -96,6 +126,9 @@ namespace Symbiose
 			f.RenduCpuMs = _pcRenduCpu;
 			f.RenduGpuMs = _pcRenduGpu;
 			f.Gpu = CompteursGpu.Lire().Moins(_pcGpu0);
+			f.Reste = LireReste().Moins(_pcReste0);
+			f.CpuMs = CpuProcessusMs() - _pcCpu0;
+			f.MurMs = frameMs * images;
 		}
 
 		/// <summary>Ligne « pire fenêtre : … » du rapport C (format PerfPostes.Detail du rapport Z),
@@ -112,11 +145,12 @@ namespace Symbiose
 			double gc = f.GcMs / n;
 			string rendu = f.RenduMesure
 				? string.Create(ci, $"rendu CPU {f.RenduCpuMs / n:F1} · GPU {f.RenduGpuMs / n:F1} ms/image (GPU 0 = non mesuré par ce pilote)")
-				: "rendu non mesuré (mesure Godot éteinte hors banc)";
+				: "rendu non mesuré (repli : mesure Godot éteinte sur cette fenêtre)";
 			double reste = f.Ms - postesMs - gc - (f.RenduMesure ? f.RenduCpuMs / n : 0);
 			return string.Create(ci, $"pire fenêtre : image {f.Ms:F1} ms [{n} images] · ")
 				+ PerfPostes.Detail(parImage, 0.5) + " (ms/image) · " + rendu
-				+ string.Create(ci, $" · GC {gc:F1} ms/image · reste {reste:F1} ms/image")
+				+ string.Create(ci, $" · GC {gc:F1} ms/image · ")
+				+ VentilerReste(reste, f.Reste, f.RenduCpuMs, f.RenduMesure, n, f.CpuMs, f.MurMs)
 				+ " · GPU fenêtre : " + f.Gpu.Texte(-1);
 		}
 	}
