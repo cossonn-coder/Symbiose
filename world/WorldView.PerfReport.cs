@@ -174,7 +174,7 @@ namespace Symbiose
 		}
 
 		// Tick client VENTILÉ (D154 D5) : tick = moteur + sérialisation (snapshot + JSON) +
-		// transport + parse + vue. moteur = `ms_tick` du dernier snapshot appliqué ; sérialisation
+		// transport + parse + vue. moteur = `ms_tick` lu dans la réponse du dernier StepWeek ; sérialisation
 		// = `perf_report.emission` (dernier step ÉMIS, pont ≥ 0.6.34) ; pipe/parse/octets = chronos
 		// du dernier StepWeek (SimBridge). transport = pipe − moteur − sérialisation ; vue = tick −
 		// pipe − parse (lecture des plantes sur le thread du pool + attente du _Process suivant).
@@ -183,7 +183,9 @@ namespace Symbiose
 		{
 			if (_lastTickMs < 0 || _bridge == null) return "tick ventilé : — (aucun step encore)";
 			double pipe = _bridge.StepPipeMs, parse = _bridge.StepParseMs;
-			double moteur = System.Math.Max(0, _srvMsTick);
+			// moteur = `ms_tick` de la MÊME réponse que pipe/parse (④ : celui du snapshot appliqué
+			// pouvait dater d'un step plus ancien → transport négatif).
+			double moteur = System.Math.Max(0, _bridge.StepMoteurMs);
 			double snap = -1, json = -1;
 			if (rep != null && rep.ContainsKey("emission"))
 			{

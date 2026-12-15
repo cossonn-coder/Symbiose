@@ -18,7 +18,7 @@ Conception **FIGÉE le 2026-12-15** : `docs/meta/outillage/conception_rapport_ge
 | ① | `01_pont_serialisation.md` — chrono sérialisation + octets, pont 0.6.34 | **FAIT** 2026-12-15 (non commité) |
 | ② | `02_fenetres_hors_jeu.md` — focus/réduite marqués et exclus | **FAIT** 2026-12-15 (non commité) |
 | ③ | `03_ventilation_reste.md` — rendu permanent, attente pont, hors _Process, CPU, tick client | **FAIT** 2026-12-15 (non commité) |
-| ④ | `04_banc_cloture.md` — banc VM gels simulés, coût mesure rendu, §F5, clôture | à faire |
+| ④ | `04_banc_cloture.md` — banc VM gels simulés, coût mesure rendu, §F5, clôture | **FAIT** 2026-12-15 (non commité) |
 
 ## Mesures
 - ① (pont 0.6.34) : `perf` du snapshot gagne `ms_snapshot_step_prec` (durée de `_snapshot`,
@@ -66,22 +66,53 @@ Conception **FIGÉE le 2026-12-15** : `docs/meta/outillage/conception_rapport_ge
   pont 0 · hors _Process 13,7 · inexpliqué 0,7 ; CPU 11 030 / mur 1 051 ms (llvmpipe 16 threads) ;
   lecture CPU 253 µs [VM, n=1] → à juger au ④ (OK à 1/s, à surveiller au banc E par image).
 
+- ④ (vue + scripts, build vert, golden `bce813af…` intact) : `world/WorldView.BancGels.cs` (neuf,
+  `--capture-gels=1`, `tools/capture_vm.sh -b smoke --gels`) — turbo, puis un gel par palier (la
+  pire fenêtre est gardée par palier) : ×4 appel synchrone `Legende` pendant un step en vol ; ×8
+  `OS.DelayMsec(60)` dans le _Process encadré (`ImageBancGels()` entre `ProcessCorps` et
+  `FinProcessChrono`) ; ×16 focus perdu SIMULÉ (`_Notification(ApplicationFocusOut)`, même chemin que
+  Godot) + image géante 1,5 s + focus rendu. Rapport C extrait en `DOSSIER/rapport_gels.txt`, jugé
+  par `tools/verifier_gels.py` (code de sortie). Résultat **5/5** [VM llvmpipe, n=2 runs] : ×4 attente
+  pont 11-15 (verrou 11-14) ms/image ; ×8 inexpliqué 52-55 ms/image, pont 0 ; hors jeu 3 fenêtres
+  (focus ×1) ; ×16 pire fenêtre 80-87 ms, inexpliqué ≤ 0,6 (image géante exclue) ; transport +8 ms.
+  **Deux défauts trouvés par le banc, corrigés** : (1) le 1er run donnait verrou 2 ms pour 8 appels —
+  un appel lancé à l'image même du step devance le thread du pool sur le verrou (c'est le STEP qui
+  attend) : le banc laisse 5 ms au step [banc seulement] ; (2) **tick ventilé faux (③)** : « moteur »
+  venait du `ms_tick` du dernier snapshot APPLIQUÉ, qui peut dater d'un step plus ancien que le pipe
+  (application étalée) → transport −14 ms. Corrigé : `SimBridge.StepMoteurMs` lu dans la MÊME réponse
+  que pipe/parse (`SimBridge.Chronos.cs`, +1 LDC dans `SimBridge.cs` → 358, vigilance).
+  **Coût de la mesure rendu permanente** (`tools/perf_vm.sh -b smoke -z 4 -n 8 [-M 0]`, nouvel arg
+  `--capture-rendu-mesure=0` = coupée, repli compris) : avec − sans = +0,7 / −0,4 / +1,9 ms/image →
+  **~+0,7 ms/image [VM llvmpipe, 3 paires A/B de 8 relevés de 1 s, 1 paire écartée sous charge, bruit
+  ±2 ms — à relire au PC]** ; sous le seuil de bruit VM, **non basculé** (`RenduMesurePermanent` reste
+  true) : le PC tranche (F5). **Lecture CPU processus** : 74-79 µs [VM, n=2] (253 µs au ③ [n=1]) →
+  gardée telle quelle (1/s hors banc E, par image au banc E : < 0,1 ms/image).
+
 ## F5
-(à remplir au ④) — point du ② : quitter la fenêtre (Alt+Tab) / la réduire pendant une partie,
-revenir, touche C → ligne « hors jeu : 1+ fenêtres … » et plus de fenêtre géante en « pire
-fenêtre » ; touche Z après un cran de zoom suivi d'un Alt+Tab → `[HORS JEU]`.
-Points du ③ : touche C → sous `[client]`, ligne « tick … = moteur + sérialisation + transport +
-parse + vue » (somme = tick) et ligne « pont depuis le fil principal » ; « pire fenêtre » de chaque
-palier : « reste r = attente pont a (verrou v) · hors _Process b · inexpliqué c · CPU d / mur e ».
-Survoler / observer une plante (ou ouvrir palette, saisir un outil) PENDANT un tick turbo → « verrou »
-monte dans la ligne pont, et la pire fenêtre montre une attente pont non nulle. Lire au rapport le
-coût de la mesure rendu permanente (④) et « lecture CPU processus » (µs).
+Checklist pour Nico (PC, monde full, partie normale ; tout se lit dans le rapport C — touche C, collé ici) :
+1. **Lancer une partie**, laisser tourner ~1 min à ×4 en turbo (2-3 semaines passent).
+2. **Zoomer** sur 2-3 paliers (×4, ×8, ×16), ~20 s chacun.
+3. **Observer une plante PENDANT un tick turbo** (survol + clic Observer, ou ouvrir la palette /
+   saisir un outil pendant que la semaine calcule) — plusieurs fois.
+4. **Quitter la fenêtre** (Alt+Tab ~5 s) puis revenir ; **la réduire** puis la rouvrir.
+5. **Touche C**, coller le rapport. À lire :
+   - bloc « rendu par palier » : ligne « hors jeu (exclues ci-dessous) : N fenêtres … (focus perdu ×≥1,
+     réduite ×≥1) », et AUCUNE « pire fenêtre » géante (> 1 s) ;
+   - sous `[client]` : « tick … = moteur + sérialisation + transport + parse + vue » — somme = tick,
+     **transport ≥ 0** (corrigé au ④) ;
+   - « pont depuis le fil principal » : le **verrou** doit monter après le point 3 ; et la pire fenêtre du
+     palier où tu observais doit montrer « attente pont a (verrou v) » non nulle → **tranche l'hypothèse
+     D154** (appels synchrones bloqués par le step en vol) ;
+   - chaque pire fenêtre : « reste r = attente pont · hors _Process · inexpliqué · CPU / mur » ;
+     « lecture CPU processus » (µs).
+6. **Coût de la mesure rendu permanente (garde D2, optionnel)** : noter le FPS ×4 au rapport ; puis
+   Projet › Paramètres du projet › Éditeur › Exécution › Arguments principaux = `-- --capture-rendu-mesure=0`,
+   relancer, même scène, noter le FPS (puis RETIRER l'argument). Écart > 1 ms/image → passer
+   `RenduMesurePermanent` à false (`world/WorldView.PerfPalierCause.cs`, repli déjà codé).
+7. Touche Z après un cran de zoom suivi d'un Alt+Tab → changement marqué `[HORS JEU]`.
 
 ## REPRISE
-① fait (pont 0.6.34, golden intact, suite pont verte). ② fait (vue, build vert, golden intact).
-③ fait (vue, build vert, golden intact). Reprendre au ④ : `04_banc_cloture.md`. Notes pour le ④ :
-le banc de gels simulés peut s'appuyer sur `SimBridge.Principal*Ms` (attente pont) et
-`ChronosReste` (PerfReste.cs) ; coût de la mesure rendu = basculer `RenduMesurePermanent` (readonly
-static) ; « lecture CPU processus » ~253 µs [VM, n=1] — si trop cher au banc E par image, ne
-garder que les fenêtres. Écart au kickoff ③ : l'attente pont n'est PAS un poste de `PerfPostes`
-(un appel synchrone peut tomber DANS un poste → double compte) mais un cumul à part dans SimBridge.
+①②③④ faits (non commités au moment du ④ : l'orchestrateur commite). Sprint **CLOS côté code** ;
+D154 → « close côté code, F5 attendu » dans `DETTE.md` (BACKLOG.md : aucune entrée D154, non touché).
+Reste : F5 de Nico (§F5) ; journal (orchestrateur). Rejouer le banc : `tools/capture_vm.sh -b smoke --gels`
+(code de sortie = verdict de `tools/verifier_gels.py`).

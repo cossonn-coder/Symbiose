@@ -96,6 +96,11 @@
 #         cassé/sans manche) à ×4 et ×8, boîte aux lettres drapeau bas/levé + colis et chemin, aux
 #         4 vues ; images dans DOSSIER (outils_o*_x*.png, boite_o*_*.png) ; SANS Movie Maker, le jeu
 #         quitte seul — OUTILS INCARNÉS ⑦ (ex. -b full -X)
+#     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
+#         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
+#         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
+#         (code de sortie) ; SANS Movie Maker, le jeu quitte seul — RAPPORT DES GELS ④
+#         (ex. tools/capture_vm.sh -b smoke --gels)
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -173,7 +178,8 @@ while [ $# -gt 0 ]; do
     -u) VENTRAMPE="$2"; shift 2 ;;
     -i) INSTRUMENTS=1; shift ;;
     -X) OUTILSBANC=1; shift ;;
-    -h|--help) sed -n '2,102p' "$0"; exit 0 ;;
+    --gels) GELS=1; shift ;;
+    -h|--help) sed -n '2,107p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -251,6 +257,10 @@ if [ -n "${OUTILSBANC:-}" ]; then
   ARGS+=(--capture-outils="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
+if [ -n "${GELS:-}" ]; then
+  ARGS+=(--capture-gels=1)
+  FILM=()
+fi
 if [ -n "${COMPARAISON:-}" ]; then
   ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
   FILM=()
@@ -280,6 +290,11 @@ if [ -n "${OUTILSBANC:-}" ]; then
 fi
 if [ -n "${INSTRUMENTS:-}" ]; then
   grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit
+fi
+if [ -n "${GELS:-}" ]; then
+  sed -n '/^\[RapportC\]/,/^\[\/RapportC\]/p' "$SORTIE/godot.log" >"$SORTIE/rapport_gels.txt"
+  grep -q '\[BancGels\] FIN' "$SORTIE/godot.log" || { echo "banc des gels inachevé (cf. $SORTIE/godot.log)" >&2; exit 1; }
+  python3 "$DEPOT/tools/verifier_gels.py" "$SORTIE/rapport_gels.txt"; exit
 fi
 if [ -n "${BANCPAN:-}" ]; then
   grep -q '\[BancPan\] FIN' "$SORTIE/godot.log" && echo "banc de pan dans $SORTIE/godot.log"; exit

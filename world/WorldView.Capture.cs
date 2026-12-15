@@ -321,6 +321,7 @@ namespace Symbiose
 			LancerBancVent();       // --capture-vent-rampe : sauts / figées au vent (BancVent.cs, FENÊTRE MÉTÉO ①)
 			LancerBancInstruments(); // --capture-instruments : coq + anémomètre au vent (BancInstruments.cs, FENÊTRE MÉTÉO ⑥)
 			LancerBancOutils();      // --capture-outils : outils au sol + boîte aux lettres (BancOutils.cs, OUTILS INCARNÉS ⑦)
+			LancerBancGels();        // --capture-gels : gels simulés, attribution vérifiée (BancGels.cs, RAPPORT DES GELS ④)
 		}
 
 		// Appelé à chaque step consommé (_Process) : décompte des semaines turbo du

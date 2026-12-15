@@ -66,10 +66,14 @@ namespace Symbiose
 
 		private bool RenduMesureActif => _pcRenduAllume;
 
-		private bool RenduMesureVoulu(ulong nowUs) =>
+		// `--capture-rendu-mesure=0` (banc VM, RAPPORT DES GELS ④) : mesure du rendu COUPÉE tout du
+		// long (repli compris) — la branche « sans » du relevé A/B de son coût (tools/perf_vm.sh -M).
+		private static readonly bool RenduMesureCoupee = ArgCapture("rendu-mesure") == "0";
+
+		private bool RenduMesureVoulu(ulong nowUs) => !RenduMesureCoupee && (
 			RenduMesurePermanent || _distMs != null || _pcRenduBanc
 			|| nowUs + (ulong)((PalierIgnoreSec - RenduRepliSec) * 1e6) < _ppIgnoreJusqueUs   // < change + 1 s
-			|| _pmFrameMs > RenduRepliLenteMs;
+			|| _pmFrameMs > RenduRepliLenteMs);
 
 		private void PoserMesureRendu(bool on)
 		{

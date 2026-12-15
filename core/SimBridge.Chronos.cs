@@ -38,6 +38,22 @@ namespace Symbiose
 
 		private static double Ms(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
 
+		/// <summary>`perf.ms_tick` du DERNIER step reçu (−1 si absent), lu dans la MÊME réponse que
+		/// StepPipeMs/StepParseMs. RAPPORT DES GELS ④ : le banc VM a montré que le `ms_tick` du
+		/// dernier snapshot APPLIQUÉ (vue) peut dater d'un step plus ancien que le pipe (application
+		/// étalée) → « transport » négatif dans le tick ventilé. Écrit par le thread du pool, lu
+		/// après IsCompleted (même barrière que StepPipeMs).</summary>
+		public double StepMoteurMs { get; private set; } = -1;
+
+		private static double MsTick(Godot.Collections.Dictionary resp)
+		{
+			if (resp == null || !resp.ContainsKey("snapshot")) return -1;
+			var snap = resp["snapshot"].AsGodotDictionary();
+			if (!snap.ContainsKey("perf")) return -1;
+			var mt = snap["perf"].AsGodotDictionary()["ms_tick"];
+			return mt.VariantType == Godot.Variant.Type.Nil ? -1 : mt.AsDouble();
+		}
+
 		/// <summary>Appelé par Request avec ses 4 horodatages : avant le verrou, verrou pris,
 		/// réponse lue, parse fini. Ne compte que le fil principal.</summary>
 		private void NoterFilPrincipal(long t0, long tVerrou, long tLu, long tFin)

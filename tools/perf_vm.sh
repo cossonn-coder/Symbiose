@@ -49,6 +49,9 @@
 #         touche Z du F5 : une ligne par changement + synthèse par paire de paliers).
 #     -C  écran de chargement au montage (HOUPPIER ④) : `[Chargement]` au journal, durées de
 #         l'atlas, du montage et de la cuisson du cadre de départ
+#     -M  0 : mesure du temps de rendu Godot COUPÉE (repli compris) — branche « sans » du
+#         relevé A/B de son coût (garde D154 D2, RAPPORT DES GELS ④) ; absent = permanente
+#   Exemple : tools/perf_vm.sh -b smoke -z 4 -n 8 -M 0
 #   Exemple : tools/perf_vm.sh -Z 4 -S 1521550718 -w 90 -c 1650,950 -t 900
 #   Exemple : tools/perf_vm.sh -3 25,25,20 -A 1 -W 90 -S 1521550718 -t 900
 #   Exemple : tools/perf_vm.sh -3 25,25,20 -P 20 -A 1 -W 90 -S 1521550718 -t 900
@@ -84,8 +87,9 @@ while [ $# -gt 0 ]; do
     -Z) BALAYAGE="$2"; shift 2 ;;
     -P) PARTAGE="$2"; shift 2 ;;
     -C) CHARGEMENT=1; shift ;;
+    -M) MESURE_RENDU="$2"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
-    -h|--help) sed -n '2,55p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,59p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -131,6 +135,7 @@ if [ -n "$BANC_E" ]; then Z=banc-zoom C=banc-centre; else Z=zoom C=centre; fi
 [ -n "$PARTAGE" ] && ARGS+=(--capture-banc-partage="$PARTAGE")
 [ -n "$BALAYAGE" ] && ARGS+=(--capture-zoom-balayage="$BALAYAGE")
 [ -n "${CHARGEMENT:-}" ] && ARGS+=(--capture-chargement=1)
+[ -n "${MESURE_RENDU:-}" ] && ARGS+=(--capture-rendu-mesure="$MESURE_RENDU")
 DISPLAY="$ECRAN" LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path "$DEPOT" \
   --rendering-driver opengl3 --resolution 1920x1080 --print-fps \
   -- "${ARGS[@]}" >"$LOG" 2>&1 &

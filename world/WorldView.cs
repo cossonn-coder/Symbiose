@@ -470,6 +470,7 @@ namespace Symbiose
 		{
 			DebutProcessChrono();
 			ProcessCorps(delta);
+			ImageBancGels();   // banc des gels simulés (BancGels.cs) — inerte sans --capture-gels
 			FinProcessChrono();
 		}
 

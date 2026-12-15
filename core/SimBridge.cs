@@ -250,6 +250,7 @@ namespace Symbiose
 			var resp = Request(new GDict { ["cmd"] = "step_week" },
 				out double pipe, out double parse, out int octets);
 			StepPipeMs = pipe; StepParseMs = parse; StepOctets = octets;
+			StepMoteurMs = MsTick(resp);   // même réponse que pipe/parse (SimBridge.Chronos.cs, ④)
 			return resp?["snapshot"].AsGodotDictionary();
 		}
 
