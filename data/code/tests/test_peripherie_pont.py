@@ -78,6 +78,9 @@ def test_bloc():
           not ({"annees_depuis_coupe", "geste_coupe", "densite_avant",
                 "hauteur_avant", "erosion_signalee", "ligne_eau_naturelle"}
                & set(CHAMPS_VUE)))
+    check("restes d'ouvrage rompu exposés (D155 ①, 0.6.35)",
+          all(s["ouvrage_rompu"] is None and s["annees_depuis_rupture"] == 0.0
+              for s in bloc))
 
     # Le bloc doit SUIVRE une coupe : c'est tout l'intérêt (la clairière se voit).
     boise = next(s for s in ceinture if s["type"] == "foret")

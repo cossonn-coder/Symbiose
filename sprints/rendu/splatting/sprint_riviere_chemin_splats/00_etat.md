@@ -40,7 +40,7 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_memoire_rupture.md` — moteur + pont 0.6.35 (restes d'ouvrage rompu) | à faire |
+| ① | `01_memoire_rupture.md` — moteur + pont 0.6.35 (restes d'ouvrage rompu) | **FAIT** 2026-12-15 (golden intact) |
 | ② | `02_recettes_splats.md` — seuil, fascines, restes, passerelle, marches + palettes | à faire |
 | ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | à faire |
 | ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | à faire |
@@ -59,4 +59,11 @@ le lit et le chemin lisent les planches de tapis déjà résidentes → ≈ 0 su
 Golden `bce813af…` INTACT à tous les tronçons (seul ① touche le moteur ; le smoke n'a pas de ceinture).
 
 ## REPRISE
-Sprint figé, rien d'implémenté. Lancer `/sprint-auto sprint_riviere_chemin_splats` (commence au ①).
+① FAIT : `secteur_neutre` porte `ouvrage_rompu` (None/"endiguer"/"deriver") + `annees_depuis_rupture` ;
+`tick_ouvrages` pose les restes à la rupture, les vieillit, les efface à `RESTES_DUREE_ANS = 3.0`
+(placeholder F5) ; `deplacer_ligne_eau` les efface (on rebâtit dessus) ; lecture `.get` (états anciens).
+Bloc pont `ceinture` : 12 champs (`CHAMPS_VUE` + les 2 clés), pont **0.6.35** (oracles de version des
+suites `tests/simserver/*` bumpés). Tests : `test_peripherie_eau_roche` 68/68 (section U' restes),
+`test_peripherie_pont` 51/51, `test_peripherie` 70/71 (échec pré-existant inchangé). Golden `bce813af…`
+INTACT. Le ④ estompe les restes avec `annees_depuis_rupture / 3.0` (constante Python, à recopier ou
+exposer si elle change). Suite : lancer ② `02_recettes_splats.md`.

@@ -35,7 +35,7 @@ from fields.ecofields.bordure import MARQUEUR_EBOULIS
 from fields.light import LightField
 from fields.peripherie import (
     COTES, NORD, SUD, secteur_neutre, couper_secteur, tick_repousse,
-    tick_ouvrages, erosion_secteur, entailler_secteur, creuser_secteur,
+    tick_ouvrages, RESTES_DUREE_ANS, erosion_secteur, entailler_secteur, creuser_secteur,
     deplacer_ligne_eau, porte_eau, occulteurs, MONDE_CM, SEMAINES_PAR_AN,
     LIGNE_EAU_PAS_CM, LIGNE_EAU_BORNES, MARE_LIGNE_EAU_CM, ENTAILLE_PAS_CM,
     OUVRAGE_RUPTURE_ANS, MARQUEUR_RUPTURE, EROSION_DENUDATION_MIN,
@@ -263,6 +263,8 @@ def test_rupture():
           s["ouvrage"] is None and s["ligne_eau"] == MARE_LIGNE_EAU_CM,
           f"{s['ligne_eau']:.0f} cm")
 
+    test_restes()
+
     check("tick_ouvrages(None) : no-op strict", tick_ouvrages(None) == [])
     vierge = [secteur_neutre(k) for k in COTES]
     avant = [dict(x) for x in vierge]
@@ -270,6 +272,58 @@ def test_rupture():
         tick_ouvrages(vierge)
     check("ceinture sans ouvrage : 500 ticks ne changent RIEN",
           [dict(x) for x in vierge] == avant)
+
+
+def test_restes():
+    """D155 ① : la rupture laisse des RESTES (mémoire de rupture) qui s'effacent."""
+    print("\n[U'] Restes d'ouvrage rompu — l'artefact s'efface lentement")
+    ceinture = _ceinture(NORD, type="riviere", ligne_eau=-20.0)
+    s = ceinture[NORD]
+    check("secteur neuf : aucun reste",
+          s["ouvrage_rompu"] is None and s["annees_depuis_rupture"] == 0.0)
+    deplacer_ligne_eau(s, -1)
+    _vieillir_ouvrage(ceinture, OUVRAGE_RUPTURE_ANS + 0.01)
+    check("rupture → restes posés, du TYPE de l'ouvrage rompu",
+          s["ouvrage"] is None and s["ouvrage_rompu"] == "deriver",
+          f"{s['ouvrage_rompu']!r}")
+    check("… horloge des restes à peine démarrée",
+          s["annees_depuis_rupture"] < 0.1, f"{s['annees_depuis_rupture']}")
+    _vieillir_ouvrage(ceinture, RESTES_DUREE_ANS - 0.5)
+    check("restes encore là avant la durée, et ils vieillissent",
+          s["ouvrage_rompu"] == "deriver"
+          and s["annees_depuis_rupture"] > RESTES_DUREE_ANS - 0.6)
+    _vieillir_ouvrage(ceinture, 0.6)
+    check("au-delà de RESTES_DUREE_ANS : restes effacés",
+          s["ouvrage_rompu"] is None and s["annees_depuis_rupture"] == 0.0)
+
+    # Rebâtir sur les restes les efface.
+    deplacer_ligne_eau(s, +1)
+    _vieillir_ouvrage(ceinture, OUVRAGE_RUPTURE_ANS + 0.5)
+    check("2ᵉ rupture : restes « endiguer »", s["ouvrage_rompu"] == "endiguer")
+    deplacer_ligne_eau(s, +1)
+    check("nouvel ouvrage → restes effacés",
+          s["ouvrage_rompu"] is None and s["annees_depuis_rupture"] == 0.0
+          and s["ouvrage"] == "endiguer")
+
+    # Aucun effet écologique : la ligne d'eau est revenue à la nature à la
+    # rupture, et l'effacement des restes ne la touche pas.
+    s = _ceinture(NORD, type="riviere", ligne_eau=-20.0)[NORD]
+    s["ouvrage_rompu"], avant = "endiguer", dict(s)
+    tick_ouvrages([s], semaines=52.0 * RESTES_DUREE_ANS)
+    check("l'effacement ne touche QUE la mémoire de rupture",
+          {k: v for k, v in s.items() if k not in ("ouvrage_rompu",
+                                                   "annees_depuis_rupture")}
+          == {k: v for k, v in avant.items() if k not in ("ouvrage_rompu",
+                                                          "annees_depuis_rupture")})
+
+    # État antérieur (sauvegarde sans les clés) : lu sans planter.
+    ancien = _ceinture(NORD, type="riviere", ligne_eau=-20.0)[NORD]
+    del ancien["ouvrage_rompu"], ancien["annees_depuis_rupture"]
+    deplacer_ligne_eau(ancien, +1)
+    del ancien["ouvrage_rompu"], ancien["annees_depuis_rupture"]
+    tick_ouvrages([ancien], semaines=52.0 * (OUVRAGE_RUPTURE_ANS + 1))
+    check("état sans les clés : rupture OK, restes posés",
+          ancien["ouvrage_rompu"] == "endiguer")
 
 
 # --- V. Irréversibilité de l'entaille (§4.4) -------------------------------

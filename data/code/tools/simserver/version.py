@@ -1020,7 +1020,13 @@ from __future__ import annotations
 #       ne figure pas dans le message qu'elle chronomètre ; None au 1er step).
 #       `perf_report` gagne `emission` = {ms_snapshot, ms_json, octets} du dernier
 #       step émis. Ajouts rétro-compatibles, golden neutre.
-ENGINE_VERSION = "0.6.34"
+# 0.6.35 (RIVIÈRE & CHEMIN EN SPLATS ①, D155) : MÉMOIRE DE RUPTURE des ouvrages d'eau.
+#       Chaque secteur du bloc `ceinture` gagne `ouvrage_rompu` ("endiguer"/"deriver",
+#       None = aucun reste) et `annees_depuis_rupture` (années, 0.0 sans reste) : un
+#       ouvrage rompu laisse des restes qui s'effacent à 3 ans (placeholder F5) ;
+#       reposer un ouvrage les efface. Artefact visuel seul. Ajout rétro-compatible,
+#       golden neutre.
+ENGINE_VERSION = "0.6.35"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

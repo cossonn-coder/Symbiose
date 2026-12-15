@@ -54,9 +54,13 @@ _FACADES = {
 # (horloges, cibles de repousse, verrou de signe) est de la MÉCANIQUE : la vue n'en
 # a rien à faire et l'exposer inviterait à la recalculer côté C# (invariant
 # « Godot bête »).
+# `ouvrage_rompu` + `annees_depuis_rupture` (0.6.35, D155 ①) : les RESTES d'un
+# ouvrage rompu. L'horloge est exposée, exception assumée à la règle ci-dessus,
+# parce que la vue en a besoin pour ESTOMPER les restes (pierres et fascines qui
+# s'enfoncent) — elle la lit, elle ne la fait jamais avancer.
 CHAMPS_VUE = ("cote", "type", "essence", "hauteur_canopee", "densite_ligneuse",
               "souche_memory", "ligne_eau", "altitude_relative",
-              "entaille_cm", "ouvrage")
+              "entaille_cm", "ouvrage", "ouvrage_rompu", "annees_depuis_rupture")
 
 
 def ceinture_block(game_state: dict):
@@ -64,7 +68,7 @@ def ceinture_block(game_state: dict):
 
     OPT-IN STRICT : un monde sans `ceinture` (le smoke, un banc thématique) ne
     produit AUCUNE clé → la vue retombe sur `DecorLayer.BuildProfile(seed)`, son
-    repli local. Volume négligeable (4 entrées de 10 champs + quelques colonies) —
+    repli local. Volume négligeable (4 entrées de 12 champs + quelques colonies) —
     contrairement au bloc `sprites`, la question du format compact ne se pose pas ici.
     Depuis 0.6.4 (D124) chaque secteur porte aussi `floraison` {couleur: [0,1]} et
     `colonies` (cf. `_colonie`) ; le compte `butineurs` change chaque semaine, la

@@ -170,6 +170,15 @@ def secteur_neutre(cote: int) -> dict:
         # donnée au terrain, elle ne rompt pas.
         "ouvrage": None,
         "annees_depuis_ouvrage": 0.0,
+        # MÉMOIRE DE RUPTURE (D155 ①) : type de l'ouvrage qui a rompu
+        # ("endiguer"/"deriver"), `None` = aucun reste. Les pierres d'un seuil
+        # effondré, les fascines d'une rigole abandonnée restent là quelques années
+        # avant de disparaître sous la vase et l'herbe. PUR ARTEFACT VISUEL : aucun
+        # flux ne lit ces deux clés (ni humidité, ni ombre) — la vue les lit pour
+        # dessiner des restes qui s'estompent. Absentes des états antérieurs :
+        # toujours lues par `.get(...)`.
+        "ouvrage_rompu": None,
+        "annees_depuis_rupture": 0.0,
         # Ligne d'eau NATURELLE = celle d'avant les travaux, mémorisée à la pose du
         # premier ouvrage. C'est là que la rupture ramène l'eau (jamais à zéro : le
         # terrain garde son identité, cf. `densite_avant`).
@@ -566,6 +575,11 @@ MARE_LIGNE_EAU_CM = 20.0
 OUVRAGE_RUPTURE_ANS = 8.0
 MARQUEUR_RUPTURE = "🚧"
 
+# Durée de vie des RESTES d'un ouvrage rompu (D155 ①), en années : au-delà, la
+# mémoire de rupture s'efface. Placeholder F5 — à régler à l'œil quand le ④ les
+# dessinera (la vue les estompe avec `annees_depuis_rupture / RESTES_DUREE_ANS`).
+RESTES_DUREE_ANS = 3.0
+
 # Roche retirée par coup de pioche, en cm. Gros (1,5 m) : entailler une falaise de
 # 3 à 12 m doit être un chantier de quelques gestes, pas de cinquante.
 ENTAILLE_PAS_CM = 150.0
@@ -607,6 +621,9 @@ def deplacer_ligne_eau(secteur: dict, sens: int) -> float:
                                                + sens * LIGNE_EAU_PAS_CM)), 3)
     secteur["ouvrage"] = "endiguer" if sens > 0 else "deriver"
     secteur["annees_depuis_ouvrage"] = 0.0
+    # On rebâtit SUR les restes d'un ouvrage rompu : ils disparaissent (D155 ①).
+    secteur["ouvrage_rompu"] = None
+    secteur["annees_depuis_rupture"] = 0.0
     return secteur["ligne_eau"]
 
 
@@ -659,10 +676,22 @@ def tick_ouvrages(ceinture, semaines: float = 1.0) -> list[str]:
     ledger, lui, le consigne. Leçon : l'artefact demande un entretien perpétuel — ce
     qui est cohérent avec le run éternel (#4), où rien n'est jamais « fini ».
 
-    **No-op strict** sans ceinture (cas du golden) ou sans ouvrage posé. Déterministe :
+    La rupture laisse des RESTES (D155 ①) : `ouvrage_rompu` garde le type de
+    l'ouvrage, son horloge vieillit ici, et ils s'effacent à `RESTES_DUREE_ANS`.
+    Artefact visuel seul — aucun effet écologique.
+
+    **No-op strict** sans ceinture (cas du golden) ou sans ouvrage ni reste. Déterministe :
     un seuil sur une horloge, aucun tirage (philo #3)."""
     lignes: list[str] = []
     for s in ceinture or ():
+        # Restes d'une rupture ANTÉRIEURE : ils vieillissent puis s'effacent. Testé
+        # avant l'ouvrage pour qu'une rupture de ce tick-ci démarre son horloge à 0.
+        if s.get("ouvrage_rompu"):
+            s["annees_depuis_rupture"] = round(s.get("annees_depuis_rupture", 0.0)
+                                               + semaines / SEMAINES_PAR_AN, 6)
+            if s["annees_depuis_rupture"] >= RESTES_DUREE_ANS:
+                s["ouvrage_rompu"] = None
+                s["annees_depuis_rupture"] = 0.0
         if not s.get("ouvrage"):
             continue
         s["annees_depuis_ouvrage"] = round(s["annees_depuis_ouvrage"]
@@ -670,6 +699,8 @@ def tick_ouvrages(ceinture, semaines: float = 1.0) -> list[str]:
         if s["annees_depuis_ouvrage"] < OUVRAGE_RUPTURE_ANS:
             continue
         s["ligne_eau"] = s["ligne_eau_naturelle"]
+        s["ouvrage_rompu"] = s["ouvrage"]
+        s["annees_depuis_rupture"] = 0.0
         s["ouvrage"] = None
         s["annees_depuis_ouvrage"] = 0.0
         lignes.append(f"  {MARQUEUR_RUPTURE} l'ouvrage d'eau "
