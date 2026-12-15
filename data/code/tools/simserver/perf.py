@@ -91,7 +91,43 @@ def rss_mo() -> float | None:
     return round(kb / 1024.0, 1)
 
 
-def perf_block(ms_tick: float | None, n_plants: int) -> dict:
+class EmissionStep:
+    """Coût d'ÉMISSION de la réponse `step_week` (rapport des gels ①, D154 D5) : durée
+    de construction du snapshot (`_snapshot`, commands.py), durée de sa mise en JSON
+    (boucle de `server.py`, là où la ligne est réellement produite) et taille de la
+    ligne émise en octets. Sert à ventiler le tick vu par le client (moteur /
+    sérialisation / transport / parse).
+
+    Une mesure ne peut pas figurer dans le message qu'elle chronomètre : le snapshot
+    du step N est construit AVANT sa propre mise en JSON. D'où deux états : `_ms_snap_en_cours`
+    (step N, posé après `_snapshot`) et le trio TERMINÉ du step précédent, que le bloc
+    `perf` du step N expose (clés suffixées `_step_prec`). `emis()` bascule l'un dans
+    l'autre une fois la ligne produite. Pure lecture d'horloge, hors tick → golden NEUTRE."""
+
+    def __init__(self):
+        self._ms_snap_en_cours: float | None = None
+        self.ms_snapshot: float | None = None   # dernier step ÉMIS
+        self.ms_json: float | None = None
+        self.octets: int | None = None
+
+    def snapshot_construit(self, ms: float) -> None:
+        """Durée de `_snapshot` du step en cours (pas encore émis)."""
+        self._ms_snap_en_cours = ms
+
+    def emis(self, ms_json: float, octets: int) -> None:
+        """La ligne du step vient d'être produite : le step en cours devient « dernier émis »."""
+        self.ms_snapshot, self._ms_snap_en_cours = self._ms_snap_en_cours, None
+        self.ms_json, self.octets = ms_json, octets
+
+    def valeurs(self) -> dict:
+        """Le trio du dernier step émis (None avant le premier) — pour `perf_report`."""
+        r = lambda v: None if v is None else round(v, 1)
+        return {"ms_snapshot": r(self.ms_snapshot), "ms_json": r(self.ms_json),
+                "octets": self.octets}
+
+
+def perf_block(ms_tick: float | None, n_plants: int,
+               emission: EmissionStep | None = None) -> dict:
     """Assemble le bloc `perf` du snapshot. `ms_tick` = durée du dernier
     tick_semaine() mesurée par commands.py (None tant que rien n'a été simulé —
     ex. le snapshot post-init) ; `n_plants` = plantes VIVANTES du snapshot ;
@@ -102,6 +138,9 @@ def perf_block(ms_tick: float | None, n_plants: int) -> dict:
         "ms_tick": None if ms_tick is None else round(ms_tick, 1),
         "n_plants": n_plants,
         "rss_mo": rss_mo(),
+        # Rapport des gels ① (0.6.34) : coût d'émission du STEP PRÉCÉDENT (cf. EmissionStep).
+        **{f"{k}_step_prec": v
+           for k, v in (emission or EmissionStep()).valeurs().items()},
     }
 
 

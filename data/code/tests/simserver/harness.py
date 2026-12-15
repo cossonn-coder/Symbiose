@@ -31,7 +31,10 @@ _results = []
 # comparaison byte-à-byte de déterminisme — sinon les 6 tests « byte-identiques »
 # échouent à tort alors que la SIMULATION, elle, est parfaitement déterministe.
 # `n_plants` (déterministe) est conservé : seuls chrono/mémoire sont volatils.
-_PERF_VOLATILE = ("ms_tick", "rss_mo")
+# Rapport des gels ① (0.6.34) : coût d'émission du step précédent — chronos ET
+# octets (la ligne précédente porte elle-même des chronos de longueur variable).
+_PERF_VOLATILE = ("ms_tick", "rss_mo", "ms_snapshot_step_prec",
+                  "ms_json_step_prec", "octets_step_prec")
 
 
 def _scrub(line: str) -> str:

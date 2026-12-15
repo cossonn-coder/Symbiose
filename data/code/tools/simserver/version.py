@@ -1013,7 +1013,14 @@ from __future__ import annotations
 #       `boite_aux_lettres` = {x_cm, y_cm, cote, chemin: [[x, y], [x, y]]} MONDE (chemin
 #       en terre NON simulé ; None hors jeu). `player.outils[*].lieu` peut valoir `boite`.
 #       `courrier` marque les lettres lues (drapeau). Golden neutre.
-ENGINE_VERSION = "0.6.33"
+# 0.6.34 (RAPPORT DES GELS ①, D154) : coût d'ÉMISSION de la réponse `step_week`. Le
+#       bloc `perf` du snapshot gagne `ms_snapshot_step_prec` (construction du
+#       snapshot), `ms_json_step_prec` (mise en JSON) et `octets_step_prec` (longueur
+#       de la ligne émise, ASCII, hors « \n ») — valeurs du STEP PRÉCÉDENT (une mesure
+#       ne figure pas dans le message qu'elle chronomètre ; None au 1er step).
+#       `perf_report` gagne `emission` = {ms_snapshot, ms_json, octets} du dernier
+#       step émis. Ajouts rétro-compatibles, golden neutre.
+ENGINE_VERSION = "0.6.34"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

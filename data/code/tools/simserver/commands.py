@@ -391,7 +391,12 @@ class CommandsMixin:
         # privilégiée, philo #2) ; leur effet est visible au snapshot ci-dessous.
         if self._automate is not None:
             self._automate.jouer_tick(self.engine)
-        return {"ok": True, "snapshot": self._snapshot(mode_delta(self, msg))}
+        # Rapport des gels ① (D154) : chrono de CONSTRUCTION du snapshot ; sa mise en
+        # JSON + ses octets sont mesurés par la boucle de server.py (là où la ligne naît).
+        _t1 = time.perf_counter()
+        snap = self._snapshot(mode_delta(self, msg))
+        self._emission.snapshot_construit((time.perf_counter() - _t1) * 1000.0)
+        return {"ok": True, "snapshot": snap}
 
     def cmd_snapshot(self, msg: dict) -> dict:
         if self.engine is None:
@@ -416,6 +421,9 @@ class CommandsMixin:
                 "annees": self._annees.lignes(),
                 "chronique": {"texte": self._chronique.texte(),
                               "brut": self._chronique.brut()},
+                # Rapport des gels ① (0.6.34) : coût d'émission du dernier step
+                # (construction snapshot / mise en JSON / octets de la ligne).
+                "emission": self._emission.valeurs(),
                 "current": perf.diagnostic(
                     self.engine, getattr(self, "_last_ms_tick", None) or 0.0)}
 

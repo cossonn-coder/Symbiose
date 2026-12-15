@@ -7,6 +7,7 @@ du pont — la logique des commandes vit dans commands/actions/serialize.
 from __future__ import annotations
 import json
 import sys
+import time
 
 from .commands import CommandsMixin
 from .actions import ActionsMixin
@@ -24,6 +25,7 @@ from .appentis_pont import AppentisCmdMixin
 from .catalogue_pont import CatalogueCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
+from .perf import EmissionStep
 
 
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
@@ -44,6 +46,8 @@ class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMi
         # Segments EN DELTA (FLUIDITÉ PC LEVIERS ④, 0.6.0) : « dernier envoyé » à la
         # vue, servi seulement aux requêtes qui portent `delta` (cf. pont_delta).
         self._delta = DeltaPont()
+        # Rapport des gels ① (0.6.34) : coût d'émission de la réponse step_week.
+        self._emission = EmissionStep()
 
 
 def main() -> int:
@@ -117,6 +121,7 @@ def main() -> int:
         if not line:
             continue
         quit_after = False
+        cmd = None
         try:
             msg = json.loads(line)
             if not isinstance(msg, dict):
@@ -134,7 +139,14 @@ def main() -> int:
         # Compact (1 ligne) + sort_keys (stable entre runs → déterminisme
         # vérifiable byte-à-byte). flush OBLIGATOIRE : sans lui la réponse
         # reste dans le buffer et Godot attend indéfiniment (piège n°1 des pipes).
-        print(json.dumps(resp, sort_keys=True, separators=(",", ":")), flush=True)
+        # Rapport des gels ① (D154 D5) : la mise en JSON est chronométrée ICI, seul
+        # endroit où la ligne naît (une seule sérialisation). `ensure_ascii` (défaut)
+        # → ligne 100 % ASCII : len() = octets émis (hors « \n » final).
+        _t0 = time.perf_counter()
+        ligne = json.dumps(resp, sort_keys=True, separators=(",", ":"))
+        if cmd == "step_week" and resp.get("ok"):
+            server._emission.emis((time.perf_counter() - _t0) * 1000.0, len(ligne))
+        print(ligne, flush=True)
         if quit_after:
             break
     return 0

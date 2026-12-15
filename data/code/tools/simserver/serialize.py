@@ -575,7 +575,8 @@ class SerializeMixin:
         # avec N). Le tout dérive d'un état déjà calculé → golden NEUTRE : le
         # golden tourne hors serveur, ce bloc n'existe jamais pour lui.
         n_plants = sum(1 for p in plants if not p.get("dead"))
-        perf = perf_block(getattr(self, "_last_ms_tick", None), n_plants)
+        perf = perf_block(getattr(self, "_last_ms_tick", None), n_plants,
+                          getattr(self, "_emission", None))
         snap = {"week": week, "week_in_year": week_in_year,
                 "year": (week - 1) // 52 + 1, "season": saison,
                 "player": {"vigueur": st["courante"],

@@ -15,16 +15,26 @@ Conception **FIGÉE le 2026-12-15** : `docs/meta/outillage/conception_rapport_ge
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_pont_serialisation.md` — chrono sérialisation + octets, pont 0.6.34 | à faire |
+| ① | `01_pont_serialisation.md` — chrono sérialisation + octets, pont 0.6.34 | **FAIT** 2026-12-15 (non commité) |
 | ② | `02_fenetres_hors_jeu.md` — focus/réduite marqués et exclus | à faire |
 | ③ | `03_ventilation_reste.md` — rendu permanent, attente pont, hors _Process, CPU, tick client | à faire |
 | ④ | `04_banc_cloture.md` — banc VM gels simulés, coût mesure rendu, §F5, clôture | à faire |
 
 ## Mesures
-(à remplir)
+- ① (pont 0.6.34) : `perf` du snapshot gagne `ms_snapshot_step_prec` (durée de `_snapshot`,
+  chrono dans `cmd_step_week`), `ms_json_step_prec` (`json.dumps`, chrono dans la boucle de
+  `server.py` — seul lieu où la ligne naît, une seule sérialisation), `octets_step_prec`
+  (len de la ligne ASCII, hors `\n`) ; None au 1er step. `perf_report.emission` =
+  {ms_snapshot, ms_json, octets} du dernier step émis. État : `EmissionStep` (`perf.py`),
+  `server._emission`. Seul `step_week` ok alimente la mesure (snapshot/action ne la touchent
+  pas). Clés ajoutées à `_PERF_VOLATILE` (harness). Smoke VM [n=1, seed 42, 14 plantes] :
+  snapshot ~5,5 ms, JSON ~2 ms, ~41 Ko. Suite pont 375/375, golden `bce813af…` intact.
+- Pour le ③ : transport = pipe client − ms_tick − ms_snapshot − ms_json ; mais ces deux
+  dernières sont celles du step PRÉCÉDENT dans le snapshot → pour ventiler le step N, la vue
+  appariera le step N avec les `*_step_prec` du snapshot N+1 (ou lira `perf_report`).
 
 ## F5
 (à remplir au ④)
 
 ## REPRISE
-Sprint figé, rien d'implémenté. Lancer `/sprint-auto sprint_rapport_gels` (commence au ①).
+① fait (pont 0.6.34, golden intact, suite pont verte). Reprendre au ② : `02_fenetres_hors_jeu.md`.
