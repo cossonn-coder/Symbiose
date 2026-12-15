@@ -107,6 +107,11 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
 - **D146 (t) cuisson cadrée** → `sprints/_clos/sprint_cuisson_cadree/` : **CLOS + F5 validé le 2026-12-10**
   (poses réservées = atteignables, ③ recadrage non retenu, pan fluide au PC) ; reste le pinceau CPU des à-coups de
   zoom (D146 (t)), fenêtre météo en splats ×32 + rose des vents (D146 (q)(x)).
+- **D155 rivière & chemin de lisière en splats** → `sprints/rendu/splatting/sprint_riviere_chemin_splats/`
+  (`conception_riviere_chemin_splats.md`). **CONÇU le 2026-12-15**, 6 tronçons prêts `/sprint-auto` : lit en
+  matériaux + eau au shader avec courant/glace, ouvrages visibles (seuil, rigole, mare de lisière, restes —
+  pont 0.6.35), chemin en terre battue + passerelle/marches + flaques/neige, plus de vert uni au bord du
+  jardin ; golden intact partout. Absorbe D118 (C) et le reliquat D149 « chemin côté rivière/falaise ».
 - **Soleil mobile + ombres recalculées à l'écran** (Nico, 2026-12-04) : la stylisation cuit un soleil fixe
   sud et des ombres au sol fixes ; faire suivre au rendu le soleil réel du moteur (modelé + ombres portées)
   demande une carte graphique → avec le nouveau PC (cf. horizon vraie 3D ci-dessous).
