@@ -108,6 +108,7 @@ namespace Symbiose
 		private void EcrirePaliers(StringBuilder sb)
 		{
 			sb.AppendLine($"--- rendu par palier visité (hors {PalierIgnoreSec:F0} s après chaque changement) ---");
+			sb.AppendLine($"  {LigneHorsJeu()}");   // fenêtres focus perdu / réduite (PerfHorsJeu.cs)
 			bool aucun = true;
 			for (int i = 0; i < ZoomSteps.Length; i++)
 			{

@@ -83,10 +83,15 @@ namespace Symbiose
 			_pmPrecUs = now;
 			if (frameMs > _pmMaxMs) _pmMaxMs = frameMs;
 			if (frameMs > 250.0) _pmGels++;
+			SuivreHorsJeu();            // focus perdu / réduite → _imageHorsJeu (PerfHorsJeu.cs, D154 D1)
 			_pmDraw += Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame);
 			_pmObj += Performance.GetMonitor(Performance.Monitor.RenderTotalObjectsInFrame);
 			_pmPrim += Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame);
-			if (_distMs != null) EchantillonDistribution(frameMs);
+			if (_distMs != null)
+			{
+				if (_imageHorsJeu) ExclureImageDistribution(frameMs);   // hors jeu : listée à part
+				else EchantillonDistribution(frameMs);
+			}
 			EchantillonZoom(frameMs);   // fenêtre après un changement de palier (ZoomJournal.cs)
 			SuivrePalier(now);          // rendu par palier visité (PerfPaliers.cs, RAPPORT PERF ②)
 			EchantillonCause();         // cause de la pire fenêtre (PerfPalierCause.cs, CUISSON CADRÉE ①)
@@ -97,7 +102,8 @@ namespace Symbiose
 			_pmDrawMoy = _pmDraw / _pmFrames;
 			_pmObjMoy = _pmObj / _pmFrames;
 			_pmPrimMoy = _pmPrim / _pmFrames;
-			ReleverPalier(_pmDebutUs, temps, _pmFrames);
+			// Fenêtre touchée par le hors jeu : comptée à part, pas versée à son palier.
+			if (!FermerFenetreHorsJeu(temps)) ReleverPalier(_pmDebutUs, temps, _pmFrames);
 			// Banc temps réel (perf_vm.sh) : une ligne machine-lisible par fenêtre.
 			if (CaptureActive)
 				GD.Print(string.Create(CultureInfo.InvariantCulture,
@@ -122,6 +128,8 @@ namespace Symbiose
 			_distMs = new List<double>(4096);
 			_distDebutUs = Time.GetTicksUsec();
 			_distDraw = _distPrim = _distRenduCpu = _distRenduGpu = 0;
+			_distHjImages = 0;
+			_distHjMs = 0;
 			RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
 			RenderingServer.ViewportSetMeasureRenderTime(_worldVp.GetViewportRid(), true);
 			PerfPostes.Reset();
@@ -153,7 +161,9 @@ namespace Symbiose
 			var t = new List<double>(_distMs);
 			t.Sort();
 			int n = t.Count;
-			double sec = (Time.GetTicksUsec() - _distDebutUs) / 1e6;
+			// Durée murale MOINS les images hors jeu exclues (PerfHorsJeu.cs) : la moyenne et
+			// le FPS ne portent que sur le temps où le jeu était affiché.
+			double sec = (Time.GetTicksUsec() - _distDebutUs) / 1e6 - _distHjMs / 1000.0;
 			double moy = 1000.0 * sec / n;
 			double P(double q) => t[System.Math.Min(n - 1, (int)System.Math.Floor(q * n))];
 			_distP99 = P(0.99);   // synthèse du banc de partage (BancPartage.cs)
@@ -163,6 +173,7 @@ namespace Symbiose
 			sb.AppendLine(string.Create(ci,
 				$"  images {n} en {sec:F1} s · FPS {n / sec:F1} · moyenne {moy:F1} ms · "
 				+ $"médiane {P(0.5):F1} · p95 {P(0.95):F1} · p99 {P(0.99):F1} · max {t[n - 1]:F1} ms"));
+			EcrireHorsJeuDistribution(sb);
 			sb.AppendLine(string.Create(ci,
 				$"  images > 33 ms : {sup33} · > 100 ms : {sup100} · draw calls {_distDraw / n:F0} · "
 				+ $"primitives {_distPrim / n:F0}"));

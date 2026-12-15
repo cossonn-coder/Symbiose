@@ -97,6 +97,13 @@ namespace Symbiose
 			System.Array.Clear(_octets);
 		}
 
+		/// <summary>Retire un delta de ticks des cumuls (image « hors jeu » exclue du banc E,
+		/// RAPPORT DES GELS ②). Appels et octets ne sont pas retirés (marginal).</summary>
+		public static void Retirer(long[] delta)
+		{
+			for (int i = 0; i < N; i++) _ticks[i] = System.Math.Max(0, _ticks[i] - delta[i]);
+		}
+
 		/// <summary>Somme des postes, en ms sur la fenêtre (pour le « non attribué »).</summary>
 		public static double TotalMs()
 		{

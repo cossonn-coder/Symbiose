@@ -46,6 +46,7 @@ namespace Symbiose
 			public int DecorSommets;
 			public long DecorDessins0;
 			public bool Fenetre = true, SuiviFile = true;
+			public bool HorsJeu;                          // fenêtre touchée par focus perdu / réduite (D154 D1)
 			public readonly long[] PostesPire = new long[PerfPostes.Nombre];
 			public CompteursGpu Gpu0, GpuFin, GpuPire;   // départ, dernier relevé, delta de la pire image
 			public double VramPic;                        // pic de mémoire vidéo − départ (octets)
@@ -86,6 +87,7 @@ namespace Symbiose
 			double ecoule = (Time.GetTicksUsec() - c.T0Us) / 1e6;
 			if (c.Fenetre)
 			{
+				if (_imageHorsJeu) c.HorsJeu = true;   // PerfHorsJeu.cs : marquée, hors synthèse
 				PerfPostes.Copier(_zjTmp);
 				var gpu = CompteursGpu.Lire();
 				c.GpuFin = gpu;
@@ -143,7 +145,7 @@ namespace Symbiose
 					? string.Create(ci, $"vidée en {c.FileVideeMs:F0} ms")
 					: c.SuiviFile ? "en cours" : "non vidée (suivi clos)";
 				sb.AppendLine(string.Create(ci,
-					$"  ×{c.Avant}→×{c.Apres} : pire {c.PireMs:F1} ms · somme {c.SommeMs:F0} ms / {c.Images} images · "
+					$"  {(c.HorsJeu ? "[HORS JEU] " : "")}×{c.Avant}→×{c.Apres} : pire {c.PireMs:F1} ms · somme {c.SommeMs:F0} ms / {c.Images} images · "
 					+ $">33 : {c.Sup33} · >100 : {c.Sup100} · décor {decor} · invalidées {c.Invalidees} · "
 					+ $"file {c.FileDepart} (max {c.FileMax}) {vide} · pire image : {PerfPostes.Detail(c.PostesPire, 0.5)}"));
 				sb.AppendLine("      GPU fenêtre : " + c.GpuFin.Moins(c.Gpu0).Texte(c.VramPic)
@@ -157,12 +159,14 @@ namespace Symbiose
 		private void EcrireSyntheseZoom(StringBuilder sb)
 		{
 			var paires = new SortedDictionary<(float, float), List<double>>();
+			int horsJeu = 0;
 			foreach (var c in _zj)
 			{
+				if (c.HorsJeu) { horsJeu++; continue; }   // focus perdu / réduite : ne dit rien du zoom
 				if (!paires.TryGetValue((c.Avant, c.Apres), out var l)) paires[(c.Avant, c.Apres)] = l = new();
 				l.Add(c.PireMs);
 			}
-			sb.AppendLine("--- synthèse par paire de paliers (pire image de chaque changement) ---");
+			sb.AppendLine($"--- synthèse par paire de paliers (pire image de chaque changement ; {horsJeu} hors jeu exclus) ---");
 			foreach (var kv in paires)
 			{
 				var l = kv.Value;
