@@ -1,11 +1,11 @@
 # sprint_ombres_murs — état (D156, FIGÉ, prêt pour /sprint-auto)
 
 **Phase** : conception FIGÉE le 2026-12-16 (OK Nico). Conception :
-`docs/rendu/ambiance/conception_ombres_murs.md`. Aucun tronçon exécuté.
+`docs/rendu/ambiance/conception_ombres_murs.md`. ① FAIT (2026-12-16, non commité).
 
 | Tronçon | Kickoff | État | Golden |
 |---|---|---|---|
-| ① moteur | `01_moteur_mur_ombre.md` | à faire | re-figé ANNONCÉ possible (bande 250 cm devant les faces) |
+| ① moteur | `01_moteur_mur_ombre.md` | **FAIT** 2026-12-16 | **INCHANGÉ** `bce813af…` (voir ci-dessous) |
 | ② vue maison + banc | `02_vue_maison.md` | à faire | intact |
 | ③ vue structures + F5 | `03_vue_structures.md` | à faire | intact |
 
@@ -67,7 +67,27 @@ sud de la maison + banc `ombre_mur` ; ③ vue : structures receveuses + banc com
 + planche capture VM + checklist F5. Pan sud du toit inclus au ②. Perf : moteur ≤ +1 % tick [estimation] ;
 vue : une image par couple plante×récepteur, recalcul quand le lot est sale.
 
+## Bilan ① moteur (2026-12-16)
+- Nouveau module `fields/mur_ombre.py` (53 LDC) : `parts_eclairees_murs(emitters,
+  bounds, h_height, origin, sdx, sdy, inv_tan)` → `{(face "S"/"N"/"E"/"O", colonne):
+  part<1}` pour les seules colonnes ombrées (pas `PLOT_CM`, 3 hauteurs à 1/6·3/6·5/6
+  du mur, élagage bbox par face). `fields/light.py` (283 LDC) : `_wall_albedo_bonus`
+  prend `parts` optionnel (colonne = abscisse du plot projetée, bornée) ; `compute`
+  appelle le calcul une fois par tranche dans la passe par-plot (plantes = `emitters`,
+  repère tuile ; murs ramenés en tuile par −ox/−oy).
+- Import circulaire MAÎTRISÉ : `mur_ombre` importe `_point_in_capsule` de `light`,
+  `light` importe `mur_ombre` APRÈS la définition de `_point_in_capsule` (commenté).
+- **Golden inchangé, expliqué** : dans le smoke, aucune plante n'atteint le mur sud
+  (plus proche = tournesol ≤ 34 cm à 123 cm du mur, marge −114 cm) → parts vides sur
+  les 501 appels → bit-identique.
+- Tests : `tests/test_ombre_maison` 8/8 (4 nouveaux : sans plante, arbre, plante
+  basse, déterminisme) ; `test_scatter_lumiere_sol/_recue`, `test_lod_ombre` verts.
+- Coût : non mesurable sur le smoke (7,06 s vs 7,06 s neutralisé [n=2, charge 0,5-0,9]).
+- Limite connue : effet invisible au niveau du champ quand la lumière-sol sature déjà
+  à 1.0 devant le mur sud (plafond [0,1] historique).
+
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, la conception, puis le premier kickoff « à faire ».
+Lire `CLAUDE.md`, ce fichier, la conception, puis le premier kickoff « à faire »
+(prochain : ② `02_vue_maison.md`).
 Chaque tronçon met à jour le tableau ci-dessus (état, golden, nom/API de la brique
 récepteur au ②) avant son commit.

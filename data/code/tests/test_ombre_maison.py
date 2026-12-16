@@ -9,7 +9,10 @@ Test CIBLÉ : la MAISON projette une ombre déterministe dans le LightField
      l'hiver (soleil rasant) ;
   3. effet ESPALIER (albédo) — le sol au pied d'un mur ENSOLEILLÉ reçoit plus de
      lumière qu'avec `wall_albedo=0` (l'albédo s'annule bien à 0) ;
-  4. DÉTERMINISME — deux calculs identiques donnent le même champ.
+  4. DÉTERMINISME — deux calculs identiques donnent le même champ ;
+  5. (D156 ①) OMBRE DES PLANTES SUR LE MUR — un mur ombré renvoie moins
+     (bonus d'albédo réduit en face de l'arbre, intact ailleurs, sans effet
+     d'une plante basse, bit-identique sans plante, déterministe).
 
 Non inclus dans le golden smoke test (décision Q4) : couverture fine et rapide.
 
@@ -27,7 +30,8 @@ import sys
 
 from constants import PLOT_CM
 from world import House
-from fields.light import LightField
+from fields.light import LightField, _wall_albedo_bonus, WALL_ALBEDO_RADIUS_CM
+from fields.mur_ombre import parts_eclairees_murs
 
 # Monde de test : un seul champ 40×40 (= 20×20 m) couvrant toute la maison
 # centrée par défaut (centre 1000,1000 cm ; empreinte [600,600]→[1400,1400]).
@@ -87,9 +91,74 @@ def test_determinisme():
     print("  [déterminisme] deux calculs identiques ✓")
 
 
+# --- D156 ① : l'ombre des plantes sur les murs réduit l'effet espalier ---------
+# Tests au niveau des fonctions (`parts_eclairees_murs` + `_wall_albedo_bonus`) :
+# au niveau du champ, la plante ombre AUSSI le sol et la lumière-sol sature à 1.0
+# devant le mur sud → l'effet du mur seul ne s'y isole pas proprement.
+# Soleil de midi plein sud, élévation 45° : ombre vers le nord, inv_tan = 1.
+MIDI = (0.0, -1.0, 1.0)
+
+
+def _mur_sud(emitters):
+    """Parts éclairées (repère monde = tuile, origine nulle) à midi."""
+    sdx, sdy, inv_tan = MIDI
+    h = House()
+    return parts_eclairees_murs(emitters, h.footprint_bounds, h.height_cm,
+                                ORIGIN, sdx, sdy, inv_tan)
+
+
+def _bonus(wx, wy, parts):
+    h = House()
+    x0, y0, x1, y1 = h.footprint_bounds
+    return _wall_albedo_bonus(wx, wy, x0, y0, x1, y1, h.wall_albedo,
+                              WALL_ALBEDO_RADIUS_CM, -MIDI[0], -MIDI[1], parts)
+
+
+def test_mur_sans_plante_identique():
+    """(a) Aucune plante (ou plante loin des murs) → parts vides → bonus
+    bit-identique à l'historique (appel sans `parts`)."""
+    assert _mur_sud([]) == {}
+    loin = (None, 300.0, 1800.0, 400.0, 60.0, 0.8)      # 4 m au sud-ouest, hors portée
+    assert _mur_sud([loin]) == {}
+    h = House()
+    x0, y0, x1, y1 = h.footprint_bounds
+    ref = _wall_albedo_bonus(1000.0, 1450.0, x0, y0, x1, y1, h.wall_albedo,
+                             WALL_ALBEDO_RADIUS_CM, 0.0, 1.0)
+    assert _bonus(1000.0, 1450.0, {}) == ref
+    print(f"  [mur] sans plante : bonus={ref:.4f} inchangé ✓")
+
+
+def test_mur_ombre_par_arbre():
+    """(b) Arbre haut et dense collé au mur sud (x=1000, 100 cm devant) → bonus
+    réduit au plot en face de lui, intact sur une colonne éloignée."""
+    arbre = (None, 1000.0, 1500.0, 500.0, 80.0, 0.8)
+    parts = _mur_sud([arbre])
+    face, loin = _bonus(1000.0, 1450.0, parts), _bonus(1350.0, 1450.0, parts)
+    ref = _bonus(1000.0, 1450.0, None)
+    print(f"  [mur] arbre : bonus en face={face:.4f} (sans ombre {ref:.4f}), "
+          f"colonne éloignée={loin:.4f}")
+    assert face < ref, "le mur ombré doit renvoyer moins de lumière"
+    assert loin == _bonus(1350.0, 1450.0, None), "colonne éloignée intacte"
+
+
+def test_mur_plante_trop_basse():
+    """(c) Plante basse (40 cm, sous le 1er point d'échantillonnage à 100 cm)
+    collée au mur → aucun effet."""
+    basse = (None, 1000.0, 1420.0, 40.0, 30.0, 0.9)
+    assert _mur_sud([basse]) == {}
+
+
+def test_mur_determinisme():
+    """(d) Deux calculs identiques → mêmes parts (zéro RNG)."""
+    arbre = (None, 1000.0, 1500.0, 500.0, 80.0, 0.8)
+    assert _mur_sud([arbre]) == _mur_sud([arbre])
+
+
 def main() -> int:
     tests = [test_nord_plus_sombre_que_sud, test_ombre_plus_longue_en_hiver,
-             test_albedo_espalier, test_determinisme]
+             test_albedo_espalier, test_determinisme,
+             test_mur_sans_plante_identique, test_mur_ombre_par_arbre,
+             test_mur_plante_trop_basse, test_mur_determinisme]
     failed = 0
     for t in tests:
         try:

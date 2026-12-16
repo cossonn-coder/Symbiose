@@ -147,28 +147,49 @@ def _point_in_swept_rect(px: float, py: float,
 def _wall_albedo_bonus(wx: float, wy: float,
                        x0: float, y0: float, x1: float, y1: float,
                        albedo: float, radius: float,
-                       sun_dx: float, sun_dy: float) -> float:
+                       sun_dx: float, sun_dy: float,
+                       parts: dict | None = None) -> float:
     """Surplus de lumière réfléchie sur le sol DEVANT une face de mur ENSOLEILLÉE
     (effet espalier, §3). Repère : x=Est, y=Sud. (sun_dx,sun_dy) = direction du
     soleil (= −direction d'ombre). Une face n'est éclairée que si le soleil la
     frappe (normale·soleil > 0). Contribution bornée, falloff linéaire avec la
-    distance perpendiculaire au mur, nulle au-delà de `radius`."""
+    distance perpendiculaire au mur, nulle au-delà de `radius`.
+
+    `parts` (D156 ①, `fields.mur_ombre`) : part éclairée des colonnes de mur
+    OMBRÉES par les plantes, clé (face, colonne). Le bonus d'une face est multiplié
+    par la part de la colonne EN FACE du plot (abscisse du plot projetée sur le
+    mur, pas PLOT_CM). Colonne absente ou `parts` None → ×1 implicite : sans plante
+    devant le mur, résultat bit-identique à l'historique."""
     bonus = 0.0
-    # face : (normale_x, normale_y, distance_devant_le_mur, dans_l'extension_latérale)
+    # face : (nom, normale_x, normale_y, distance_devant_le_mur,
+    #         dans_l'extension_latérale, abscisse le long du mur, longueur du mur)
     faces = (
-        ( 0.0,  1.0, wy - y1, x0 <= wx <= x1),   # Sud   (mur y=y1)
-        ( 0.0, -1.0, y0 - wy, x0 <= wx <= x1),   # Nord  (mur y=y0)
-        ( 1.0,  0.0, wx - x1, y0 <= wy <= y1),   # Est   (mur x=x1)
-        (-1.0,  0.0, x0 - wx, y0 <= wy <= y1),   # Ouest (mur x=x0)
+        ("S",  0.0,  1.0, wy - y1, x0 <= wx <= x1, wx - x0, x1 - x0),  # mur y=y1
+        ("N",  0.0, -1.0, y0 - wy, x0 <= wx <= x1, wx - x0, x1 - x0),  # mur y=y0
+        ("E",  1.0,  0.0, wx - x1, y0 <= wy <= y1, wy - y0, y1 - y0),  # mur x=x1
+        ("O", -1.0,  0.0, x0 - wx, y0 <= wy <= y1, wy - y0, y1 - y0),  # mur x=x0
     )
-    for nx, ny, perp, in_strip in faces:
+    for nom, nx, ny, perp, in_strip, s, longueur in faces:
         if not in_strip or perp <= 0.0 or perp > radius:
             continue
         lit = nx * sun_dx + ny * sun_dy          # face éclairée si le soleil la frappe
         if lit <= 0.0:
             continue
-        bonus += albedo * lit * (1.0 - perp / radius)
+        b = albedo * lit * (1.0 - perp / radius)
+        if parts:
+            # Colonne en face du plot (bornée : un plot pile au coin → dernière).
+            n_cols = max(1, int(round(longueur / PLOT_CM)))
+            k = min(n_cols - 1, int(s // PLOT_CM))
+            part = parts.get((nom, k))
+            if part is not None:
+                b *= part                        # mur ombré → renvoie moins
+        bonus += b
     return bonus
+
+
+# Import placé APRÈS `_point_in_capsule` (dont `mur_ombre` a besoin) : import
+# circulaire maîtrisé, `fields.mur_ombre` est un module voisin de même couche.
+from fields.mur_ombre import parts_eclairees_murs  # noqa: E402
 
 
 class LightField(GridField):
@@ -418,6 +439,12 @@ class LightField(GridField):
             h_len = h_height * inv_tan
             lis_slice = [(x0, y0, x1, y1, lh * inv_tan, 1.0 - lop)
                          for x0, y0, x1, y1, lh, lop in lisieres]
+            # Murs ombrés par les plantes de la tuile (D156 ①) : UNE fois par
+            # tranche, élagué par bbox. Dict vide sans plante devant un mur.
+            murs = None
+            if house is not None and wall_albedo > 0.0:
+                murs = parts_eclairees_murs(emitters, (hx0, hy0, hx1, hy1),
+                                            h_height, (ox, oy), sdx, sdy, inv_tan)
             for r in range(rows):
                 cy = r * PLOT_CM + PLOT_CM / 2
                 wy = cy + oy
@@ -442,7 +469,8 @@ class LightField(GridField):
                         att += _wall_albedo_bonus(
                             c * PLOT_CM + PLOT_CM / 2 + ox, wy,
                             hx0, hy0, hx1, hy1,
-                            wall_albedo, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy)
+                            wall_albedo, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy,
+                            murs)
                     row_acc[c] += att * w
         # Plafond [LIGHT_FLOOR, 1.0] : préserve le contrat [0,1] de la lumière-sol
         # (no-op sans maison, acc/total_w ≤ 1).
