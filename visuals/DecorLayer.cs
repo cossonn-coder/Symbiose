@@ -196,6 +196,7 @@ namespace Symbiose
 					 : _ceinture != null ? BuildFromBridge(_ceinture, seed)
 					 : BuildProfile(seed);
 			TracerSource();   // console F5 : d'où vient le profil (DecorLayer.Banc.cs)
+			ClasserConfluences();   // RETOUCHES ④ : rivières voisines → principale / affluent (DecorLayer.Confluence.cs)
 			InvaliderMailles();   // LEVIERS ③ : profil/rotation/banc changés → mailles à refaire
 			PublierOuvrages();    // RIVIÈRE EN SPLATS ④ : pièces d'ouvrage (DecorLayer.Ouvrages.cs)
 			_built = true;

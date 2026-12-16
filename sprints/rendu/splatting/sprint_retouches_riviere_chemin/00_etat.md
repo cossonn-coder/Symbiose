@@ -45,7 +45,7 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
 | ① | `01_bord_chemin.md` — Python : chemin jamais côté falaise (glissement horaire) + tests + banc témoin | **FAIT** 2026-12-16 (non commité) |
 | ② | `02_recettes_passerelle_lampion.md` — 2ᵉ garde-corps + recette lampion, cuisson | **FAIT** 2026-12-16 (non commité) |
 | ③ | `03_vue_chemin_passerelle.md` — piste forestière effacée, lampions posés, marches en dormance | **FAIT** 2026-12-16 (non commité) |
-| ④ | `04_vue_riviere_bord_a_bord.md` — rivière prolongée dans les coins + confluence | à faire |
+| ④ | `04_vue_riviere_bord_a_bord.md` — rivière prolongée dans les coins + confluence | **FAIT** 2026-12-16 (non commité) |
 | ⑤ | `05_banc_cloture.md` — bancs, planche, perf, §F5, clôture | à faire |
 
 ## Mesures
@@ -80,13 +80,34 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
   lampions aux 2 bouts), `chemin_falaise` ×1 (chemin au nord sur la rivière, aucune marche), `full` ×4
   (piste en friche, raccord au jardin masqué par les feuillages). Build vert 0 avertissement, golden
   INCHANGÉ `bce813af…`. LDC : 102 / 99 / 72 / 67.
+- ④ Vue seule, 4 fichiers : NOUVEAU `visuals/DecorLayer.Confluence.cs` (classement + embouchures + berges du
+  coin) ; `DecorLayer.Riviere.cs` (`RubanLit` de −FondCm à W+FondCm, pas calé sur u = 0 → sommets de [0, W]
+  inchangés ; `DrawEmbouchures` après le lit) ; `DecorLayer.Eau.cs` (`DrawBerges` dense étendu aux coins, mêmes
+  cases iu dans [0, W], `BergeHorsCoin`) ; `DecorLayer.cs` (`ClasserConfluences()` dans Build, une fois par
+  profil). Rang = `SeedSecteur` le plus grand ; affluent → aval forcé vers la confluence (ruban seul).
+  **Écarts au kickoff** : (a) le tronçon de coin d'un affluent est peint dans la TRANCHE DE LA PRINCIPALE, après
+  son ruban (l'ordre des tranches suit les côtés : sans ça, le gravier de la principale barrait la bouche) ;
+  (b) arrêt sur l'axe tenu PAR RIVE (l'axe de la principale ondule, pente jusqu'à ~2) et, dans l'eau de la
+  principale, chaque sommet de l'affluent prend la profondeur de la principale (travers codé) → pas de couture ;
+  la recette « rigole » (arrêt au bord d'eau + lit refermé) essayée d'abord laissait haut-fond droit et éperons
+  de gravier [captures graines 0/7/13] ; (c) `SensAval` des OUVRAGES (seuil, rigole) NON forcé (kickoff :
+  ouvrages inchangés) → sur un affluent endigué/dérivé, amont du seuil / pente de rigole peuvent contredire le
+  courant (rare, à trancher au F5). Aplats (Maj+F11) : chemin de code intact (DrawBerges non dense = mêmes cases).
+  Captures VM [`-b full`, n=1 par graine] : 1 rivière graine 1 ×0,5 (N jusqu'aux deux bords du cadre) ; 2 opposées
+  graine 27 ×0,5 (N et S complètes) ; 2 adjacentes graines 7 (×0,5, ×1, ×2), 13 (×1), 0 (×1) : continue jusqu'au
+  bord, rien dans le jardin, jonction propre en graine 0, résidus en 7 (flèche de gravier droite ~2 m au coin
+  intérieur) et 13 (îlot de gravier, léger trait de haut-fond). ×4 au coin impossible : butée caméra (cadre
+  identique au ×4 « avant ») → vérif à ×2. Perf maille ×4 graine 7 (centre −400,2400) : avant 490,5 / 492,6 ms,
+  203 121 sommets → après 500,4 / 509,1 ms, 218 289 sommets [VM, n=2 chacun, charge ~1-1,7] : ≈ +3 % temps,
+  +7,5 % sommets ; zéro au tick. Build vert 0 avertissement, golden INCHANGÉ `bce813af…`.
+  LDC : Confluence 121 / Riviere 80 / Eau 105 / DecorLayer.cs 241.
 
 ## Coût perf estimé
 Zéro au tick ; maille du décor un peu plus grosse (prolongements de ruban), reconstruite au changement de
 palier seulement. À mesurer au ④ et au ⑤.
 
 ## REPRISE
-①② commités. ③ FAIT (à commiter : `visuals/DecorLayer.Chemin.cs`, `visuals/DecorLayer.Franchissements.cs`,
-`visuals/OuvragesLisiere.cs`, `visuals/chemin_lisiere.gdshaderinc`, ce `00_etat.md`). Prochaine étape :
-④ `04_vue_riviere_bord_a_bord.md`. Points F5 du ③ : lisibilité des traces (seuil/échelle `CH_TRACE_*`),
-lampions en diagonale (globe au-dessus de l'entrée), évasement 30 cm.
+①②③ commités. ④ FAIT (à commiter : `visuals/DecorLayer.Confluence.cs` (nouveau), `visuals/DecorLayer.Riviere.cs`,
+`visuals/DecorLayer.Eau.cs`, `visuals/DecorLayer.cs`, ce `00_etat.md`). Prochaine étape : ⑤ `05_banc_cloture.md`.
+Points F5 du ④ : confluence lisible (graines 0, 7, 13 — résidus de gravier au coin intérieur en 7/13), courant de
+l'affluent vers la principale, rivière jusqu'au bord du cadre au dézoom, ouvrages d'un affluent (sens non forcé).

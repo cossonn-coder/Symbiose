@@ -116,14 +116,18 @@ namespace Symbiose
 		{
 			float z = ZoomConstr;
 			float pas = Mathf.Max(PasTouffeMinCm, PasTouffePx / (z * WorldView.PxPerCmX)) * (dense ? 0.6f : 1f);
-			int nU = Mathf.CeilToInt(WorldView.WorldCm / pas);
+			// RETOUCHES ④ (D157) : en splats, les berges suivent le lit dans les carrés de coin
+			// (mêmes cases iu qu'avant dans [0, W] → mêmes pièces) ; BergeHorsCoin ouvre la bouche
+			// d'un affluent et l'arrête à l'eau de sa principale (DecorLayer.Confluence.cs).
+			float uMin = dense ? -FondCm : 0f, uMax = WorldView.WorldCm - uMin;
+			int iu0 = Mathf.FloorToInt(uMin / pas) - 1, nU = Mathf.CeilToInt(uMax / pas);
 			_poses.Clear();
 			for (int rive = -1; rive <= 1; rive += 2)
-				for (int iu = 0; iu < nU; iu++)
+				for (int iu = iu0; iu < nU; iu++)
 				{
 					uint h = HashCase(s.SeedSecteur, iu, rive, 45u);
 					float u = (iu + 0.5f + ((h >> 8 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
-					if (u < 0f || u > WorldView.WorldCm) continue;
+					if (u < uMin || u > uMax) continue;
 					if (rive > 0 && SurBoucheRigole(s, u)) continue;   // ④ : la rigole ouvre la berge
 					if (dense && SurChemin(s.Cote, u) && Mathf.Abs(u - _cheminU) < CheminLargeCm / 2f + 20f) continue;   // ⑤ : passerelle
 					float ax = AxeLit(s, u);
@@ -136,6 +140,7 @@ namespace Symbiose
 					else if ((h & 0xff) < 150u) { f = Piece.Herbe; te = Teinte.Prairie; }
 					else continue;
 					float d = ax + rive * (half + berge * (t - 0.08f));
+					if (dense && BergeHorsCoin(s, u, d)) continue;
 					int decal = (h >> 4 & 3u) == 0u ? -1 : 0;
 					_poses.Add(new Pose(EdgePoint(s.Cote, u, d), f, TailleZoom(f, decal), Melange(h), te, Colors.White));
 				}

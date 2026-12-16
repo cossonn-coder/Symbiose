@@ -78,8 +78,8 @@ namespace Symbiose
 			DrawTapis(s, Tapis.Prairie);
 			_litDemi = -1f;
 			DrawCheminRiviere(s, half, demiLit);   // ⑤ : le chemin jusqu'aux deux berges, AVANT le lit (Franchissements)
-			if (_lotEau != null) { RubanLit(s, half, demiLit); DrawRigole(s); }   // ④ : rigole APRÈS le lit
-			SurEau(s, () => DrawBerges(s, half, berge, dense: true));   // ④ : berges densifiées
+			if (_lotEau != null) { RubanLit(s, half, demiLit); DrawEmbouchures(s); DrawRigole(s); }   // ④ : rigole APRÈS le lit ; RETOUCHES ④ : bouches des affluents APRÈS le lit (Confluence)
+			SurEau(s, () => DrawBerges(s, half, berge, dense: true));   // ④ : berges densifiées (RETOUCHES ④ : jusqu'au fond des coins)
 		}
 
 		/// <summary>Une pose du tapis en (u, d) tombe-t-elle dans le lit à éviter ?</summary>
@@ -98,22 +98,24 @@ namespace Symbiose
 		}
 
 		// Ruban du lit, de rive à rive, codé pour eau_riviere.gdshader (contrat : en-tête).
+		// RETOUCHES ④ (D157) : il file dans les carrés de coin jusqu'à FondCm, sauf au bout d'un
+		// affluent (EtendueLit, DecorLayer.Confluence.cs). Pas calé sur u = 0 (W = 50 pas, FondCm = 90)
+		// → le ruban dans [0, W] garde ses sommets d'avant.
 		private void RubanLit(Secteur s, float demiEau, float demiLit)
 		{
 			float e = Mathf.Clamp(demiEau / demiLit, 0f, 1f);
-			// Aval : sens le long du bord tiré du hash du secteur (déterministe, philo #3/#7),
-			// projeté à l'écran → angle codé sur [0, 1[.
-			Vector2 dir = (EdgePoint(s.Cote, 1f, 0f) - EdgePoint(s.Cote, 0f, 0f)).Normalized();
-			if ((s.SeedSecteur >> 7 & 1u) == 1u) dir = -dir;
-			float ang = Mathf.PosMod(Mathf.Atan2(dir.Y, dir.X) / Mathf.Tau, 1f);
+			// Aval : sens le long du bord tiré du hash du secteur (déterministe, philo #3/#7) — forcé
+			// vers la confluence pour un affluent —, projeté à l'écran → angle codé sur [0, 1[.
+			float ang = AngleAval(s);
 			Color cg = new(0f, e, ang, 1f), cd = new(1f, e, ang, 1f);
-			int steps = Mathf.CeilToInt(WorldView.WorldCm / StepCm);
+			(float de, float a) = EtendueLit(s);
 			Vector2 g0 = default, d0 = default;
-			for (int i = 0; i <= steps; i++)
+			int i0 = Mathf.FloorToInt(de / StepCm), n = Mathf.CeilToInt(a / StepCm);
+			for (int i = i0; i <= n; i++)
 			{
-				float u = Mathf.Min(i * StepCm, WorldView.WorldCm), ax = AxeLit(s, u);
+				float u = Mathf.Clamp(i * StepCm, de, a), ax = AxeLit(s, u);
 				Vector2 g1 = EdgePoint(s.Cote, u, ax - demiLit), d1 = EdgePoint(s.Cote, u, ax + demiLit);
-				if (i > 0)
+				if (i > i0)
 				{
 					Sommet(g0, cg); Sommet(d0, cd); Sommet(d1, cd);
 					Sommet(g0, cg); Sommet(d1, cd); Sommet(g1, cg);
