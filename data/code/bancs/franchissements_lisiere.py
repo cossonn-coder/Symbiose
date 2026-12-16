@@ -8,8 +8,12 @@ marches. Ces deux bancs posent la ceinture AUTOUR du chemin, quel que soit son b
 
   • `chemin_riviere` : le bord du chemin est une RIVIÈRE → passerelle en planches ;
     son voisin (sens horaire) une falaise, puis une forêt, puis une friche ;
-  • `chemin_falaise` : le bord du chemin est une FALAISE → marches taillées en lacets ;
-    son voisin une rivière, puis une prairie, puis une friche.
+  • `chemin_falaise` : banc TÉMOIN (D157 ①). La falaise est posée sur le bord TIRÉ du
+    chemin ; or le chemin ne part plus jamais d'une falaise (`sim/boite_aux_lettres.
+    _cote_chemin`) → il glisse au bord suivant en sens horaire, la RIVIÈRE voisine
+    (passerelle). On vérifie que la falaise est bien là et que le chemin part ailleurs.
+    Suite : falaise, rivière, prairie, friche. (Les marches en lacets ne sont plus
+    jamais posées — code conservé en dormance.)
 
 Chaque ceinture respecte le couplage du générateur (une falaise borde une rivière) et
 reste dans ses plages (`fields/peripherie.py`). Les ouvrages d'eau (seuil, rigole,
@@ -52,7 +56,9 @@ def ceinture_autour(cote_chemin: int, suite: tuple[dict, ...]) -> list[dict]:
 
 
 def _poser(nom: str, game_state: dict, player: str) -> None:
-    """La boîte (donc le chemin) d'abord, puis la ceinture tournée vers son bord."""
+    """La boîte d'abord, puis la ceinture tournée vers le bord TIRÉ du chemin (lu
+    AVANT que la ceinture existe, donc sans glissement). Pour `chemin_falaise`, la
+    géométrie relue ensuite fait glisser le chemin vers la rivière voisine."""
     boite_etat(game_state, player)
     cote = NOMS_COTES.index(geometrie(game_state)["cote"])
     game_state["ceinture"] = ceinture_autour(cote, _SUITE[nom])
@@ -73,4 +79,5 @@ def post_init_riviere(game_state: dict, player: str) -> None:
 
 
 def post_init_falaise(game_state: dict, player: str) -> None:
+    """Banc TÉMOIN : falaise sur le bord tiré, chemin parti sur la rivière voisine."""
     _poser("chemin_falaise", game_state, player)

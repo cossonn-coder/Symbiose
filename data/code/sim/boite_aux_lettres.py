@@ -7,7 +7,8 @@ Deux choses, toutes deux en LECTURE (l'état des colis vit dans `sim/catalogue.p
   - la GÉOMÉTRIE (repère MONDE, cm) : la boîte est en lisière, devant la maison, au
     bout d'un petit chemin carrosable en terre. Le côté de la maison est tiré d'un
     hash du seed (philo #7 : deux jardins n'ont pas leur boîte au même endroit). Le
-    chemin est une polyligne de la façade au bord du monde. NON SIMULÉ : rien n'est
+    chemin est une polyligne de la façade au bord du monde. Le chemin ne part
+    JAMAIS d'un bord de FALAISE (D157 ①, `_cote_chemin`). NON SIMULÉ : rien n'est
     écrit dans les champs, la lumière, le vent ni la périphérie (comme les allées de
     pierre entre les tuiles) — c'est du décor que la vue dessine.
   - le DRAPEAU : levé quand un colis attend OU qu'une lettre n'a pas encore été lue.
@@ -22,6 +23,7 @@ lettres arrivent dès le départ) ; ailleurs, aucune clé `boite` → None.
 from __future__ import annotations
 
 from fields.noise import _hash_noise
+from fields.peripherie import NOMS_COTES
 from sim import catalogue
 from sim.outils_objets import _etendue_monde
 from sim.quetes import CLE_QUETES
@@ -30,6 +32,36 @@ CLE = catalogue.CLE     # même état que les colis
 _CANAL = 7927            # canal de hash propre à la boîte (≠ outils de départ, 7919)
 DECALAGE_CM = 100.0      # la boîte est à côté du chemin, pas dessus (placeholder F5)
 MARGE_CM = 50.0          # en retrait du bord du monde (placeholder F5)
+
+
+def _cote_chemin(game_state: dict) -> str:
+    """Le bord d'où part le chemin : tirage au hash du seed, puis GLISSEMENT au
+    prochain bord non-falaise en sens horaire (nord → est → sud → ouest) si le
+    bord tiré est une falaise de la ceinture (D157 ①). PURE, zéro RNG.
+
+    📖 Pourquoi glisser plutôt que re-tirer : un re-tirage changerait le côté de
+    TOUTES les graines (le hash consommerait une autre valeur) ; le glissement ne
+    touche que celles dont le bord tiré est une falaise — les autres gardent leur
+    boîte au même endroit, et les bancs qui tournent la ceinture vers le chemin
+    (`bancs/franchissements_lisiere.py`) restent stables. Il existe toujours un
+    bord non-falaise : une falaise ne naît qu'à côté d'une rivière
+    (`fields/peripherie.generer_ceinture`) ; par prudence, 4 falaises → bord tiré.
+
+    ⚠️ Deux ordres coexistent : le tuple historique du tirage (nord, sud, ouest,
+    est), conservé pour ne déplacer aucune graine, et l'ordre HORAIRE de la
+    ceinture (`NOMS_COTES` : nord, est, sud, ouest) où se fait le glissement."""
+    cote = ("nord", "sud", "ouest", "est")[
+        int(_hash_noise(int(game_state.get("seed", 0)), 0, _CANAL, 0) * 4) % 4]
+    ceinture = game_state.get("ceinture")
+    if not ceinture:
+        return cote                                   # monde sans ceinture : à l'identique
+    falaises = {NOMS_COTES[s["cote"]] for s in ceinture if s["type"] == "falaise"}
+    i = NOMS_COTES.index(cote)
+    for k in range(4):
+        candidat = NOMS_COTES[(i + k) % 4]
+        if candidat not in falaises:
+            return candidat
+    return cote
 
 
 def geometrie(game_state: dict) -> dict | None:
@@ -41,8 +73,7 @@ def geometrie(game_state: dict) -> dict | None:
     lx, ly = _etendue_monde(game_state)
     x0, y0, x1, y1 = house.footprint_bounds
     cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
-    cote = ("nord", "sud", "ouest", "est")[
-        int(_hash_noise(int(game_state.get("seed", 0)), 0, _CANAL, 0) * 4) % 4]
+    cote = _cote_chemin(game_state)
     if cote == "nord":
         debut, fin = (cx, y0), (cx, 0.0)
         boite = (cx + DECALAGE_CM, MARGE_CM)

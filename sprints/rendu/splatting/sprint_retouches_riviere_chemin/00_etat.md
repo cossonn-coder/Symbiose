@@ -42,19 +42,25 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_bord_chemin.md` — Python : chemin jamais côté falaise (glissement horaire) + tests + banc témoin | à faire |
+| ① | `01_bord_chemin.md` — Python : chemin jamais côté falaise (glissement horaire) + tests + banc témoin | **FAIT** 2026-12-16 (non commité) |
 | ② | `02_recettes_passerelle_lampion.md` — 2ᵉ garde-corps + recette lampion, cuisson | à faire |
 | ③ | `03_vue_chemin_passerelle.md` — piste forestière effacée, lampions posés, marches en dormance | à faire |
 | ④ | `04_vue_riviere_bord_a_bord.md` — rivière prolongée dans les coins + confluence | à faire |
 | ⑤ | `05_banc_cloture.md` — bancs, planche, perf, §F5, clôture | à faire |
 
 ## Mesures
-(à remplir par les tronçons)
+- ① `sim/boite_aux_lettres._cote_chemin` : tirage historique gardé, glissement horaire dans l'ordre
+  ceinture (`NOMS_COTES` nord/est/sud/ouest, vérifié au code). 184 graines sur 1000 glissent
+  [`generer_ceinture`, graines 0-999] ; 0 côté falaise ; graines sans falaise et monde sans ceinture :
+  bord identique. Banc `chemin_falaise` = témoin (chemin sur la rivière voisine) [graines 0-49],
+  `chemin_riviere` inchangé. Suite `tests/test_boite_chemin.py` 7/7 ; catalogue_objets 45/45,
+  fleurs_lisiere 29/29, outils_objets 36/36, acquisition_outils 31/31. Golden INCHANGÉ `bce813af…`.
+  Pont : aucune clé, aucun bump.
 
 ## Coût perf estimé
 Zéro au tick ; maille du décor un peu plus grosse (prolongements de ruban), reconstruite au changement de
 palier seulement. À mesurer au ④ et au ⑤.
 
 ## REPRISE
-Conception figée, aucun tronçon lancé. Prochaine étape : `/sprint-auto sprint_retouches_riviere_chemin`
-(① d'abord ; ② peut cuire en arrière-plan pendant ③ si l'orchestrateur le juge utile, ③ dépend de ②).
+① FAIT (à commiter par l'orchestrateur). Prochaine étape : ② `02_recettes_passerelle_lampion.md`
+(② peut cuire en arrière-plan pendant ③ si l'orchestrateur le juge utile, ③ dépend de ②).
