@@ -30,6 +30,7 @@ from . import palette_gestes as _palette_gestes
 from . import courrier as _courrier
 from . import peripherie as _peripherie
 from . import ouvrages_lisiere as _ouvrages_lisiere
+from . import franchissements_lisiere as _franchissements
 from . import nucleation as _nucleation
 from . import acces_gestes as _acces_gestes
 from . import sol_canvas as _sol_canvas
@@ -79,6 +80,9 @@ BANCS = {
     "peripherie": _peripherie.peripherie,
     # rivière & chemin en splats ④ : seuil, rigole, restes d'ouvrage, mare de lisière.
     "ouvrages_lisiere": _ouvrages_lisiere.ouvrages_lisiere,
+    # rivière & chemin en splats ⑥ : le chemin franchit une rivière / monte une falaise.
+    "chemin_riviere": _franchissements.chemin_riviere,
+    "chemin_falaise": _franchissements.chemin_falaise,
     "nucleation": _nucleation.nucleation,  # zoochorie ⑦ : perchoir, mort debout, hêtraie
     # accès aux gestes ④ : toutes les portes à portée, RIEN d'ouvert d'avance.
     "acces_gestes": _acces_gestes.acces_gestes,
@@ -117,6 +121,10 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "peripherie": _peripherie.post_init,
                   # `ouvrages_lisiere` (D155 ④) : ceinture des 4 ouvrages d'eau.
                   "ouvrages_lisiere": _ouvrages_lisiere.post_init,
+                  # `chemin_riviere` / `chemin_falaise` (D155 ⑥) : boîte + ceinture
+                  # tournée vers le bord du chemin (passerelle / marches).
+                  "chemin_riviere": _franchissements.post_init_riviere,
+                  "chemin_falaise": _franchissements.post_init_falaise,
                   # `pluie_continue` (D111 ①e) : pose `pluie_forcee` → pluie chaque
                   # semaine (banc de TEST ; jamais en jeu, D-pluie).
                   "pluie_continue": pluie_continue_post_init,

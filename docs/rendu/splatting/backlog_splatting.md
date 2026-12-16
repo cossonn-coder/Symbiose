@@ -108,7 +108,8 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   (poses réservées = atteignables, ③ recadrage non retenu, pan fluide au PC) ; reste le pinceau CPU des à-coups de
   zoom (D146 (t)), fenêtre météo en splats ×32 + rose des vents (D146 (q)(x)).
 - **D155 rivière & chemin de lisière en splats** → `sprints/rendu/splatting/sprint_riviere_chemin_splats/`
-  (`conception_riviere_chemin_splats.md`). **CONÇU le 2026-12-15**, 6 tronçons prêts `/sprint-auto` : lit en
+  (`conception_riviere_chemin_splats.md`). **CLOS CÔTÉ CODE le 2026-12-16, F5 attendu** (bancs `chemin_riviere`,
+  `chemin_falaise`, `ouvrages_lisiere` ; checklist §F5 de `00_etat.md`). Conçu le 2026-12-15, 6 tronçons : lit en
   matériaux + eau au shader avec courant/glace, ouvrages visibles (seuil, rigole, mare de lisière, restes —
   pont 0.6.35), chemin en terre battue + passerelle/marches + flaques/neige, plus de vert uni au bord du
   jardin ; golden intact partout. Absorbe D118 (C) et le reliquat D149 « chemin côté rivière/falaise ».

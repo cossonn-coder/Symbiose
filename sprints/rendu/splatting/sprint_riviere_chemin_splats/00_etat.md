@@ -45,7 +45,7 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
 | ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ⑤ | `05_chemin_bord.md` — chemin en terre, passerelle/marches, flaques/neige, plus de vert uni (R5) | **FAIT** 2026-12-16 (golden intact, build vert) |
-| ⑥ | `06_banc_cloture.md` — banc F5, planche de captures, perf, §F5, clôture | à faire |
+| ⑥ | `06_banc_cloture.md` — banc F5, planche de captures, perf, §F5, clôture | **FAIT** 2026-12-16 (golden intact, aucun C#) |
 
 ## Mesures
 - ② (outillage + 3 rampes C#, build vert, golden intact) : 5 recettes `tools/splat/recettes/lisiere_{seuil,
@@ -110,19 +110,65 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
   par cas]. Captures relues : 42 (friche ouest, ×1/×4, beau temps / pluie / neige), 17 et 15 (passerelle ouest / est
   côté caméra), 2 et 4 (marches ouest / est côté caméra), 7 (chemin nord en forêt : arbres devant la terre).
 
+- ⑥ (Python banc seul, golden intact `bce813af…`, aucun C# touché) : 2 bancs F5 `chemin_riviere` / `chemin_falaise`
+  (`data/code/bancs/franchissements_lisiere.py`, monde du banc `peripherie`) : au post-init, boîte aux lettres posée
+  (comme un monde de jeu) puis ceinture TOURNÉE vers le bord du chemin lu dans `sim/boite_aux_lettres.geometrie` —
+  juste pour toute graine (42 → ouest, 7 → nord, vérifié) ; rivière : rivière ligne 10 / falaise 650 / forêt d'aulnes /
+  friche ; falaise : falaise 650 / rivière / prairie / friche (couplage falaise-rivière du générateur respecté).
+  Ouvrages : banc `ouvrages_lisiere` du ④ inchangé. Planche VM (relue) : rivière ×1/×4/×8/×16 beau temps, pluie ×4/×16
+  (ronds + flaques), vent ×4, glace −10 °C ×4, aplats `SYMBIOSE_SPLATS=0` ×4, falaise ×1/×4 + vue r2, ouvrages ×0,5 et ×1
+  par bord (seuil + fascines E, rigole O, restes N, mare S sous les houppiers), full 42 ×4 bord ouest (pluie, flaques).
+  Perf ×4 banc `chemin_riviere` : splats 10,0 FPS / 58 draw calls, aplats 10,3 FPS / 50 draw calls [VM llvmpipe, n=8
+  relevés de 1 s chacun, charge 1,7-2,9] → indiscernable ; maille du décor ×4 construite 413 ms splats / 409 ms aplats
+  [VM, n=1] ; falaise ×4 904 ms [VM, n=1] (maille la plus chère vue). Défauts vus, NON corrigés (hors sprint ou non
+  triviaux) : lettres de la rose des vents (N/E/S/O) énormes et floues à ×4-×16, posées sur le chemin et la boîte
+  (D146 (x)) ; marches à 650 cm = 6 volées empilées qui lisent « tour de blocs » sur une face lisse ; mare de lisière
+  du banc à moitié sous les houppiers côté caméra ; en aplats (Maj+F11) aucun chemin côté rivière (attendu : l'ancien
+  rendu n'en avait pas).
+
 ## F5
-(à remplir au ⑥) — à juger dès ⑤ : largeur des ornières (22 cm) et de l'évasement (90 cm/côté), densité des flaques
-(cuvettes 45 cm, 0,38) et leur séchage par paliers de Wet, neige en creux sur le chemin, herbe haute des bords ;
-marches en lacets (lecture « tour de blocs » sur une face haute, teinte RocheMedian claire sur une face d'ombre ;
-côté caméra la face couvre le plateau et son chemin — géométrie de falaise d'avant) ; garde-corps de la passerelle
-(côté au lacet) ; frange claire du secteur rivière (teinte DecorEauBerge, sarcelle) entre jardin et lit ; arbres du
-secteur du chemin passés au lot « rives » (au-dessus des arbres des secteurs voisins aux coins) ; — à juger dès ④ : seuil (teinte `RocheMedian` pâle/plate à ×8 ?), taille des fascines (100 cm ×
-60 cm : elles masquent l'eau d'une rigole vue de près), légère couture droite à la bouche de la rigole, rayon de la
-mare (1 coup de bêche ≈ 1 m), clairière autour de la mare, houppiers d'arbres côté caméra qui passent devant
-la mare (attendu) / arbres d'un bord voisin dessinés SOUS l'eau (même limite que la rivière, ③), densité des berges,
-`RestesDureeAns` 3 ans (miroir Python) ; — à juger dès ③ : densité des reflets/traits de courant ; grain de l'eau à ×8 (borné ×4 comme
-la mare, plus gros que celui du gravier) ; arbres d'un secteur voisin dont le houppier déborde sur l'eau (dessiné
-sous l'eau si bord du fond) ; teinte vase/gravier et fondu vers la prairie.
+Lancer : F5, puis dans l'écran de sélection de monde taper le nom du banc dans le filtre. La graine 42 du F5 n'a pas
+de rivière : passer par les bancs. Autre graine en jeu (`full`) : champ `Seed` de `WorldView.tscn` dans l'inspecteur
+(15 passerelle est, 17 passerelle ouest, 2 marches ouest, 4 marches est, 7 rivière sud et ouest sans chemin).
+
+A. Banc `chemin_riviere` (le chemin traverse une rivière à l'ouest pour la graine 42)
+1. ×1 puis ×4 sur la lisière ouest : couleur de l'eau (bleu sarcelle sombre) et du lit (gravier gris, vase brune aux
+   bords), fondu vers la prairie.
+2. Vitesse du courant (`VITESSE_COURANT` 6 px/s) : l'eau doit couler vers l'aval sans agiter l'œil. Densité des traits.
+3. Densité des roseaux et des galets des berges : trop, trop peu ?
+4. Passerelle : à l'échelle du chemin (2,2 m) et de la rivière ? garde-corps d'un seul côté, soles de pierre sur les
+   berges. ×8 et ×16 : planches nettes, pas de contour.
+5. Chemin : ornières (22 cm) et évasement au bord du jardin (90 cm/côté), herbe rase au milieu, bords irréguliers,
+   herbe haute qui déborde.
+6. Laisser venir une averse : flaques dans les ornières, puis séchage par paliers ; ronds de pluie sur la rivière.
+7. Vent fort : rides plus serrées et inclinées.
+8. Grand froid (hiver, sous −2 °C) : glace sur les bords calmes, chenal ouvert au milieu ; neige en creux sur le
+   chemin et sur le lit hors de l'eau.
+9. Maj+F11 : l'ancien rendu en aplats revient (rivière en bandes, pas de passerelle). Maj+F11 à nouveau : splats.
+
+B. Banc `chemin_falaise` (le chemin monte une falaise de 6,5 m)
+10. Marches taillées en lacets : lisibles comme des marches ou comme une « tour de blocs » collée à la face ?
+    Teinte des marches (claire) contre la face d'ombre.
+11. Tourner la vue (Page↑ / Page↓) : côté caméra, la face masque-t-elle le plateau et son chemin ? Le chemin reprend-il en haut ?
+
+C. Banc `ouvrages_lisiere` (les gestes d'eau déjà joués)
+12. Est, rivière endiguée : seuil de pierres en travers + fascines ; à ×8, la teinte des pierres est-elle trop pâle ?
+13. Ouest, rivière dérivée : rigole qui quitte le lit ; fascines trop grosses (elles masquent l'eau de près) ?
+    Couture droite à la bouche de la rigole.
+14. Nord, ouvrage rompu il y a 1 an : amas de restes ; durée avant effacement (3 ans) à juger en jouant.
+15. Sud, forêt avec mare creusée : rayon de la mare (~1 m par coup de bêche), clairière autour ; les houppiers côté
+    caméra passent devant (attendu).
+
+D. Monde `full`, graine 42
+16. Bord du jardin tout autour : plus de vert uni entre les tuiles et la lisière (frange du secteur voisin à la place).
+17. Chemin ouest dans la friche, raccord à l'allée de pierre ; arbres du secteur du chemin peints au-dessus des
+    arbres voisins aux coins (à juger).
+18. Mare du jardin (si présente) : inchangée par rapport à avant le sprint.
+
+Reliquats connus (à ne pas compter comme régression) : lettres N/E/S/O de la rose des vents géantes et floues à ×4-×16
+(D146 (x)) ; arbres d'un bord voisin dessinés sous l'eau quand leur houppier déborde (même limite que la mare).
+Placeholders réglables : `VITESSE_COURANT`, seuil de glace −2 °C / max −12 °C, `GLACE_MAX` 0,7, largeur d'ornière,
+évasement, cuvettes de flaque 45 cm, `RestesDureeAns` 3 ans (miroir de `RESTES_DUREE_ANS` Python).
 
 ## Coût perf estimé
 Décor reconstruit seulement au changement de palier (35-58 ms [VM]) ; eau = un lot shader (1 draw call),
@@ -130,6 +176,12 @@ le lit et le chemin lisent les planches de tapis déjà résidentes → ≈ 0 su
 Golden `bce813af…` INTACT à tous les tronçons (seul ① touche le moteur ; le smoke n'a pas de ceinture).
 
 ## REPRISE
+**Sprint CLOS CÔTÉ CODE le 2026-12-16 (①→⑥), F5 attendu** (checklist §F5). Golden `bce813af…` intact à tous les
+tronçons, pont 0.6.35. ⑥ : bancs `chemin_riviere`/`chemin_falaise` (`bancs/franchissements_lisiere.py`), planche VM,
+perf, DETTE (D155 close côté code, D118 (C) et reliquat D149 fermés), BACKLOG et `backlog_splatting.md` à jour.
+À faire : F5 de Nico, puis retours en dette.
+
+Historique des tronçons :
 ① FAIT : `secteur_neutre` porte `ouvrage_rompu` (None/"endiguer"/"deriver") + `annees_depuis_rupture` ;
 `tick_ouvrages` pose les restes à la rupture, les vieillit, les efface à `RESTES_DUREE_ANS = 3.0`
 (placeholder F5) ; `deplacer_ligne_eau` les efface (on rebâtit dessus) ; lecture `.get` (états anciens).
