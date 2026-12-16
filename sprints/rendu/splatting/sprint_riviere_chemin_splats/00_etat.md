@@ -44,7 +44,7 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
 | ② | `02_recettes_splats.md` — seuil, fascines, restes, passerelle, marches + palettes | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | **FAIT** 2026-12-16 (golden intact, build vert) |
-| ⑤ | `05_chemin_bord.md` — chemin en terre, passerelle/marches, flaques/neige, plus de vert uni (R5) | à faire |
+| ⑤ | `05_chemin_bord.md` — chemin en terre, passerelle/marches, flaques/neige, plus de vert uni (R5) | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ⑥ | `06_banc_cloture.md` — banc F5, planche de captures, perf, §F5, clôture | à faire |
 
 ## Mesures
@@ -91,9 +91,32 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
   Berges densifiées (rivière splats seulement, `DrawBerges(…, dense: true)`) : pas ×0,6, un massif de roseaux
   sur 2 groupes (au lieu de 4), herbe HAUTE en haut de rive ; aplats (Maj+F11) inchangés. Maille ×2 du banc :
   101 445 sommets, 312 ms construite d'un bloc [VM, n=1].
+- ⑤ (vue seule, build vert, golden intact `bce813af…`) : CHEMIN = ruban codé de `_lotEau` (COLOR.a = 0,5, r travers,
+  g échelle) peint par une branche d'`eau_riviere.gdshader` (`visuals/chemin_lisiere.gdshaderinc`) : terre_fine palette
+  terre_battue, ornières palette orniere un ton plus bas, herbe_rase au milieu (palette DecorPrairie), bords tramés
+  (12 % extérieurs) + ondulation ±14 cm, herbe haute/touffes du kit qui débordent (lot rives) ; départ SOUS les tuiles
+  (−150 cm) + évasement 90 cm/côté sur 200 cm → raccord au bord des tuiles ou au gravier des allées (le sol simulé
+  recouvre) ; jusqu'à FondCm. Touffes du tapis hors de la bande de roulement (`SurRoulement`). Code commun `ombrer`
+  (lit + chemin). Flaques = `MeteoPlantes.Wet` (1 sous l'averse, sèche par paliers) × cuvettes MONDE 45 cm
+  (ornières 0,38, terre battue 0,1) + gouttes. Neige = manteau de la LISIÈRE (`_meteo.Neige`, DecorLayer.Saison →
+  `RiviereEau.SetNeige`) sur chemin ET lit hors eau, creux d'abord. Franchissements (`DecorLayer.Franchissements.cs`) :
+  passerelle = bout + n milieux (a/b au hash) + bout au lacet opposé, centrée sur l'eau à l'abscisse du chemin, berges
+  ouvertes au droit du chemin ; marches = volées en LACETS (1 volée / ~110 cm de face, m4-m6 selon la hauteur), posées
+  devant la face à leur hauteur (`PoseOuvrage.HauteurCm`), chemin repris sur le plateau en aplats tissés (terre_battue/
+  orniere). Pièces d'un bord côté caméra → jumeau `OuvragesDevant` (enfant de la couche devant). R5 : cellule « bord du
+  jardin » par pas (du bord −150 cm au tracé, frange claire tissée du secteur) + rangs extrêmes de l'assise qui
+  débordent de 12 cm sous les carrés de coin (fils en T). Mesure : pixels `GazonChemin` rendus (#69845c, capture) graine
+  42 ×0,5 : 16 140 → 0 ; ×0,5 graines 42 et 7 × 4 orientations : 0 partout ; ×1 / ×4 (7 rivière sud, 42 r2) : 0 [VM, n=1
+  par cas]. Captures relues : 42 (friche ouest, ×1/×4, beau temps / pluie / neige), 17 et 15 (passerelle ouest / est
+  côté caméra), 2 et 4 (marches ouest / est côté caméra), 7 (chemin nord en forêt : arbres devant la terre).
 
 ## F5
-(à remplir au ⑥) — à juger dès ④ : seuil (teinte `RocheMedian` pâle/plate à ×8 ?), taille des fascines (100 cm ×
+(à remplir au ⑥) — à juger dès ⑤ : largeur des ornières (22 cm) et de l'évasement (90 cm/côté), densité des flaques
+(cuvettes 45 cm, 0,38) et leur séchage par paliers de Wet, neige en creux sur le chemin, herbe haute des bords ;
+marches en lacets (lecture « tour de blocs » sur une face haute, teinte RocheMedian claire sur une face d'ombre ;
+côté caméra la face couvre le plateau et son chemin — géométrie de falaise d'avant) ; garde-corps de la passerelle
+(côté au lacet) ; frange claire du secteur rivière (teinte DecorEauBerge, sarcelle) entre jardin et lit ; arbres du
+secteur du chemin passés au lot « rives » (au-dessus des arbres des secteurs voisins aux coins) ; — à juger dès ④ : seuil (teinte `RocheMedian` pâle/plate à ×8 ?), taille des fascines (100 cm ×
 60 cm : elles masquent l'eau d'une rigole vue de près), légère couture droite à la bouche de la rigole, rayon de la
 mare (1 coup de bêche ≈ 1 m), clairière autour de la mare, houppiers d'arbres côté caméra qui passent devant
 la mare (attendu) / arbres d'un bord voisin dessinés SOUS l'eau (même limite que la rivière, ③), densité des berges,
@@ -123,4 +146,11 @@ frère qui inclut `tapis_tore.gdshaderinc`. `t_air` lu via `DecorLayer.SetAir` (
 (pièces cuites, couche à part) + `DecorLayer.Ouvrages.cs` (poses, rigole) + `DecorLayer.Mare.cs` ; banc
 `tools/capture_vm.sh -b ouvrages_lisiere`. Pour le ⑤ : la passerelle/marches peuvent passer par le même nœud
 (`OuvragesLisiere.Publier`, ajouter leurs recettes à `Recettes`) ; `EdgeMonde` donne le point monde d'un (u, d) ;
-le chemin doit éviter la mare (`MareDe` évite déjà `SurChemin`) et la rigole. → lancer ⑤.
+le chemin doit éviter la mare (`MareDe` évite déjà `SurChemin`) et la rigole. ⑤ FAIT (voir Mesures) : chemin =
+`DecorLayer.Chemin.cs` (ruban `RubanChemin`, `BordsHerbeChemin`, `SurRoulement`, `EnHautChemin`) + shader
+`chemin_lisiere.gdshaderinc` ; franchissements = `DecorLayer.Franchissements.cs` (+ `ProfilFalaise`/`WobFalaise`/
+`OmbreFalaise` extraits de Roche.cs, `OuvragesLisiere` : recettes passerelle/marches, `HauteurCm`, nœud jumeau
+`OuvragesDevant`) ; R5 = `BordJardin` + `UAssise` (Patchwork.cs). Écarts au kickoff : arbres du secteur du chemin au
+lot « rives » (sinon le ruban, peint après la maille, les recouvrait) ; neige lue au manteau de la lisière (pas
+`SnowRaw`) ; passerelle composée au pas de 100 cm (pas de « variante de portée », cf. ②) ; marches en lacets (face
+190-470+ cm ≫ une volée) ; rigole jamais sur le chemin (abscisses disjointes, vérifié au code). → lancer ⑥.

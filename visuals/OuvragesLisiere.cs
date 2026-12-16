@@ -26,10 +26,12 @@ namespace Symbiose
 	{
 		/// <summary>Une pièce d'ouvrage : recette, variante (= pose a/b/c), angle MONDE (rad) de
 		/// son axe long au sol, pied en cm MONDE.</summary>
-		internal readonly record struct PoseOuvrage(string Recette, int Variante, float AngleMonde, Vector2 Monde);
+		/// RIVIÈRE & CHEMIN ⑤ : `HauteurCm` relève la pièce à l'écran (marches posées à mi-face).
+		internal readonly record struct PoseOuvrage(string Recette, int Variante, float AngleMonde, Vector2 Monde, float HauteurCm = 0f);
 
 		internal const string RSeuil = "lisiere_seuil", RFascine = "lisiere_fascine", RRestes = "lisiere_restes";
-		private static readonly string[] Recettes = { RSeuil, RFascine, RRestes };
+		internal const string RPasserelle = "lisiere_passerelle", RMarches = "lisiere_marches";   // ⑤
+		private static readonly string[] Recettes = { RSeuil, RFascine, RRestes, RPasserelle, RMarches };
 
 		private readonly List<PoseOuvrage> _poses = new();
 		private readonly List<(float Y, PoseOuvrage P)> _tri = new();
@@ -66,15 +68,16 @@ namespace Symbiose
 			var lot = _passes.Lot(j.Tex);
 			// Tri du fond vers l'avant (Y écran du pied) : une pierre plus proche couvre l'autre.
 			_tri.Clear();
+			// ⑤ : à même pied, la pièce la plus haute (volée de marches suivante) passe devant.
 			foreach (var p in _poses) _tri.Add((WorldView.WorldToScreen(p.Monde.X, p.Monde.Y).Y, p));
-			_tri.Sort((a, b) => a.Y.CompareTo(b.Y));
+			_tri.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.P.HauteurCm.CompareTo(b.P.HauteurCm));
 			foreach (var (_, p) in _tri)
 			{
 				if (!j.A(p.Recette)) continue;
 				var m = j.Recettes[p.Recette];
 				int lacet = PiecesSol.Lacet(j, p.Recette, p.AngleMonde);
 				int v = p.Variante % m.Variantes;
-				Vector2 pied = WorldView.WorldToScreen(p.Monde.X, p.Monde.Y);
+				Vector2 pied = WorldView.WorldToScreen(p.Monde.X, p.Monde.Y) - new Vector2(0f, p.HauteurCm * WorldView.PxPerCmZ);
 				for (int c = 0; c < m.Couches.Length; c++)
 					PiecesSol.Poser(lot, j, new PiecesSol.Cle(p.Recette, 100, c, lacet, v), pied,
 						StructuresSplats.Code(Teinte(m.Couches[c])));
@@ -89,6 +92,8 @@ namespace Symbiose
 			"pieux" => Palette16.EcorceBrune,
 			"fagot" => Palette16.BoisMur,
 			"bois"  => Palette16.BoisMort,
+			"tablier"   => Palette16.BoisMur,       // ⑤ passerelle : planches
+			"charpente" => Palette16.EcorceBrune,   // ⑤ passerelle : longerons, poteaux, main courante
 			_       => Palette16.RocheMedian,   // « pierre »
 		};
 	}

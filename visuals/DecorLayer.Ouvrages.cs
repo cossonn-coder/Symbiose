@@ -123,10 +123,15 @@ namespace Symbiose
 		{
 			if (_ouvrages == null) return;
 			_posesOuvrages.Clear();
+			_posesDevant.Clear();
 			if (_profile.Secteurs != null)
 				foreach (var s in _profile.Secteurs)
+				{
 					if (s.DuPont && s.Motif == Motif.Riviere) PosesOuvrage(s, _posesOuvrages);
+					PosesFranchissement(s);   // ⑤ : passerelle, marches (DecorLayer.Franchissements.cs)
+				}
 			_ouvrages.Publier(_posesOuvrages);
+			_ouvragesDevant?.Publier(_posesDevant);
 		}
 
 		private static void PosesOuvrage(Secteur s, List<PoseOuvrage> poses)

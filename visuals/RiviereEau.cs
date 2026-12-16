@@ -9,6 +9,10 @@
 //   · signaux de l'eau, MÊMES sources que la mare : vent (WindWave, direction aval écran
 //     de PuddleLayer), pluie (MeteoPlantes.Pluie) ;
 //   · glace de bord : `froid` dérivé de `weather.t_air` AU SNAPSHOT (SetAir), jamais par image.
+//   · ⑤ CHEMIN (même maille, branche chemin_lisiere.gdshaderinc) : géométries terre_fine /
+//     herbe_rase / neige, palettes terre_battue / orniere / prairie / lisiere_neige ; flaques =
+//     MeteoPlantes.Wet (sèchent par paliers après l'averse), neige = manteau de la lisière
+//     (SetNeige, posé par DecorLayer.Saison — le même que l'herbe de lisière).
 //
 // 📖 Pédagogie — pourquoi un nœud et pas le lot du décor : un CanvasItem n'a qu'UN
 // matériau. Le décor peint ses pièces au shader indexé ; l'eau a besoin du sien. Un
@@ -31,7 +35,7 @@ namespace Symbiose
 
 		private ShaderMaterial _mat;
 		private ArrayMesh _mesh;
-		private float _uZoom = -1f, _uVent = -1f, _uPluie = -1f, _uFroid = -1f;
+		private float _uZoom = -1f, _uVent = -1f, _uPluie = -1f, _uFroid = -1f, _uNeige = -1f, _uFlaque = -1f;
 		private Vector2 _uDir, _uSoleil = new(float.NaN, 0f);
 		private int _uOrient = -1, _uVersion = -1, _uGen = -1;
 
@@ -63,6 +67,14 @@ namespace Symbiose
 			_mat.SetShaderParameter("froid", f);
 		}
 
+		/// <summary>⑤ : manteau de neige de la lisière (0..1), écrit au changement seulement.</summary>
+		public void SetNeige(float n)
+		{
+			if (n == _uNeige || _mat == null) return;
+			_uNeige = n;
+			_mat.SetShaderParameter("neige", n);
+		}
+
 		public override void _Draw()
 		{
 			if (_mesh != null) DrawMesh(_mesh, null);
@@ -85,6 +97,10 @@ namespace Symbiose
 				_uGen = PaletteIndexee.Generation;
 				_mat.SetShaderParameter("pal_gravier", PaletteIndexee.PaletteNommee("gravier_riviere"));
 				_mat.SetShaderParameter("pal_vase", PaletteIndexee.PaletteNommee("vase"));
+				_mat.SetShaderParameter("pal_battue", PaletteIndexee.PaletteNommee("terre_battue"));   // ⑤ chemin
+				_mat.SetShaderParameter("pal_orniere", PaletteIndexee.PaletteNommee("orniere"));
+				_mat.SetShaderParameter("pal_herbe", PaletteIndexee.Palette(Palette16.DecorPrairie));
+				_mat.SetShaderParameter("pal_neige", PaletteIndexee.PaletteNommee("lisiere_neige"));
 			}
 			PoserMateriaux();
 			float vent = WindWave.Active ? WindWave.Force : 0f;
@@ -96,6 +112,8 @@ namespace Symbiose
 			}
 			float pluie = MeteoPlantes.Pluie;
 			if (pluie != _uPluie) { _uPluie = pluie; _mat.SetShaderParameter("pluie", pluie); }
+			float flaque = MeteoPlantes.Wet;   // ⑤ : 1 sous l'averse, puis les flaques sèchent
+			if (flaque != _uFlaque) { _uFlaque = flaque; _mat.SetShaderParameter("flaque", flaque); }
 		}
 
 		// Jeu de matériaux du palier (TapisSol le pompe) : posé à chaque permutation.
@@ -113,6 +131,8 @@ namespace Symbiose
 			_mat.SetShaderParameter("variantes", j.Variantes);
 			_mat.SetShaderParameter("mat_gravier", j.Tex["sable_gravier"]);
 			_mat.SetShaderParameter("mat_vase", j.Tex["terre_fine"]);
+			_mat.SetShaderParameter("mat_herbe", j.Tex["herbe_rase"]);   // ⑤ chemin
+			_mat.SetShaderParameter("mat_neige", j.Tex["neige"]);
 		}
 	}
 }

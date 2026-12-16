@@ -34,6 +34,7 @@ namespace Symbiose
 			CreerDevant();   // LEVIERS ⑤ : couche des pièces hautes côté caméra (DecorLayer.Devant.cs)
 			CreerRiviere();  // RIVIÈRE EN SPLATS ③ : eau + rives au-dessus du tapis (DecorLayer.Riviere.cs)
 			CreerOuvrages(); // RIVIÈRE EN SPLATS ④ : seuil, fascines, restes devant l'eau (DecorLayer.Ouvrages.cs)
+			CreerOuvragesDevant(); // ⑤ : passerelle/marches d'un bord côté caméra (DecorLayer.Franchissements.cs)
 		}
 
 		// Axe sinueux du lit (profondeur cm depuis le bord) à l'abscisse u.
@@ -124,6 +125,7 @@ namespace Symbiose
 					float u = (iu + 0.5f + ((h >> 8 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
 					if (u < 0f || u > WorldView.WorldCm) continue;
 					if (rive > 0 && SurBoucheRigole(s, u)) continue;   // ④ : la rigole ouvre la berge
+					if (dense && SurChemin(s.Cote, u) && Mathf.Abs(u - _cheminU) < CheminLargeCm / 2f + 20f) continue;   // ⑤ : passerelle
 					float ax = AxeLit(s, u);
 					float t = (h >> 16 & 0xff) / 255f;                   // 0 bord d'eau → 1 haut de rive
 					bool massif = (HashCase(s.SeedSecteur, iu / 4, rive, 47u) & (dense ? 1u : 3u)) == 0u;

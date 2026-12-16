@@ -77,6 +77,7 @@ namespace Symbiose
 			_litDemi = demiLit * PartEvitee;
 			DrawTapis(s, Tapis.Prairie);
 			_litDemi = -1f;
+			DrawCheminRiviere(s, half, demiLit);   // ⑤ : le chemin jusqu'aux deux berges, AVANT le lit (Franchissements)
 			if (_lotEau != null) { RubanLit(s, half, demiLit); DrawRigole(s); }   // ④ : rigole APRÈS le lit
 			SurEau(s, () => DrawBerges(s, half, berge, dense: true));   // ④ : berges densifiées
 		}

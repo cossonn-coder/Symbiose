@@ -92,7 +92,7 @@ namespace Symbiose
 			var g = new Vector2[steps + 1, RangsAssise + 3];
 			for (int i = 0; i <= steps; i++)
 			{
-				float u = Mathf.Min(i * StepCm, WorldView.WorldCm);
+				float u = UAssise(i, steps);
 				float b = AmplitudeCm * Ondulation(s.SeedSecteur, u / 200f);
 				g[i, 0] = EdgePoint(s.Cote, u, b);
 				for (int k = 1; k <= RangsAssise + 1; k++)
@@ -100,6 +100,8 @@ namespace Symbiose
 				g[i, RangsAssise + 2] = EdgePoint(s.Cote, u, FondCm);
 			}
 			for (int i = 0; i < steps; i++)
+			{
+				BordJardin(s, i, steps, g[i, 0], g[i + 1, 0], near, mat);   // RIVIÈRE & CHEMIN ⑤ (R5)
 				for (int k = 0; k <= RangsAssise + 1; k++)
 				{
 					// ⚠️ Avant LISIÈRE NUE ② : uint hp = HashCase(s.SeedSecteur, i / 3, (k + 1) / 2, 7u),
@@ -135,6 +137,7 @@ namespace Symbiose
 					Aplats(OrientTissage, ton, mat);
 					_lot.PolygoneConvexe(new[] { g[i, k], g[i + 1, k], g[i + 1, k + 1], g[i, k + 1] }, col);
 				}
+			}
 			// Coin extérieur entre ce bord et le suivant (sens horaire : NE, SE, SO, NO).
 			float W = WorldView.WorldCm;
 			(float x0, float y0) = s.Cote switch { 0 => (W, -FondCm), 1 => (W, W), 2 => (-FondCm, W), _ => (-FondCm, -FondCm) };
@@ -147,6 +150,30 @@ namespace Symbiose
 			Vent(0f, 0f, 1f, 0f);
 			Aplats(OPlat);
 		}
+
+		// RIVIÈRE & CHEMIN ⑤ (R5) : la frontière sinueuse découvrait, là où elle s'éloigne du
+		// jardin, le fond de fenêtre vert uni (`GazonChemin`) entre le bord des tuiles et le décor.
+		// Une cellule de plus par pas, du bord du monde moins l'amplitude (SOUS les tuiles : le sol
+		// simulé, dessiné au-dessus, la recouvre) jusqu'au tracé : le sol du secteur (frange claire,
+		// tissée, matière du secteur). Les coins restent aux carrés de coin (fin de DrawAssise).
+		// La frontière reste lisible : seuil sombre et ourlet commencent toujours au tracé.
+		private void BordJardin(Secteur s, int i, int steps, Vector2 trace0, Vector2 trace1, Color near, string mat)
+		{
+			float u0 = UAssise(i, steps), u1 = UAssise(i + 1, steps);
+			ClasseAplats(ClassePrairie);
+			Vent(0f, 0f, 1f, BruitValeur(s.SeedSecteur, i / NappePhasePas, 0f, 8u));
+			Aplats(OrientTissage, TonB, mat);
+			_lot.PolygoneConvexe(new[] { EdgePoint(s.Cote, u0, CheminDebutCm), EdgePoint(s.Cote, u1, CheminDebutCm),
+										 trace1, trace0 }, near);
+		}
+
+		// Abscisse du rang i de la grille d'assise. ⑤ (R5) : les deux rangs extrêmes débordent de
+		// RecouvrementCoinCm sous les carrés de coin — leurs arêtes ne se touchaient qu'en
+		// T (sommets différents), l'arrondi au pixel y ouvrait un fil de fond vert.
+		private const float RecouvrementCoinCm = 12f;
+
+		private static float UAssise(int i, int steps) =>
+			i == 0 ? -RecouvrementCoinCm : i >= steps ? WorldView.WorldCm + RecouvrementCoinCm : Mathf.Min(i * StepCm, WorldView.WorldCm);
 
 		// TAPIS : semis des pièces du kit sur un secteur, trié puis posé.
 		private void DrawTapis(Secteur s, Tapis mode)
@@ -172,6 +199,7 @@ namespace Symbiose
 					float b = AmplitudeCm * Ondulation(s.SeedSecteur, u / 200f);
 					if (b + d > BordFond(s, u) - 10f) continue;
 					if (EviteLit(s, u, b + d)) continue;   // RIVIÈRE EN SPLATS ③ : l'eau reste nue
+					if (SurRoulement(s.Cote, u)) continue;  // ⑤ : la bande de roulement aussi (DecorLayer.Chemin.cs)
 					ChoisirPiece(mode, h, dd, out Piece f, out int taille, out Teinte t);
 					float m = 1f - 0.20f * Mathf.Clamp(dd / DepthCm, 0f, 1f);
 					_poses.Add(new Pose(EdgePoint(s.Cote, u, b + d), f, taille, Melange(h), t, new Color(m, m, m)));

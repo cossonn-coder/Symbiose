@@ -112,6 +112,7 @@ namespace Symbiose
 			Uniforme(m, "m_humide", ref _meteo, _meteo.Humide, cible.Humide, a, (e, v) => e with { Humide = v });
 			Uniforme(m, "m_givre", ref _meteo, _meteo.Givre, cible.Givre, a, (e, v) => e with { Givre = v });
 			Uniforme(m, "m_neige", ref _meteo, _meteo.Neige, cible.Neige, a, (e, v) => e with { Neige = v });
+			_rivEau?.SetNeige(_meteo.Neige);   // RIVIÈRE & CHEMIN ⑤ : la même neige sur le chemin et le lit
 			Uniforme(m, "m_brume_chaude", ref _meteo, _meteo.BrumeChaude, cible.BrumeChaude, a, (e, v) => e with { BrumeChaude = v });
 			Uniforme(m, "m_brume_froide", ref _meteo, _meteo.BrumeFroide, cible.BrumeFroide, a, (e, v) => e with { BrumeFroide = v });
 		}

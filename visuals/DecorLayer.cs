@@ -280,14 +280,15 @@ namespace Symbiose
 				// caméra (DecorLayer.Devant.cs) ; le tapis reste au sol, derrière.
 				// OUTILS INCARNÉS ⑦ : le chemin de la boîte aux lettres (DecorLayer.Chemin.cs),
 				// peint sur le tapis et sous les arbres.
-				case Motif.Foret:   DrawTapis(s, Tapis.OurletForet); DrawChemin(s); DrawMare(s); EnHaut(s, () => DrawForet(s)); break;
+				// RIVIÈRE & CHEMIN ⑤ : arbres du secteur du chemin au-dessus du ruban (EnHautChemin).
+				case Motif.Foret:   DrawTapis(s, Tapis.OurletForet); DrawChemin(s); DrawMare(s); EnHautChemin(s, () => DrawForet(s)); break;
 				case Motif.Riviere: DrawRiviere(s);     break;
-				case Motif.Falaise: DrawTapis(s, Tapis.Pierrier); EnHaut(s, () => DrawFalaise(s)); break;
+				case Motif.Falaise: DrawTapis(s, Tapis.Pierrier); DrawCheminFalaise(s); EnHaut(s, () => DrawFalaise(s)); break;
 				// FRICHE (D73 ⑦) : l'ourlet fleuri de la prairie PLUS les ligneux
 				// épars (DrawForet, dont la densité et la taille viennent du moteur —
 				// une friche à 0.20 de densité et sans canopée donne des ronciers
 				// rabougris, pas une futaie).
-				case Motif.Friche:  DrawTapis(s, Tapis.Friche); DrawChemin(s); DrawMare(s); EnHaut(s, () => DrawForet(s)); break;
+				case Motif.Friche:  DrawTapis(s, Tapis.Friche); DrawChemin(s); DrawMare(s); EnHautChemin(s, () => DrawForet(s)); break;
 				default:            DrawTapis(s, Tapis.Prairie); DrawChemin(s); DrawMare(s); break;
 			}
 		}

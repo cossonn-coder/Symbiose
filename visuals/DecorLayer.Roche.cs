@@ -35,20 +35,15 @@ namespace Symbiose
 		private void DrawFalaise(Secteur s)
 		{
 			float facePx = HauteurFaceCm(s) * WorldView.PxPerCmZ;
-			(int strates, float recul) = s.Pente switch
-			{
-				PenteFalaise.Douce     => (3, 70f),
-				PenteFalaise.Verticale => (4, 0f),
-				_                      => (5, -35f),
-			};
+			(int strates, float recul) = ProfilFalaise(s);
 			bool claire = s.Cote == 0 || s.Cote == 1;
 			Color[] rampe = claire
 				? new[] { Palette16.RocheMedian, Palette16.RocheClair, Assombrir(Palette16.RocheClair, 0.06f) }
 				: new[] { Palette16.RocheOmbre, Assombrir(Palette16.RocheMedian, -0.10f), Palette16.RocheMedian };
-			float dFront = AmplitudeCm + DepthCm * 0.15f;
-			float ombreW = DepthCm * 0.08f + Mathf.Max(0f, -recul * strates);
+			float dFront = DFrontFalaise;
+			float ombreW = OmbreFalaise(recul, strates);
 			float dTop = dFront + recul * strates;
-			float Wob(float u) => AmplitudeCm * 0.4f * Ondulation(s.SeedSecteur, u / 120f);
+			float Wob(float u) => WobFalaise(s, u);
 			int steps = Mathf.CeilToInt(WorldView.WorldCm / StepCm);
 			float z = ZoomConstr, trait = 1f / z;
 
@@ -84,6 +79,7 @@ namespace Symbiose
 					_lot.PolygoneConvexe(new[] { plat[i, r], plat[i + 1, r], plat[i + 1, r + 1], plat[i, r + 1] },
 										 Palette16.DecorRocheHaut);
 				}
+			DrawCheminPlateau(s, dTop, up);   // RIVIÈRE & CHEMIN ⑤ : le chemin reprend sur le plateau
 			ClasseAplats(ClasseInerte);
 			Aplats(OPlat);
 			// 3) FACE (⑥) : chaque strate est un aplat de ROCHE procédurale (blocs 8×4 px
@@ -118,6 +114,22 @@ namespace Symbiose
 		}
 
 		private static readonly bool TraitsFalaiseAvant = false;   // ⑥ : traits d'avant, éteints
+
+		// Géométrie de la falaise, partagée avec les marches du chemin (⑤, Franchissements) :
+		// pied (cm depuis le bord), strates et recul par strate selon la pente, ombre au pied,
+		// ondulation du tracé.
+		private const float DFrontFalaise = AmplitudeCm + DepthCm * 0.15f;
+
+		private static (int Strates, float Recul) ProfilFalaise(Secteur s) => s.Pente switch
+		{
+			PenteFalaise.Douce     => (3, 70f),
+			PenteFalaise.Verticale => (4, 0f),
+			_                      => (5, -35f),
+		};
+
+		private static float OmbreFalaise(float recul, int strates) => DepthCm * 0.08f + Mathf.Max(0f, -recul * strates);
+
+		private static float WobFalaise(Secteur s, float u) => AmplitudeCm * 0.4f * Ondulation(s.SeedSecteur, u / 120f);
 
 		// ⚠️ CONSERVÉ, éteint depuis ⑥ : joints verticaux et lits de strate tracés en
 		// traits sombres (contours sur une masse) — la roche procédurale les remplace.
@@ -166,6 +178,7 @@ namespace Symbiose
 					if (h % 100u >= seuil) continue;
 					float u = (iu + 0.5f + ((h >> 8 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
 					if (u < 0f || u > WorldView.WorldCm) continue;
+					if (SurRoulement(s.Cote, u)) continue;   // ⑤ : les marches du chemin
 					float t = (h >> 16 & 0xff) / 255f;
 					t = t * t;                                             // amassés contre la face
 					float d = dFront - ombreW * 1.2f * (rang == 0 ? t * 0.5f : 0.4f + t * 0.6f);
@@ -197,6 +210,7 @@ namespace Symbiose
 					if ((h & 0xff) > (levre ? 150u : 70u)) continue;
 					float u = (iu + 0.5f + ((h >> 8 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
 					if (u < 0f || u > WorldView.WorldCm) continue;
+					if (SurRoulement(s.Cote, u)) continue;   // ⑤ : le chemin sur le plateau
 					float d = dTop + dd + ((h >> 16 & 0xff) / 255f) * pas;
 					int roll = (int)(h >> 24 & 7u);
 					Piece f = roll == 0 ? (levre ? Piece.Roncier : Piece.Galet) : Piece.Herbe;
