@@ -1,7 +1,7 @@
 # sprint_relief_geologie — état (D158, CONCEPTION EN COURS)
 
-**Phase** : A — **EN PAUSE depuis le 2026-12-16** (Nico : « on va pas faire ça tout de suite »,
-lot 1 resté sans réponse). Rien de figé. Nom de sprint provisoire.
+**Phase** : A — **EN PAUSE depuis le 2026-12-16** (2ᵉ fois : lot 1 reposé, Nico : « on ne fait pas encore la topologie »).
+Rien de figé. Nom de sprint provisoire.
 Étude à lire : `docs/champs/topologie/etude_geologie_erosion.md`.
 
 ## Constats vérifiés au code (2026-12-16)
