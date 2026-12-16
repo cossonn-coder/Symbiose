@@ -43,7 +43,7 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
 | ① | `01_memoire_rupture.md` — moteur + pont 0.6.35 (restes d'ouvrage rompu) | **FAIT** 2026-12-15 (golden intact) |
 | ② | `02_recettes_splats.md` — seuil, fascines, restes, passerelle, marches + palettes | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | **FAIT** 2026-12-16 (golden intact, build vert) |
-| ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | à faire |
+| ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ⑤ | `05_chemin_bord.md` — chemin en terre, passerelle/marches, flaques/neige, plus de vert uni (R5) | à faire |
 | ⑥ | `06_banc_cloture.md` — banc F5, planche de captures, perf, §F5, clôture | à faire |
 
@@ -73,8 +73,31 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
   `tools/capture_vm.sh` (vue seule) ; à −10 °C bords pris, chenal ouvert (capture vue). Placeholders F5 :
   `VITESSE_COURANT` 6 px/s, seuil glace −2 °C / max −12 °C, `GLACE_MAX` 0,7, bandes gravier 0,35 / fondu 0,82.
 
+- ④ (vue seule + 1 banc Python, build vert, golden intact) : nœud `visuals/OuvragesLisiere.cs` (enfant de
+  DecorLayer APRÈS RiviereEau/RiviereRives ; pièces ② lues par `PiecesSol.JeuDe("ouvrages_lisiere", …)`, palette
+  indexée objets_sol, tri par Y, redessin sur signature StructuresSplats + orientation D35) ; poses calculées en
+  cm MONDE dans `DecorLayer.Ouvrages.cs` (seuil = segments 100 cm en travers à `UOuvrage` (moitié aval, hash) +
+  2 fascines amont ; rigole = ruban `_lotEau` APRÈS le lit, eau 30 cm / lit 60 cm, part à 30 cm dans l'eau de la
+  rivière, lit qui s'ouvre sur 50 cm en franchissant la berge, pente aval 0,45, fascines 1 côté au hash ; restes =
+  amas de 120 cm sur la ligne du seuil ou le long de la rigole, `ceil(n·(1 − âge/3))` gardés). Mare de lisière
+  `DecorLayer.Mare.cs` : secteur non rivière `ligne_eau > 0` (AVANT : RIEN dessiné), éventail codé centre 0,5 /
+  pourtour 0, rayon d'eau 60 + 2 × ligne_eau cm, hors chemin, clairière dans forêt/friche (`SurMare` aux 2 sites
+  `SurChemin` des arbres/sous-bois), berges kit (galets/roseaux/herbe). Shader : `COLOR.a = 0` → eau dormante
+  (pas de courant). `EdgeMonde` extrait d'`EdgePoint` ; `Secteur` gagne `Ouvrage`/`OuvrageRompu`/`AnneesRupture` ;
+  `MemeProfil` compare ouvrage + rompu (pas l'âge : un snapshot à profil égal republie seulement les pièces).
+  Berges de rivière : pas de pièce dans la bouche de la rigole (`SurBoucheRigole`). Banc Python
+  `ouvrages_lisiere` (bancs/ouvrages_lisiere.py : N restes 1 an, E endigué +70, S forêt + mare +60, O dérivé −60).
+  Captures ×0,5 / ×1 / ×2 (mare) / ×4 (seuil, restes, rigole) / ×8 (seuil) relues. Atlas ×0,5 : 52 pièces, 51 ms [VM, n=1].
+  Berges densifiées (rivière splats seulement, `DrawBerges(…, dense: true)`) : pas ×0,6, un massif de roseaux
+  sur 2 groupes (au lieu de 4), herbe HAUTE en haut de rive ; aplats (Maj+F11) inchangés. Maille ×2 du banc :
+  101 445 sommets, 312 ms construite d'un bloc [VM, n=1].
+
 ## F5
-(à remplir au ⑥) — à juger dès ③ : densité des reflets/traits de courant ; grain de l'eau à ×8 (borné ×4 comme
+(à remplir au ⑥) — à juger dès ④ : seuil (teinte `RocheMedian` pâle/plate à ×8 ?), taille des fascines (100 cm ×
+60 cm : elles masquent l'eau d'une rigole vue de près), légère couture droite à la bouche de la rigole, rayon de la
+mare (1 coup de bêche ≈ 1 m), clairière autour de la mare, houppiers d'arbres côté caméra qui passent devant
+la mare (attendu) / arbres d'un bord voisin dessinés SOUS l'eau (même limite que la rivière, ③), densité des berges,
+`RestesDureeAns` 3 ans (miroir Python) ; — à juger dès ③ : densité des reflets/traits de courant ; grain de l'eau à ×8 (borné ×4 comme
 la mare, plus gros que celui du gravier) ; arbres d'un secteur voisin dont le houppier déborde sur l'eau (dessiné
 sous l'eau si bord du fond) ; teinte vase/gravier et fondu vers la prairie.
 
@@ -96,4 +119,8 @@ routage `SurEau`, `EviteLit`) + `RiviereEau.cs` (uniforms) + `eau_riviere.gdshad
 en-tête : UV = monde, COLOR r travers / g part d'eau / b angle aval). Pour le ④ : une rigole ou une mare de lisière
 = un autre ruban dans `_lotEau` (même contrat) ; pièces au-dessus de l'eau via `SurEau`. Pour le ⑤ : le sol de
 lisière du chemin peut réutiliser ce shader (branche « lit » : `sol_lit`, ajouter des palettes/géométries) ou un
-frère qui inclut `tapis_tore.gdshaderinc`. `t_air` lu via `DecorLayer.SetAir` (WorldView.Meteo). → lancer ④.
+frère qui inclut `tapis_tore.gdshaderinc`. `t_air` lu via `DecorLayer.SetAir` (WorldView.Meteo). ④ FAIT (voir Mesures) : ouvrages = nœud `OuvragesLisiere`
+(pièces cuites, couche à part) + `DecorLayer.Ouvrages.cs` (poses, rigole) + `DecorLayer.Mare.cs` ; banc
+`tools/capture_vm.sh -b ouvrages_lisiere`. Pour le ⑤ : la passerelle/marches peuvent passer par le même nœud
+(`OuvragesLisiere.Publier`, ajouter leurs recettes à `Recettes`) ; `EdgeMonde` donne le point monde d'un (u, d) ;
+le chemin doit éviter la mare (`MareDe` évite déjà `SurChemin`) et la rigole. → lancer ⑤.

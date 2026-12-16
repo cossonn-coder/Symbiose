@@ -33,6 +33,7 @@ namespace Symbiose
 			AddChild(_scintille);
 			CreerDevant();   // LEVIERS ⑤ : couche des pièces hautes côté caméra (DecorLayer.Devant.cs)
 			CreerRiviere();  // RIVIÈRE EN SPLATS ③ : eau + rives au-dessus du tapis (DecorLayer.Riviere.cs)
+			CreerOuvrages(); // RIVIÈRE EN SPLATS ④ : seuil, fascines, restes devant l'eau (DecorLayer.Ouvrages.cs)
 		}
 
 		// Axe sinueux du lit (profondeur cm depuis le bord) à l'abscisse u.
@@ -107,10 +108,13 @@ namespace Symbiose
 		// BERGES : sur chaque rive, galets au ras de l'eau, massifs de roseaux (par
 		// groupes : un massif occupe 4 pas, un sur quatre en porte) et herbe de berge
 		// sur le haut de rive. Pose triée nord → sud, comme le tapis.
-		private void DrawBerges(Secteur s, float half, float berge)
+		// RIVIÈRE EN SPLATS ④ : `dense` (rivière splats seulement, les aplats restent tels quels)
+		// = pas resserré (×0,6), un massif de roseaux sur deux groupes, HERBE HAUTE en haut de
+		// rive (bord d'eau = roseaux/galets, haut de berge = herbe haute).
+		private void DrawBerges(Secteur s, float half, float berge, bool dense = false)
 		{
 			float z = ZoomConstr;
-			float pas = Mathf.Max(PasTouffeMinCm, PasTouffePx / (z * WorldView.PxPerCmX));
+			float pas = Mathf.Max(PasTouffeMinCm, PasTouffePx / (z * WorldView.PxPerCmX)) * (dense ? 0.6f : 1f);
 			int nU = Mathf.CeilToInt(WorldView.WorldCm / pas);
 			_poses.Clear();
 			for (int rive = -1; rive <= 1; rive += 2)
@@ -119,12 +123,14 @@ namespace Symbiose
 					uint h = HashCase(s.SeedSecteur, iu, rive, 45u);
 					float u = (iu + 0.5f + ((h >> 8 & 0xff) / 255f - 0.5f) * 0.9f) * pas;
 					if (u < 0f || u > WorldView.WorldCm) continue;
+					if (rive > 0 && SurBoucheRigole(s, u)) continue;   // ④ : la rigole ouvre la berge
 					float ax = AxeLit(s, u);
 					float t = (h >> 16 & 0xff) / 255f;                   // 0 bord d'eau → 1 haut de rive
-					bool massif = (HashCase(s.SeedSecteur, iu / 4, rive, 47u) & 3u) == 0u;
+					bool massif = (HashCase(s.SeedSecteur, iu / 4, rive, 47u) & (dense ? 1u : 3u)) == 0u;
 					Piece f; Teinte te;
 					if (massif && t < 0.55f) { f = Piece.Roseau; te = Teinte.Roseau; t *= 0.5f; }
 					else if (t < 0.45f) { f = Piece.Galet; te = (h & 1u) == 0u ? Teinte.Roche : Teinte.RocheClaire; }
+					else if (dense && t > 0.7f) { f = Piece.HerbeHaute; te = Teinte.Prairie; }
 					else if ((h & 0xff) < 150u) { f = Piece.Herbe; te = Teinte.Prairie; }
 					else continue;
 					float d = ax + rive * (half + berge * (t - 0.08f));

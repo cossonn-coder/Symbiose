@@ -71,8 +71,13 @@ namespace Symbiose
 			// rarement (un geste, une recolonisation lente). Avant, chaque snapshot
 			// redessinait le décor entier ; avec le kit, un redessin coûte des
 			// dizaines de ms [VM] → on ne reconstruit que si le profil a CHANGÉ.
-			if (!_banc && _ceinture != null && MemeProfil(BuildFromBridge(_ceinture, _seed), _profile))
-				return;
+			// RIVIÈRE EN SPLATS ④ : même maille, mais les restes d'un ouvrage rompu vieillissent
+			// chaque semaine → on garde le profil frais et on republie les seules pièces.
+			if (!_banc && _ceinture != null)
+			{
+				var frais = BuildFromBridge(_ceinture, _seed);
+				if (MemeProfil(frais, _profile)) { _profile = frais; PublierOuvrages(); return; }
+			}
 			Build(_seed);   // reconstruit le profil, puis QueueRedraw
 		}
 
@@ -88,7 +93,9 @@ namespace Symbiose
 					|| x.DuPont != y.DuPont || x.DensiteLigneuse != y.DensiteLigneuse
 					|| x.HauteurCanopeeCm != y.HauteurCanopeeCm || x.LigneEauCm != y.LigneEauCm
 					|| x.AltitudeRelativeCm != y.AltitudeRelativeCm || x.EntailleCm != y.EntailleCm
-					|| x.Essence != y.Essence || !MemesColonies(x.Colonies, y.Colonies))
+					|| x.Essence != y.Essence || !MemesColonies(x.Colonies, y.Colonies)
+					// ④ : l'ouvrage change la maille (rigole) ; l'ÂGE des restes non (nœud à part).
+					|| x.Ouvrage != y.Ouvrage || x.OuvrageRompu != y.OuvrageRompu)
 					return false;
 			}
 			return true;
@@ -136,6 +143,10 @@ namespace Symbiose
 						&& d["essence"].VariantType != Variant.Type.Nil
 						? d["essence"].AsString() : null,
 					Colonies = LireColonies(d),
+					// RIVIÈRE EN SPLATS ④ (0.6.35) : absents d'un vieux snapshot → null / 0 → rien.
+					Ouvrage = Chaine(d, "ouvrage"),
+					OuvrageRompu = Chaine(d, "ouvrage_rompu"),
+					AnneesRupture = Reel(d, "annees_depuis_rupture"),
 				};
 			}
 			return new SurroundingsProfile { Secteurs = secteurs };
@@ -146,6 +157,10 @@ namespace Symbiose
 		private static float Reel(GDict d, string cle) =>
 			d.ContainsKey(cle) && d[cle].VariantType != Variant.Type.Nil
 				? (float)d[cle].AsDouble() : 0f;
+
+		// Lecture TOLÉRANTE d'une chaîne : clé absente ou nulle → null.
+		private static string Chaine(GDict d, string cle) =>
+			d.ContainsKey(cle) && d[cle].VariantType != Variant.Type.Nil ? d[cle].AsString() : null;
 
 		// Types du moteur (`fields/peripherie.TYPES`) → motifs de rendu. Un type
 		// inconnu (moteur plus récent que la vue) retombe sur la prairie : neutre et

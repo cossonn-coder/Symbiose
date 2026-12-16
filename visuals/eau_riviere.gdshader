@@ -21,7 +21,8 @@
 //   UV      = position MONDE (cm) — pavage du lit ;
 //   COLOR.r = travers ∈ [0,1] : 0 rive gauche du lit, 0,5 axe, 1 rive droite ;
 //   COLOR.g = part d'eau = demi-largeur d'eau / demi-largeur du lit ;
-//   COLOR.b = angle ÉCRAN de l'aval / 2π (sens au hash du secteur, C#).
+//   COLOR.b = angle ÉCRAN de l'aval / 2π (sens au hash du secteur, C#) ;
+//   COLOR.a = 1 eau COURANTE (rivière, rigole), 0 eau DORMANTE (mare de lisière, ④ : pas de courant).
 // Déterministe (hash entier ; seule horloge : TIME), purement visuel : golden non concerné.
 
 shader_type canvas_item;
@@ -131,7 +132,7 @@ void fragment() {
 			// Signaux, du plus rare au plus courant : goutte > ride > courant.
 			int s = goutte(ip);
 			if (s == 0) s = ride(p);
-			if (s == 0) s = courant(p, vec2(cos(ang), sin(ang)), prof);
+			if (s == 0 && v_mod.a > 0.5) s = courant(p, vec2(cos(ang), sin(ang)), prof);
 			if (s == 2) col = eau[5];
 			else if (s == 1) col = eau[4];
 			else if (s == 3) col = eau[0];

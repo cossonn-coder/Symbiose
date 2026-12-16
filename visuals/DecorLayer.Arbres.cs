@@ -111,6 +111,7 @@ namespace Symbiose
 				float depth = (id + 0.5f + jd * 0.8f) * cellDepth + AmplitudeCm;
 				if (u < 0f || u > WorldView.WorldCm) continue;
 				if (SurChemin(s.Cote, u)) continue;   // la bande du chemin reste nue (DecorLayer.Chemin.cs)
+				if (SurMare(s, u)) continue;          // ④ : clairière de la mare creusée (DecorLayer.Mare.cs)
 				// Essence : la DOMINANTE du moteur (décision D-4, un secteur porte
 				// une essence, pas une flore) sur les deux tiers du semis, le
 				// gradient de profondeur historique pour le reste — une lisière

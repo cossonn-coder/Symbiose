@@ -68,6 +68,10 @@ namespace Symbiose
 			public float EntailleCm;           // roche RETIRÉE cumulée (irréversible)
 			public string Essence;             // essence dominante, ou null
 			public ColonieBord[] Colonies;     // taches de fleurs (pont 0.6.4), ou null
+			// RIVIÈRE EN SPLATS ④ (pont 0.6.35) : ouvrage d'eau en place / rompu ("endiguer",
+			// "deriver" ou null) et âge des restes (ans) — DecorLayer.Ouvrages.cs.
+			public string Ouvrage, OuvrageRompu;
+			public float AnneesRupture;
 		}
 
 		// La COUTURE d'extensibilité : le placement complet des zones. Calculée
@@ -193,6 +197,7 @@ namespace Symbiose
 					 : BuildProfile(seed);
 			TracerSource();   // console F5 : d'où vient le profil (DecorLayer.Banc.cs)
 			InvaliderMailles();   // LEVIERS ③ : profil/rotation/banc changés → mailles à refaire
+			PublierOuvrages();    // RIVIÈRE EN SPLATS ④ : pièces d'ouvrage (DecorLayer.Ouvrages.cs)
 			_built = true;
 			QueueRedraw();
 		}
@@ -275,15 +280,15 @@ namespace Symbiose
 				// caméra (DecorLayer.Devant.cs) ; le tapis reste au sol, derrière.
 				// OUTILS INCARNÉS ⑦ : le chemin de la boîte aux lettres (DecorLayer.Chemin.cs),
 				// peint sur le tapis et sous les arbres.
-				case Motif.Foret:   DrawTapis(s, Tapis.OurletForet); DrawChemin(s); EnHaut(s, () => DrawForet(s)); break;
+				case Motif.Foret:   DrawTapis(s, Tapis.OurletForet); DrawChemin(s); DrawMare(s); EnHaut(s, () => DrawForet(s)); break;
 				case Motif.Riviere: DrawRiviere(s);     break;
 				case Motif.Falaise: DrawTapis(s, Tapis.Pierrier); EnHaut(s, () => DrawFalaise(s)); break;
 				// FRICHE (D73 ⑦) : l'ourlet fleuri de la prairie PLUS les ligneux
 				// épars (DrawForet, dont la densité et la taille viennent du moteur —
 				// une friche à 0.20 de densité et sans canopée donne des ronciers
 				// rabougris, pas une futaie).
-				case Motif.Friche:  DrawTapis(s, Tapis.Friche); DrawChemin(s); EnHaut(s, () => DrawForet(s)); break;
-				default:            DrawTapis(s, Tapis.Prairie); DrawChemin(s); break;
+				case Motif.Friche:  DrawTapis(s, Tapis.Friche); DrawChemin(s); DrawMare(s); EnHaut(s, () => DrawForet(s)); break;
+				default:            DrawTapis(s, Tapis.Prairie); DrawChemin(s); DrawMare(s); break;
 			}
 		}
 
@@ -395,6 +400,13 @@ namespace Symbiose
 		// (depth peut être négatif = mordre DANS le jardin, pour la frontière).
 		internal static Vector2 EdgePoint(int cote, float u, float depth)
 		{
+			Vector2 m = EdgeMonde(cote, u, depth);
+			return WorldView.WorldToScreen(m.X, m.Y);
+		}
+
+		// Le même point en cm MONDE (RIVIÈRE EN SPLATS ④ : pièces d'ouvrage posées au monde).
+		internal static Vector2 EdgeMonde(int cote, float u, float depth)
+		{
 			float W = WorldView.WorldCm;
 			(float x, float y) = cote switch
 			{
@@ -403,7 +415,7 @@ namespace Symbiose
 				2 => (u, W + depth),     // sud  : bord y=W, extérieur vers y>W
 				_ => (-depth, u),        // ouest: bord x=0, extérieur vers x<0
 			};
-			return WorldView.WorldToScreen(x, y);
+			return new Vector2(x, y);
 		}
 
 		// Teintes de base par motif : (près du jardin, fond). Le détail (arbres,

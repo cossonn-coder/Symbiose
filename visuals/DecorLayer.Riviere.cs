@@ -71,14 +71,14 @@ namespace Symbiose
 		// La rivière en splats (dispatch depuis DrawRiviere).
 		private void DrawRiviereSplats(Secteur s)
 		{
-			float half = DepthCm * 0.22f * FacteurLit(s);   // demi-largeur d'eau (comme les aplats)
-			const float berge = DepthCm * 0.11f;
+			float half = DemiEauRiviere(s);   // demi-largeur d'eau (comme les aplats)
+			const float berge = BergeRiviereCm;
 			float demiLit = half + berge;
 			_litDemi = demiLit * PartEvitee;
 			DrawTapis(s, Tapis.Prairie);
 			_litDemi = -1f;
-			if (_lotEau != null) RubanLit(s, half, demiLit);
-			SurEau(s, () => DrawBerges(s, half, berge));
+			if (_lotEau != null) { RubanLit(s, half, demiLit); DrawRigole(s); }   // ④ : rigole APRÈS le lit
+			SurEau(s, () => DrawBerges(s, half, berge, dense: true));   // ④ : berges densifiées
 		}
 
 		/// <summary>Une pose du tapis en (u, d) tombe-t-elle dans le lit à éviter ?</summary>
