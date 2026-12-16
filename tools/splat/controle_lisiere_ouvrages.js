@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SYMBIOSE — tools/splat/controle_lisiere_ouvrages.js (sprint RIVIÈRE & CHEMIN EN SPLATS ②)
 // PLANCHE DE CONTRÔLE des ouvrages de lisière (relus sur disque, rien n'est recuit) :
-//   • planche_ouvrages.png — une ligne par recette (seuil, fascine, restes, passerelle, marches) :
+//   • planche_ouvrages.png — une ligne par recette (seuil, fascine, restes, passerelle, marches, lampion) :
 //     chaque pose à ×8 (vue 0, lacet 0), puis la pose 0 sous ses 4 lacets à ×4 ;
 //   • planche_echelle_ouvrages.png — tout posé sur une même ligne de sol à ×2, ×4, ×8, avec la
 //     boîte aux lettres pour l'échelle (1,25 m) et des PASTILLES des rampes de sol : gravier de
@@ -20,7 +20,7 @@ const { rampe } = require('./controle_faune');
 const C = require('./controle_fenetre_meteo');
 
 const RACINE = path.resolve(__dirname, '..', '..');
-const RECETTES = ['seuil', 'fascine', 'restes', 'passerelle', 'marches'].map(n => 'lisiere_' + n);
+const RECETTES = ['seuil', 'fascine', 'restes', 'passerelle', 'marches', 'lampion'].map(n => 'lisiere_' + n);
 const PX = 0.39;   // px par cm à ×1 (lib/iso.js PX_PAR_CM_X)
 
 // Rampe nommée de RampesDa.Matieres, étendue à 5 tons comme PaletteIndexee.PaletteNommee.
@@ -32,7 +32,7 @@ function nommee(nom) {
   return t.length >= 6 ? [t[0], t[1], t[2], t[3], t[t.length - 1]] : t.length === 4 ? [t[0], ...t] : t;
 }
 const RAMPES = { pierre: nommee('pierre'), bois: nommee('tronc'), pieux: nommee('tronc'), charpente: nommee('tronc'),
-  fagot: rampe('#9a8058'), tablier: rampe('#a88a62'), _: rampe('#888888') };
+  fagot: rampe('#9a8058'), tablier: rampe('#a88a62'), papier: rampe('#d8a058'), _: rampe('#888888') };
 const DECOR = { bois: rampe('#7a5a3c'), boite: rampe('#4a6a58'), drapeau: rampe('#c03828') };
 
 const jeu = (n, o = 0) => C.manifeste(o ? `${n}_o${o}` : n);
@@ -77,13 +77,13 @@ function pastilles(s, x, y, k) {
 function echelle(dossier) {
   const l = [];
   for (const z of [2, 4, 8]) {
-    const k = z * PX, H = Math.ceil(300 * k), W = Math.ceil((120 + 260 + 180 + 280 + 580 + 200 + 40) * k);
+    const k = z * PX, H = Math.ceil(300 * k), W = Math.ceil((120 + 260 + 180 + 280 + 580 + 200 + 80 + 40) * k);
     const s = C.scene(W, H), sol = H - Math.ceil(60 * k);
     let x = 50 * k;
     C.poser(s, jeu('boite_lettres_poteau'), { palier: z }, [x, sol - 50 * k], DECOR);
     C.poser(s, jeu('boite_lettres'), { palier: z, variante: 1 }, [x, sol - 100 * k], DECOR);
     x += 70 * k;
-    for (const [n, larg] of [['seuil', 260], ['fascine', 180], ['restes', 280], ['passerelle', 580], ['marches', 200]]) {
+    for (const [n, larg] of [['seuil', 260], ['fascine', 180], ['restes', 280], ['passerelle', 580], ['marches', 200], ['lampion', 80]]) {
       const man = jeu('lisiere_' + n);
       x += (larg / 2) * k;
       C.poser(s, man, { palier: z, lacet_deg: 0, variante: 0 }, [x, sol], RAMPES);

@@ -43,7 +43,7 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_bord_chemin.md` — Python : chemin jamais côté falaise (glissement horaire) + tests + banc témoin | **FAIT** 2026-12-16 (non commité) |
-| ② | `02_recettes_passerelle_lampion.md` — 2ᵉ garde-corps + recette lampion, cuisson | à faire |
+| ② | `02_recettes_passerelle_lampion.md` — 2ᵉ garde-corps + recette lampion, cuisson | **FAIT** 2026-12-16 (non commité) |
 | ③ | `03_vue_chemin_passerelle.md` — piste forestière effacée, lampions posés, marches en dormance | à faire |
 | ④ | `04_vue_riviere_bord_a_bord.md` — rivière prolongée dans les coins + confluence | à faire |
 | ⑤ | `05_banc_cloture.md` — bancs, planche, perf, §F5, clôture | à faire |
@@ -56,11 +56,21 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
   `chemin_riviere` inchangé. Suite `tests/test_boite_chemin.py` 7/7 ; catalogue_objets 45/45,
   fleurs_lisiere 29/29, outils_objets 36/36, acquisition_outils 31/31. Golden INCHANGÉ `bce813af…`.
   Pont : aucune clé, aucun bump.
+- ② `lisiere_passerelle.js` : garde-corps doublé (z = ±46), tous deux AJOURÉS (poteau + main courante),
+  poses/segment/largeur/attache inchangés. Nouvelle `lisiere_lampion.js` : poteau 120 cm, potence (bras +
+  jambe de force), globe de papier pendu (bas ≈ 80 cm), poses `a` (ronde, bras 30) / `b` (oblongue, poteau
+  penché, bras 24), 4 lacets (la lanterne pend vers +x = le lacet), attache = pied du poteau. Couches
+  `charpente` (déjà teintée `EcorceBrune` par `OuvragesLisiere.Teinte`) + **`papier` (NEUVE : le ③ doit
+  l'ajouter à `OuvragesLisiere.Teinte`, sinon repli roche)**. Cuites ×0,5→×8, 4 vues : 5 prises en parallèle,
+  ~1 h 45 [VM, n=1, charge ~10]. Planche `controle_lisiere_ouvrages.js` (lampion ajouté, rampe témoin
+  papier `#d8a058`) relue : 2 garde-corps lisibles, tablier visible entre eux, lampion lisible (ni bougie ni
+  réverbère), sans contour, ombres cohérentes. Golden INCHANGÉ `bce813af…`, aucun C#.
 
 ## Coût perf estimé
 Zéro au tick ; maille du décor un peu plus grosse (prolongements de ruban), reconstruite au changement de
 palier seulement. À mesurer au ④ et au ⑤.
 
 ## REPRISE
-① FAIT (à commiter par l'orchestrateur). Prochaine étape : ② `02_recettes_passerelle_lampion.md`
-(② peut cuire en arrière-plan pendant ③ si l'orchestrateur le juge utile, ③ dépend de ②).
+① commité. ② FAIT (à commiter par l'orchestrateur : 2 recettes, planche, README, pièces cuites
+`assets/splats/lisiere/lisiere_passerelle*` + `lisiere_lampion*` y compris `.png.import`). Prochaine étape :
+③ `03_vue_chemin_passerelle.md` — penser à la couche `papier` du lampion dans `OuvragesLisiere.Teinte`.

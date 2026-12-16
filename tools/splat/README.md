@@ -35,7 +35,7 @@ pas dans la copie.
   entier/cassé, brin de fagot, planche couchée) : `lisiere_seuil` (endiguer, poses `court` 250 / `long`
   400 cm), `lisiere_fascine` (segment de plessis 160 cm à répéter, poses `a`/`b`), `lisiere_restes`
   (ouvrage rompu, poses `a`/`b`/`c`), `lisiere_passerelle` (cuite par SEGMENTS de 100 cm, poses `milieu_a`/`milieu_b`/`bout` que la vue
-  compose à toute portée : bout + n × milieu + bout retourné ; garde-corps côté −z), `lisiere_marches` (poses = nombre de marches `m4`/`m5`/`m6`). Préfixe `lisiere_`
+  compose à toute portée : bout + n × milieu + bout retourné ; deux garde-corps ajourés depuis D157 ②), `lisiere_marches` (poses = nombre de marches `m4`/`m5`/`m6`). Préfixe `lisiere_`
   → `assets/splats/lisiere/` (aucune famille neuve). Dimensions et attache au manifeste (`notes.dims_cm`).
 - **Repère** : l'ouvrage s'allonge le long de +x ; **4 lacets** (0/90/180/270°) = sa direction À L'ÉCRAN
   (la vue choisit par `LacetEcran`) ; ATTACHE = centre au sol de l'emprise. Soleil cuit, 4 vues, ×0,5 → ×8.
