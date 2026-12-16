@@ -82,6 +82,8 @@ def main() -> int:
                 "saisir_outil": server.cmd_saisir_outil,
                 "reposer_outil": server.cmd_reposer_outil,
                 "ranger_outil": server.cmd_ranger_outil,
+                # Inventaire des outils ① (0.6.36) : poser un outil porté au jardin.
+                "poser_outil": server.cmd_poser_outil,
                 # Outils incarnés ② (0.6.31) : affûter la lame d'un outil rangé.
                 "affuter": server.cmd_affuter,
                 # Outils incarnés ③ (0.6.32) : l'Atelier construit depuis l'appentis.

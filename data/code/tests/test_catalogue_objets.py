@@ -95,9 +95,9 @@ def test_livraison_et_prise():
     check("on ne la saisit pas sans prendre le colis", not OO.saisir(gs, J, "hache")[0])
     fait, _, pris = CA.prendre_colis(gs, J)
     check("colis pris", fait and pris == ["hache"])
-    check("la hache en main, le sécateur part à l'Atelier",
-          OO.en_main(gs, J) == "hache"
-          and OO.objets(gs, J)["secateur"]["lieu"] == "atelier")
+    check("inventaire ① : la hache sur soi, le sécateur reste en main",
+          OO.objets(gs, J)["hache"]["lieu"] == "porte"
+          and OO.en_main(gs, J) == "secateur")
     check("abattre ouvert (marqueur posé à la prise)", D.est_debloque(gs, J, "abattre"))
     check("drapeau baissé, boîte vide", not BAL.drapeau(gs, J) and not CA.etat(gs, J)["colis"])
     check("2ᵉ prise = rien", not CA.prendre_colis(gs, J)[0])
@@ -127,9 +127,16 @@ def test_rachat():
     CA.livrer_colis(gs)
     check("l'ancien reste en main jusqu'à la prise", OO.en_main(gs, J) == "arrosoir")
     CA.prendre_colis(gs, J)
-    check("le neuf remplace l'ancien, en main",
-          OO.en_main(gs, J) == "arrosoir"
+    check("le neuf remplace l'ancien, sur soi",
+          OO.objets(gs, J)["arrosoir"]["lieu"] == "porte"
           and OO.objets(gs, J)["arrosoir"]["pieces"]["metal"] == 1.0)
+    OO.saisir(gs, J, "secateur")
+    OO.saisir(gs, J, "beche")   # 2 portés → inventaire plein
+    CA.commander(gs, J, "hache")
+    CA.livrer_colis(gs)
+    CA.prendre_colis(gs, J)
+    check("inventaire plein : l'outil du colis part à l'abri",
+          OO.objets(gs, J)["hache"]["lieu"] == "atelier")
 
 
 def test_materiau():
@@ -190,9 +197,9 @@ def test_pont():
     check("S+1 : colis à la boîte, drapeau levé",
           boite["drapeau"] and boite["colis"] == [{"objet": "hache", "type": "outil"}], boite)
     r = srv.cmd_prendre_colis({})
-    check("prendre_colis : hache en main",
-          r["result"]["applied"] and r["result"]["en_main"] == "hache"
-          and r["result"]["pris"] == ["hache"])
+    check("prendre_colis : hache sur soi (inventaire ①)",
+          r["result"]["applied"] and r["result"]["pris"] == ["hache"]
+          and OO.objets(gs, J)["hache"]["lieu"] == "porte")
     srv.cmd_courrier({})
     check("Courrier ouvert + colis pris → drapeau baissé",
           not srv._snapshot()["player"]["boite"]["drapeau"])

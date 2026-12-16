@@ -1026,7 +1026,17 @@ from __future__ import annotations
 #       ouvrage rompu laisse des restes qui s'effacent à 3 ans (placeholder F5) ;
 #       reposer un ouvrage les efface. Artefact visuel seul. Ajout rétro-compatible,
 #       golden neutre.
-ENGINE_VERSION = "0.6.35"
+# 0.6.36 (INVENTAIRE DES OUTILS ①, D153) : un outil ramassé RESTE SUR SOI.
+#       `player.outils[*].lieu` peut valoir `porte` (sur soi, pas l'actif ; `main` =
+#       l'actif, au plus un). `player.capacite_outils` (entier : 2, +1 avec un panier)
+#       = nombre de cases d'inventaire. `saisir_outil` ne repose plus rien (l'ancien
+#       actif passe `porte`) et refuse « les mains pleines » sans Vigueur. Commande
+#       NEUVE `poser_outil {outil, x_cm, y_cm}` (point MONDE, 0 Vigueur, même réponse
+#       que `saisir_outil`). `ranger_outil` gagne `outil` optionnel (défaut l'actif).
+#       `reposer_outil` OBSOLÈTE (gardé). Un geste dont l'outil est porté l'arme
+#       (devient actif) ; refus `outil_absent` = outil ni en main ni porté. Le porté
+#       ne rouille plus. Golden neutre.
+ENGINE_VERSION = "0.6.36"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

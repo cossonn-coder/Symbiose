@@ -135,11 +135,10 @@ def _recevoir_outil(game_state: dict, player: str, outil: str) -> None:
         del objs[outil]              # rachat : le neuf remplace l'ancien
     OO.livrer(game_state, player, outil, "boite")
     obj = objs[outil]
-    if spec["en_main"]:
-        tenu = OO.en_main(game_state, player)
-        if tenu is not None:         # celui qu'on tenait part à l'Atelier
-            objs[tenu].update(lieu="atelier", retour="atelier", x_cm=None, y_cm=None)
-        obj.update(lieu="main", retour="atelier")
+    # INVENTAIRE ① (D153 §2) : l'outil pris va SUR SOI s'il reste de la place, sinon
+    # à l'abri — plus de rangement forcé de l'outil tenu.
+    if spec["en_main"] and len(OO.portes(game_state, player)) < OO.capacite(game_state, player):
+        obj.update(lieu="porte", retour="atelier")
     else:
         obj.update(lieu="atelier", retour="atelier")
 

@@ -33,7 +33,7 @@ from .champignon_route import carpophores_compacts   # format compact (D112 ② 
 from .vision_cmds import bloc_vision, bloc_voix   # vision du jardinier (sol qui respire ⑥)
 from .fenetre_meteo_pont import bloc_instruments   # fenêtre météo ③ (0.6.28)
 from sim.outils import OUTIL_DU_GESTE             # outils incarnés ① (0.6.30)
-from sim.outils_objets import bloc_outils          # outils incarnés ① (0.6.30)
+from sim.outils_objets import bloc_outils, capacite   # outils incarnés ① (0.6.30)
 from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
 # LOD des émetteurs d'ombre (D67, sprint perf-lod-ombre ③) : on relit le SEUIL de
@@ -609,6 +609,8 @@ class SerializeMixin:
                            # = {verbe: outil tenu exigé}, statique. Savoir (gestes_debloques)
                            # et outil en main restent deux informations distinctes.
                            "outils": bloc_outils(gs, player),
+                           # Inventaire ① (0.6.36) : cases d'inventaire à dessiner.
+                           "capacite_outils": capacite(gs, player),
                            "gestes_outil": OUTIL_DU_GESTE,
                            "appentis": bloc_appentis(gs, player),   # ③ (0.6.32), en mots
                            "boite": BAL.bloc_boite(gs, player),     # ④ (0.6.33)

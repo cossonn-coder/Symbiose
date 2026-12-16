@@ -67,6 +67,9 @@ SEUIL_MANCHE_USE = 0.5
 
 # Lieux à l'abri : rangé à l'Atelier, ou encore dans son colis à la boîte.
 ABRIS = ("atelier", "boite")
+# Sur soi (INVENTAIRE ①, D153 §2) : porté = usure à l'EFFORT seulement, jamais de
+# rouille ni de pourriture (même valeurs que `sim.outils_objets.SUR_SOI`).
+SUR_SOI = ("main", "porte")
 
 # Humidité normalisée : le champ `humidite` vit entre ~0,8 (été) et ~2,1 (hiver) sur
 # un monde full [n=1 seed, 1 an mesuré] et plafonne à 3,0 (cap d'arrosage). On divise
@@ -182,15 +185,14 @@ def _humidite_point(game_state: dict, x_cm, y_cm) -> float | None:
 
 
 def _humidite_ambiante(game_state: dict) -> float:
-    """Humidité moyenne du jardin : l'air autour de la maison, ou un outil tenu qui
-    n'a encore servi nulle part. Moyenne arithmétique, ordre des tuiles = déterministe."""
+    """Humidité moyenne du jardin : repli pour un outil dehors hors de toute tuile. Moyenne arithmétique, ordre des tuiles = déterministe."""
     vals = [e.humidite.average() for e in (game_state.get("eco") or {}).values()]
     return sum(vals) / len(vals) if vals else 0.0
 
 
 def humidite_exposition(game_state: dict, obj: dict) -> float:
-    """Humidité [0, 1] que subit un outil dehors : celle du plot où il est posé ; en
-    main, celle du plot de son dernier usage ; à défaut (ou hors tuile), l'ambiante."""
+    """Humidité [0, 1] que subit un outil dehors : celle du plot où il est posé ; à
+    défaut (hors tuile), l'ambiante. (Un outil porté ne rouille pas : inventaire ①.)"""
     h = None
     if obj.get("x_cm") is not None:
         h = _humidite_point(game_state, obj["x_cm"], obj["y_cm"])
@@ -200,14 +202,14 @@ def humidite_exposition(game_state: dict, obj: dict) -> float:
 
 
 def tick_usure_outils(game_state: dict) -> None:
-    """Pas HEBDOMADAIRE (couche joueur de la boucle) : tout outil hors abri pourrit
-    (manche) et rouille (métal) à l'humidité de son plot ; la lame rouillée
-    s'émousse. No-op strict sans état des outils (golden intact)."""
+    """Pas HEBDOMADAIRE (couche joueur de la boucle) : tout outil laissé dehors
+    (ni à l'abri, ni porté) pourrit (manche) et rouille (métal) à l'humidité de son
+    plot ; la lame rouillée s'émousse. No-op strict sans état des outils (golden intact)."""
     for player in sorted(game_state.get(CLE) or {}):
         objs = game_state[CLE][player]
         for outil in sorted(objs):
             obj = objs[outil]
-            if obj["lieu"] in ABRIS or not obj["pieces"]:
+            if obj["lieu"] in ABRIS or obj["lieu"] in SUR_SOI or not obj["pieces"]:
                 continue
             h = humidite_exposition(game_state, obj)
             p = obj["pieces"]

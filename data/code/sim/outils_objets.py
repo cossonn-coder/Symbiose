@@ -7,8 +7,15 @@ Avant ce sprint, posséder un outil n'était qu'un MARQUEUR (`posseder_secateur`
 l'outil n'existait nulle part. Ici chaque outil possédé a un LIEU :
   - `jardin`  : posé au sol, position continue (x_cm, y_cm) dans le repère MONDE ;
   - `atelier` : rangé, à l'abri (l'usure du ② en tiendra compte) ;
-  - `main`    : tenu — un seul à la fois ;
+  - `main`    : tenu — l'outil ACTIF, un seul à la fois ;
+  - `porte`   : sur soi, pas en main (INVENTAIRE DES OUTILS ①, D153 §2) ;
   - `boite`   : colis livré pas encore pris (le ④ s'en servira).
+
+INVENTAIRE (D153 §2, retour F5 de D149) : un outil ramassé RESTE SUR SOI. `main` +
+`porte` = les outils portés, bornés par `capacite` (2, +1 avec un panier). Saisir un
+autre outil ne repose plus rien : l'ancien actif passe `porte`. Armer un geste dont
+l'outil est porté en fait l'actif, sans coût (`armer`). Poser au jardin est un geste
+VOLONTAIRE (`poser`) ; `reposer` ne survit que pour compatibilité (obsolète).
 
 État JSON lisible, par avatar : `game_state["outils_objets"][player][outil] =
 {lieu, x_cm, y_cm, retour, pieces}`. `retour` = où l'outil retourne quand on le
@@ -34,6 +41,7 @@ from __future__ import annotations
 from constants import PLOT_CM
 from fields.noise import _hash_noise
 from sim import vigueur
+from sim.appentis import lire as lire_appentis   # compteur de paniers (capacité)
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTIL_DU_GESTE
 from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
@@ -50,6 +58,11 @@ MARGE_MONDE_CM = 50.0      # jamais au ras du bord du monde
 
 # Ranger à l'Atelier = un aller-retour à la maison : coût FAIBLE (§2.3).
 COUT_RANGER = 2.0          # placeholder, calibrage F5
+
+# Capacité de l'inventaire (D153 §2, I2) : placeholders de calibrage F5.
+CAPACITE_BASE = 2
+BONUS_PANIER = 1           # un panier tressé à l'appentis (sprint ⑧ vannerie)
+SUR_SOI = ("main", "porte")
 
 # Canal de hash propre au placement des outils (≠ des autres usages du bruit).
 _CANAL = 7919
@@ -70,6 +83,32 @@ def en_main(game_state: dict, player: str) -> str | None:
     return None
 
 
+def portes(game_state: dict, player: str) -> list[str]:
+    """Les outils sur soi (actif compris), dans l'ordre du registre. Lecture pure."""
+    objs = objets(game_state, player) or {}
+    return [o for o in OUTILS if o in objs and objs[o]["lieu"] in SUR_SOI]
+
+
+def capacite(game_state: dict, player: str) -> int:
+    """Combien d'outils l'avatar peut porter. POINT D'EXTENSION : chaque contenant
+    ajoute son bonus ici (panier aujourd'hui ; la brouette, +3, au sprint ④)."""
+    n = CAPACITE_BASE
+    if (lire_appentis(game_state, player) or {}).get("paniers", 0) >= 1:
+        n += BONUS_PANIER
+    return n
+
+
+def _activer(objs: dict, outil: str) -> None:
+    """`outil` (déjà sur soi ou qu'on prend) devient l'ACTIF ; l'ancien actif passe
+    `porte`. `activation` = rang croissant (le moins récent = le plus petit), lu par
+    l'automate quand il doit faire de la place. Déterministe, sans horloge."""
+    for o, obj in objs.items():
+        if obj["lieu"] == "main" and o != outil:
+            obj["lieu"] = "porte"
+    objs[outil]["activation"] = 1 + max(o.get("activation", 0) for o in objs.values())
+    objs[outil]["lieu"] = "main"
+
+
 def _dispense(game_state: dict, player: str) -> bool:
     """Drapeau explicite « outils d'office » (ops debug) : la règle en main est levée."""
     return bool(((game_state.get("options") or {}).get(player) or {})
@@ -83,7 +122,8 @@ def dispenser(game_state: dict, player: str) -> None:
 
 
 def refus_outil(game_state: dict, player: str, verbe: str) -> str | None:
-    """L'outil qui MANQUE en main pour faire `verbe`, ou None si rien ne manque.
+    """L'outil qui MANQUE sur soi pour faire `verbe`, ou None si rien ne manque
+    (en main OU porté : `armer` le passera actif).
     None aussi pour un geste à mains nues, dans un monde sans outils incarnés, ou
     sous dispense. Lecture pure — à appeler AVANT toute dépense de Vigueur."""
     outil = OUTIL_DU_GESTE.get(verbe)
@@ -93,9 +133,20 @@ def refus_outil(game_state: dict, player: str, verbe: str) -> str | None:
     if objs is None or _dispense(game_state, player):
         return None
     obj = objs.get(outil)
-    if obj is not None and obj["lieu"] == "main":
+    if obj is not None and obj["lieu"] in SUR_SOI:
         return None
     return outil
+
+
+def armer(game_state: dict, player: str, verbe: str) -> None:
+    """Le geste `verbe` ARME son outil s'il est porté : il passe actif (0 Vigueur).
+    No-op si l'outil est déjà actif, absent ou hors de soi. À appeler après un
+    `refus_outil` sans refus (l'usure et `noter_usage` lisent l'actif)."""
+    outil = OUTIL_DU_GESTE.get(verbe)
+    objs = objets(game_state, player)
+    if outil is not None and objs is not None and outil in objs \
+            and objs[outil]["lieu"] == "porte":
+        _activer(objs, outil)
 
 
 # --- Création -----------------------------------------------------------------
@@ -169,8 +220,9 @@ def livrer(game_state: dict, player: str, outil: str, lieu: str) -> bool:
 # --- Gestes sur l'objet ---------------------------------------------------------
 def saisir(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
     """Met `outil` en main (0 Vigueur). D'où qu'il vienne (jardin : la vue a cliqué
-    l'objet ; atelier : la palette), l'outil tenu jusque-là est d'abord REPOSÉ. Le
-    premier ramassage d'un outil trouvé pose son marqueur `posseder_*` et rouvre la
+    l'objet ; atelier : la palette ; porté : on change d'actif), l'outil tenu
+    jusque-là reste SUR SOI (`porte`) — plus de reposé automatique. Refusé, sans
+    Vigueur, si l'inventaire est plein (« les mains pleines »). Le premier ramassage d'un outil trouvé pose son marqueur `posseder_*` et rouvre la
     chaîne de savoir (le sécateur ouvre `couper`). Renvoie (fait, message)."""
     objs = objets(game_state, player)
     if objs is None:
@@ -182,16 +234,20 @@ def saisir(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
         return True, f"{outil} déjà en main"
     if obj["lieu"] == "boite":
         return False, f"{outil} : le colis attend à la boîte aux lettres"
-    reposer(game_state, player)
-    obj["retour"] = obj["lieu"]
-    obj["lieu"] = "main"
+    if obj["lieu"] != "porte":
+        if len(portes(game_state, player)) >= capacite(game_state, player):
+            return False, "les mains pleines"
+        obj["retour"] = obj["lieu"]
+    _activer(objs, outil)
     marquer_action(game_state, player, OUTILS[outil]["marqueur"])
     evaluer_deblocages(game_state, player)
     return True, f"{outil} en main"
 
 
 def reposer(game_state: dict, player: str) -> tuple[bool, str]:
-    """Repose l'outil tenu là où on s'en est servi en dernier (`retour`) : au jardin
+    """OBSOLÈTE (inventaire ①, D153) : la vue ne l'appelle plus au changement de
+    geste — poser est désormais volontaire (`poser`). Gardé pour compatibilité.
+    Repose l'outil tenu là où on s'en est servi en dernier (`retour`) : au jardin
     au point du dernier clic, ou à l'Atelier s'il n'en est jamais sorti."""
     outil = en_main(game_state, player)
     if outil is None:
@@ -201,15 +257,31 @@ def reposer(game_state: dict, player: str) -> tuple[bool, str]:
     return True, f"{outil} reposé ({obj['lieu']})"
 
 
-def ranger(game_state: dict, player: str) -> tuple[bool, str]:
-    """Range l'outil tenu à l'Atelier, à l'abri. Coût Vigueur FAIBLE, payé en
-    entier ou refusé (un outil n'est pas « à moitié rangé »)."""
-    outil = en_main(game_state, player)
+def poser(game_state: dict, player: str, outil: str, x_cm, y_cm) -> tuple[bool, str]:
+    """Geste VOLONTAIRE (0 Vigueur) : l'outil porté retombe au jardin au point
+    MONDE donné (borné au monde). Il y rouillera comme tout outil laissé dehors."""
+    obj = (objets(game_state, player) or {}).get(outil)
+    if obj is None or obj["lieu"] not in SUR_SOI:
+        return False, f"{outil} : pas sur toi"
+    lx, ly = _etendue_monde(game_state)
+    x = min(max(float(x_cm), 0.0), lx)
+    y = min(max(float(y_cm), 0.0), ly)
+    obj.update(lieu="jardin", retour="jardin", x_cm=round(x, 1), y_cm=round(y, 1))
+    return True, f"{outil} posé"
+
+
+def ranger(game_state: dict, player: str, outil: str | None = None) -> tuple[bool, str]:
+    """Range l'outil porté désigné (défaut : l'actif) à l'Atelier, à l'abri. Coût
+    Vigueur FAIBLE, payé en entier ou refusé (un outil n'est pas « à moitié rangé »)."""
     if outil is None:
-        return False, "rien en main à ranger"
+        outil = en_main(game_state, player)
+        if outil is None:
+            return False, "rien en main à ranger"
+    obj = (objets(game_state, player) or {}).get(outil)
+    if obj is None or obj["lieu"] not in SUR_SOI:
+        return False, f"{outil} : pas sur toi"
     if vigueur.spend(game_state, player, COUT_RANGER) < 1.0:
         return False, "trop las pour aller ranger"
-    obj = objets(game_state, player)[outil]
     obj.update(lieu="atelier", retour="atelier", x_cm=None, y_cm=None)
     return True, f"{outil} rangé à l'atelier"
 
@@ -227,13 +299,21 @@ def noter_usage(game_state: dict, player: str, verbe: str, x_cm, y_cm) -> None:
 
 def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     """Pour l'AUTOMATE : s'il possède l'outil du geste et ne le tient pas, il va le
-    chercher (où qu'il soit, hors colis). Il ne reçoit rien qu'il ne possède pas."""
+    chercher (où qu'il soit, hors colis). Il ne reçoit rien qu'il ne possède pas.
+    Inventaire plein → il range d'abord à l'abri (sans Vigueur) le porté activé le
+    moins récemment : l'automate ne se bloque jamais."""
     outil = OUTIL_DU_GESTE.get(verbe)
     objs = objets(game_state, player)
     if outil is None or objs is None or outil not in objs:
         return
-    if objs[outil]["lieu"] not in ("main", "boite"):
-        saisir(game_state, player, outil)
+    lieu = objs[outil]["lieu"]
+    if lieu in ("main", "boite"):
+        return
+    if lieu != "porte" and len(portes(game_state, player)) >= capacite(game_state, player):
+        vieux = min(portes(game_state, player),
+                    key=lambda o: objs[o].get("activation", 0))
+        objs[vieux].update(lieu="atelier", retour="atelier", x_cm=None, y_cm=None)
+    saisir(game_state, player, outil)
 
 
 # --- Exposition au pont ---------------------------------------------------------

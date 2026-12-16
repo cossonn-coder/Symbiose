@@ -19,6 +19,11 @@ Et deux aides pour la commande `action` (`actions.py`) :
 
 OUTILS INCARNÉS ② (0.6.31) : commande `affuter {outil}` (outil rangé à l'Atelier).
 
+INVENTAIRE DES OUTILS ① (D153, 0.6.36) : `poser_outil {outil, x_cm, y_cm}` (point
+MONDE, 0 Vigueur) pose un outil porté au jardin ; `ranger_outil` prend un `outil`
+optionnel (défaut l'actif) ; `reposer_outil` est OBSOLÈTE (gardé, la vue ne l'envoie
+plus au changement de geste). Le geste ARME son outil s'il est porté (`OO.armer`).
+
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
 Opt-in joueur, hors tick → golden neutre.
@@ -57,10 +62,11 @@ def refus_sans_outil(gs: dict, player: str, verb: str, bilan):
     métier stables que la vue exploite (message diégétique, objet à aller chercher)."""
     outil = OO.refus_outil(gs, player, verb)
     if outil is not None:
-        b = bilan(False, 0.0, 0.0, f"pas l'outil en main ({outil})")
+        b = bilan(False, 0.0, 0.0, f"pas l'outil sur toi ({outil})")
         b["refus"] = "outil_absent"
         b["outil_requis"] = outil
         return b
+    OO.armer(gs, player, verb)   # inventaire ① : l'outil porté devient l'actif, 0 Vigueur
     # ② : en main, mais manche cassé → inutilisable, refus SANS Vigueur aussi.
     outil = OU.casse(gs, player, verb)
     if outil is None:
@@ -81,7 +87,8 @@ def apres_geste(gs: dict, player: str, verb: str, target: dict) -> None:
 
 
 class OutilsCmdMixin:
-    """Commandes `saisir_outil` / `reposer_outil` / `ranger_outil` / `affuter`."""
+    """Commandes `saisir_outil` / `reposer_outil` / `ranger_outil` / `poser_outil` /
+    `affuter`."""
 
     def _reponse_outil(self, msg: dict, fait: bool, message: str) -> dict:
         gs = self.engine.game_state
@@ -113,8 +120,23 @@ class OutilsCmdMixin:
     def cmd_ranger_outil(self, msg: dict) -> dict:
         if self.engine is None:
             return {"ok": False, "error": "ranger_outil avant init"}
+        outil = msg.get("outil")
+        if outil is not None and not isinstance(outil, str):
+            return {"ok": False, "error": f"outil invalide : {outil!r}"}
         gs = self.engine.game_state
-        fait, message = OO.ranger(gs, gs["current_player"])
+        fait, message = OO.ranger(gs, gs["current_player"], outil)
+        return self._reponse_outil(msg, fait, message)
+
+    def cmd_poser_outil(self, msg: dict) -> dict:
+        if self.engine is None:
+            return {"ok": False, "error": "poser_outil avant init"}
+        outil, x, y = msg.get("outil"), msg.get("x_cm"), msg.get("y_cm")
+        if not isinstance(outil, str):
+            return {"ok": False, "error": f"outil non fourni : {outil!r}"}
+        if not (isinstance(x, (int, float)) and isinstance(y, (int, float))):
+            return {"ok": False, "error": "poser_outil : x_cm/y_cm MONDE requis"}
+        gs = self.engine.game_state
+        fait, message = OO.poser(gs, gs["current_player"], outil, x, y)
         return self._reponse_outil(msg, fait, message)
 
     def cmd_affuter(self, msg: dict) -> dict:
