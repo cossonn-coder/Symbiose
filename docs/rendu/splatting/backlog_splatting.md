@@ -113,6 +113,11 @@ Nico 2026-11-20) — un sprint par famille, F5 entre chaque :
   matériaux + eau au shader avec courant/glace, ouvrages visibles (seuil, rigole, mare de lisière, restes —
   pont 0.6.35), chemin en terre battue + passerelle/marches + flaques/neige, plus de vert uni au bord du
   jardin ; golden intact partout. Absorbe D118 (C) et le reliquat D149 « chemin côté rivière/falaise ».
+- **D157 retouches rivière & chemin** → `sprints/rendu/splatting/sprint_retouches_riviere_chemin/`
+  (`conception_retouches_riviere_chemin.md`). **CLOS CÔTÉ CODE le 2026-12-16, F5 attendu** (bancs `chemin_riviere`,
+  `chemin_falaise` témoin, `rivieres_confluence` ; checklist §F5 de `00_etat.md`) : chemin jamais côté falaise,
+  passerelle à 2 garde-corps + lampions, piste à 2 traces effacées, marches en dormance, rivière bord à bord +
+  confluence ; golden intact partout.
 - **Soleil mobile + ombres recalculées à l'écran** (Nico, 2026-12-04) : la stylisation cuit un soleil fixe
   sud et des ombres au sol fixes ; faire suivre au rendu le soleil réel du moteur (modelé + ombres portées)
   demande une carte graphique → avec le nouveau PC (cf. horizon vraie 3D ci-dessous).

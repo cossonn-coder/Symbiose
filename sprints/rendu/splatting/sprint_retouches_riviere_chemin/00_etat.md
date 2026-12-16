@@ -46,7 +46,7 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
 | ② | `02_recettes_passerelle_lampion.md` — 2ᵉ garde-corps + recette lampion, cuisson | **FAIT** 2026-12-16 (non commité) |
 | ③ | `03_vue_chemin_passerelle.md` — piste forestière effacée, lampions posés, marches en dormance | **FAIT** 2026-12-16 (non commité) |
 | ④ | `04_vue_riviere_bord_a_bord.md` — rivière prolongée dans les coins + confluence | **FAIT** 2026-12-16 (non commité) |
-| ⑤ | `05_banc_cloture.md` — bancs, planche, perf, §F5, clôture | à faire |
+| ⑤ | `05_banc_cloture.md` — bancs, planche, perf, §F5, clôture | **FAIT** 2026-12-16 (non commité) |
 
 ## Mesures
 - ① `sim/boite_aux_lettres._cote_chemin` : tirage historique gardé, glissement horaire dans l'ordre
@@ -102,12 +102,70 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
   +7,5 % sommets ; zéro au tick. Build vert 0 avertissement, golden INCHANGÉ `bce813af…`.
   LDC : Confluence 121 / Riviere 80 / Eau 105 / DecorLayer.cs 241.
 
+- ⑤ Python banc seul (aucun C#) : NOUVEAU banc `rivieres_confluence` (`data/code/bancs/rivieres_confluence.py`,
+  enregistré dans `bancs/__init__.py` : fabrique + post-init) = monde du banc `peripherie`, ceinture rivière N +
+  rivière E (confluence au coin NE), forêt d'aulnes S, friche O ; pas de boîte aux lettres (coin nu). Planche VM
+  relue [n=1 capture par cas] : `chemin_riviere` graine 42 ×1 beau temps (2 garde-corps, lampions aux 2 bouts en
+  diagonale, piste à traces devinées au-delà de la rivière), ×4 / ×8 pluie (herbe rase, traces fines + flaques
+  dedans), ×4 neige (neige en creux dans les traces), passerelle ×8 / ×16 (planches nettes, sans contour, globe
+  lisible) ; `chemin_falaise` ×0,5 (falaise à l'ouest, chemin au nord sur la rivière, passerelle 2 garde-corps,
+  aucune marche) ; `rivieres_confluence` ×0,5 (N et E jusqu'aux bords du cadre), coin ×2 et ×4 (bec de terre
+  pointu entre les deux rivières, jonction sans couture — le ×4 au coin passe ici, centre 2150,−150) ; `full`
+  graine 1 ×0,5 (1 rivière bord à bord), 27 ×0,5 (2 opposées complètes + passerelle), 7 coin ×4. **Défaut vu, NON
+  corrigé (non trivial, pré-existant)** : le carré de coin intérieur entre deux rivières reste l'aplat de fond uni à
+  bords droits (graine 7 coin SO ×4 : triangle vert uni entre deux franges texturées) — devenu visible parce que
+  la rivière traverse désormais les coins. Perf ×4 banc `chemin_riviere` [VM llvmpipe, n=8 relevés de 1 s] :
+  centre −150,1000 (passerelle) 11,5 FPS / 58 draw calls [charge 1,3] ; centre par défaut (maison) 7,4 FPS / 60
+  draw calls [charge 3,5] ; `rivieres_confluence` coin 2150,−150 9,0 FPS / 39 draw calls [charge 3,9]. D155 ⑥ :
+  10,0 FPS / 58 draw calls [VM, n=8, centre non consigné] → draw calls inchangés (58-60), FPS dans le bruit de
+  charge. Golden INCHANGÉ `bce813af…`, `test_boite_chemin` 7/7. LDC : `rivieres_confluence.py` 19,
+  `bancs/__init__.py` 126.
+
+## F5
+Lancer : F5, puis dans l'écran de sélection de monde taper le nom du banc dans le filtre. Graines `full` : champ
+`Seed` de `WorldView.tscn` (0, 7, 13 = 2 rivières voisines ; 27 = 2 opposées ; 1 = une seule rivière).
+
+A. Banc `chemin_riviere` (chemin ouest sur la rivière, graine 42)
+1. Passerelle : DEUX garde-corps ajourés, symétriques, tablier lisible entre eux (×4, ×8, ×16), sans contour.
+2. Lampions : un à chaque bout, en diagonale (bout jardin décalé d'un côté, bout lointain de l'autre), éteints,
+   globe de papier lisible (ni bougie ni réverbère) ; position (85 cm de l'axe, 30 cm en retrait) à juger.
+3. Piste : « petit chemin carrossable » très effacé — herbe rase partout, deux traces de roues à peine lisibles et
+   intermittentes ; largeur 1,8 m (`PisteLargeCm`), évasement 30 cm au bord du jardin. Trop / pas assez marquée ?
+4. Pluie : flaques seulement dans les traces de terre nue ; séchage par paliers.
+5. Neige : la neige remplit d'abord les traces (lignes blanches) puis couvre tout.
+6. Maj+F11 (aplats) : rendu ancien inchangé (largeur 2,2 m, pas de passerelle) — attendu.
+
+B. Banc `chemin_falaise` (TÉMOIN)
+7. La falaise est bien à l'ouest, le chemin part au NORD sur la rivière (passerelle) ; AUCUNE marche nulle part.
+
+C. Banc `rivieres_confluence` (rivière nord + rivière est)
+8. ×0,5 : les deux rivières vont jusqu'au bord du cadre, jamais dans le jardin.
+9. Coin nord-est ×2 / ×4 : l'une des deux (la mieux classée au hash) file jusqu'au bord, l'autre s'y jette
+   (embouchure ouverte, pas de berge en travers) ; bec de terre pointu entre les deux.
+10. Courant : l'affluent coule VERS la confluence (sens des rides), la principale garde son sens.
+
+D. Monde `full`
+11. Graine 0 (coin, ×2) : jonction propre. Graine 7 (coin sud-ouest) : flèche de gravier droite ~2 m au coin
+    intérieur. Graine 13 : petit îlot de gravier + léger trait de haut-fond. Gênant ou naturel ?
+12. Graine 7 coin ×4 : le carré de coin INTÉRIEUR (entre les deux rivières) reste l'aplat de fond uni à bords
+    droits — défaut pré-existant devenu visible ; à verser en dette ou à rattacher à D158 (relief) ?
+13. Graine 27 : deux rivières opposées complètes, parallèles, chacune d'un bord à l'autre.
+14. Graine 1 (dézoom ×0,5) : la rivière nord va jusqu'aux deux bords du cadre.
+15. Ouvrage (endiguer / dériver) posé sur un AFFLUENT : sens amont du seuil et pente de la rigole NON forcés dans
+    le sens du courant forcé → peuvent le contredire. À trancher : forcer aussi `SensAval` des ouvrages ?
+
+Reliquats connus (pas des régressions) : lettres N/E/S/O de la rose des vents géantes au-dessus du chemin
+(D146 (x)) ; berges en escalier (relief plat, D158) ; aplats de coin.
+Placeholders réglables : `PisteLargeCm` 180, évasement 30 cm sur 150 cm, traces 59 ± 7 cm de l'axe, `trace_vive`
+(plaques ~0,8 m, seuil 0,5), effilochure 0,82, lampions ±85 cm / retrait 30 cm, `PasBoucheCm` 10.
+
 ## Coût perf estimé
 Zéro au tick ; maille du décor un peu plus grosse (prolongements de ruban), reconstruite au changement de
 palier seulement. À mesurer au ④ et au ⑤.
 
 ## REPRISE
-①②③ commités. ④ FAIT (à commiter : `visuals/DecorLayer.Confluence.cs` (nouveau), `visuals/DecorLayer.Riviere.cs`,
-`visuals/DecorLayer.Eau.cs`, `visuals/DecorLayer.cs`, ce `00_etat.md`). Prochaine étape : ⑤ `05_banc_cloture.md`.
-Points F5 du ④ : confluence lisible (graines 0, 7, 13 — résidus de gravier au coin intérieur en 7/13), courant de
-l'affluent vers la principale, rivière jusqu'au bord du cadre au dézoom, ouvrages d'un affluent (sens non forcé).
+**Sprint CLOS CÔTÉ CODE le 2026-12-16 (①→⑤), F5 attendu** (checklist §F5, 15 points). Golden `bce813af…` intact à
+tous les tronçons, pont inchangé (0.6.35). ①②③④ commités ; ⑤ à commiter : `data/code/bancs/rivieres_confluence.py`
+(nouveau), `data/code/bancs/__init__.py`, ce `00_etat.md`, `DETTE.md`, `BACKLOG.md`,
+`docs/rendu/splatting/backlog_splatting.md`, `journal.md`, `journal/230_2026-12-16_sprint-retouches-riviere-chemin-CLOS.md`.
+À faire : F5 de Nico, puis retours en dette ; ensuite D158 (topologie) → D159/D160.

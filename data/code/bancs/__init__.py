@@ -31,6 +31,7 @@ from . import courrier as _courrier
 from . import peripherie as _peripherie
 from . import ouvrages_lisiere as _ouvrages_lisiere
 from . import franchissements_lisiere as _franchissements
+from . import rivieres_confluence as _confluence
 from . import nucleation as _nucleation
 from . import acces_gestes as _acces_gestes
 from . import sol_canvas as _sol_canvas
@@ -83,6 +84,8 @@ BANCS = {
     # rivière & chemin en splats ⑥ : le chemin franchit une rivière / monte une falaise.
     "chemin_riviere": _franchissements.chemin_riviere,
     "chemin_falaise": _franchissements.chemin_falaise,
+    # retouches rivière & chemin ⑤ (D157) : deux rivières voisines → confluence au coin NE.
+    "rivieres_confluence": _confluence.rivieres_confluence,
     "nucleation": _nucleation.nucleation,  # zoochorie ⑦ : perchoir, mort debout, hêtraie
     # accès aux gestes ④ : toutes les portes à portée, RIEN d'ouvert d'avance.
     "acces_gestes": _acces_gestes.acces_gestes,
@@ -125,6 +128,8 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   # tournée vers le bord du chemin (passerelle / marches).
                   "chemin_riviere": _franchissements.post_init_riviere,
                   "chemin_falaise": _franchissements.post_init_falaise,
+                  # `rivieres_confluence` (D157 ⑤) : rivières nord + est, forêt, friche.
+                  "rivieres_confluence": _confluence.post_init,
                   # `pluie_continue` (D111 ①e) : pose `pluie_forcee` → pluie chaque
                   # semaine (banc de TEST ; jamais en jeu, D-pluie).
                   "pluie_continue": pluie_continue_post_init,
