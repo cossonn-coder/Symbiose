@@ -2,7 +2,7 @@
 
 Figée le 2026-12-16 (`/conception`, OK Nico). Retours F5 du sprint RIVIÈRE & CHEMIN EN SPLATS (D155,
 `sprints/rendu/splatting/sprint_riviere_chemin_splats/00_etat.md` §F5). Sprint :
-`sprints/rendu/splatting/sprint_retouches_riviere_chemin/`. Golden `bce813af…` **intact** partout.
+`sprints/_clos/sprint_retouches_riviere_chemin/`. Golden `bce813af…` **intact** partout.
 
 Le relief (géologie, érosion, vallée creusée, falaise calcaire) est **hors sujet** : c'est D158, qui
 reposera rivière, chemin et ouvrages sur un terrain en relief. Ce sprint corrige ce qui gêne au F5

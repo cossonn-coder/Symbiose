@@ -3,7 +3,7 @@ SYMBIOSE — tests/test_boite_chemin.py
 Sprint RETOUCHES RIVIÈRE & CHEMIN ① (D157) : le chemin de la boîte aux lettres ne part
 JAMAIS d'un bord de falaise.
 
-Couvre (kickoff `sprints/rendu/splatting/sprint_retouches_riviere_chemin/01_bord_chemin.md`) :
+Couvre (kickoff `sprints/_clos/sprint_retouches_riviere_chemin/01_bord_chemin.md`) :
   1. Sur 1000 graines avec `generer_ceinture(seed)` : le bord retenu n'est jamais une falaise.
   2. Graines sans falaise : bord identique à l'ancien tirage (aucune boîte ne bouge).
   3. Graines avec falaise sur le bord tiré : glissement au prochain bord non-falaise

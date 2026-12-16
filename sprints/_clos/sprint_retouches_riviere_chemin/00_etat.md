@@ -164,6 +164,8 @@ Zéro au tick ; maille du décor un peu plus grosse (prolongements de ruban), re
 palier seulement. À mesurer au ④ et au ⑤.
 
 ## REPRISE
+**F5 VALIDÉ le 2026-12-16, sprint ARCHIVÉ sous `sprints/_clos/`** (Nico : `chemin_riviere` OK, confluence « super » ; coins vert uni → D158 ; aucun gel perçu). D157 fermée (`DETTE_ARCHIVE.md`). Suite : `/conception D158`.
+
 **Sprint CLOS CÔTÉ CODE le 2026-12-16 (①→⑤), F5 attendu** (checklist §F5, 15 points). Golden `bce813af…` intact à
 tous les tronçons, pont inchangé (0.6.35). ①②③④ commités ; ⑤ à commiter : `data/code/bancs/rivieres_confluence.py`
 (nouveau), `data/code/bancs/__init__.py`, ce `00_etat.md`, `DETTE.md`, `BACKLOG.md`,

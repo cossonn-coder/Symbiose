@@ -1,6 +1,6 @@
 # 2026-12-16 — Sprint RETOUCHES RIVIÈRE & CHEMIN (D157) CLOS côté code (①→⑤)
 
-Sprint : `sprints/rendu/splatting/sprint_retouches_riviere_chemin/` · conception
+Sprint : `sprints/_clos/sprint_retouches_riviere_chemin/` · conception
 `docs/rendu/splatting/conception_retouches_riviere_chemin.md`. Exécuté par `/sprint-auto`. Retours F5 de D155.
 Golden **`bce813af…` intact** aux 5 tronçons, build C# vert, pont inchangé (0.6.35).
 
