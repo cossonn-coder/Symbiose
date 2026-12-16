@@ -127,6 +127,12 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
   rendu n'en avait pas).
 
 ## F5
+**Verdict F5 Nico, 2026-12-16** — VALIDÉS : couleur de l'eau et du lit, vitesse du courant, roseaux, galets,
+passerelle ; ancien rendu en aplats « nettement moins bien ». À REPRENDRE (versé en dette, pas de dev ici) :
+passerelle à 2 rambardes + lampions, chemin forestier peu marqué, marches abandonnées (chemin jamais côté falaise),
+rivière de bord à bord (hors jardin) → **D157** ; falaise « en briques » + terrain plat → **D158 topologie** ;
+crue → **D159** ; poissons → **D160** ; bêche qui gagne la lisière → **D161**. Sprint archivable.
+
 Lancer : F5, puis dans l'écran de sélection de monde taper le nom du banc dans le filtre. La graine 42 du F5 n'a pas
 de rivière : passer par les bancs. Autre graine en jeu (`full`) : champ `Seed` de `WorldView.tscn` dans l'inspecteur
 (15 passerelle est, 17 passerelle ouest, 2 marches ouest, 4 marches est, 7 rivière sud et ouest sans chemin).
