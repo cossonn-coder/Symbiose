@@ -57,13 +57,7 @@ namespace Symbiose
 
 		private void PotSplats(PiecesSol.Jeu j)
 		{
-			string classe = ClassesPot[0];
-			float ecart = float.MaxValue;
-			foreach (string c in ClassesPot)
-			{
-				float d = Mathf.Abs(Mathf.Log(StructuresSplats.Dim(RPot, "classes_l", c) / Mathf.Max(0.05f, _volume)));
-				if (d < ecart) { ecart = d; classe = c; }
-			}
+			string classe = ClassePot();
 			float h = StructuresSplats.Dim(RPot, "hauteurs", classe), levre = StructuresSplats.Dim(RPot, "rayon_levre");
 			Vector2 up = new(0f, -h * WorldView.PxPerCmZ);
 			if (_interieur && !FenetreMaison()) FenetreSplats(_passes.Lot(j.Tex), Footprint(up, PotHalfCm));
@@ -90,6 +84,20 @@ namespace Symbiose
 					lot.Ligne(a, a + bas, RacineTassee, 1.2f);
 				}
 			}
+		}
+
+		/// <summary>Classe de pot cuite la plus proche du volume (écart en log) ; lue aussi
+		/// par BoiteOmbre (ombres reçues, D156 ③) pour la hauteur du pot.</summary>
+		private string ClassePot()
+		{
+			string classe = ClassesPot[0];
+			float ecart = float.MaxValue;
+			foreach (string c in ClassesPot)
+			{
+				float d = Mathf.Abs(Mathf.Log(StructuresSplats.Dim(RPot, "classes_l", c) / Mathf.Max(0.05f, _volume)));
+				if (d < ecart) { ecart = d; classe = c; }
+			}
+			return classe;
 		}
 
 		// S8 (⑤) : la fenêtre de la maison derrière le godet — attache = centre de la baie, le bas de

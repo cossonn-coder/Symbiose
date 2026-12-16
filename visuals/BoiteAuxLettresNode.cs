@@ -45,6 +45,15 @@ namespace Symbiose
 			QueueRedraw();
 		}
 
+		/// <summary>OMBRES MURS ③ (D156) : la boîte reçoit les ombres comme une boîte
+		/// perchée — corps de 45 × 22 cm, de 100 à 124 cm (manifeste boite_lettres ; le
+		/// poteau, fin, est exclu comme les tuteurs). Hypothèse : le tunnel court le long
+		/// du chemin, perpendiculaire au bord (donc à AxeColis). Demi-côtés est-ouest ×
+		/// nord-sud, bas, haut (cm).</summary>
+		internal (float Hx, float Hy, float Bas, float Haut) BoiteOmbre() =>
+			AxeColis.X != 0f ? (11f, 22.5f, HautPoteauCm, HautPoteauCm + 24f)
+							 : (22.5f, 11f, HautPoteauCm, HautPoteauCm + 24f);
+
 		/// <summary>Lu par le banc.</summary>
 		public bool DrapeauLeve => _drapeau;
 

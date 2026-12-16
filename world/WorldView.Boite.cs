@@ -65,6 +65,8 @@ namespace Symbiose
 			};
 			_boite.PoserEtat(_boiteDrapeau, _boiteColis);
 			_objects.AddChild(_boite);
+			var (hx, hy, bas, haut) = _boite.BoiteOmbre();   // OMBRES MURS ③ (D156) : ombres reçues
+			OmbresRecues.Poser(_boite, _plantNodes.Values, p, hx, hy, bas, haut);
 		}
 
 		/// <summary>`player.boite` = {drapeau, colis} (None hors mondes de jeu).</summary>

@@ -113,6 +113,21 @@ namespace Symbiose
 			_rootBound = rootBound;
 		}
 
+		/// <summary>OMBRES MURS ③ (D156) : les faces qui reçoivent les ombres des plantes.
+		/// Pot : tronc-cône (Recepteur.Cylindre) aux cotes de la pièce cuite (lèvre, base,
+		/// hauteur de la classe ; le repli procédural, √volume, coïncide aux volumes des
+		/// classes). Bac N×M : une boîte sur l'ensemble des cellules (22 cm autour de
+		/// chaque centre de plot ; le jour entre cellules est assumé).</summary>
+		internal List<Recepteur> FacesOmbre(Vector2 centreCm)
+		{
+			if (_kind != "bac")
+				return Recepteur.Cylindre(centreCm, StructuresSplats.Dim(RPot, "rayon_base"),
+					StructuresSplats.Dim(RPot, "rayon_levre"), StructuresSplats.Dim(RPot, "hauteurs", ClassePot()));
+			float demiPlot = WorldView.PlotCm / 2f;
+			return Recepteur.Boite(centreCm, (_cols - 1) * demiPlot + BacCellHalfCm,
+				(_rows - 1) * demiPlot + BacCellHalfCm, 0f, BacWallCm);
+		}
+
 		// Teinte de surface du substrat (repli neutre si clé inconnue).
 		private Color Surface()
 		{

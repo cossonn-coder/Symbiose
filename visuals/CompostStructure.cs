@@ -79,6 +79,25 @@ namespace Symbiose
 			_colonisation = colonisation;
 		}
 
+		/// <summary>OMBRES MURS ③ (D156) : la boîte qui reçoit les ombres des plantes
+		/// (Recepteur.Boite) — demi-côté et hauteur (cm), lus sur le dessin. Bac : le
+		/// REBORD (le compost, plus bas, est approximé par le dessus de la caisse) ;
+		/// pile : dessus approximé au sommet de la pyramide de rondins (rangs × 9 cm,
+		/// le tas n'est pas une boîte) ; ruche : plateau + corps + hausses + toit
+		/// (≈ 8 cm hors caissons, manifeste struct_ruche).</summary>
+		internal (float Demi, float Haut) BoiteOmbre()
+		{
+			if (_kind == "ruche")
+			{
+				int hausses = 1 + Mathf.FloorToInt(HaussesEnPlus * Mathf.Clamp(_miel / MielMaxRef, 0f, 1f));
+				return (RucheHalfCm, RucheBoxCm * (1 + hausses) + 8f);
+			}
+			if (_kind != "pile") return (BacHalfCm, BacWallCm);
+			int n = 1 + Mathf.RoundToInt(9f * Mathf.Clamp(_masse / MasseRef, 0f, 1f));
+			int rangs = n <= 4 ? 1 : n <= 7 ? 2 : n <= 9 ? 3 : 4;   // pyramide 4-3-2-1
+			return (PileHalfCm, rangs * 9f);
+		}
+
 		// Les 4 coins de l'empreinte, projetés en OFFSET (vecteur) autour du
 		// centre du plot — tournent avec la vue. Ordre nw→ne→se→sw.
 		private static Vector2[] Footprint(float halfCm)

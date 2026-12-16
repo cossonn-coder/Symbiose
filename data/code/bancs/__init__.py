@@ -25,7 +25,7 @@ from .modele_spatial import modele_spatial
 from .planche_especes import planche_especes, accroches_adultes
 from .lianes import liane_relais
 from .verger_mur import verger_mur
-from .ombre_mur import ombre_mur
+from .ombre_mur import ombre_mur, post_init as _ombre_mur_post_init
 from .houppiers import houppiers, houppiers_25
 from . import palette_gestes as _palette_gestes
 from . import courrier as _courrier
@@ -118,6 +118,7 @@ BANCS = {
 # jusqu'à la maîtrise réelle. Banc sans hook → absent → cmd_init ne fait rien de plus
 # (comportement inchangé, golden NEUTRE : smoke/full ne sont pas des bancs).
 BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
+                  "ombre_mur": _ombre_mur_post_init,   # D156 ③ : conteneurs receveurs
                   "courrier": _courrier.post_init,
                   # `peripherie` (D73 ⑦) : POSE la ceinture contrastée dans
                   # `game_state["ceinture"]` (la fabrique ne rend que le monde) et

@@ -142,6 +142,8 @@ namespace Symbiose
 						Name = $"struct_{tileId}_{r}_{c}_{kind}",
 					};
 					_objects.AddChild(node);
+					var (demi, haut) = node.BoiteOmbre();   // OMBRES MURS ③ (D156) : ombres reçues
+					OmbresRecues.Poser(node, _plantNodes.Values, new Vector2(cx, cy), demi, demi, 0f, haut);
 					_structs.Add((tileId, r, c, kind, idx, node));
 					idx++;
 				}

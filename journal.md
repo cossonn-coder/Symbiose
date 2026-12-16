@@ -275,6 +275,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-16 — sprint **RETOUCHES RIVIÈRE & CHEMIN** (D157) CLOS côté code (①→⑤) : chemin jamais côté falaise (glissement horaire) ; passerelle à 2 garde-corps + lampions ; piste à 2 traces effacées ; marches en dormance ; rivière bord à bord + confluence ; banc `rivieres_confluence` ; golden `bce813af…` intact ; F5 15 points](journal/230_2026-12-16_sprint-retouches-riviere-chemin-CLOS.md)
 - [2026-12-16 — F5 **RETOUCHES RIVIÈRE & CHEMIN** validé, sprint archivé ; D157 fermée ; coins vert uni → D158 ; graine réglable dans Paramètres](journal/231_2026-12-16_f5-retouches-riviere-chemin-valide.md)
 - [2026-12-16 — D158 relief **en pause** (étude gardée) ; conception **OMBRES SUR LES MURS** (D156) figée, 3 tronçons](journal/232_2026-12-16_conception-ombres-murs-FIGEE.md)
+- [2026-12-16 — sprint **OMBRES SUR LES MURS** (D156) clos côté code : façade, pan sud, structures ; F5 attendu](journal/233_2026-12-16_sprint-ombres-murs-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

@@ -160,6 +160,8 @@ namespace Symbiose
 					Name = $"container_{id}",
 				};
 				_objects.AddChild(node);
+				// OMBRES MURS ③ (D156) : ombres des plantes reçues par le pot / le bac.
+				OmbresRecues.Poser(node, _plantNodes.Values, node.FacesOmbre(new Vector2(cx, cy)));
 
 				// Plante(s) du mini-sol → PlantRenderer ancré autour du centre du
 				// conteneur (offset local − demi-grille, projeté en OFFSET → tourne

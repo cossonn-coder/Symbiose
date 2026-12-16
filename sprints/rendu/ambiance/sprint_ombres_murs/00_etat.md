@@ -1,13 +1,13 @@
-# sprint_ombres_murs — état (D156, FIGÉ, prêt pour /sprint-auto)
+# sprint_ombres_murs — état (D156, CLOS CÔTÉ CODE, F5 attendu)
 
 **Phase** : conception FIGÉE le 2026-12-16 (OK Nico). Conception :
-`docs/rendu/ambiance/conception_ombres_murs.md`. ① FAIT (2026-12-16, non commité).
+`docs/rendu/ambiance/conception_ombres_murs.md`. ①②③ FAITS (2026-12-16) ; reste le F5 de Nico (§F5).
 
 | Tronçon | Kickoff | État | Golden |
 |---|---|---|---|
 | ① moteur | `01_moteur_mur_ombre.md` | **FAIT** 2026-12-16 | **INCHANGÉ** `bce813af…` (voir ci-dessous) |
-| ② vue maison + banc | `02_vue_maison.md` | **FAIT** 2026-12-16 (non commité) | **INCHANGÉ** `bce813af…` |
-| ③ vue structures + F5 | `03_vue_structures.md` | à faire | intact |
+| ② vue maison + banc | `02_vue_maison.md` | **FAIT** 2026-12-16 | **INCHANGÉ** `bce813af…` |
+| ③ vue structures + F5 | `03_vue_structures.md` | **FAIT** 2026-12-16 (non commité) | **INCHANGÉ** `bce813af…` |
 
 Golden de départ : `bce813af…`.
 
@@ -121,10 +121,69 @@ vue : une image par couple plante×récepteur, recalcul quand le lot est sale.
   la maison) ; décalage relief/biais de strate (quelques px) entre collet écran et pied de
   mur ; sud en pignon (faîte nord-sud) non traité.
 
+## Bilan ③ vue structures (2026-12-16)
+- Brique étendue (`visuals/OmbresRecues.cs`, 225 LDC) : `Recepteur.Boite(centreCm, hx, hy,
+  zBas, zHaut)` (dessus horizontal + face sud si le coin avant est 2 ou 3, même test que la
+  maison) ; `Recepteur.Cylindre(centreCm, rBase, rLevre, zHaut)` pour le POT ; champ `Yn`
+  (bord nord de l'emprise) → **une plante dont le collet est dans l'emprise ne s'ombre pas** ;
+  `OmbresRecues.Poser(hote, plantes, …)` accroche le nœud comme ENFANT de la structure (même
+  ZIndex/tri, ancre = Position de la structure).
+- **Écart au kickoff (1) — pot** : la « boîte englobante assumée » débordait nettement de
+  la silhouette ronde (vérifié en capture teinte rouge). Remplacée par un tronc-cône :
+  demi-disque HAUT de la lèvre (plan horizontal) + flanc = trapèze sous le diamètre écran de
+  la lèvre jusqu'à l'arc bas de la base (façade verticale au rayon moyen, approximation).
+  Deux polygones convexes qui ne se recouvrent pas.
+- **Écart (2) — rabot des plans** : pour un plan (pan, dessus), seule la part de l'image
+  AU-DESSUS du plan est envoyée (`quad` ≠ `rect` dans `Dessiner`). Sans ça, le pied d'une
+  plante au NORD d'une structure basse tombait sur son dessus (rayon t < 0). Sans effet
+  visible sur la maison (ces pixels tombaient déjà hors du pan).
+- **Écart (3) — plantes en pot** : elles n'ombrent RIEN (ni leur pot ni les autres), comme
+  au sol (`PlantShadow` ne prend que `_plantNodes`). La règle « pas son propre pot » est
+  donc tenue d'office.
+- Dimensions lues sur chaque structure : `CompostStructure.BoiteOmbre()` (bac = rebord
+  17/26 cm, le compost plus bas est approximé ; pile = dessus approximé au sommet de la
+  pyramide, rangs × 9 cm ; ruche = 15 cm, plateau + corps + hausses + toit) ;
+  `ContainerStructure.FacesOmbre()` (pot aux cotes de la pièce cuite, `ClassePot()` extraite
+  de `PotSplats` ; bac N×M = boîte sur toutes les cellules) ; `BoiteAuxLettresNode.BoiteOmbre()`
+  (corps 45 × 22 cm perché de 100 à 124 cm, poteau exclu ; hypothèse : tunnel le long du
+  chemin).
+- Banc `bancs/ombre_mur.py` : 4 pommiers 15 a en rangée 38 ; bac à compost (36,3), ruche
+  (36,9) dans `eco.structures` ; pot 75 L (x 1575), bac de culture 1×2 (x 1875) et pot TÉMOIN
+  (x 1025) posés par un `post_init` (enregistré dans `BANC_POST_INIT`). La boîte aux lettres
+  n'est pas dans le banc (géométrie seulement dans les mondes de jeu) → point F5.
+- Vérifié en capture VM avec une teinte ROUGE temporaire (retirée) : face sud + bande sur le
+  dessus de chaque structure, rien sur le témoin, face sud absente en r3 (dessus seul).
+- Perf [banc entier ×1, n=1 par variante, charge VM 4-7] : draw calls 91 → 105 (+14 pour
+  6 récepteurs, maison comprise ; un envoi par morceau découpé), temps d'image non
+  séparable du bruit (121 ms dans les deux cas).
+- Planche : `planche/` (README).
+
+## §F5 — checklist pour Nico (banc `ombre_mur`, palier ×8 de référence)
+Lancer le banc `ombre_mur` (sélecteur de banc), soleil fixe (pas de `--capture-heure`).
+1. **Pommier contre la façade** (x ≈ 7,75 m, 1,25 m du mur sud) : son ombre MONTE sur la
+   façade sud, sous l'égout, et se raccorde à l'ombre au sol au pied du mur (pas de saut).
+2. **Grand arbre** (noyer, 2,25 m du mur) : l'ombre monte jusque sur le pan sud du toit ;
+   rien sur le pan nord.
+3. **Tomate** (0,75 m du mur) : aucune ombre sur le mur.
+4. **Coin sud-est** (cerisier) : l'ombre est à cheval — une part sur la façade, le reste
+   déborde au sol à côté de la maison.
+5. **Bac à compost** (rangée sud, à l'ouest) : ombre du pommier sur la face sud et sur le
+   rebord ; elle a la même teinte que l'ombre au sol.
+6. **Ruche** (à côté) : face sud + bande sur le toit de la ruche.
+7. **Pot** (à l'est) : ombre sur le flanc et le disque de la lèvre, sans déborder de la
+   silhouette ronde.
+8. **Bac de culture** (à l'est) : face sud + dessus des deux cases.
+9. **Pot témoin** (au milieu) : AUCUNE ombre reçue.
+10. **Boîte aux lettres** (monde `full`, si une plante haute pousse au sud d'elle) : ombre
+    sur le corps perché, pas sur le vide sous la boîte. À défaut, noter « non vu ».
+11. **Rotation R** : dans les 2 vues où la façade sud est de dos, plus d'ombre sur la
+    maison ni sur les faces sud des structures ; les dessus en gardent une.
+12. **Touche H** (maison transparente) : l'ombre sur la façade s'efface avec la maison.
+13. **Touche O** (ombres coupées) : plus aucune ombre reçue, ni maison ni structures.
+14. **Fluidité** : pan et zoom sur le banc aussi fluides qu'avant (pas d'à-coup en passant
+    devant les structures).
+
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, la conception, puis le premier kickoff « à faire »
-(prochain : ③ `03_vue_structures.md` — réutiliser `Recepteur.Plan(…, pente 0)` pour les
-dessus et `FacadeSud` pour les faces sud des structures, nœud `OmbresRecues` enfant de chaque
-structure).
-Chaque tronçon met à jour le tableau ci-dessus (état, golden, nom/API de la brique
-récepteur au ②) avant son commit.
+Sprint CLOS côté code (①②③). Reste le **F5 de Nico** (checklist §F5 ci-dessus). Après F5 :
+retours → nouvelle dette, D156 fermée dans `DETTE.md` (vers `DETTE_ARCHIVE`), sprint archivé
+sous `sprints/_clos/`, entrée journal.
