@@ -10,6 +10,7 @@
 //        duplication de logique).
 //   2. INIT passées à `cmd_init` au lancement (mémorisées ici, lues par
 //      StartSimulation → SimBridge.Init) :
+//      - Graine du monde (écrit `Seed`, défaut 42) ;
 //      - Encyclopédie de démarrage (vierge / amorcée / fournie) ;
 //      - Carnet interprétatif anticipé (OUI / NON) ;
 //      - Vigueur infinie (réglage de TEST, défaut OUI pendant la phase de test).
@@ -133,6 +134,20 @@ namespace Symbiose
 			if (enJeu) return panneau;   // INIT : sans objet une fois le monde lancé
 
 			vbox.AddChild(new HSeparator());
+
+			// --- Init : graine du monde (demande Nico 2026-12-16) ---
+			// Écrit `Seed` (Export, défaut 42), lu par StartSimulation → cmd_init et
+			// par le décor (DecorLayer.Build). Même graine = même terrain (règle #3).
+			// 📖 SpinBox = champ numérique avec flèches ; sa Value est un double,
+			// d'où le cast en int (plage bornée à int.MaxValue, donc sans perte).
+			vbox.AddChild(new Label { Text = "Graine du monde" });
+			var graine = new SpinBox
+			{
+				MinValue = 0, MaxValue = int.MaxValue, Step = 1, Value = Seed,
+				SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+			};
+			graine.ValueChanged += v => Seed = (int)v;
+			vbox.AddChild(graine);
 
 			// --- Init : encyclopédie de démarrage ---
 			vbox.AddChild(new Label { Text = "Encyclopédie de démarrage" });
