@@ -1,7 +1,7 @@
 # Conception — ombres des plantes sur les murs et les structures (D156)
 
 > Figée le 2026-12-16 (`/conception D156`, accord Nico). Sprint :
-> `sprints/rendu/ambiance/sprint_ombres_murs/` (3 tronçons).
+> `sprints/_clos/sprint_ombres_murs/` (3 tronçons).
 
 ## 1. Constat
 

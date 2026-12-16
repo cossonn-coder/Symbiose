@@ -1,4 +1,4 @@
-# sprint_ombres_murs — état (D156, CLOS CÔTÉ CODE, F5 attendu)
+# sprint_ombres_murs — état (D156, CLOS, F5 VALIDÉ le 2026-12-16 — archivé)
 
 **Phase** : conception FIGÉE le 2026-12-16 (OK Nico). Conception :
 `docs/rendu/ambiance/conception_ombres_murs.md`. ①②③ FAITS (2026-12-16) ; reste le F5 de Nico (§F5).

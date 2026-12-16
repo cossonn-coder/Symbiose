@@ -1,6 +1,6 @@
 # 233 — 2026-12-16 — sprint OMBRES SUR LES MURS (D156) clos côté code
 
-Sprint `sprints/rendu/ambiance/sprint_ombres_murs/` (conception
+Sprint `sprints/_clos/sprint_ombres_murs/` (conception
 `docs/rendu/ambiance/conception_ombres_murs.md`), 3 tronçons, **golden `bce813af…` intact**
 à chaque tronçon.
 
@@ -19,4 +19,4 @@ Sprint `sprints/rendu/ambiance/sprint_ombres_murs/` (conception
   + un pot témoin). Mesure : +14 draw calls sur le banc entier, maison comprise
   [×1, n=1, VM chargée 4-7].
 - **Reste** : F5 de Nico (checklist §F5 du `00_etat.md`), planche
-  `sprints/rendu/ambiance/sprint_ombres_murs/planche/`.
+  `sprints/_clos/sprint_ombres_murs/planche/`.
