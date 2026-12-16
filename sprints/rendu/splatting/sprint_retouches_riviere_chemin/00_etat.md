@@ -44,7 +44,7 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
 |---|---|---|
 | ① | `01_bord_chemin.md` — Python : chemin jamais côté falaise (glissement horaire) + tests + banc témoin | **FAIT** 2026-12-16 (non commité) |
 | ② | `02_recettes_passerelle_lampion.md` — 2ᵉ garde-corps + recette lampion, cuisson | **FAIT** 2026-12-16 (non commité) |
-| ③ | `03_vue_chemin_passerelle.md` — piste forestière effacée, lampions posés, marches en dormance | à faire |
+| ③ | `03_vue_chemin_passerelle.md` — piste forestière effacée, lampions posés, marches en dormance | **FAIT** 2026-12-16 (non commité) |
 | ④ | `04_vue_riviere_bord_a_bord.md` — rivière prolongée dans les coins + confluence | à faire |
 | ⑤ | `05_banc_cloture.md` — bancs, planche, perf, §F5, clôture | à faire |
 
@@ -65,12 +65,28 @@ Ouvert le 2026-12-16 par `/conception` (retours F5 de D155, cf.
   ~1 h 45 [VM, n=1, charge ~10]. Planche `controle_lisiere_ouvrages.js` (lampion ajouté, rampe témoin
   papier `#d8a058`) relue : 2 garde-corps lisibles, tablier visible entre eux, lampion lisible (ni bougie ni
   réverbère), sans contour, ombres cohérentes. Golden INCHANGÉ `bce813af…`, aucun C#.
+- ③ Vue seule, 4 fichiers (`DecorLayer.Chemin.cs`, `DecorLayer.Franchissements.cs`, `OuvragesLisiere.cs`,
+  `chemin_lisiere.gdshaderinc`). **Écart au kickoff** : `CheminLargeCm` reste 220 (aplats Maj+F11, dégagement
+  des arbres, mare) ; le ruban splats lit une NOUVELLE `PisteLargeCm` = 180 → rendu en aplats réellement
+  inchangé. Évasement 30 cm sur 150 cm (200 avant). Shader : herbe rase partout, terre seulement dans les
+  traces (59 ± 7 cm de l'axe), intermittentes au bruit de valeur MONDE (`trace_vive`, plaques ~0,8 m, seuil
+  0,5), fondues au Bayer ; contraste faible = terre battue jusqu'au cœur, creux = relief abaissé d'un cran
+  (`pal_orniere` n'est plus lue, uniform gardé) ; flaques seulement sur la terre nue des traces ; effilochure
+  0,82 (0,88). Lampions : 1 par bout, en DIAGONALE (u+85 au bout jardin, u−85 au bout lointain, 30 cm en
+  retrait vers la terre), globe tourné vers l'axe, variante a/b au hash ; couche `papier` = `#d8a058` dans
+  `OuvragesLisiere.Teinte`. Marches : `MarchesActives = false` (static readonly) coupe `PosesMarches` et
+  `DrawCheminPlateau` ; code conservé, commenté DORMANT ; côté falaise le ruban s'arrête au pied (garde-fou).
+  Captures VM [n=1 graine, 42] : `chemin_riviere` ×1/×4/×8 (traces devinées, interrompues ; 2 garde-corps ;
+  lampions aux 2 bouts), `chemin_falaise` ×1 (chemin au nord sur la rivière, aucune marche), `full` ×4
+  (piste en friche, raccord au jardin masqué par les feuillages). Build vert 0 avertissement, golden
+  INCHANGÉ `bce813af…`. LDC : 102 / 99 / 72 / 67.
 
 ## Coût perf estimé
 Zéro au tick ; maille du décor un peu plus grosse (prolongements de ruban), reconstruite au changement de
 palier seulement. À mesurer au ④ et au ⑤.
 
 ## REPRISE
-① commité. ② FAIT (à commiter par l'orchestrateur : 2 recettes, planche, README, pièces cuites
-`assets/splats/lisiere/lisiere_passerelle*` + `lisiere_lampion*` y compris `.png.import`). Prochaine étape :
-③ `03_vue_chemin_passerelle.md` — penser à la couche `papier` du lampion dans `OuvragesLisiere.Teinte`.
+①② commités. ③ FAIT (à commiter : `visuals/DecorLayer.Chemin.cs`, `visuals/DecorLayer.Franchissements.cs`,
+`visuals/OuvragesLisiere.cs`, `visuals/chemin_lisiere.gdshaderinc`, ce `00_etat.md`). Prochaine étape :
+④ `04_vue_riviere_bord_a_bord.md`. Points F5 du ③ : lisibilité des traces (seuil/échelle `CH_TRACE_*`),
+lampions en diagonale (globe au-dessus de l'entrée), évasement 30 cm.

@@ -31,7 +31,8 @@ namespace Symbiose
 
 		internal const string RSeuil = "lisiere_seuil", RFascine = "lisiere_fascine", RRestes = "lisiere_restes";
 		internal const string RPasserelle = "lisiere_passerelle", RMarches = "lisiere_marches";   // ⑤
-		private static readonly string[] Recettes = { RSeuil, RFascine, RRestes, RPasserelle, RMarches };
+		internal const string RLampion = "lisiere_lampion";   // D157 ③ : bouts de passerelle
+		private static readonly string[] Recettes = { RSeuil, RFascine, RRestes, RPasserelle, RMarches, RLampion };
 
 		private readonly List<PoseOuvrage> _poses = new();
 		private readonly List<(float Y, PoseOuvrage P)> _tri = new();
@@ -85,6 +86,10 @@ namespace Symbiose
 			_passes.Dessiner(this);
 		}
 
+		// D157 ③ : papier huilé d'un lampion ÉTEINT (ton chaud, pas de lumière émise : la vue n'a
+		// pas de jour/nuit). Même témoin que la planche de contrôle du ② (placeholder F5).
+		private static readonly Color PapierLampion = new("d8a058");
+
 		// Palette de chaque couche : la roche de la falaise pour les pierres, le bois de la lisière
 		// pour pieux et fagots (placeholders F5).
 		private static Color Teinte(string couche) => couche switch
@@ -93,7 +98,8 @@ namespace Symbiose
 			"fagot" => Palette16.BoisMur,
 			"bois"  => Palette16.BoisMort,
 			"tablier"   => Palette16.BoisMur,       // ⑤ passerelle : planches
-			"charpente" => Palette16.EcorceBrune,   // ⑤ passerelle : longerons, poteaux, main courante
+			"charpente" => Palette16.EcorceBrune,   // ⑤ passerelle : longerons, poteaux, main courante (+ lampion D157)
+			"papier"    => PapierLampion,           // D157 ③ : globe du lampion, éteint
 			_       => Palette16.RocheMedian,   // « pierre »
 		};
 	}

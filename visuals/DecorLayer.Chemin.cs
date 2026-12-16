@@ -19,6 +19,11 @@
 // allées. Franchissements (passerelle, marches) : DecorLayer.Franchissements.cs. Les aplats
 // d'avant restent splats éteints (Maj+F11 / SYMBIOSE_SPLATS=0).
 //
+// D157 ③ : PISTE FORESTIÈRE TRÈS PEU UTILISÉE — le colis arrive encore par là, mais l'herbe rase
+// a tout repris sauf deux traces de roues faibles et intermittentes (chemin_lisiere.gdshaderinc).
+// Ruban plus étroit (`PisteLargeCm` 180) et évasement discret au jardin (30 cm/côté). Les aplats,
+// le dégagement des arbres et la mare gardent `CheminLargeCm` (220) : rendu en aplats inchangé.
+//
 // 📖 Pédagogie : la bande vit dans le repère local d'un bord (u le long du bord, depth vers
 // l'extérieur, EdgePoint) — elle tourne donc avec la vue D35 comme toute la lisière.
 // 📖 Pourquoi les arbres du secteur passent au lot « rives » : le ruban est peint par un nœud
@@ -31,13 +36,15 @@ namespace Symbiose
 {
 	public partial class DecorLayer
 	{
-		private const float CheminLargeCm = 220f;     // petit chemin carrosable (placeholder F5)
+		private const float CheminLargeCm = 220f;     // petit chemin carrosable (placeholder F5) — aplats, dégagements
+		private const float PisteLargeCm = 180f;      // D157 ③ : ruban en splats, piste effacée (placeholder F5)
 		private const float CheminMargeArbreCm = 90f; // houppier qui déborderait sur la bande
 		private static readonly Color CheminTerre = new("7a5e44"), CheminOrniere = new("5a3f2c"),
 			CheminHerbe = new("6f9350");
 		// ⑤ (placeholders F5) : évasement de chaque côté au bord du jardin et sa longueur,
 		// ondulation des bords, pas du ruban, départ SOUS les tuiles (frontière au plus creux).
-		private const float EvasementCm = 90f, EvasementLongCm = 200f, BordOndeCm = 14f, CheminPasCm = 30f;
+		// D157 ③ : évasement 90 → 30 cm (il ne se lit plus en entonnoir), sur 150 cm (200 avant).
+		private const float EvasementCm = 30f, EvasementLongCm = 150f, BordOndeCm = 14f, CheminPasCm = 30f;
 		private const float CheminDebutCm = -AmplitudeCm - 10f;
 		private const float CodeChemin = 0.5f;        // COLOR.a du ruban (contrat d'eau_riviere.gdshader)
 
@@ -61,7 +68,7 @@ namespace Symbiose
 
 		/// <summary>⑤ : une touffe du tapis en u tomberait-elle sur la bande de roulement ?</summary>
 		private bool SurRoulement(int cote, float u) =>
-			CheminSplats && cote == _cheminCote && Mathf.Abs(u - _cheminU) < CheminLargeCm / 2f - 10f;
+			CheminSplats && cote == _cheminCote && Mathf.Abs(u - _cheminU) < PisteLargeCm / 2f - 10f;
 
 		/// <summary>⑤ : pièces HAUTES du secteur du chemin (arbres) au-dessus du ruban (lot
 		/// « rives ») ; ailleurs, la règle commune (EnHaut).</summary>
@@ -97,7 +104,7 @@ namespace Symbiose
 		private static (float G, float D) BordsChemin(Secteur s, float d)
 		{
 			float t = Mathf.Clamp(1f - d / EvasementLongCm, 0f, 1f);
-			float h = CheminLargeCm / 2f + EvasementCm * t * t;
+			float h = PisteLargeCm / 2f + EvasementCm * t * t;
 			return (h + BordOndeCm * Ondulation(s.SeedSecteur ^ 0xc4e1u, d / 70f),
 					h + BordOndeCm * Ondulation(s.SeedSecteur ^ 0x2b9du, d / 70f));
 		}
@@ -115,7 +122,7 @@ namespace Symbiose
 			{
 				float d = Mathf.Lerp(d0, d1, i / (float)n);
 				var (lg, ld) = BordsChemin(s, d);
-				float e = CheminLargeCm / (lg + ld);
+				float e = PisteLargeCm / (lg + ld);
 				Vector2 g1 = EdgePoint(s.Cote, _cheminU - lg, d), r1 = EdgePoint(s.Cote, _cheminU + ld, d);
 				Color cg1 = new(0f, e, 0f, CodeChemin), cr1 = new(1f, e, 0f, CodeChemin);
 				if (i > 0)

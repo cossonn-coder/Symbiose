@@ -6,10 +6,14 @@
 //     son axe : `bout` (sole de pierre sur la berge) + n × `milieu_a`/`milieu_b` + `bout` au
 //     lacet opposé, au pas de 100 cm des pièces cuites au ② (lisiere_passerelle) ; les berges
 //     s'ouvrent au droit du chemin (DrawBerges) ;
-//   • FALAISE → le chemin vient jusqu'au pied, puis des MARCHES TAILLÉES (lisiere_marches,
-//     4 à 6 marches par volée) montent la face en lacets, une volée par ~1,1 m de roche,
-//     chacune posée contre la face à sa hauteur ; le chemin reprend sur le plateau (aplats
-//     tissés du plateau, même couche que lui : devant ou derrière selon la vue).
+//     D157 ③ : un LAMPION (lisiere_lampion, éteint, fixe) à chaque bout, sur la sole de berge,
+//     en diagonale (côté u+ au bout jardin, côté u− au bout lointain), globe penché vers l'axe ;
+//   • FALAISE → DORMANT depuis D157 (marches abandonnées au F5 du 2026-12-16 : « empilement de
+//     morceaux d'escalier impraticables ») : le chemin n'arrive plus jamais côté falaise
+//     (sim/boite_aux_lettres, glissement horaire). Garde-fou si malgré tout (état ancien, banc
+//     forcé) : le chemin s'arrête au pied, ni marches ni chemin sur le plateau. Le code des
+//     volées (PosesMarches : lisiere_marches, 4 à 6 marches par volée, une volée par ~1,1 m de
+//     roche, en lacets) et du chemin de plateau est CONSERVÉ, rebranchable par `MarchesActives`.
 // Les pièces vont au nœud OuvragesLisiere : celui de derrière, ou son jumeau de la couche
 // « devant » quand le bord est côté caméra (sinon la face de falaise, devant, les masquerait).
 //
@@ -29,8 +33,13 @@ namespace Symbiose
 		private const float SegmentPasserelleCm = 100f;   // pas des pièces cuites (②)
 		private const float SoleRetraitCm = 25f;          // centre du bout, en retrait du bord d'eau
 		private const int PasserelleMilieuA = 0, PasserelleMilieuB = 1, PasserelleBout = 2;   // poses du manifeste
+		// DORMANT depuis D157 : marches abandonnées au F5 du 2026-12-16, chemin jamais côté falaise.
 		private const float VoleeCm = 110f;               // hauteur de roche par volée de marches
 		private const float MarchesDevantFaceCm = 75f;    // centre de la volée, devant la face
+		private static readonly bool MarchesActives = false;   // D157 : interrupteur de la dormance
+		// D157 ③ (placeholders F5) : lampion à côté du tablier (garde-corps à ±46 cm), un peu en
+		// retrait du bout vers la terre ferme.
+		private const float LampionEcartCm = 85f, LampionRetraitCm = 30f;
 
 		private OuvragesLisiere _ouvragesDevant;
 		private readonly List<PoseOuvrage> _posesDevant = new();
@@ -70,6 +79,12 @@ namespace Symbiose
 				poses.Add(new(OuvragesLisiere.RPasserelle, (Hk(s, k, 75u) & 1u) == 0u ? PasserelleMilieuA : PasserelleMilieuB,
 					versLoin, Monde(s, u, dA + SegmentPasserelleCm * k)));
 			poses.Add(new(OuvragesLisiere.RPasserelle, PasserelleBout, versLoin + Mathf.Pi, Monde(s, u, dB)));
+			// D157 ③ : un lampion par bout, en diagonale ; le globe pend vers +x de la pièce (= le
+			// lacet), donc vers l'axe du chemin : il « éclaire » l'entrée de la passerelle.
+			float uA = u + LampionEcartCm, uB = u - LampionEcartCm;
+			float dLa = dA - LampionRetraitCm, dLb = dB + LampionRetraitCm;
+			poses.Add(new(OuvragesLisiere.RLampion, (int)(Hk(s, 0, 76u) & 1u), Angle(s, uA, dLa, u, dLa), Monde(s, uA, dLa)));
+			poses.Add(new(OuvragesLisiere.RLampion, (int)(Hk(s, 1, 76u) & 1u), Angle(s, uB, dLb, u, dLb), Monde(s, uB, dLb)));
 		}
 
 		// --- Falaise -------------------------------------------------------------------------
@@ -88,6 +103,7 @@ namespace Symbiose
 		/// terre battue, deux ornières, herbe au milieu — le dialecte du plateau.</summary>
 		private void DrawCheminPlateau(Secteur s, float dTop, Vector2 up)
 		{
+			if (!MarchesActives) return;   // DORMANT D157 : sans marches, pas de chemin sur le plateau
 			if (s.Cote != _cheminCote || !CheminSplats) return;
 			void Voie(float g, float d, Color col)
 			{
@@ -107,6 +123,7 @@ namespace Symbiose
 			Voie(-25f, 25f, Palette16.DecorPrairie);
 		}
 
+		// DORMANT depuis D157 : marches abandonnées au F5 du 2026-12-16, chemin jamais côté falaise.
 		// Volées de marches en lacets : chacune monte le long du bord (sens alterné), posée devant
 		// la face à sa hauteur (la face recule ou avance avec la pente), relevée de k volées.
 		private static void PosesMarches(Secteur s, float u, List<PoseOuvrage> poses)
@@ -130,7 +147,8 @@ namespace Symbiose
 			if (s.Cote != _cheminCote) return;
 			var poses = CoteCamera(s.Cote) && _ouvragesDevant != null ? _posesDevant : _posesOuvrages;
 			if (s.Motif == Motif.Riviere) PosesPasserelle(s, poses);
-			else if (s.Motif == Motif.Falaise) PosesMarches(s, _cheminU, poses);
+			// DORMANT D157 : côté falaise, plus rien n'est posé (garde-fou) ; PosesMarches conservé.
+			else if (s.Motif == Motif.Falaise && MarchesActives) PosesMarches(s, _cheminU, poses);
 		}
 	}
 }
