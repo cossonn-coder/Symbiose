@@ -134,6 +134,8 @@ namespace Symbiose
 			var node = new HouseNode();
 			node.Setup(c, upWall, apexA, apexB, front, westWall: 3);
 			_house.AddChild(node);
+			// OMBRES MURS ② (D156) : ombres des plantes reçues, juste au-dessus du dessin de la maison.
+			BuildOmbresRecuesMaison(c, upWall, apexA, apexB, front, anchor, x0, x1, y0, y1, wallCm, heightCm, longEastWest);
 			// FENÊTRE MÉTÉO ⑥ : girouette sur la souche, anémomètre sur le faîtage (WorldView.Instruments.cs).
 			BuildInstruments(apexA, apexB, x0, y0, x1, y1);
 			BuildBoiteAuxLettres(world);   // OUTILS INCARNÉS ⑦ : boîte en lisière (WorldView.Boite.cs)
@@ -152,6 +154,31 @@ namespace Symbiose
 
 			GD.Print($"[WorldView] maison normande : empreinte "
 					 + $"[{x0},{y0}]→[{x1},{y1}] cm, h={heightCm} cm (murs {wallCm} cm).");
+		}
+
+		// OMBRES MURS ② (D156) : la façade SUD (mur 2, coins 2→3) et son pan de toit
+		// reçoivent les ombres des plantes. Soleil fixe au sud → seule la face sud peut en
+		// recevoir ; elle n'est montrée que si elle fait face à la caméra (mur gauche ou
+		// droit visible, mêmes index que HouseNode). Pan : plan qui monte de l'égout
+		// (z = mur, y = y1) au faîte (z = hauteur, y = milieu) — seulement quand le faîte
+		// court est-ouest ; sinon le sud est un pignon (vertical, hors périmètre).
+		private void BuildOmbresRecuesMaison(Vector2[] c, Vector2 upWall, Vector2 apexA, Vector2 apexB,
+			int front, Vector2 anchor, float x0, float x1, float y0, float y1, float wallCm, float heightCm, bool faiteEstOuest)
+		{
+			if (front != 2 && (front + 3) % 4 != 2) return;   // façade sud de dos : rien à montrer
+			var recepteurs = new System.Collections.Generic.List<Recepteur>
+			{
+				Recepteur.FacadeSud(new[] { c[2], c[3], c[3] + upWall, c[2] + upWall }, y1, x0, x1),
+			};
+			if (faiteEstOuest)
+			{
+				Vector2 b0 = c[2] + upWall, b1 = c[3] + upWall;   // égout, comme HouseNode.Faite(2)
+				Vector2 r0 = b0.DistanceSquaredTo(apexA) <= b0.DistanceSquaredTo(apexB) ? apexA : apexB;
+				Vector2 r1 = b1.DistanceSquaredTo(apexA) <= b1.DistanceSquaredTo(apexB) ? apexA : apexB;
+				float pente = (heightCm - wallCm) / (y1 - (y0 + y1) / 2f);   // faîte à mi-profondeur
+				recepteurs.Add(Recepteur.Plan(new[] { b0, b1, r1, r0 }, y1, wallCm, pente, x0, x1));
+			}
+			_house.AddChild(new OmbresRecues(_plantNodes.Values, recepteurs, anchor));
 		}
 	}
 }

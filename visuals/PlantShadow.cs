@@ -58,6 +58,18 @@ namespace Symbiose
 		/// <summary>Une ombre au moins a changé : le lot est à refaire.</summary>
 		public static bool Sale { get; private set; } = true;
 		public static void MarquerSale() => Sale = true;
+		/// <summary>Compteur de recalculs du lot : les ombres reçues par les murs
+		/// (OmbresRecues, D156 ②) se refont quand il change — jamais par image.</summary>
+		public static int Version { get; private set; }
+
+		/// <summary>Ton d'ombre courant (alpha selon la force du soleil) : partagé avec
+		/// les ombres reçues, pour qu'une ombre passe du sol au mur sans changer de ton.</summary>
+		internal static Color TeinteCourante()
+		{
+			var col = ShadowColor;
+			col.A = ShadowColor.A * Mathf.Clamp(WorldView.SunStrength * 1.4f, 0.3f, 1f);
+			return col;
+		}
 
 		// Les plantes affichées (vue vivante sur WorldView._plantNodes).
 		private readonly IEnumerable<PlantRenderer> _plantes;
@@ -90,6 +102,7 @@ namespace Symbiose
 		{
 			if (!Sale) return;
 			Sale = false;
+			Version++;
 			QueueRedraw();
 		}
 
@@ -106,8 +119,7 @@ namespace Symbiose
 			if (!WorldView.ShadowsOn || _plantes == null) return;
 			_pts.Clear(); _idx.Clear(); _cols.Clear(); _silhouettes.Clear();
 			// Soleil bas → lumière faible → ombre plus pâle (et plus longue).
-			var col = ShadowColor;
-			col.A = ShadowColor.A * Mathf.Clamp(WorldView.SunStrength * 1.4f, 0.3f, 1f);
+			var col = TeinteCourante();
 			_mat.SetShaderParameter("teinte", col);
 			foreach (var p in _plantes)
 			{

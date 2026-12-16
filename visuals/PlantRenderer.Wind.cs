@@ -55,6 +55,10 @@ namespace Symbiose
 		internal int BakePosesUtiles =>
 			Mathf.Min(BakePoseCount, WindWave.PoseMaxAtteignable(_abri, _raideur) + 1);
 
+		/// <summary>Position MONDE (cm) du collet, posée avec l'ancre de vent : lue par les
+		/// ombres reçues (OmbresRecues, D156 ②) pour la distance plante → mur.</summary>
+		internal Vector2 ColletMondeCm => new Vector2(_windX, _windY);
+
 		/// <summary>Position MONDE (cm) et facteur d'abri local (clé `abri` du
 		/// snapshot, 1.0 si absente). La phase propre = hash de la position, qui
 		/// EST l'identité d'une plante côté pont (pas d'id inventé).</summary>

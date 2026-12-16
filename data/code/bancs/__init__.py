@@ -25,6 +25,7 @@ from .modele_spatial import modele_spatial
 from .planche_especes import planche_especes, accroches_adultes
 from .lianes import liane_relais
 from .verger_mur import verger_mur
+from .ombre_mur import ombre_mur
 from .houppiers import houppiers, houppiers_25
 from . import palette_gestes as _palette_gestes
 from . import courrier as _courrier
@@ -74,6 +75,7 @@ BANCS = {
     "accroches_adultes": accroches_adultes,
     "liane_relais": liane_relais,
     "verger_mur": verger_mur,
+    "ombre_mur": ombre_mur,          # OMBRES MURS ② (D156) : ombres montant sur la façade sud
     "houppiers": houppiers,
     "houppiers_25": houppiers_25,
     "palette_gestes": _palette_gestes.palette_gestes,

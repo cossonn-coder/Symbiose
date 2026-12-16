@@ -57,6 +57,9 @@ namespace Symbiose
 		// la re-projection des ombres est sautée. Banc : --capture-heure=<deg> impose
 		// l'angle horaire (−90 matin, 0 midi, +90 soir), quelle que soit la phase.
 		private static readonly float CaptureHeure = ParseFloat(ArgCapture("heure"));
+		/// <summary>Vrai au banc --capture-heure (soleil mobile) : les ombres reçues
+		/// par les murs (OmbresRecues, D156) ne valent que pour le soleil fixe.</summary>
+		public static bool SoleilMobile => !float.IsNaN(CaptureHeure);
 
 		private void UpdateSun()
 		{

@@ -6,7 +6,7 @@
 | Tronçon | Kickoff | État | Golden |
 |---|---|---|---|
 | ① moteur | `01_moteur_mur_ombre.md` | **FAIT** 2026-12-16 | **INCHANGÉ** `bce813af…` (voir ci-dessous) |
-| ② vue maison + banc | `02_vue_maison.md` | à faire | intact |
+| ② vue maison + banc | `02_vue_maison.md` | **FAIT** 2026-12-16 (non commité) | **INCHANGÉ** `bce813af…` |
 | ③ vue structures + F5 | `03_vue_structures.md` | à faire | intact |
 
 Golden de départ : `bce813af…`.
@@ -86,8 +86,45 @@ vue : une image par couple plante×récepteur, recalcul quand le lot est sale.
 - Limite connue : effet invisible au niveau du champ quand la lumière-sol sature déjà
   à 1.0 devant le mur sud (plafond [0,1] historique).
 
+## Bilan ② vue maison (2026-12-16)
+- **Brique récepteur** `visuals/OmbresRecues.cs` (135 LDC) :
+  · `Recepteur` = plan monde + polygone écran CONVEXE (repère local du nœud) + étendue x
+    monde. Fabriques : `Recepteur.FacadeSud(poly, y0, xa, xb)` (façade verticale y = y0,
+    tournée sud) et `Recepteur.Plan(poly, y0, z0, pente, xa, xb)` (z = z0 + pente·(y0 − y) ;
+    **pente 0 = dessus horizontal de hauteur z0 → à utiliser au ③ pour les structures**).
+    `Rayon(collet, h, spread, dir, tanE, out a, out b)` : t = a·h + b + élagage.
+  · `OmbresRecues(IEnumerable<PlantRenderer> plantes, List<Recepteur> recepteurs, Vector2 ancre)`
+    : Node2D à ajouter COMME ENFANT du récepteur (ancre = position du parent dans "Objects",
+    repère des plantes), juste après son dessin. Affine image → écran par couple, découpage
+    **CPU Sutherland-Hodgman** au polygone + UV par affine inverse + `DrawPolygon` texturé,
+    matériau propre `ombre_silhouette.gdshader`.
+  · Écart au kickoff (signalé) : pas de `ClipChildren` Godot — projet en
+    `gl_compatibility`, support non garanti ; découpage en CPU à la place.
+  · Le shader réécrit COLOR → le Modulate hérité (touche H) n'y passe pas : le nœud relit
+    `Modulate.A` du parent et le replie dans la teinte (redessin à son changement).
+- Recalcul : `PlantShadow.Version` (nouveau compteur, ++ à chaque refonte du lot) ou alpha
+  parent changé. Rien si `!ShadowsOn` (O) ou `WorldView.SoleilMobile` (nouveau, banc
+  --capture-heure). Plantes : `HasBakedImage`, visibles, hors tapis (comme le sol).
+- Ajouts d'accès : `PlantRenderer.ColletMondeCm` (Wind.cs, = ancre de vent),
+  `PlantShadow.TeinteCourante()` (ton partagé sol/mur), `WorldView.SoleilMobile`.
+- Maison : `WorldView.Maison.cs:BuildOmbresRecuesMaison` — façade sud (coins 2→3) + pan
+  sud (égout z = mur à y1 → faîte à mi-profondeur) si faîte est-ouest ; seulement si le
+  mur 2 est un des 2 murs côté caméra (orientations r0, r1 ; rien en r2, r3).
+- Banc `bancs/ombre_mur.py` (registre `BANCS`) : pommier 15 a (~3,7 m) à 1,25 m, noyer
+  16 a (~9,5 m) à 2,25 m, tomate semis à 0,75 m, cerisier 15 a (~6,8 m) à x = 1425 (coin
+  SE). Sans levées ni herbivorie. Golden neutre.
+- Captures VM (×1 r0..r3, ×4 r0 coin et pommier) : ombres de branches visibles sur la
+  façade sud et le pan sud en r0/r1, rien en r3 ; débord au sol au coin SE ✔. Feuillage de
+  printemps clairsemé → ombres légères. Noyer rendu « gris en treillis » et grande capsule
+  au sol (image pas encore cuite ?) — préexistant, hors périmètre, à regarder au F5.
+- Limites assumées : l'ombre du pan recouvre aussi lucarne/cheminée (dessinée par-dessus
+  la maison) ; décalage relief/biais de strate (quelques px) entre collet écran et pied de
+  mur ; sud en pignon (faîte nord-sud) non traité.
+
 ## §REPRISE
 Lire `CLAUDE.md`, ce fichier, la conception, puis le premier kickoff « à faire »
-(prochain : ② `02_vue_maison.md`).
+(prochain : ③ `03_vue_structures.md` — réutiliser `Recepteur.Plan(…, pente 0)` pour les
+dessus et `FacadeSud` pour les faces sud des structures, nœud `OmbresRecues` enfant de chaque
+structure).
 Chaque tronçon met à jour le tableau ci-dessus (état, golden, nom/API de la brique
 récepteur au ②) avant son commit.
