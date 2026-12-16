@@ -84,6 +84,15 @@ namespace Symbiose
 			["eau_mare"] = Hex("1f4a5c", "24566b", "2f6f85", "5f9aae", "a8d4e0", "d8f4f4"),
 			["vase"] = Hex("4a3d28", "5a4a2c", "6f5d3a", "8a7a52"),
 			["glace"] = Hex("7f9fb4", "a9c6d6", "cfe3ec", "eef8fb"),
+			// RIVIÈRE & CHEMIN EN SPLATS ② (décision E5 : une géométrie de tapis, plusieurs
+			// palettes) — non mesurées au brief, hors quasi-noir. Gravier de rivière (sur
+			// `sable_gravier`) : gris-brun FROID et mouillé, plus gris que la vase (olive) ;
+			// terre battue (sur `terre_fine`) : brun clair tassé, plus clair que la terre nue du
+			// jardin (Palette16.SolNuTerre) ; ornière : la terre battue plus sombre et humide,
+			// plus rousse que la vase.
+			["gravier_riviere"] = Hex("4c4a44", "5f5c54", "77736a", "938e82", "b0ab9d"),
+			["terre_battue"] = Hex("6a5238", "806546", "977b57", "ae926c", "c4aa84"),
+			["orniere"] = Hex("533c2a", "644934", "785a40", "8d6c4e"),
 		};
 
 		/// <summary>Trait d'un petit objet (règle 7) : le ton le plus sombre de SA rampe.</summary>

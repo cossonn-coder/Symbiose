@@ -41,14 +41,24 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_memoire_rupture.md` — moteur + pont 0.6.35 (restes d'ouvrage rompu) | **FAIT** 2026-12-15 (golden intact) |
-| ② | `02_recettes_splats.md` — seuil, fascines, restes, passerelle, marches + palettes | à faire |
+| ② | `02_recettes_splats.md` — seuil, fascines, restes, passerelle, marches + palettes | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | à faire |
 | ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | à faire |
 | ⑤ | `05_chemin_bord.md` — chemin en terre, passerelle/marches, flaques/neige, plus de vert uni (R5) | à faire |
 | ⑥ | `06_banc_cloture.md` — banc F5, planche de captures, perf, §F5, clôture | à faire |
 
 ## Mesures
-(à remplir)
+- ② (outillage + 3 rampes C#, build vert, golden intact) : 5 recettes `tools/splat/recettes/lisiere_{seuil,
+  fascine,restes,passerelle,marches}.js` + briques communes `recettes/ouvrage.js` (pierre, pieu entier/cassé,
+  brin de fagot, planche couchée ; pas d'échantillonnage fixe 5 mm). Poses : seuil `court`/`long` (250/400 cm),
+  fascine `a`/`b` (segment 160 cm à répéter), restes `a`/`b`/`c`, passerelle **par segments 100 cm**
+  `milieu_a`/`milieu_b`/`bout` (le ⑤ compose : bout + n × milieu + bout au lacet opposé ; PAS de poses par
+  portée), marches `m4`/`m5`/`m6`. 4 lacets = direction à l'écran ; attache = centre au sol. Cuites ×0,5→×8,
+  4 vues, sous `assets/splats/lisiere/`. Rampes `gravier_riviere`, `terre_battue`, `orniere` dans
+  `visuals/RampesDa.cs` `Matieres`. Planche `tools/splat/controle_lisiere_ouvrages.js DOSSIER` relue :
+  seuil, fascine, restes, passerelle lisibles, sans contour ; **marches corrigées** (joues en `pierre` =
+  ellipsoïde tourné au hash → grands disques dressés lus comme des roues ; passées en `bloc` alignés) et
+  recuites. Cuisson longue : ~2 h pour les marches [VM, n=1].
 
 ## F5
 (à remplir au ⑥)
@@ -66,4 +76,4 @@ Bloc pont `ceinture` : 12 champs (`CHAMPS_VUE` + les 2 clés), pont **0.6.35** (
 suites `tests/simserver/*` bumpés). Tests : `test_peripherie_eau_roche` 68/68 (section U' restes),
 `test_peripherie_pont` 51/51, `test_peripherie` 70/71 (échec pré-existant inchangé). Golden `bce813af…`
 INTACT. Le ④ estompe les restes avec `annees_depuis_rupture / 3.0` (constante Python, à recopier ou
-exposer si elle change). Suite : lancer ② `02_recettes_splats.md`.
+exposer si elle change). Suite : ② FAIT (voir Mesures) → lancer ③ `03_eau_lit.md` (`/sprint-auto sprint_riviere_chemin_splats`).

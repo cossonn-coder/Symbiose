@@ -29,6 +29,23 @@ pas dans la copie.
 - Les mentions « densité max ×4 », « les ×8 disparaissent à la recuisson », « portraits sud-ouest » des
   sections STYLISATION ci-dessous sont **historiques**.
 
+## Ouvrages de lisière (RIVIÈRE & CHEMIN EN SPLATS ②, 2026-12-15)
+
+- **5 recettes** (`recettes/lisiere_<objet>.js`, briques communes `recettes/ouvrage.js` : pierre, pieu
+  entier/cassé, brin de fagot, planche couchée) : `lisiere_seuil` (endiguer, poses `court` 250 / `long`
+  400 cm), `lisiere_fascine` (segment de plessis 160 cm à répéter, poses `a`/`b`), `lisiere_restes`
+  (ouvrage rompu, poses `a`/`b`/`c`), `lisiere_passerelle` (cuite par SEGMENTS de 100 cm, poses `milieu_a`/`milieu_b`/`bout` que la vue
+  compose à toute portée : bout + n × milieu + bout retourné ; garde-corps côté −z), `lisiere_marches` (poses = nombre de marches `m4`/`m5`/`m6`). Préfixe `lisiere_`
+  → `assets/splats/lisiere/` (aucune famille neuve). Dimensions et attache au manifeste (`notes.dims_cm`).
+- **Repère** : l'ouvrage s'allonge le long de +x ; **4 lacets** (0/90/180/270°) = sa direction À L'ÉCRAN
+  (la vue choisit par `LacetEcran`) ; ATTACHE = centre au sol de l'emprise. Soleil cuit, 4 vues, ×0,5 → ×8.
+- **Pas d'échantillonnage fixe 5 mm** (`ouvrage.js RES`) : au pas des petites pièces, un ouvrage de 2 à
+  5 m passait 0,4 à 1,6 M splats ; aucun solide négatif (testé contre tous les splats à la cuisson).
+- Cuisson : `node tools/splat/cuire.js lisiere_<objet> --liste` → `--seulement <prise> --cache D` en
+  parallèle puis assemblage (patron ③). Planche : `node tools/splat/controle_lisiere_ouvrages.js DOSSIER`.
+- **Palettes de sol** (décision E5, une géométrie de tapis, plusieurs palettes) : `gravier_riviere`,
+  `terre_battue`, `orniere` dans `visuals/RampesDa.cs` `Matieres` (lues par `PaletteIndexee.PaletteNommee`).
+
 ## Soleil cuit « style tomate » (STYLISATION PIXEL-ART ①, conception `docs/rendu/splatting/conception_stylisation_pixelart.md`)
 
 - **Par défaut, `cuire.js` cuit AU SOLEIL** (`lib/soleil.js`) : soleil **plein sud, 45°**, fixe au
