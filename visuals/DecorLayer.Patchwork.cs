@@ -171,6 +171,7 @@ namespace Symbiose
 					float d = dd + ((h >> 16 & 0xff) / 255f - 0.5f) * pas * k * 0.9f;
 					float b = AmplitudeCm * Ondulation(s.SeedSecteur, u / 200f);
 					if (b + d > BordFond(s, u) - 10f) continue;
+					if (EviteLit(s, u, b + d)) continue;   // RIVIÈRE EN SPLATS ③ : l'eau reste nue
 					ChoisirPiece(mode, h, dd, out Piece f, out int taille, out Teinte t);
 					float m = 1f - 0.20f * Mathf.Clamp(dd / DepthCm, 0f, 1f);
 					_poses.Add(new Pose(EdgePoint(s.Cote, u, b + d), f, taille, Melange(h), t, new Color(m, m, m)));

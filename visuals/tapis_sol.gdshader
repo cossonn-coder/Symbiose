@@ -66,29 +66,9 @@ void vertex() {
 	v_ecran = VERTEX;
 }
 
-// Variante d'une case monde de 1 m (joints du pavage sur les bords du carré monde).
-int variante(vec2 monde) {
-	ivec2 c = ivec2(floor(monde / PERIODE_CM));
-	uint h = uint(c.x) * 2654435761u ^ uint(c.y) * 2246822519u;
-	h ^= h >> 15u; h *= 668265261u; h ^= h >> 12u;
-	return int(h % uint(max(variantes, 1)));
-}
-
-// Texel du tore pour un point monde : quart de tour de la vue (comme WorldToScreen),
-// projection iso au palier des matériaux, repli dans la cellule de la variante.
-ivec2 texel_tore(vec2 monde) {
-	vec2 r = monde;
-	for (int i = 0; i < 3; i++) {
-		if (i >= orientation) break;
-		r = vec2(r.y, 2000.0 - r.x);
-	}
-	vec2 iso = vec2(r.x - r.y, r.x + r.y) * PX_PAR_CM * z_mat;
-	vec2 p = min(mod(origine_px + iso, cellule), cellule - 1.0);
-	return ivec2(floor(p)) + ivec2(variante(monde) * int(cellule.x), 0);
-}
-
-int octet_code(vec4 t) { return int(round(t.g * 255.0)); }
-
+// Pavage du tore (variante, texel_tore, octet_code) : partagé avec le sol de lisière
+// (eau_riviere.gdshader, RIVIÈRE EN SPLATS ③) — code déplacé tel quel.
+#include "res://visuals/tapis_tore.gdshaderinc"
 #include "res://visuals/tapis_eau.gdshaderinc"
 
 void fragment() {

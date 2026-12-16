@@ -45,8 +45,9 @@ namespace Symbiose
 			}
 		}
 
-		// Rampe RampesDa → tableau vec3 (uniform `vec3 x[n]` du shader).
-		private static Vector3[] Rampe(string nom)
+		// Rampe RampesDa → tableau vec3 (uniform `vec3 x[n]` du shader). Partagée avec la
+		// rivière de lisière (RiviereEau.cs, RIVIÈRE EN SPLATS ③).
+		internal static Vector3[] Rampe(string nom)
 		{
 			Color[] r = RampesDa.Matieres[nom];
 			var v = new Vector3[r.Length];

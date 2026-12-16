@@ -204,8 +204,16 @@ namespace Symbiose
 		}
 
 		// Bloc `weather` éventuellement remplacé par la météo imposée du banc.
+		// RIVIÈRE EN SPLATS ③ : `--capture-tair=T` impose aussi `t_air` (glace de bord, vue seule).
+		private static readonly float CaptureTair = ParseFloat(ArgCapture("tair"));
+
 		private GDict CaptureMeteoOverride(GDict weather)
 		{
+			if (!float.IsNaN(CaptureTair))
+			{
+				weather = weather.Duplicate();
+				weather["t_air"] = CaptureTair;
+			}
 			if (!_captureMeteoActive) return weather;
 			string[] m = CaptureMeteo.Split(',');
 			var w = weather.Duplicate();

@@ -101,6 +101,8 @@
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
 #         (code de sortie) ; SANS Movie Maker, le jeu quitte seul — RAPPORT DES GELS ④
 #         (ex. tools/capture_vm.sh -b smoke --gels)
+#     --tair  T  température de l'air imposée (°C) dans le bloc `weather` reçu par la vue (la
+#         simulation n'en sait rien) : glace de bord de la rivière — RIVIÈRE EN SPLATS ③
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
@@ -179,7 +181,8 @@ while [ $# -gt 0 ]; do
     -i) INSTRUMENTS=1; shift ;;
     -X) OUTILSBANC=1; shift ;;
     --gels) GELS=1; shift ;;
-    -h|--help) sed -n '2,107p' "$0"; exit 0 ;;
+    --tair) TAIR="$2"; shift 2 ;;
+    -h|--help) sed -n '2,109p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -235,6 +238,7 @@ ARGS=(--capture-banc="$BANC")
 [ -n "${AUTOMATE:-}" ] && ARGS+=(--capture-banc-automate="$AUTOMATE")
 [ -n "${PORTRAITS:-}" ] && ARGS+=(--capture-portraits="$PORTRAITS")
 [ -n "${RAPPORT:-}" ] && ARGS+=(--capture-rapport="$RAPPORT")
+[ -n "${TAIR:-}" ] && ARGS+=(--capture-tair="$TAIR")
 # Planche ancien ↔ splats (RAPPORT PERF ③) : pas de Movie Maker, Godot écrit ses PNG et quitte.
 FILM=(--write-movie "$SORTIE/frame.png" --fixed-fps "$FPS" --quit-after "$FRAMES")
 if [ -n "${PARCOURS:-}" ]; then

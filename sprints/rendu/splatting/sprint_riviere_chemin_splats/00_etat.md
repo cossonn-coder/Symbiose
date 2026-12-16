@@ -42,7 +42,7 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
 |---|---|---|
 | ① | `01_memoire_rupture.md` — moteur + pont 0.6.35 (restes d'ouvrage rompu) | **FAIT** 2026-12-15 (golden intact) |
 | ② | `02_recettes_splats.md` — seuil, fascines, restes, passerelle, marches + palettes | **FAIT** 2026-12-16 (golden intact, build vert) |
-| ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | à faire |
+| ③ | `03_eau_lit.md` — eau de rivière au shader (courant, glace, pluie, vent) + lit en matériaux | **FAIT** 2026-12-16 (golden intact, build vert) |
 | ④ | `04_berges_ouvrages.md` — berges densifiées + ouvrages visibles + mare de lisière | à faire |
 | ⑤ | `05_chemin_bord.md` — chemin en terre, passerelle/marches, flaques/neige, plus de vert uni (R5) | à faire |
 | ⑥ | `06_banc_cloture.md` — banc F5, planche de captures, perf, §F5, clôture | à faire |
@@ -60,8 +60,23 @@ Conception **FIGÉE le 2026-12-15** (OK Nico) : `docs/rendu/splatting/conception
   ellipsoïde tourné au hash → grands disques dressés lus comme des roues ; passées en `bloc` alignés) et
   recuites. Cuisson longue : ~2 h pour les marches [VM, n=1].
 
+- ③ (vue seule, build vert, golden intact) : `visuals/eau_riviere.gdshader` (lit gravier/vase lu dans
+  `TapisMateriaux.Courant` + eau : courant, glace de bord, pluie, vent, fond qui transparaît en eau peu profonde) ;
+  tronc commun DÉPLACÉ tel quel dans `eau_commun.gdshaderinc` (mare) et `tapis_tore.gdshaderinc` (pavage du tapis).
+  Mare avant/après : écart de pixels = bruit entre deux captures identiques (~0,5 % [VM, n=2]) → inchangée.
+  Couches : tapis de prairie (semis qui évite le lit, `EviteLit`) → nœud `RiviereEau` (1 DrawMesh) → nœud
+  `RiviereRives` (berges, matériau du décor) ; bord côté caméra : berges dans « devant » comme avant. Mailles
+  `MeshEau`/`MeshRives` construites avec la maille du palier (mêmes tranches/invalidations). Ancienne rivière
+  intacte sous `SYMBIOSE_SPLATS=0` (capture vérifiée). Sommets du décor ×1 191 997 → 175 281 (touffes sous l'eau
+  évitées). Reconstruction ×4 : avant 433-1 263 ms [VM chargée, n=3], après 752-1 016 ms [n=4] — indiscernable au
+  bruit ; tranches rivière 13 et 44 ms (la tranche forêt nord : 220 ms) [VM, n=1]. Glace : `--tair T` ajouté à
+  `tools/capture_vm.sh` (vue seule) ; à −10 °C bords pris, chenal ouvert (capture vue). Placeholders F5 :
+  `VITESSE_COURANT` 6 px/s, seuil glace −2 °C / max −12 °C, `GLACE_MAX` 0,7, bandes gravier 0,35 / fondu 0,82.
+
 ## F5
-(à remplir au ⑥)
+(à remplir au ⑥) — à juger dès ③ : densité des reflets/traits de courant ; grain de l'eau à ×8 (borné ×4 comme
+la mare, plus gros que celui du gravier) ; arbres d'un secteur voisin dont le houppier déborde sur l'eau (dessiné
+sous l'eau si bord du fond) ; teinte vase/gravier et fondu vers la prairie.
 
 ## Coût perf estimé
 Décor reconstruit seulement au changement de palier (35-58 ms [VM]) ; eau = un lot shader (1 draw call),
@@ -76,4 +91,9 @@ Bloc pont `ceinture` : 12 champs (`CHAMPS_VUE` + les 2 clés), pont **0.6.35** (
 suites `tests/simserver/*` bumpés). Tests : `test_peripherie_eau_roche` 68/68 (section U' restes),
 `test_peripherie_pont` 51/51, `test_peripherie` 70/71 (échec pré-existant inchangé). Golden `bce813af…`
 INTACT. Le ④ estompe les restes avec `annees_depuis_rupture / 3.0` (constante Python, à recopier ou
-exposer si elle change). Suite : ② FAIT (voir Mesures) → lancer ③ `03_eau_lit.md` (`/sprint-auto sprint_riviere_chemin_splats`).
+exposer si elle change). Suite : ② FAIT (voir Mesures). ③ FAIT : la rivière splats = `DecorLayer.Riviere.cs` (ruban codé `RubanLit`,
+routage `SurEau`, `EviteLit`) + `RiviereEau.cs` (uniforms) + `eau_riviere.gdshader` (contrat de sommet dans son
+en-tête : UV = monde, COLOR r travers / g part d'eau / b angle aval). Pour le ④ : une rigole ou une mare de lisière
+= un autre ruban dans `_lotEau` (même contrat) ; pièces au-dessus de l'eau via `SurEau`. Pour le ⑤ : le sol de
+lisière du chemin peut réutiliser ce shader (branche « lit » : `sol_lit`, ajouter des palettes/géométries) ou un
+frère qui inclut `tapis_tore.gdshaderinc`. `t_air` lu via `DecorLayer.SetAir` (WorldView.Meteo). → lancer ④.

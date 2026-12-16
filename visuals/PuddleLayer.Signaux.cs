@@ -33,20 +33,26 @@ namespace Symbiose
 			if (force != _uVentForce) { _uVentForce = force; m.SetShaderParameter("vent_force", force); }
 			if (force > 0f)
 			{
-				// Gradient ÉCRAN de la coordonnée « aval » du MONDE (comme onde_k de
-				// DecorLayer.Vent.cs) : ses lignes de niveau sont les crêtes, donc
-				// perpendiculaires au vent SUR LE SOL puis projetées en iso — et non
-				// perpendiculaires à l'écran (qui donnait des traits verticaux, « pluie »).
-				Vector2 dw = WindWave.Downwind;
-				float c0 = WorldView.ScreenToWorld(Vector2.Zero).Dot(dw);
-				var d = new Vector2(WorldView.ScreenToWorld(Vector2.Right).Dot(dw) - c0,
-									WorldView.ScreenToWorld(Vector2.Down).Dot(dw) - c0);
-				d = d.LengthSquared() > 1e-8f ? d.Normalized() : Vector2.Right;   // suit D35
+				Vector2 d = AvalEcran();
 				if (d != _uVentDir) { _uVentDir = d; m.SetShaderParameter("vent_dir", d); }
 			}
 			float pluie = MeteoPlantes.Pluie;
 			if (pluie != _uPluie) { _uPluie = pluie; m.SetShaderParameter("pluie", pluie); }
 			MajGobages(m);
+		}
+
+		/// <summary>Gradient ÉCRAN (unitaire) de la coordonnée « aval » du MONDE (comme onde_k
+		/// de DecorLayer.Vent.cs) : ses lignes de niveau sont les crêtes, donc perpendiculaires
+		/// au vent SUR LE SOL puis projetées en iso — et non perpendiculaires à l'écran (qui
+		/// donnait des traits verticaux, « pluie »). Suit D35. Partagé avec la rivière
+		/// (RiviereEau.cs, RIVIÈRE EN SPLATS ③).</summary>
+		internal static Vector2 AvalEcran()
+		{
+			Vector2 dw = WindWave.Downwind;
+			float c0 = WorldView.ScreenToWorld(Vector2.Zero).Dot(dw);
+			var d = new Vector2(WorldView.ScreenToWorld(Vector2.Right).Dot(dw) - c0,
+								WorldView.ScreenToWorld(Vector2.Down).Dot(dw) - c0);
+			return d.LengthSquared() > 1e-8f ? d.Normalized() : Vector2.Right;
 		}
 
 		// Points de gobage en coordonnées CANVAS (celles de VERTEX dans le shader) :

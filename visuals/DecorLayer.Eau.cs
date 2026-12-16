@@ -32,6 +32,7 @@ namespace Symbiose
 			_scintille = new EauScintillement { Name = "Scintillement" };
 			AddChild(_scintille);
 			CreerDevant();   // LEVIERS ⑤ : couche des pièces hautes côté caméra (DecorLayer.Devant.cs)
+			CreerRiviere();  // RIVIÈRE EN SPLATS ③ : eau + rives au-dessus du tapis (DecorLayer.Riviere.cs)
 		}
 
 		// Axe sinueux du lit (profondeur cm depuis le bord) à l'abscisse u.
@@ -40,6 +41,9 @@ namespace Symbiose
 
 		private void DrawRiviere(Secteur s)
 		{
+			// RIVIÈRE EN SPLATS ③ : lit en matériaux + eau au shader (DecorLayer.Riviere.cs).
+			// Les aplats ci-dessous restent la rivière splats éteints (Maj+F11).
+			if (RiviereSplats) { DrawRiviereSplats(s); return; }
 			// L'autre rive et le haut de berge sont une PRAIRIE : le tapis du kit est
 			// posé sur tout le secteur, puis le lit le recouvre (les touffes qui
 			// débordent sur l'eau sont coupées net par la berge, comme une rive).

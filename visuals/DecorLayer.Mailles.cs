@@ -47,6 +47,7 @@ namespace Symbiose
 		{
 			public ArrayMesh Mesh;
 			public ArrayMesh MeshDevant;   // LEVIERS ⑤ : pièces hautes côté caméra (DecorLayer.Devant.cs)
+			public ArrayMesh MeshEau, MeshRives;   // RIVIÈRE EN SPLATS ③ (DecorLayer.Riviere.cs)
 			public int Sommets;            // total des deux mailles
 			public int Swatches;           // LISIÈRE ③ : texels-codes alloués à son Figer (DecorLayer.Hauts.cs)
 			public readonly List<Vector2> Pts = new();
@@ -79,20 +80,25 @@ namespace Symbiose
 		// Une tranche du palier z dans `lot` : l'assise (t < 4) ou le motif (t ≥ 4)
 		// d'un secteur. On bascule _lot / ZoomConstr / _eauCible le temps de la tranche.
 		// LEVIERS ⑤ : `haut` reçoit les pièces hautes des bords côté caméra (EnHaut).
-		private void Tranche(LotTriangles lot, LotTriangles haut, Maille m, float z, int t)
+		// RIVIÈRE EN SPLATS ③ : `eau` (ruban codé, SANS encodeur) et `rives` (berges, au-dessus).
+		private void Tranche(LotTriangles lot, LotTriangles haut, LotTriangles eau, LotTriangles rives,
+							 Maille m, float z, int t)
 		{
 			LotTriangles lotAvant = _lot;
 			float zAvant = ZoomConstr;
 			_lot = lot;
 			_lotHaut = haut;
+			_lotEau = eau;
+			_lotRives = rives;
 			ZoomConstr = z;
 			_eauCible = m;
-			Brancher(lot); Brancher(haut);   // ⑥ : sommets encodés (DecorLayer.Indexe.cs)
+			Brancher(lot); Brancher(haut); Brancher(rives);   // ⑥ : sommets encodés (DecorLayer.Indexe.cs)
 			EtatDefaut();
 			if (t < 4) DrawAssise(_profile.Secteurs[t]);   // DecorLayer.Patchwork.cs
 			else DrawMotif(_profile.Secteurs[t - 4]);
 			_lot = lotAvant;
 			_lotHaut = null;
+			_lotEau = _lotRives = null;
 			ZoomConstr = zAvant;
 			_eauCible = null;
 		}
@@ -103,12 +109,14 @@ namespace Symbiose
 			lot.UvUni = UvBlanc;   // aplats = texel blanc de l'atlas (DecorLayer.Kit.cs)
 		}
 
-		private static void Figer(LotTriangles lot, LotTriangles haut, Maille m)
+		private static void Figer(LotTriangles lot, LotTriangles haut, LotTriangles eau, LotTriangles rives, Maille m)
 		{
-			m.Sommets = lot.Sommets + haut.Sommets;
+			m.Sommets = lot.Sommets + haut.Sommets + eau.Sommets + rives.Sommets;
 			m.Swatches = _swatches.Count;   // l'atlas d'un palier haut doit les porter tous
 			m.Mesh = lot.Figer(avecUv: true);
 			m.MeshDevant = haut.Figer(avecUv: true);   // null si aucun bord côté caméra n'a de pièce haute
+			m.MeshEau = eau.Figer(avecUv: true);       // null sans rivière (ou splats éteints)
+			m.MeshRives = rives.Figer(avecUv: true);
 		}
 
 		/// <summary>Maille du palier z, construite d'un bloc si absente (palier courant
@@ -121,8 +129,10 @@ namespace Symbiose
 			var m = new Maille();
 			Ouvrir(_lot);
 			Ouvrir(_lotDevant);
-			for (int t = 0; t < Tranches; t++) Tranche(_lot, _lotDevant, m, z, t);
-			Figer(_lot, _lotDevant, m);
+			Ouvrir(_lotEauImm);
+			Ouvrir(_lotRivesImm);
+			for (int t = 0; t < Tranches; t++) Tranche(_lot, _lotDevant, _lotEauImm, _lotRivesImm, m, z, t);
+			Figer(_lot, _lotDevant, _lotEauImm, _lotRivesImm, m);
 			construite = true;
 			if (i < 0) return m;   // palier hors liste (capture exotique) : pas de cache
 			_mailles[i] = m;
@@ -134,6 +144,7 @@ namespace Symbiose
 		/// (seulement quand la maille change : rien à faire à chaque redessin).</summary>
 		private void PublierEau(Maille m)
 		{
+			PublierRiviere(m);   // RIVIÈRE EN SPLATS ③ : eau + rives (DecorLayer.Riviere.cs)
 			if (_scintille == null || m == _affichee) return;
 			_affichee = m;
 			_scintille.Vider();
@@ -150,12 +161,12 @@ namespace Symbiose
 			while (true)
 			{
 				if (_fondPalier < 0 && !ChoisirFond()) return;
-				Tranche(_lotFond, _lotFondDevant, _fondMaille, PaliersDecor[_fondPalier], _fondTranche++);
+				Tranche(_lotFond, _lotFondDevant, _lotEauFond, _lotRivesFond, _fondMaille, PaliersDecor[_fondPalier], _fondTranche++);
 				double ms = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0
 						  / System.Diagnostics.Stopwatch.Frequency;
 				if (_fondTranche == Tranches)
 				{
-					Figer(_lotFond, _lotFondDevant, _fondMaille);
+					Figer(_lotFond, _lotFondDevant, _lotEauFond, _lotRivesFond, _fondMaille);
 					_mailles[_fondPalier] = _fondMaille;
 					GD.Print($"[DecorLayer] maille ×{PaliersDecor[_fondPalier]} prête en tâche de fond :"
 						   + $" {_fondMaille.Sommets} sommets, {_fondMs + ms:F1} ms en {Tranches} tranches"
@@ -189,6 +200,8 @@ namespace Symbiose
 					_fondMs = _fondPireMs = 0;
 					Ouvrir(_lotFond);
 					Ouvrir(_lotFondDevant);
+					Ouvrir(_lotEauFond);
+					Ouvrir(_lotRivesFond);
 					return true;
 				}
 			return false;

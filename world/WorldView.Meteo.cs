@@ -60,6 +60,7 @@ namespace Symbiose
 			_weatherLayer?.SetWeather(weather);
 			_tapisSol?.SetCiel(weather.ContainsKey("nebulosite") ? (float)weather["nebulosite"].AsDouble() : 0f);   // reflet (④)
 			_decorLayer?.SetMeteo(weather);   // la lisière montre le temps (AUTOMNE ⑥)
+			_decorLayer?.SetAir(weather);     // glace de bord de la rivière (RIVIÈRE EN SPLATS ③)
 			MeteoPlantes.SetWeather(weather.ContainsKey("kind") ? weather["kind"].AsString() : "",
 				weather.ContainsKey("intensity") ? (float)weather["intensity"].AsDouble() : 0f);
 			var w = weather.ContainsKey("wind") ? weather["wind"].AsGodotDictionary() : null;

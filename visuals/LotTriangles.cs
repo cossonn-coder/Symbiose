@@ -137,6 +137,10 @@ namespace Symbiose
 			Ajouter(a, uv, ca); Ajouter(b, uv, cb); Ajouter(c, uv, cc);
 		}
 
+		/// <summary>RIVIÈRE EN SPLATS ③ : un sommet à UV ET couleur propres (ruban du lit : UV =
+		/// position monde, couleur = paramètres codés du shader). Trois appels = un triangle.</summary>
+		public void SommetCode(Vector2 p, Vector2 uv, Color c) => Ajouter(p, uv, c);
+
 		/// <summary>BOIS & ARBRES ③ : un triangle TEXTURÉ, un UV par sommet, une couleur (modulate
 		/// de la bande, RubanTexture.Verser).</summary>
 		public void TriangleUv(Vector2 a, Vector2 ua, Vector2 b, Vector2 ub, Vector2 c, Vector2 uc, Color col)
