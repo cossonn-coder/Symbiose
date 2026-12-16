@@ -94,7 +94,8 @@
 #         quitte seul — FENÊTRE MÉTÉO ⑥ (ex. -b smoke -i)
 #     -X  BANC DES OUTILS INCARNÉS : grille d'outils au sol (9 outils × neuf/émoussé/rouillé/manche
 #         cassé/sans manche) à ×4 et ×8, boîte aux lettres drapeau bas/levé + colis et chemin, aux
-#         4 vues ; images dans DOSSIER (outils_o*_x*.png, boite_o*_*.png) ; SANS Movie Maker, le jeu
+#         4 vues ; en tête l'inventaire visible (inventaire_*.png, pose_sol_x4.png — INVENTAIRE ②) ;
+#         images dans DOSSIER (outils_o*_x*.png, boite_o*_*.png) ; SANS Movie Maker, le jeu
 #         quitte seul — OUTILS INCARNÉS ⑦ (ex. -b full -X)
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
@@ -290,7 +291,7 @@ if [ -n "${COMPARAISON:-}" ]; then
   [ "$N" -eq 6 ]; exit
 fi
 if [ -n "${OUTILSBANC:-}" ]; then
-  grep -q '\[BancOutils\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/outils_o*.png "$SORTIE"/boite_o*.png; exit
+  grep -q '\[BancOutils\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/outils_o*.png "$SORTIE"/boite_o*.png "$SORTIE"/inventaire_*.png "$SORTIE"/pose_sol_*.png; exit
 fi
 if [ -n "${INSTRUMENTS:-}" ]; then
   grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit

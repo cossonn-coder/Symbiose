@@ -11,8 +11,8 @@ Série ATELIER & EAU (D153), sprint **①/9**. Conception FIGÉE le 2026-12-16 :
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_moteur_pont.md` — lieu `porte`, capacité, poser/ranger, usure, pont | **FAIT** 2026-12-16 (non commité) |
-| ② | `02_vue.md` — palette, inventaire visible, poser au clic, banc, §F5 | à faire |
+| ① | `01_moteur_pont.md` — lieu `porte`, capacité, poser/ranger, usure, pont | **FAIT** 2026-12-16 (`654c5102`) |
+| ② | `02_vue.md` — palette, inventaire visible, poser au clic, banc, §F5 | **FAIT** 2026-12-16 |
 
 ## Verdict ① (2026-12-16)
 - Golden **inchangé** `bce813af…`. Pont **0.6.36** : `porte`, `player.capacite_outils`, `poser_outil
@@ -30,11 +30,38 @@ Série ATELIER & EAU (D153), sprint **①/9**. Conception FIGÉE le 2026-12-16 :
   l'outil SUR SOI (on ne range pas à distance un outil posé au jardin). (e) `serialize.py` 346→348 LDC
   (🟡, une clé). Message de refus : « pas l'outil sur toi (…) » (clés `refus`/`outil_requis` inchangées).
 
+## Verdict ② (2026-12-16)
+- Golden **inchangé** `bce813af…` (pure vue). `dotnet build` **vert, 0 avertissement**.
+- Neufs : `world/CaseOutil.cs` (72 LDC), `world/WorldView.Inventaire.cs` (125), `world/WorldView.BancInventaire.cs` (48).
+  Touchés : `WorldView.Outils.cs` (177), `GesteIcon.cs` (`AuJardin` → `OutilAilleurs`), `WorldView.Controls.cs`
+  (2 lignes), `WorldView.Palette.cs`, `WorldView.Actions.cs` (commentaire), `WorldView.BancOutils.cs`,
+  `core/SimBridge.Outils.cs` (`PoserOutil`, `RangerOutil(outil?)`), `world/AtelierPanel.cs`, `tools/capture_vm.sh`.
+- Banc VM (`-b full -X`, lu) : 0 → 1 → 2 cases remplies, 3ᵉ saisie refusée « les mains pleines » (message au
+  HUD), capacité 3 forcée côté vue → 3ᵉ case vide, sécateur posé en (710, 1560) visible au sol à ×4.
+- **Écarts au kickoff** : (a) « Poser ici » du menu = mode pose : le clic gauche SUIVANT sur le jardin donne
+  le point (clic droit annule) — un menu ouvert sur la case n'a pas de point de sol sous la souris ; le
+  glisser-lâcher pose directement. (b) Case surlignée + curseur = l'outil ARMÉ (celui du geste courant s'il
+  est porté, sinon le tenu) — le moteur ne l'active qu'au geste, la vue l'annonce dès l'armement.
+  (c) Palette grisée aussi « à la boîte aux lettres » (lieu `boite`). (d) Onglet Atelier : « Ranger » offert
+  pour tout outil porté (pas seulement le tenu), lieu `porte` dit « sur toi ». (e) Le 3ᵉ cas « panier » n'est
+  vu au banc que par capacité forcée côté vue (le panier n'est pas tressable au banc).
+
+## §F5 (Nico, monde full)
+1. Cliquer un outil au jardin : il entre dans une case sous la palette ; changer de geste ne le repose PAS.
+2. Ramasser un 3ᵉ outil avec 2 cases pleines : refus « les mains pleines » + animation de refus.
+3. Glisser une case sur le jardin : l'outil tombe au point lâché. Clic droit → « Poser au sol » → clic au sol :
+   idem ; clic droit annule la pose en attente.
+4. Clic droit → « Ranger à l'Atelier » : la case se vide, Vigueur −2 ; l'outil est « rangé » dans l'Atelier.
+5. Palette : un geste dont l'outil est porté n'est pas grisé ; « au jardin » / « rangé » grisés (info-bulle) ;
+   armer un geste à l'outil rangé le saisit.
+6. Tresser un panier (Atelier) → 3 cases.
+7. Usure visible dans les cases (lame émoussée, manche cassé) ; case de l'outil armé surlignée ; curseur = son icône.
+8. Un outil posé dehors rouille au fil des semaines ; un outil porté, non.
+
 ## Série (ordre d'orchestration)
 ① inventaire → ② appentis_visible → ③ atelier_batiment → ④ brouette → ⑤ eau_arrosoir → ⑥ tonne_eau →
 ⑦ pergola_construite → ⑧ vannerie → ⑨ reliquats_frene (tous sous `sprints/joueur/outils/`).
 
 ## §REPRISE
-`/sprint-auto sprint_inventaire_outils` — lire `CLAUDE.md`, ce fichier, puis le premier kickoff « à faire »
-(① fait → **②** `02_vue.md` : la vue n'envoie plus `reposer_outil` au changement de geste ; lire
-`capacite_outils` et le lieu `porte`).
+Sprint **CLOS côté code** (①②). Reste : **F5 de Nico** (checklist §F5 ci-dessus), puis archiver sous
+`sprints/_clos/` ; suite de la série : `/sprint-auto sprint_appentis_visible`.

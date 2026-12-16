@@ -38,7 +38,7 @@ namespace Symbiose
 		private bool _actif;
 		private bool _verrouille;
 		private bool _pressenti;
-		private bool _auJardin;
+		private string _outilAilleurs;   // lieu de l'outil s'il n'est pas sur soi
 		private string _nom;
 
 		// Callback d'ÉDITION (T1) : le clic DROIT sur un slot ouvre le menu
@@ -67,17 +67,18 @@ namespace Symbiose
 			}
 		}
 
-		/// <summary>OUTILS INCARNÉS ⑦ (D9) : l'outil de ce geste est resté AU JARDIN — l'icône
-		/// s'estompe et l'info-bulle le dit ; le geste reste cliquable (le moteur refusera
-		/// tant qu'on n'est pas allé chercher l'outil).</summary>
-		public bool AuJardin
+		/// <summary>OUTILS INCARNÉS ⑦ (D9) / INVENTAIRE ② (D153) : l'outil de ce geste n'est pas
+		/// sur soi — « au jardin », « rangé », « à la boîte aux lettres » (null = porté ou geste
+		/// sans outil). L'icône s'estompe et l'info-bulle le dit ; le geste reste cliquable (un
+		/// outil rangé se saisit en l'armant, le moteur refuse les autres).</summary>
+		public string OutilAilleurs
 		{
-			get => _auJardin;
+			get => _outilAilleurs;
 			set
 			{
-				if (_auJardin == value) return;
-				_auJardin = value;
-				if (!_pressenti) TooltipText = value ? $"{_nom} — outil au jardin" : _nom;
+				if (_outilAilleurs == value) return;
+				_outilAilleurs = value;
+				if (!_pressenti) TooltipText = value != null ? $"{_nom} — outil {value}" : _nom;
 				QueueRedraw();
 			}
 		}
@@ -151,13 +152,13 @@ namespace Symbiose
 			{
 				float bord = (Taille - IconeGeste.Cote * EchelleIcone) / 2f;
 				DrawTexture(icone, new Vector2(bord, bord),
-							_verrouille || _auJardin ? new Color(0.5f, 0.5f, 0.5f, 0.55f) : Colors.White);
+							_verrouille || _outilAilleurs != null ? new Color(0.5f, 0.5f, 0.5f, 0.55f) : Colors.White);
 				return;
 			}
 
 			// Le pictogramme, dans la teinte de la famille — estompé si verrouillé.
 			Color c = CouleurFamille(_verrouille ? '·' : PictoKind());
-			if (_verrouille || _auJardin) c = c.Darkened(0.5f) with { A = 0.55f };
+			if (_verrouille || _outilAilleurs != null) c = c.Darkened(0.5f) with { A = 0.55f };
 			// Pressenti : une seule teinte sombre, quelle que soit la famille.
 			if (_pressenti) c = new Color(0.75f, 0.75f, 0.75f);   // gris, assombri par SelfModulate
 			DessinerPicto(PictoKind(), c);

@@ -66,7 +66,8 @@ namespace Symbiose
 			var etat = o["etat"].AsGodotArray();
 			var pieces = o["pieces"].AsGodotDictionary();
 			Ligne($"• {WorldView.NomObjet(id)} — {Lieu(lieu)} — {EtatEnMots(etat)}");
-			if (lieu == "main") Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil());
+			if (lieu == "main" || lieu == "porte")   // inventaire ② : tout outil porté se range
+				Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
 			if (lieu != "atelier") return;
 			if (Contient(etat, "emousse")) Bouton($"Affûter le {WorldView.NomObjet(id)}", () => Bridge.Affuter(id));
 			bool abime = Contient(etat, "manche_casse") || Contient(etat, "sans_manche") || Contient(etat, "manche_use");
@@ -97,7 +98,7 @@ namespace Symbiose
 
 		private static string Lieu(string lieu) => lieu switch
 		{
-			"main" => "en main", "atelier" => "rangé ici", "jardin" => "laissé au jardin",
+			"main" => "en main", "porte" => "sur toi", "atelier" => "rangé ici", "jardin" => "laissé au jardin",
 			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
 		};
 

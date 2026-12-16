@@ -72,6 +72,7 @@ namespace Symbiose
 			ChargerSlotsPersistes();   // layout sauvegardé (par verbe) → indices
 			AutoRemplirSlots();        // complète les slots restés libres
 			BuildTiroir();             // bouton en bas de barre + panneau (WorldView.Tiroir.cs)
+			BuildInventaire();         // cases des outils portés sous la barre (WorldView.Inventaire.cs)
 			VerifierIcones();          // debug : chaque geste a sa grille 16×16 (ICÔNES ②)
 			RebuildPaletteIcons();
 		}

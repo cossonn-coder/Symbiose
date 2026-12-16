@@ -184,7 +184,8 @@ namespace Symbiose
 				if (mb.ButtonIndex == MouseButton.WheelDown)
 				{ if (PlancheActive) PlancheMolette(-1); else StepZoom(-1); }
 				// Clic droit : repose l'objet en main (GESTES LISIBLES ④), sinon rien.
-				if (mb.ButtonIndex == MouseButton.Right && LacherObjetEnMain()) return;
+				// Inventaire ② : il annule d'abord une pose d'outil en attente (WorldView.Inventaire.cs).
+				if (mb.ButtonIndex == MouseButton.Right && (AnnulerPoseOutil() || LacherObjetEnMain())) return;
 				if (mb.ButtonIndex == MouseButton.Left)
 				{
 					// Tiroir ouvert : un clic AILLEURS (ceux du tiroir n'arrivent pas
@@ -209,7 +210,8 @@ namespace Symbiose
 					// « Semis intérieur » depuis D148 — WorldView.SemisInterieur.cs).
 					// Outils incarnés ⑦ : la boîte aux lettres (colis + Courrier) et un outil
 					// posé au jardin (le saisir) passent avant le geste (WorldView.Boite/.Outils.cs).
-					if (ClicSurBoite(canvas) || ClicSurOutil(canvas))
+					// Inventaire ② : « Poser au sol » attend ce clic pour le point (avant tout).
+					if (ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");

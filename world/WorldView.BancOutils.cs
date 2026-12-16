@@ -5,7 +5,8 @@
 //    vue en entier à ×4 et en partie à ×8 ;
 //  • la BOÎTE AUX LETTRES drapeau bas puis levé avec deux colis, et le chemin dans la lisière ;
 //  • aux 4 orientations de vue D35. Une image par cadrage dans le dossier donné :
-//    `outils_o{vue}_x{palier}.png`, `boite_o{vue}_{bas|leve}.png`.
+//    `outils_o{vue}_x{palier}.png`, `boite_o{vue}_{bas|leve}.png` ;
+//  • en tête, l'INVENTAIRE visible (inventaire ②) : `inventaire_*.png`, `pose_sol_x4.png`.
 // Inactif sans `--capture-outils=DIR` (`tools/capture_vm.sh -b full -X DIR`). Sans Movie
 // Maker : temps réel, le jeu quitte seul. Les états de la boîte sont forcés côté vue
 // (PoserEtat) : le moteur n'est pas touché.
@@ -29,6 +30,7 @@ namespace Symbiose
 			if (CaptureOutils == null || _camera == null || _bridge == null) return;
 			await ToSignal(GetTree().CreateTimer(5.0), SceneTreeTimer.SignalName.Timeout);
 			GD.Print("[BancOutils] DEBUT");
+			await BancInventaire();   // inventaire visible (WorldView.BancInventaire.cs, inventaire ②)
 			for (int o = 0; o < 4; o++)
 			{
 				if (o > 0)
