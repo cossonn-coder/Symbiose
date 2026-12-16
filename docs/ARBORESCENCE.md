@@ -93,6 +93,7 @@ dans la carte : leur nom est déductible du dossier.
 | `eau/` | `conception_hydrologie_marecage.md` |
 | `climat/` | `conception_calendrier_unique.md`, `conception_meteo.md`, `conception_meteo_champs.md`, `conception_thermique_microclimat.md`, `conception_vent_evapotranspiration.md` |
 | `peripherie/` | `conception_peripherie.md` |
+| `topologie/` | `etude_geologie_erosion.md` *(D158 : relief, géologie et érosion depuis la graine)* |
 
 ### `vegetal/` — physiologie et populations végétales
 
