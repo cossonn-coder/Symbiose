@@ -2,7 +2,7 @@
 
 Figée le 2026-12-17 avec Nico. Correctif inséré dans la série ATELIER & EAU (D153) entre
 `sprint_appentis_visible` (②) et `sprint_atelier_batiment` (③). Sprint :
-`sprints/joueur/outils/sprint_finitions_inventaire/`. Golden **intact** partout.
+`sprints/_clos/sprint_finitions_inventaire/`. Golden **intact** partout.
 
 ## Principe
 

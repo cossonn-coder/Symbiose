@@ -2,7 +2,7 @@
 SYMBIOSE — tests/test_appentis_lieu.py
 Sprint APPENTIS VISIBLE ① (D153 §3) : l'appentis, lieu du monde.
 
-Couvre (kickoff `sprints/joueur/outils/sprint_appentis_visible/01_moteur_pont.md`) :
+Couvre (kickoff `sprints/_clos/sprint_appentis_visible/01_moteur_pont.md`) :
   1. Géométrie : rectangle DANS l'emprise de la maison, contre un pignon est/ouest ;
      côté stable pour un seed, varie entre seeds.
   2. Opt-in : posé en monde `full`, absent en `smoke` ; `world.appentis` au pont.

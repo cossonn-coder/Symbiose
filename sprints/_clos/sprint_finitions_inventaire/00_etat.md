@@ -76,6 +76,15 @@ Pas de DeepSeek. Petit sprint (vue + une option d'init de test).
 4. Automate branché (A) : ses gestes ont la même taille à ×4, ×8, ×16 — celle du curseur.
 5. (placeholders) disposition des outils sous l'abri : lisible ? un manche mord-il sur le bardage du bout ?
 
+## Verdict F5 (Nico, 2026-12-17)
+- ① validés : b (une seule surbrillance), c (clic droit désarme), e (« Prendre » arme — mais la hache
+  abat toute la forêt d'un coup), f (panier offert). **Non** : a (curseur ≠ outil), d (outil posé
+  encore ramassé automatiquement).
+- ② validés : b, c (pignon), d (gestes automate). a : pas assez de place sous l'abri, arbres opaques →
+  onglets plein écran montrant la pièce (D166). e : le broyeur est mis d'office dans le panier en osier.
+- Reliquats → **D172** ; D163 et D167 fermées (`DETTE_ARCHIVE.md`). Sprint archivé ici, avec
+  `sprint_appentis_visible`.
+
 ## §REPRISE
-Sprint **clos côté code** (① et ② faits). Reste : F5 de Nico (§F5 ① et ②), puis archiver ce sprint et
-`sprint_appentis_visible` sous `sprints/_clos/`, puis `/sprint-auto sprint_atelier_batiment`.
+Sprint **archivé** après F5 partiel. Suite : `/conception D172` (bugs du F5), puis
+`/sprint-auto sprint_atelier_batiment`.
