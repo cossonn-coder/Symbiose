@@ -589,6 +589,7 @@ namespace Symbiose
 					// Le curseur-geste répond : son mouvement, ou le « non » (④).
 					JouerAnimationCurseur(applied ? AnimationGeste.Sorte.Execution : AnimationGeste.Sorte.Refus);
 					ApplySnapshot(act.Result["snapshot"].AsGodotDictionary());
+					ApresPriseOutil(applied);   // outil pris sous l'abri → son geste (finitions ②, D5)
 					// Un arbre tolère de petits écarts avant de recuire (CleStable.cs) ; pas le geste du joueur.
 					if (applied && targetNode != null && IsInstanceValid(targetNode)) targetNode.Invalidate();
 					// Flash de la plante ciblée — APRÈS ApplySnapshot : si elle

@@ -5,10 +5,12 @@
 //    (`CorpsMaison`) : sans cela l'abri serait DANS la boîte des murs, invisible. Le faîte garde
 //    l'axe de l'emprise entière (les pignons restent est/ouest) ; l'ombre portée et la zone de
 //    clic du hub gardent l'emprise du moteur (c'est elle qui ombre le jardin) ;
-//  • le nœud AppentisNode (abri, tas de bois, outils rangés pendus), reconstruit avec la maison
+//  • le nœud AppentisNode (abri, tas de bois, outils rangés couchés), reconstruit avec la maison
 //    (rotation D35), dans l'état lu au pont (`player.appentis.tas`, outils au lieu `appentis`) ;
 //  • le CLIC sur l'abri : ouvre l'onglet Appentis (le stock en mots). L'Atelier reste un onglet
 //    du hub ; tant qu'aucun Atelier n'est bâti, « construire » y reçoit le refus du moteur.
+//    FINITIONS INVENTAIRE ② (D1/D5) : un clic SUR un outil couché sous l'abri le PREND — saisi
+//    (`saisir_outil`, créneau des actions), puis, accepté, son geste principal armé (ArmerOutilPris).
 // Lecture TOLÉRANTE : `world.appentis` absent ou nul (smoke, bancs, vieux pont) → maison entière,
 // pas d'appentis.
 //
@@ -25,6 +27,7 @@ namespace Symbiose
 	{
 		private AppentisNode _appentis;
 		private string _appentisTas = "vide";
+		private string _armerApresPrise;   // outil pris sous l'abri : armer son geste si accepté
 
 		// Lecture du bloc `world.appentis` (null si absent).
 		private static GDict GeometrieAppentis(GDict world) =>
@@ -86,10 +89,26 @@ namespace Symbiose
 		private bool ClicSurAppentis(Vector2 canvas)
 		{
 			if (!IsInstanceValid(_appentis) || _appentis.GetParent() != _objects || _appentis.ZIndex != 0) return false;
+			string outil = _appentis.OutilSous(canvas, Mathf.Max(OutilPickMinPx, OutilPickCm * PxPerCmX));
+			if (outil != null)
+			{
+				CommandeOutil(() => _bridge.SaisirOutil(outil), $"saisir {outil} (appentis)");
+				if (_pendingAction != null) _armerApresPrise = outil;
+				return true;
+			}
 			Vector2 milieu = _appentis.Position - new Vector2(0f, AppentisNode.AttacheCm * PxPerCmZ);
 			if (canvas.DistanceTo(milieu) > AppentisNode.LongCm / 2f * PxPerCmX) return false;
 			OuvrirConsultation("Appentis");
 			return true;
+		}
+	
+		/// <summary>Réponse de la commande d'outil (WorldView._Process, après le snapshot) : l'outil
+		/// pris sous l'abri est en main → son geste principal s'arme (même chemin que « Prendre »).</summary>
+		private void ApresPriseOutil(bool applique)
+		{
+			string id = _armerApresPrise;
+			_armerApresPrise = null;
+			if (applique && id != null) ArmerOutilPris(id);
 		}
 	}
 }

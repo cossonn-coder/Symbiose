@@ -38,16 +38,27 @@ namespace Symbiose
 		private Vector2 _apexA, _apexB; // extrémités du FAÎTE (toit 2 pans + croupe)
 		private int _front;             // coin avant (le plus bas écran) = ancrage
 		private int _westWall;          // mur-monde ouest (0..3) → pignon essenté
+		private bool _faiteEstOuest;    // faîte le long de X monde (apexA côté x0) ; sinon le long de Y
 
 		// Setup : appelé une fois par build (et par rotation). Déclenche _Draw.
 		public void Setup(Vector2[] corners, Vector2 upWall, Vector2 apexA,
-						  Vector2 apexB, int front, int westWall)
+						  Vector2 apexB, int front, int westWall, bool faiteEstOuest)
 		{
 			_corners = corners; _upWall = upWall;
 			_apexA = apexA; _apexB = apexB;
-			_front = front; _westWall = westWall;
+			_front = front; _westWall = westWall; _faiteEstOuest = faiteEstOuest;
 			QueueRedraw();
 		}
+
+		/// <summary>Extrémité du faîte au-dessus du coin `i` (0 nw, 1 ne, 2 se, 3 sw), choisie en
+		/// MONDE : faîte est-ouest → apexA (x0) pour nw/sw ; faîte nord-sud → apexA (y0) pour nw/ne.
+		/// FINITIONS INVENTAIRE ② (D8) : l'ancien choix « la plus proche À L'ÉCRAN » se trompait
+		/// dès que le corps est rogné par l'appentis (650 × 800 cm, faîte sur l'axe COURT) : en iso,
+		/// l'autre bout du faîte paraît plus proche → aucun mur pignon, triangle disparu aux 4 vues.</summary>
+		internal static int CoteApex(int i, bool faiteEstOuest) =>
+			faiteEstOuest ? (i == 0 || i == 3 ? 0 : 1) : (i <= 1 ? 0 : 1);
+
+		private Vector2 Apex(int i) => CoteApex(i, _faiteEstOuest) == 0 ? _apexA : _apexB;
 
 		// Hash déterministe → [0,1) : même mix xorshift que SolTexture/PlantRenderer
 		// (un seul langage de bruit dans le rendu). Sert le grain des moellons et le
@@ -256,11 +267,10 @@ namespace Symbiose
 		private void DrawRoofPane(int w)
 		{
 			// Bas du pan = arête haute du mur w ; haut du pan = faîte. Le faîte est un
-			// SEGMENT (_apexA..B) : on choisit l'extrémité de faîte la plus proche de
-			// chaque coin bas pour que les 4 pans (2 grands + 2 croupes) se ferment.
+			// SEGMENT (_apexA..B) : chaque coin bas monte à l'extrémité de faîte de SON
+			// côté (Apex) pour que les 4 pans (2 grands + 2 croupes) se ferment.
 			Vector2 b0 = _corners[w] + _upWall, b1 = _corners[(w + 1) % 4] + _upWall;
-			Vector2 r0 = b0.DistanceSquaredTo(_apexA) <= b0.DistanceSquaredTo(_apexB) ? _apexA : _apexB;
-			Vector2 r1 = b1.DistanceSquaredTo(_apexA) <= b1.DistanceSquaredTo(_apexB) ? _apexA : _apexB;
+			Vector2 r0 = Apex(w), r1 = Apex((w + 1) % 4);
 			float light = WallLight(w) * 0.9f;   // le toit est plus incliné → un peu plus sombre
 
 			_lot.Polygone(new[] { b0, b1, r1, r0 }, Lit(Palette16.ArdoiseSombre, light));
@@ -304,8 +314,7 @@ namespace Symbiose
 
 			int w = 2;
 			Vector2 b0 = _corners[w] + _upWall, b1 = _corners[(w + 1) % 4] + _upWall;
-			Vector2 r0 = b0.DistanceSquaredTo(_apexA) <= b0.DistanceSquaredTo(_apexB) ? _apexA : _apexB;
-			Vector2 r1 = b1.DistanceSquaredTo(_apexA) <= b1.DistanceSquaredTo(_apexB) ? _apexA : _apexB;
+			Vector2 r0 = Apex(w), r1 = Apex((w + 1) % 4);
 			// Centre du pan, à mi-pente : base de la lucarne.
 			Vector2 baseL = b0.Lerp(b1, 0.5f).Lerp(r0.Lerp(r1, 0.5f), 0.42f);
 			Vector2 up = (r0.Lerp(r1, 0.5f) - b0.Lerp(b1, 0.5f)).Normalized();

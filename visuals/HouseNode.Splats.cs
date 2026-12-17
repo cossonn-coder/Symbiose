@@ -93,13 +93,10 @@ namespace Symbiose
 
 		private static string Cote(float sens) => sens > 0f ? "gauche" : "droite";
 
-		/// <summary>Extrémités de faîte au-dessus des 2 coins hauts du mur `w` (ancien DrawRoofPane).</summary>
+		/// <summary>Extrémités de faîte au-dessus des 2 coins hauts du mur `w`.</summary>
 		private (Vector2 R0, Vector2 R1) Faite(int w)
 		{
-			Vector2 b0 = _corners[w] + _upWall, b1 = _corners[(w + 1) % 4] + _upWall;
-			Vector2 r0 = b0.DistanceSquaredTo(_apexA) <= b0.DistanceSquaredTo(_apexB) ? _apexA : _apexB;
-			Vector2 r1 = b1.DistanceSquaredTo(_apexA) <= b1.DistanceSquaredTo(_apexB) ? _apexA : _apexB;
-			return (r0, r1);
+			return (Apex(w), Apex((w + 1) % 4));   // choix en monde (HouseNode.Apex, D8)
 		}
 
 		/// <summary>Mur PIGNON : ses deux coins hauts montent au même bout de faîte (triangle vertical).</summary>

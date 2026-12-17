@@ -4,16 +4,19 @@
 // Trois choses dessinées, dans cet ordre (le plus loin d'abord) :
 //   1. l'abri (`appentis`, cuit en 4 lacets) — face OUVERTE tournée hors de la maison ;
 //   2. le TAS DE BOIS (`appentis_tas`, pose = le mot du pont ; rien si `vide`), sous le pan ;
-//   3. les OUTILS RANGÉS (lieu `appentis`) pendus à la sablière : leur icône (IconeOutil, dans
-//      leur état : émoussé, rouillé, manche cassé…) — nœud enfant sans matériau de palette.
+//   3. les OUTILS RANGÉS (lieu `appentis`) COUCHÉS SOUS L'ABRI (FINITIONS INVENTAIRE ②, D1) : de
+//      VRAIS outils (OutilNode, pièces cuites dans leur état : émoussé, rouillé, manche cassé…),
+//      comme au jardin — axe long ∥ est-ouest monde, donc perpendiculaire au pignon : côte à côte,
+//      sur deux rangs (longs au milieu, courts devant la face ouverte), à côté du tas. Les icônes
+//      pendues de l'appentis ② (trop grosses au F5) restent dans DessinerOutilsPendus, non appelé.
 // La vue montre, elle ne décide rien : charge du tas et lieu des outils viennent du moteur.
 //
 // Les cotes ci-dessous sont LUES par la cuisson (tools/splat/recettes/appentis.js, `dimCm`) :
 // les changer recuit la pièce à la nouvelle taille. Elles recopient l'emprise du moteur
 // (sim/appentis_lieu.py LONG_CM, PROF_CM, HAUTEUR_CM) — la pièce est cuite, pas étirée.
 //
-// 📖 Pédagogie Godot : un enfant se dessine APRÈS son parent — les icônes des outils passent
-// donc par-dessus l'abri sans tri. Le choix du LACET (PiecesSol.Lacet) projette la direction
+// 📖 Pédagogie Godot : un enfant se dessine APRÈS son parent — les outils passent donc par-dessus
+// l'abri ; ENTRE eux, l'ordre des enfants fait le tri (du fond de l'écran vers l'avant). Le choix du LACET (PiecesSol.Lacet) projette la direction
 // MONDE « hors de la maison » à l'écran : la même pièce tourne avec la vue D35.
 //
 // Repli sans splats : un pan, trois poteaux et un tas en aplats. Golden non concerné.
@@ -35,6 +38,15 @@ namespace Symbiose
 		// ouverte depuis le centre, z le long du pignon), taille des icônes pendues.
 		private const float TasXCm = 30f, TasZCm = -70f, OutilXCm = 62f, OutilZ0Cm = 10f, OutilPasCm = 32f;
 		private const float OutilHautCm = 150f, OutilTailleCm = 55f;
+		// Outils COUCHÉS (D1, placeholders F5) : rang des longs (≥ 70 cm, centre x = +15 : le manche
+		// le plus long dépasse à peine de la face ouverte) et rang des courts devant (x = +60), chacun
+		// réparti sur sa plage de z, à côté du tas (TasZCm < 0). Placement MONDE, fixe aux 4 vues :
+		// mesuré au banc, le bardage du bout tourné vers la caméra cache le sol au fond (x < 0) dès
+		// |z| > ~40 → les têtes au fond des derniers longs peuvent mordre sur lui dans UNE des deux
+		// vues ouvertes (à juger au F5).
+		private const float RangLongXCm = 15f, RangLongZ0Cm = -35f, RangLongZ1Cm = 125f;
+		private const float RangCourtXCm = 60f, RangCourtZ0Cm = -5f, RangCourtZ1Cm = 135f;
+		private static readonly HashSet<string> OutilsLongs = new() { "hache", "pioche", "beche", "grelinette" };
 		private static readonly Color Bois = new("8a6a48"), Ardoise = new("56606a"), Ecorce = new("6e5038"),
 			BoutScie = new("d8b884"), Lien = new("a08a4a");
 
@@ -50,7 +62,8 @@ namespace Symbiose
 		private string _cle = "";
 		private int _signature = int.MinValue;
 		private readonly Passes _passes = new();
-		private Node2D _pendus;
+		private Node2D _ranges;          // les OutilNode couchés sous l'abri (D1)
+		private bool _rangesSales = true;
 
 		/// <summary>Charge du tas et outils rangés (id, état). Redessine s'ils changent.</summary>
 		public void PoserEtat(string tas, IEnumerable<(string Id, string[] Etat)> outils)
@@ -63,7 +76,7 @@ namespace Symbiose
 			_outils.Clear();
 			_outils.AddRange(l);
 			QueueRedraw();
-			_pendus?.QueueRedraw();
+			_rangesSales = true;
 		}
 
 		/// <summary>Lu par le banc.</summary>
@@ -71,13 +84,13 @@ namespace Symbiose
 
 		public override void _Ready()
 		{
-			_pendus = new Node2D { Name = "OutilsPendus" };
-			_pendus.Draw += DessinerOutils;
-			AddChild(_pendus);
+			_ranges = new Node2D { Name = "OutilsRanges" };
+			AddChild(_ranges);
 		}
 
 		public override void _Process(double delta)
 		{
+			if (_rangesSales) Ranger();
 			int s = StructuresSplats.Signature();
 			if (s == _signature) return;
 			_signature = s;
@@ -115,8 +128,51 @@ namespace Symbiose
 				PiecesSol.Poser(lot, j, new PiecesSol.Cle(r, 100, c, lacet, v), centre, StructuresSplats.Code(teinte(couches[c])));
 		}
 
-		// Les outils rangés, pendus à la sablière : icône dans son état, la tête en bas.
-		private void DessinerOutils()
+		/// <summary>Outil rangé sous la souris (canvas du monde), ou null — le clic le PREND (D5).</summary>
+		public string OutilSous(Vector2 canvas, float rayonPx)
+		{
+			if (!Ouvert || _ranges == null) return null;
+			string id = null;
+			foreach (var n in _ranges.GetChildren())
+				if (n is OutilNode o && !o.IsQueuedForDeletion())
+				{
+					float d = canvas.DistanceTo(Position + o.Position + o.CentreClic);
+					if (d < rayonPx) { rayonPx = d; id = o.Outil; }
+				}
+			return id;
+		}
+
+		// Les outils rangés COUCHÉS sous l'abri (D1) : un OutilNode par outil, dans son état, sur
+		// deux rangs ; enfants triés du fond de l'écran vers l'avant. Rien quand l'abri tourne le dos.
+		private void Ranger()
+		{
+			if (_ranges == null) return;
+			_rangesSales = false;
+			foreach (var n in _ranges.GetChildren()) n.QueueFree();
+			if (!Ouvert) return;
+			var poses = new List<OutilNode>();
+			foreach (bool longs in new[] { true, false })
+			{
+				var rang = _outils.FindAll(o => OutilsLongs.Contains(o.Id) == longs
+					&& System.Array.IndexOf(OutilNode.Outils, o.Id) >= 0);
+				rang.Sort((a, b) => System.Array.IndexOf(OutilNode.Outils, a.Id).CompareTo(System.Array.IndexOf(OutilNode.Outils, b.Id)));
+				float z0 = longs ? RangLongZ0Cm : RangCourtZ0Cm, z1 = longs ? RangLongZ1Cm : RangCourtZ1Cm;
+				float pas = (z1 - z0) / Mathf.Max(rang.Count, 1);
+				for (int i = 0; i < rang.Count; i++)
+				{
+					var n = new OutilNode { Name = "Range_" + rang[i].Id, Outil = rang[i].Id, MondeCm = MondeCm,
+						Position = Local(longs ? RangLongXCm : RangCourtXCm, z0 + (i + 0.5f) * pas, 0f) };
+					n.PoserEtat(rang[i].Etat);
+					poses.Add(n);
+				}
+			}
+			poses.Sort((a, b) => a.Position.Y.CompareTo(b.Position.Y));
+			foreach (var n in poses) _ranges.AddChild(n);
+		}
+
+		// APPENTIS VISIBLE ② (gardé, plus appelé depuis D1) : les outils rangés pendus à la
+		// sablière, icône dans son état, la tête en bas — dessinés sur `cible`.
+		private void DessinerOutilsPendus(CanvasItem cible)
 		{
 			if (!Ouvert) return;
 			float taille = OutilTailleCm * WorldView.PxPerCmZ;
@@ -126,9 +182,9 @@ namespace Symbiose
 				var tex = IconeOutil.Texture(_outils[i].Id, _outils[i].Etat, 4);
 				Vector2 haut = Local(OutilXCm, OutilZ0Cm + i * pas, OutilHautCm);
 				if (tex != null)
-					_pendus.DrawTextureRect(tex, new Rect2(haut - new Vector2(taille / 2f, 0f), new Vector2(taille, taille)), false);
+					cible.DrawTextureRect(tex, new Rect2(haut - new Vector2(taille / 2f, 0f), new Vector2(taille, taille)), false);
 				else
-					_pendus.DrawRect(new Rect2(haut - new Vector2(1f, 0f), new Vector2(2f, taille)), Bois);
+					cible.DrawRect(new Rect2(haut - new Vector2(1f, 0f), new Vector2(2f, taille)), Bois);
 			}
 		}
 

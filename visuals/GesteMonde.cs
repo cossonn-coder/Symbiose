@@ -11,6 +11,9 @@
 // chaud` : le pixel actif de l'outil tombe pile sur le point visé, comme pour le curseur
 // (le point chaud ne bouge pas d'une image à l'autre, c'est le dessin qui bouge).
 // Le RETARD de départ étale plusieurs gestes du même tick dans le temps.
+// FINITIONS INVENTAIRE ② (D9) : la TAILLE, elle, ne suit plus le zoom — le sprite est à
+// l'échelle 1/palier, que la caméra (palier) puis le SubViewport (×2) ramènent à 2 px écran
+// par pixel de dessin, comme le curseur, à tous les paliers. La POSITION reste dans le monde.
 
 using Godot;
 
@@ -39,6 +42,7 @@ namespace Symbiose
 
 		public override void _Process(double delta)
 		{
+			Scale = Vector2.One / WorldView.CurrentZoom;   // taille écran constante (D9)
 			if (_attente > 0) { _attente -= delta; return; }
 			_echeance -= delta;
 			if (_echeance > 0) return;

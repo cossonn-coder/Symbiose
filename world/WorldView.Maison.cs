@@ -136,7 +136,7 @@ namespace Symbiose
 			// Mur-monde OUEST (index 3) porte le pignon essenté d'ardoise (exposé
 			// au vent d'ouest). HouseNode gère l'ordre peintre et le détail.
 			var node = new HouseNode();
-			node.Setup(c, upWall, apexA, apexB, front, westWall: 3);
+			node.Setup(c, upWall, apexA, apexB, front, westWall: 3, faiteEstOuest: longEastWest);
 			_house.AddChild(node);
 			// OMBRES MURS ② (D156) : ombres des plantes reçues, juste au-dessus du dessin de la maison.
 			BuildOmbresRecuesMaison(c, upWall, apexA, apexB, front, anchor, x0, x1, y0, y1, wallCm, heightCm, longEastWest);
@@ -178,8 +178,8 @@ namespace Symbiose
 			if (faiteEstOuest)
 			{
 				Vector2 b0 = c[2] + upWall, b1 = c[3] + upWall;   // égout, comme HouseNode.Faite(2)
-				Vector2 r0 = b0.DistanceSquaredTo(apexA) <= b0.DistanceSquaredTo(apexB) ? apexA : apexB;
-				Vector2 r1 = b1.DistanceSquaredTo(apexA) <= b1.DistanceSquaredTo(apexB) ? apexA : apexB;
+				Vector2 r0 = HouseNode.CoteApex(2, true) == 0 ? apexA : apexB;   // choix en monde (D8)
+				Vector2 r1 = HouseNode.CoteApex(3, true) == 0 ? apexA : apexB;
 				float pente = (heightCm - wallCm) / (y1 - (y0 + y1) / 2f);   // faîte à mi-profondeur
 				recepteurs.Add(Recepteur.Plan(new[] { b0, b1, r1, r0 }, y1, wallCm, pente, x0, x1));
 			}

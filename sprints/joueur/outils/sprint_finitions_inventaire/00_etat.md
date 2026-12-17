@@ -19,7 +19,7 @@ Pas de DeepSeek. Petit sprint (vue + une option d'init de test).
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_inventaire.md` — bug ramassage, curseur outil, surlignage, clic droit, prendre, panier test (pont 0.6.38) | **fait côté code** 2026-12-17 (golden `bce813af…` intact, build vert 0 avert., test_sim_server 380/380, outils_objets/appentis/appentis_lieu verts) — F5 attendu |
-| ② | `02_appentis_automate.md` — vrais outils sous l'abri, pignon, gestes automate ×2, banc, §F5 | à faire |
+| ② | `02_appentis_automate.md` — vrais outils sous l'abri, pignon, gestes automate ×2, banc, §F5 | **fait côté code** 2026-12-17 (golden `bce813af…` intact, build vert 0 avert., banc `-b full -X` lu) — F5 attendu |
 
 ## Verdict ① (2026-12-17)
 - D6 : `ClicSurOutil` cède la main si un geste est armé et qu'une plante/pot est sous le curseur ;
@@ -37,6 +37,30 @@ Pas de DeepSeek. Petit sprint (vue + une option d'init de test).
 - Banc : `world/WorldView.BancFinitions.cs` (finitions_*.png), joué en fin de `BancInventaire`.
 - Taille : `SimBridge.cs` 359 LDC et `WorldView.cs` 322 (🟡 préexistants, +1 ligne chacun).
 
+## Verdict ② (2026-12-17)
+- D8 pignon — **cause établie** (calcul + banc) : HouseNode choisissait le bout de faîte de chaque coin
+  « le plus proche À L'ÉCRAN ». Sur le corps rogné (650 × 800 cm, faîte gardé sur l'axe X devenu le
+  plus COURT), en iso l'autre bout paraît plus proche → aucun mur reconnu pignon (`Pignon(w)` faux)
+  aux 4 vues, maison entière intacte. Correctif : choix en MONDE (`HouseNode.CoteApex`, faîte
+  est-ouest → apexA pour nw/sw ; nord-sud → nw/ne), passé par `Setup(…, faiteEstOuest)` ; même règle
+  dans `BuildOmbresRecuesMaison`. Ombre portée et hub gardent l'emprise moteur (inchangé). Banc
+  `maison_o{0..3}_x{1,2,4}.png` : triangle vertical (essentage) au-dessus du mur rogné aux 4 vues.
+- D1 : `AppentisNode` pose de VRAIS `OutilNode` (pièces cuites, état) couchés sous l'abri, axe ∥ X
+  monde (⊥ pignon), 2 rangs : longs (hache, pioche, bêche, grelinette) x = +15, z ∈ [−35, 125] ;
+  courts x = +60, z ∈ [−5, 135] ; placement MONDE fixe aux 4 vues, rien si l'abri tourne le dos.
+  Icônes pendues gardées (`DessinerOutilsPendus`, plus appelé). Clic sur un outil rangé
+  (`AppentisNode.OutilSous`, dans `ClicSurAppentis`) → `saisir_outil` puis, accepté,
+  `ArmerOutilPris` (hook `ApresPriseOutil` après le snapshot dans `WorldView._Process`, +1 ligne).
+  Mesuré : le bardage du bout tourné vers la caméra cache le sol au fond (x < 0) dès |z| > ~40 → les
+  têtes des derniers longs peuvent mordre dessus dans UNE des deux vues ouvertes (à juger au F5).
+- Banc lu (`appentis_o{1,2}_*`, vues ouvertes) : outils couchés lisibles, états visibles ; le broyeur
+  (debout, 80 cm) masque une partie du rang des longs en vue 2 ; en vue 1 un manche long passe
+  par-dessus le tas (les outils sont dessinés après le tas). Planche-montage non faite (pas de PIL sur
+  la VM) : images une à une. Les arbres/lianes ne sont pas dans `_plantNodes` → encore devant l'abri.
+- D9 : `GesteMonde.Scale = 1/palier` → 16 px internes = 32 px écran à ×4, ×8, ×16 (banc `geste_auto_x*`).
+- Banc `WorldView.BancAppentis.cs` : maison ×1/×2/×4, abri outils neufs puis usés (plantes masquées),
+  geste d'automate à 3 paliers (vue 0). Taille : `WorldView.cs` 323 LDC (🟡 préexistant, +1).
+
 ## §F5 ① (Nico)
 1. Tenir le sécateur : le curseur EST le sécateur ; émoussé, le curseur le montre.
 2. Une seule surbrillance (le geste) ; les cases d'inventaire ne ressemblent plus aux gestes.
@@ -45,7 +69,13 @@ Pas de DeepSeek. Petit sprint (vue + une option d'init de test).
 5. Onglet Atelier → « Prendre » un outil rangé : il arrive en main, son geste est armé.
 6. Paramètres → « Panier offert (test) » → nouveau jardin : 3 cases.
 
+## §F5 ② (Nico)
+1. Ranger un outil : il apparaît **couché sous l'abri, comme au jardin** ; émoussé/rouillé/manche cassé se voient.
+2. Cliquer un outil rangé : il arrive en main, geste armé.
+3. Maison raccourcie : le triangle du pignon est là, aux 4 vues.
+4. Automate branché (A) : ses gestes ont la même taille à ×4, ×8, ×16 — celle du curseur.
+5. (placeholders) disposition des outils sous l'abri : lisible ? un manche mord-il sur le bardage du bout ?
+
 ## §REPRISE
-`/sprint-auto sprint_finitions_inventaire` — lire `CLAUDE.md`, ce fichier, puis le premier kickoff
-« à faire » (① fait côté code → **②** `02_appentis_automate.md`). Ensuite : F5 de Nico (§F5 des deux kickoffs), archiver aussi `sprint_appentis_visible`,
-puis `/sprint-auto sprint_atelier_batiment`.
+Sprint **clos côté code** (① et ② faits). Reste : F5 de Nico (§F5 ① et ②), puis archiver ce sprint et
+`sprint_appentis_visible` sous `sprints/_clos/`, puis `/sprint-auto sprint_atelier_batiment`.
