@@ -1043,7 +1043,11 @@ from __future__ import annotations
 #       ∈ vide|maigre|moyen|gros (charge du tas de bois, en mots). `construire` en
 #       monde de jeu → refus « il te faudrait un atelier » (Atelier bâti au sprint ③) ;
 #       `affuter` à l'appentis. Golden neutre.
-ENGINE_VERSION = "0.6.37"
+# 0.6.38 (FINITIONS INVENTAIRE ①, D163 g) : `init` accepte le champ OPTIONNEL
+#       `panier_offert: bool` (réglage de TEST) → en monde à appentis (full/propre),
+#       `appentis.paniers ≥ 1` dès l'init → `player.capacite_outils` = 3. Absent ou
+#       faux → aucun effet. Golden neutre.
+ENGINE_VERSION = "0.6.38"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

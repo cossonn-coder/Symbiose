@@ -38,6 +38,12 @@ namespace Symbiose
 		/// <summary>Point MONDE (cm) de l'objet : sert au clic (WorldView.Outils.cs).</summary>
 		public Vector2 MondeCm;
 
+		/// <summary>Centre de la silhouette, relatif au nœud (FINITIONS INVENTAIRE ①, D6) : l'attache
+		/// au sol pour un outil couché, le milieu de sa hauteur pour un outil DEBOUT — c'est
+		/// là que le clic doit tomber pour le reprendre.</summary>
+		public Vector2 CentreClic =>
+			new(0f, -(AttacheDebout.TryGetValue(Outil ?? "", out float h) ? h : 0f) * WorldView.PxPerCmZ);
+
 		private HashSet<string> _etat = new();
 		private string _etatCle = "";
 		private int _signature = int.MinValue;

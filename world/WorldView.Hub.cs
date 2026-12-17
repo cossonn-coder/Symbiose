@@ -89,7 +89,8 @@ namespace Symbiose
 				OngletVoix("Courrier",     new CourrierPanel { SurInstruments = InstrumentsDepuisReponse }),
 				// OUTILS INCARNÉS ⑦ : l'Atelier construit et entretient ; l'Appentis montre le stock.
 				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse,
-														   Joueur = JoueurAffiche, SurReponse = ReponseOutilDepuisPanneau }),
+														   Joueur = JoueurAffiche, SurReponse = ReponseOutilDepuisPanneau,
+														   SurPris = ArmerOutilPris }),
 				OngletVoix("Appentis",     new AppentisPanel { Joueur = JoueurAffiche }),
 				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};

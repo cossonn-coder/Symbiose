@@ -312,7 +312,7 @@ namespace Symbiose
 			// transmises au montage du monde (encyclopédie de départ + carnet anticipé).
 			_configLancee = config;   // rapport perf : quel monde (WorldView.Etalonnage.cs)
 			var world = _bridge.Init(Seed, config, _encycloDemarrage, _carnetAnticipe,
-									 _vigueurInfinie);
+									 _vigueurInfinie, _panierOffert);
 			if (world == null) { _bridge.Quit(); return (null, null); }
 
 			ulong t0 = Time.GetTicksMsec();

@@ -185,7 +185,8 @@ namespace Symbiose
 				{ if (PlancheActive) PlancheMolette(-1); else StepZoom(-1); }
 				// Clic droit : repose l'objet en main (GESTES LISIBLES ④), sinon rien.
 				// Inventaire ② : il annule d'abord une pose d'outil en attente (WorldView.Inventaire.cs).
-				if (mb.ButtonIndex == MouseButton.Right && (AnnulerPoseOutil() || LacherObjetEnMain())) return;
+				// FINITIONS INVENTAIRE ① (D4) : sinon il DÉSARME (main gantée, l'outil reste porté).
+				if (mb.ButtonIndex == MouseButton.Right && (AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
 				if (mb.ButtonIndex == MouseButton.Left)
 				{
 					// Tiroir ouvert : un clic AILLEURS (ceux du tiroir n'arrivent pas

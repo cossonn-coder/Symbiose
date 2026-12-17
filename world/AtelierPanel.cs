@@ -4,7 +4,8 @@
 //   • Outils : chacun dit où il est (en main, rangé, au jardin, au colis) et son état EN
 //     MOTS (lame émoussée, rouillé, manche cassé…). Rangé ici : AFFÛTER une lame émoussée,
 //     REMPLACER le manche avec un fagot de l'appentis (la matière se choisit : un bouton par
-//     fagot qui convient). En main : le RANGER à l'abri.
+//     fagot qui convient). En main : le RANGER à l'abri. Rangé ou porté non actif : le
+//     PRENDRE (FINITIONS INVENTAIRE ① D5) — il arrive en main et son geste principal s'arme.
 //   • Construire : un panier d'osier (savoir de vannerie, appris par lettre), des tuteurs
 //     (un bouton par fagot qui convient).
 // Les fagots qui conviennent à une recette sont DITS par le pont (`appentis.fagots[*].recettes`) :
@@ -31,6 +32,8 @@ namespace Symbiose
 		public System.Func<GDict> Joueur;
 		/// <summary>Réponse d'une commande (snapshot joint) → monde (WorldView).</summary>
 		public System.Action<GDict> SurReponse;
+		/// <summary>« Prendre » accepté (D5) : WorldView arme le geste principal de l'outil.</summary>
+		public System.Action<string> SurPris;
 
 		private string _message;
 
@@ -66,6 +69,9 @@ namespace Symbiose
 			var etat = o["etat"].AsGodotArray();
 			var pieces = o["pieces"].AsGodotDictionary();
 			Ligne($"• {WorldView.NomObjet(id)} — {Lieu(lieu)} — {EtatEnMots(etat)}");
+			if (lieu == "appentis" || lieu == "porte")   // D5 : en main + geste armé ; refus → message en tête
+				Bouton($"Prendre le {WorldView.NomObjet(id)}", () => Bridge.SaisirOutil(id),
+					   resp => { if (Applique(resp)) SurPris?.Invoke(id); });
 			if (lieu == "main" || lieu == "porte")   // inventaire ② : tout outil porté se range
 				Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
 			if (lieu != "appentis") return;   // rangé (appentis visible ①, ex-« atelier »)
@@ -115,8 +121,12 @@ namespace Symbiose
 			return string.Join(", ", mots);
 		}
 
-		// Un bouton qui appelle le pont, relaie la réponse au monde puis relit l'onglet.
-		private void Bouton(string texte, System.Func<GDict> appel)
+		private static bool Applique(GDict resp) =>
+			resp != null && resp.ContainsKey("result") && resp["result"].AsGodotDictionary()["applied"].AsBool();
+
+		// Un bouton qui appelle le pont, relaie la réponse au monde, relit l'onglet, puis
+		// `ensuite` (optionnel) — ce dernier peut fermer le panneau.
+		private void Bouton(string texte, System.Func<GDict> appel, System.Action<GDict> ensuite = null)
 		{
 			var b = new Button { Text = texte, Alignment = HorizontalAlignment.Left };
 			b.Pressed += () =>
@@ -126,6 +136,7 @@ namespace Symbiose
 					? resp["result"].AsGodotDictionary()["message"].AsString() : "le moteur ne répond pas";
 				SurReponse?.Invoke(resp);
 				Afficher();
+				ensuite?.Invoke(resp);
 			};
 			Contenu.AddChild(b);
 		}

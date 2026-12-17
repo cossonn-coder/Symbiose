@@ -1,8 +1,9 @@
 // SYMBIOSE — WorldView.Inventaire.cs (partial de WorldView, sprint INVENTAIRE DES OUTILS ②)
 // L'INVENTAIRE VISIBLE (D153 §2) : une rangée discrète de cases sous la palette de gestes,
 // autant que `player.capacite_outils` (2, +1 panier). Chaque case = un outil PORTÉ (lieu
-// `main` ou `porte`) dans son état d'usure ; l'outil ARMÉ est surligné ; les cases libres
-// sont dessinées vides. Pas de chiffre (philo #5).
+// `main` ou `porte`) dans son état d'usure ; les cases libres sont dessinées vides. Pas de
+// chiffre (philo #5). FINITIONS INVENTAIRE ① (D3) : plus de surlignage d'outil armé — le
+// seul surlignage est celui du geste dans la palette ; le curseur montre l'outil (D2).
 //
 // POSER est un geste VOLONTAIRE (plus aucun reposé automatique) :
 //  • glisser une case et la lâcher sur le jardin → `poser_outil` au point du sol lâché ;
@@ -60,7 +61,7 @@ namespace Symbiose
 			return l;
 		}
 
-		/// <summary>Snapshot ou changement de geste : cases = capacité, outils portés, armé.</summary>
+		/// <summary>Snapshot ou changement de geste : cases = capacité, outils portés.</summary>
 		private void RafraichirInventaire()
 		{
 			if (_inventaireBox == null) return;
@@ -79,12 +80,8 @@ namespace Symbiose
 				_cases[^1].QueueFree();
 				_cases.RemoveAt(_cases.Count - 1);
 			}
-			string arme = OutilArme();
 			for (int i = 0; i < n; i++)
-			{
-				if (i < portes.Count) _cases[i].Poser(portes[i].Id, portes[i].Etat, portes[i].Id == arme);
-				else _cases[i].Poser(null, null, false);
-			}
+				_cases[i].Poser(i < portes.Count ? portes[i].Id : null, i < portes.Count ? portes[i].Etat : null);
 			// L'outil qu'on s'apprêtait à poser n'est plus sur soi (rangé, posé) → on oublie.
 			if (_outilAPoser != null && !portes.Exists(o => o.Id == _outilAPoser)) AnnulerPoseOutil();
 		}

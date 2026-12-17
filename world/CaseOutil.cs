@@ -1,8 +1,10 @@
 // SYMBIOSE — CaseOutil.cs (sprint INVENTAIRE DES OUTILS ②, D153 §2)
 // UNE CASE de l'inventaire des outils portés, sous la palette de gestes. Muette
 // (philo #5) : l'icône de l'outil DANS SON ÉTAT (IconeOutil — lame émoussée, manche
-// cassé…), ou une case vide dessinée. L'outil ARMÉ (celui que le prochain geste
-// emploiera) est surligné comme le geste actif de la palette. Aucun chiffre.
+// cassé…), ou une case vide dessinée. Aucun chiffre.
+// FINITIONS INVENTAIRE ① (D3) : la case ne se surligne plus (un seul surlignage : le geste
+// de la palette) et se lit « ce que je porte », pas « ce que je fais » : une poche de CUIR
+// sombre aux coins arrondis, couture claire en pointillé — rien de l'aplat carré des gestes.
 //
 // Deux gestes sur une case pleine, branchés par WorldView.Inventaire.cs :
 //  • clic DROIT → menu court (Poser au sol / Ranger à l'Atelier) ;
@@ -24,7 +26,10 @@ namespace Symbiose
 
 		public string Outil { get; private set; }  // null = case vide
 		private string[] _etat = System.Array.Empty<string>();
-		private bool _arme;
+		// Poche de cuir (D3) : fond, couture, et le cuir plus pâle d'une poche vide.
+		private static readonly Color Cuir = new(0.27f, 0.17f, 0.10f, 0.92f), CuirVide = new(0.27f, 0.17f, 0.10f, 0.45f),
+			Couture = new(0.78f, 0.62f, 0.40f, 0.85f), Bord = new(0.12f, 0.07f, 0.04f, 0.95f);
+		private const int Arrondi = 7;              // rayon des coins (px), les gestes sont carrés
 		private Vector2? _appui;                   // position locale de l'appui gauche (ou null)
 
 		/// <summary>Clic droit sur une case pleine (WorldView ouvre le menu).</summary>
@@ -42,13 +47,12 @@ namespace Symbiose
 		}
 
 		/// <summary>Remplit la case (outil null = vide). Redessine seulement au changement.</summary>
-		public void Poser(string outil, string[] etat, bool arme)
+		public void Poser(string outil, string[] etat)
 		{
 			etat ??= System.Array.Empty<string>();
-			if (outil == Outil && arme == _arme && string.Join(",", etat) == string.Join(",", _etat)) return;
+			if (outil == Outil && string.Join(",", etat) == string.Join(",", _etat)) return;
 			Outil = outil;
 			_etat = etat;
-			_arme = arme;
 			TooltipText = outil == null ? "" : WorldView.NomObjet(outil);   // nom au survol seulement
 			QueueRedraw();
 		}
@@ -81,19 +85,32 @@ namespace Symbiose
 		public override void _Draw()
 		{
 			var rect = new Rect2(0f, 0f, GesteIcon.Taille, GesteIcon.Taille);
-			if (Outil == null)
-			{
-				// Case vide : un simple cadre sombre — « il reste de la place sur toi ».
-				DrawRect(rect, new Color(0.14f, 0.16f, 0.18f, 0.40f), filled: true);
-				DrawRect(rect.Grow(-1f), new Color(0.55f, 0.55f, 0.50f, 0.45f), filled: false, width: 1f);
-				return;
-			}
-			DrawRect(rect, _arme ? new Color(0.30f, 0.42f, 0.30f, 0.95f) : new Color(0.14f, 0.16f, 0.18f, 0.85f), filled: true);
-			if (_arme) DrawRect(rect, new Color(0.7f, 1f, 0.7f), filled: false, width: 2f);
+			// Poche de cuir : StyleBoxFlat arrondi (bord sombre), puis la couture en pointillé.
+			var poche = new StyleBoxFlat { BgColor = Outil == null ? CuirVide : Cuir, BorderColor = Bord };
+			poche.SetCornerRadiusAll(Arrondi);
+			poche.SetBorderWidthAll(2);
+			DrawStyleBox(poche, rect);
+			DessinerCouture(rect.Grow(-5f));
+			if (Outil == null) return;   // poche vide : « il reste de la place sur toi »
 			ImageTexture tex = IconeOutil.Texture(Outil, _etat, EchelleIcone);
 			if (tex == null) return;
 			float bord = (GesteIcon.Taille - tex.GetWidth()) / 2f;
 			DrawTexture(tex, new Vector2(bord, bord));
+		}
+
+		// Couture : un point sur deux le long des 4 côtés (2 px plein, 2 px vide), coins exclus.
+		private void DessinerCouture(Rect2 r)
+		{
+			for (float x = r.Position.X + 3f; x < r.End.X - 3f; x += 4f)
+			{
+				DrawRect(new Rect2(x, r.Position.Y, 2f, 1f), Couture);
+				DrawRect(new Rect2(x, r.End.Y - 1f, 2f, 1f), Couture);
+			}
+			for (float y = r.Position.Y + 3f; y < r.End.Y - 3f; y += 4f)
+			{
+				DrawRect(new Rect2(r.Position.X, y, 1f, 2f), Couture);
+				DrawRect(new Rect2(r.End.X - 1f, y, 1f, 2f), Couture);
+			}
 		}
 	}
 }

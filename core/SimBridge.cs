@@ -222,15 +222,17 @@ namespace Symbiose
 		/// bascule le carnet interprétatif dès le palier 1. Non renseignées (null),
 		/// elles ne sont pas transmises → moteur inchangé (binaire pré-0.5.37 les
 		/// ignore de toute façon). <paramref name="vigueurInfinie"/> (réglage de TEST,
-		/// pont 0.5.49) : les gestes ne débitent plus la Vigueur.</summary>
+		/// pont 0.5.49) : les gestes ne débitent plus la Vigueur. <paramref name="panierOffert"/>
+		/// (réglage de TEST, pont 0.6.38) : un panier à l'appentis dès l'init (3ᵉ case).</summary>
 		public GDict Init(int seed, string config = "smoke",
 						  string encycloDemarrage = null, bool? carnetAnticipe = null,
-						  bool? vigueurInfinie = null)
+						  bool? vigueurInfinie = null, bool panierOffert = false)
 		{
 			var msg = new GDict { ["cmd"] = "init", ["seed"] = seed, ["config"] = config };
 			if (encycloDemarrage != null) msg["encyclo_demarrage"] = encycloDemarrage;
 			if (carnetAnticipe.HasValue) msg["carnet_anticipe"] = carnetAnticipe.Value;
 			if (vigueurInfinie.HasValue) msg["vigueur_infinie"] = vigueurInfinie.Value;
+			if (panierOffert) msg["panier_offert"] = true;   // absent sinon (moteur inchangé)
 			_delta.Oublier();   // nouveau monde : le 1er snapshot delta sera complet
 			var resp = Request(msg);
 			if (resp == null) return null;

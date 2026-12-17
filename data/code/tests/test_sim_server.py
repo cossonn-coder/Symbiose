@@ -100,6 +100,7 @@ from tests.simserver.supports import test_supports_pont
 from tests.simserver.noms import test_noms_francais
 from tests.simserver.tiges import test_tiges_herbace
 from tests.simserver.emission import test_emission_pont
+from tests.simserver.panier import test_panier_offert
 
 
 def main() -> int:
@@ -128,6 +129,7 @@ def main() -> int:
     test_noms_francais()     # section 25 : noms des espèces en français (D141, 0.6.22)
     test_tiges_herbace()     # section 26 : tiges d'herbacée au sol + composter (0.6.23)
     test_emission_pont()     # section 27 : coût d'émission du step (gels ①, 0.6.34)
+    test_panier_offert()     # section 28 : option d'init panier offert (finitions ①, 0.6.38)
 
     # --- bilan ----------------------------------------------------------------
     n_fail = sum(1 for _, ok in harness._results if not ok)

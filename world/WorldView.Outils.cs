@@ -2,8 +2,8 @@
 // L'OUTIL EST UN OBJET (conception §2.3, D9) — ce que la vue en montre et en fait :
 //  • au jardin : un OutilNode par outil au lieu `jardin`, à sa position MONDE du pont ;
 //    un clic dessus le SAISIT (`saisir_outil`) ;
-//  • en main : le curseur porte l'icône de l'outil DANS SON ÉTAT (IconeOutil : lame
-//    émoussée, rouille, manche cassé ou absent) ;
+//  • en main : le curseur EST l'icône de l'outil armé DANS SON ÉTAT (IconeOutil : lame
+//    émoussée, rouille, manche cassé ou absent — WorldView.Curseur.cs, finitions ① D2) ;
 //  • palette : un geste dont l'outil est PORTÉ (`main`/`porte`) est armable tel quel (le
 //    moteur l'active au geste) ; outil RANGÉ à l'Atelier → grisé « rangé », mais armer le
 //    geste le saisit en un clic (refus « les mains pleines » si l'inventaire est plein) ;
@@ -36,7 +36,9 @@ namespace Symbiose
 
 		// Gestes qui coupent du bois (doc §4.1, vérifié au ③) : réglage « laisser / garder ».
 		private static readonly HashSet<string> GestesQuiCoupent = new() { "tailler", "couper", "abattre", "receper", "eteter" };
-		private const float OutilPickMinPx = 6f, OutilPickCm = 35f;   // rayon du clic sur un outil (canvas)
+		// Rayon du clic sur un outil (canvas). FINITIONS INVENTAIRE ① (D6) : 35 → 15 cm — le
+		// clic doit tomber SUR la silhouette, plus dans un halo qui débordait sur les plantes.
+		private const float OutilPickMinPx = 6f, OutilPickCm = 15f;
 		private static readonly Vector2 OutilCurseurDecalage = new(-34f, 14f);   // en bas à gauche de la pointe
 
 		private readonly Dictionary<string, OutilLu> _outils = new();
@@ -102,24 +104,6 @@ namespace Symbiose
 			}
 		}
 
-		/// <summary>L'outil tenu, ou null (mains nues).</summary>
-		private string OutilEnMain()
-		{
-			foreach (var o in _outils.Values) if (o.Lieu == "main") return o.Id;
-			return null;
-		}
-
-		/// <summary>L'outil ARMÉ : celui du geste courant s'il est porté (le moteur l'activera
-		/// au geste), sinon l'outil tenu. C'est lui que montrent le curseur et la case surlignée.</summary>
-		private string OutilArme()
-		{
-			if (_gesteIndex >= 0 && _gesteIndex < Gestes.Length
-				&& _gestesOutil.TryGetValue(Gestes[_gesteIndex].Verb, out string o)
-				&& _outils.TryGetValue(o, out var lu) && (lu.Lieu == "main" || lu.Lieu == "porte"))
-				return o;
-			return OutilEnMain();
-		}
-
 		/// <summary>Lieu de l'outil exigé par `verbe`, ou null (geste sans outil tenu / pas d'objet).</summary>
 		private string LieuOutilDu(string verbe) =>
 			_gestesOutil.TryGetValue(verbe, out string o) && _outils.TryGetValue(o, out var lu) ? lu.Lieu : null;
@@ -136,15 +120,19 @@ namespace Symbiose
 				};
 		}
 
-		/// <summary>Clic gauche : un outil au jardin sous la souris ? → le saisir.</summary>
+		/// <summary>Clic gauche : un outil au jardin sous la souris ? → le saisir.
+		/// FINITIONS INVENTAIRE ① (D6, bug du ramassage) : un geste armé dont la cible (plante,
+		/// pot) est sous le curseur passe AVANT un outil voisin — l'outil reste au sol. Main
+		/// gantée (aucun geste) : un clic sur l'outil le prend, comme avant.</summary>
 		private bool ClicSurOutil(Vector2 canvas)
 		{
+			if (_gesteIndex >= 0 && (PointeUnePlante(canvas) || PointeUnPot(canvas))) return false;
 			OutilNode proche = null;
 			float best = Mathf.Max(OutilPickMinPx, OutilPickCm * PxPerCmX);
 			foreach (var n in _outilNodes.Values)
 			{
 				if (!IsInstanceValid(n) || n.GetParent() != _objects) continue;
-				float d = canvas.DistanceTo(n.Position);
+				float d = canvas.DistanceTo(n.Position + n.CentreClic);
 				if (d < best) { best = d; proche = n; }
 			}
 			if (proche == null) return false;
@@ -197,6 +185,29 @@ namespace Symbiose
 				ApplySnapshot(resp["snapshot"].AsGodotDictionary(), fade: false);
 		}
 
+		/// <summary>« Prendre » accepté à l'onglet Atelier (FINITIONS INVENTAIRE ① D5) : l'outil est
+		/// en main (snapshot déjà appliqué) → armer son geste PRINCIPAL, le premier de
+		/// `player.outils[*].gestes` présent dans Gestes[] et ouvert ; le panneau se ferme pour
+		/// rendre le jardin à la main qui tient l'outil. Aucun geste ouvert → l'outil reste en main.</summary>
+		private void ArmerOutilPris(string outil)
+		{
+			var pl = JoueurAffiche();
+			if (pl == null || !pl.ContainsKey("outils")) return;
+			foreach (var v in pl["outils"].AsGodotArray())
+			{
+				var o = v.AsGodotDictionary();
+				if (o["id"].AsString() != outil || !o.ContainsKey("gestes")) continue;
+				foreach (var gv in o["gestes"].AsGodotArray())
+				{
+					int g = IndexDuVerbe(gv.AsString());
+					if (g < 0 || !EstDebloque(g)) continue;
+					SelectGeste(g);
+					_consultation?.Fermer();
+					return;
+				}
+			}
+		}
+
 		/// <summary>Le bloc joueur affiché (panneaux : outils, appentis, boîte).</summary>
 		private GDict JoueurAffiche() =>
 			_lastSnap != null && _lastSnap.ContainsKey("player") ? _lastSnap["player"].AsGodotDictionary() : null;
@@ -207,11 +218,13 @@ namespace Symbiose
 			if (_garderBois && GestesQuiCoupent.Contains(verbe)) prms["garder_bois"] = true;
 		}
 
-		/// <summary>Chaque image (UpdateCurseur) : l'icône de l'outil armé suit la souris — ou
-		/// celle de l'outil qu'on glisse / va poser (WorldView.Inventaire.cs), même sur l'interface.</summary>
+		/// <summary>Chaque image (UpdateCurseur) : l'icône de l'outil qu'on glisse / va poser
+		/// (WorldView.Inventaire.cs) suit la souris, même sur l'interface. FINITIONS INVENTAIRE ①
+		/// (D2, un seul signe) : l'outil ARMÉ n'est plus doublé ici — le curseur l'est lui-même
+		/// (WorldView.Curseur.cs) ; sans geste armé, la main gantée seule.</summary>
 		private void SuivreOutilEnMain()
 		{
-			string id = _outilAPoser ?? OutilArme();
+			string id = _outilAPoser;
 			if (id == null && _outilCurseur == null) return;
 			if (_outilCurseur == null)
 			{

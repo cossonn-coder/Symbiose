@@ -7,7 +7,8 @@
 //    le 3ᵉ est REFUSÉ « les mains pleines » → `inventaire_refus.png` (message au journal) ;
 //  • capacité forcée à 3 CÔTÉ VUE (le panier vient au sprint ⑧) → `inventaire_cap3.png` ;
 //  • pose le 1ᵉʳ outil porté devant la maison → `inventaire_pose.png` (écran entier) et
-//    `pose_sol_x4.png` (le monde, l'outil à terre).
+//    `pose_sol_x4.png` (le monde, l'outil à terre) ;
+//  • puis le banc des FINITIONS (①, WorldView.BancFinitions.cs).
 
 using System.Threading.Tasks;
 using Godot;
@@ -43,6 +44,7 @@ namespace Symbiose
 			GD.Print($"[BancInventaire] nœud au sol : {(noeud ? "oui" : "NON")}");
 			await ClicheEcran("inventaire_pose.png");
 			await Cliche(System.Array.IndexOf(ZoomSteps, 4f), WorldToScreen(BancPoseCm.X, BancPoseCm.Y), "pose_sol_x4.png");
+			await BancFinitions();   // curseur-outil, désarmement, ramassage (WorldView.BancFinitions.cs, finitions ①)
 		}
 
 		// Une commande d'outil par le créneau des actions, puis attente de sa consommation.

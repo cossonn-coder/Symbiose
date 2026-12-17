@@ -273,6 +273,13 @@ class CommandsMixin:
             appentis_etat(game_state, game_state["current_player"])   # ③ : l'appentis, vide
             boite_etat(game_state, game_state["current_player"])      # ④ : la boîte, vide
             poser_appentis(game_state)   # APPENTIS VISIBLE ① : le lieu, contre un pignon
+            # Option d'init « Panier offert (test) » (FINITIONS INVENTAIRE ①, D163 g,
+            # 0.6.38), patron `vigueur_infinie` : un panier posé à l'appentis → 3ᵉ case
+            # d'inventaire (`outils_objets.capacite`) avant l'Atelier bâti. Monde à
+            # appentis seulement ; absent → aucun effet (golden et bancs intacts).
+            if msg.get("panier_offert"):
+                abri = appentis_etat(game_state, game_state["current_player"])
+                abri["paniers"] = max(1, abri.get("paniers", 0))
         # Départ du jardin ⑤ : les godets posés par la fabrique sont AU joueur —
         # « posséder vaut avoir posé » (patron du bac offert, sim/quetes.py) → la porte
         # `poser_pot` est franchie, `repiquer` est ouvert dès l'ouverture (joueur et

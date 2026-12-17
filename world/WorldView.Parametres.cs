@@ -50,6 +50,9 @@ namespace Symbiose
 		// Défaut ON tant que dure la phase de test (demande Nico 2026-10-22) — à
 		// repasser à false avant de distribuer le jeu.
 		private bool _vigueurInfinie = true;
+		// Réglage de TEST « Panier offert » (FINITIONS INVENTAIRE ①, D163 g) : un panier
+		// à l'appentis dès l'init → 3ᵉ case d'inventaire avant l'Atelier bâti. Défaut OFF.
+		private bool _panierOffert = false;
 
 		// Le sous-panneau lui-même (caché par défaut) + le label de la vitesse (mis
 		// à jour au fil du slider).
@@ -176,6 +179,11 @@ namespace Symbiose
 			};
 			vigueur.Toggled += on => _vigueurInfinie = on;
 			vbox.AddChild(vigueur);
+
+			// --- Init : Panier offert (réglage de test, nouveau jardin seulement) ---
+			var panier = new CheckButton { Text = "Panier offert (test)", ButtonPressed = _panierOffert };
+			panier.Toggled += on => _panierOffert = on;
+			vbox.AddChild(panier);
 			return panneau;
 		}
 

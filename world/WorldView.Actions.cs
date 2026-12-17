@@ -257,6 +257,28 @@ namespace Symbiose
 			UpdatePaletteSelection();   // met à jour l'entrée active de la palette gauche
 		}
 
+		/// <summary>Clic droit sur le jardin (FINITIONS INVENTAIRE ① D4) : plus aucun geste armé
+		/// — comme SelectGeste, annule saisie à 2 temps et rejeu de macro armé. L'outil reste
+		/// PORTÉ (aucune commande au pont) ; palette, HUD, case et curseur (main gantée) suivent.
+		/// Faux s'il n'y avait rien à désarmer.</summary>
+		private bool DesarmerGeste()
+		{
+			if (_gesteIndex < 0 && !_macroArmed) return false;
+			ResetMacroState();
+			_gesteIndex = -1;
+			_lastActionMsg = "";
+			_grabbedContainer = -1;
+			_grabbedRepiquage = -1;
+			_grabbedBac = -1;
+			_grabbedMother = null;
+			_grabbedScion = null;
+			GD.Print("[WorldView] geste désarmé (clic droit).");
+			UpdateActionHud();
+			UpdatePaletteSelection();
+			RafraichirInventaire();
+			return true;
+		}
+
 		// (Le cycle Tab vit désormais dans CycleSlots — WorldView.Palette.cs — car
 		// il parcourt les SLOTS occupés, pas Gestes[] brut, depuis le modèle de
 		// palette gérable T1.)

@@ -29,6 +29,30 @@ namespace Symbiose
 	{
 		private static readonly Dictionary<string, ImageTexture> _cache = new();
 
+		// FINITIONS INVENTAIRE ① (D2) : point chaud de l'outil quand il DEVIENT le curseur — le
+		// pixel qui agit (bec, tranchant, pointe, pomme), lu sur les grilles d'IconesOutils. Il
+		// coïncide avec celui du geste dessiné du même outil (tailler, abattre, becher…), donc
+		// le point cliqué ne saute pas entre l'outil au repos et l'animation du geste.
+		private static readonly Dictionary<string, (int X, int Y)> PointsChauds = new()
+		{
+			["secateur"] = (1, 1),    // pointe du bec
+			["greffoir"] = (1, 1),    // pointe de la lame
+			["serpe"] = (12, 5),      // pointe du crochet
+			["hache"] = (1, 5),       // tranchant du fer
+			["pioche"] = (0, 4),      // pointe du fer
+			["beche"] = (7, 15),      // tranchant de la lame
+			["grelinette"] = (6, 15), // pointe d'une dent
+			["arrosoir"] = (0, 5),    // la pomme
+			["broyeur"] = (3, 2),     // la trémie
+		};
+
+		/// <summary>Pixel actif (grille 16×16) de l'outil-curseur ; faux si l'outil n'en a pas.</summary>
+		public static bool PointChaud(string outil, out (int X, int Y) p)
+		{
+			p = default;
+			return outil != null && PointsChauds.TryGetValue(outil, out p);
+		}
+
 		public static bool Existe(string outil) => outil != null && IconesOutils.Outils.ContainsKey(outil);
 
 		/// <summary>Grille 16×16 de l'outil dans ses `etats` (mots du pont), ou null si l'outil n'a

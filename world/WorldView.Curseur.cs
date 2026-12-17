@@ -28,6 +28,12 @@
 //  - on ne repose une texture qu'au CHANGEMENT de geste (comparaison d'un verbe
 //    par image, coût nul) : quel que soit le chemin qui arme le geste (barre,
 //    Ctrl+molette, macro, banc), le curseur suit.
+//
+// FINITIONS INVENTAIRE ① (D2) — le curseur EST l'outil qu'on tient : si le geste armé
+// demande un outil PORTÉ (`main`/`porte`) qui a une icône, l'image de repos est
+// `IconeOutil` dans son état d'usure (lame émoussée, manche cassé…), à son propre point
+// chaud. Clé de redessin = verbe + outil + état (jamais par image). Les animations du
+// geste gardent leurs images (point chaud du geste) puis rendent l'outil.
 
 using Godot;
 
@@ -91,6 +97,10 @@ namespace Symbiose
 		private string _curseurVerbe;
 		private bool _curseurIcone;                    // l'icône du geste est-elle montrée ?
 		private Vector2 _curseurIconeHotspot;          // point chaud de l'icône posée (px écran)
+		// Outil-curseur (D2) : clé « outil|états » posée, texture et point chaud ; null = icône du geste.
+		private string _curseurOutilCle;
+		private ImageTexture _curseurOutilTex;
+		private Vector2 _curseurOutilHotspot;
 		private ulong _tapFinMs;                       // 0 = pas de tap en cours
 		private PlotHover _plotHover;
 
@@ -122,6 +132,7 @@ namespace Symbiose
 			_curseurTap?.Dispose();
 			InitCurseur();
 			_curseurVerbe = "";   // ≠ tout verbe et ≠ null : SuivreGesteCurseur repose l'icône
+			_curseurOutilCle = "";
 			Redessiner(_paletteLayer);
 			Redessiner(_tiroirPanel);
 			if (_temoinAutomate != null) MajTemoinAutomate();
@@ -158,6 +169,8 @@ namespace Symbiose
 			Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
 			_curseurVerbe = null;
 			_curseurIcone = false;
+			_curseurOutilCle = null;
+			_curseurOutilTex = null;   // texture du cache d'IconeOutil (libérée par lui)
 			ArreterAnimationCurseur();
 			AnimationGeste.Liberer();   // images d'animation (④), hors cache d'IconeGeste
 			LibererObjetEnMain();       // objets en main (GESTES LISIBLES ④)
@@ -185,7 +198,7 @@ namespace Symbiose
 			AvancerAnimationCurseur();   // image suivante d'une animation de geste (④)
 			SuivreTemoinCurseur();   // capture VM seulement (WorldView.CurseurTemoin.cs)
 			SuivreObjetEnMain();     // ce qu'on tient entre deux clics (GESTES LISIBLES ④)
-			SuivreOutilEnMain();     // l'outil tenu, dans son état (OUTILS INCARNÉS ⑦)
+			SuivreOutilEnMain();     // l'outil qu'on glisse / va poser (OUTILS INCARNÉS ⑦, inventaire ②)
 			if (_plotHover == null)
 			{
 				// Enfant DIRECT du SubViewport : survit à RebuildWorld (rotation),
@@ -216,21 +229,50 @@ namespace Symbiose
 		private void SuivreGesteCurseur()
 		{
 			string verbe = _gesteIndex >= 0 && _gesteIndex < Gestes.Length ? Gestes[_gesteIndex].Verb : null;
-			if (verbe == _curseurVerbe) return;   // rien n'a changé : on ne touche à rien
+			string outil = OutilDuCurseur(verbe);
+			string cleOutil = outil == null ? null : outil + "|" + string.Join(",", _outils[outil].Etat);
+			// Rien n'a changé (ni geste, ni outil tenu, ni son usure) : on ne touche à rien.
+			if (verbe == _curseurVerbe && cleOutil == _curseurOutilCle) return;
 			_curseurVerbe = verbe;
+			_curseurOutilCle = cleOutil;
 			ArreterAnimationCurseur();   // l'animation de l'ancien geste s'arrête net (④)
 			ImageTexture tex = IconeGeste.Texture(verbe, CurseurEchelle);
 			if (tex == null || !IconeGeste.PointChaud(verbe, out var p))
 			{
 				_curseurIcone = false;
+				_curseurOutilTex = null;
 				Input.SetDefaultCursorShape(Input.CursorShape.Arrow);
 				return;
 			}
 			// Centre du pixel actif, en px écran : (X + ½) × échelle.
-			_curseurIconeHotspot = new Vector2((p.X + 0.5f) * CurseurEchelle, (p.Y + 0.5f) * CurseurEchelle);
+			_curseurIconeHotspot = Centre(p);
 			_curseurIcone = true;
-			Input.SetCustomMouseCursor(tex, FormeGeste, _curseurIconeHotspot);
+			_curseurOutilTex = outil == null ? null : IconeOutil.Texture(outil, _outils[outil].Etat, CurseurEchelle);
+			if (_curseurOutilTex != null && IconeOutil.PointChaud(outil, out var q))
+				_curseurOutilHotspot = Centre(q);
+			else _curseurOutilTex = null;
+			PoserReposCurseur(tex);
 			Input.SetDefaultCursorShape(FormeGeste);
+		}
+
+		private static Vector2 Centre((int X, int Y) p) =>
+			new((p.X + 0.5f) * CurseurEchelle, (p.Y + 0.5f) * CurseurEchelle);
+
+		/// <summary>Image de repos de la forme geste : l'outil tenu s'il y en a un (D2), sinon
+		/// `iconeGeste` (l'icône du geste, ou l'image de repos de son animation).</summary>
+		private void PoserReposCurseur(Resource iconeGeste)
+		{
+			if (_curseurOutilTex != null) Input.SetCustomMouseCursor(_curseurOutilTex, FormeGeste, _curseurOutilHotspot);
+			else if (iconeGeste != null) Input.SetCustomMouseCursor(iconeGeste, FormeGeste, _curseurIconeHotspot);
+		}
+
+		/// <summary>L'outil que montre le curseur (D2) : celui que `verbe` demande, s'il est PORTÉ
+		/// (`main`/`porte`) et dessiné ; sinon null (geste à mains nues, outil rangé ou au sol).</summary>
+		private string OutilDuCurseur(string verbe)
+		{
+			if (verbe == null || !_gestesOutil.TryGetValue(verbe, out string o)) return null;
+			if (!_outils.TryGetValue(o, out var lu) || (lu.Lieu != "main" && lu.Lieu != "porte")) return null;
+			return IconeOutil.Existe(o) ? o : null;
 		}
 
 		// Respiration UNIQUEMENT geste armé ; sinon contour fixe et discret.

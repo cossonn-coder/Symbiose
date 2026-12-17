@@ -57,8 +57,9 @@ namespace Symbiose
 				return;
 			}
 			ArreterAnimationCurseur();
+			// Fin d'animation : l'outil tenu revient (FINITIONS INVENTAIRE ① D2), sinon le geste.
 			var repos = AnimationGeste.Images(_curseurVerbe, AnimationGeste.Sorte.Repos, CurseurEchelle);
-			if (repos != null) Input.SetCustomMouseCursor(repos[0].Img, FormeGeste, _curseurIconeHotspot);
+			PoserReposCurseur(repos?[0].Img);
 		}
 
 		/// <summary>Oublie l'animation en cours, sans toucher au curseur (le geste a
