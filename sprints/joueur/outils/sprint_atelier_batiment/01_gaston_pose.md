@@ -21,6 +21,9 @@ Doc §4 (G1-G7). L'Atelier devient un objet du monde posé sur des plots, déblo
    cassé OU une lame affûtée au moins une fois, ET usage cumulé ≥ `USAGE_MIN` 30 gestes à outil ; désir =
    `N_PERCHES` 6 fagots droits, secs, diamètre ≥ 4 cm à l'appentis (condition NEUVE, signalée) ; texte sans
    nommer le geste ; récompense = marqueur `atelier_permis` + réévaluation des déblocages.
+   **Ajout D163 (h), Nico 2026-12-17** : Gaston y **conseille quelle partie de quel arbre tailler pour un
+   manche** (règle réelle `atelier_construire.convient` : brin droit, Ø 2,5-4 cm, ≥ 80 cm — la dire en
+   mots de paysan, sans chiffre : un rejet droit de noisetier/frêne gros comme le pouce, long comme le bras).
 2. **Geste `poser_atelier {tile, x_cm, y_cm, orientation 0-3}`** (module NEUF `sim/atelier_batiment.py`) :
    emprise 300×200 cm (6×4 plots, pivotée), entièrement dans le jardin (peut chevaucher deux tuiles ?
    → **refuser** : une seule tuile, plus simple, à signaler si gênant). Refus sans dépense : ligneux sous
