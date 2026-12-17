@@ -79,6 +79,11 @@ namespace Symbiose
 			float x1 = (float)fp[2].AsDouble(), y1 = (float)fp[3].AsDouble();
 			float heightCm = (float)h["height_cm"].AsDouble();
 			float hPx = heightCm * PxPerCmZ;
+			// APPENTIS VISIBLE ② : faîte sur l'axe long de l'emprise ENTIÈRE, puis le corps des murs
+			// rogné de l'appentis côté pignon (WorldView.Appentis.cs) ; ombre et hub gardent l'emprise.
+			bool longEastWest = (x1 - x0) >= (y1 - y0);
+			float fx0 = x0, fx1 = x1;
+			CorpsMaison(world, ref x0, ref x1);
 
 			// Murs à ~62 % de la hauteur → le toit occupe le reste : forte pente
 			// d'ardoise (> 45°) comme au Cotentin (le placeholder était à 66 %,
@@ -114,7 +119,6 @@ namespace Symbiose
 			// PIGNON. Un toit à long pan a son faîte parallèle au faîtage : on le
 			// pose sur l'axe le plus LONG de l'empreinte (les pignons sont les
 			// petits côtés). Le faîte est à height_cm au-dessus du sol.
-			bool longEastWest = (x1 - x0) >= (y1 - y0);
 			Vector2 ridgeUp = new Vector2(0f, -hPx);
 			Vector2 apexA, apexB;
 			if (longEastWest)
@@ -139,6 +143,7 @@ namespace Symbiose
 			// FENÊTRE MÉTÉO ⑥ : girouette sur la souche, anémomètre sur le faîtage (WorldView.Instruments.cs).
 			BuildInstruments(apexA, apexB, x0, y0, x1, y1);
 			BuildBoiteAuxLettres(world);   // OUTILS INCARNÉS ⑦ : boîte en lisière (WorldView.Boite.cs)
+			BuildAppentis(world);          // APPENTIS VISIBLE ② : l'abri au pignon (WorldView.Appentis.cs)
 
 			_objects.AddChild(_house);
 			ApplyHouseGhost();   // ré-applique la transparence après un rebuild
@@ -148,7 +153,7 @@ namespace Symbiose
 			// tous les objets, par-dessus les plots, reconstruite avec la rotation.
 			_houseShadow = new Polygon2D { Color = OmbreColor };
 			_ground.AddChild(_houseShadow);
-			(_hx0, _hy0, _hx1, _hy1) = (x0, y0, x1, y1);
+			(_hx0, _hy0, _hx1, _hy1) = (fx0, y0, fx1, y1);
 			(_hWallCm, _hHeightCm) = (wallCm, heightCm);
 			UpdateHouseShadow();
 

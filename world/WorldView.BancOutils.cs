@@ -6,7 +6,8 @@
 //  • la BOÎTE AUX LETTRES drapeau bas puis levé avec deux colis, et le chemin dans la lisière ;
 //  • aux 4 orientations de vue D35. Une image par cadrage dans le dossier donné :
 //    `outils_o{vue}_x{palier}.png`, `boite_o{vue}_{bas|leve}.png` ;
-//  • en tête, l'INVENTAIRE visible (inventaire ②) : `inventaire_*.png`, `pose_sol_x4.png`.
+//  • en tête, l'INVENTAIRE visible (inventaire ②) : `inventaire_*.png`, `pose_sol_x4.png` ;
+//  • l'APPENTIS au pignon, tas vide → gros, outils pendus (appentis visible ②) : `appentis_*.png`.
 // Inactif sans `--capture-outils=DIR` (`tools/capture_vm.sh -b full -X DIR`). Sans Movie
 // Maker : temps réel, le jeu quitte seul. Les états de la boîte sont forcés côté vue
 // (PoserEtat) : le moteur n'est pas touché.
@@ -53,6 +54,7 @@ namespace Symbiose
 					GD.Print($"[BancOutils] vue {o} boîte : drapeau {(_boite.DrapeauLeve ? "levé" : "bas")}.");
 				}
 				_boite.PoserEtat(_boiteDrapeau, _boiteColis);
+				await BancAppentis(o);   // APPENTIS VISIBLE ② (WorldView.BancAppentis.cs)
 			}
 			GD.Print($"[BancOutils] FIN → {CaptureOutils}");
 			GetTree().Quit();

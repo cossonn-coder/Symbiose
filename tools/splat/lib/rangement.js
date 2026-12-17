@@ -31,6 +31,8 @@ const FAMILLES = {
   ciel: 'ciel', girouette: 'maison', anemometre: 'structures',
   // OUTILS INCARNÉS ⑥ : outils posés au jardin, boîte aux lettres (poteau + boîte) et colis.
   outil: 'structures', boite: 'structures', colis: 'structures',
+  // APPENTIS VISIBLE ② : l'appentis adossé au pignon et son tas de bois.
+  appentis: 'structures',
 };
 
 // Sous-dossier (relatif à assets/splats) d'un nom de fichier ou de recette ; '' = racine.

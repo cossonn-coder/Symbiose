@@ -38,6 +38,8 @@ namespace Symbiose
 			["ciel"] = "ciel/", ["girouette"] = "maison/", ["anemometre"] = "structures/",
 			// OUTILS INCARNÉS ⑥ : outils posés au jardin, boîte aux lettres (poteau + boîte) et colis.
 			["outil"] = "structures/", ["boite"] = "structures/", ["colis"] = "structures/",
+			// APPENTIS VISIBLE ② : l'appentis adossé au pignon et son tas de bois.
+			["appentis"] = "structures/",
 		};
 
 		/// <summary>Chemin `res://` du fichier `nom` (planche ou manifeste) d'assets/splats.</summary>

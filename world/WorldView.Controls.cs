@@ -211,7 +211,8 @@ namespace Symbiose
 					// Outils incarnés ⑦ : la boîte aux lettres (colis + Courrier) et un outil
 					// posé au jardin (le saisir) passent avant le geste (WorldView.Boite/.Outils.cs).
 					// Inventaire ② : « Poser au sol » attend ce clic pour le point (avant tout).
-					if (ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas))
+					// Appentis visible ② : un clic sur l'abri ouvre l'onglet Appentis (WorldView.Appentis.cs).
+					if (ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas) || ClicSurAppentis(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");
