@@ -280,6 +280,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-16 — conception **ATELIER & EAU** (D153) figée : inventaire, appentis, Atelier posé, eau ; 9 sprints](journal/235_2026-12-16_conception-atelier-eau-FIGEE.md)
 - [2026-12-16 — sprint **INVENTAIRE DES OUTILS** (D153 ①) clos côté code : outils portés en cases, poser/ranger volontaires ; F5 attendu](journal/236_2026-12-16_sprint-inventaire-outils-CLOS.md)
 - [2026-12-17 — sprint **APPENTIS VISIBLE** (D153 ②) clos côté code : appentis au pignon, tas de bois, outils pendus ; F5 attendu](journal/237_2026-12-17_sprint-appentis-visible-CLOS.md)
+- [2026-12-17 — sprint **FINITIONS INVENTAIRE** (D163 + D167) clos côté code : curseur = outil armé, ramassage corrigé, vrais outils sous l'abri, pignon rétabli ; F5 attendu](journal/238_2026-12-17_sprint-finitions-inventaire-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
