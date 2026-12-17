@@ -138,9 +138,9 @@ def _recevoir_outil(game_state: dict, player: str, outil: str) -> None:
     # INVENTAIRE ① (D153 §2) : l'outil pris va SUR SOI s'il reste de la place, sinon
     # à l'abri — plus de rangement forcé de l'outil tenu.
     if spec["en_main"] and len(OO.portes(game_state, player)) < OO.capacite(game_state, player):
-        obj.update(lieu="porte", retour="atelier")
+        obj.update(lieu="porte", retour=OO.LIEU_RANGEMENT)
     else:
-        obj.update(lieu="atelier", retour="atelier")
+        obj.update(lieu=OO.LIEU_RANGEMENT, retour=OO.LIEU_RANGEMENT)
 
 
 def prendre_colis(game_state: dict, player: str) -> tuple[bool, str, list[str]]:

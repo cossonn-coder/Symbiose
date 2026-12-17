@@ -68,7 +68,7 @@ namespace Symbiose
 			Ligne($"• {WorldView.NomObjet(id)} — {Lieu(lieu)} — {EtatEnMots(etat)}");
 			if (lieu == "main" || lieu == "porte")   // inventaire ② : tout outil porté se range
 				Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
-			if (lieu != "atelier") return;
+			if (lieu != "appentis") return;   // rangé (appentis visible ①, ex-« atelier »)
 			if (Contient(etat, "emousse")) Bouton($"Affûter le {WorldView.NomObjet(id)}", () => Bridge.Affuter(id));
 			bool abime = Contient(etat, "manche_casse") || Contient(etat, "sans_manche") || Contient(etat, "manche_use");
 			if (!pieces.ContainsKey("manche") || !abime || ap == null) return;
@@ -98,7 +98,7 @@ namespace Symbiose
 
 		private static string Lieu(string lieu) => lieu switch
 		{
-			"main" => "en main", "porte" => "sur toi", "atelier" => "rangé ici", "jardin" => "laissé au jardin",
+			"main" => "en main", "porte" => "sur toi", "appentis" => "rangé à l'appentis", "jardin" => "laissé au jardin",
 			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
 		};
 

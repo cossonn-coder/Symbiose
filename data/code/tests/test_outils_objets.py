@@ -94,16 +94,16 @@ def test_saisir_reposer_ranger():
     check("reposer les mains vides → refus", OO.reposer(gs, J)[0] is False)
     ok, _ = OO.ranger(gs, J, "secateur")
     check("ranger l'outil porté désigné → à l'atelier, Vigueur faible débitée",
-          ok and OO.objets(gs, J)["secateur"]["lieu"] == "atelier"
+          ok and OO.objets(gs, J)["secateur"]["lieu"] == "appentis"
           and abs(V.ensure_player(gs, J)["courante"] - (v0 - OO.COUT_RANGER)) < 1e-9)
     OO.saisir(gs, J, "beche")
     ok, _ = OO.ranger(gs, J)
     check("ranger sans désignation → l'actif",
-          ok and OO.objets(gs, J)["beche"]["lieu"] == "atelier")
+          ok and OO.objets(gs, J)["beche"]["lieu"] == "appentis")
     OO.saisir(gs, J, "beche")
     OO.reposer(gs, J)
     check("un outil pris à l'atelier et jamais sorti y retourne",
-          OO.objets(gs, J)["beche"]["lieu"] == "atelier")
+          OO.objets(gs, J)["beche"]["lieu"] == "appentis")
     check("saisir un outil qu'on n'a pas → refus", OO.saisir(gs, J, "hache")[0] is False)
 
 
@@ -136,7 +136,7 @@ def test_atelier_livre():
     V.ensure_player(gs, J)["courante"] = 100.0
     check("achat hache", acquerir_outil(gs, J, "hache"))
     check("la hache est un objet rangé à l'atelier",
-          OO.objets(gs, J)["hache"]["lieu"] == "atelier")
+          OO.objets(gs, J)["hache"]["lieu"] == "appentis")
     vierge = {"seed": 1}
     V.ensure_player(vierge, J)["courante"] = 100.0
     acquerir_outil(vierge, J, "hache")
@@ -180,7 +180,7 @@ def test_pont():
     srv.cmd_saisir_outil({"outil": "beche"})
     rep = srv.cmd_ranger_outil({})
     check("ranger_outil → bêche à l'atelier",
-          rep["result"]["applied"] and OO.objets(gs, J)["beche"]["lieu"] == "atelier")
+          rep["result"]["applied"] and OO.objets(gs, J)["beche"]["lieu"] == "appentis")
 
 
 def test_inventaire():
@@ -218,7 +218,7 @@ def test_inventaire():
     OO.ramasser_pour(gs, J, "couper")
     check("automate plein : range le porté le moins récemment activé, prend l'outil",
           OO.en_main(gs, J) == "secateur"
-          and OO.objets(gs, J)["beche"]["lieu"] == "atelier"
+          and OO.objets(gs, J)["beche"]["lieu"] == "appentis"
           and OO.objets(gs, J)["arrosoir"]["lieu"] == "porte",
           {o: OO.objets(gs, J)[o]["lieu"] for o in OO.objets(gs, J)})
 

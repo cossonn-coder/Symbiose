@@ -136,7 +136,7 @@ def test_rachat():
     CA.livrer_colis(gs)
     CA.prendre_colis(gs, J)
     check("inventaire plein : l'outil du colis part à l'abri",
-          OO.objets(gs, J)["hache"]["lieu"] == "atelier")
+          OO.objets(gs, J)["hache"]["lieu"] == "appentis")
 
 
 def test_materiau():

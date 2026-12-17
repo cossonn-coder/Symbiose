@@ -1036,7 +1036,14 @@ from __future__ import annotations
 #       `reposer_outil` OBSOLÈTE (gardé). Un geste dont l'outil est porté l'arme
 #       (devient actif) ; refus `outil_absent` = outil ni en main ni porté. Le porté
 #       ne rouille plus. Golden neutre.
-ENGINE_VERSION = "0.6.36"
+# 0.6.37 (APPENTIS VISIBLE ①, D153 §3) : le lieu rangé des outils `atelier` devient
+#       `appentis` (`player.outils[*].lieu`). Monde statique (init) : `world.appentis`
+#       = {x0_cm, y0_cm, x1_cm, y1_cm, cote ∈ est|ouest, hauteur_cm} en repère MONDE,
+#       pris sur l'emprise de la maison (None hors full/propre). `player.appentis.tas`
+#       ∈ vide|maigre|moyen|gros (charge du tas de bois, en mots). `construire` en
+#       monde de jeu → refus « il te faudrait un atelier » (Atelier bâti au sprint ③) ;
+#       `affuter` à l'appentis. Golden neutre.
+ENGINE_VERSION = "0.6.37"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

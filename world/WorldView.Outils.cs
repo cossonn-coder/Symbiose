@@ -132,7 +132,7 @@ namespace Symbiose
 			foreach (var icon in _slotIcons)
 				if (icon != null) icon.OutilAilleurs = LieuOutilDu(icon.Verb) switch
 				{
-					"jardin" => "au jardin", "atelier" => "rangé", "boite" => "à la boîte aux lettres", _ => null,
+					"jardin" => "au jardin", "appentis" => "rangé", "boite" => "à la boîte aux lettres", _ => null,
 				};
 		}
 
@@ -161,7 +161,7 @@ namespace Symbiose
 			if (_outils.Count == 0) return;   // monde sans outils incarnés
 			if (!_gestesOutil.TryGetValue(verbe, out string requis)) { RafraichirInventaire(); return; }
 			string lieu = LieuOutilDu(verbe);
-			if (lieu == "atelier")
+			if (lieu == "appentis")   // rangé (appentis visible ①, ex-« atelier »)
 				CommandeOutil(() => _bridge.SaisirOutil(requis), $"saisir {requis}");
 			else if (lieu == "jardin" || lieu == "boite")
 			{

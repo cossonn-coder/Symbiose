@@ -36,6 +36,7 @@ from sim.outils import OUTIL_DU_GESTE             # outils incarnés ① (0.6.30
 from sim.outils_objets import bloc_outils, capacite   # outils incarnés ① (0.6.30)
 from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
+from sim.appentis_lieu import lire as appentis_lieu  # appentis visible ① (0.6.37)
 # LOD des émetteurs d'ombre (D67, sprint perf-lod-ombre ③) : on relit le SEUIL de
 # pouvoir ombrageant pour DÉRIVER, par plante, si elle émet une ombre (miroir exact
 # de la métrique de fields/light.py:compute). Lecture pure d'une constante de module
@@ -129,6 +130,8 @@ class SerializeMixin:
                       "height_cm": house.height_cm},
             # ④ (0.6.33) : boîte + chemin en terre, MONDE, non simulés (None hors jeu).
             "boite_aux_lettres": BAL.geometrie(gs),
+            # Appentis visible ① (0.6.37) : rectangle au pignon, MONDE (None hors jeu).
+            "appentis": appentis_lieu(gs),
         }
 
     def _snapshot(self, delta=None) -> dict:

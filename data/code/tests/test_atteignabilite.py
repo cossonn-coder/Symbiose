@@ -85,6 +85,9 @@ SOURCE_STOCK = {"feuilles": "glaner", "paille": None}
 def _marqueurs_outils() -> frozenset:
     # OUTILS INCARNÉS ④ : un outil s'obtient COMMANDÉ (`offre` = au catalogue), TROUVÉ
     # au jardin (marqueur au ramassage) ou CONSTRUIT à l'Atelier (`construire`).
+    # APPENTIS VISIBLE ① (D153 §3 AP3) : en monde de jeu, on ne construit plus à
+    # l'appentis — `provenance == "atelier"` se lit désormais « à l'Atelier BÂTI »
+    # (sprint ③). Entre ② et ③, ces marqueurs (tuteurs) attendent ce bâtiment.
     return frozenset(spec["marqueur"] for spec in OUTILS.values()
                      if spec.get("offre") or spec["provenance"] in ("jardin", "atelier"))
 

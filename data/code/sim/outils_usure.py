@@ -7,7 +7,7 @@ Chaque outil à main porte des pièces (`lame`, `manche`, `metal`), état contin
 [0, 1] (1 = neuve), rangées dans l'objet du ① : `obj["pieces"]`. Deux usures :
   - AU GESTE  : la lame s'émousse (∝ dureté du travail), le manche fatigue
                 (∝ effort ÷ résistance aux chocs de son bois) ;
-  - À LA SEMAINE, si l'outil n'est PAS à l'abri (atelier, colis) : le manche
+  - À LA SEMAINE, si l'outil n'est PAS à l'abri (appentis, colis) : le manche
                 POURRIT à l'humidité du plot, le métal ROUILLE, et une lame rouillée
                 s'émousse d'elle-même.
 
@@ -65,8 +65,17 @@ SEUIL_EMOUSSE = 0.6
 SEUIL_ROUILLE = 0.75
 SEUIL_MANCHE_USE = 0.5
 
-# Lieux à l'abri : rangé à l'Atelier, ou encore dans son colis à la boîte.
-ABRIS = ("atelier", "boite")
+# Où l'on RANGE un outil (APPENTIS VISIBLE ①, D153 §3) : l'appentis, coin de départ
+# adossé à la maison. Le sprint ③ ajoutera `atelier` (bâti) comme SECOND lieu rangé :
+# tout test d'abri passe par ces ensembles, jamais par un littéral.
+APPENTIS = "appentis"
+RANGES = (APPENTIS,)
+# Lieux à l'abri : rangé, ou encore dans son colis à la boîte.
+ABRIS = RANGES + ("boite",)
+# Ancien nom du lieu rangé (D149, Atelier abstrait) → lu comme l'appentis (migration
+# douce à la lecture : un état sauvé avant ce sprint ne plante pas). ⚠ Le sprint ③,
+# qui refait de `atelier` un lieu RÉEL, doit retirer cette table.
+_LIEUX_ANCIENS = {"atelier": APPENTIS}
 # Sur soi (INVENTAIRE ①, D153 §2) : porté = usure à l'EFFORT seulement, jamais de
 # rouille ni de pourriture (même valeurs que `sim.outils_objets.SUR_SOI`).
 SUR_SOI = ("main", "porte")
@@ -79,8 +88,18 @@ HUMIDITE_REF = 2.0
 
 
 # --- Lecture ------------------------------------------------------------------
+def migrer_lieux(objs: dict | None) -> dict | None:
+    """Renomme sur place les lieux anciens (`_LIEUX_ANCIENS`) de `lieu` et `retour`.
+    Idempotent, déterministe ; no-op sur un état à jour."""
+    for obj in (objs or {}).values():
+        for k in ("lieu", "retour"):
+            if obj.get(k) in _LIEUX_ANCIENS:
+                obj[k] = _LIEUX_ANCIENS[obj[k]]
+    return objs
+
+
 def _objets(game_state: dict, player: str) -> dict | None:
-    return (game_state.get(CLE) or {}).get(player)
+    return migrer_lieux((game_state.get(CLE) or {}).get(player))
 
 
 def _dispense(game_state: dict, player: str) -> bool:
@@ -206,7 +225,7 @@ def tick_usure_outils(game_state: dict) -> None:
     (ni à l'abri, ni porté) pourrit (manche) et rouille (métal) à l'humidité de son
     plot ; la lame rouillée s'émousse. No-op strict sans état des outils (golden intact)."""
     for player in sorted(game_state.get(CLE) or {}):
-        objs = game_state[CLE][player]
+        objs = _objets(game_state, player)
         for outil in sorted(objs):
             obj = objs[outil]
             if obj["lieu"] in ABRIS or obj["lieu"] in SUR_SOI or not obj["pieces"]:
@@ -219,15 +238,15 @@ def tick_usure_outils(game_state: dict) -> None:
 
 
 def affuter(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
-    """Affûter la lame d'un outil RANGÉ à l'Atelier (la meule y est) : lame → 1.
+    """Affûter la lame d'un outil RANGÉ (à l'appentis, une pierre suffit) : lame → 1.
     Coût FAIBLE, payé en entier ou refusé. Le métal rouillé ne se répare pas."""
     obj = (_objets(game_state, player) or {}).get(outil)
     if obj is None:
         return False, f"{outil} : pas à toi"
     if "lame" not in obj["pieces"]:
         return False, f"{outil} : rien à affûter"
-    if obj["lieu"] != "atelier":
-        return False, f"{outil} : à ranger à l'atelier pour l'affûter"
+    if obj["lieu"] not in RANGES:
+        return False, f"{outil} : à ranger à l'appentis pour l'affûter"
     if vigueur.spend(game_state, player, COUT_AFFUTER) < 1.0:
         return False, "trop las pour affûter"
     obj["pieces"]["lame"] = 1.0

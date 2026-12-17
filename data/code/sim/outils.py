@@ -267,11 +267,11 @@ def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
     if vigueur.spend(game_state, player, cost) < 1.0:
         return False                          # fonds insuffisants → acquisition annulée
     marquer_action(game_state, player, marqueur)
-    # OUTILS INCARNÉS ① : l'outil acheté devient un OBJET rangé à l'Atelier (no-op
-    # dans un monde sans outils incarnés). Import différé : `outils_objets` lit ce
-    # registre, l'importer en tête ferait un cycle.
-    from sim.outils_objets import livrer
-    livrer(game_state, player, outil, "atelier")
+    # OUTILS INCARNÉS ① : l'outil acheté devient un OBJET rangé à l'abri (l'appentis
+    # depuis APPENTIS VISIBLE ① ; no-op dans un monde sans outils incarnés). Import
+    # différé : `outils_objets` lit ce registre, l'importer en tête ferait un cycle.
+    from sim.outils_objets import livrer, LIEU_RANGEMENT
+    livrer(game_state, player, outil, LIEU_RANGEMENT)
     if "fiche" in OUTILS[outil]:
         maitrise.decouvrir(game_state, player, OUTILS[outil]["fiche"])
     evaluer_deblocages(game_state, player)

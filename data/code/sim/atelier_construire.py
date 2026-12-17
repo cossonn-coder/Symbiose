@@ -16,16 +16,23 @@ Trois recettes :
   - `tuteurs` : un fagot droit et fin, assez long : pose le marqueur
                 `posseder_tuteurs` que lit la porte `palissage` (inchangée).
 
-Portes « refuser sans rien coûter » : recette inconnue, outil absent/pas rangé,
+APPENTIS VISIBLE ① (D153 §3 AP3) : dans un monde de JEU, le seul abri est
+l'appentis, où l'on ne construit rien → refus « il te faudrait un atelier »
+(`sim/appentis_lieu.refus_construire`) jusqu'à l'Atelier bâti du sprint ③. Monde
+sans appentis-lieu (bancs, tests) → construire comme avant (dispense implicite).
+
+Portes « refuser sans rien coûter » : pas d'atelier, recette inconnue, outil absent/pas rangé,
 matière insuffisante, savoir manquant → aucun débit. Puis la Vigueur, payée en
 entier ou rien n'est construit (patron `affuter`). Zéro RNG ; hors tick.
 """
 from __future__ import annotations
 
 from sim import appentis as AP
+from sim.appentis_lieu import refus_construire
 from sim import maitrise, vigueur
 from sim.bois_qualites import qualites
 from sim.outils import OUTILS
+from sim.outils_usure import RANGES
 from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
                                    _a_evenement, condition_remplie)
 
@@ -81,8 +88,8 @@ def _manche(game_state: dict, player: str, lot, outil) -> tuple[bool, str]:
         return False, f"{outil} : pas à toi"
     if "manche" not in OUTILS[outil]["pieces"]:
         return False, f"{outil} : pas de manche à refaire"
-    if obj["lieu"] != "atelier":
-        return False, f"{outil} : à ranger à l'atelier pour l'emmancher"
+    if obj["lieu"] not in RANGES:
+        return False, f"{outil} : à ranger à l'abri pour l'emmancher"
     f = _fagot(game_state, player, "manche", lot)
     if f is None:
         return False, "pas de bois droit de la bonne grosseur à l'appentis"
@@ -131,6 +138,9 @@ def construire(game_state: dict, player: str, recette: str, lot=None,
                outil: str | None = None) -> tuple[bool, str]:
     """Construit `recette` à l'Atelier. `lot` = id d'un fagot (sinon le premier qui
     convient) ; `outil` = l'outil à emmancher (recette `manche`). → (fait, message)."""
+    refus = refus_construire(game_state)
+    if refus is not None:
+        return False, refus
     if recette == "manche":
         if outil not in OUTILS:
             return False, f"outil inconnu : {outil!r}"

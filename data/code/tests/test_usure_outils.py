@@ -69,7 +69,7 @@ def test_abri_et_rouille():
         eco.humidite.set(r, 0, h)
         objs[outil].update(lieu="jardin", x_cm=t.origin_x_cm + 25.0,
                            y_cm=t.origin_y_cm + r * 50.0 + 25.0)
-    objs["beche"].update(lieu="atelier", x_cm=None, y_cm=None)
+    objs["beche"].update(lieu="appentis", x_cm=None, y_cm=None)
     OU.tick_usure_outils(gs)
     check("rangée à l'atelier : bêche intacte",
           all(v == 1.0 for v in objs["beche"]["pieces"].values()), objs["beche"])

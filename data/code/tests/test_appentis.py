@@ -183,8 +183,16 @@ def test_recettes():
     gs["options"][J]["vigueur_infinie"] = False
     V.ensure_player(gs, J)["courante"] = 100.0
     beche = gs["outils_objets"][J]["beche"]
-    beche.update(lieu="atelier", x_cm=None, y_cm=None)
+    beche.update(lieu="appentis", x_cm=None, y_cm=None)
     beche["pieces"]["manche"] = 0.0
+    # APPENTIS VISIBLE ① (D153 §3 AP3) : en monde de jeu, on ne construit rien à
+    # l'appentis. Puis DISPENSE de banc : sans appentis-lieu, l'Atelier abstrait.
+    AP.garder_fagot(gs, J, "frene", 2.0, 3.2, 120.0, True)
+    ok, msg = AC.construire(gs, J, "manche", outil="beche")
+    check("monde de jeu : construire à l'appentis refusé, sans Vigueur",
+          not ok and "atelier" in msg and V.ensure_player(gs, J)["courante"] == 100.0, msg)
+    gs.pop("appentis_lieu")
+    AP.retirer(gs, J, AP.lire(gs, J)["fagots"][-1], 2.0)
     AP.garder_fagot(gs, J, "chene", 2.0, 3.0, 60.0, True)            # trop court
     ok, _ = AC.construire(gs, J, "manche", outil="beche")
     check("manche : matière insuffisante → refus sans Vigueur",

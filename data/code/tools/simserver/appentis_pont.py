@@ -13,6 +13,9 @@ protocole 0.6.32).
     réponse que `saisir_outil` (`{result: {applied, message, vigueur, …}, snapshot}`).
     Le remplacement de manche est la recette `manche` (pas de commande distincte).
 
+APPENTIS VISIBLE ① (D153 §3 AP4, 0.6.37) : `tas` ∈ vide|maigre|moyen|gros = la
+charge de bois que la vue dessine (fagots, osier compris, + bois mêlé), en MOTS.
+
 Lecture pure pour le snapshot (aucune clé créée). Opt-in joueur, hors tick → golden
 neutre.
 """
@@ -34,6 +37,17 @@ def _nom(espece: str | None) -> str:
     cls = PERENNIAL_CATALOGUE.get(espece)
     nom = cls.name.lower() if cls else espece
     return f"fagot d'{nom}" if nom[0] in "aeiouyéèêh" else f"fagot de {nom}"
+
+
+# Paliers du TAS (masse totale, même unité que les fagots : un manche ≈ 1). Borne
+# haute exclue → mot ; au-delà = `gros`. Placeholders de calibrage F5 (ressenti).
+_TAS = ((1e-9, "vide"), (5.0, "maigre"), (20.0, "moyen"))
+
+
+def tas_en_mots(ap: dict) -> str:
+    """La charge du tas de bois de l'appentis, dite en un mot (AP4)."""
+    masse = sum(f["masse"] for f in ap["fagots"]) + ap["bois_mele"]["masse"]
+    return next((mot for borne, mot in _TAS if masse < borne), "gros")
 
 
 def _grosseur(d: float) -> str:
@@ -75,7 +89,7 @@ def bloc_appentis(gs: dict, player: str) -> dict | None:
     return {"fagots": fagots, "bois_mele": mele,
             "osier": AP.masse_osier(gs, player) >= AC.MASSE_PANIER,
             "feuilles": quantite_en_mots(feuilles) if feuilles > 0.0 else None,
-            "paniers": ap["paniers"]}
+            "paniers": ap["paniers"], "tas": tas_en_mots(ap)}
 
 
 class AppentisCmdMixin:
