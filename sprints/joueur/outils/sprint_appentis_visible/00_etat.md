@@ -89,6 +89,7 @@ Sprint **CLOS côté code** (①②). Reste : **F5 de Nico** (checklist §F5 ci-
 ## F5 du 2026-12-17 (Nico)
 - ✅ abri tourné vers le jardin aux 4 vues ; clic → onglet Appentis ; refus de construire à l'Atelier.
 - ❌ toit de la maison raccourcie : le triangle haut (pignon) manque dans les 4 vues → [D167](../../../../DETTE.md) (a).
-- ❌ icônes pendues trop grosses, trop serrées, résolution à revoir → D167 (b).
-- ⏳ tas qui grandit : non jugé ; outils rangés saisis depuis la palette de gestes : à rejouer.
+- ❌ icônes pendues trop grosses, trop serrées, résolution à revoir (et celle des icônes jouées par l'automate) → D167 (b).
+- ✅ tas qui grandit (maigre → moyen → gros) vérifié.
+- ⏳ outils rangés saisis depuis la palette de gestes : à rejouer.
 - Sprint **non archivé** tant que D167 n'est pas traitée (avec le correctif D163).
