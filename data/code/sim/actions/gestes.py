@@ -292,13 +292,19 @@ def deraciner(game_state: dict, player: str, plant, eco) -> bool:
     ratio = spend(game_state, player, cost)
     if ratio < 1.0:
         return False
+    appliquer_deracinage(plant, eco)
+    return True
+
+
+def appliquer_deracinage(plant, eco) -> None:
+    """L'EFFET d'un déracinage payé (partagé par `deraciner` et la main qui tire,
+    `sim/actions/main_tirer.py`) : la plante meurt, son squelette est déposé, couché."""
     plant.vitalite = 0.0
     deposer_mort(plant, eco)   # squelette persistant (②B), point d'entrée unique
     # GESTES LISIBLES ① (§3.1) : une plante ARRACHÉE gît au sol, elle ne reste pas
     # debout comme un mort sur pied — le geste la couche d'emblée (fait moteur, hors
     # tick). Couchée : n'ombre plus, ne sert plus de perchoir, se fragmente au sol.
     plant.stade_mort = "couchee"
-    return True
 
 
 def _profondeur(segs: list, i: int) -> int:
@@ -446,7 +452,6 @@ def pincer(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
     cost = cout_action(game_state, player, "pincer", _objets_action("pincer", plant))
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → structure intacte
-    _noter_geste_vu(game_state, plant, "semaine_pince")
     seg_id = None
     if segment_id is not None:
         segs = plant.segments
@@ -454,9 +459,16 @@ def pincer(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
             seg_id = segment_id               # branche désignée à la souris
     if seg_id is None:
         seg_id = _segment_cible(plant, cible)
+    appliquer_pincement(game_state, plant, seg_id)
+    return True
+
+
+def appliquer_pincement(game_state: dict, plant, seg_id: int | None) -> None:
+    """L'EFFET d'un pincement payé (partagé par `pincer` et la main aimantée,
+    `sim/actions/main_pincer.py`) : semaine notée, auxine baissée en régime DOUX."""
+    _noter_geste_vu(game_state, plant, "semaine_pince")
     if seg_id is not None:
         atteindre_segment(plant, seg_id, intensite=PINCER_INTENSITE)   # DOUX : auxine ↓, aucun retrait
-    return True
 
 
 def arracher(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
@@ -478,9 +490,6 @@ def arracher(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
     cost = cout_action(game_state, player, "arracher", _objets_action("arracher", plant))
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → rien n'est écrit
-    if plant.plant_class.sans_squelette():    # rien à retirer : la masse vient de la hauteur rabattue
-        deposer_rabattu(game_state, plant, eco)
-    _noter_geste_vu(game_state, plant, "semaine_coupe")
     seg_id = None
     if segment_id is not None:
         segs = plant.segments
@@ -488,13 +497,36 @@ def arracher(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
             seg_id = segment_id               # branche désignée à la souris
     if seg_id is None:
         seg_id = _segment_cible(plant, cible)
-    if seg_id is not None:
+    appliquer_arrachage(game_state, plant, eco, seg_id)
+    return True
+
+
+def appliquer_arrachage(game_state: dict, plant, eco, seg_id: int | None) -> list:
+    """L'EFFET d'un arrachage payé (partagé par `arracher` et la main qui tire,
+    `sim/actions/main_tirer.py`) : retrait NET du sous-arbre, bois en litière, déchirure
+    (`erode`). `seg_id` = collet (parent None) → la tige CASSE AU COLLET : tout ce qui
+    est au-dessus part (la main seule vise le collet ; `arracher` ne le désigne jamais).
+    Renvoie les segments retirés (la casse au collet en tire la perte de couronne)."""
+    if plant.plant_class.sans_squelette():    # rien à retirer : la masse vient de la hauteur rabattue
+        deposer_rabattu(game_state, plant, eco)
+    _noter_geste_vu(game_state, plant, "semaine_coupe")
+    removed = []
+    if seg_id is not None and plant.segments[seg_id].parent is None:
+        # Collet protégé par le seam : on retire ses enfants un à un. Le seam renumérote
+        # la structure à chaque retrait → on relit les enfants du collet à chaque tour.
+        while True:
+            enfants = [i for i, s in enumerate(plant.segments) if s.parent == seg_id]
+            if not enfants:
+                break
+            removed += atteindre_segment(plant, enfants[0], intensite=1.0)
+    elif seg_id is not None:
         removed = atteindre_segment(plant, seg_id, intensite=1.0)   # NET → écimage du sous-arbre
+    if seg_id is not None:
         masse_bois = sum(s.length_cm for s in removed) * BOIS_PAR_CM
         eco.deposer_litiere(*plant.position, "bois", masse_bois,    # no-op si masse_bois ≤ 0
                             diam_pondere(removed))                   # grosseur ⑦bis
     plant.erode(VITALITE_STEP)                # déchirure manuelle → stress cicatriciel (différenciateur main/outil)
-    return True
+    return removed
 
 
 def ecraser(game_state: dict, player: str, eco, r: int, c: int,
