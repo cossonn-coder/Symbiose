@@ -21,11 +21,13 @@ que par le pont dans les mondes de JEU (`full`/`propre`). Absent (smoke, bancs, 
 de façades) → `construire` reste permis comme avant : c'est la DISPENSE des bancs,
 sans drapeau à poser. Le golden ne l'appelle jamais → intact.
 
-COUCHES : niveau `sim`, n'importe que `fields.noise` (hash). Zéro RNG.
+COUCHES : niveau `sim`, n'importe que `fields.noise` (hash) et la lecture
+`sim.outils_usure.atelier_bati`. Zéro RNG.
 """
 from __future__ import annotations
 
 from fields.noise import _hash_noise
+from sim.outils_usure import atelier_bati   # l'Atelier bâti lève le refus (ATELIER BÂTI ①)
 
 CLE = "appentis_lieu"
 
@@ -67,10 +69,10 @@ def lire(game_state: dict) -> dict | None:
     return game_state.get(CLE)
 
 
-def refus_construire(game_state: dict) -> str | None:
+def refus_construire(game_state: dict, player: str | None = None) -> str | None:
     """Pourquoi on ne peut pas construire ici, ou None si on peut. Dans un monde de
-    jeu, le seul abri est l'appentis : on n'y construit rien (AP3). Le sprint ③
-    ajoutera ici l'Atelier bâti (second abri, où l'on construit)."""
-    if lire(game_state) is not None:
+    jeu, on ne construit rien à l'appentis (AP3) : il faut l'Atelier BÂTI de l'avatar
+    (sprint ATELIER BÂTI ①, G7) — un chantier encore ouvert ne suffit pas."""
+    if lire(game_state) is not None and not atelier_bati(game_state, player):
         return "il te faudrait un atelier"
     return None

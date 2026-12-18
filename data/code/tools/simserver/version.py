@@ -1073,7 +1073,15 @@ from __future__ import annotations
 #       `player.bornes_main` = {force_max, lignif_tendre, rayon_aimant_cm} (statique).
 #       Maîtrise/imputation d'un `tirer` sous le verbe consigné (arracher|deraciner),
 #       rien si rien n'a cédé. Golden neutre.
-ENGINE_VERSION = "0.6.40"
+# 0.6.41 (ATELIER BÂTI ①, D153 §4) : commandes `poser_atelier {tile, x_cm, y_cm,
+#       orientation}` (point TUILE-local = centre de l'emprise 6×4 plots, orientation
+#       0-3 = sud|est|nord|ouest) et `demonter_atelier` ; réponse = celle de
+#       `saisir_outil`. `player.atelier` = {permis, perches} + si posé {tile,
+#       orientation, face, etat (chantier|bati), rect MONDE}. Lieu d'outil `atelier`
+#       (rangé, à l'abri) RÉEL : `ranger_outil` y va si l'Atelier est bâti ; la
+#       migration `atelier → appentis` est retirée. Lettre `lettre_atelier_gaston`.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.41"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

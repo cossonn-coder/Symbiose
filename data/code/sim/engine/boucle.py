@@ -341,7 +341,8 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
             #    météo `pluie_event` (①, §2.2) y est infiltré ∝ structure du sol.
             eco.tick_hydrology(tile.soil_type, pluie_event=pluie_event,
                                nebulosite=nebul, vent_masse_air=vent_force,
-                               vent_field=eco.vent)
+                               vent_field=eco.vent,
+                               plots_secs=tile.plots_couverts)   # sous l'Atelier : pas de pluie
             # 3b. Ruissellement latéral (sprint hydrologie & marécages ②) : la lame
             #     d'eau de surface capturée à l'étape 3 (surplus de saturation) dévale
             #     la surface hydraulique (altitude + épaisseur) vers les plots plus bas,
@@ -822,6 +823,11 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
         if "boite" in self.game_state:
             from sim.catalogue import livrer_colis
             livrer_colis(self.game_state)
+        # ATELIER BÂTI ① : le chantier posé s'achève au bout de ses semaines (même
+        # pas hebdo joueur, GARDÉ par la clé `atelier` → no-op golden ; import paresseux).
+        if "atelier" in self.game_state:
+            from sim.atelier_batiment import tick_chantier
+            tick_chantier(self.game_state)
 
         self.game_state["week"] += 1
         for line in log: self._log(line)

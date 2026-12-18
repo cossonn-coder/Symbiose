@@ -46,6 +46,7 @@ from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
 from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
 from sim.outils_usure import APPENTIS, migrer_lieux   # lieu rangé (APPENTIS VISIBLE ①)
+from sim.outils_usure import lieu_rangement          # Atelier bâti s'il existe (ATELIER BÂTI ①)
 
 CLE = "outils_objets"
 
@@ -57,8 +58,9 @@ OUTILS_DEPART: tuple[str, ...] = ("arrosoir", "secateur", "beche")
 DISTANCE_MUR_CM = (100.0, 300.0)
 MARGE_MONDE_CM = 50.0      # jamais au ras du bord du monde
 
-# Ranger à l'appentis = un aller-retour à la maison : coût FAIBLE (§2.3).
-# `LIEU_RANGEMENT` = où vont les outils rangés ; le sprint ③ (Atelier bâti) en décidera.
+# Ranger à l'abri = un aller-retour à la maison : coût FAIBLE (§2.3).
+# `LIEU_RANGEMENT` = où arrive un outil acheté sans colis. Le geste `ranger` va, lui,
+# à l'Atelier s'il est bâti, sinon à l'appentis (`lieu_rangement`, ATELIER BÂTI ① G7).
 LIEU_RANGEMENT = APPENTIS
 COUT_RANGER = 2.0          # placeholder, calibrage F5
 
@@ -276,8 +278,9 @@ def poser(game_state: dict, player: str, outil: str, x_cm, y_cm) -> tuple[bool, 
 
 
 def ranger(game_state: dict, player: str, outil: str | None = None) -> tuple[bool, str]:
-    """Range l'outil porté désigné (défaut : l'actif) à l'appentis, à l'abri. Coût
-    Vigueur FAIBLE, payé en entier ou refusé (un outil n'est pas « à moitié rangé »)."""
+    """Range l'outil porté désigné (défaut : l'actif) à l'abri — l'Atelier s'il est
+    bâti, sinon l'appentis. Coût Vigueur FAIBLE, payé en entier ou refusé (un outil
+    n'est pas « à moitié rangé »)."""
     if outil is None:
         outil = en_main(game_state, player)
         if outil is None:
@@ -287,8 +290,9 @@ def ranger(game_state: dict, player: str, outil: str | None = None) -> tuple[boo
         return False, f"{outil} : pas sur toi"
     if vigueur.spend(game_state, player, COUT_RANGER) < 1.0:
         return False, "trop las pour aller ranger"
-    obj.update(lieu=LIEU_RANGEMENT, retour=LIEU_RANGEMENT, x_cm=None, y_cm=None)
-    return True, f"{outil} rangé à l'appentis"
+    lieu = lieu_rangement(game_state, player)
+    obj.update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
+    return True, f"{outil} rangé à l'{lieu}"
 
 
 def noter_usage(game_state: dict, player: str, verbe: str, x_cm, y_cm) -> None:
@@ -317,7 +321,8 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     if lieu != "porte" and len(portes(game_state, player)) >= capacite(game_state, player):
         vieux = min(portes(game_state, player),
                     key=lambda o: objs[o].get("activation", 0))
-        objs[vieux].update(lieu=LIEU_RANGEMENT, retour=LIEU_RANGEMENT, x_cm=None, y_cm=None)
+        lieu = lieu_rangement(game_state, player)
+        objs[vieux].update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
     saisir(game_state, player, outil)
 
 

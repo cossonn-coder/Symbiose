@@ -197,6 +197,8 @@ def _decrire_condition(condition: tuple) -> str:
         return f"{cible} vivant ×{n}"
     if tag == "action":
         return f"action {condition[1]}"
+    if tag == "perches_appentis":
+        return f"perches à l'appentis ×{condition[1]}"
     return tag
 
 
@@ -301,10 +303,20 @@ def _eval_nombre_vivant_min(condition: tuple, game_state: dict):
     return vivants >= n, _phrase(ratio, _BANDES_NOMBRE)
 
 
+def _eval_perches_appentis(condition: tuple, game_state: dict):
+    """`("perches_appentis", n)` — condition NEUVE (ATELIER BÂTI ①, signalée : le
+    mini-catalogue s'ouvre d'un tag) : `n` perches de charpente (droites, sèches,
+    assez grosses) rangées à l'appentis du joueur courant. La règle du bois vit dans
+    `sim/atelier_batiment.py` (import local : module joueur, chargé à la demande)."""
+    from sim.atelier_batiment import eval_perches
+    return eval_perches(game_state, game_state.get("current_player"), condition[1])
+
+
 _EVALUATEURS_ETAT = {
     "hauteur_min": _eval_hauteur_min,
     "floraison_min": _eval_floraison_min,
     "nombre_vivant_min": _eval_nombre_vivant_min,
+    "perches_appentis": _eval_perches_appentis,
 }
 
 
@@ -364,8 +376,8 @@ def est_atteignable(condition: tuple) -> bool:
     (grimpante absente, D26/F3) est INATTEIGNABLE : elle reste ouverte sans jamais
     s'accomplir (#4 — pas d'échec), et le panneau ⑤ peut le signaler diégétiquement.
     Read-only, aucun effet. Une lettre à ACTION ne vise aucune espèce : atteignable."""
-    if condition[0] == "action":
-        return True
+    if condition[0] in ("action", "perches_appentis"):
+        return True                      # ni l'une ni l'autre ne vise une espèce
     return _classe_cible(_cible_de_condition(condition)) is not None
 
 
@@ -376,7 +388,9 @@ def _declencheur_satisfait(game_state: dict, player: str, declencheur) -> bool:
       - `None` → toujours (la lettre arrive d'emblée) ;
       - `("palier", objet, seuil)` → `maitrise.palier(...) >= seuil` (D12.2) ;
       - `("saison", semaine_min)` → semaine courante `>= semaine_min` ;
-      - `("appentis", "osier")` → de l'osier est rangé à l'appentis (outils incarnés ③).
+      - `("appentis", "osier")` → de l'osier est rangé à l'appentis (outils incarnés ③) ;
+      - `("outils", "premiere_casse")` → un manche cassé ou une lame affûtée, après
+        assez de gestes à outil (ATELIER BÂTI ①, `outils_usure.premiere_casse`).
     Un déclencheur inconnu reste muet (`False`) — jamais d'ouverture par défaut."""
     if declencheur is None:
         return True
@@ -390,6 +404,9 @@ def _declencheur_satisfait(game_state: dict, player: str, declencheur) -> bool:
     if declencheur == ("appentis", "osier"):
         from sim.appentis import masse_osier   # local : `quetes` reste léger à importer
         return masse_osier(game_state, player) > 0.0
+    if declencheur == ("outils", "premiere_casse"):
+        from sim.outils_usure import premiere_casse   # local, même raison
+        return premiere_casse(game_state, player)
     return False
 
 
@@ -446,6 +463,10 @@ def _appliquer_recompense(game_state: dict, player: str, recompense) -> None:
         _offrir_structure(game_state, recompense[1], player)
     elif tag == "technique":                      # le courrier ENSEIGNE (accès aux gestes ②)
         _enseigner(game_state, player, *recompense[1:])
+    elif tag == "marqueur":                       # un voisin VIENT AIDER (ATELIER BÂTI ①)
+        from sim.actions.deblocage import marquer_evenement
+        marquer_evenement(game_state, player, recompense[1])
+        _reevaluer_gestes(game_state, player)
 
 
 # --- Le courrier ENSEIGNE (sprint ACCÈS AUX GESTES ②, conception

@@ -188,6 +188,8 @@ def planter(game_state: dict, player: str, tile, eco, species: str,
     bank = game_state.get("player_seed_bank")
     if bank is None or bank.count(species) == 0:
         return False                          # lot vide (Q2) — aucune Vigueur dépensée
+    if (r, c) in tile.plots_couverts:
+        return False                          # sous l'Atelier (ATELIER BÂTI ①) — sans Vigueur
     cost = cout_action(game_state, player, "planter", _objets_action("planter"))
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → graine conservée

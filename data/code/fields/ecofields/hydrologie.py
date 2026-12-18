@@ -23,7 +23,8 @@ class HydrologieMixin:
                        pluie_event: float = 0.0,
                        nebulosite: float = 1.0,
                        vent_masse_air: float = 0.0,
-                       vent_field: "GridField | None" = None) -> list:
+                       vent_field: "GridField | None" = None,
+                       plots_secs: "frozenset | None" = None) -> list:
         """
         Cycle hydrologique complet. Ordre strict :
           1. Évaporation atmosphérique (couplée à la température : chaud → +)
@@ -72,6 +73,11 @@ class HydrologieMixin:
         vent NUL) : tout appelant existant qui ne les passe pas (conteneurs pots/bacs)
         reste BIT-IDENTIQUE. La boucle, elle, passe les vraies valeurs → re-figeage
         golden LARGE ANNONCÉ (l'évaporation réagit enfin au ciel clair et au vent).
+
+        `plots_secs` (sprint ATELIER BÂTI ①) : les plots sous un TOIT (`Tile.
+        plots_couverts`) ne reçoivent AUCUNE pluie (ni de fond ni d'averse) — le reste
+        du cycle (évaporation, rétention, drainage) suit son cours, le sol garde sa
+        mémoire. Vide/None (golden, aucun bâtiment) → apport inchangé, bit-identique.
         """
         drainage = (drainage_override if drainage_override is not None
                     else DRAINAGE_PAR_SOL.get(soil_type, DRAINAGE))
@@ -141,7 +147,9 @@ class HydrologieMixin:
                     topo = (self.altitude.at_plot(r, c) - ALT_BASE) / ALT_AMPLITUDE
                     apport = max(0.0, BASE_RAIN
                                  + pluie_event * (1.0 - RELIEF_APPORT_COEF * topo))
-                h += apport * self.structure_sol.at_plot(r, c)      # 2. pluie (fond+météo) infiltrée
+                # Sous un toit (Atelier bâti) : le ciel ne mouille pas le sol.
+                pluie = 0.0 if plots_secs and (r, c) in plots_secs else apport
+                h += pluie * self.structure_sol.at_plot(r, c)       # 2. pluie (fond+météo) infiltrée
                 h += self.soil_memory.at_plot(r, c) * SOIL_RETENTION  # 3. rétention
                 # 3b. RÉTENTION D'ÉPAISSEUR (D57 ①b) : miroir de la rétention (3),
                 # un sol PROFOND garde l'eau. Lit `epaisseur_sol` du tick PRÉCÉDENT

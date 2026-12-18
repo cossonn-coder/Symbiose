@@ -65,17 +65,19 @@ SEUIL_EMOUSSE = 0.6
 SEUIL_ROUILLE = 0.75
 SEUIL_MANCHE_USE = 0.5
 
-# Où l'on RANGE un outil (APPENTIS VISIBLE ①, D153 §3) : l'appentis, coin de départ
-# adossé à la maison. Le sprint ③ ajoutera `atelier` (bâti) comme SECOND lieu rangé :
-# tout test d'abri passe par ces ensembles, jamais par un littéral.
+# Où l'on RANGE un outil : l'appentis (APPENTIS VISIBLE ①, D153 §3), coin de départ
+# adossé à la maison, et l'ATELIER BÂTI (sprint ATELIER BÂTI ①, D153 §4 G7), second
+# lieu rangé — le seul où l'on construit. Tout test d'abri passe par ces ensembles,
+# jamais par un littéral.
 APPENTIS = "appentis"
-RANGES = (APPENTIS,)
+ATELIER = "atelier"
+RANGES = (APPENTIS, ATELIER)
 # Lieux à l'abri : rangé, ou encore dans son colis à la boîte.
 ABRIS = RANGES + ("boite",)
-# Ancien nom du lieu rangé (D149, Atelier abstrait) → lu comme l'appentis (migration
-# douce à la lecture : un état sauvé avant ce sprint ne plante pas). ⚠ Le sprint ③,
-# qui refait de `atelier` un lieu RÉEL, doit retirer cette table.
-_LIEUX_ANCIENS = {"atelier": APPENTIS}
+# Ancien nom du lieu rangé (D149, Atelier abstrait) : la table de migration douce
+# `atelier → appentis` est RETIRÉE au sprint ATELIER BÂTI ①, qui refait de `atelier`
+# un lieu RÉEL (pas de migration de save < v1.0). Le mécanisme reste, vide.
+_LIEUX_ANCIENS: dict = {}
 # Sur soi (INVENTAIRE ①, D153 §2) : porté = usure à l'EFFORT seulement, jamais de
 # rouille ni de pourriture (même valeurs que `sim.outils_objets.SUR_SOI`).
 SUR_SOI = ("main", "porte")
@@ -85,6 +87,41 @@ SUR_SOI = ("main", "porte")
 # par HUMIDITE_REF (≈ plot détrempé) et on borne à 1 : un outil ne rouille pas « plus
 # que mouillé ».
 HUMIDITE_REF = 2.0
+
+
+# Histoire des outils, par avatar (sprint ATELIER BÂTI ①, déclencheur de la lettre
+# de Gaston) : `game_state["outils_histoire"][player] = {gestes, casse, affute}` —
+# combien de gestes à outil, un manche a-t-il déjà cassé, une lame a-t-elle déjà été
+# affûtée. Écrite seulement là où un outil-objet sert (mondes de jeu) → golden intact.
+HISTOIRE = "outils_histoire"
+USAGE_MIN = 30      # gestes à outil avant que Gaston écrive (placeholder F5)
+
+
+def _histoire(game_state: dict, player: str) -> dict:
+    return game_state.setdefault(HISTOIRE, {}).setdefault(
+        player, {"gestes": 0, "casse": False, "affute": False})
+
+
+def premiere_casse(game_state: dict, player: str) -> bool:
+    """Le déclencheur `("outils", "premiere_casse")` : un manche cassé (aujourd'hui ou
+    jadis) OU une lame affûtée au moins une fois, ET au moins `USAGE_MIN` gestes à
+    outil. Lecture pure (aucune clé créée)."""
+    h = (game_state.get(HISTOIRE) or {}).get(player) or {}
+    casse_now = any(o["pieces"].get("manche", 1.0) <= 0.0
+                    for o in ((game_state.get(CLE) or {}).get(player) or {}).values())
+    return (h.get("gestes", 0) >= USAGE_MIN
+            and (h.get("casse", False) or h.get("affute", False) or casse_now))
+
+
+def atelier_bati(game_state: dict, player: str) -> bool:
+    """L'avatar a-t-il un Atelier BÂTI (chantier fini) ? Lecture pure de l'état posé
+    par `sim/atelier_batiment.py` (même clé ; lu ici pour rester sous `sim.actions`)."""
+    return ((game_state.get("atelier") or {}).get(player) or {}).get("etat") == "bati"
+
+
+def lieu_rangement(game_state: dict, player: str) -> str:
+    """Où l'on range par défaut (G7) : l'Atelier s'il est bâti, sinon l'appentis."""
+    return ATELIER if atelier_bati(game_state, player) else APPENTIS
 
 
 # --- Lecture ------------------------------------------------------------------
@@ -192,6 +229,10 @@ def user_au_geste(game_state: dict, player: str, verbe: str) -> None:
     p = obj["pieces"]
     _user(p, "lame", U_LAME * d)
     _user(p, "manche", U_MANCHE * d / (0.5 + bois(obj)["chocs"]))
+    h = _histoire(game_state, player)
+    h["gestes"] += 1
+    if p.get("manche", 1.0) <= 0.0:
+        h["casse"] = True
 
 
 def _humidite_point(game_state: dict, x_cm, y_cm) -> float | None:
@@ -236,10 +277,12 @@ def tick_usure_outils(game_state: dict) -> None:
             _user(p, "manche", P_POURRI * h / (0.5 + bois(obj)["dehors"]))
             _user(p, "metal", R_ROUILLE * h)
             _user(p, "lame", R_LAME * (1.0 - p.get("metal", 1.0)))
+            if "manche" in p and p["manche"] <= 0.0:
+                _histoire(game_state, player)["casse"] = True
 
 
 def affuter(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
-    """Affûter la lame d'un outil RANGÉ (à l'appentis, une pierre suffit) : lame → 1.
+    """Affûter la lame d'un outil RANGÉ (appentis ou Atelier, une pierre suffit) : lame → 1.
     Coût FAIBLE, payé en entier ou refusé. Le métal rouillé ne se répare pas."""
     obj = (_objets(game_state, player) or {}).get(outil)
     if obj is None:
@@ -247,8 +290,9 @@ def affuter(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
     if "lame" not in obj["pieces"]:
         return False, f"{outil} : rien à affûter"
     if obj["lieu"] not in RANGES:
-        return False, f"{outil} : à ranger à l'appentis pour l'affûter"
+        return False, f"{outil} : à ranger à l'abri pour l'affûter"
     if vigueur.spend(game_state, player, COUT_AFFUTER) < 1.0:
         return False, "trop las pour affûter"
     obj["pieces"]["lame"] = 1.0
+    _histoire(game_state, player)["affute"] = True
     return True, f"{outil} affûté"

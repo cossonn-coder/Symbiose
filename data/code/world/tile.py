@@ -87,6 +87,13 @@ class Tile:
     # ou le banc d'essai les déposent. ≠ `stakes` (porte-rondelles MTG).
     supports: list[Support] = field(default_factory=list)
     conflicts: list[ConflictNotification] = field(default_factory=list)
+    # PLOTS COUVERTS par un bâtiment posé (sprint ATELIER BÂTI ①, D153 §4) : sous le
+    # toit, rien ne lève ni ne se plante (`add_plant` refuse) et la pluie ne tombe
+    # pas (l'hydrologie le lit, passé par la boucle). Le sol garde tous ses champs :
+    # il n'est que privé de ciel. Posé et retiré HORS tick par le geste
+    # (`sim/atelier_batiment.py`), jamais par le tick → aucun reset ne l'efface.
+    # VIDE au repos → `in` sur un ensemble vide → golden bit-identique.
+    plots_couverts: frozenset = field(default_factory=frozenset)
 
     # --- Accès aux rondelles ---
 
@@ -160,6 +167,8 @@ class Tile:
         """
         if not self.is_valid_plot(row, col):
             return None
+        if (row, col) in self.plots_couverts:
+            return None                      # sous un toit : rien ne lève (Atelier bâti)
         instance = PlantInstance(plant_class=plant_class, position=(row, col))
         self.plants.append(instance)
         return instance

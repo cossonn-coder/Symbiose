@@ -22,6 +22,7 @@ from .vision_cmds import VisionCmdsMixin
 from .fenetre_meteo_pont import LettreActionMixin
 from .outils_pont import OutilsCmdMixin
 from .appentis_pont import AppentisCmdMixin
+from .atelier_pont import AtelierCmdMixin
 from .catalogue_pont import CatalogueCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
@@ -31,7 +32,7 @@ from .perf import EmissionStep
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
                 VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin,
-                CatalogueCmdMixin):
+                CatalogueCmdMixin, AtelierCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -88,6 +89,10 @@ def main() -> int:
                 "affuter": server.cmd_affuter,
                 # Outils incarnés ③ (0.6.32) : l'Atelier construit depuis l'appentis.
                 "construire": server.cmd_construire,
+                # Atelier bâti ① (0.6.41) : poser l'Atelier sur le jardin (après la
+                # lettre de Gaston), le démonter.
+                "poser_atelier": server.cmd_poser_atelier,
+                "demonter_atelier": server.cmd_demonter_atelier,
                 # Outils incarnés ④ (0.6.33) : commander au catalogue (= magazine étendu
                 # aux objets) ; le colis arrive S+1 à la boîte aux lettres, on le prend.
                 "commander_objet": server.cmd_commander_objet,

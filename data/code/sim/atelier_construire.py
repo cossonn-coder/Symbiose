@@ -16,10 +16,11 @@ Trois recettes :
   - `tuteurs` : un fagot droit et fin, assez long : pose le marqueur
                 `posseder_tuteurs` que lit la porte `palissage` (inchangée).
 
-APPENTIS VISIBLE ① (D153 §3 AP3) : dans un monde de JEU, le seul abri est
-l'appentis, où l'on ne construit rien → refus « il te faudrait un atelier »
-(`sim/appentis_lieu.refus_construire`) jusqu'à l'Atelier bâti du sprint ③. Monde
-sans appentis-lieu (bancs, tests) → construire comme avant (dispense implicite).
+APPENTIS VISIBLE ① (D153 §3 AP3) : dans un monde de JEU, on ne construit rien à
+l'appentis → refus « il te faudrait un atelier » (`sim/appentis_lieu.refus_construire`)
+tant que l'Atelier n'est pas BÂTI (ATELIER BÂTI ①, G7) ; le manche s'y refait sur un
+outil rangé À L'ATELIER. Monde sans appentis-lieu (bancs, tests) → construire comme
+avant (dispense implicite).
 
 Portes « refuser sans rien coûter » : pas d'atelier, recette inconnue, outil absent/pas rangé,
 matière insuffisante, savoir manquant → aucun débit. Puis la Vigueur, payée en
@@ -28,11 +29,11 @@ entier ou rien n'est construit (patron `affuter`). Zéro RNG ; hors tick.
 from __future__ import annotations
 
 from sim import appentis as AP
-from sim.appentis_lieu import refus_construire
+from sim.appentis_lieu import refus_construire, lire as lire_lieu
 from sim import maitrise, vigueur
 from sim.bois_qualites import qualites
 from sim.outils import OUTILS
-from sim.outils_usure import RANGES
+from sim.outils_usure import RANGES, ATELIER
 from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
                                    _a_evenement, condition_remplie)
 
@@ -90,6 +91,9 @@ def _manche(game_state: dict, player: str, lot, outil) -> tuple[bool, str]:
         return False, f"{outil} : pas de manche à refaire"
     if obj["lieu"] not in RANGES:
         return False, f"{outil} : à ranger à l'abri pour l'emmancher"
+    # ATELIER BÂTI ① (G7) : en monde de jeu, on emmanche À L'ATELIER, pas à l'appentis.
+    if lire_lieu(game_state) is not None and obj["lieu"] != ATELIER:
+        return False, f"{outil} : à ranger à l'atelier pour l'emmancher"
     f = _fagot(game_state, player, "manche", lot)
     if f is None:
         return False, "pas de bois droit de la bonne grosseur à l'appentis"
@@ -138,7 +142,7 @@ def construire(game_state: dict, player: str, recette: str, lot=None,
                outil: str | None = None) -> tuple[bool, str]:
     """Construit `recette` à l'Atelier. `lot` = id d'un fagot (sinon le premier qui
     convient) ; `outil` = l'outil à emmancher (recette `manche`). → (fait, message)."""
-    refus = refus_construire(game_state)
+    refus = refus_construire(game_state, player)
     if refus is not None:
         return False, refus
     if recette == "manche":

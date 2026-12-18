@@ -131,8 +131,8 @@ def repiquer(game_state: dict, player: str, container: Container, tile,
     ou plot hors de la tuile. Binaire : rien ne bouge si le coût n'est pas payé.
     Renvoie la cause du choc (`motte`/`chignon`), ou None si refusé."""
     plant = next((p for p in container.plants if p.is_alive), None)
-    if plant is None or not tile.is_valid_plot(r, c):
-        return None
+    if plant is None or not tile.is_valid_plot(r, c) or (r, c) in tile.plots_couverts:
+        return None                             # (plot sous l'Atelier : ATELIER BÂTI ①)
     cost = cout_action(game_state, player, "repiquer", _objets_action("repiquer", plant))
     if spend(game_state, player, cost) < 1.0:
         return None

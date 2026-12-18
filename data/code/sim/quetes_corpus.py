@@ -48,6 +48,8 @@ jamais donné sans désir comblé :
                                         `lettre_essaim`) que la PORTE de la technique
                                         lit : l'essaim suffit à ouvrir l'apiculture,
                                         la greffe attend en plus le greffoir de l'Atelier.
+UN VOISIN VIENT AIDER (ATELIER BÂTI ①) : `("marqueur", m)` pose le marqueur `m`
+au ledger du joueur (`atelier_permis` : l'Atelier peut être posé) et relit les gestes.
 LETTRES SANS DÉSIR (FENÊTRE MÉTÉO ③) : condition `("action", id, libelle, marqueur[,
 fiche])`, aucune récompense — le lien de la lettre pose le marqueur
 (`sim/lettres_action.py`).
@@ -259,6 +261,32 @@ QUETES_CORPUS: dict[str, Quete] = {
         condition=("nombre_vivant_min", "saule", 1),
         recompense=("technique", "vannerie", "lettre_vannerie"),
         declencheur=("appentis", "osier")),
+
+    # ATELIER BÂTI ① (D153 §4 G1-G3) : la première casse (ou le premier affûtage),
+    # après une saison d'outils, fait écrire Gaston. Le désir : des perches de
+    # charpente rangées à l'appentis (condition NEUVE `perches_appentis`). Il vient
+    # aider (hors écran) : marqueur `atelier_permis`, l'Atelier peut se poser. Il
+    # glisse au passage la règle du bois de manche (`atelier_construire.convient` :
+    # brin droit, gros comme le pouce, long comme le bras) — en mots, sans chiffre.
+    "lettre_atelier_gaston": Quete(
+        id="lettre_atelier_gaston",
+        donneur="Gaston",
+        texte_lettre=(
+            "Voisin, on m'a dit que tes outils commençaient à souffrir. C'est bon "
+            "signe : un outil qui s'use, c'est un jardin qui travaille. Mais on ne "
+            "soigne pas un manche sur un coin de table. Mon père disait qu'un "
+            "jardinier sans atelier est un cordonnier sans établi. Si tu mets de "
+            "côté de belles perches bien droites, de quoi faire une charpente, et "
+            "que tu les laisses sécher un été sous ton appentis, je viendrai te "
+            "donner un coup de main pour monter quatre murs et un toit.\n"
+            "Et pour tes manches, ne va pas chercher bien loin : un rejet bien droit "
+            "de noisetier ou de frêne, gros comme le pouce et long comme le bras, "
+            "coupé l'hiver et sec avant qu'on le travaille. Le bois tordu, garde-le "
+            "pour le feu.\n"
+            "— Le vieux Gaston"),
+        condition=("perches_appentis", 6),
+        recompense=("marqueur", "atelier_permis"),
+        declencheur=("outils", "premiere_casse")),
 
     # --- Lettres SANS DÉSIR (FENÊTRE MÉTÉO ③, `sim/lettres_action.py`) -----------
     # Gaston n'attend rien : il invite. La lettre porte un LIEN (`action`) ; le

@@ -6,8 +6,8 @@ Couvre (kickoff `sprints/_clos/sprint_appentis_visible/01_moteur_pont.md`) :
   1. Géométrie : rectangle DANS l'emprise de la maison, contre un pignon est/ouest ;
      côté stable pour un seed, varie entre seeds.
   2. Opt-in : posé en monde `full`, absent en `smoke` ; `world.appentis` au pont.
-  3. Lieu rangé `appentis` : ranger, affûter ; ancien lieu `atelier` lu comme
-     `appentis` (migration douce, pas de plantage).
+  3. Lieu rangé `appentis` : ranger, affûter ; `atelier` est un lieu réel depuis
+     ATELIER BÂTI ① (migration retirée).
   4. Construire refusé en monde de jeu, permis sans appentis-lieu (bancs).
   5. `player.appentis.tas` en mots, grandit avec le stock.
 
@@ -85,10 +85,11 @@ def test_lieu_range():
     obj["pieces"]["lame"] = 0.3
     ok, msg = OU.affuter(gs, J, "secateur")
     check("affûter à l'appentis", ok and obj["pieces"]["lame"] == 1.0, msg)
-    obj.update(lieu="atelier", retour="atelier")       # état sauvé avant ce sprint
-    check("ancien lieu `atelier` lu comme `appentis`",
-          OO.objets(gs, J)["secateur"]["lieu"] == "appentis"
-          and OO.objets(gs, J)["secateur"]["retour"] == "appentis")
+    # ATELIER BÂTI ① : `atelier` redevient un lieu RÉEL — la migration est retirée.
+    obj.update(lieu="atelier", retour="atelier")
+    check("`atelier` est un lieu réel (plus de migration vers l'appentis)",
+          OO.objets(gs, J)["secateur"]["lieu"] == "atelier")
+    obj.update(lieu="appentis", retour="appentis")
     outils = srv.cmd_snapshot({})["snapshot"]["player"]["outils"]
     check("pont : outil rangé `lieu = appentis`",
           any(o["id"] == "secateur" and o["lieu"] == "appentis" for o in outils))

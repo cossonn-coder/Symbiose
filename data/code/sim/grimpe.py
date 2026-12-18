@@ -90,13 +90,17 @@ def _hote_candidats(plant, tile, mode) -> list:
     """Voisines VIVANTES plus hautes que la hauteur autoportante de `plant`, dans le
     rayon d'accroche, compatibles comme hôtes. Renvoie des tuples de candidats au
     même format que `chercher_support` : (distance, clé_stable, ref, height_appui).
-    Clé stable = `id(other)` (déterministe intra-tick, départage sans RNG à distance
-    strictement égale). L'hôte lui-même est exclu (`other is not plant`)."""
+    Clé stable = rang de l'hôte dans `tile.plants`, décalé après les supports (un
+    support garde la priorité à distance égale). Ex-`id(other)` : l'adresse mémoire
+    change d'un process à l'autre → deux voisines à égale distance (plants
+    symétriques) départagées différemment selon le run (vu au sprint ATELIER BÂTI ①,
+    test pont « 2 runs même seed »). L'hôte lui-même est exclu (`other is not plant`)."""
     out: list[tuple] = []
     if not support_compatible(mode, HOTE):
         return out
     hp = plant.plant_class.hauteur_autoportante
-    for other in tile.plants:
+    rang0 = len(tile.supports)
+    for rang, other in enumerate(tile.plants):
         if other is plant or not other.is_alive:
             continue
         h = other.current_height
@@ -104,7 +108,7 @@ def _hote_candidats(plant, tile, mode) -> list:
             continue
         d = math.hypot(plant.x_cm - other.x_cm, plant.y_cm - other.y_cm)
         if d <= RAYON_ACCROCHE_CM:
-            out.append((d, id(other), other, h))
+            out.append((d, rang0 + rang, other, h))
     return out
 
 
@@ -147,7 +151,7 @@ def chercher_support(plant, tile, house=None) -> None:
         if d <= RAYON_ACCROCHE_CM:
             candidats.append((d, i, sup, sup.height_cm))
 
-    # Plantes-hôtes VIVANTES voisines (③) : mêmes tuples (distance, id, ref, height).
+    # Plantes-hôtes VIVANTES voisines (③) : mêmes tuples (distance, rang, ref, height).
     # La hauteur d'appui = la hauteur COURANTE de l'hôte, relue ensuite chaque tick
     # par `_maj_ou_detache_hote` tant que l'accroche tient.
     candidats.extend(_hote_candidats(plant, tile, mode))
