@@ -45,9 +45,30 @@ Phase : **FIGÉ le 2026-12-18** — conception `docs/joueur/outils/conception_re
 ## Tronçons (pure vue C#, golden `bce813af…` intact, pont 0.6.38 inchangé)
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_interaction.md` — R1 ramasser = armer, R2 outil en main = jamais de ramassage, R3 survol qui s'allume, R4 l'objet retombe | à faire |
+| ① | `01_interaction.md` — R1 ramasser = armer, R2 outil en main = jamais de ramassage, R3 survol qui s'allume, R4 l'objet retombe | **FAIT 2026-12-18** (golden `bce813af…` intact, build vert 0 avert.) |
 | ② | `02_banc_f5.md` — banc d'inventaire étendu, PNG lus, §F5, clôture DETTE/BACKLOG/journal | à faire |
 
+## Verdict ① (2026-12-18)
+- R2 : `ClicSurOutil` → `false` dès `_gesteIndex >= 0`. **Écart aligné** : `ClicSurBoite` et
+  `ClicSurAppentis` captaient le clic même geste armé → alignés sur la même règle (Q5 « objet
+  cliquable = mains libres ») : la boîte/l'abri ne s'ouvrent plus geste armé (clic droit d'abord).
+- R1 : saisie au jardin acceptée → `ArmerOutilPris` via `ApresPriseOutil` (déplacé
+  d'Appentis.cs vers Outils.cs, sert jardin + abri). `CommandeOutil` renvoie désormais `bool`
+  (partie ou non) : corrige au passage une course latente de l'abri (`_armerApresPrise` posé même
+  quand le créneau était occupé → aurait armé sur la réponse d'une AUTRE action). Clic simple sur
+  une case `CaseOutil` (relâché dessus, < 8 px) → `OnClic` → `ArmerOutilPris` ; glisser intact.
+- R3 : nouveau `world/WorldView.ObjetsCliquables.cs` (cible = mêmes tests que le clic, même
+  ordre boîte → outil → abri) + `visuals/ObjetSurligne.cs` (losange iso du plot, à la taille de
+  l'objet ; le losange du plot s'efface pendant ce temps). Zone d'un outil au jardin = rectangle
+  englobant de sa silhouette dessinée (`OutilNode.Silhouette`, via `LotTriangles.Bornes()`),
+  plancher 6 px ; outils sous l'abri : rayon 15 cm inchangé (consigne « ne pas toucher l'abri »).
+  Mémoïsé : clé de survol T3 + `OutilNode.Generation` (redessin) + début/fin de pose.
+- R4 : saisie au jardin refusée → Tween du nœud (monte 5 px en 0,12 s, retombe en rebond 0,28 s)
+  + message moteur inchangé ; aucune commande.
+- Taille : `WorldView.cs` 324 LDC (🟡, préexistant 323, +1 ligne d'appel). Autres ≤ 300.
+- F5 à juger : taille/lisibilité du losange d'objet (l'abri entier = grand losange), rectangle
+  englobant d'un outil COUCHÉ en diagonale (coins vides cliquables), rebond de la retombée.
+
 ## §REPRISE
-Conception figée le 2026-12-18, aucun tronçon lancé. Reprise : `/sprint-auto sprint_reliquats_inventaire`.
+① fait (non commité par le sous-agent). Suite : ② `02_banc_f5.md` (`/sprint-auto sprint_reliquats_inventaire`).
 Ailleurs : D164 enrichie (contenants ↔ contenus), D173 ouverte (lisière en individus).

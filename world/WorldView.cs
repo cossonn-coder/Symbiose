@@ -510,6 +510,8 @@ namespace Symbiose
 			UpdateTailleHighlight();
 			// 0b'·bis) Curseur vivant + losange du plot survolé (jardin vivant T1).
 			UpdateCurseur();
+			// 0b'·ter) Objet cliquable sous la souris, mains libres (RELIQUATS INVENTAIRE ① R3).
+			UpdateSurvolObjet();
 			// 0c) Soleil (volet C) : la jauge intra-semaine est l'heure du jour.
 			//     Early-out interne si le soleil a bougé de moins de 2°.
 			long tp = PerfPostes.Debut();   // chronos par poste (banc PERF VUE ①)

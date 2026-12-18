@@ -65,6 +65,16 @@ namespace Symbiose
 			Texture = null;
 		}
 
+		/// <summary>Rectangle englobant des sommets accumulés (vide si aucun) — RELIQUATS
+		/// INVENTAIRE ① : la silhouette dessinée d'un outil posé sert de zone de clic.</summary>
+		public Rect2 Bornes()
+		{
+			if (_sommets.Count == 0) return new Rect2();
+			var r = new Rect2(_sommets[0], Vector2.Zero);
+			foreach (var s in _sommets) r = r.Expand(s);
+			return r;
+		}
+
 		/// <summary>≡ DrawColoredPolygon(pts, col).</summary>
 		public void Polygone(Vector2[] pts, Color col)
 		{

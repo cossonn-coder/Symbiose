@@ -27,7 +27,6 @@ namespace Symbiose
 	{
 		private AppentisNode _appentis;
 		private string _appentisTas = "vide";
-		private string _armerApresPrise;   // outil pris sous l'abri : armer son geste si accepté
 
 		// Lecture du bloc `world.appentis` (null si absent).
 		private static GDict GeometrieAppentis(GDict world) =>
@@ -85,30 +84,35 @@ namespace Symbiose
 			if (IsInstanceValid(_appentis)) _appentis.PoserEtat(_appentisTas, OutilsRanges());
 		}
 
-		/// <summary>Clic gauche sur l'abri (s'il est du côté caméra) : l'onglet Appentis.</summary>
+		/// <summary>Clic gauche sur l'abri (s'il est du côté caméra), MAINS LIBRES (RELIQUATS
+		/// INVENTAIRE ① R2 : geste armé → le clic va au geste) : un outil couché sous l'abri est
+		/// PRIS (puis son geste armé, ApresPriseOutil), sinon l'onglet Appentis.</summary>
 		private bool ClicSurAppentis(Vector2 canvas)
 		{
-			if (!IsInstanceValid(_appentis) || _appentis.GetParent() != _objects || _appentis.ZIndex != 0) return false;
-			string outil = _appentis.OutilSous(canvas, Mathf.Max(OutilPickMinPx, OutilPickCm * PxPerCmX));
-			if (outil != null)
+			if (_gesteIndex >= 0 || AbriSous(canvas) is not ObjetVise v) return false;
+			if (v.Outil != null)
 			{
-				CommandeOutil(() => _bridge.SaisirOutil(outil), $"saisir {outil} (appentis)");
-				if (_pendingAction != null) _armerApresPrise = outil;
+				string outil = v.Outil;
+				if (CommandeOutil(() => _bridge.SaisirOutil(outil), $"saisir {outil} (appentis)")) _armerApresPrise = outil;
 				return true;
 			}
-			Vector2 milieu = _appentis.Position - new Vector2(0f, AppentisNode.AttacheCm * PxPerCmZ);
-			if (canvas.DistanceTo(milieu) > AppentisNode.LongCm / 2f * PxPerCmX) return false;
 			OuvrirConsultation("Appentis");
 			return true;
 		}
-	
-		/// <summary>Réponse de la commande d'outil (WorldView._Process, après le snapshot) : l'outil
-		/// pris sous l'abri est en main → son geste principal s'arme (même chemin que « Prendre »).</summary>
-		private void ApresPriseOutil(bool applique)
+
+		/// <summary>L'abri (ou un outil rangé dessous, prioritaire) sous la souris → sa zone de
+		/// clic, que le survol surligne (ObjetsCliquables) ; null sinon. Zones inchangées : rayon
+		/// autour de chaque outil couché, disque de l'abri.</summary>
+		private ObjetVise? AbriSous(Vector2 canvas)
 		{
-			string id = _armerApresPrise;
-			_armerApresPrise = null;
-			if (applique && id != null) ArmerOutilPris(id);
+			if (!IsInstanceValid(_appentis) || _appentis.GetParent() != _objects || _appentis.ZIndex != 0) return null;
+			float rOutil = Mathf.Max(OutilPickMinPx, OutilPickCm * PxPerCmX);
+			OutilNode o = _appentis.NoeudOutilSous(canvas, rOutil);
+			if (o != null)
+				return new ObjetVise("abri:" + o.Outil, _appentis.Position + o.Position + o.CentreClic, rOutil * Mathf.Sqrt(5f), o.Outil);
+			Vector2 milieu = _appentis.Position - new Vector2(0f, AppentisNode.AttacheCm * PxPerCmZ);
+			float r = AppentisNode.LongCm / 2f * PxPerCmX;
+			return canvas.DistanceTo(milieu) > r ? null : new ObjetVise("abri", milieu, r * Mathf.Sqrt(5f));
 		}
 	}
 }

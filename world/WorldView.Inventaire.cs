@@ -72,6 +72,7 @@ namespace Symbiose
 			{
 				var c = new CaseOutil { OnMenu = OuvrirMenuCase, OnGlisse = DebutGlisse, OnLache = LacheCase };
 				c.OnGlisseAnnule = () => { if (!_poseAuClic) _outilAPoser = null; };
+				c.OnClic = ArmerOutilPris;   // RELIQUATS INVENTAIRE ① R1 : cliquer sa poche = le prendre en main
 				_inventaireBox.AddChild(c);
 				_cases.Add(c);
 			}

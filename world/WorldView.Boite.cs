@@ -79,16 +79,25 @@ namespace Symbiose
 			if (IsInstanceValid(_boite)) _boite.PoserEtat(_boiteDrapeau, _boiteColis);
 		}
 
-		/// <summary>Clic gauche sur la boîte : prendre les colis puis ouvrir le Courrier.</summary>
+		/// <summary>Clic gauche sur la boîte, MAINS LIBRES (RELIQUATS INVENTAIRE ① R2 : geste armé →
+		/// le clic va au geste) : prendre les colis puis ouvrir le Courrier.</summary>
 		private bool ClicSurBoite(Vector2 canvas)
 		{
-			if (!IsInstanceValid(_boite) || _boite.GetParent() != _objects) return false;
-			Vector2 haut = _boite.Position - new Vector2(0f, BoiteHautClicCm * PxPerCmZ);
-			float r = Mathf.Max(OutilPickMinPx * 1.5f, BoitePickCm * PxPerCmX);
-			if (canvas.DistanceTo(haut) > r && canvas.DistanceTo(_boite.Position) > r) return false;
+			if (_gesteIndex >= 0 || BoiteSous(canvas) is not ObjetVise) return false;
 			if (_boiteColis > 0) CommandeOutil(() => _bridge.PrendreColis(), "prendre le colis");
 			OuvrirConsultation("Courrier");
 			return true;
+		}
+	
+		/// <summary>La boîte sous la souris (deux disques : le pied et le haut) → sa zone de clic,
+		/// que le survol surligne (ObjetsCliquables) ; null sinon.</summary>
+		private ObjetVise? BoiteSous(Vector2 canvas)
+		{
+			if (!IsInstanceValid(_boite) || _boite.GetParent() != _objects) return null;
+			Vector2 haut = _boite.Position - new Vector2(0f, BoiteHautClicCm * PxPerCmZ);
+			float r = Mathf.Max(OutilPickMinPx * 1.5f, BoitePickCm * PxPerCmX);
+			if (canvas.DistanceTo(haut) > r && canvas.DistanceTo(_boite.Position) > r) return null;
+			return new ObjetVise("boite", (haut + _boite.Position) / 2f, DemiLosange(2f * r, 2f * r + haut.DistanceTo(_boite.Position)));
 		}
 	}
 }

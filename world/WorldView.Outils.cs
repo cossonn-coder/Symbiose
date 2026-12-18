@@ -36,9 +36,12 @@ namespace Symbiose
 
 		// Gestes qui coupent du bois (doc §4.1, vérifié au ③) : réglage « laisser / garder ».
 		private static readonly HashSet<string> GestesQuiCoupent = new() { "tailler", "couper", "abattre", "receper", "eteter" };
-		// Rayon du clic sur un outil (canvas). FINITIONS INVENTAIRE ① (D6) : 35 → 15 cm — le
-		// clic doit tomber SUR la silhouette, plus dans un halo qui débordait sur les plantes.
+		// Rayon du clic sur un outil RANGÉ sous l'abri (canvas). FINITIONS INVENTAIRE ① (D6) : 35 →
+		// 15 cm. RELIQUATS INVENTAIRE ① (R3) : au jardin, la zone de prise est la SILHOUETTE
+		// dessinée (OutilNode.Contient) ; OutilPickMinPx en reste le plancher (palier ×0,5).
 		private const float OutilPickMinPx = 6f, OutilPickCm = 15f;
+		// R4 : l'outil qu'on n'a pas pu prendre se soulève de quelques px puis retombe.
+		private const float RetombeHautPx = 5f, RetombeMonteeS = 0.12f, RetombeChuteS = 0.28f;
 		private static readonly Vector2 OutilCurseurDecalage = new(-34f, 14f);   // en bas à gauche de la pointe
 
 		private readonly Dictionary<string, OutilLu> _outils = new();
@@ -46,6 +49,8 @@ namespace Symbiose
 		private readonly Dictionary<string, OutilNode> _outilNodes = new();
 		private Sprite2D _outilCurseur;
 		private bool _garderBois;
+		private string _armerApresPrise;   // outil saisi (jardin, abri) : armer son geste si accepté
+		private string _retombeSiRefus;    // outil saisi AU JARDIN : il retombe si le moteur refuse (R4)
 
 		/// <summary>`player.outils` + `player.gestes_outil` → objets au jardin, palette, curseur.</summary>
 		private void AppliquerOutils(GDict pl)
@@ -121,24 +126,51 @@ namespace Symbiose
 		}
 
 		/// <summary>Clic gauche : un outil au jardin sous la souris ? → le saisir.
-		/// FINITIONS INVENTAIRE ① (D6, bug du ramassage) : un geste armé dont la cible (plante,
-		/// pot) est sous le curseur passe AVANT un outil voisin — l'outil reste au sol. Main
-		/// gantée (aucun geste) : un clic sur l'outil le prend, comme avant.</summary>
+		/// RELIQUATS INVENTAIRE ① (R2, Q5) : outil en main = jamais de ramassage — un geste armé
+		/// s'applique là où l'on clique, même sur un outil posé (TryAction) ; pour ramasser, clic
+		/// droit (déséquiper) puis clic gauche. R1 : la saisie ACCEPTÉE arme le geste principal de
+		/// l'outil (ApresPriseOutil) ; refusée (« les mains pleines »), l'outil retombe (R4).</summary>
 		private bool ClicSurOutil(Vector2 canvas)
 		{
-			if (_gesteIndex >= 0 && (PointeUnePlante(canvas) || PointeUnPot(canvas))) return false;
-			OutilNode proche = null;
-			float best = Mathf.Max(OutilPickMinPx, OutilPickCm * PxPerCmX);
+			if (_gesteIndex >= 0) return false;
+			OutilNode n = OutilJardinSous(canvas);
+			if (n == null) return false;
+			string id = n.Outil;
+			if (CommandeOutil(() => _bridge.SaisirOutil(id), $"saisir {id}"))
+				_armerApresPrise = _retombeSiRefus = id;
+			return true;
+		}
+
+		/// <summary>L'outil posé au jardin dont la SILHOUETTE dessinée est sous la souris (R3) ; entre
+		/// deux silhouettes qui se chevauchent, celle dont le centre est le plus proche. null sinon.</summary>
+		private OutilNode OutilJardinSous(Vector2 canvas)
+		{
+			OutilNode vise = null;
+			float best = float.MaxValue;
 			foreach (var n in _outilNodes.Values)
 			{
-				if (!IsInstanceValid(n) || n.GetParent() != _objects) continue;
-				float d = canvas.DistanceTo(n.Position + n.CentreClic);
-				if (d < best) { best = d; proche = n; }
+				if (!IsInstanceValid(n) || n.GetParent() != _objects || !n.Contient(canvas - n.Position, OutilPickMinPx)) continue;
+				float d = canvas.DistanceTo(n.Position + n.Silhouette.GetCenter());
+				if (d < best) { best = d; vise = n; }
 			}
-			if (proche == null) return false;
-			string id = proche.Outil;
-			CommandeOutil(() => _bridge.SaisirOutil(id), $"saisir {id}");
-			return true;
+			return vise;
+		}
+
+		/// <summary>Réponse d'une saisie (WorldView._Process, après le snapshot). Acceptée → l'outil est
+		/// en main : son geste principal s'arme (même chemin que « Prendre »). Refusée au jardin → R4 :
+		/// l'objet se soulève et retombe à sa place (aucune commande : il n'a pas bougé côté moteur).</summary>
+		private void ApresPriseOutil(bool applique)
+		{
+			string id = _armerApresPrise, sol = _retombeSiRefus;
+			_armerApresPrise = _retombeSiRefus = null;
+			if (applique && id != null) ArmerOutilPris(id);
+			else if (!applique && sol != null && _outilNodes.TryGetValue(sol, out var n) && IsInstanceValid(n))
+			{
+				Vector2 p = n.Position;
+				var t = n.CreateTween();
+				t.TweenProperty(n, "position", p - new Vector2(0f, RetombeHautPx), RetombeMonteeS).SetEase(Tween.EaseType.Out);
+				t.TweenProperty(n, "position", p, RetombeChuteS).SetTrans(Tween.TransitionType.Bounce).SetEase(Tween.EaseType.Out);
+			}
 		}
 
 		/// <summary>Armement d'un geste (SelectGeste) : saisir l'outil RANGÉ qu'il demande ;
@@ -162,19 +194,20 @@ namespace Symbiose
 
 		/// <summary>Une commande d'outil sur le créneau des actions (réponse result + snapshot,
 		/// consommée par _Process comme un geste). Créneau occupé → message, rien n'est perdu
-		/// côté moteur (l'état reste le sien).</summary>
-		private void CommandeOutil(System.Func<GDict> appel, string quoi)
+		/// côté moteur (l'état reste le sien). Vrai si la commande est PARTIE (sa réponse viendra).</summary>
+		private bool CommandeOutil(System.Func<GDict> appel, string quoi)
 		{
-			if (_bridge == null) return;
+			if (_bridge == null) return false;
 			if (_pendingAction != null)
 			{
 				_lastActionMsg = "un geste est en cours";
 				UpdateActionHud();
-				return;
+				return false;
 			}
 			GD.Print($"[WorldView] → outil : {quoi}.");
 			_actionTargetNode = null;
 			_pendingAction = Task.Run(appel);
+			return true;
 		}
 
 		/// <summary>Réponse d'une commande d'outil venue d'un panneau (Atelier, Magazine,

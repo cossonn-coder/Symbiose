@@ -8,7 +8,9 @@
 //
 // Deux gestes sur une case pleine, branchés par WorldView.Inventaire.cs :
 //  • clic DROIT → menu court (Poser au sol / Ranger à l'Atelier) ;
-//  • GLISSER la case puis lâcher ailleurs → l'outil est posé au point lâché.
+//  • GLISSER la case puis lâcher ailleurs → l'outil est posé au point lâché ;
+//  • CLIQUER la case (relâché sur elle, sans avoir glissé) → son geste principal s'arme
+//    (RELIQUATS INVENTAIRE ① R1, Q6 : curseur = l'outil dans son usure).
 //
 // 📖 Pédagogie Godot : un Control qui reçoit l'APPUI d'un bouton de souris « capture »
 // la souris jusqu'au relâchement — le relâchement lui revient donc dans _GuiInput même
@@ -39,6 +41,8 @@ namespace Symbiose
 		public System.Action<string> OnGlisse;
 		public System.Action<string, Vector2> OnLache;
 		public System.Action OnGlisseAnnule;
+		/// <summary>Clic simple (appui puis relâché sur la case, en deçà du seuil de glisse).</summary>
+		public System.Action<string> OnClic;
 
 		public CaseOutil()
 		{
@@ -76,8 +80,13 @@ namespace Symbiose
 			{
 				_appui = null;
 				bool dehors = !new Rect2(Vector2.Zero, Size).HasPoint(mb.Position);
-				if (dehors && mb.Position.DistanceTo(a) > SeuilGlisse) OnLache?.Invoke(Outil, mb.GlobalPosition);
-				else OnGlisseAnnule?.Invoke();
+				bool glisse = mb.Position.DistanceTo(a) > SeuilGlisse;
+				if (dehors && glisse) OnLache?.Invoke(Outil, mb.GlobalPosition);
+				else
+				{
+					OnGlisseAnnule?.Invoke();
+					if (!dehors && !glisse) OnClic?.Invoke(Outil);
+				}
 			}
 			AcceptEvent();
 		}

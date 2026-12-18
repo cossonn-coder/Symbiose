@@ -44,6 +44,14 @@ namespace Symbiose
 		public Vector2 CentreClic =>
 			new(0f, -(AttacheDebout.TryGetValue(Outil ?? "", out float h) ? h : 0f) * WorldView.PxPerCmZ);
 
+		/// <summary>RELIQUATS INVENTAIRE ① (R3) : la SILHOUETTE dessinée au palier courant
+		/// (rectangle englobant des pièces posées, repère du nœud) — zone de prise au clic et de
+		/// surbrillance au survol. Vide tant que le nœud n'a pas été dessiné.</summary>
+		public Rect2 Silhouette { get; private set; }
+		/// <summary>Incrémenté à chaque dessin d'un outil : la vue sait qu'une silhouette a pu
+		/// changer (palier, état, nouvel objet) et re-vise l'objet survolé — sans balayer par image.</summary>
+		internal static int Generation { get; private set; }
+
 		private HashSet<string> _etat = new();
 		private string _etatCle = "";
 		private int _signature = int.MinValue;
@@ -85,6 +93,7 @@ namespace Symbiose
 			string tete = poses.ContainsKey("tete_nette")
 				? (_etat.Contains("emousse") ? "tete_emoussee" : "tete_nette") : "tete";
 			StructuresSplats.Poser(lot, j, r, tete, attache, Teinte);
+			NoterSilhouette(lot.Bornes());
 			_passes.Dessiner(this);
 		}
 
@@ -106,7 +115,24 @@ namespace Symbiose
 			Color metal = _etat.Contains("rouille") ? Rouille : Metal;
 			if (!_etat.Contains("sans_manche"))
 				DrawLine(Vector2.Zero, _etat.Contains("manche_casse") ? axe * 0.35f : axe, Bois, 2f);
-			DrawRect(new Rect2(-axe * 0.15f - new Vector2(3f, 2f), new Vector2(6f, 4f)), metal);
+			var tete = new Rect2(-axe * 0.15f - new Vector2(3f, 2f), new Vector2(6f, 4f));
+			DrawRect(tete, metal);
+			NoterSilhouette(tete.Expand(Vector2.Zero).Expand(axe));
+		}
+
+		/// <summary>Le point `local` (repère du nœud) tombe-t-il sur la silhouette ? Élargie à
+		/// `minPx` de demi-côté au moins : au palier ×0,5 un outil ne fait que quelques pixels.</summary>
+		public bool Contient(Vector2 local, float minPx)
+		{
+			if (!Silhouette.HasArea()) return false;
+			Vector2 c = Silhouette.GetCenter(), d = (local - c).Abs();
+			return d.X <= Mathf.Max(Silhouette.Size.X / 2f + 1f, minPx) && d.Y <= Mathf.Max(Silhouette.Size.Y / 2f + 1f, minPx);
+		}
+
+		private void NoterSilhouette(Rect2 r)
+		{
+			Silhouette = r;
+			Generation++;
 		}
 	}
 }

@@ -213,6 +213,8 @@ namespace Symbiose
 					// posé au jardin (le saisir) passent avant le geste (WorldView.Boite/.Outils.cs).
 					// Inventaire ② : « Poser au sol » attend ce clic pour le point (avant tout).
 					// Appentis visible ② : un clic sur l'abri ouvre l'onglet Appentis (WorldView.Appentis.cs).
+					// RELIQUATS INVENTAIRE ① (R2) : boîte, outil posé et abri ne captent le clic que MAINS
+					// LIBRES ; geste armé → le clic va au geste (WorldView.ObjetsCliquables.cs).
 					if (ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas) || ClicSurAppentis(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))

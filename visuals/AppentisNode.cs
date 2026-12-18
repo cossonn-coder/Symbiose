@@ -129,17 +129,21 @@ namespace Symbiose
 		}
 
 		/// <summary>Outil rangé sous la souris (canvas du monde), ou null — le clic le PREND (D5).</summary>
-		public string OutilSous(Vector2 canvas, float rayonPx)
+		public string OutilSous(Vector2 canvas, float rayonPx) => NoeudOutilSous(canvas, rayonPx)?.Outil;
+
+		/// <summary>Le nœud de l'outil rangé sous la souris (RELIQUATS INVENTAIRE ① : la vue le
+		/// surligne au survol), ou null. Même zone que le clic : le rayon autour de CentreClic.</summary>
+		public OutilNode NoeudOutilSous(Vector2 canvas, float rayonPx)
 		{
 			if (!Ouvert || _ranges == null) return null;
-			string id = null;
+			OutilNode vise = null;
 			foreach (var n in _ranges.GetChildren())
 				if (n is OutilNode o && !o.IsQueuedForDeletion())
 				{
 					float d = canvas.DistanceTo(Position + o.Position + o.CentreClic);
-					if (d < rayonPx) { rayonPx = d; id = o.Outil; }
+					if (d < rayonPx) { rayonPx = d; vise = o; }
 				}
-			return id;
+			return vise;
 		}
 
 		// Les outils rangés COUCHÉS sous l'abri (D1) : un OutilNode par outil, dans son état, sur
