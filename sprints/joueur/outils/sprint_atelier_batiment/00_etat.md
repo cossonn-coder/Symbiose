@@ -17,7 +17,7 @@ Série ATELIER & EAU, sprint **③/9**. Conception FIGÉE le 2026-12-16 :
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_gaston_pose.md` — lettre, `poser_atelier`, chantier, plots couverts, démonter, abri, construire | **FAIT** 2026-12-18 (golden intact `bce813af…`, pont 0.6.41) |
-| ② | `02_effets_milieu.md` — ombre, mur chaud, vent, égout du toit, nichoirs osmie | à faire |
+| ② | `02_effets_milieu.md` — ombre, mur chaud, vent, égout du toit, nichoirs osmie | **FAIT** 2026-12-18 (golden intact `bce813af…`, pont inchangé 0.6.41) |
 | ③ | `03_vue.md` — bâtiment + chantier en splats, pose fantôme orientable, banc, §F5 | à faire |
 
 ## Verdict ① (2026-12-18)
@@ -49,8 +49,34 @@ hors clé neuve `player.atelier`. Écarts au kickoff (à lire par ② et ③) :
   l'autre) → rang dans `tile.plants`. Révélé par ce tronçon (layout mémoire décalé) : le
   test pont « 2 runs même seed » échouait ~2 fois sur 5. Golden et snapshot inchangés.
 
+## Verdict ② (2026-12-18)
+Module neuf `sim/atelier_milieu.py` (traduit `game_state["atelier"]` en géométrie ; la couche
+`fields` n'importe pas `sim`) + `fields/population/nichoirs.py` (wrapper d'habitat) + 27 tests
+(`tests/test_atelier_milieu.py`) + banc `mesures/banc_effets.py` → `RESULTATS_banc_effets.txt`.
+Plomberie : kwarg `batis=()` de `light.compute`/`tick_light` (ombre = rejoint `lisieres`, albédo =
+`_wall_albedo_bonus` sans `parts`, entre dans `geom_key`) et de `compute_abri`/`tick_abri` (mur
+plein, porosité None = branche maison) ; kwarg `apport_plots` de `tick_hydrology` (ajouté à la pluie
+du plot, même instant, infiltré ∝ structure) ; champ `Tile.nichoirs` (posé au passage `bati`, retiré
+au démontage, comme `plots_couverts`). Import de `sim.atelier_milieu` PARESSEUX dans la boucle
+(cycle au load `sim.atelier_* → sim.actions → world`). Chantier : demi-ombre seule (ni albédo, ni
+vent, ni égout, ni nichoir). Pont : rien de neuf (effets dans les champs).
+
+Banc seed 42 `full`, tuile N, façade sud, pose sem. 10, 52 sem. [n=1 seed] — écart Atelier − témoin :
+lumière-sol nord (1 plot) −0,074, nord (3 plots) −0,118, sud +0,008 ; humidité gouttière +0,264,
+bord nord −0,128 (sol couvert sec voisin [hypothèse, non isolée]) ; vent anneau −0,136 ; tick
+−8 % [VM, charge 1,5, bruit] (cible ≤ +10 % tenue).
+Écarts au kickoff :
+- **Nichoirs INERTES en monde full** : l'habitat de l'osmie est déjà SATURÉ (rondelle pollinisateur
+  3/3, posée par les fleurs vers la sem. 10 → habitat 1,0 partout ; le bump est écrêté, comme celui
+  de la pile de bois). Effet réel seulement hors saturation (test [6] : 0,1 → 0,63). **À trancher
+  par Nico** (dette candidate) : l'habitat pollinisateur additif borné ne sait pas dire « les
+  cavités de nidification manquent » — faut-il un terme nid distinct de la rondelle ?
+- **Mur chaud** : bonus de lumière-sol plafonné à 1 → invisible sur sol nu en plein soleil (façade
+  sud) ; visible au pied des façades à mi-ombre (E/O : +0,05 l'été) ou sous un couvert. Même
+  comportement que la maison (mécanique réutilisée telle quelle).
+
 ## §REPRISE
-`/sprint-auto sprint_atelier_batiment` — lire `CLAUDE.md`, ce fichier (verdict ① ci-dessus), puis
-`02_effets_milieu.md` (prochain « à faire »). Emprise d'un Atelier : `atelier_batiment.plots_de(r0, c0,
+`/sprint-auto sprint_atelier_batiment` — lire `CLAUDE.md`, ce fichier (verdicts ① et ② ci-dessus), puis
+`03_vue.md` (prochain « à faire »). Effets de milieu : `sim/atelier_milieu.py` (rien de neuf au pont). Emprise d'un Atelier : `atelier_batiment.plots_de(r0, c0,
 *dimensions(orientation))`, rect monde `rect_monde`, façade d'avant-toit `ORIENTATIONS[orientation]`.
 Prérequis : `sprint_inventaire_outils` et `sprint_appentis_visible` clos.

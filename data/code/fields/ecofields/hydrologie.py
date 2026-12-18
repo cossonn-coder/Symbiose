@@ -24,7 +24,8 @@ class HydrologieMixin:
                        nebulosite: float = 1.0,
                        vent_masse_air: float = 0.0,
                        vent_field: "GridField | None" = None,
-                       plots_secs: "frozenset | None" = None) -> list:
+                       plots_secs: "frozenset | None" = None,
+                       apport_plots: "dict | None" = None) -> list:
         """
         Cycle hydrologique complet. Ordre strict :
           1. Évaporation atmosphérique (couplée à la température : chaud → +)
@@ -78,6 +79,11 @@ class HydrologieMixin:
         plots_couverts`) ne reçoivent AUCUNE pluie (ni de fond ni d'averse) — le reste
         du cycle (évaporation, rétention, drainage) suit son cours, le sol garde sa
         mémoire. Vide/None (golden, aucun bâtiment) → apport inchangé, bit-identique.
+
+        `apport_plots` (ATELIER BÂTI ②) : eau EN PLUS de la pluie sur quelques plots
+        `{(r, c): eau}` — l'égout du toit au pied de l'avant-toit. Versée au même
+        moment que la pluie et infiltrée comme elle (∝ structure) ; un plot gorgé
+        déborde en lame de surface (étape 5). None → bit-identique.
         """
         drainage = (drainage_override if drainage_override is not None
                     else DRAINAGE_PAR_SOL.get(soil_type, DRAINAGE))
@@ -149,6 +155,8 @@ class HydrologieMixin:
                                  + pluie_event * (1.0 - RELIEF_APPORT_COEF * topo))
                 # Sous un toit (Atelier bâti) : le ciel ne mouille pas le sol.
                 pluie = 0.0 if plots_secs and (r, c) in plots_secs else apport
+                if apport_plots:                                    # égout du toit (②)
+                    pluie += apport_plots.get((r, c), 0.0)
                 h += pluie * self.structure_sol.at_plot(r, c)       # 2. pluie (fond+météo) infiltrée
                 h += self.soil_memory.at_plot(r, c) * SOIL_RETENTION  # 3. rétention
                 # 3b. RÉTENTION D'ÉPAISSEUR (D57 ①b) : miroir de la rétention (3),

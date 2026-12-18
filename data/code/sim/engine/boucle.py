@@ -224,6 +224,14 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
         # intact.
         log += tick_ouvrages(self.game_state.get("ceinture"))
 
+        # ATELIER BÂTI ② : géométrie des bâtiments du joueur (ombre/albédo, brise-vent),
+        # traduite UNE fois par tick de l'état `atelier` ; GARDÉE → () sans Atelier.
+        # Import paresseux : `sim.atelier_*` remonte à `sim.actions` (cycle au load).
+        batis_lum = batis_vent = ()
+        if "atelier" in self.game_state:
+            from sim import atelier_milieu
+            batis_lum = atelier_milieu.occulteurs(self.game_state)
+            batis_vent = atelier_milieu.obstacles_abri(self.game_state)
         for tile in self.tiles:
             eco = self._eco(tile)
             log.append(f"  [{tile.tile_id}]")
@@ -238,7 +246,8 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
             lum_log = eco.tick_light(tile.plants, saison,
                                      house=self.game_state.get("house"),
                                      tile_origin=(tile.origin_x_cm, tile.origin_y_cm),
-                                     ceinture=self.game_state.get("ceinture"))
+                                     ceinture=self.game_state.get("ceinture"),
+                                     batis=batis_lum)
             log += lum_log
 
             # 2-bis. Ombrières posées (effondrement météo ③) — ATTÉNUENT la lumière-sol
@@ -262,7 +271,8 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
             eco.tick_abri(tile.plants, vent_dir, vent_force,
                           house=self.game_state.get("house"),
                           tile_origin=(tile.origin_x_cm, tile.origin_y_cm),
-                          ceinture=self.game_state.get("ceinture"))
+                          ceinture=self.game_state.get("ceinture"),
+                          batis=batis_vent)
 
             # 2a-bis. Champ de LISIÈRE (sprint PÉRIPHÉRIE ③, D73, §4.2) — publie
             #     `eco.lisiere` (gradient d'effet de lisière depuis les bords, porté
@@ -342,7 +352,10 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
             eco.tick_hydrology(tile.soil_type, pluie_event=pluie_event,
                                nebulosite=nebul, vent_masse_air=vent_force,
                                vent_field=eco.vent,
-                               plots_secs=tile.plots_couverts)   # sous l'Atelier : pas de pluie
+                               plots_secs=tile.plots_couverts,   # sous l'Atelier : pas de pluie
+                               apport_plots=(atelier_milieu.egout(self.game_state, tile,
+                                                                  pluie_event)
+                                             if batis_vent else None))   # égout du toit
             # 3b. Ruissellement latéral (sprint hydrologie & marécages ②) : la lame
             #     d'eau de surface capturée à l'étape 3 (surplus de saturation) dévale
             #     la surface hydraulique (altitude + épaisseur) vers les plots plus bas,

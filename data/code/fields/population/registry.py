@@ -26,6 +26,7 @@ from fields.population.resources import (
     _racine_grid, _proies_grid, _rapace_habitat_grid, _habitat_nul_grid,
     _eau_stagnante_grid, _mare_habitat_grid,
 )
+from fields.population.nichoirs import avec_nichoirs   # Atelier bâti ②
 from fields.population.disperseurs import (
     _geai_food_grid, _geai_habitat_grid, _ecureuil_food_grid, _ecureuil_habitat_grid,
 )
@@ -537,7 +538,7 @@ def build_pollinator_registry() -> list[PollinatorSpec]:
         PollinatorSpec(
             name="osmie", salt=_SALT_OSMIE,
             attractivite=_ATTRACT_OSMIE, attractivite_defaut=_ATTRACT_DEFAUT,
-            habitat_fn=_osmie_habitat_grid,      # rondelle + niche-bois (pile, §5.3)
+            habitat_fn=avec_nichoirs(_osmie_habitat_grid),  # rondelle + pile (§5.3) + nichoirs Atelier
             daylen_min=10.0, daylen_full=12.5,   # printanier (abeille des vergers)
             forager=_FORAGER_OSMIE,
             pref_couleur=_PREF_OSMIE,  # D139 caractères vivants ①

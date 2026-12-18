@@ -231,7 +231,7 @@ class LightField(GridField):
 
     def compute(self, plants: list, saison: str,
                 house=None, tile_origin: tuple = (0.0, 0.0),
-                ceinture=None) -> list[str]:
+                ceinture=None, batis: tuple = ()) -> list[str]:
         """Recalcule lumière-sol (grille) + lumière reçue par plante pour ce tick.
 
         `house` : config `House` (pavé opaque, obstacle GLOBAL, option B §1)
@@ -247,10 +247,19 @@ class LightField(GridField):
         MONDE — à ceci près que son ombre est PARTIELLE (multipliée par l'opacité,
         là où la maison masque à 0). Aucune règle saisonnière n'est écrite : à 49°N
         `solar_slice` donne tout seul 47 m d'ombre en hiver et 7 m en été. Une
-        ceinture absente ou neutre (prairie rase) → aucun occulteur → inchangé."""
+        ceinture absente ou neutre (prairie rase) → aucun occulteur → inchangé.
+
+        `batis` (sprint ATELIER BÂTI ②) : bâtiments posés par le joueur,
+        `(x0, y0, x1, y1, hauteur_cm, opacité, albédo)` MONDE (`sim.atelier_milieu`).
+        Leur ombre rejoint les occulteurs de lisière (même balayage) ; leur albédo de
+        façade réutilise `_wall_albedo_bonus` (sans ombrage plante des murs). Vide →
+        inchangé au bit près."""
         slices = self._sun_slices(saison)
         # Occulteurs de lisière (x0,y0,x1,y1,hauteur,opacité) en coordonnées MONDE.
         lisieres = occulteurs(ceinture)
+        if batis:                            # ② : l'Atelier ombre comme une lisière
+            lisieres = lisieres + [b[:6] for b in batis]
+        murs_batis = [b for b in batis if b[6] > 0.0]   # (x0,y0,x1,y1,h,op,albédo)
         alive = [p for p in plants if p.is_alive]
 
         # Snapshot géométrique de chaque plante : (plante, x, y, hauteur, rayon, densité)
@@ -298,7 +307,7 @@ class LightField(GridField):
         # coupe forestière (tronçon ④) ne serait jamais prise en compte. La ceinture
         # étant quasi statique, le cache reste HIT → coût ≈ 0 en régime permanent.
         geom_key = (saison, ox, oy, hx0, hy0, hx1, hy1, h_height, wall_albedo,
-                    tuple(lisieres),
+                    tuple(lisieres), tuple(batis),
                     tuple((x, y, h, r, d) for _, x, y, h, r, d in infos))
         if geom_key == self._geom_key:
             return []                        # géométrie inchangée : champ réutilisé
@@ -471,6 +480,10 @@ class LightField(GridField):
                             hx0, hy0, hx1, hy1,
                             wall_albedo, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy,
                             murs)
+                    for bx0, by0, bx1, by1, _, _, b_alb in murs_batis:   # ② mur chaud
+                        att += _wall_albedo_bonus(
+                            c * PLOT_CM + PLOT_CM / 2 + ox, wy, bx0, by0, bx1, by1,
+                            b_alb, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy)
                     row_acc[c] += att * w
         # Plafond [LIGHT_FLOOR, 1.0] : préserve le contrat [0,1] de la lumière-sol
         # (no-op sans maison, acc/total_w ≤ 1).

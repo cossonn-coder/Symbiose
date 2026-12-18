@@ -40,7 +40,7 @@ from fields.ecofields.constants import (
 )
 
 
-def _obstacles(plants, house, tile_origin, ceinture=None):
+def _obstacles(plants, house, tile_origin, ceinture=None, batis=()):
     """Liste des obstacles brise-vent de la tuile, en coordonnées TUILE (cm) :
     `(cx, cy, hauteur_cm, rayon_cm, porosite)`. Trois sources :
 
@@ -79,6 +79,10 @@ def _obstacles(plants, house, tile_origin, ceinture=None):
         obs.append((p.x_cm, p.y_cm, h, rayon, None))
     for cx, cy, h, rayon, poro in obstacles_abri(ceinture):
         obs.append((cx - ox, cy - oy, h, rayon, poro))
+    # Bâtiments du joueur (Atelier bâti ②) : mur plein → porosité None, la branche
+    # OPAQUE de la maison. Vide → liste inchangée.
+    for cx, cy, h, rayon in batis:
+        obs.append((cx - ox, cy - oy, h, rayon, None))
     return obs
 
 
@@ -98,7 +102,8 @@ def _signature(obs, wind_dir):
 
 
 def compute_abri(eco, plants, house, tile_origin,
-                 wind_dir: float, wind_force: float, ceinture=None) -> None:
+                 wind_dir: float, wind_force: float, ceinture=None,
+                 batis=()) -> None:
     """Recalcule `eco.vent` (force locale par plot) depuis la masse d'air + abris.
 
     `wind_dir` = direction D'OÙ VIENT le vent (rad, `WindState.direction`) ;
@@ -130,7 +135,7 @@ def compute_abri(eco, plants, house, tile_origin,
     `_point_in_capsule` → le poste cher reste sauté en régime permanent.
     """
     rows, cols = eco.vent.rows, eco.vent.cols
-    obs = _obstacles(plants, house, tile_origin, ceinture)
+    obs = _obstacles(plants, house, tile_origin, ceinture, batis)
     sig = _signature(obs, wind_dir)
 
     cache = eco._abri_cache

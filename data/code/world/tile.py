@@ -94,6 +94,11 @@ class Tile:
     # (`sim/atelier_batiment.py`), jamais par le tick → aucun reset ne l'efface.
     # VIDE au repos → `in` sur un ensemble vide → golden bit-identique.
     plots_couverts: frozenset = field(default_factory=frozenset)
+    # NICHOIRS de l'Atelier bâti (②, §4.1) : points tuile-locaux (x_cm, y_cm) des
+    # bûches percées sous l'avant-toit, lus par l'habitat de l'osmie. Même cycle que
+    # `plots_couverts` (posé au passage `bati`, retiré au démontage, hors tick).
+    # VIDE au repos → aucun terme d'habitat → golden bit-identique.
+    nichoirs: tuple = ()
 
     # --- Accès aux rondelles ---
 

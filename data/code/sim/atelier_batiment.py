@@ -212,6 +212,10 @@ def tick_chantier(game_state: dict) -> None:
         at = game_state[CLE][player]
         if at["etat"] == "chantier" and week - at["semaine_pose"] + 1 >= SEMAINES_CHANTIER:
             at["etat"] = "bati"
+            tile = _tuile(game_state, at["tile"])
+            if tile is not None:             # ② : bûches percées sous l'avant-toit
+                from sim.atelier_milieu import nichoirs   # paresseux (il nous importe)
+                tile.nichoirs = nichoirs(at)
             _log(game_state, f"  🏠 Atelier bâti ({at['tile']})")
 
 
@@ -230,6 +234,7 @@ def demonter_atelier(game_state: dict, player: str) -> tuple[bool, str]:
     plots = plots_de(at["r0"], at["c0"], *dimensions(at["orientation"]))
     if tile is not None:
         tile.plots_couverts = tile.plots_couverts - plots
+        tile.nichoirs = ()                   # ② : les bûches partent avec le bois
         sol = game_state["eco"][tile.tile_id].structure_sol
         for r, c in sorted(plots):        # sol tassé par les murs et les pas
             sol.set(r, c, sol.at_plot(r, c) * (1.0 - TASSEMENT))

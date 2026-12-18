@@ -1,0 +1,15 @@
+# Site N r0=3 c0=5 (4×6), façade sud ; pose semaine 10, 52 semaines [n=1 seed 42, monde full]
+zone                               témoin  atelier    écart
+lum:nord (1 plot)                  0.2520   0.1782  -0.0738
+lum:sud (1 plot)                   0.1500   0.1580  +0.0080
+lum:nord (3 plots)                 0.4505   0.3325  -0.1180
+hum:égout (gouttière sud)          1.6265   1.8902  +0.2637
+hum:nord (témoin de bord)          1.5953   1.4676  -0.1277
+vent:anneau 1 plot                 0.2148   0.0790  -0.1358
+osmie:< 2 m des bûches             0.1122   0.1122  +0.0000
+osmie:> 3 m (hors rayon)           0.1106   0.1106  +0.0000
+tick médian : témoin 0.64 s, atelier 0.59 s, -8.0 % [VM, n=52 sem., charge 1.54]
+# Note osmie : écart nul car l'habitat de base est SATURÉ (rondelle pollinisateur 3/3
+# posée par les fleurs dès la semaine ~10 → `_pollinisateur_habitat_grid` = 1,0 partout,
+# le bump des nichoirs est écrêté à 1). Effet vérifié hors saturation par
+# tests/test_atelier_milieu.py [6] (habitat 0,1 → 0,63 au pied des bûches).

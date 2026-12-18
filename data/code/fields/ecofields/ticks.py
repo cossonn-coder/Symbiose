@@ -122,20 +122,21 @@ class TicksMixin:
 
     def tick_light(self, plants: list, saison: str,
                    house=None, tile_origin: tuple = (0.0, 0.0),
-                   ceinture=None) -> list[str]:
+                   ceinture=None, batis: tuple = ()) -> list[str]:
         """Recalcule le champ de lumière pour ce tick (+ ombre/albédo de la maison
         si `house` est fournie ; `tile_origin` = offset monde de la tuile). `ceinture`
         (② périphérie) = les 4 secteurs de lisière, occulteurs globaux à ombre
-        partielle ; None/neutre → lumière historique inchangée."""
+        partielle ; None/neutre → lumière historique inchangée. `batis` (Atelier bâti ②)
+        = occulteurs + albédo de façade des bâtiments du joueur ; vide → inchangé."""
         return self.lumiere.compute(plants, saison,
                                     house=house, tile_origin=tile_origin,
-                                    ceinture=ceinture)
+                                    ceinture=ceinture, batis=batis)
 
     # --- Vent spatialisé (champ d'abri) ---
 
     def tick_abri(self, plants: list, wind_dir: float, wind_force: float,
                   house=None, tile_origin: tuple = (0.0, 0.0),
-                  ceinture=None) -> None:
+                  ceinture=None, batis: tuple = ()) -> None:
         """Recalcule `eco.vent` (force LOCALE par plot, ③) depuis la masse d'air
         (`wind_dir`/`wind_force`, `sim.wind.wind_at` ①) MODULÉE par la géométrie
         d'abri. Délègue au helper PUR `fields.abri.compute_abri` (container déjà
@@ -144,10 +145,11 @@ class TicksMixin:
         l'hydrologie (qui lit `eco.vent`). À `wind_force=0` (calme) → champ NUL →
         évaporation/wind chill inchangés. `ceinture` (②) ajoute les secteurs de
         lisière comme obstacles POREUX et alimente `eco.turbulence` (rafale locale) ;
-        None/neutre → aucun obstacle de plus, `turbulence` reste None."""
+        None/neutre → aucun obstacle de plus, `turbulence` reste None. `batis` (Atelier
+        bâti ②) = brise-vent pleins `(cx, cy, h, rayon)` MONDE ; vide → inchangé."""
         from fields.abri import compute_abri   # import local (évite un cycle au load)
         compute_abri(self, plants, house, tile_origin, wind_dir, wind_force,
-                     ceinture)
+                     ceinture, batis)
 
     def tick_transport(self, wind_dir: float, wind_force: float) -> list:
         """Transport ÉOLIEN de la litière légère sous le vent (⑦, §5.6). Délègue au
