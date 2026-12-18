@@ -588,9 +588,12 @@ namespace Symbiose
 							 + $"{_lastActionMsg} (coût {(res.ContainsKey("cost") ? res["cost"].AsDouble() : 0.0):F1}, "
 							 + $"Vigueur {res["vigueur"].AsDouble():F1}).");
 					if (!applied) FlashActionLabel();
-					// Le curseur-geste répond : son mouvement, ou le « non » (④).
-					JouerAnimationCurseur(applied ? AnimationGeste.Sorte.Execution : AnimationGeste.Sorte.Refus);
+					// Le curseur-geste répond : son mouvement, ou le « non » (④) — sauf le refus de
+					// BORNE d'une lame, qui clignote en rouge à la place (WorldView.RefusLame.cs, D165).
+					bool borne = !applied && EstRefusDeBorne(res);
+					if (!borne) JouerAnimationCurseur(applied ? AnimationGeste.Sorte.Execution : AnimationGeste.Sorte.Refus);
 					ApplySnapshot(act.Result["snapshot"].AsGodotDictionary());
+					if (borne) ClignoterRefusBorne(res, targetNode);
 					ApresPriseOutil(applied);   // outil pris sous l'abri → son geste (finitions ②, D5)
 					// Un arbre tolère de petits écarts avant de recuire (CleStable.cs) ; pas le geste du joueur.
 					if (applied && targetNode != null && IsInstanceValid(targetNode)) targetNode.Invalidate();

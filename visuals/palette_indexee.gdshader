@@ -66,9 +66,15 @@ void fragment() {
 	// (mesuré ⑦ : 2 480 px changés à ×4, tous sur la faune ; plantes 0 px). Même
 	// leçon que decor_indexe.gdshader (⑥).
 	ivec2 n = textureSize(TEXTURE, 0);
+	// LAMES BORNÉES ③ : un tracé SANS texture (DrawLine/DrawPolyline de la surbrillance de branche,
+	// jaune au survol, rouge au refus de borne) reçoit la petite texture blanche par défaut de Godot, que la
+	// branche indexée lisait comme un indice de palette (→ trait sombre). Couleur du tracé, telle quelle.
+	// (Pas de `return` dans fragment() : interdit par Godot — d'où la chaîne de else.)
 	ivec2 p = ivec2(floor(UV * vec2(n)));
 	vec4 t = texelFetch(TEXTURE, p, 0);
-	if (t.a < 0.5) {
+	if (max(n.x, n.y) <= 4) {   // texture blanche par défaut de Godot (petite, ≠ image cuite)
+		COLOR = v_mod;
+	} else if (t.a < 0.5) {
 		COLOR = vec4(0.0);
 	} else if (int(round(t.b * 255.0)) < 128) {
 		// ④ filet : pixel sans drapeau « indexé » (tracé resté littéral) → sa couleur

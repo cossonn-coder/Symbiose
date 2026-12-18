@@ -20,6 +20,21 @@ namespace Symbiose
 			return ToGlobal(Iso(m.X - c.X, m.Y - c.Y, m.Z));
 		}
 
+		/// <summary>LAMES BORNÉES ③ (WorldView.BancLames.cs) : le segment hors collet le plus ÉPAIS dont
+		/// le diamètre (`thickness_cm`, celui que borne la lame) tombe dans ]min, max] cm ; −1 sinon.</summary>
+		internal int SegmentDeDiametre(float min, float max)
+		{
+			int best = -1;
+			var segs = _structure?.Segments;
+			for (int i = 0; segs != null && i < segs.Count; i++)
+				if (segs[i].Parent >= 0 && segs[i].ThicknessCm > min && segs[i].ThicknessCm <= max
+					&& (best < 0 || segs[i].ThicknessCm > segs[best].ThicknessCm)) best = i;
+			return best;
+		}
+
+		/// <summary>Diamètre (cm) du segment `i` — journal du banc des lames.</summary>
+		internal float DiametreSegment(int i) => _structure.Segments[i].ThicknessCm;
+
 		/// <summary>Le segment du milieu d'une branche : assez de bois au-dessus pour que la coupe
 		/// retire du feuillage, sans toucher le tronc.</summary>
 		internal int SegmentACouper()

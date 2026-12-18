@@ -220,7 +220,7 @@ namespace Symbiose
 		private void DrawHighlightTube(int i, Vector3 collet, float w)
 		{
 			Vector2[] pts = ProjeterMorceau(BoisAxes.De(_structure).Morceaux[i], collet);
-			if (pts.Length >= 2) DrawPolyline(pts, HighlightColor, w, antialiased: false);
+			if (pts.Length >= 2) DrawPolyline(pts, CouleurSurbrillance, w, antialiased: false);
 		}
 	}
 }

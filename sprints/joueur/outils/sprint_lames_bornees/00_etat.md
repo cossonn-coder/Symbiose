@@ -12,7 +12,13 @@
   snapshot JSON comparé avant/après (full s42) : seuls diffs = `gestes_outils`, `bornes_outils`
   ajoutés, `tailler` retiré des listes joueur. `test_sim_server` 396/396 (section 29
   `tests/simserver/lames.py`, 16 checks), `bancs/test_acces_gestes` 65/65 (adapté).
-- ③ vue : à faire.
+- ③ vue FAITE (2026-12-18, non commitée) — golden `bce813af…` INTACT, `dotnet build` vert (0 avert.).
+  Splats `outil_scie` / `outil_coupe_branches` cuits (`assets/splats/structures/`, planche
+  `controle_outils.js` lue : même DA), icônes C# (`visuals/icones/IconesOutils.Lames.cs`), vue lit
+  `gestes_outils` (outil qui SERT : main > porté > hors colis), `couper` au segment cliqué
+  (surbrillance de branche), refus `borne` = curseur + case + branche en ROUGE une fois
+  (`world/WorldView.RefusLame.cs`), catalogue avec icône, banc `world/WorldView.BancLames.cs`.
+  **SPRINT CLOS CÔTÉ CODE** — F5 attendu (§F5).
 - Échecs ANTÉRIEURS (rouges aussi sur HEAD `41f6b43d`, sans lien) : `bancs/test_bancs_grimpe`,
   `bancs/test_liane_relais`, `bancs/test_nucleation`, `bancs/test_verger_mur`, `test_infobulle_vivant`.
 
@@ -85,6 +91,38 @@
 - ② `02_pont_lames.md` — protocole : lames multiples, bornes, code de refus, version.
 - ③ `03_vue_lames.md` — splats scie/coupe-branches, palette, clignotement rouge, F5.
 
+## Livré au ③ (écarts au kickoff)
+- **Bug préexistant corrigé** : la surbrillance de branche (jaune au survol) sortait en trait
+  SOMBRE sur les plantes cuites en palette indexée — le tracé sans texture reçoit la petite
+  texture blanche par défaut de Godot, que `visuals/palette_indexee.gdshader` lisait comme indice
+  de palette. Correctif : texture ≤ 4 px → couleur du tracé telle quelle (vérifié au banc VM :
+  jaune au survol, rouge au refus). Sans lui, le rouge du refus était invisible.
+- Case du geste : la case de palette, ou le BOUTON DU TIROIR quand `couper` n'a pas de case
+  (`TiroirBouton.VerbePorte`) — constaté au banc (couper hors barre).
+- Banc VM vert [VM, n=1 run] : 5 plans OK (2 refus rouges, taillé, coupé ×2) ; Vigueur
+  infinie au banc → coût non mesuré (F5).
+- Le rouge du refus REMPLACE la secousse du « non » (un seul signe) ; couleur = accent rouge
+  `Palette16.Maitre[30]`. Durée 0,35 s (placeholder F5).
+- `tailler` gardé dans `Gestes[]` (route interne, automate, banc clé stable) ; la palette ne le
+  montre plus car le pont l'exclut de `gestes_debloques`. Banc des finitions basculé sur `couper`.
+- Icône de GESTE `couper` inchangée (la scie) ; le curseur montre la LAME tenue.
+
+## §F5 (Nico)
+Banc VM : `tools/capture_vm.sh -b full -X -o DIR` → `lames_*.png` + `[BancLames]` au journal.
+1. Ramasser le sécateur : le geste armé est **couper** (plus de `tailler` dans palette ni tiroir).
+2. Survol d'une branche, `couper` armé : la branche s'allume en **jaune clair** (plus en trait sombre).
+3. Sécateur sur une grosse branche (tronc, charpentière) : **curseur, case du geste et branche
+   clignotent une fois en rouge**, message « trop gros pour le sécateur », **Vigueur inchangée**.
+4. Sécateur sur un rameau fin : message « **taillé** au sécateur : … ».
+5. Commander coupe-branches et scie au **catalogue** (icônes présentes), relever la boîte la
+   semaine suivante : les deux outils au sol/en main ont leur dessin (pièces cuites, 4 vues).
+6. Coupe-branches : branche de 2-4,5 cm → « **coupé** au coupe-branches » ; plus grosse → refus rouge.
+7. Scie sur une charpentière : « **coupé** à la scie » ; **coût ressenti** nettement plus fort
+   qu'un rameau au sécateur (banc VM en Vigueur infinie : coût non mesuré).
+8. Curseur = la lame tenue (scie, coupe-branches) avec son usure ; émoussé/rouillé/manche cassé
+   visibles sur les icônes (planche Maj+F3 / `-I`).
+9. Ressenti : durée et ton du rouge, bornes 2 / 4,5 cm (placeholders).
+
 ## §REPRISE
-① commité (`fa50ef0c`), ② fait (à commiter par l'orchestrateur). Suite : `03_vue_lames.md`,
-en s'appuyant sur « Protocole livré au ② » ci-dessus.
+Sprint A **clos côté code** (①`fa50ef0c`, ②`e7a9cc4a`, ③ à commiter). Suite : F5 de Nico (§F5),
+puis sprint B `sprints/joueur/gestes/sprint_gestes_de_main/`.

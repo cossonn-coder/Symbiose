@@ -227,6 +227,28 @@ namespace Symbiose
 			}
 		}
 
+		// LAMES BORNÉES ③ (D165) : la branche refusée par la lame (`refus: "borne"`) CLIGNOTE UNE
+		// fois en rouge (l'accent rouge de la palette maître) puis reprend la surbrillance jaune.
+		// Aucun chiffre (philo #5) : le rouge dit « trop gros pour cet outil ».
+		private const float RefusDureeS = 0.35f;
+		private bool _refusSegment;
+		private Color CouleurSurbrillance => _refusSegment ? Palette16.Maitre[30] : HighlightColor;
+
+		/// <summary>Le segment `seg` clignote une fois en rouge (refus de borne d'une lame).</summary>
+		internal void ClignoterRefus(int seg)
+		{
+			if (seg < 0 || _structure == null || seg >= _structure.Segments.Count) return;
+			HighlightSegment = seg;
+			_refusSegment = true;
+			QueueRedraw();
+			GetTree().CreateTimer(RefusDureeS).Timeout += () =>
+			{
+				if (!IsInstanceValid(this)) return;
+				_refusSegment = false;
+				QueueRedraw();
+			};
+		}
+
 		public override void _Ready()
 		{
 			if (IsBrush) return;   // pinceau de cuisson (T2) : ni ombre ni registre
@@ -647,7 +669,7 @@ namespace Symbiose
 			Vector3 tip = s.Base + s.Dir * s.LengthCm;
 			Vector2 p1 = Iso(s.Base.X - collet.X, s.Base.Y - collet.Y, s.Base.Z);
 			Vector2 p2 = Iso(tip.X - collet.X, tip.Y - collet.Y, tip.Z);
-			DrawLine(p1, p2, HighlightColor, w, antialiased: false);
+			DrawLine(p1, p2, CouleurSurbrillance, w, antialiased: false);
 		}
 	}
 }

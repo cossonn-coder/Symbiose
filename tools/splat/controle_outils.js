@@ -19,7 +19,7 @@ const path = require('path');
 const { rampe } = require('./controle_faune');
 const C = require('./controle_fenetre_meteo');
 
-const OUTILS = ['secateur', 'greffoir', 'serpe', 'hache', 'pioche', 'beche', 'grelinette', 'arrosoir', 'broyeur'];
+const OUTILS = ['secateur', 'coupe_branches', 'scie', 'greffoir', 'serpe', 'hache', 'pioche', 'beche', 'grelinette', 'arrosoir', 'broyeur'];
 const NEUF = { metal: rampe('#9aa0a8'), tranchant: rampe('#eef0f2'), bois: rampe('#a57a4c'), poignee: rampe('#b8402c'), caisse: rampe('#d0702c') };
 const ROUILLE = { ...NEUF, metal: rampe('#8a4a2a') };
 const DECOR = { bois: rampe('#7a5a3c'), boite: rampe('#4a6a58'), drapeau: rampe('#c03828'), carton: rampe('#b08a5a'), ficelle: rampe('#e0d4b0'),

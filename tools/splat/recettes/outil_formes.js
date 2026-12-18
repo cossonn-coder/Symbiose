@@ -43,6 +43,29 @@ module.exports = {
     },
     manche(c, casse, h) { manche(c, [2, 1.6, 0], [17, 1.6, 0], 1.6, 1.85, casse, h); } },
 
+  // Coupe-branches 70 cm (LAMES BORNÉES ③, D165) : le sécateur EN GRAND — crochet + contre-lame
+  // au bout ouest, boulon, DEUX longs bras de bois qui s'écartent vers l'est (le bras de levier
+  // qui tranche 4,5 cm). Les deux bras = la pièce `manche` (cassé : deux moignons).
+  coupe_branches: { couches: M, lame: true, manche: true, o: [0, 0, 0], rayon: 40, emprise: 70, dims: { long: 70, manche: 50 },
+    tete(c) {
+      lame(c, [[-24, 1, 0.4], [-29, 1, 0.9], [-33, 1, 0.6], [-35, 1, -0.4]], [3.6, 3.2, 2.2, 0.8], 0.4, -1);
+      plaque(c, [-29.5, 0.9, -1.4], [1, 0, 0.12], [5, 0.45, 1.3], 'metal');   // contre-lame en crochet
+      plaque(c, [-23.5, 1.4, 0], [1, 0, 0], [1.4, 0.9, 1.4], 'metal');       // boulon
+      for (const s of [1, -1]) tube(c, [[-23, 1.3, 0.5 * s], [-17, 1.3, 1.6 * s]], 1.0, 1.1, 'metal');   // viroles
+    },
+    manche(c, casse, h) { for (const s of [1, -1]) manche(c, [-17, 1.3, 1.6 * s], [35, 1.3, 6 * s], 1.1, 1.3, casse, h, s + 2); } },
+
+  // Scie d'élagage 50 cm (LAMES BORNÉES ③, D165) : longue lame qui s'effile vers l'ouest en se
+  // recourbant un peu, DENTS sur le bord vu (+z, liseré de tranchant quand elle est nette = la
+  // denture affûtée qui brille), virole, poignée de bois coudée vers le bas (sud) au bout.
+  scie: { couches: M, lame: true, manche: true, o: [0, 0, 0], rayon: 30, emprise: 50, dims: { long: 50, manche: 20 },
+    tete(c) {
+      lame(c, [[2, 0.5, 0], [-8, 0.5, 0.2], [-17, 0.5, 0.9], [-25, 0.5, 2.2]], [3.8, 3.4, 2.8, 1.6], 0.25, 1);
+      for (let x = -22; x <= 0; x += 2.2) plaque(c, [x, 0.4, 1.9 - 0.04 * x], [1, 0, 0], [0.55, 0.25, 0.45], 'metal');   // dents
+      tube(c, [[1.5, 1.2, 0], [4, 1.2, 0]], 1.5, 1.5, 'metal');                  // virole
+    },
+    manche(c, casse, h) { manche(c, [3.5, 1.3, 0], [24, 1.3, 1.5], 1.4, 1.7, casse, h); } },
+
   // Hache 75 cm : fer couché à plat (œil, joues, taillant arrondi vers le sud), manche de frêne.
   hache: { couches: M, lame: true, manche: true, o: [0, 0, -4], rayon: 42, emprise: 75, dims: { long: 75, fer: 18 },
     tete(c) {

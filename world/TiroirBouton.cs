@@ -55,6 +55,10 @@ namespace Symbiose
 		}
 
 		/// <summary>Montre le geste actif sur le bouton (il n'a pas de case).</summary>
+		/// <summary>Verbe du pictogramme porté (geste actif hors barre), ou null (LAMES BORNÉES ③ :
+		/// le refus de borne fait clignoter la case qui montre le geste).</summary>
+		internal string VerbePorte => _porte?.Verb;
+
 		public void Porter(string verb, string nom, char kind)
 		{
 			if (_verbPorte == verb) return;

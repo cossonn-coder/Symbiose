@@ -36,6 +36,8 @@ namespace Symbiose
 		private static readonly Dictionary<string, (int X, int Y)> PointsChauds = new()
 		{
 			["secateur"] = (1, 1),    // pointe du bec
+			["coupe_branches"] = (1, 1),   // pointe du bec (LAMES BORNÉES ③)
+			["scie"] = (0, 2),        // pointe de la lame (= icône du geste `couper`)
 			["greffoir"] = (1, 1),    // pointe de la lame
 			["serpe"] = (12, 5),      // pointe du crochet
 			["hache"] = (1, 5),       // tranchant du fer

@@ -123,7 +123,7 @@ namespace Symbiose
 			return best;
 		}
 
-		// Surbrillance de la branche sous la souris en mode tailler (tranche
+		// Surbrillance de la branche sous la souris en mode tailler/couper (tranche
 		// 5) : MÊME résolution que le clic (FindSegmentGlobal) — ce qui est
 		// surligné est EXACTEMENT ce qui partira en target.segment. Appelée
 		// chaque frame ; les setters HighlightSegment font early-out, le
@@ -133,7 +133,7 @@ namespace Symbiose
 			if (!_survolSale) return;   // clé de survol inchangée (T3)
 			PlantRenderer node = null;
 			int seg = -1;
-			if (_gesteIndex >= 0 && Gestes[_gesteIndex].Verb == "tailler"
+			if (_gesteIndex >= 0 && Gestes[_gesteIndex].Verb is "tailler" or "couper"
 				&& _plantNodes.Count > 0)
 				node = FindSegmentGlobal(_sourisCanvas, out seg);
 			if (_highlightNode != null && _highlightNode != node

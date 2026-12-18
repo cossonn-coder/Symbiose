@@ -48,7 +48,8 @@ namespace Symbiose
 					// Manger un CHAMPIGNON (⑧) : un carpophore tout près du clic passe
 					// avant la plante (WorldView.Champignon.cs).
 					if (verb == "manger" && CibleCarpophore(w, CarpoPrioriteCm, out target)) break;
-					if (verb == "tailler")
+					// LAMES BORNÉES ③ : `couper` (LE geste de lame du joueur) vise aussi la branche.
+					if (verb == "tailler" || verb == "couper")
 						node = FindSegmentGlobal(canvasPos, out segIdx);
 					if (verb == "manger") node = FindFruitPortSous(canvasPos);
 					if (node == null)
@@ -73,6 +74,9 @@ namespace Symbiose
 						prms["cible"] = shift ? "branche" : "apex";
 						if (segIdx >= 0) target["segment"] = segIdx;
 					}
+					// `couper` (pont 0.6.39) : la branche cliquée ; le moteur la borne et nomme
+					// (« taillé » / « coupé »). Sans branche sous la souris → apex (repli serveur).
+					else if (verb == "couper" && segIdx >= 0) target["segment"] = segIdx;
 					// Manger CIBLÉ (③, protocole 0.3.4) : si la plante porte des
 					// fruits, on consomme CELUI le plus proche du clic (gain ∝ sa
 					// maturité, l'organe disparaît) ; sans fruit, target.fruit reste

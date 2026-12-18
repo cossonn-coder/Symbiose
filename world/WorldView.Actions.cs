@@ -39,7 +39,10 @@ namespace Symbiose
 			// acquis (④). Un clic simple envoie la cible par défaut (apex) côté serveur.
 			("pincer",               "pincer",         'p'),   // DOUX (main, débourrement)
 			("arracher",             "arracher",       'p'),   // NET déchiré (main, érode)
-			("couper",               "couper",         'p'),   // NET propre (sécateur), gaté
+			// LAMES BORNÉES ③ (pont 0.6.39) : `couper` = LE geste de lame (sécateur, coupe-branches,
+			// scie ; segment cliqué, le moteur borne et nomme « taillé »/« coupé »). `tailler` est
+			// INTERNE (automate, bancs) : absent des gestes ouverts, la palette ne le propose plus.
+			("couper",               "couper",         'p'),   // NET propre (lame tenue), gaté
 			("tailler",              "tailler",        'p'),
 			("manger",               "manger",         'p'),
 			("planter",              "planter",        'm'),

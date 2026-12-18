@@ -28,7 +28,7 @@ namespace Symbiose
 			if (!_outils.TryGetValue("secateur", out var sec) || (sec.Lieu != "main" && sec.Lieu != "porte"))
 			{ GD.Print("[BancFinitions] sécateur pas sur soi : banc sauté"); return; }
 			if (_curseurTemoin == null) PoserTemoinCurseur();
-			int tailler = IndexDuVerbe("tailler");
+			int tailler = IndexDuVerbe("couper");   // LAMES BORNÉES ③ : `tailler` est interne, la lame arme `couper`
 			PoserCamera(System.Array.IndexOf(ZoomSteps, 4f), WorldToScreen(BancPoseCm.X, BancPoseCm.Y));
 			Input.WarpMouse(GetViewport().GetVisibleRect().Size / 2f);
 			SelectGeste(tailler);
@@ -43,6 +43,7 @@ namespace Symbiose
 				+ $"sécateur {_outils["secateur"].Lieu}");
 			await BancRamassage(tailler);
 			await BancReliquats();   // R1-R4 des reliquats d'inventaire (WorldView.BancReliquats.cs, D172 ②)
+			await BancLames();       // lames bornées : refus rouge, taillé/coupé (WorldView.BancLames.cs, D165 ③)
 		}
 
 		// D6 : un outil posé près d'une plante ne doit pas être ressaisi par le geste sur la plante.
@@ -72,7 +73,7 @@ namespace Symbiose
 			Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = MouseButton.Left, Pressed = false, Position = ecran, GlobalPosition = ecran });
 			while (_pendingAction != null || !PipeFree) await ToSignal(GetTree().CreateTimer(0.2), SceneTreeTimer.SignalName.Timeout);
 			await ClicheEcran("finitions_ramassage.png");
-			GD.Print($"[BancFinitions] clic plante, tailler armé → « {_lastActionMsg} », sécateur {_outils["secateur"].Lieu}"
+			GD.Print($"[BancFinitions] clic plante, couper armé → « {_lastActionMsg} », sécateur {_outils["secateur"].Lieu}"
 				+ $" ({(_outils["secateur"].Lieu == "jardin" ? "resté au sol : OK" : "RESSAISI : BUG")})");
 		}
 

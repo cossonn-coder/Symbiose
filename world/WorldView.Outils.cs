@@ -14,7 +14,8 @@
 // Refus « pas l'outil en main » / « manche cassé » : le moteur refuse sans dépense, la vue
 // joue l'animation de refus existante (consommation d'action, WorldView.cs).
 //
-// UNE SEULE SOURCE : `player.outils` + `player.gestes_outil` du snapshot (pont 0.6.30+),
+// UNE SEULE SOURCE : `player.outils` + `player.gestes_outils` du snapshot (pont 0.6.39+ ;
+// `gestes_outil` des ponts 0.6.30+ en repli),
 // relus à chaque snapshot (une commande d'outil renvoie un snapshot frais, appliqué par le
 // même chemin qu'une action). Lecture TOLÉRANTE : clés absentes (smoke, bancs, vieux pont)
 // → aucun outil-objet, aucune exigence, la palette se comporte comme avant.
@@ -66,16 +67,45 @@ namespace Symbiose
 						: new Vector2((float)o["x_cm"].AsDouble(), (float)o["y_cm"].AsDouble());
 					_outils[o["id"].AsString()] = new OutilLu(o["id"].AsString(), o["lieu"].AsString(), p, etat.ToArray());
 				}
-			_gestesOutil.Clear();
-			if (pl.ContainsKey("gestes_outil") && pl["gestes_outil"].VariantType == Variant.Type.Dictionary)
-			{
-				var g = pl["gestes_outil"].AsGodotDictionary();
-				foreach (var k in g.Keys) _gestesOutil[k.AsString()] = g[k].AsString();
-			}
+			LireGestesOutils(pl);
 			LireCapaciteOutils(pl);
 			PoserOutilsAuJardin();
 			MarquerPaletteOutils();
 			RafraichirInventaire();
+		}
+
+		// LAMES BORNÉES ③ (pont 0.6.39) : `gestes_outils` = verbe → LISTE des outils qui le servent
+		// (`couper` ← sécateur, coupe-branches, scie). Le geste retient l'outil QUI SERVIRA, comme
+		// le moteur (`sim/outils.outil_servant`) : en main > porté > le premier de la liste qui n'est
+		// pas dans un colis (rangé, au jardin) > le premier. Vieux pont → `gestes_outil` (un outil).
+		private void LireGestesOutils(GDict pl)
+		{
+			_gestesOutil.Clear();
+			if (pl.ContainsKey("gestes_outils") && pl["gestes_outils"].VariantType == Variant.Type.Dictionary)
+			{
+				var g = pl["gestes_outils"].AsGodotDictionary();
+				foreach (var k in g.Keys)
+				{
+					var liste = new List<string>();
+					foreach (var o in g[k].AsGodotArray()) liste.Add(o.AsString());
+					if (liste.Count > 0) _gestesOutil[k.AsString()] = OutilServant(liste);
+				}
+			}
+			else if (pl.ContainsKey("gestes_outil") && pl["gestes_outil"].VariantType == Variant.Type.Dictionary)
+			{
+				var g = pl["gestes_outil"].AsGodotDictionary();
+				foreach (var k in g.Keys) _gestesOutil[k.AsString()] = g[k].AsString();
+			}
+		}
+
+		private string OutilServant(List<string> liste)
+		{
+			foreach (string lieu in new[] { "main", "porte" })
+				foreach (string o in liste)
+					if (_outils.TryGetValue(o, out var lu) && lu.Lieu == lieu) return o;
+			foreach (string o in liste)
+				if (_outils.TryGetValue(o, out var lu) && lu.Lieu != "boite") return o;
+			return liste[0];
 		}
 
 		// Un nœud par outil au jardin ; les autres disparaissent. Un nœud resté dans
@@ -279,6 +309,7 @@ namespace Symbiose
 		internal static string NomObjet(string cle) => cle switch
 		{
 			"secateur" => "sécateur",
+			"coupe_branches" => "coupe-branches",
 			"beche" => "bêche",
 			"voile" => "voile d'hivernage",
 			"pots" => "pots",

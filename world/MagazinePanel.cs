@@ -98,6 +98,8 @@ namespace Symbiose
 				{
 					Text = $"Commander : {WorldView.NomObjet(cle)}{rachat}  (Vigueur {o["cout_vigueur"].AsDouble():F0})",
 					Alignment = HorizontalAlignment.Left,
+					// L'outil dans son icône neuve (LAMES BORNÉES ③) ; matériaux sans icône → null.
+					Icon = IconeOutil.Texture(cle, null, 2),
 				};
 				b.Pressed += () => Commander(cle);
 				Contenu.AddChild(b);

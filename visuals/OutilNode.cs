@@ -24,7 +24,7 @@ namespace Symbiose
 	public partial class OutilNode : Node2D
 	{
 		internal static readonly string[] Outils =
-			{ "secateur", "greffoir", "serpe", "hache", "pioche", "beche", "grelinette", "arrosoir", "broyeur" };
+			{ "secateur", "coupe_branches", "scie", "greffoir", "serpe", "hache", "pioche", "beche", "grelinette", "arrosoir", "broyeur" };
 		private static readonly string[] Recettes = System.Array.ConvertAll(Outils, o => "outil_" + o);
 		// Hauteur de l'attache (cm au-dessus du sol) des outils DEBOUT (notes.dims_cm du ⑥).
 		private static readonly Dictionary<string, float> AttacheDebout = new() { ["arrosoir"] = 18f, ["broyeur"] = 36f };
