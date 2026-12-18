@@ -22,7 +22,12 @@ Voir et poser l'Atelier : pose fantôme orientable, chantier qui monte, bâtimen
 5. **Icône** de geste `poser_atelier` en grille faite main (style des icônes existantes).
 6. **Banc** VM : Atelier posé aux 4 orientations × 4 rotations caméra, chantier→bâti, ×4/×8 ; heatmap debug
    F6 de la lumière/humidité montrant l'ombre et l'égout. Lire les PNG.
-7. **§F5** (lettre de Gaston, pose, refus, chantier, ombre et humidité visibles en F6, osmies qui viennent,
+6bis. **Raccourci debug « lettre de Gaston »** (demande Nico 2026-12-18, pour tester sans attendre casse +
+   30 gestes) : une touche (Maj+F-quelque chose, choisie libre de conflit — vérifier les raccourcis existants)
+   envoie une commande **debug du pont** (`tools/simserver`, pas le moteur) qui force l'arrivée de
+   `lettre_atelier_gaston` ; idéalement une 2ᵉ pression (ou la même) comble le désir (6 perches) pour ouvrir
+   la pose directement. Déterministe, sans effet hors debug, golden intact. **Donner la touche dans §F5.**
+7. **§F5** (raccourci debug en tête, lettre de Gaston, pose, refus, chantier, ombre et humidité visibles en F6, osmies qui viennent,
    démontage et sol tassé) + **clôture** (`DETTE.md` D153 → clos côté code, `BACKLOG.md`, `journal/`).
 
 ## Ne PAS faire
