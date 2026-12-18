@@ -29,6 +29,7 @@ from .plante_route import route_plante, VERBES as PLANTE_VERBES
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .sol_canvas_pont import noter_trace_geste   # traces de gestes au sol (0.6.14)
 from .lames_pont import fiche_de_lame   # LAMES BORNÉES ② : maîtrise de la lame réelle
+from .main_pont import verbe_effectif   # GESTES DE MAIN ② : `tirer` → verbe consigné
 from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
 from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots   # quantités dites en mots, pas en chiffres (0.6.14)
@@ -62,8 +63,15 @@ class ActionsMixin:
         # résoudre — pour que `detecter` (aux ticks suivants) impute au joueur la
         # levée de stagnation / la reproduction que son geste aura provoquées.
         # Opt-in joueur (hors golden). Zone (tile_id, r, c) au foyer du plot agi.
-        self._noter_geste_maitrise(verb, target)
+        # LA MAIN ② (0.6.40) : un `tirer` n'est imputé qu'APRÈS coup, sous le verbe que
+        # la cible a décidé (`arracher`/`deraciner`) — rien si rien n'a cédé ou sonde.
+        if verb != "tirer":
+            self._noter_geste_maitrise(verb, target)
         result = self._do_action(verb, target, params)
+        if verb == "tirer":
+            verb = verbe_effectif(verb, result)
+            if verb is not None:
+                self._noter_geste_maitrise(verb, target)
         # Progression geste/outil/technique (D60 ③) : SEULEMENT si le geste a été
         # RÉELLEMENT appliqué (un refus métier ne prouve rien). D'abord la découverte
         # à l'usage (canal neuf Q3 : le geste + sa technique + ses outils passent au
@@ -71,7 +79,7 @@ class ActionsMixin:
         # volet SUCCÈS (poids fort) vit au tick suivant, dans `observer_apres_tick`.
         # Hors tick (opt-in joueur) → golden NEUTRE : le driver golden n'appelle jamais
         # `cmd_action`.
-        if result.get("applied"):
+        if result.get("applied") and verb is not None:
             gs = self.engine.game_state
             player = gs["current_player"]
             # LAMES BORNÉES ② : `couper` crédite la lame qui a VRAIMENT servi.

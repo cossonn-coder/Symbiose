@@ -1057,7 +1057,23 @@ from __future__ import annotations
 #       `gestes_outil` gardé (verbe → 1ᵉʳ outil). `tailler` retiré de
 #       `gestes_debloques`/`debloques_recents`/`gestes_pressentis`/`familles` (route
 #       gardée, interne). La maîtrise d'un `couper` crédite la lame réelle. Golden neutre.
-ENGINE_VERSION = "0.6.39"
+# 0.6.40 (GESTES DE MAIN ②, D165 sprint B) : verbe `tirer` (plante par position,
+#       `target.segment` optionnel : absent/collet = la PLANTE, sinon la BRANCHE ;
+#       `params.force` ∈ [0, 1] numérique, bornée par le moteur). Réponse : + `nom`
+#       (indemne|plie|arrache|deracine|casse_collet), `refus` (None | "cible" |
+#       "borne" [0 Vigueur] | "vigueur"), `cible` (plante|branche), `force`,
+#       `resistance` (fraction de la force max), `segment`, `sonde` ; `cost` = coût
+#       réel ∝ F. `params.sonder: true` = lecture PURE (résistance + refus `borne`,
+#       aucune dépense, ni maîtrise ni imputation). `pincer` AIMANTÉ : la plante
+#       suffit (`params.cible` ignoré), `target.segment` = point d'aimant (collet
+#       admis) ; réponse + `nom`, `refus` ("borne" sans dépense | "vigueur"),
+#       `segment` = apex réellement pincé. `arracher`/`deraciner` restent routés mais
+#       quittent `gestes_debloques`/`debloques_recents`/`gestes_pressentis`/
+#       `familles` (`tirer` les remplace ; `pincer`+`tirer` rangés en famille `main`).
+#       `player.bornes_main` = {force_max, lignif_tendre, rayon_aimant_cm} (statique).
+#       Maîtrise/imputation d'un `tirer` sous le verbe consigné (arracher|deraciner),
+#       rien si rien n'a cédé. Golden neutre.
+ENGINE_VERSION = "0.6.40"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

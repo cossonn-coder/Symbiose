@@ -39,9 +39,12 @@ def test_supports_pont():
           len(fam["ordre"]) == 8 and set(fam["gestes"]) == set(fam["ordre"])
           and fam["ordre"][0] == "main" and fam["ordre"][-1] == "paysage")
     check("l'ordre interne d'une famille survit au JSON (liste)",
-          # LAMES BORNÉES ② (0.6.39) : `tailler` (interne) n'est plus exposé.
-          fam["gestes"]["taille"] == ["pincer", "arracher", "couper"],
-          fam["gestes"]["taille"])
+          # LAMES BORNÉES ② (0.6.39) : `tailler` (interne) n'est plus exposé ;
+          # GESTES DE MAIN ② (0.6.40) : pincer → famille `main`, arracher servi par tirer.
+          fam["gestes"]["main"] == ["recolter", "manger", "glaner", "pincer", "tirer",
+                                    "ecraser", "favoriser_auxiliaire"]
+          and fam["gestes"]["taille"] == ["couper"],
+          fam["gestes"])
     tous = [v for f in fam["ordre"] for v in fam["gestes"][f]]
     check("tout geste ouvert a une famille",
           set(pl["gestes_debloques"]) <= set(tous))

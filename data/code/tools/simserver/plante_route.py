@@ -2,14 +2,18 @@
 SYMBIOSE — tools/simserver/plante_route.py
 Routage des gestes sur une PLANTE VIVANTE désignée par position continue
 (x_cm/y_cm) — extrait du routeur `actions.py` pour le garder court (un fichier =
-une responsabilité). Sept verbes, tous résolus sur la même plante-cible :
+une responsabilité). Huit verbes, tous résolus sur la même plante-cible :
 
   - `manger` (organe/fruit ciblé, gain Vigueur ∝ maturité, D19),
   - `recolter` / `deraciner` (récolte, arrachage racinaire),
   - `couper` (LE geste de lame : segment désigné, borné et nommé par le moteur,
     LAMES BORNÉES ②, route dans `lames_pont`),
   - `pincer` / `arracher` (gestes MANUELS de BASE, acquisition des moyens d'agir ① :
-    `pincer` DOUX auxine↓, `arracher` NET à la main + `erode()` vitalité),
+    `pincer` DOUX auxine↓, `arracher` NET à la main + `erode()` vitalité) — depuis
+    0.6.40 `pincer` est AIMANTÉ (GESTES DE MAIN ②, route dans `main_pont`) ;
+  - `tirer` (LA MAIN qui tire, force F = durée du clic, GESTES DE MAIN ②) : la cible
+    décide (branche arrachée / plante déracinée / cassée au collet). `arracher` et
+    `deraciner` restent routés (bancs, automate) mais quittent la palette.
   - `tailler` (coupe nette au segment près, tranche 5) — depuis 0.6.39 façade
     INTERNE (bancs, compat), retirée des choix joueur.
 
@@ -25,10 +29,11 @@ from sim import actions as A      # façades des 7 gestes sur plante (foi métie
 from sim import quetes as Q       # hook de comptage des quêtes joueur (D79 ①)
 from .champignon_route import route_carpophore   # `manger` un carpophore (sol qui respire ⑥)
 from .lames_pont import route_couper   # `couper` borné et nommé (LAMES BORNÉES ②)
+from .main_pont import route_tirer, route_pincer   # la MAIN (GESTES DE MAIN ②, 0.6.40)
 from .mots import vigueur_en_mots   # gain dit en ressenti, pas en chiffre (0.6.14)
 
 VERBES = ("manger", "recolter", "deraciner", "tailler", "couper",
-          "pincer", "arracher")
+          "pincer", "arracher", "tirer")
 
 
 def route_plante(gs: dict, player: str, verb: str,
@@ -61,6 +66,13 @@ def route_plante(gs: dict, player: str, verb: str,
         if applied:
             Q.notifier_geste(gs, player, verb, plant)
         return _bilan_brut(applied, cost, gain, message)
+    # LA MAIN (GESTES DE MAIN ②, 0.6.40) : `tirer` (force) et `pincer` (aimanté) ont
+    # un coût RÉEL rendu par la façade (∝ F pour tirer, absent de `COUTS`) → routés
+    # AVANT le coût nominal. Désignation, force et codes de refus dans `main_pont`.
+    if verb == "tirer":
+        return route_tirer(gs, player, plant, eco, target, params, bilan)
+    if verb == "pincer":
+        return route_pincer(gs, player, plant, eco, target, bilan)
     # Coût nominal AVANT le geste (cout_action est une lecture pure —
     # le geste recalcule le même en interne) : pour l'affichage HUD.
     cost = A.cout_action(gs, player, verb, A._objets_action(verb, plant))
@@ -102,13 +114,12 @@ def route_plante(gs: dict, player: str, verb: str,
     if verb == "couper":
         return route_couper(gs, player, plant, eco, target, params, bilan)
 
-    # Gestes MANUELS de BASE (acquisition des moyens d'agir ①) : `pincer`
-    # (DOUX — auxine ↓, aucun retrait, débourrement émergent) et `arracher`
-    # (NET à la main — écime + litière `bois` + `erode()` la vitalité, le
-    # différenciateur main/outil). Même désignation que `tailler` (cible
-    # apex/branche + segment cliqué validé en amont), coûts propres FAIBLE/
-    # ELEVE via la façade. La façade fait foi (seam, dépôt, érosion).
-    if verb in ("pincer", "arracher"):
+    # Geste MANUEL de BASE (acquisition des moyens d'agir ①) : `arracher` (NET à
+    # la main — écime + litière `bois` + `erode()` la vitalité, le différenciateur
+    # main/outil). Même désignation que `tailler` (cible apex/branche + segment
+    # cliqué validé en amont), coût ELEVE via la façade. Route INTERNE depuis 0.6.40
+    # (le joueur `tire`) ; `pincer` est routé plus haut (aimanté).
+    if verb == "arracher":
         cible = params.get("cible", "apex")
         if cible not in ("apex", "branche"):
             return bilan(False, 0.0, 0.0,
@@ -125,15 +136,9 @@ def route_plante(gs: dict, player: str, verb: str,
                 return bilan(False, 0.0, 0.0,
                              "le collet est protégé — rien à retirer ici")
         cost = A.cout_action(gs, player, verb, A._objets_action(verb, plant))
-        geste = A.pincer if verb == "pincer" else A.arracher
-        ok = geste(gs, player, plant, eco, cible=cible, segment_id=seg)
-        if verb == "pincer":
-            msg = (f"pincé : {plant.name}" if ok
-                   else "Vigueur insuffisante — rien pincé")
-        else:
-            msg = (f"branche arrachée à la main : {plant.name}" if ok
-                   else "Vigueur insuffisante — rien arraché")
-        return bilan(ok, cost, 0.0, msg)
+        ok = A.arracher(gs, player, plant, eco, cible=cible, segment_id=seg)
+        return bilan(ok, cost, 0.0, f"branche arrachée à la main : {plant.name}" if ok
+                     else "Vigueur insuffisante — rien arraché")
 
     # tailler
     cible = params.get("cible", "apex")

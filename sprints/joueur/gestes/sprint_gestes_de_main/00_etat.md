@@ -9,6 +9,40 @@ clignotement rouge déjà en place, à réutiliser).
 - ① moteur FAIT (2026-12-18, non commité par le sous-agent) — golden `bce813af…` INTACT,
   `tests/test_gestes_de_main.py` 24/24 ; suites gestes (`test_gestes_manuels`,
   `test_gestes_lisibles`, `test_lames_bornees`, `bancs/test_acces_gestes`, `test_sim_server` 396/396, …) vertes.
+- ② pont FAIT (2026-12-18, non commité par le sous-agent) — protocole **0.6.40**, golden
+  `bce813af…` INTACT, snapshot full comparé avant/après : seuls `player.bornes_main` (neuf),
+  `player.familles`, `player.gestes_debloques` changent. Section 30 `tests/simserver/main.py`.
+
+## Protocole 0.6.40 (exact, pour ③) — `tools/simserver/main_pont.py`
+- `tirer` : `target` = plante {tile, x_cm, y_cm} + `segment` optionnel (absent/collet = la
+  PLANTE, sinon la BRANCHE ; entier dans la structure, sinon refus sans coût) ;
+  `params.force` numérique (non booléen, fini ; bornée [0, 1] par le moteur ; absente →
+  refus sans coût). Réponse = bilan + `nom` (indemne|plie|arrache|deracine|casse_collet),
+  `refus` (None|"cible"|"borne" 0 Vigueur|"vigueur"), `cible` (plante|branche), `force`,
+  `resistance` (fraction de force_max, ≥ 1 hors portée), `segment`, `sonde` ; `cost` réel ∝ F.
+- **Sonde** `params.sonder: true` (même target, sans force) : LECTURE PURE → `refus`
+  "borne"|None, `resistance`, `cible`, `sonde: true`, `applied: false`, 0 Vigueur, ni
+  maîtrise ni imputation. **Décision §4** : pas d'indicateur par plante au snapshot ; la vue
+  sonde à l'APPUI (clignotement rouge dès l'appui) et s'en sert pour la tension/l'arc debug.
+- `pincer` aimanté : la plante seule suffit (`params.cible` ignoré) ; `target.segment` =
+  point d'aimant (collet admis). Réponse + `nom` ("pincer"), `refus` ("borne" sans dépense |
+  "vigueur"), `segment` = apex réellement pincé (None : herbacée sans squelette).
+- Palette : `arracher`/`deraciner` retirés de `gestes_debloques`/`debloques_recents`/
+  `gestes_pressentis`/`familles` (routes gardées) ; `tirer` les remplace ; famille `main`
+  = recolter, manger, glaner, **pincer, tirer**, ecraser, favoriser_auxiliaire ; `taille` =
+  [couper]. `player.bornes_main` = {force_max, lignif_tendre, rayon_aimant_cm}.
+- Maîtrise/imputation (hook C) d'un `tirer` sous le verbe consigné (`verbe_effectif` :
+  arracher|deraciner), rien si indemne/plié/refus/sonde.
+
+## Écarts / à surveiller (constat ②)
+- Banc `test_acces_gestes` [B] : les lavandes du banc n'ont plus de pointe tendre → pincer
+  refuse `borne` ; le banc pince désormais le basilic (porte bouturer franchie en 6).
+- `palette.FAMILLE_CIBLE` (sim) ne connaît pas `tirer` → une macro `tirer`+geste-plante
+  serait jugée incohérente (dégradation gracieuse). Non touché (moteur) ; à ajouter
+  (`"tirer": "plante"`) si ③ propose les macros avec la main.
+- C# non touché : la vue d'avant ③ ne connaît pas `tirer` et ne voit plus arracher/
+  deraciner dans la palette (attendu jusqu'à ③). `actions.py` 329 LDC (vigilance, inchangé
+  de responsabilité).
 
 ## Livré au ① (signatures exactes pour ②)
 - `sim/actions/main_tirer.py` : `tirer(gs, player, plant, eco, *, segment_id=None, force)
@@ -61,6 +95,7 @@ clignotement rouge déjà en place, à réutiliser).
 - ④ `04_vue_splats_main.md` — main 5 états + tension/flexion de la plante, banc F5, clôture.
 
 ## §REPRISE
-① clos côté code (à commiter par l'orchestrateur). Suite : `02_pont_main.md` (verbes main
-au pont : `tirer` + force, `pincer` → `pincer_aimante`, `deraciner`/`arracher` joueur →
-`tirer`, refus `borne`, `BORNES_MAIN`, version).
+①② clos côté code (② à commiter par l'orchestrateur). Suite : `03_vue_interaction.md`
+(C# : clic bref = `pincer`, clic maintenu + glisser = `tirer` avec force = durée plafonnée ;
+sonde `params.sonder` à l'appui → clignotement rouge si `refus: "borne"` ; arc debug lu sur
+`resistance` ; protocole exact ci-dessus).

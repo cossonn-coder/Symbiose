@@ -34,7 +34,7 @@ from sim.actions import deblocage as D
 from sim.actions.couts import COUTS
 from sim.outils import OUTILS
 from tools.simserver.server import SimServer
-from tools.simserver.lames_pont import GESTES_INTERNES   # verbes non exposés (0.6.39)
+from tools.simserver.main_pont import gestes_joueur   # verbes exposés (0.6.39 lames, 0.6.40 main)
 
 SEMAINES_MAX = 20           # plafond d'attente du courrier et du merle
 PLOT_CM = 50.0
@@ -125,7 +125,9 @@ def main():
     avant = p.ouverts()
     pinces = semis = 0
     while "bouturer" not in p.ouverts() and pinces < 8:
-        p.point("pincer", B.LAVANDES[pinces % len(B.LAVANDES)])
+        # GESTES DE MAIN ② (0.6.40) : pincer est AIMANTÉ sur une pointe TENDRE — les
+        # lavandes du banc n'en offrent plus (8 refus) ; on pince le basilic, le geste classique.
+        p.point("pincer", B.BASILICS[pinces % len(B.BASILICS)])
         p.point("planter", (9 + semis % 3, 8 + semis // 3), species="tournesol")
         pinces += 1
         semis += 1
@@ -221,8 +223,9 @@ def main():
     fermes = tous - p.ouverts()
     check(f"les {len(tous)} gestes du moteur sont ouverts", not fermes, sorted(fermes))
     joueur = p.srv.cmd_snapshot({"cmd": "snapshot"})["snapshot"]["player"]
-    # LAMES BORNÉES ② (0.6.39) : les verbes INTERNES (`tailler`) ne sont plus exposés.
-    choix = p.ouverts() - GESTES_INTERNES
+    # LAMES BORNÉES ② (0.6.39) : les verbes INTERNES (`tailler`) ne sont plus exposés ;
+    # GESTES DE MAIN ② (0.6.40) : `arracher`/`deraciner` non plus, `tirer` les sert.
+    choix = set(gestes_joueur(sorted(p.ouverts())))
     check("le snapshot dit la même chose", set(joueur["gestes_debloques"]) == choix)
     check("plus aucun geste pressenti", joueur["gestes_pressentis"] == [],
           joueur["gestes_pressentis"])

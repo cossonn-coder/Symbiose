@@ -33,8 +33,8 @@ from .champignon_route import carpophores_compacts   # format compact (D112 ② 
 from .vision_cmds import bloc_vision, bloc_voix   # vision du jardinier (sol qui respire ⑥)
 from .fenetre_meteo_pont import bloc_instruments   # fenêtre météo ③ (0.6.28)
 from sim.outils import OUTIL_DU_GESTE             # outils incarnés ① (0.6.30)
-from .lames_pont import (BLOC_LAMES, FAMILLES_JOUEUR,   # LAMES BORNÉES ② (0.6.39)
-                         sans_internes)
+from .lames_pont import BLOC_LAMES   # LAMES BORNÉES ② (0.6.39)
+from .main_pont import BLOC_MAIN, FAMILLES_MAIN, gestes_joueur   # GESTES DE MAIN ② (0.6.40)
 from sim.outils_objets import bloc_outils, capacite   # outils incarnés ① (0.6.30)
 from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
@@ -588,11 +588,13 @@ class SerializeMixin:
                            "seeds": seeds,
                            # LAMES BORNÉES ② (0.6.39) : verbes INTERNES (`tailler`)
                            # retirés des 4 listes joueur — il n'a plus que `couper`.
-                           "gestes_debloques": sans_internes(gestes_ouverts),
-                           "debloques_recents": sans_internes(recents),
-                           "gestes_pressentis": sans_internes(
+                           # GESTES DE MAIN ② (0.6.40) : idem `arracher`/`deraciner`,
+                           # servis par `tirer` ; `pincer`+`tirer` en famille `main`.
+                           "gestes_debloques": gestes_joueur(gestes_ouverts),
+                           "debloques_recents": gestes_joueur(recents),
+                           "gestes_pressentis": gestes_joueur(
                                bloc_pressentis(gs, player)),
-                           "familles": FAMILLES_JOUEUR,
+                           "familles": FAMILLES_MAIN,
                            # Palette & tiroir ② (0.6.13) : natures de mulch dont le stock
                            # couvre AU MOINS un geste `pailler`. Une LISTE DE NOMS, jamais
                            # la quantité (philo #5 : pas de chiffre) — la vue estompe les
@@ -623,6 +625,7 @@ class SerializeMixin:
                            # [outils…]} et `bornes_outils` = {outil: bornes}, statiques.
                            # `gestes_outil` GARDÉ (verbe → 1ᵉʳ outil) pour la vue d'avant ③.
                            **BLOC_LAMES,
+                           **BLOC_MAIN,   # GESTES DE MAIN ② : `bornes_main` (0.6.40)
                            "appentis": bloc_appentis(gs, player),   # ③ (0.6.32), en mots
                            "boite": BAL.bloc_boite(gs, player),     # ④ (0.6.33)
                            **bloc_instruments(gs, player)},
