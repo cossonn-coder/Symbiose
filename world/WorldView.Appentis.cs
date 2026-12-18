@@ -84,12 +84,14 @@ namespace Symbiose
 			if (IsInstanceValid(_appentis)) _appentis.PoserEtat(_appentisTas, OutilsRanges());
 		}
 
-		/// <summary>Clic gauche sur l'abri (s'il est du côté caméra), MAINS LIBRES (RELIQUATS
-		/// INVENTAIRE ① R2 : geste armé → le clic va au geste) : un outil couché sous l'abri est
-		/// PRIS (puis son geste armé, ApresPriseOutil), sinon l'onglet Appentis.</summary>
+		/// <summary>Clic gauche sur l'abri (s'il est du côté caméra) : mains libres, un outil couché
+		/// sous l'abri est PRIS (puis son geste armé, ApresPriseOutil) ; sinon — ou outil EN MAIN
+		/// (Nico 2026-12-18 : les bâtiments s'ouvrent toujours facilement ; R2 : jamais de
+		/// ramassage geste armé) — l'onglet Appentis.</summary>
 		private bool ClicSurAppentis(Vector2 canvas)
 		{
-			if (_gesteIndex >= 0 || AbriSous(canvas) is not ObjetVise v) return false;
+			bool mainsLibres = _gesteIndex < 0;
+			if (AbriSous(canvas, mainsLibres) is not ObjetVise v) return false;
 			if (v.Outil != null)
 			{
 				string outil = v.Outil;
@@ -103,11 +105,11 @@ namespace Symbiose
 		/// <summary>L'abri (ou un outil rangé dessous, prioritaire) sous la souris → sa zone de
 		/// clic, que le survol surligne (ObjetsCliquables) ; null sinon. Zones inchangées : rayon
 		/// autour de chaque outil couché, disque de l'abri.</summary>
-		private ObjetVise? AbriSous(Vector2 canvas)
+		private ObjetVise? AbriSous(Vector2 canvas, bool outils = true)
 		{
 			if (!IsInstanceValid(_appentis) || _appentis.GetParent() != _objects || _appentis.ZIndex != 0) return null;
 			float rOutil = Mathf.Max(OutilPickMinPx, OutilPickCm * PxPerCmX);
-			OutilNode o = _appentis.NoeudOutilSous(canvas, rOutil);
+			OutilNode o = outils ? _appentis.NoeudOutilSous(canvas, rOutil) : null;   // outil en main : l'abri seul
 			if (o != null)
 				return new ObjetVise("abri:" + o.Outil, _appentis.Position + o.Position + o.CentreClic, rOutil * Mathf.Sqrt(5f), o.Outil);
 			Vector2 milieu = _appentis.Position - new Vector2(0f, AppentisNode.AttacheCm * PxPerCmZ);

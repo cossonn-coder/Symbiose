@@ -79,11 +79,11 @@ namespace Symbiose
 			if (IsInstanceValid(_boite)) _boite.PoserEtat(_boiteDrapeau, _boiteColis);
 		}
 
-		/// <summary>Clic gauche sur la boîte, MAINS LIBRES (RELIQUATS INVENTAIRE ① R2 : geste armé →
-		/// le clic va au geste) : prendre les colis puis ouvrir le Courrier.</summary>
+		/// <summary>Clic gauche sur la boîte, MÊME OUTIL EN MAIN (Nico 2026-12-18 : bâtiments et
+		/// structures s'ouvrent toujours facilement) : prendre les colis puis ouvrir le Courrier.</summary>
 		private bool ClicSurBoite(Vector2 canvas)
 		{
-			if (_gesteIndex >= 0 || BoiteSous(canvas) is not ObjetVise) return false;
+			if (BoiteSous(canvas) is not ObjetVise) return false;
 			if (_boiteColis > 0) CommandeOutil(() => _bridge.PrendreColis(), "prendre le colis");
 			OuvrirConsultation("Courrier");
 			return true;

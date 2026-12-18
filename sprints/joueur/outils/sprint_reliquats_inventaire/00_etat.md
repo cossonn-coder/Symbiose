@@ -41,6 +41,11 @@ Phase : **CLOS côté code le 2026-12-18** (①②) — F5 attendu. Figé le 202
   jardin, l'outil n'est PAS ramassé). Pour ramasser : clic droit (déséquiper) PUIS clic gauche.
   → surbrillance d'objet ramassable seulement les mains libres (aucun geste armé).
 - **Q6** : ramasser un outil (ou cliquer sa case) ARME son geste principal → curseur = outil + usure.
+- **Q7 (retour Nico 2026-12-18, après clôture)** : bâtiments et structures (boîte, abri)
+  s'ouvrent TOUJOURS facilement, même outil en main — l'écart « aligné sur Q5 » du verdict ①
+  est ANNULÉ (correctif post-sprint : seuls les outils posés exigent les mains libres ; geste
+  armé + clic sur un outil sous l'abri = l'onglet Appentis, pas de ramassage). Et le sécateur
+  sert à `tailler`, `couper` est le geste de la scie → moteur, versé dans D165.
 
 ## Tronçons (pure vue C#, golden `bce813af…` intact, pont 0.6.38 inchangé)
 | # | Kickoff | État |

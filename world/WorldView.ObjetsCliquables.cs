@@ -3,7 +3,8 @@
 // est SURLIGNÉ (ObjetSurligne, même losange que le plot) — un seul à la fois, et c'est
 // EXACTEMENT la cible du clic gauche : le survol et le clic interrogent les mêmes tests de zone
 // (BoiteSous, OutilJardinSous, AbriSous), dans l'ORDRE du clic (WorldView.Controls.cs :
-// boîte → outil posé → abri). Geste armé (Q5) : rien ne s'allume, le clic va au geste.
+// boîte → outil posé → abri). Geste armé (Q5) : un outil posé ne s'allume pas, le clic va au
+// geste ; boîte et abri s'allument et s'ouvrent quand même (Nico 2026-12-18).
 // Tant qu'un objet est surligné, le losange du plot s'efface (une seule cible lisible).
 //
 // 📖 Pédagogie — mémoïsation (règle « pas de recalcul dans un tick ») : la cible ne se
@@ -32,18 +33,20 @@ namespace Symbiose
 		/// sur le bord : |x|/a + |y|/(a/2) = 1 → a = w/2 + h), plus la marge.</summary>
 		private static float DemiLosange(float w, float h) => w / 2f + h + SurligneMargePx;
 
-		/// <summary>L'objet que le clic gauche prendrait ici, mains libres ; null sinon.</summary>
+		/// <summary>L'objet que le clic gauche prendrait ici ; null sinon. Bâtiments et structures
+		/// (boîte, abri) même outil en main (Nico 2026-12-18) ; outils posés : mains libres seules (R2).</summary>
 		private ObjetVise? ObjetSous(Vector2 canvas)
 		{
-			if (_gesteIndex >= 0 || _outilAPoser != null) return null;
+			if (_outilAPoser != null) return null;
+			bool mainsLibres = _gesteIndex < 0;
 			if (BoiteSous(canvas) is ObjetVise b) return b;
-			if (OutilJardinSous(canvas) is OutilNode n)
+			if (mainsLibres && OutilJardinSous(canvas) is OutilNode n)
 			{
 				Rect2 r = n.Silhouette;
 				return new ObjetVise("outil:" + n.Outil, n.Position + r.GetCenter(),
 					DemiLosange(Mathf.Max(r.Size.X, 2f * OutilPickMinPx), Mathf.Max(r.Size.Y, 2f * OutilPickMinPx)));
 			}
-			return AbriSous(canvas);
+			return AbriSous(canvas, mainsLibres);
 		}
 
 		/// <summary>Chaque image (_Process, après UpdateCurseur) : surligne l'objet sous la souris
