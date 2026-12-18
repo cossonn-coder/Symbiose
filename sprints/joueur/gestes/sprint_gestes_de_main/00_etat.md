@@ -12,6 +12,24 @@ clignotement rouge déjà en place, à réutiliser).
 - ② pont FAIT (2026-12-18, non commité par le sous-agent) — protocole **0.6.40**, golden
   `bce813af…` INTACT, snapshot full comparé avant/après : seuls `player.bornes_main` (neuf),
   `player.familles`, `player.gestes_debloques` changent. Section 30 `tests/simserver/main.py`.
+- ③ vue FAIT (2026-12-18, non commité) — C# seul, golden `bce813af…` INTACT, build vert.
+  `world/WorldView.Main.cs` (neuf) : main armée = geste `pincer` OU `tirer` ; appui → cible
+  saisie (branche sous la souris via FindSegmentGlobal, sinon collet) + SONDE async
+  (`_pendingSonde`, comptée dans `PipeFree`, snapshot joint NON appliqué) ; relâcher : glissé
+  (> 6 px) → `tirer` force F = min(1,(t/1,2 s)^1) ; bref (≤ 0,25 s) sans glisser → `pincer`
+  (target.segment = pointe allumée) ; maintenu sans glisser → annulé ; Échap/clic droit
+  annulent. Sonde `borne` → clignotement rouge (RefusLame + plante rougie si collet) dès que
+  l'appui devient un tirer, et le relâcher n'envoie rien. Survol : `PlantRenderer.ApexPres`
+  allume la pointe (IsApex) la plus proche. Arc de force DEBUG = Maj+F9. `tirer` ajouté à
+  `Gestes[]` + icône/anim/point chaud/mouvement = ALIAS d'`arracher` (placeholder pour ④).
+
+## Accroches pour ④ (WorldView.Main.cs)
+- `EtatForceMain` (0-4 pendant un tirer, −1 sinon/pincement), `ForceMain` (F ∈ [0,1]),
+  `MainSaisie` (PlantRenderer), `MainSegment` (−1 = collet), `_mainResistance` (sonde).
+- Repli actuel à REMPLACER par ④ : `MainSaisie.Modulate` chauffe avec l'état (MajMain) ;
+  icône `tirer` = poing d'arracher (IconesMain/AnimsMain/IconesPointsChauds/IconesMouvements).
+- Placeholders F5 (constantes en tête de Main.cs) : `ForceDureePleineS` 1,2 · `ForceCourbe`
+  1,0 · `ClicBrefMaxS` 0,25 · `SeuilGlisserPx` 6.
 
 ## Protocole 0.6.40 (exact, pour ③) — `tools/simserver/main_pont.py`
 - `tirer` : `target` = plante {tile, x_cm, y_cm} + `segment` optionnel (absent/collet = la
@@ -95,7 +113,9 @@ clignotement rouge déjà en place, à réutiliser).
 - ④ `04_vue_splats_main.md` — main 5 états + tension/flexion de la plante, banc F5, clôture.
 
 ## §REPRISE
-①② clos côté code (② à commiter par l'orchestrateur). Suite : `03_vue_interaction.md`
-(C# : clic bref = `pincer`, clic maintenu + glisser = `tirer` avec force = durée plafonnée ;
-sonde `params.sonder` à l'appui → clignotement rouge si `refus: "borne"` ; arc debug lu sur
-`resistance` ; protocole exact ci-dessus).
+①②③ clos côté code (③ à commiter par l'orchestrateur). Suite : `04_vue_splats_main.md`
+(main 5 états en splats sur `EtatForceMain`, tension/flexion de la plante sur `MainSaisie`/
+`ForceMain`, remplacer le repli teinte + l'alias d'icône, banc F5, clôture). Écart ③ : le
+rouge « dès l'appui » attend que l'appui devienne un tirer (glisser ou > 0,25 s) — à l'appui
+même on ne sait pas encore si c'est un pincement (dont la borne est autre). Macros : non
+touchées (`palette.FAMILLE_CIBLE` ignore toujours `tirer`, macros débranchées).

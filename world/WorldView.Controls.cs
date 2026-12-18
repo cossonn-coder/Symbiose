@@ -29,6 +29,13 @@ namespace Symbiose
 			// Écran de sélection (⑤) : aucune commande monde tant que la sim n'est
 			// pas lancée (le menu consomme ses propres clics via _gui_input).
 			if (!_started) return;
+			// La main (GESTES DE MAIN ③) : le RELÂCHER du clic gauche tranche pincer / tirer /
+			// annulé (WorldView.Main.cs). Les autres relâchers ne servent à rien ici.
+			if (ev is InputEventMouseButton rel && !rel.Pressed)
+			{
+				if (rel.ButtonIndex == MouseButton.Left) RelacherMain();
+				return;
+			}
 
 			// Clavier provisoire (les vrais bindings/boutons = sprint UI) :
 			// Espace = saison/pause ; PageUp/PageDown = pivoter la vue (touches
@@ -57,7 +64,9 @@ namespace Symbiose
 					// d'abord. Puis (T3 s'insère AVANT la consultation) le dossier de
 					// plante debug se ferme d'abord, puis un panneau de consultation,
 					// et seulement sinon → retour à l'accueil.
-					if (LacherObjetEnMain())
+					if (AnnulerMain())
+					{ }   // un pincer/tirer en cours lâche d'abord, sans rien envoyer (GESTES DE MAIN ③)
+					else if (LacherObjetEnMain())
 					{ }   // un objet en main se repose d'abord (GESTES LISIBLES ④)
 					else if (FermerTiroirSiOuvert())
 					{ }   // le tiroir des gestes se ferme ensuite (WorldView.Tiroir.cs)
@@ -119,7 +128,10 @@ namespace Symbiose
 						else ToggleFieldOverlay();
 						break;
 					case Key.F7:       ToggleSoilTemp();   break;
-					case Key.F9:       ToggleLodDebug();   break;  // LOD émetteurs d'ombre (D67)
+					case Key.F9:   // LOD émetteurs d'ombre (D67) ; Maj+F9 = arc de force de la main (debug, D165 ③)
+						if (k.ShiftPressed) BasculerArcForce();
+						else ToggleLodDebug();
+						break;
 					case Key.F10:      _decorLayer?.ToggleBanc(); break;  // banc décor : 4 motifs (lisibilité décor T4)
 					case Key.F11:   // Maj+F11 = pièces splat ×4→×32 avant/après (PRÉCUISSON SPLATS ④)
 						if (k.ShiftPressed) { PlantRenderer.BasculerSplats(); DecorLayer.BasculerSplats(); BasculerTapis(); BasculerIcones(); }   // + lisière (LISIÈRE ①), sol (SOL EN SPLATS ③), icônes (ICÔNES EN SPLATS ①)
@@ -186,7 +198,7 @@ namespace Symbiose
 				// Clic droit : repose l'objet en main (GESTES LISIBLES ④), sinon rien.
 				// Inventaire ② : il annule d'abord une pose d'outil en attente (WorldView.Inventaire.cs).
 				// FINITIONS INVENTAIRE ① (D4) : sinon il DÉSARME (main gantée, l'outil reste porté).
-				if (mb.ButtonIndex == MouseButton.Right && (AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
+				if (mb.ButtonIndex == MouseButton.Right && (AnnulerMain() || AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
 				if (mb.ButtonIndex == MouseButton.Left)
 				{
 					// Tiroir ouvert : un clic AILLEURS (ceux du tiroir n'arrivent pas
@@ -219,7 +231,7 @@ namespace Symbiose
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");
-					else
+					else if (!DebuterMain(canvas))   // la main armée : pincer / tirer au relâcher (Main.cs)
 						TryAction(canvas, mb.ShiftPressed);
 				}
 			}

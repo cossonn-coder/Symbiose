@@ -136,6 +136,15 @@ namespace Symbiose
 			if (_gesteIndex >= 0 && Gestes[_gesteIndex].Verb is "tailler" or "couper"
 				&& _plantNodes.Count > 0)
 				node = FindSegmentGlobal(_sourisCanvas, out seg);
+			// La main (GESTES DE MAIN ③) : au survol, la POINTE de jeune pousse la plus proche
+			// s'allume (pincer) ; pendant un tirer, la branche saisie reste allumée (WorldView.Main.cs).
+			else if (GesteMainArme && _plantNodes.Count > 0)
+			{
+				if (_mainActive) return;   // pendant l'appui, MajMain tient la surbrillance
+				node = FindSegmentGlobal(_sourisCanvas, out _)
+					?? FindPlant(_sourisMonde, PickRadiusCm) ?? FindPortSous(_sourisCanvas);
+				seg = node?.ApexPres(_sourisCanvas) ?? -1;
+			}
 			if (_highlightNode != null && _highlightNode != node
 				&& IsInstanceValid(_highlightNode))
 				_highlightNode.HighlightSegment = -1;

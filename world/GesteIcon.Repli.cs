@@ -25,7 +25,7 @@ namespace Symbiose
 			"planter" or "planter_conteneur" or "repiquer" => 'n',   // graine/pousse (vert)
 			"tailler" or "couper" => 'i',   // ciseaux (gris) — coupe nette à l'outil
 			"pincer" => 'c',             // pincement (deux doigts qui se rejoignent)
-			"arracher" => 'e',           // arrachement (tige déchirée)
+			"arracher" or "tirer" => 'e',   // arrachement (tige déchirée) ; tirer = GESTES DE MAIN ③
 			"glaner" => 'l',             // glanage (feuille ramassée)
 			"recolter" or "manger" => 'f',   // fruit/récolte (rouge)
 			"ecraser" => 'x',            // croix (rouge sombre)

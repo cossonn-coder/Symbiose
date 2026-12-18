@@ -117,6 +117,9 @@ namespace Symbiose
 				"..KKVVVVVVVGKK..",
 				"....KKKKKKKK....",
 			},
+			// GESTES DE MAIN ③ (D165) : `tirer` emprunte le poing d'`arracher` en attendant la main
+			// qui se crispe en 5 états (tronçon ④, splats).
+			["tirer"] = IconesTaille.Grilles["arracher"],
 		};
 	}
 }

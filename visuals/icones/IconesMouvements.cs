@@ -38,6 +38,7 @@ namespace Symbiose
 			["drainer"] = Mouvement.Frapper,
 			["deraciner"] = Mouvement.Frapper,
 			["arracher"] = Mouvement.Frapper,
+			["tirer"] = Mouvement.Frapper,      // GESTES DE MAIN ③ : comme arracher
 			["entailler"] = Mouvement.Frapper,
 			["abattre"] = Mouvement.Frapper,
 			["receper"] = Mouvement.Frapper,

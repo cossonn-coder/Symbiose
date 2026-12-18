@@ -192,7 +192,8 @@ namespace Symbiose
 		// Le pipe est maître/esclave 1↔1 : libre = AUCUNE requête en vol
 		// (step, action ou fields). LA condition de toute écriture sur le tube.
 		private bool PipeFree =>
-			_pendingStep == null && _pendingAction == null && _pendingFields == null;
+			_pendingStep == null && _pendingAction == null && _pendingFields == null
+			&& _pendingSonde == null;   // sonde de la main (GESTES DE MAIN ③, WorldView.Main.cs)
 		private Dictionary<string, Vector2> _origins;   // origin_cm par tuile
 
 		// -------------------------------------------------------------------
@@ -452,6 +453,7 @@ namespace Symbiose
 			try { _pendingStep?.Wait(2000); } catch { /* moteur déjà mort : Quit gère */ }
 			try { _pendingAction?.Wait(2000); } catch { /* idem */ }
 			try { _pendingFields?.Wait(2000); } catch { /* idem */ }
+			try { _pendingSonde?.Wait(2000); } catch { /* sonde de la main (WorldView.Main.cs) */ }
 			try { _pontChargement?.Wait(2000); } catch { /* init en vol sous l'écran de chargement */ }
 			_bridge?.Quit();
 			LibererCurseur();   // rend le curseur système, libère ses textures (T1)
@@ -508,6 +510,8 @@ namespace Symbiose
 			// 0b') Surbrillance de la branche sous la souris (mode tailler, t5).
 			//      Chaque frame aussi, mais le redraw ne part qu'au CHANGEMENT.
 			UpdateTailleHighlight();
+			// 0b'·main) La main (GESTES DE MAIN ③) : sonde, glisser, force, arc debug.
+			MajMain();
 			// 0b'·bis) Curseur vivant + losange du plot survolé (jardin vivant T1).
 			UpdateCurseur();
 			// 0b'·ter) Objet cliquable sous la souris, mains libres (RELIQUATS INVENTAIRE ① R3).

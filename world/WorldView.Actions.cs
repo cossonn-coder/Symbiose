@@ -39,6 +39,10 @@ namespace Symbiose
 			// acquis (④). Un clic simple envoie la cible par défaut (apex) côté serveur.
 			("pincer",               "pincer",         'p'),   // DOUX (main, débourrement)
 			("arracher",             "arracher",       'p'),   // NET déchiré (main, érode)
+			// GESTES DE MAIN ③ (pont 0.6.40, D165) : `tirer` remplace arracher/déraciner dans la
+			// palette. Avec `pincer`, c'est LA MAIN : clic bref = pincer, clic maintenu + glisser =
+			// tirer (force = durée). Le clic ne passe pas par TryAction (WorldView.Main.cs).
+			("tirer",                "tirer",          'p'),
 			// LAMES BORNÉES ③ (pont 0.6.39) : `couper` = LE geste de lame (sécateur, coupe-branches,
 			// scie ; segment cliqué, le moteur borne et nomme « taillé »/« coupé »). `tailler` est
 			// INTERNE (automate, bancs) : absent des gestes ouverts, la palette ne le propose plus.

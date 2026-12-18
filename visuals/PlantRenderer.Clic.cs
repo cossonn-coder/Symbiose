@@ -35,6 +35,27 @@ namespace Symbiose
 			return false;
 		}
 
+		/// <summary>GESTES DE MAIN ③ (D165) : la POINTE de jeune pousse (segment `IsApex`) la plus
+		/// proche du curseur, à n'importe quelle distance, ou −1 (pas de squelette, ou pas
+		/// d'apex). C'est ce que la vue ALLUME pour pincer — le bourgeon est invisible, la pointe
+		/// non. Elle ne juge pas la lignification : le moteur s'aimante à l'apex TENDRE et
+		/// refuse « borne » s'il n'y en a pas (la vue montre, le moteur décide).</summary>
+		public int ApexPres(Vector2 canvasPos)
+		{
+			if (_structure == null || _structure.Segments.Count < 2) return -1;
+			Vector2 local = ToLocal(canvasPos);
+			Vector3 collet = _structure.ColletCm;
+			int best = -1;
+			float bestD = float.MaxValue;
+			for (int i = 1; i < _structure.Segments.Count; i++)   // 0 = collet, jamais une pointe
+			{
+				if (!_structure.Segments[i].IsApex) continue;
+				float d = DistanceAuBois(i, local, collet);
+				if (d < bestD) { bestD = d; best = i; }
+			}
+			return best;
+		}
+
 		/// <summary>Le curseur (canvas) touche-t-il le corps visible de la plante ?
 		/// Test de l'ellipse de couronne des paliers bas (Couronne, D106 T5 — même
 		/// géométrie que la tache / le port dessinés) → forgiving, cohérent à tout
