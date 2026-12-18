@@ -282,6 +282,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-17 — sprint **APPENTIS VISIBLE** (D153 ②) clos côté code : appentis au pignon, tas de bois, outils pendus ; F5 attendu](journal/237_2026-12-17_sprint-appentis-visible-CLOS.md)
 - [2026-12-17 — sprint **FINITIONS INVENTAIRE** (D163 + D167) clos côté code : curseur = outil armé, ramassage corrigé, vrais outils sous l'abri, pignon rétabli ; F5 attendu](journal/238_2026-12-17_sprint-finitions-inventaire-CLOS.md)
 - [2026-12-17 — F5 **partiel** de FINITIONS INVENTAIRE : sprint archivé, D163/D167 fermées, reliquats en D172 (curseur, ramassage, hache, panier), D166 enrichie](journal/239_2026-12-17_f5-finitions-inventaire-partiel.md)
+- [2026-12-18 — sprint **RELIQUATS INVENTAIRE** (D172) clos côté code : ramasser = armer, outil en main = jamais de ramassage, objet surligné au survol, l'objet refusé retombe ; F5 attendu](journal/240_2026-12-18_sprint-reliquats-inventaire-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

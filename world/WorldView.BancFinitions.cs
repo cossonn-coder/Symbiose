@@ -7,7 +7,8 @@
 //  • `finitions_curseur_emousse.png` : même chose, lame émoussée (état forcé CÔTÉ VUE) ;
 //  • `finitions_desarme.png` : clic droit sur le jardin → main gantée, sécateur resté en case ;
 //  • `finitions_ramassage.png` : sécateur posé à ~20 cm d'une plante, `tailler` armé, vrai
-//    clic gauche sur la plante → le geste part, l'outil RESTE au sol (journal : lieu).
+//    clic gauche sur la plante → le geste part, l'outil RESTE au sol (journal : lieu) ;
+//  • puis le banc des RELIQUATS (D172 ②, WorldView.BancReliquats.cs).
 //
 // 📖 Pédagogie Godot : `Input.ParseInputEvent` injecte un événement comme s'il venait de
 // l'OS — il suit le VRAI chemin (interface puis _UnhandledInput), pas un raccourci de banc.
@@ -41,6 +42,7 @@ namespace Symbiose
 			GD.Print($"[BancFinitions] clic droit → geste {_gesteIndex}, icône {_curseurIcone}, "
 				+ $"sécateur {_outils["secateur"].Lieu}");
 			await BancRamassage(tailler);
+			await BancReliquats();   // R1-R4 des reliquats d'inventaire (WorldView.BancReliquats.cs, D172 ②)
 		}
 
 		// D6 : un outil posé près d'une plante ne doit pas être ressaisi par le geste sur la plante.
