@@ -28,6 +28,7 @@ from .peripherie_route import route_peripherie, VERBES as PERIPHERIE_VERBES
 from .plante_route import route_plante, VERBES as PLANTE_VERBES
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .sol_canvas_pont import noter_trace_geste   # traces de gestes au sol (0.6.14)
+from .lames_pont import fiche_de_lame   # LAMES BORNÉES ② : maîtrise de la lame réelle
 from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
 from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots   # quantités dites en mots, pas en chiffres (0.6.14)
@@ -73,8 +74,10 @@ class ActionsMixin:
         if result.get("applied"):
             gs = self.engine.game_state
             player = gs["current_player"]
-            decouvrir_a_usage(gs, player, verb)
-            crediter_usage(gs, player, verb)
+            # LAMES BORNÉES ② : `couper` crédite la lame qui a VRAIMENT servi.
+            lame = fiche_de_lame(result.get("outil")) if verb == "couper" else None
+            decouvrir_a_usage(gs, player, verb, lame)
+            crediter_usage(gs, player, verb, lame)
             # La 1ʳᵉ découverte à l'usage crédite un petit gain de Vigueur (§4.3,
             # même robinet que le survol d'une espèce). Le `bilan` a figé la Vigueur
             # AVANT ce gain → on rafraîchit les champs Vigueur du result pour rester

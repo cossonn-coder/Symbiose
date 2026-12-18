@@ -1047,7 +1047,17 @@ from __future__ import annotations
 #       `panier_offert: bool` (réglage de TEST) → en monde à appentis (full/propre),
 #       `appentis.paniers ≥ 1` dès l'init → `player.capacite_outils` = 3. Absent ou
 #       faux → aucun effet. Golden neutre.
-ENGINE_VERSION = "0.6.38"
+# 0.6.39 (LAMES BORNÉES ②, D165) : `couper` = LE geste de lame du joueur. Accepte
+#       `target.segment` (entier, dans la structure, collet protégé ; absent → apex)
+#       et `params.garder_bois` ; borné/facturé/nommé par le moteur. Réponse : +
+#       `refus` (None | "borne" [0 Vigueur] | "vigueur"), `outil` (lame qui sert ou
+#       refuse), `nom` ("tailler" | "couper", ce qui a été fait), `segment` ; `cost`
+#       = coût réel (∝ diamètre). `player.gestes_outils` = {verbe: [outils…]} et
+#       `player.bornes_outils` = {outil: {diam_max_cm, [diam_ref_cm]}} (statiques) ;
+#       `gestes_outil` gardé (verbe → 1ᵉʳ outil). `tailler` retiré de
+#       `gestes_debloques`/`debloques_recents`/`gestes_pressentis`/`familles` (route
+#       gardée, interne). La maîtrise d'un `couper` crédite la lame réelle. Golden neutre.
+ENGINE_VERSION = "0.6.39"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

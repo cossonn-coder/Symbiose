@@ -34,6 +34,7 @@ from sim.actions import deblocage as D
 from sim.actions.couts import COUTS
 from sim.outils import OUTILS
 from tools.simserver.server import SimServer
+from tools.simserver.lames_pont import GESTES_INTERNES   # verbes non exposés (0.6.39)
 
 SEMAINES_MAX = 20           # plafond d'attente du courrier et du merle
 PLOT_CM = 50.0
@@ -220,12 +221,14 @@ def main():
     fermes = tous - p.ouverts()
     check(f"les {len(tous)} gestes du moteur sont ouverts", not fermes, sorted(fermes))
     joueur = p.srv.cmd_snapshot({"cmd": "snapshot"})["snapshot"]["player"]
-    check("le snapshot dit la même chose", set(joueur["gestes_debloques"]) == p.ouverts())
+    # LAMES BORNÉES ② (0.6.39) : les verbes INTERNES (`tailler`) ne sont plus exposés.
+    choix = p.ouverts() - GESTES_INTERNES
+    check("le snapshot dit la même chose", set(joueur["gestes_debloques"]) == choix)
     check("plus aucun geste pressenti", joueur["gestes_pressentis"] == [],
           joueur["gestes_pressentis"])
     rangés = {v for f in joueur["familles"]["ordre"] for v in joueur["familles"]["gestes"][f]}
-    check("tout geste ouvert a sa famille", p.ouverts() <= rangés,
-          sorted(p.ouverts() - rangés))
+    check("tout geste ouvert a sa famille", choix <= rangés,
+          sorted(choix - rangés))
 
     print("\n[H] les neuf gestes neufs de la vue, avec ses cibles")
     for verbe, rc in (("poser_treillis", (8, 1)), ("poser_pergola", (8, 2))):

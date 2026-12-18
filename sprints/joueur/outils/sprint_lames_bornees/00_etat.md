@@ -8,7 +8,11 @@
 - ① moteur FAIT (2026-12-18, non commité par le sous-agent) — golden `bce813af…` INTACT,
   `tests/test_lames_bornees.py` 26/26 ; suites adaptées : `test_deblocage`,
   `test_acquisition_outils`, `bancs/test_acces_gestes`.
-- ② pont, ③ vue : à faire.
+- ② pont FAIT (2026-12-18, non commité) — protocole **0.6.39**, golden `bce813af…` INTACT,
+  snapshot JSON comparé avant/après (full s42) : seuls diffs = `gestes_outils`, `bornes_outils`
+  ajoutés, `tailler` retiré des listes joueur. `test_sim_server` 396/396 (section 29
+  `tests/simserver/lames.py`, 16 checks), `bancs/test_acces_gestes` 65/65 (adapté).
+- ③ vue : à faire.
 - Échecs ANTÉRIEURS (rouges aussi sur HEAD `41f6b43d`, sans lien) : `bancs/test_bancs_grimpe`,
   `bancs/test_liane_relais`, `bancs/test_nucleation`, `bancs/test_verger_mur`, `test_infobulle_vivant`.
 
@@ -54,11 +58,33 @@
   « taille » est juste ; créditer la vraie lame = au ② si voulu.
 - Message de refus pont « pas l'outil sur toi (secateur) » nomme l'identifiant.
 
+## Protocole livré au ② (forme exacte pour ③)
+- `action couper {target: {tile, x_cm, y_cm, segment?}, params: {garder_bois?}}` → `result` =
+  `{applied, cost, gain, vigueur, vigueur_max, message, refus, outil, nom, segment}` :
+  `refus` ∈ {null, `"borne"` (0 Vigueur, cost 0), `"vigueur"`} ; `outil` = lame qui sert/refuse
+  (`secateur`|`coupe_branches`|`scie`, null hors outils incarnés) ; `nom` ∈ {`"tailler"`,`"couper"`,
+  null} ; `message` = nom dit par le moteur (« taillé au sécateur : Chêne », « coupé à la scie :
+  Chêne », « trop gros pour le sécateur »). Refus de DÉSIGNATION (collet, hors structure, non
+  entier) : `applied:false` SANS clé `refus`. Sans `segment` → apex (repli ①).
+  Refus amont inchangés : `refus:"outil_absent"`/`"outil_casse"` + `outil_requis`.
+- `player.gestes_outils` = {verbe: [outils…]} (ex. `couper: [secateur, coupe_branches, scie]`) ;
+  `player.bornes_outils` = {outil: {diam_max_cm (null = sans plafond), diam_ref_cm?}} — statiques.
+  `player.gestes_outil` GARDÉ (verbe → 1ᵉʳ outil, string) : la vue actuelle le lit ;
+  ③ peut basculer sur `gestes_outils`.
+- `tailler` absent de `gestes_debloques`/`debloques_recents`/`gestes_pressentis`/`familles`
+  (`tools/simserver/lames_pont.GESTES_INTERNES`, dérivé d'`ALIAS_GESTE`) ; route gardée.
+- Maîtrise : `couper` crédite la lame réelle (`fiche_de_lame` → « scie »/« coupe-branches »,
+  sinon « sécateur »), via `maitrise_pont._objets_du_geste(verb, lame)`.
+- **Pour ③** : la vue envoie AUJOURD'HUI `couper` sans segment (→ apex) et `tailler` au segment :
+  ③ doit envoyer `couper` + `target.segment` (clic souris) et clignoter sur `refus == "borne"`.
+- Reste ouvert (hors kickoff ②) : message amont « pas l'outil sur toi (secateur) » nomme encore
+  l'identifiant (`outils_pont.refus_sans_outil`).
+
 ## Tronçons
 - ① `01_moteur_lames.md` — registre, bornes, `couper` multi-lames, nommage, coût, déblocage, tests.
 - ② `02_pont_lames.md` — protocole : lames multiples, bornes, code de refus, version.
 - ③ `03_vue_lames.md` — splats scie/coupe-branches, palette, clignotement rouge, F5.
 
 ## §REPRISE
-① fait (à commiter par l'orchestrateur). Suite : `02_pont_lames.md`, en tenant compte
-de « Écarts / à faire au ② » ci-dessus.
+① commité (`fa50ef0c`), ② fait (à commiter par l'orchestrateur). Suite : `03_vue_lames.md`,
+en s'appuyant sur « Protocole livré au ② » ci-dessus.

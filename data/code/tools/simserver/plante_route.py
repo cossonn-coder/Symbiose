@@ -6,10 +6,12 @@ une responsabilité). Sept verbes, tous résolus sur la même plante-cible :
 
   - `manger` (organe/fruit ciblé, gain Vigueur ∝ maturité, D19),
   - `recolter` / `deraciner` (récolte, arrachage racinaire),
-  - `couper` (geste BRUT au sécateur, ancêtre de `tailler`, D12),
+  - `couper` (LE geste de lame : segment désigné, borné et nommé par le moteur,
+    LAMES BORNÉES ②, route dans `lames_pont`),
   - `pincer` / `arracher` (gestes MANUELS de BASE, acquisition des moyens d'agir ① :
     `pincer` DOUX auxine↓, `arracher` NET à la main + `erode()` vitalité),
-  - `tailler` (coupe nette au segment près, tranche 5).
+  - `tailler` (coupe nette au segment près, tranche 5) — depuis 0.6.39 façade
+    INTERNE (bancs, compat), retirée des choix joueur.
 
 Validation des désignations ICI (refus → ne coûte rien) ; les façades `sim/actions`
 font foi (validité, coût maîtrise × urgence, effet, plafonds). `plant_at` est le
@@ -22,6 +24,7 @@ from __future__ import annotations
 from sim import actions as A      # façades des 7 gestes sur plante (foi métier)
 from sim import quetes as Q       # hook de comptage des quêtes joueur (D79 ①)
 from .champignon_route import route_carpophore   # `manger` un carpophore (sol qui respire ⑥)
+from .lames_pont import route_couper   # `couper` borné et nommé (LAMES BORNÉES ②)
 from .mots import vigueur_en_mots   # gain dit en ressenti, pas en chiffre (0.6.14)
 
 VERBES = ("manger", "recolter", "deraciner", "tailler", "couper",
@@ -93,19 +96,11 @@ def route_plante(gs: dict, player: str, verb: str,
         return bilan(ok, cost, 0.0,
                      "déraciné : " + plant.name if ok
                      else "Vigueur insuffisante — rien déraciné")
-    # couper (geste BRUT, D12 — ancêtre de tailler) : coupe SANS choisir le
-    # segment (pas de `target.segment`). Réutilise le seam `tailler` avec la
-    # cible par défaut (apex) → façade fait foi (validité/coût/effet). Coût
-    # propre `couper` (= tailler). Marque l'action (ouvre `tailler` par la
-    # chaîne sécateur→couper→tailler) + réévalue les déblocages.
+    # couper (LAMES BORNÉES ②, 0.6.39) : LE geste de lame du joueur. Segment désigné
+    # à la souris (sinon apex) ; la façade ① borne, facture le travail et NOMME le
+    # résultat. Route + codes de refus dans `lames_pont` (garde ce routeur court).
     if verb == "couper":
-        cost = A.cout_action(gs, player, "couper",
-                             A._objets_action("couper", plant))
-        ok = A.tailler(gs, player, plant, eco, cible="apex", segment_id=None,
-                       garder_bois=bool(params.get("garder_bois", False)))
-        return bilan(ok, cost, 0.0,
-                     f"branche coupée : {plant.name}" if ok
-                     else "Vigueur insuffisante — rien coupé")
+        return route_couper(gs, player, plant, eco, target, params, bilan)
 
     # Gestes MANUELS de BASE (acquisition des moyens d'agir ①) : `pincer`
     # (DOUX — auxine ↓, aucun retrait, débourrement émergent) et `arracher`

@@ -115,32 +115,38 @@ def observer_apres_tick(game_state: dict, player: str, log: list[str]) -> None:
         game_state.setdefault("gestes_debloques_recents", {})[player] = nouveaux
 
 
-def _objets_du_geste(verb: str) -> list[str]:
+def _objets_du_geste(verb: str, lame: str | None = None) -> list[str]:
     """Les objets de maîtrise d'un geste (D60 ③) : le VERBE lui-même (le geste) ∪ ses
     TECHNIQUE/OUTILS statiques (`OBJETS_TOUCHES`, classés en onglets par `type_de` au
     ⑥). PAS la cible vivante — elle a sa propre voie via `detecter` (pas de double
-    comptage, kickoff §« Ce qu'il NE faut PAS faire »). Lecture pure d'une table."""
-    return [verb, *OBJETS_TOUCHES.get(verb, ())]
+    comptage, kickoff §« Ce qu'il NE faut PAS faire »). Lecture pure d'une table.
+    LAMES BORNÉES ② : `lame` = objet de maîtrise de la lame qui a VRAIMENT servi
+    (`coupe-branches`, `scie`) ; il remplace le « sécateur » statique de `couper`
+    (une coupe à la scie n'apprend rien du sécateur). None → table telle quelle."""
+    return [verb, *(lame if (lame and o == "sécateur") else o
+                    for o in OBJETS_TOUCHES.get(verb, ()))]
 
 
-def decouvrir_a_usage(game_state: dict, player: str, verb: str) -> None:
+def decouvrir_a_usage(game_state: dict, player: str, verb: str,
+                      lame: str | None = None) -> None:
     """Canal de découverte NEUF (Q3) : à la 1ʳᵉ utilisation RÉUSSIE d'un geste, DÉCOUVRE
     (palier 0→1) le geste + sa technique + ses outils. Un geste ne se survole pas — on
     l'apprend en l'employant. `observer` est idempotent (ré-usage ne re-découvre rien)
     ; il crédite au passage le petit gain de Vigueur de découverte (§4.3), comme le
     survol d'une espèce. Appelé par `cmd_action` quand `result.applied`."""
-    for objet in _objets_du_geste(verb):
+    for objet in _objets_du_geste(verb, lame):
         observer(game_state, player, objet)
 
 
-def crediter_usage(game_state: dict, player: str, verb: str) -> None:
+def crediter_usage(game_state: dict, player: str, verb: str,
+                   lame: str | None = None) -> None:
     """Volet 1 (§3.4) : chaque utilisation RÉUSSIE crédite une preuve LÉGÈRE sur le
     geste + ses outils + sa technique, MAIS seulement sur les objets DÉJÀ découverts
     (palier ≥ 1). Comme `decouvrir_a_usage` tourne juste avant dans `cmd_action`, ils
     le sont tous dès le 1ᵉ usage — le gate évite néanmoins de créditer un objet qu'on
     n'aurait pas encore observé (cohérence avec le gate d'observation de la détection).
     Ne crédite JAMAIS la cible vivante (double comptage). Poids `PREUVE_USAGE_LEGER`."""
-    for objet in _objets_du_geste(verb):
+    for objet in _objets_du_geste(verb, lame):
         if M.palier(game_state, player, objet) >= 1:
             M.enregistrer_preuve(game_state, player, objet, poids=PREUVE_USAGE_LEGER)
 

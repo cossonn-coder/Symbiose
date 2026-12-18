@@ -101,6 +101,7 @@ from tests.simserver.noms import test_noms_francais
 from tests.simserver.tiges import test_tiges_herbace
 from tests.simserver.emission import test_emission_pont
 from tests.simserver.panier import test_panier_offert
+from tests.simserver.lames import test_lames_pont
 
 
 def main() -> int:
@@ -130,6 +131,7 @@ def main() -> int:
     test_tiges_herbace()     # section 26 : tiges d'herbacée au sol + composter (0.6.23)
     test_emission_pont()     # section 27 : coût d'émission du step (gels ①, 0.6.34)
     test_panier_offert()     # section 28 : option d'init panier offert (finitions ①, 0.6.38)
+    test_lames_pont()        # section 29 : couper borné et nommé, lames au snapshot (0.6.39)
 
     # --- bilan ----------------------------------------------------------------
     n_fail = sum(1 for _, ok in harness._results if not ok)
