@@ -87,9 +87,14 @@ GESTES_OUVERTS_DEPART: frozenset[str] = GESTES_BASE | GESTES_SU_SANS_MAITRISE
 # sont posées ICI ; le geste lui-même arrive en ②/③ (dispatch tolérant tant que
 # le verbe n'existe pas).
 GESTE_UNLOCK: dict[str, list] = {
-    # taille — chaîne D12 : sécateur → couper → tailler → bouturer.
-    "couper":   [("action", "posseder_secateur")],
-    "tailler":  [("action", "couper")],
+    # taille — LAMES BORNÉES ① (D165) : « l'OUTIL fait le geste » — `couper` est su
+    # dès qu'UNE lame est possédée. `tailler` n'est plus un choix du joueur (c'est le
+    # NOM d'une coupe fine) ; son entrée suit la même porte pour que l'automate, qui
+    # lit `est_debloque("tailler")`, garde sa façade interne.
+    "couper":   [("action", "posseder_secateur"), ("action", "posseder_coupe_branches"),
+                 ("action", "posseder_scie")],
+    "tailler":  [("action", "posseder_secateur"), ("action", "posseder_coupe_branches"),
+                 ("action", "posseder_scie")],
     "bouturer": [("et", [("maitrise", "taille", 2), ("maitrise", "semis", 2)]),
                  ("evenement", "bouture_spontanee")],
     "greffer":  [("maitrise", "greffe", 1)],   # câblé en ③, clé posée ici
@@ -262,8 +267,9 @@ def est_debloque(game_state: dict, player: str, verbe: str) -> bool:
 def marquer_action(game_state: dict, player: str, verbe: str) -> None:
     """Consigne qu'un VERBE-déclencheur a été réalisé (voie action §3.2·b). Idempotent
     (un set). À appeler UNIQUEMENT sur les déclencheurs de la chaîne (`poser_bac`,
-    `poser_pile`, `poser_pot`, `poser_tuteur`, `poser_ruche`, `couper`,
-    `posseder_secateur`) — couplage MINIMAL : n'importe quel autre geste n'a pas
+    `poser_pile`, `poser_pot`, `poser_tuteur`, `poser_ruche`, les marqueurs
+    `posseder_*`). LAMES BORNÉES ① : la coupe y consigne aussi son NOM
+    (`tailler`/`couper`, `sim/actions/coupe.py`) — lisible au carnet, sans effet de porte) — couplage MINIMAL : n'importe quel autre geste n'a pas
     besoin d'être marqué (il ne déclenche aucun déblocage)."""
     _actions_faites(game_state, player).add(verbe)
 

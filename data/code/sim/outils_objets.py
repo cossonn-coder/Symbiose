@@ -23,7 +23,7 @@ repose (`jardin` au point du dernier clic, ou `appentis` s'il n'a jamais servi
 dehors). `pieces` = {lame|manche|metal: [0, 1]}, usées par `sim/outils_usure.py` (②).
 
 LA RÈGLE (gate « en main », §2.1) : un geste qui demande un outil TENU
-(`OUTIL_DU_GESTE`, dérivé du registre `sim/outils.py`) est REFUSÉ sans dépense de
+(`OUTILS_DU_GESTE`, dérivé du registre `sim/outils.py`) est REFUSÉ sans dépense de
 Vigueur si l'outil n'est pas en main. Le savoir (palette, `deblocage`) reste une
 question DISTINCTE : un geste peut être su et pourtant impossible faute d'outil.
 
@@ -43,7 +43,7 @@ from fields.noise import _hash_noise
 from sim import vigueur
 from sim.appentis import lire as lire_appentis   # compteur de paniers (capacité)
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
-from sim.outils import OUTILS, OUTIL_DU_GESTE
+from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
 from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
 from sim.outils_usure import APPENTIS, migrer_lieux   # lieu rangé (APPENTIS VISIBLE ①)
 
@@ -126,27 +126,29 @@ def dispenser(game_state: dict, player: str) -> None:
 
 def refus_outil(game_state: dict, player: str, verbe: str) -> str | None:
     """L'outil qui MANQUE sur soi pour faire `verbe`, ou None si rien ne manque
-    (en main OU porté : `armer` le passera actif).
+    (UN des outils du verbe en main OU porté : `armer` le passera actif).
     None aussi pour un geste à mains nues, dans un monde sans outils incarnés, ou
-    sous dispense. Lecture pure — à appeler AVANT toute dépense de Vigueur."""
-    outil = OUTIL_DU_GESTE.get(verbe)
-    if outil is None:
+    sous dispense. LAMES BORNÉES ① : un verbe peut avoir plusieurs outils (`couper`,
+    les trois lames) ; l'outil nommé est le premier possédé (à aller chercher), sinon
+    le premier du registre. Lecture pure — à appeler AVANT toute dépense de Vigueur."""
+    outils = OUTILS_DU_GESTE.get(verbe, ())
+    if not outils:
         return None
     objs = objets(game_state, player)
     if objs is None or _dispense(game_state, player):
         return None
-    obj = objs.get(outil)
-    if obj is not None and obj["lieu"] in SUR_SOI:
+    if any(o in objs and objs[o]["lieu"] in SUR_SOI for o in outils):
         return None
-    return outil
+    return next((o for o in outils if o in objs), outils[0])
 
 
 def armer(game_state: dict, player: str, verbe: str) -> None:
     """Le geste `verbe` ARME son outil s'il est porté : il passe actif (0 Vigueur).
     No-op si l'outil est déjà actif, absent ou hors de soi. À appeler après un
-    `refus_outil` sans refus (l'usure et `noter_usage` lisent l'actif)."""
-    outil = OUTIL_DU_GESTE.get(verbe)
+    `refus_outil` sans refus (l'usure et `noter_usage` lisent l'actif). Plusieurs
+    outils pour le verbe : celui déjà en main garde la main (`outil_servant`)."""
     objs = objets(game_state, player)
+    outil = outil_servant(objs, verbe)
     if outil is not None and objs is not None and outil in objs \
             and objs[outil]["lieu"] == "porte":
         _activer(objs, outil)
@@ -293,7 +295,7 @@ def noter_usage(game_state: dict, player: str, verbe: str, x_cm, y_cm) -> None:
     """Après un geste RÉUSSI : l'outil tenu qui l'a servi retiendra ce point (MONDE)
     comme lieu où le reposer. Point absent (geste sur un secteur de lisière) →
     l'ancien point est gardé."""
-    outil = OUTIL_DU_GESTE.get(verbe)
+    outil = outil_servant(objets(game_state, player), verbe)
     if outil is None or x_cm is None or en_main(game_state, player) != outil:
         return
     obj = objets(game_state, player)[outil]
@@ -305,8 +307,8 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     chercher (où qu'il soit, hors colis). Il ne reçoit rien qu'il ne possède pas.
     Inventaire plein → il range d'abord à l'abri (sans Vigueur) le porté activé le
     moins récemment : l'automate ne se bloque jamais."""
-    outil = OUTIL_DU_GESTE.get(verbe)
     objs = objets(game_state, player)
+    outil = outil_servant(objs, verbe)
     if outil is None or objs is None or outil not in objs:
         return
     lieu = objs[outil]["lieu"]

@@ -134,6 +134,7 @@ def main():
     print("\n[C] porte « catalogue » (commande, colis la semaine suivante)")
     attendu = {
         "secateur": ("couper",), "broyeur": ("broyer",),
+        "coupe_branches": ("couper",), "scie": ("couper",),   # lames bornées ① (D165)
         "pots": ("poser_pot", "poser_bac_culture"),
         "tuteurs": ("poser_tuteur", "poser_treillis", "poser_pergola"),
         "voile": ("poser_voile", "poser_cloche", "poser_ombriere"),
@@ -166,9 +167,9 @@ def main():
     check("poser_pile", p.plot("poser_pile", (10, 0))["applied"])
     _ouvre(p, "bac et pile → composter, retourner, epandre, empiler_bois", avant,
            ("composter", "retourner", "epandre", "empiler_bois"))
-    avant = p.ouverts()
     check("couper une lavande", p.point("couper", B.LAVANDES[0])["applied"])
-    _ouvre(p, "couper → tailler", avant, ("tailler",))
+    # LAMES BORNÉES ① (D165) : `tailler` s'ouvre avec la lame, pas en coupant.
+    check("tailler déjà ouvert par la lame", "tailler" in p.ouverts())
     avant = p.ouverts()
     r = p._geste("poser_pot", {"x_cm": B.ORIGINE_CM + 475.0, "y_cm": B.ORIGINE_CM + 575.0},
                  substrat="terreau", volume=75.0)

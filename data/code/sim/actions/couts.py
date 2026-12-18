@@ -55,8 +55,8 @@ COUTS = {
     "glaner":               FAIBLE,            # ramasse la litière tendre → stock feuilles (moyens d'agir ③, canal 1) — geste rustique bon marché
     "pincer":               FAIBLE,            # geste manuel DOUX de BASE (gradient §A) — léger, non perturbateur
     "arracher":             ELEVE,             # geste manuel NET de BASE (gradient §A) — action directe perturbatrice (philo #1)
-    "tailler":              MODERE,            # geste direct sur le vivant (philo #1) — coût modéré
-    "couper":               MODERE,            # geste BRUT ancêtre de tailler (palette D12) — même coût, sans choix de segment
+    "tailler":              MODERE,            # façade INTERNE (automate, bancs) — coût modéré, sans borne
+    "couper":               MODERE,            # coupe à la lame (D165) : BASE, × facteur de travail diam/capacité (sim/actions/coupe.py)
     "bouturer":             MODERE,            # prélève un greffon clone sur une mère (palette ②) — geste direct sur le vivant (philo #1)
     "greffer":              ELEVE,             # soude l'aérien d'un greffon sur un porte-greffe (palette ③) — geste SAVANT, coûteux (philo #1)
     "manger":               NUL,               # coût NUL → cout_action renvoie 0 sans rien lire (§10.5)
@@ -121,7 +121,7 @@ OBJETS_TOUCHES = {
     "pincer":               ("taille",),   # famille taille, SANS outil (§A) — la maîtrise taille atténue, aucun outil requis
     "arracher":             ("taille",),   # famille taille, SANS outil (§A) — le différenciateur main/outil est le seul appel `erode`
     "tailler":              ("taille", "sécateur"),
-    "couper":               ("taille", "sécateur"),   # geste brut D12 : même technique/outil que tailler
+    "couper":               ("taille", "sécateur"),   # coupe à la lame (D165) : technique taille ; outil statique = sécateur (la lame réelle : ② pont)
     "bouturer":             ("bouture", "sécateur"),  # technique BOUTURE + outil (on prélève le greffon au sécateur) ; la mère cliquée s'ajoute via _objets_action
     "greffer":              ("greffe", "greffoir"),   # technique GREFFE + outil (couteau à greffer) ; le porte-greffe cliqué s'ajoute via _objets_action
     "manger":               (),                          # coût NUL → terme 2 vide (§10.5)

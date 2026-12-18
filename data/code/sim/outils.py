@@ -47,8 +47,36 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_secateur",
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
         "offre": False,         # ④ : trouvé au jardin, plus vendu
-        "gestes": ("couper", "tailler", "bouturer"), "en_main": True,
+        "gestes": ("couper", "bouturer"), "en_main": True,
         "pieces": ("lame", "metal"), "provenance": "jardin",
+        "bornes": {"diam_max_cm": 2.0},   # placeholder F5 (D165 §2)
+    },
+    # --- LAMES de coupe (sprint LAMES BORNÉES ①, D165, conception
+    # `docs/joueur/outils/conception_bornes_outils.md` §2) ------------------------
+    # Un seul geste de lame, `couper`, servi par la lame TENUE ; chaque lame a sa
+    # BORNE physique (diamètre du segment, `segment.thickness_cm`). Clé GÉNÉRIQUE
+    # `bornes` (les autres outils l'adopteront plus tard — non remplie ici) :
+    #   - `diam_max_cm` : plus gros segment que l'outil tranche ; None = sans plafond ;
+    #   - `diam_ref_cm` : (outil sans plafond) diamètre de référence d'effort, qui
+    #                     tient lieu de capacité dans le facteur de travail.
+    # Valeurs = PLACEHOLDERS de calibrage F5. Le tronc ENTIER reste `abattre` (hache).
+    "coupe_branches": {
+        "marqueur": "posseder_coupe_branches",
+        "cout_vigueur": 40.0,   # placeholder, calibrage F5
+        "offre": True,
+        "fiche": "coupe-branches",
+        "gestes": ("couper",), "en_main": True,
+        "pieces": ("lame", "manche", "metal"), "provenance": "catalogue",
+        "bornes": {"diam_max_cm": 4.5},
+    },
+    "scie": {
+        "marqueur": "posseder_scie",
+        "cout_vigueur": 45.0,   # placeholder, calibrage F5
+        "offre": True,
+        "fiche": "scie",
+        "gestes": ("couper",), "en_main": True,
+        "pieces": ("lame", "manche", "metal"), "provenance": "catalogue",
+        "bornes": {"diam_max_cm": None, "diam_ref_cm": 15.0},
     },
     # --- Outils de PAYSAGE (sprint PÉRIPHÉRIE ④, conception §4.3) --------------
     # Trois entrées, zéro logique : `GESTE_UNLOCK` lit les marqueurs, la porte reste
@@ -197,11 +225,48 @@ OUTILS: dict[str, dict] = {
 # manger, ecraser, deraciner, pincer, arracher, glaner, favoriser_auxiliaire, et les
 # gestes de pose/compost/ruche/paillage dont l'outil n'est pas modélisé ici.
 
-# Index inverse verbe → outil TENU qu'il exige (dérivé, jamais saisi à la main).
-OUTIL_DU_GESTE: dict[str, str] = {
-    geste: outil for outil, spec in OUTILS.items() if spec["en_main"]
-    for geste in spec["gestes"]
-}
+# LAMES BORNÉES ① : `tailler` n'est plus un choix du joueur mais le NOM d'une coupe
+# fine. La façade interne `tailler` (automate, bancs, pont d'avant ②) reste servie
+# par les mêmes lames que `couper` : l'alias le dit une fois, sans dupliquer le registre.
+ALIAS_GESTE: dict[str, str] = {"tailler": "couper"}
+
+# Index inverse verbe → outils TENUS qui le servent, dans l'ordre du registre (dérivé,
+# jamais saisi à la main). Un verbe peut avoir PLUSIEURS outils (`couper` : les trois
+# lames) ; c'est `outil_servant` qui choisit celui qui sert.
+OUTILS_DU_GESTE: dict[str, tuple[str, ...]] = {}
+for _outil, _spec in OUTILS.items():
+    if _spec["en_main"]:
+        for _geste in _spec["gestes"]:
+            OUTILS_DU_GESTE[_geste] = OUTILS_DU_GESTE.get(_geste, ()) + (_outil,)
+for _alias, _verbe in ALIAS_GESTE.items():
+    OUTILS_DU_GESTE[_alias] = OUTILS_DU_GESTE[_verbe]
+
+# Verbe → PREMIER outil (ordre du registre). Gardé pour le pont (`player.gestes_outil`,
+# un seul outil par verbe côté vue jusqu'au tronçon ②) ; la logique lit `OUTILS_DU_GESTE`.
+OUTIL_DU_GESTE: dict[str, str] = {g: o[0] for g, o in OUTILS_DU_GESTE.items()}
+
+
+def outil_servant(objs: dict | None, verbe: str) -> str | None:
+    """L'outil qui SERT `verbe` parmi les objets de l'avatar : celui EN MAIN s'il le
+    sert ; à défaut le premier PORTÉ (ordre du registre) ; à défaut le premier
+    possédé hors colis. None si aucun (geste à mains nues, monde sans outils incarnés,
+    outil non possédé). Lecture pure, déterministe (ordre du registre, aucun RNG)."""
+    outils = OUTILS_DU_GESTE.get(verbe, ())
+    if not outils or objs is None:
+        return None
+    for lieux in (("main",), ("porte",)):
+        for o in outils:
+            if o in objs and objs[o]["lieu"] in lieux:
+                return o
+    return next((o for o in outils if o in objs and objs[o]["lieu"] != "boite"), None)
+
+
+def capacite_coupe(outil: str) -> tuple[float | None, float]:
+    """(borne, capacité) de coupe d'une lame, en cm de diamètre : la borne (None =
+    sans plafond) et la capacité qui normalise le travail (la borne, ou le diamètre
+    de référence d'effort pour un outil sans plafond)."""
+    b = OUTILS[outil]["bornes"]
+    return b["diam_max_cm"], b["diam_max_cm"] or b["diam_ref_cm"]
 
 
 def _possede(game_state: dict, player: str, marqueur: str) -> bool:

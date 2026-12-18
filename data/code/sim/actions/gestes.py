@@ -374,20 +374,38 @@ def tailler(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
     OUTILS INCARNÉS ③ : `garder_bois` (défaut False = comportement d'avant) range
     le bois d'un LIGNEUX en fagot à l'appentis au lieu de la litière — même masse,
     qui n'est alors PAS déposée (`sim/appentis.py`). Herbacée : réglage sans effet.
-    Renvoie True si le geste a été pleinement payé (et donc appliqué)."""
+    Renvoie True si le geste a été pleinement payé (et donc appliqué).
+
+    LAMES BORNÉES ① (D165) : le JOUEUR passe désormais par `sim/actions/coupe.couper`
+    (lame tenue, borne, coût ∝ travail, nom taillé/coupé). `tailler` reste la façade
+    INTERNE d'avant (automate, bancs), sans borne ; les deux partagent l'effet
+    (`appliquer_coupe`) — aucune duplication."""
     cost = cout_action(game_state, player, "tailler", _objets_action("tailler", plant))
+    seg_id = segment_vise(plant, cible, segment_id)   # lecture pure : avant ou après la dépense, même cible
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → rien n'est écrit (structure intacte)
-    if plant.plant_class.sans_squelette():    # rien à retirer : la masse vient de la hauteur rabattue
-        deposer_rabattu(game_state, plant, eco)
-    _noter_geste_vu(game_state, plant, "semaine_coupe")
-    seg_id = None
+    appliquer_coupe(game_state, player, plant, eco, seg_id, garder_bois)
+    return True
+
+
+def segment_vise(plant, cible: str = "apex", segment_id: int | None = None) -> int | None:
+    """Le segment visé par une coupe : `segment_id` du clic s'il est valide (existe,
+    pas le collet), sinon le sélecteur déterministe `_segment_cible`. Lecture pure."""
     if segment_id is not None:
         segs = plant.segments
         if 0 <= segment_id < len(segs) and segs[segment_id].parent is not None:
-            seg_id = segment_id               # choix explicite du joueur (clic)
-    if seg_id is None:
-        seg_id = _segment_cible(plant, cible)
+            return segment_id                 # choix explicite du joueur (clic)
+    return _segment_cible(plant, cible)
+
+
+def appliquer_coupe(game_state: dict, player: str, plant, eco, seg_id: int | None,
+                    garder_bois: bool) -> None:
+    """L'EFFET d'une coupe payée (partagé par `tailler` et `coupe.couper`) : seam
+    structurel NET, souche notée, bois en litière ou en fagot, petit gain de Vigueur.
+    Espèce sans squelette : la hauteur rabattue retombe au sol."""
+    if plant.plant_class.sans_squelette():    # rien à retirer : la masse vient de la hauteur rabattue
+        deposer_rabattu(game_state, plant, eco)
+    _noter_geste_vu(game_state, plant, "semaine_coupe")
     if seg_id is not None:
         removed = atteindre_segment(plant, seg_id, intensite=1.0)   # ≥ COUPE_NETTE → écimage du sous-arbre ciblé
         noter_perte_couronne(plant, removed)   # grosse taille → la souche rejettera (③, `sim.souche`)
@@ -400,7 +418,6 @@ def tailler(game_state: dict, player: str, plant, eco, *, cible: str = "apex",
             eco.deposer_litiere(*plant.position, "bois", masse_bois,    # no-op si masse_bois ≤ 0
                                 diam_pondere(removed))                   # grosseur ⑦bis
     gain(game_state, player, HARVEST_GAIN_FULL * maturite(plant) * GAIN_TAILLE_RATIO)
-    return True
 
 
 # Intensité de `pincer` — régime DOUX du seam (strictement < COUPE_NETTE=0.8, spec

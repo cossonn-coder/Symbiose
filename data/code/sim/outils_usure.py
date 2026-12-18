@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from sim import vigueur
-from sim.outils import OUTILS, OUTIL_DU_GESTE
+from sim.outils import OUTILS, outil_servant
 
 CLE = "outils_objets"   # même clé que `sim.outils_objets.CLE`
 
@@ -109,10 +109,11 @@ def _dispense(game_state: dict, player: str) -> bool:
 
 def _objet_du_geste(game_state: dict, player: str, verbe: str):
     """(outil, objet) qui sert `verbe`, ou (None, None) (geste à mains nues, monde
-    sans outils incarnés, outil non possédé)."""
-    outil = OUTIL_DU_GESTE.get(verbe)
+    sans outils incarnés, outil non possédé). Plusieurs outils pour le verbe (LAMES
+    BORNÉES ①, `couper`) : c'est la lame qui SERT (en main d'abord) qui s'use."""
     objs = _objets(game_state, player)
-    if outil is None or objs is None or outil not in objs:
+    outil = outil_servant(objs, verbe)
+    if outil is None:
         return None, None
     return outil, objs[outil]
 

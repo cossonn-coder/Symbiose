@@ -11,9 +11,8 @@ Propriétés exigées (« Tests ciblés » du kickoff) :
   A. ÉTAT INITIAL — `couper`/`tailler` VERROUILLÉS (chaîne morte, D82).
   B. OFFRE — l'Atelier présente `["secateur"]` (Vigueur seule, aucune maîtrise).
   C. ACQUISITION VALIDE — marqueur posé, `couper` ouvert, Vigueur débitée du
-     `cout_vigueur` ; puis, une fois `couper` RÉALISÉ (voie action de la chaîne),
-     `tailler` s'ouvre à son tour (`tailler` gate `("action", "couper")`, pas la
-     seule ouverture — la coupe doit être PRATIQUÉE, `GESTE_UNLOCK`).
+     `cout_vigueur` ; `tailler` s'ouvre avec la même lame (LAMES BORNÉES ①, D165 :
+     ce n'est plus qu'un NOM de coupe fine, plus une étape de la chaîne).
   D. FONDS INSUFFISANTS — refus, marqueur NON posé, chaîne toujours morte.
   E. IDEMPOTENCE — ré-acquérir un outil possédé ne re-débite pas.
   F. HORS OFFRE — outil inconnu → refus sans effet.
@@ -107,14 +106,9 @@ def test_acquisition_valide():
     deblocage.marquer_action(gs, P, "posseder_secateur")
     deblocage.evaluer_deblocages(gs, P)
     check("couper DÉVERROUILLÉ par le sécateur ramassé", deblocage.est_debloque(gs, P, "couper"))
-    check("tailler ENCORE fermé (attend une coupe PRATIQUÉE)",
-          not deblocage.est_debloque(gs, P, "tailler"))
-    # Voie action de la chaîne : PRATIQUER `couper` ouvre `tailler`
-    # (`GESTE_UNLOCK["tailler"] = [("action", "couper")]`). C'est le pont qui
-    # marque l'action après un `couper` réussi ; on le simule ici.
-    deblocage.marquer_action(gs, P, "couper")
-    deblocage.evaluer_deblocages(gs, P)
-    check("tailler DÉVERROUILLÉ après une coupe pratiquée",
+    # LAMES BORNÉES ① (D165) : `tailler` n'attend plus une coupe pratiquée — c'est
+    # le NOM d'une coupe fine ; sa clé suit la porte de `couper` (la lame possédée).
+    check("tailler DÉVERROUILLÉ avec couper (même lame)",
           deblocage.est_debloque(gs, P, "tailler"))
 
 

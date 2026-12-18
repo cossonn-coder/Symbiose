@@ -80,16 +80,16 @@ def test_voie_action():
 
 
 def test_chaine_secateur():
-    print("\n[4] chaîne D12 : sécateur → couper → tailler")
+    print("\n[4] chaîne D12 (LAMES BORNÉES ① : la lame ouvre couper ET tailler)")
     gs = {}
     D.init_gestes_debloques(gs, "j1")
     check("tailler PAS dans BASE (D12)", not D.est_debloque(gs, "j1", "tailler"))
     D.marquer_action(gs, "j1", "posseder_secateur")
     n1 = D.evaluer_deblocages(gs, "j1")
     check("couper ouvert par le sécateur", "couper" in n1)
-    D.marquer_action(gs, "j1", "couper")
-    n2 = D.evaluer_deblocages(gs, "j1")
-    check("tailler ouvert en coupant", "tailler" in n2)
+    # D165 : `tailler` n'est plus gagné en coupant — c'est le NOM d'une coupe fine ;
+    # sa clé suit la porte de `couper` (façade interne de l'automate).
+    check("tailler ouvert par la même lame", "tailler" in n1)
 
 
 def test_condition_composee():

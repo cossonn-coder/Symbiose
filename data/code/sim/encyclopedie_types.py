@@ -100,7 +100,11 @@ _MEMBRES_OBJETS: frozenset[str] = frozenset(
 # touche (absents d'`OBJETS_TOUCHES`), mais qui ont leur fiche à l'onglet outil. La
 # girouette se découvre à l'achat, l'anémomètre en le dressant.
 INSTRUMENTS: frozenset[str] = frozenset({"girouette", "anémomètre"})
-OUTILS: frozenset[str] = (_MEMBRES_OBJETS - TECHNIQUES) | INSTRUMENTS
+# LAMES de coupe commandées au catalogue (LAMES BORNÉES ①, D165) : elles servent
+# `couper`, dont le tuple statique ne nomme que le sécateur ; découvertes à la
+# réception du colis (clé `fiche` du registre `sim/outils.py`).
+LAMES: frozenset[str] = frozenset({"coupe-branches", "scie"})
+OUTILS: frozenset[str] = (_MEMBRES_OBJETS - TECHNIQUES) | INSTRUMENTS | LAMES
 
 # --- geste : les verbes d'action (clés de COUTS) -----------------------------
 GESTES: frozenset[str] = frozenset(COUTS)

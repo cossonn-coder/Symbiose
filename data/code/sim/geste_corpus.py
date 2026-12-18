@@ -177,17 +177,18 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
     },
 
     "couper": {
-        1: "Sectionner d'un coup un rameau ou une tige avec un sécateur. La branche "
-           "tombe, la plaie reste nette là où la lame a passé.",
-        2: "Couper est le geste BRUT de la coupe : on retranche une branche sans "
-           "viser un point précis. C'est le premier pas — savoir manier l'outil, "
-           "ouvrir une plaie franche — avant d'apprendre OÙ couper. La plante répond "
-           "en reportant sa poussée sur les rameaux qui restent.",
-        3: "Couper est l'apprentissage rudimentaire d'où naîtra la TAILLE, geste plus "
-           "fin et ciblé. Manier la lame apprend le respect de la plaie : une coupe "
-           "franche cicatrise mieux qu'un arrachage. Mais couper sans discernement "
-           "épuise ou déséquilibre la plante — c'est en observant sa réponse qu'on "
-           "passe du geste brut au geste juste.",
+        1: "Trancher un rameau, une branche ou une tige avec une lame. La partie "
+           "coupée tombe, la plaie reste nette là où la lame a passé.",
+        2: "Chaque lame a sa mesure : le sécateur tranche les rameaux fins, le "
+           "coupe-branches les branches d'un pouce et plus, la scie le gros bois. Une "
+           "lame menée au-delà de sa mesure n'entre pas ; menée à sa limite, elle "
+           "demande un effort que la bonne lame épargne. Une coupe fine est une "
+           "TAILLE ; une coupe dans le bois fort retranche une charpente.",
+        3: "Couper gros, c'est retirer à la plante ce qu'elle a mis des années à "
+           "bâtir : la souche répond en rejetant, le bois tombé nourrit le sol. Une "
+           "coupe franche, avec la lame qui convient, cicatrise mieux qu'une plaie "
+           "forcée ou déchirée. On choisit la lame d'après la branche, et la branche "
+           "d'après ce que la plante en fera.",
     },
 
     "bouturer": {

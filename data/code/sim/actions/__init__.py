@@ -36,6 +36,9 @@ from .gestes import (
     ecraser, ecraser_plante, favoriser_auxiliaire, becher, grelinette, pailler,
     creuser, drainer,
 )
+# Coupe à la LAME (lames bornées ①, D165) : borne de l'outil, coût ∝ travail, nom
+# taillé/coupé. Façade joueur de `couper` ; `tailler` reste la façade interne.
+from .coupe import DIAM_TAILLE_CM, couper, lame_qui_sert, facteur_travail, nom_coupe
 from .compost import (
     EPANDRE_W, structure_de_tuile, poser_bac, poser_pile,
     composter, empiler_bois, retourner, epandre,
@@ -116,6 +119,7 @@ __all__ = [
     "manger", "planter", "arroser", "recolter", "deraciner", "tailler", "pincer", "arracher",
     "ecraser", "ecraser_plante", "favoriser_auxiliaire", "becher", "grelinette", "pailler",
     "creuser", "drainer",
+    "DIAM_TAILLE_CM", "couper", "lame_qui_sert", "facteur_travail", "nom_coupe",
     "EPANDRE_W", "structure_de_tuile", "poser_bac", "poser_pile",
     "composter", "empiler_bois", "retourner", "epandre",
     "mulch_stock", "stock_disponible", "prelever_stock", "broyer", "recolter_paille",

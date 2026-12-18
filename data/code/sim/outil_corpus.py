@@ -58,6 +58,35 @@ FICHES_OUTIL: dict[str, dict[int, str]] = {
            "repose.",
     },
 
+    # --- Les LAMES neuves (sprint LAMES BORNÉES ①, D165) --------------------------
+    # Commandées au catalogue (`sim/outils.py`, clé `fiche`) : découvertes à la
+    # réception du colis. Elles servent `couper`, chacune dans sa mesure.
+    "coupe-branches": {
+        1: "Une cisaille à deux longs manches, dont les lames courtes et fortes "
+           "tranchent les branches trop grosses pour le sécateur.",
+        2: "Le coupe-branches sert la TAILLE du bois plus fort : ses longs bras "
+           "démultiplient l'effort et la coupe reste nette là où le sécateur "
+           "s'arrête. Il atteint aussi les branches à hauteur d'épaule. Au-delà de "
+           "la grosseur d'un manche d'outil, ses lames n'entrent plus.",
+        3: "Le coupe-branches tente de rattraper ce qu'on a laissé grossir : une "
+           "branche mal placée retirée jeune au sécateur n'aurait jamais demandé ses "
+           "longs bras. Le jardinier qui suit ses arbres chaque année s'en sert peu ; "
+           "il reste l'outil des reprises en main.",
+    },
+    "scie": {
+        1: "Une lame dentée, droite ou courbe, montée sur une poignée, pour trancher "
+           "le gros bois par va-et-vient.",
+        2: "La scie sert la coupe du bois FORT : charpentières, grosses branches, "
+           "tronc d'un arbuste. Elle n'a pas de limite de grosseur, mais le travail "
+           "croît avec le diamètre. Une coupe propre, au ras du bourrelet, laisse la "
+           "plaie se refermer.",
+        3: "La scie retire en quelques minutes ce que l'arbre a mis des années à "
+           "bâtir ; la souche répond en rejetant, le bois tombé nourrit le sol pour "
+           "longtemps. Couper gros est parfois juste : ouvrir la lumière, reformer une "
+           "trogne. Mais un arbre conduit selon son port n'appelle presque jamais la "
+           "scie.",
+    },
+
     "greffoir": {
         1: "Un couteau fin à lame très affûtée, parfois pourvu d'une spatule, pour "
            "tailler net greffon et porte-greffe et les assembler.",
