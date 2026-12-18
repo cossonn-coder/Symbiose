@@ -8,6 +8,9 @@
 //     PRENDRE (FINITIONS INVENTAIRE ① D5) — il arrive en main et son geste principal s'arme.
 //   • Construire : un panier d'osier (savoir de vannerie, appris par lettre), des tuteurs
 //     (un bouton par fagot qui convient).
+//   • Le bâtiment (ATELIER BÂTI ③) : tant que Gaston n'est pas venu, une phrase ; ensuite
+//     « Bâtir l'atelier au jardin… » ARME la pose fantôme (WorldView.PoseAtelier.cs, le panneau
+//     se ferme) ; posé, son état en mots et « Démonter » (le moteur rend la moitié du bois).
 // Les fagots qui conviennent à une recette sont DITS par le pont (`appentis.fagots[*].recettes`) :
 // la vue ne connaît aucune règle. Le moteur juge tout (savoir, matière, Vigueur) et répond par
 // un message affiché en tête.
@@ -34,6 +37,8 @@ namespace Symbiose
 		public System.Action<GDict> SurReponse;
 		/// <summary>« Prendre » accepté (D5) : WorldView arme le geste principal de l'outil.</summary>
 		public System.Action<string> SurPris;
+		/// <summary>ATELIER BÂTI ③ : WorldView arme la pose fantôme de l'Atelier.</summary>
+		public System.Action SurPoserAtelier;
 
 		private string _message;
 
@@ -56,6 +61,7 @@ namespace Symbiose
 			Titre("Outils");
 			if (outils.Count == 0) Ligne("aucun outil à toi pour l'instant");
 			foreach (var ov in outils) AfficherOutil(ov.AsGodotDictionary(), ap);
+			AfficherBatiment(pl);
 			Titre("Construire");
 			if (ap == null) { Ligne("(pas d'appentis dans ce jardin)"); return; }
 			Bouton("Tresser un panier d'osier", () => Bridge.Construire("panier"));
@@ -84,6 +90,28 @@ namespace Symbiose
 				Bouton($"   Emmancher avec : {texte}", () => Bridge.Construire("manche", lot, id));
 		}
 
+		// ATELIER BÂTI ③ : le bâtiment lui-même — l'armer, le dire, le démonter. Rien sans `player.atelier`.
+		private void AfficherBatiment(GDict pl)
+		{
+			if (pl == null || !pl.ContainsKey("atelier") || pl["atelier"].VariantType != Variant.Type.Dictionary) return;
+			var at = pl["atelier"].AsGodotDictionary();
+			Titre("Le bâtiment");
+			if (at.ContainsKey("rect"))
+			{
+				string face = at["face"].AsString();
+				Ligne(at["etat"].AsString() == "bati" ? $"l'atelier est bâti, sa porte regarde le {face}"
+					: $"le chantier avance, la porte regardera le {face}");
+				Bouton("Démonter l'atelier (la moitié du bois revient à l'appentis)", () => Bridge.DemonterAtelier());
+				return;
+			}
+			if (!at["permis"].AsBool()) { Ligne("personne n'est encore venu t'aider à bâtir"); return; }
+			Ligne(at["perches"].AsBool() ? "les perches sont prêtes à l'appentis"
+				: "il manque encore des perches sèches à l'appentis");
+			var b = new Button { Text = "Bâtir l'atelier au jardin…", Alignment = HorizontalAlignment.Left };
+			b.Pressed += () => SurPoserAtelier?.Invoke();
+			Contenu.AddChild(b);
+		}
+
 		// Fagots de l'appentis qui conviennent à `recette` (dit par le pont).
 		private static System.Collections.Generic.List<(int, string)> Fagots(GDict ap, string recette)
 		{
@@ -105,6 +133,7 @@ namespace Symbiose
 		private static string Lieu(string lieu) => lieu switch
 		{
 			"main" => "en main", "porte" => "sur toi", "appentis" => "rangé à l'appentis", "jardin" => "laissé au jardin",
+			"atelier" => "rangé à l'atelier",
 			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
 		};
 

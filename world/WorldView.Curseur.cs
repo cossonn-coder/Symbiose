@@ -200,6 +200,7 @@ namespace Symbiose
 			SuivreTemoinCurseur();   // capture VM seulement (WorldView.CurseurTemoin.cs)
 			SuivreObjetEnMain();     // ce qu'on tient entre deux clics (GESTES LISIBLES ④)
 			SuivreOutilEnMain();     // l'outil qu'on glisse / va poser (OUTILS INCARNÉS ⑦, inventaire ②)
+			SuivrePoseAtelier();     // la pose fantôme de l'Atelier (ATELIER BÂTI ③, WorldView.PoseAtelier.cs)
 			if (_plotHover == null)
 			{
 				// Enfant DIRECT du SubViewport : survit à RebuildWorld (rotation),
@@ -229,7 +230,8 @@ namespace Symbiose
 		/// La texture vient du cache d'IconeGeste (×2, l'échelle de la main).</summary>
 		private void SuivreGesteCurseur()
 		{
-			string verbe = _gesteIndex >= 0 && _gesteIndex < Gestes.Length ? Gestes[_gesteIndex].Verb : null;
+			string verbe = _poseAtelier ? "poser_atelier"   // ATELIER BÂTI ③ : la pose n'est pas un geste de palette
+				: _gesteIndex >= 0 && _gesteIndex < Gestes.Length ? Gestes[_gesteIndex].Verb : null;
 			string outil = OutilDuCurseur(verbe);
 			string cleOutil = outil == null ? null : outil + "|" + string.Join(",", _outils[outil].Etat);
 			// Rien n'a changé (ni geste, ni outil tenu, ni son usure) : on ne touche à rien.

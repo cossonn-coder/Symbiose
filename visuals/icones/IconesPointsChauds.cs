@@ -57,6 +57,7 @@ namespace Symbiose
 			["pailler"] = (7, 14),
 			["broyer"] = (3, 2),                // la trémie
 			// structures
+			["poser_atelier"] = (8, 14),     // ATELIER BÂTI ③ : le seuil, au milieu de la base
 			["poser_pot"] = (7, 13),
 			["poser_bac_culture"] = (8, 14),
 			["deplacer_pot"] = (7, 10),

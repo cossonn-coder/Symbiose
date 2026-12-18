@@ -14,6 +14,7 @@ namespace Symbiose
 	{
 		public static readonly Dictionary<string, Etape[]> Suites = new()
 		{
+			["poser_atelier"] = Poser(15),   // ATELIER BÂTI ③ : le bâtiment se pose, comme un pot
 			["poser_pot"] = Poser(13),
 			["poser_bac_culture"] = Poser(14),
 			["poser_treillis"] = Poser(15),

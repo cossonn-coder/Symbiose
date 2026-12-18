@@ -18,7 +18,7 @@ Série ATELIER & EAU, sprint **③/9**. Conception FIGÉE le 2026-12-16 :
 |---|---|---|
 | ① | `01_gaston_pose.md` — lettre, `poser_atelier`, chantier, plots couverts, démonter, abri, construire | **FAIT** 2026-12-18 (golden intact `bce813af…`, pont 0.6.41) |
 | ② | `02_effets_milieu.md` — ombre, mur chaud, vent, égout du toit, nichoirs osmie | **FAIT** 2026-12-18 (golden intact `bce813af…`, pont inchangé 0.6.41) |
-| ③ | `03_vue.md` — bâtiment + chantier en splats, pose fantôme orientable, banc, §F5 | à faire |
+| ③ | `03_vue.md` — bâtiment + chantier en splats, pose fantôme orientable, banc, §F5 | **FAIT** 2026-12-18 (golden intact `bce813af…`, pont 0.6.42) — **sprint CLOS côté code, F5 attendu** |
 
 ## Verdict ① (2026-12-18)
 Moteur `sim/atelier_batiment.py` + pont `tools/simserver/atelier_pont.py` + 51 tests
@@ -75,8 +75,51 @@ bord nord −0,128 (sol couvert sec voisin [hypothèse, non isolée]) ; vent ann
   sud) ; visible au pied des façades à mi-ombre (E/O : +0,05 l'été) ou sous un couvert. Même
   comportement que la maison (mécanique réutilisée telle quelle).
 
+## Verdict ③ (2026-12-18)
+Pont 0.6.42 (`tools/simserver/atelier_pont.py`) : `player.atelier.semaines` (chantier) ; `sonder_atelier`
+(verdict de pose LECTURE PURE, composé des fonctions du moteur dans le même ordre que `poser_atelier`,
+Vigueur exceptée) ; `debug_atelier` (debug). Tests `tests/test_atelier_vue_pont.py` 11/11 (dont balayage
+72 points : refus sondé == refus de la pose), `tests.test_sim_server` 414/414, snapshot full seed 42
+3 sem. HEAD vs après identique (hors `perf`). Vue : pièce `atelier` (`tools/splat/recettes/atelier.js`,
+3 poses × 4 lacets × 4 vues, couches bois/toit/porte/écorce/trou), `visuals/AtelierNode.cs`,
+`visuals/AtelierFantome.cs`, `world/WorldView.Atelier.cs`, `world/WorldView.PoseAtelier.cs`,
+`core/SimBridge.Atelier.cs`, section « Le bâtiment » de l'onglet Atelier, icône `poser_atelier`,
+banc `world/WorldView.BancAtelier.cs` (`tools/capture_vm.sh -b full --atelier`).
+Écarts au kickoff :
+- **Armer `poser_atelier`** = bouton « Bâtir l'atelier au jardin… » de l'onglet Atelier (ce n'est pas un
+  geste de palette, cf. ①) ; l'icône sert de curseur pendant la pose.
+- **Rotation = Maj+molette** (molette = zoom, Ctrl+molette = palette, PageUp/PageDown = caméra).
+- **Chantier** : le moteur bâtit au bout de 3 semaines → poses `chantier_1` (semaine 1), `chantier_2`
+  (semaines 2-3), `bati` ; le pont expose `semaines` (n'apparaît jamais en chiffre).
+- **Ombres reçues** (D156) branchées en BOÎTE (dessus à la hauteur des murs + face sud) → [D178](../../../../DETTE.md) (a).
+- Outils rangés à l'Atelier couchés sous l'avant-toit, non cliquables → [D178](../../../../DETTE.md) (b).
+- **Cuisson NON TERMINÉE à la clôture** : 3 prises parallèles lancées, > 2 h de calcul chacune sans finir
+  [VM, n=1] (l'appentis avait pris 170 min). **Aucune planche `assets/splats/structures/atelier*` livrée** :
+  la vue dessine le REPLI en aplats (boîte + toit), validé au banc. À FAIRE avant le F5 visuel :
+  `node tools/splat/cuire.js atelier --liste | xargs -P 3 -I{} node tools/splat/cuire.js atelier --seulement {} --cache D`
+  puis `node tools/splat/cuire.js atelier --cache D` (assemblage), puis `tools/capture_vm.sh -b full --atelier`.
+  Piste si trop lent : retirer le palier ×8 ou fusionner des couches (5 couches dans la recette).
+- Nichoirs écrêtés (②) consignés en [D177](../../../../DETTE.md), non tranchés.
+
+## §F5 (checklist, Nico)
+0. **DEBUG Maj+F10** : 1ʳᵉ pression → « une lettre de Gaston t'attend au courrier » (onglet Courrier) ;
+   2ᵉ pression → six perches sèches à l'appentis, Gaston vient aider (permis). Pressions suivantes : les
+   perches reviennent si elles manquent (pour reposer après un démontage).
+1. Lettre de Gaston lisible au Courrier (sans debug : après une casse et assez de gestes à outil).
+2. Onglet Atelier → « Le bâtiment » : phrase sans chiffre, puis « Bâtir l'atelier au jardin… ».
+3. Pose fantôme : l'emprise suit la souris, verte = accepté, rouge = refusé (raison au HUD : ligneux,
+   structure, mare, bord de parcelle, perches) ; Maj+molette tourne la façade (trait épais + flèche).
+4. Clic gauche → chantier (sole + poteaux + perches), puis ossature, puis bâti (3 semaines) ; herbacées
+   arrachées en litière sous l'emprise.
+5. Bâtiment aux 4 façades × 4 vues (PageUp/PageDown) : porte, avant-toit, bûches percées côté façade.
+6. F6 lumière : ombre au nord du bâtiment ; F6 humidité : bande humide au pied de la façade (égout).
+7. Osmies : viennent aux bûches hors saturation (cf. D177 en monde full).
+8. Clic sur le bâtiment → onglet Atelier ; « Démonter » → bois à l'appentis (moitié), sol tassé (F6
+   `structure_sol`), plots à nouveau cultivables.
+9. Curseur = icône de l'Atelier pendant la pose ; clic droit / Échap annulent.
+
 ## §REPRISE
-`/sprint-auto sprint_atelier_batiment` — lire `CLAUDE.md`, ce fichier (verdicts ① et ② ci-dessus), puis
-`03_vue.md` (prochain « à faire »). Effets de milieu : `sim/atelier_milieu.py` (rien de neuf au pont). Emprise d'un Atelier : `atelier_batiment.plots_de(r0, c0,
+**Sprint CLOS côté code** (①②③). Prochain : F5 de Nico (§F5 ci-dessus), puis `/sprint-auto sprint_brouette`.
+Historique : `/sprint-auto sprint_atelier_batiment` — lire `CLAUDE.md`, ce fichier (verdicts ① ② ③ ci-dessus). Effets de milieu : `sim/atelier_milieu.py` (rien de neuf au pont). Emprise d'un Atelier : `atelier_batiment.plots_de(r0, c0,
 *dimensions(orientation))`, rect monde `rect_monde`, façade d'avant-toit `ORIENTATIONS[orientation]`.
 Prérequis : `sprint_inventaire_outils` et `sprint_appentis_visible` clos.

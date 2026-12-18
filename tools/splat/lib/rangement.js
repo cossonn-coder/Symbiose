@@ -33,6 +33,8 @@ const FAMILLES = {
   outil: 'structures', boite: 'structures', colis: 'structures',
   // APPENTIS VISIBLE ② : l'appentis adossé au pignon et son tas de bois.
   appentis: 'structures',
+  // ATELIER BÂTI ③ : l'Atelier posé au jardin (chantier → bâti).
+  atelier: 'structures',
 };
 
 // Sous-dossier (relatif à assets/splats) d'un nom de fichier ou de recette ; '' = racine.

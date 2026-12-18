@@ -329,6 +329,7 @@ namespace Symbiose
 			LancerBancVent();       // --capture-vent-rampe : sauts / figées au vent (BancVent.cs, FENÊTRE MÉTÉO ①)
 			LancerBancInstruments(); // --capture-instruments : coq + anémomètre au vent (BancInstruments.cs, FENÊTRE MÉTÉO ⑥)
 			LancerBancOutils();      // --capture-outils : outils au sol + boîte aux lettres (BancOutils.cs, OUTILS INCARNÉS ⑦)
+			LancerBancAtelier();     // --capture-atelier : pose, chantier → bâti, F6, 4 façades × 4 vues (BancAtelier.cs, ATELIER BÂTI ③)
 			LancerBancGels();        // --capture-gels : gels simulés, attribution vérifiée (BancGels.cs, RAPPORT DES GELS ④)
 		}
 

@@ -66,6 +66,8 @@ namespace Symbiose
 					// et seulement sinon → retour à l'accueil.
 					if (AnnulerMain())
 					{ }   // un pincer/tirer en cours lâche d'abord, sans rien envoyer (GESTES DE MAIN ③)
+					else if (AnnulerPoseAtelier())
+					{ }   // la pose fantôme de l'Atelier s'annule (ATELIER BÂTI ③, WorldView.PoseAtelier.cs)
 					else if (LacherObjetEnMain())
 					{ }   // un objet en main se repose d'abord (GESTES LISIBLES ④)
 					else if (FermerTiroirSiOuvert())
@@ -132,7 +134,10 @@ namespace Symbiose
 						if (k.ShiftPressed) BasculerArcForce();
 						else ToggleLodDebug();
 						break;
-					case Key.F10:      _decorLayer?.ToggleBanc(); break;  // banc décor : 4 motifs (lisibilité décor T4)
+					case Key.F10:   // banc décor (lisibilité décor T4) ; Maj+F10 = DEBUG lettre de Gaston / perches (ATELIER BÂTI ③)
+						if (k.ShiftPressed) DebugGaston();
+						else _decorLayer?.ToggleBanc();
+						break;
 					case Key.F11:   // Maj+F11 = pièces splat ×4→×32 avant/après (PRÉCUISSON SPLATS ④)
 						if (k.ShiftPressed) { PlantRenderer.BasculerSplats(); DecorLayer.BasculerSplats(); BasculerTapis(); BasculerIcones(); }   // + lisière (LISIÈRE ①), sol (SOL EN SPLATS ③), icônes (ICÔNES EN SPLATS ①)
 						else PaletteIndexee.Basculer();
@@ -191,6 +196,10 @@ namespace Symbiose
 					CycleSlots(mb.ButtonIndex == MouseButton.WheelDown ? +1 : -1);
 					return;
 				}
+				// Maj+molette pendant la pose de l'Atelier : tourner sa façade (WorldView.PoseAtelier.cs).
+				if (mb.ShiftPressed && (mb.ButtonIndex == MouseButton.WheelUp || mb.ButtonIndex == MouseButton.WheelDown)
+					&& TournerPoseAtelier(mb.ButtonIndex == MouseButton.WheelDown ? +1 : -1))
+					return;
 				if (mb.ButtonIndex == MouseButton.WheelUp)
 				{ if (PlancheActive) PlancheMolette(+1); else StepZoom(+1); }
 				if (mb.ButtonIndex == MouseButton.WheelDown)
@@ -198,7 +207,7 @@ namespace Symbiose
 				// Clic droit : repose l'objet en main (GESTES LISIBLES ④), sinon rien.
 				// Inventaire ② : il annule d'abord une pose d'outil en attente (WorldView.Inventaire.cs).
 				// FINITIONS INVENTAIRE ① (D4) : sinon il DÉSARME (main gantée, l'outil reste porté).
-				if (mb.ButtonIndex == MouseButton.Right && (AnnulerMain() || AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
+				if (mb.ButtonIndex == MouseButton.Right && (AnnulerMain() || AnnulerPoseAtelier() || AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
 				if (mb.ButtonIndex == MouseButton.Left)
 				{
 					// Tiroir ouvert : un clic AILLEURS (ceux du tiroir n'arrivent pas
@@ -227,7 +236,9 @@ namespace Symbiose
 					// Appentis visible ② : un clic sur l'abri ouvre l'onglet Appentis (WorldView.Appentis.cs).
 					// RELIQUATS INVENTAIRE ① (R2) : un outil posé ne capte le clic que MAINS LIBRES ; boîte
 					// et abri s'ouvrent même outil en main (Nico 2026-12-18, WorldView.ObjetsCliquables.cs).
-					if (ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas) || ClicSurAppentis(canvas))
+					// ATELIER BÂTI ③ : la pose fantôme armée prend le clic ; sinon un clic sur le bâtiment ouvre l'onglet Atelier.
+					if (ClicPoseAtelier() || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas)
+						|| ClicSurAppentis(canvas) || ClicSurAtelier(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");

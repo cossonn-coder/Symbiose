@@ -23,6 +23,7 @@ namespace Symbiose
 		{
 			"saisir_outil", "reposer_outil", "ranger_outil", "poser_outil", "affuter",
 			"construire", "commander_objet", "prendre_colis",
+			"poser_atelier", "demonter_atelier", "debug_atelier",   // ATELIER BÂTI ③ (SimBridge.Atelier.cs)
 		};
 
 		/// <summary>Met l'outil en main (clic sur l'objet au jardin, ou palette s'il est rangé).</summary>

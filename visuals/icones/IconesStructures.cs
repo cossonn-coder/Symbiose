@@ -16,6 +16,26 @@ namespace Symbiose
 	{
 		public static readonly Dictionary<string, string[]> Grilles = new()
 		{
+			// ATELIER BÂTI ③ : l'Atelier de planches, toit d'ardoise à deux pans, porte au loquet.
+			["poser_atelier"] = new[]
+			{
+				"................",
+				".......KK.......",
+				"......KNNK......",
+				".....KNMNNK.....",
+				"....KNNNNMNK....",
+				"...KNMNNNNNNK...",
+				"..KNNNNNMNNNNK..",
+				".KKKKKKKKKKKKKK.",
+				"..KCBCBCBCBCBK..",
+				"..KCBCKKKKCBCK..",
+				"..KCBCKBBKCBCK..",
+				"..KCBCKBBKCBCK..",
+				"..KCBCKBYKCBCK..",
+				"..KCBCKBBKCBCK..",
+				"..KKKKKKKKKKKK..",
+				"...TTTTTTTTTT...",
+			},
 			// Pot de terre cuite rempli de terreau, sans plante.
 			["poser_pot"] = new[]
 			{

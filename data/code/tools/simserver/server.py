@@ -93,6 +93,10 @@ def main() -> int:
                 # lettre de Gaston), le démonter.
                 "poser_atelier": server.cmd_poser_atelier,
                 "demonter_atelier": server.cmd_demonter_atelier,
+                # Atelier bâti ③ (0.6.42) : verdict de pose SANS l'appliquer (pose
+                # fantôme de la vue) ; DEBUG : forcer la lettre de Gaston (Maj+F10).
+                "sonder_atelier": server.cmd_sonder_atelier,
+                "debug_atelier": server.cmd_debug_atelier,
                 # Outils incarnés ④ (0.6.33) : commander au catalogue (= magazine étendu
                 # aux objets) ; le colis arrive S+1 à la boîte aux lettres, on le prend.
                 "commander_objet": server.cmd_commander_objet,

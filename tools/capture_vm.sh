@@ -97,6 +97,10 @@
 #         4 vues ; en tête l'inventaire visible (inventaire_*.png, pose_sol_x4.png — INVENTAIRE ②) ;
 #         images dans DOSSIER (outils_o*_x*.png, boite_o*_*.png) ; SANS Movie Maker, le jeu
 #         quitte seul — OUTILS INCARNÉS ⑦ (ex. -b full -X)
+#     --atelier  BANC DE L'ATELIER BÂTI : pose réelle par le pont (debug Gaston ×2, site sondé),
+#         chantier → bâti, heatmaps F6 lumière et humidité autour ; puis les 4 façades × 3 poses
+#         (forcées côté vue) aux 4 vues, ×4 et ×8 ; images DOSSIER/atelier_*.png ; SANS Movie
+#         Maker, le jeu quitte seul — ATELIER BÂTI ③ (ex. -b full --atelier)
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
@@ -181,9 +185,10 @@ while [ $# -gt 0 ]; do
     -u) VENTRAMPE="$2"; shift 2 ;;
     -i) INSTRUMENTS=1; shift ;;
     -X) OUTILSBANC=1; shift ;;
+    --atelier) ATELIERBANC=1; shift ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,109p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,113p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -262,6 +267,10 @@ if [ -n "${OUTILSBANC:-}" ]; then
   ARGS+=(--capture-outils="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
+if [ -n "${ATELIERBANC:-}" ]; then
+  ARGS+=(--capture-atelier="$(cd "$SORTIE" && pwd)")
+  FILM=()
+fi
 if [ -n "${GELS:-}" ]; then
   ARGS+=(--capture-gels=1)
   FILM=()
@@ -292,6 +301,9 @@ if [ -n "${COMPARAISON:-}" ]; then
 fi
 if [ -n "${OUTILSBANC:-}" ]; then
   grep -q '\[BancOutils\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/outils_o*.png "$SORTIE"/boite_o*.png "$SORTIE"/inventaire_*.png "$SORTIE"/pose_sol_*.png; exit
+fi
+if [ -n "${ATELIERBANC:-}" ]; then
+  grep -q '\[BancAtelier\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/atelier_*.png; exit
 fi
 if [ -n "${INSTRUMENTS:-}" ]; then
   grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit

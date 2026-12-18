@@ -48,6 +48,7 @@ namespace Symbiose
 			// poser : l'objet descend et touche le sol, un peu de poussière
 			["poser_bac"] = Mouvement.Poser,
 			["poser_pile"] = Mouvement.Poser,
+			["poser_atelier"] = Mouvement.Poser,   // ATELIER BÂTI ③
 			["poser_pot"] = Mouvement.Poser,
 			["poser_bac_culture"] = Mouvement.Poser,
 			["poser_tuteur"] = Mouvement.Poser,

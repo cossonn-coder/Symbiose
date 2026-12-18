@@ -1081,7 +1081,12 @@ from __future__ import annotations
 #       (rangé, à l'abri) RÉEL : `ranger_outil` y va si l'Atelier est bâti ; la
 #       migration `atelier → appentis` est retirée. Lettre `lettre_atelier_gaston`.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.41"
+# 0.6.42 (ATELIER BÂTI ③, vue) : `player.atelier.semaines` (chantier : semaines
+#       depuis la pose, la vue choisit sa pose cuite) ; commande `sonder_atelier
+#       {tile, x_cm, y_cm, orientation}` → {possible, message, rect?} (verdict de
+#       pose LECTURE PURE, pose fantôme) ; `debug_atelier` (debug, Maj+F10 : la
+#       lettre de Gaston, puis les perches + le permis). Golden neutre.
+ENGINE_VERSION = "0.6.42"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

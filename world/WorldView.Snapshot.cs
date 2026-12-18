@@ -487,6 +487,7 @@ namespace Symbiose
 				AppliquerOutils(pl);
 				AppliquerBoite(pl);
 				AppliquerAppentis(pl);   // APPENTIS VISIBLE ② : tas + outils rangés (WorldView.Appentis.cs)
+				AppliquerAtelier(pl);    // ATELIER BÂTI ③ : chantier / bâtiment posé (WorldView.Atelier.cs)
 				// Graines plantables (0.3.3) → choix d'espèce pour `planter`.
 				// Lecture tolérante : un snapshot pré-0.3.3 n'a pas la clé.
 				// Nom d'espèce de chaque graine (0.6.13) — AVANT ApplySeeds, qui redessine.

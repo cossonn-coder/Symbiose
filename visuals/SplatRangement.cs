@@ -40,6 +40,8 @@ namespace Symbiose
 			["outil"] = "structures/", ["boite"] = "structures/", ["colis"] = "structures/",
 			// APPENTIS VISIBLE ② : l'appentis adossé au pignon et son tas de bois.
 			["appentis"] = "structures/",
+			// ATELIER BÂTI ③ : l'Atelier posé au jardin (chantier → bâti).
+			["atelier"] = "structures/",
 		};
 
 		/// <summary>Chemin `res://` du fichier `nom` (planche ou manifeste) d'assets/splats.</summary>
