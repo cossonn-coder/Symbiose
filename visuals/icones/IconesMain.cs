@@ -117,9 +117,9 @@ namespace Symbiose
 				"..KKVVVVVVVGKK..",
 				"....KKKKKKKK....",
 			},
-			// GESTES DE MAIN ③ (D165) : `tirer` emprunte le poing d'`arracher` en attendant la main
-			// qui se crispe en 5 états (tronçon ④, splats).
-			["tirer"] = IconesTaille.Grilles["arracher"],
+			// GESTES DE MAIN ④ (D165) : `tirer` = la main gantée OUVERTE qui va saisir, état 0 de la
+			// main qui se crispe (IconesMainForce.cs ; les états 1-4 ne s'affichent qu'en tirant).
+			["tirer"] = IconesMainForce.Etats[0],
 		};
 	}
 }

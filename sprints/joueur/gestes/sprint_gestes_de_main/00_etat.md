@@ -22,6 +22,8 @@ clignotement rouge déjà en place, à réutiliser).
   l'appui devient un tirer, et le relâcher n'envoie rien. Survol : `PlantRenderer.ApexPres`
   allume la pointe (IsApex) la plus proche. Arc de force DEBUG = Maj+F9. `tirer` ajouté à
   `Gestes[]` + icône/anim/point chaud/mouvement = ALIAS d'`arracher` (placeholder pour ④).
+- ④ vue FAIT (2026-12-18, non commité) — C# seul, golden `bce813af…` INTACT, build vert.
+  **SPRINT CLOS CÔTÉ CODE** — F5 attendu (§F5). Détail ci-dessous (§Livré au ④).
 
 ## Accroches pour ④ (WorldView.Main.cs)
 - `EtatForceMain` (0-4 pendant un tirer, −1 sinon/pincement), `ForceMain` (F ∈ [0,1]),
@@ -112,10 +114,62 @@ clignotement rouge déjà en place, à réutiliser).
 - ③ `03_vue_interaction.md` — clic maintenu, glisser, force, arc debug, clignotement.
 - ④ `04_vue_splats_main.md` — main 5 états + tension/flexion de la plante, banc F5, clôture.
 
+## Livré au ④
+- `visuals/icones/IconesMainForce.cs` (neuf, données) : 5 grilles 16×16 de la main gantée, ouverte
+  (0) → mi-close → poing → poing serré + éclats d'effort (4). État 0 = icône de `tirer`
+  (IconesMain) ; suite d'exécution `tirer` (AnimsMain) = poing qui remonte et s'ouvre ; point chaud
+  `tirer` = (7, 6), le même pour les 5 états. Alias d'`arracher` supprimés (icône, anim, point chaud).
+- `world/WorldView.MainEffort.cs` (neuf) : pendant un tirer, le curseur montre l'état 0-4
+  (`MontrerEtatMain`, au changement d'état seulement) ; la plante saisie se TEND puis PLIE vers le
+  glisser horizontal — `Skew` du nœud autour du collet, × `RaideurVent` (arbre raide plie peu),
+  quantifié en 8 crans — puis CÈDE (s'étire vers le haut) quand F ≥ R sondée. Sonde `borne` →
+  la plante ne bouge pas. Repli « teinte qui chauffe » de ③ SUPPRIMÉ. Placeholders F5 en tête.
+- Témoin de curseur (capture VM) montre aussi l'état de la main (`TemoinEtatMain`).
+- Banc `world/WorldView.BancMain.cs` (après BancLames dans BancFinitions) + `PointeLaPlusHaute()`
+  (PlantRenderer.BancCleStable.cs).
+
+## Écarts ④ (décisions imprévues)
+- **Main dessinée en GRILLES, pas cuite en splats** : la conception §3.4 dit « cuits en splats »,
+  mais l'essai d'icônes cuites en splats a été REFUSÉ par Nico le 2026-12-03
+  (`IconesSplats.Retenu = false`, D145) — les icônes et la main du curseur sont des grilles faites
+  main. La main 5 états suit donc la DA retenue des icônes. À trancher au F5 si Nico veut autre chose.
+- **Tension sans les poses de vent cuites** : vérifié au code, l'atlas ne plie que dans
+  `WindWave.BakedDir` et ne peint qu'UNE pose par temps calme (`BakePosesUtiles`) → la plante tirée
+  ne plierait pas. Remplacé par un cisaillement du nœud (image cuite + splats + surbrillance suivent,
+  zéro recuisson, zéro coût). Linéaire (pas en z²) : à juger au F5.
+- **Miroir d'un seuil moteur** : `ApercuSeuilPlie = 0,5` copie `main_tirer.SEUIL_EFFET` pour
+  l'aperçu (tendu / plié / cède). Le pont n'expose pas ce seuil (à ajouter à `bornes_main` si on
+  veut zéro duplication — tronçon pont, hors ④).
+
+## §F5 (Nico) — tout le sprint
+Banc VM : `tools/capture_vm.sh -b full -X -o DIR` → `main_*.png` + `[BancMain]` au journal.
+Banc VM vert [VM, n=1 run complet après corrections] : pissenlit sec → « cassé au collet » (R 0,25) ;
+plantain arrosé 3× (le monde full n'a qu'un pissenlit) → « déraciné » (R 0,22 sec au run précédent
+→ 0,13 arrosé) ; branche de TOMATE (le pommier n'a plus de branche ≤ 2 cm après le banc des lames)
+→ « branche arrachée » (R 0,02) ; chêne → refus rouge, R 14,5, inclinaison 0 ; pincer tomate → pincé.
+Constat : les herbacées cèdent à F ≈ 0,1-0,25 → les paliers « indemne / plié » ne tiennent que sur
+un clic très court (à sentir au F5 : `ForceDureePleineS` ou les R du moteur). Une rosette plate
+se voit à peine pencher (pas de hauteur) : seul l'étirement se lit.
+1. Armer **tirer** (famille main) : le curseur = main gantée OUVERTE.
+2. Clic maintenu + glisser sur un pissenlit : la main se crispe en 5 temps (≈ 1,2 s pour F = 1) ;
+   le pissenlit se tend puis penche vers le glisser ; relâcher → « déraciné » ou « cassé au collet ».
+3. Même chose après avoir arrosé (sol humide) : sort plus facilement entier (ressenti).
+4. Tirer une branche fine d'un pommier / tomate : « branche arrachée », la branche disparaît.
+5. Tirer un chêne au collet : clignotement ROUGE dès que l'appui devient un tirer (≈ 0,25 s), le
+   chêne ne bouge pas, rien n'est envoyé au relâcher, 0 Vigueur.
+6. Tirer brièvement (F faible) : « indemne » ; un peu plus : « plié » (la plante reste déformée).
+7. Armer **pincer** : clic BREF près d'une pointe → la pointe allumée est pincée ; sur une plante
+   sans pointe tendre → refus rouge.
+8. Clic maintenu SANS glisser → rien ; Échap / clic droit pendant l'appui → annulé.
+9. Maj+F9 : arc de force debug autour du curseur (jaune ; rouge hors de portée).
+10. Coût ressenti ∝ durée du maintien (Vigueur infinie à repasser OFF pour le juger).
+11. Pas de chiffre ni de barre en jeu normal.
+Placeholders à régler au ressenti : `ForceDureePleineS` 1,2 · `ClicBrefMaxS` 0,25 ·
+`SeuilGlisserPx` 6 (Main.cs) ; `TensionPlieRad` 0,45 · `CedeEtirement` 0,10 · `TensionTendRad`
+0,06 (MainEffort.cs) ; grilles des 5 états (IconesMainForce.cs).
+
 ## §REPRISE
-①②③ clos côté code (③ à commiter par l'orchestrateur). Suite : `04_vue_splats_main.md`
-(main 5 états en splats sur `EtatForceMain`, tension/flexion de la plante sur `MainSaisie`/
-`ForceMain`, remplacer le repli teinte + l'alias d'icône, banc F5, clôture). Écart ③ : le
-rouge « dès l'appui » attend que l'appui devienne un tirer (glisser ou > 0,25 s) — à l'appui
-même on ne sait pas encore si c'est un pincement (dont la borne est autre). Macros : non
-touchées (`palette.FAMILLE_CIBLE` ignore toujours `tirer`, macros débranchées).
+**SPRINT CLOS CÔTÉ CODE** (①②③ commités, ④ à commiter par l'orchestrateur). Suite : F5 de
+Nico (§F5). Dettes ouvertes par la conception (§4) : bornes des AUTRES outils (bêche, grelinette,
+serpe, hache, pioche…), barre de recherche au catalogue. Reliquats : `palette.FAMILLE_CIBLE`
+ignore `tirer` (macros) ; seuil plié/indemne dupliqué côté vue (cf. Écarts ④).

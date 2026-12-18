@@ -103,8 +103,16 @@ namespace Symbiose
 				D(CoccinelleMiOuverte, 0, 0, (0, 3, 'W'), (15, 4, 'W')),
 				T(0, 0),
 			},
-			// GESTES DE MAIN ③ (D165) : `tirer` rejoue la suite d'`arracher` (la main de ④ la remplacera).
-			["tirer"] = AnimsTaille.Suites["arracher"],
+			// GESTES DE MAIN ④ (D165) : la main lâche ce qu'elle a tiré — poing serré qui remonte,
+			// se desserre, puis s'ouvre (états de IconesMainForce.cs, du 4 au 1).
+			["tirer"] = new[]
+			{
+				D(IconesMainForce.Etats[4], 0, 0),
+				D(IconesMainForce.Etats[4], 0, -2),
+				D(IconesMainForce.Etats[3], 0, -2),
+				D(IconesMainForce.Etats[1], 0, -1),
+				T(0, 0),
+			},
 		};
 	}
 }

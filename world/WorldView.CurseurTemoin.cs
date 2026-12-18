@@ -42,6 +42,7 @@ namespace Symbiose
 			Texture2D tex = !icone ? _curseurRepos : outil ? _curseurOutilTex
 				: _curseurAnimTex ?? IconeGeste.Texture(_curseurVerbe, CurseurEchelle);
 			Vector2 hotspot = !icone ? _mainHotspot : outil ? _curseurOutilHotspot : _curseurIconeHotspot;
+			if (TemoinEtatMain(out var etat, out var chaudEtat)) { tex = etat; hotspot = chaudEtat; }   // main qui se crispe (D165 ④)
 			if (_curseurTemoin.Texture != tex) _curseurTemoin.Texture = tex;
 			_curseurTemoin.Position = GetViewport().GetMousePosition() - hotspot;
 		}

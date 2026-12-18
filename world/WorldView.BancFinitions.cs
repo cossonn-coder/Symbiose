@@ -44,6 +44,7 @@ namespace Symbiose
 			await BancRamassage(tailler);
 			await BancReliquats();   // R1-R4 des reliquats d'inventaire (WorldView.BancReliquats.cs, D172 ②)
 			await BancLames();       // lames bornées : refus rouge, taillé/coupé (WorldView.BancLames.cs, D165 ③)
+			await BancMain();        // la main : tirer / pincer, main crispée, plante tendue (WorldView.BancMain.cs, D165 ④)
 		}
 
 		// D6 : un outil posé près d'une plante ne doit pas être ressaisi par le geste sur la plante.

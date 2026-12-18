@@ -42,7 +42,7 @@ namespace Symbiose
 			// taille
 			["pincer"] = (3, 5),                // le bourgeon entre les doigts (② : redessiné)
 			["arracher"] = (6, 10),             // le poing
-			["tirer"] = (6, 10),                // GESTES DE MAIN ③ : poing d'arracher (main 5 états = ④)
+			["tirer"] = (7, 6),                 // GESTES DE MAIN ④ : le creux de la main ouverte (5 états, même point)
 			["couper"] = (0, 2),                // pointe de la scie (② : outils inversés)
 			["tailler"] = (1, 1),               // pointe du bec du sécateur (② : inversés)
 			// eau

@@ -174,6 +174,7 @@ namespace Symbiose
 			ArreterAnimationCurseur();
 			AnimationGeste.Liberer();   // images d'animation (④), hors cache d'IconeGeste
 			LibererObjetEnMain();       // objets en main (GESTES LISIBLES ④)
+			LibererEffortMain();        // la main qui se crispe (GESTES DE MAIN ④)
 			IconeGeste.Liberer();   // textures d'icônes en cache (palette, tiroir, planche,
 			                        // et celle du curseur : c'est le même cache)
 		}

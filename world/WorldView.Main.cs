@@ -12,9 +12,9 @@
 // arrive avec la réponse du `tirer` (même clignotement, WorldView.RefusLame.cs).
 //
 // Philo #5 : aucun chiffre ni barre en jeu. L'ARC de force autour du curseur est DEBUG
-// (Maj+F9, comme F9 = LOD debug). Points d'accroche pour ④ (main 5 états + tension de la
-// plante, en splats) : `EtatForceMain` (0-4, −1 = main au repos), `ForceMain`, `MainSaisie`,
-// `MainSegment`. En attendant ④, le REPLI est une teinte qui chauffe sur la plante saisie.
+// (Maj+F9, comme F9 = LOD debug). `EtatForceMain` (0-4, −1 = main au repos), `ForceMain`,
+// `MainSaisie`, `MainSegment` nourrissent ④ : la main qui se crispe au curseur et la plante qui
+// se tend puis plie (WorldView.MainEffort.cs).
 //
 // Déterminisme (philo #3) : la durée est mesurée à l'horloge murale, mais F part comme ENTRÉE
 // joueur (comme la position du clic) — même F, même cible → même résultat au moteur.
@@ -157,10 +157,8 @@ namespace Symbiose
 		private void FinirMain()
 		{
 			if (MainSaisie != null && IsInstanceValid(MainSaisie))
-			{
-				MainSaisie.Modulate = Colors.White;
 				MainSaisie.HighlightSegment = -1;
-			}
+			RelacherEffortMain();   // la plante se redresse, l'icône du geste revient (④)
 			_survolVersion++;   // le survol se recalcule (la pointe se rallume sous la souris)
 			_mainActive = false;
 			MainSaisie = null;
@@ -186,7 +184,7 @@ namespace Symbiose
 		}
 
 		/// <summary>Chaque frame (_Process) : consomme la sonde, suit le glisser, charge la force,
-		/// pose les accroches ④ et le repli (teinte), redessine l'arc debug.</summary>
+		/// pose les accroches ④ (main qui se crispe, plante tendue), redessine l'arc debug.</summary>
 		private void MajMain()
 		{
 			ConsommerSonde();
@@ -207,9 +205,7 @@ namespace Symbiose
 				ClignoterRefusBorne(_sondeRefus, MainSaisie);
 				if (MainSegment < 0) RougirPlante(MainSaisie);   // collet : pas de branche à rougir
 			}
-			// REPLI en attendant ④ : la plante saisie « chauffe » avec l'effort (ni chiffre ni barre).
-			if (tire && !_sondeMontree)
-				MainSaisie.Modulate = Colors.White.Lerp(new Color(1.25f, 1.08f, 0.85f), EtatForceMain / 4f);
+			MajEffortMain(tire);   // ④ : la main se crispe, la plante se tend (ni chiffre ni barre)
 			AllumerMain(tire ? MainSegment : _mainApex);   // la pointe, puis la branche saisie
 			if (ArcForceDebugOn) DessinerArcForce();
 		}

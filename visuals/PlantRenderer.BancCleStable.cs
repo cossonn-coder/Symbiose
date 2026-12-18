@@ -35,6 +35,18 @@ namespace Symbiose
 		/// <summary>Diamètre (cm) du segment `i` — journal du banc des lames.</summary>
 		internal float DiametreSegment(int i) => _structure.Segments[i].ThicknessCm;
 
+		/// <summary>GESTES DE MAIN ④ (WorldView.BancMain.cs) : la pointe (apex) la plus HAUTE, là où
+		/// pincer ; −1 sans pointe (herbacée sans squelette).</summary>
+		internal int PointeLaPlusHaute()
+		{
+			int best = -1;
+			var segs = _structure?.Segments;
+			for (int i = 1; segs != null && i < segs.Count; i++)
+				if (segs[i].IsApex && (best < 0 || Bout(segs[i]) > Bout(segs[best]))) best = i;
+			return best;
+			static float Bout(Segment s) => s.Base.Z + s.Dir.Z * s.LengthCm;
+		}
+
 		/// <summary>Le segment du milieu d'une branche : assez de bois au-dessus pour que la coupe
 		/// retire du feuillage, sans toucher le tronc.</summary>
 		internal int SegmentACouper()
