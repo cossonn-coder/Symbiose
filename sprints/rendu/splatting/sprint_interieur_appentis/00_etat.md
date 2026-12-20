@@ -140,6 +140,6 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
     pioche sur le coin de la bêche ; voile « rouleau blanc » ; tuteurs/voile qui se chevauchent ; plafond de pile.
 
 ## REPRISE
-①②③④ FAITS côté code (④ : golden intact, build vert, F5 attendu — checklist §F5). Reste : report DETTE.md (D166 :
+①②③④ FAITS côté code, sprint CLOS côté code le 2026-12-20 (golden intact, build vert, F5 attendu — checklist §F5). DETTE.md, BACKLOG.md et journal (246) reportés. (D166 :
 appentis CLOS côté code) / BACKLOG.md / journal par l'orchestrateur, puis `/sprint-auto sprint_interieur_atelier`
 (l'atelier = une autre table `IContenuPiece`, mêmes `PieceInterieure`, `InterieurSplats`, `ToileInterieure`).
