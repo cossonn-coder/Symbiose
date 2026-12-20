@@ -205,7 +205,7 @@ function cuireRecette(recette, o) {
     if (o.seulement && o.seulement !== id) continue;
     const cache = o.cache && path.resolve(RACINE, o.cache, `${recette.nom}_${o.paliers.join('_')}_${id}${avecSoleil ? '_soleil' : ''}.json`);
     if (cache && !o.seulement && fs.existsSync(cache)) {
-      for (const p of JSON.parse(fs.readFileSync(cache, 'utf8'))) pieces.push({ ...p, rgba: Buffer.from(p.rgba, 'base64') });
+      for (const p of lireCache(cache)) pieces.push({ ...p, rgba: Buffer.from(p.rgba, 'base64') });
       continue;
     }
     const debut = pieces.length;
@@ -242,10 +242,34 @@ function cuireRecette(recette, o) {
     }
     if (cache) {
       fs.mkdirSync(path.dirname(cache), { recursive: true });
-      fs.writeFileSync(cache, JSON.stringify(pieces.slice(debut).map(p => ({ ...p, rgba: Buffer.from(p.rgba).toString('base64') }))));
+      ecrireCache(cache, pieces.slice(debut));
     }
   }
   return { pieces, temps };
+}
+
+// D178 (f) : cache d'une prise = UNE PIÈCE PAR LIGNE (JSON Lines). L'ancien cache, un seul tableau
+// JSON, dépassait la longueur max d'une chaîne V8 (≈ 512 Mo) sur l'atelier (RangeError).
+// 📖 On ne fabrique plus jamais la chaîne entière : écriture ligne à ligne, lecture du fichier en
+// octets (un Buffer, lui, peut dépasser 512 Mo) découpés aux '\n', chaque ligne parsée seule.
+function ecrireCache(fichier, ps) {
+  const fd = fs.openSync(fichier, 'w');
+  try {
+    for (const p of ps) fs.writeSync(fd, JSON.stringify({ ...p, rgba: Buffer.from(p.rgba).toString('base64') }) + '\n');
+  } finally { fs.closeSync(fd); }
+}
+
+function lireCache(fichier) {
+  const octets = fs.readFileSync(fichier);
+  if (octets[0] === 0x5b) return JSON.parse(octets.toString('utf8'));   // '[' : ancien format (< 512 Mo)
+  const ps = [];
+  for (let debut = 0; debut < octets.length;) {
+    let fin = octets.indexOf(0x0a, debut);
+    if (fin < 0) fin = octets.length;
+    if (fin > debut) ps.push(JSON.parse(octets.toString('utf8', debut, fin)));
+    debut = fin + 1;
+  }
+  return ps;
 }
 
 // PASSE PIXEL-ART ③ (lib/style.js) : `elements` de la recette → ton constant par élément
