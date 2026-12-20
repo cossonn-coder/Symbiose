@@ -1,4 +1,7 @@
 // SYMBIOSE — AppentisPanel.cs (sprint OUTILS INCARNÉS ⑦, conception §4.4, D10/D11)
+// ⚠ NON BRANCHÉ depuis INTÉRIEUR APPENTIS ④ (D166, I2) : l'onglet « Appentis » ouvre la PIÈCE
+// vue de face (world/PieceInterieure.cs + world/PlacesAppentis.cs). Gardé (on ne jette pas de
+// code) : lecture du bloc `player.appentis` en liste, utile pour comparer au débogage.
 // L'APPENTIS : le stock de ce que le jardin a donné et que l'Atelier consommera — les
 // FAGOTS gardés aux gestes qui coupent (espèce, grosseur, droit ou tordu, vert ou sec),
 // le BOIS MÊLÉ glané au sol, l'OSIER (de quoi tresser), les FEUILLES (stock de paillis

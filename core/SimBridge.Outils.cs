@@ -35,11 +35,13 @@ namespace Symbiose
 		public GDict ReposerOutil() => Request(new GDict { ["cmd"] = "reposer_outil" });
 
 		/// <summary>Range un outil PORTÉ à l'Atelier (à l'abri ; coût Vigueur faible) ;
-		/// `outil` null = l'outil tenu (protocole 0.6.36).</summary>
-		public GDict RangerOutil(string outil = null)
+		/// `outil` null = l'outil tenu (protocole 0.6.36). `lieu` (« Ranger ici » de la pièce,
+		/// INTÉRIEUR APPENTIS ④, protocole 0.6.43) : `appentis` / `atelier` ; null = le moteur choisit.</summary>
+		public GDict RangerOutil(string outil = null, string lieu = null)
 		{
 			var msg = new GDict { ["cmd"] = "ranger_outil" };
 			if (outil != null) msg["outil"] = outil;
+			if (lieu != null) msg["lieu"] = lieu;
 			return Request(msg);
 		}
 

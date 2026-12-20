@@ -17,7 +17,7 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
 | ① | `01_moteur_pont.md` — ranger à un lieu choisi, pont +1 patch | **FAIT** 2026-12-20 (pont 0.6.43, golden intact) |
 | ② | `02_cuisson_decor_outils.md` — décor en panneaux + 11 outils debout de face | **FAIT** 2026-12-20 (golden intact, build vert) |
 | ③ | `03_cuisson_stock.md` — fagots, osier, bois mêlé, feuilles, objets d'étagère | **FAIT** 2026-12-20 (golden intact, pas de C#) |
-| ④ | `04_vue_piece.md` — nœud de pièce générique, places, silhouettes, bulles, menus, banc, §F5 | à faire |
+| ④ | `04_vue_piece.md` — nœud de pièce générique, places, silhouettes, bulles, menus, banc, §F5 | **FAIT côté code** 2026-12-20 (golden intact, build vert, F5 attendu) |
 
 ## Mesures / verdicts
 - **①** : `sim/outils_objets.ranger(..., lieu=None)` — `lieu` ∈ `RANGES` ; `atelier` refusé (« pas d'atelier bâti »)
@@ -95,8 +95,51 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
     3 bottes déborde déjà sur l'osier et monte à mi-mur ; au-delà de ~4 bottes, plafonner ou décaler (à décider) ;
     tuteurs et voile se chevauchent un peu sur l'étagère.
 
+- **④** (vue C# seule + banc, golden `bce813af…` intact, `dotnet build` vert, 0 avertissement) :
+  - **Nœud générique** `world/PieceInterieure.cs` (CanvasLayer 10, ProcessMode Always, pause comme les onglets,
+    échelle ENTIÈRE k = ⌊min(écran/480, écran/270)⌋ → 4 en 1920×1080, 5 en 2560×1440, bandes de fond ; survol =
+    voile blanc translucide sur les SEULS pixels visibles de l'objet + bulle ; clic = menu ; Échap / clic droit
+    hors objet / « ✕ » ferment ; redessin seulement si la clé du bloc joueur change). Contrat `IContenuPiece`
+    (Cadre, Cle, Composer) → l'atelier n'écrira qu'une autre table. Chargeur `visuals/InterieurSplats.cs`
+    (tons cuits PLATS : orientation 8 vérifiée sur décor/bêche/fagots → ton lu tel quel), toile
+    `visuals/ToileInterieure.cs` (RGBA + tampon d'identités = hit-test au pixel, rampes = formule de la planche ②).
+  - **Table** `world/PlacesAppentis.cs` : coordonnées LUES dans `notes.places_px` (pas dupliquées) ; outils rangés
+    composés par les aides EXTRAITES d'`OutilNode` (`PoseManche`, `PoseTete`, `TeinteCouche` — plus de logique en
+    double) ; silhouettes (mur/râtelier/billot) en `2a2226` ; composteur, girouette, tout id inconnu → 1 ligne au
+    journal, ignoré. Accès : `ClicSurAppentis` et onglet « Appentis » (rappel `ConsultationPanel.SurOnglet`,
+    différé) → `world/WorldView.PieceAppentis.cs` ; `AppentisPanel` non branché, gardé avec en-tête.
+  - **Points tranchés au ④** : pile de fagots **plafonnée à 100 cm** (≈ 147 px, mi-mur ; au-delà la pile s'arrête et
+    la bulle de la botte du HAUT liste « — empilés derrière — » + les mots du pont des autres) ; ordre = ids
+    croissants, la plus ancienne en bas ; **paniers : 3 au plus**, décalés de 6 px ; vert / qui sèche (mi-chemin) /
+    sec et vermoulu = base de couche ; osier = 1 botte si au moins un fagot « osier, » (bulle = leurs mots).
+  - **Prescriptions corrigées** : `SimBridge.RangerOutil` n'avait PAS de `lieu` côté C# (le ① ne touchait que le
+    pont) → paramètre optionnel ajouté. L'état des outils au pont est en CODES (`emousse`…) : la bulle les met en
+    mots par `AtelierPanel.EtatEnMots`/`Lieu` (passés `internal`, mêmes phrases que l'onglet Atelier). Textes C#
+    neufs : verbes (Prendre, Affûter, Ranger ici), « feuilles — … », phrase des paniers (reprise d'AppentisPanel).
+  - **Banc** `tools/capture_vm.sh -b full --interieur appentis` (`world/WorldView.BancPiece.cs`, blocs plein/mêlé
+    FORGÉS côté vue, vide = vrai pont) → `planche/piece_{vide,plein,plein_bulle,mele,mele_bulle,mele_menu}.png`.
+    Lues : rendu identique à la planche ③ ; départ = sécateur + bêche en silhouette (au jardin), arrosoir absent ;
+    mêlé : scie émoussée (menu Prendre/Affûter), serpe et hache rouillées, bêche au moignon, 4 silhouettes.
+  - LDC [compte_ldc] : PlacesAppentis 216, PieceInterieure ~200, autres < 140 — tout 🟢.
+
+## F5 (checklist, Nico)
+1. Accès ×2 : clic sur l'abri au jardin → pièce ; clic sur un OUTIL couché sous l'abri → toujours « prendre » (inchangé).
+2. Hub (clic maison) → onglet « Appentis » → la pièce s'ouvre à la place du conteneur ; à la fermeture on revient au jardin.
+3. Pause : sim figée pièce ouverte ; pause d'avant restaurée (tester ouvert en saison ET en planification).
+4. Places : chaque outil à son crochet / encoche / sur le billot ; arrosoir + broyeur au sol droit ; feuilles à droite ;
+   osier, fagots empilés, bois mêlé à gauche ; pots, paniers, voile, tuteurs sur l'étagère.
+5. Silhouettes : outil possédé ailleurs → ombre sombre à sa place ; jamais possédé → rien ; arrosoir/broyeur absents → vide.
+6. Bulles : outil rangé (nom — état en mots), silhouette (nom — où il est), fagot (mots + quantité), tas, paniers, tuteurs.
+   Pile au plafond : la botte du haut dit les fagots empilés derrière.
+7. Menus : Prendre (la pièce se ferme, l'outil en main, son geste armé) ; Affûter (si émoussé, message du moteur,
+   l'outil redessiné net) ; Ranger ici sur la silhouette d'un outil en main / porté (il apparaît à son crochet).
+8. Refus du moteur (Vigueur…) : message bref en bas à gauche, pièce inchangée.
+9. Fermeture : Échap (ferme d'abord un menu ouvert), clic droit hors objet, bouton « ✕ » en haut à droite.
+10. Grandes résolutions / fenêtre redimensionnée : grain entier, image centrée, bandes sombres, clic toujours juste.
+11. Ressenti : image très claire (tons 4 dominants, comme la planche ③) ; broyeur qui masque le bas des manches ;
+    pioche sur le coin de la bêche ; voile « rouleau blanc » ; tuteurs/voile qui se chevauchent ; plafond de pile.
+
 ## REPRISE
-①②③ FAITS. Reste ④ (`04_vue_piece.md`), puis `/sprint-auto sprint_interieur_atelier`.
-④ : manifestes du stock = `interieur_{fagot,osier,bois_mele,feuilles,objets}` (attache = pied sur la place ; mots →
-poses par `notes.grosseur_mots`, `notes.taille_de`) ; ordre de pose suggéré : décor → osier → fagots (empilés) →
-bois mêlé → feuilles → objets d'étagère → outils → cadre (cf. `controle_interieur_stock.js`).
+①②③④ FAITS côté code (④ : golden intact, build vert, F5 attendu — checklist §F5). Reste : report DETTE.md (D166 :
+appentis CLOS côté code) / BACKLOG.md / journal par l'orchestrateur, puis `/sprint-auto sprint_interieur_atelier`
+(l'atelier = une autre table `IContenuPiece`, mêmes `PieceInterieure`, `InterieurSplats`, `ToileInterieure`).

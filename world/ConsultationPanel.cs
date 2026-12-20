@@ -41,6 +41,10 @@ namespace Symbiose
 		private ColorRect _voile;
 		private System.Action _onFerme;
 
+		/// <summary>Rappelé à chaque changement d'onglet avec son nom (INTÉRIEUR APPENTIS ④ : l'onglet
+		/// « Appentis » ouvre la pièce plein écran à la place d'une page).</summary>
+		public System.Action<string> SurOnglet;
+
 		// Flag « met en pause » par index d'onglet (parallèle aux pages du TabContainer).
 		private readonly List<bool> _pauseParOnglet = new();
 
@@ -112,7 +116,11 @@ namespace Symbiose
 		}
 
 		// Changement d'onglet → (dé)pause + voile selon le nouvel onglet actif.
-		private void OnTabChanged(long idx) => AppliquerEtat((int)idx);
+		private void OnTabChanged(long idx)
+		{
+			AppliquerEtat((int)idx);
+			SurOnglet?.Invoke(_tabs.GetChild((int)idx).Name);
+		}
 
 		// Applique l'état lié à l'onglet `idx` : pause de la sim + présence du voile.
 		// Onglet voix → sim en pause + voile (lecture) ; onglet Automate → sim qui

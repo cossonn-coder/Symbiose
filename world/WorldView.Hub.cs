@@ -78,6 +78,8 @@ namespace Symbiose
 		{
 			if (_consultation != null && IsInstanceValid(_consultation))
 				_consultation.Fermer();
+			// INTÉRIEUR APPENTIS ④ : l'Appentis n'est plus une page, c'est la pièce plein écran.
+			if (ongletInitial == "Appentis") { OuvrirPieceAppentis(); return; }
 
 			// Onglets VOIX : chacun met la sim en PAUSE (on lit en pause, A2).
 			var onglets = new List<ConsultationPanel.Onglet>
@@ -91,7 +93,9 @@ namespace Symbiose
 				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse,
 														   Joueur = JoueurAffiche, SurReponse = ReponseOutilDepuisPanneau,
 														   SurPris = ArmerOutilPris, SurPoserAtelier = ArmerPoseAtelier }),
-				OngletVoix("Appentis",     new AppentisPanel { Joueur = JoueurAffiche }),
+				// INTÉRIEUR APPENTIS ④ : l'onglet Appentis OUVRE LA PIÈCE (SurOngletConsultation) ;
+				// sa page reste vide. AppentisPanel (la liste en mots) n'est plus branché.
+				new ConsultationPanel.Onglet("Appentis", new Control(), MetEnPause: true),
 				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};
 
@@ -108,7 +112,7 @@ namespace Symbiose
 				onglets.Add(new ConsultationPanel.Onglet("Automate", _automateContent, false));
 			}
 
-			_consultation = new ConsultationPanel();
+			_consultation = new ConsultationPanel { SurOnglet = SurOngletConsultation };
 			AddChild(_consultation);
 			_consultation.Ouvrir(onglets, IndexOnglet(onglets, ongletInitial),
 				onFerme: () => { _consultation = null; _automateContent = null; });

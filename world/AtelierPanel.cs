@@ -130,14 +130,14 @@ namespace Symbiose
 			return false;
 		}
 
-		private static string Lieu(string lieu) => lieu switch
+		internal static string Lieu(string lieu) => lieu switch   // aussi la bulle de la pièce (PlacesAppentis)
 		{
 			"main" => "en main", "porte" => "sur toi", "appentis" => "rangé à l'appentis", "jardin" => "laissé au jardin",
 			"atelier" => "rangé à l'atelier",
 			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
 		};
 
-		private static string EtatEnMots(Godot.Collections.Array etat)
+		internal static string EtatEnMots(Godot.Collections.Array etat)   // aussi la bulle de la pièce (PlacesAppentis)
 		{
 			var mots = new System.Collections.Generic.List<string>();
 			foreach (var v in etat)

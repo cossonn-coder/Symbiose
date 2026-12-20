@@ -87,26 +87,37 @@ namespace Symbiose
 			var poses = j.Recettes[r].Poses;
 			Vector2 attache = new(0f, -(AttacheDebout.TryGetValue(Outil, out float h) ? h : 0f) * WorldView.PxPerCmZ);
 			var lot = _passes.Lot(j.Tex);
-			string manche = _etat.Contains("sans_manche") ? null : _etat.Contains("manche_casse") ? "moignon" : "manche";
+			string manche = PoseManche(_etat);
 			if (manche != null && poses.ContainsKey(manche))
 				StructuresSplats.Poser(lot, j, r, manche, attache, Teinte);
-			string tete = poses.ContainsKey("tete_nette")
-				? (_etat.Contains("emousse") ? "tete_emoussee" : "tete_nette") : "tete";
-			StructuresSplats.Poser(lot, j, r, tete, attache, Teinte);
+			StructuresSplats.Poser(lot, j, r, PoseTete(_etat, poses.ContainsKey("tete_nette")), attache, Teinte);
 			NoterSilhouette(lot.Bornes());
 			_passes.Dessiner(this);
 		}
 
-		// Teinte d'une couche cuite ; la rouille ne touche que le métal.
-		private Color Teinte(string couche) => couche switch
+		// AIDES PARTAGÉES (INTÉRIEUR APPENTIS ④) : la pièce de face (world/PlacesAppentis.cs) compose
+		// ses outils debout avec la MÊME logique d'état — une seule source, pas de copie.
+		/// <summary>Pose du manche selon l'état : `manche`, `moignon` (manche cassé) ou null (sans manche).</summary>
+		internal static string PoseManche(ICollection<string> etat) =>
+			etat.Contains("sans_manche") ? null : etat.Contains("manche_casse") ? "moignon" : "manche";
+
+		/// <summary>Pose de la tête : `tete_emoussee`/`tete_nette` pour un outil à lame, sinon `tete`.</summary>
+		internal static string PoseTete(ICollection<string> etat, bool aLame) =>
+			aLame ? (etat.Contains("emousse") ? "tete_emoussee" : "tete_nette") : "tete";
+
+		/// <summary>Couleur de base d'une couche cuite d'outil ; la rouille ne touche que le métal.</summary>
+		internal static Color TeinteCouche(string couche, bool rouille) => couche switch
 		{
-			"metal" => _etat.Contains("rouille") ? Rouille : Metal,
+			"metal" => rouille ? Rouille : Metal,
 			"tranchant" => Fil,
 			"bois" => Bois,
 			"poignee" => Poignee,
 			"caisse" => Caisse,
 			_ => Metal,
 		};
+
+		// Teinte d'une couche cuite ; la rouille ne touche que le métal.
+		private Color Teinte(string couche) => TeinteCouche(couche, _etat.Contains("rouille"));
 
 		// Repli sans splats : un manche (trait) et une tête (pavé), couchés vers l'est.
 		private void DessinerRepli()
