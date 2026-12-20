@@ -24,6 +24,9 @@ MONDE, 0 Vigueur) pose un outil porté au jardin ; `ranger_outil` prend un `outi
 optionnel (défaut l'actif) ; `reposer_outil` est OBSOLÈTE (gardé, la vue ne l'envoie
 plus au changement de geste). Le geste ARME son outil s'il est porté (`OO.armer`).
 
+INTÉRIEUR APPENTIS ① (D166, 0.6.43) : `ranger_outil` prend aussi un `lieu` optionnel
+(`appentis` / `atelier`, « Ranger ici » depuis la pièce de face) ; absent = choix auto.
+
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
 Opt-in joueur, hors tick → golden neutre.
@@ -123,8 +126,11 @@ class OutilsCmdMixin:
         outil = msg.get("outil")
         if outil is not None and not isinstance(outil, str):
             return {"ok": False, "error": f"outil invalide : {outil!r}"}
+        lieu = msg.get("lieu")   # INTÉRIEUR APPENTIS ① (0.6.43) : « Ranger ici »
+        if lieu is not None and not isinstance(lieu, str):
+            return {"ok": False, "error": f"lieu invalide : {lieu!r}"}
         gs = self.engine.game_state
-        fait, message = OO.ranger(gs, gs["current_player"], outil)
+        fait, message = OO.ranger(gs, gs["current_player"], outil, lieu)
         return self._reponse_outil(msg, fait, message)
 
     def cmd_poser_outil(self, msg: dict) -> dict:

@@ -44,9 +44,11 @@ from sim import vigueur
 from sim.appentis import lire as lire_appentis   # compteur de paniers (capacité)
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
+from sim.outils import _possede   # possession par marqueur (INTÉRIEUR APPENTIS ①)
 from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
 from sim.outils_usure import APPENTIS, migrer_lieux   # lieu rangé (APPENTIS VISIBLE ①)
 from sim.outils_usure import lieu_rangement          # Atelier bâti s'il existe (ATELIER BÂTI ①)
+from sim.outils_usure import ATELIER, RANGES, atelier_bati   # « Ranger ici » (INTÉRIEUR APPENTIS ①)
 
 CLE = "outils_objets"
 
@@ -277,10 +279,20 @@ def poser(game_state: dict, player: str, outil: str, x_cm, y_cm) -> tuple[bool, 
     return True, f"{outil} posé"
 
 
-def ranger(game_state: dict, player: str, outil: str | None = None) -> tuple[bool, str]:
+def ranger(game_state: dict, player: str, outil: str | None = None,
+           lieu: str | None = None) -> tuple[bool, str]:
     """Range l'outil porté désigné (défaut : l'actif) à l'abri — l'Atelier s'il est
     bâti, sinon l'appentis. Coût Vigueur FAIBLE, payé en entier ou refusé (un outil
-    n'est pas « à moitié rangé »)."""
+    n'est pas « à moitié rangé »).
+    INTÉRIEUR APPENTIS ① (D166 §4) : `lieu` optionnel = « Ranger ICI » depuis la pièce
+    vue de face. Il doit être un lieu rangé (`RANGES`) qui existe dans ce monde :
+    l'atelier seulement s'il est BÂTI ; l'appentis toujours (c'est déjà le lieu par
+    défaut de tout monde, opt-in ou non). Refus en mots AVANT toute dépense. None =
+    choix automatique, à l'identique d'avant."""
+    if lieu is not None and lieu not in RANGES:
+        return False, f"on ne range pas à « {lieu} »"
+    if lieu == ATELIER and not atelier_bati(game_state, player):
+        return False, "pas d'atelier bâti"
     if outil is None:
         outil = en_main(game_state, player)
         if outil is None:
@@ -290,7 +302,7 @@ def ranger(game_state: dict, player: str, outil: str | None = None) -> tuple[boo
         return False, f"{outil} : pas sur toi"
     if vigueur.spend(game_state, player, COUT_RANGER) < 1.0:
         return False, "trop las pour aller ranger"
-    lieu = lieu_rangement(game_state, player)
+    lieu = lieu or lieu_rangement(game_state, player)
     obj.update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
     return True, f"{outil} rangé à l'{lieu}"
 
@@ -340,3 +352,14 @@ def bloc_outils(game_state: dict, player: str) -> list[dict]:
              "etat": etat_lisible(outil, objs[outil]),
              "pieces": dict(objs[outil]["pieces"])}
             for outil in OUTILS if outil in objs]
+
+
+def possedes_sans_objet(game_state: dict, player: str) -> list[str]:
+    """`player.materiel_possede` du snapshot (INTÉRIEUR APPENTIS ①, D166) : les entrées
+    du registre POSSÉDÉES (marqueur `posseder_*` posé) qui n'ont PAS d'objet incarné —
+    aujourd'hui les tuteurs construits à l'Atelier, la girouette sur la cheminée.
+    Des NOMS, jamais un chiffre (philo #5) : la pièce y dessine le matériel au sol ou
+    sur l'étagère. Ordre du registre (déterministe). Lecture pure."""
+    objs = objets(game_state, player) or {}
+    return [o for o in OUTILS if o not in objs
+            and _possede(game_state, player, OUTILS[o]["marqueur"])]

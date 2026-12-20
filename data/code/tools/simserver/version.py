@@ -1086,7 +1086,11 @@ from __future__ import annotations
 #       {tile, x_cm, y_cm, orientation}` → {possible, message, rect?} (verdict de
 #       pose LECTURE PURE, pose fantôme) ; `debug_atelier` (debug, Maj+F10 : la
 #       lettre de Gaston, puis les perches + le permis). Golden neutre.
-ENGINE_VERSION = "0.6.42"
+# 0.6.43 (INTÉRIEUR APPENTIS ①, D166) : `ranger_outil {outil?, lieu?}` — `lieu`
+#       optionnel (`appentis` | `atelier` bâti ; refus en mots sinon, sans Vigueur) ;
+#       `player.materiel_possede` = [noms] possédés sans objet incarné (tuteurs,
+#       girouette). Golden neutre.
+ENGINE_VERSION = "0.6.43"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

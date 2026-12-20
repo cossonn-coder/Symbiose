@@ -36,6 +36,7 @@ from sim.outils import OUTIL_DU_GESTE             # outils incarnés ① (0.6.30
 from .lames_pont import BLOC_LAMES   # LAMES BORNÉES ② (0.6.39)
 from .main_pont import BLOC_MAIN, FAMILLES_MAIN, gestes_joueur   # GESTES DE MAIN ② (0.6.40)
 from sim.outils_objets import bloc_outils, capacite   # outils incarnés ① (0.6.30)
+from sim.outils_objets import possedes_sans_objet     # intérieur appentis ① (0.6.43)
 from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
 from .atelier_pont import bloc_atelier             # atelier bâti ① (0.6.41)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
@@ -621,6 +622,9 @@ class SerializeMixin:
                            "outils": bloc_outils(gs, player),
                            # Inventaire ① (0.6.36) : cases d'inventaire à dessiner.
                            "capacite_outils": capacite(gs, player),
+                           # Intérieur appentis ① (0.6.43) : possédé SANS objet incarné
+                           # (tuteurs, girouette), en NOMS — la pièce de face les dessine.
+                           "materiel_possede": possedes_sans_objet(gs, player),
                            "gestes_outil": OUTIL_DU_GESTE,
                            # LAMES BORNÉES ② (0.6.39) : `gestes_outils` = {verbe:
                            # [outils…]} et `bornes_outils` = {outil: bornes}, statiques.

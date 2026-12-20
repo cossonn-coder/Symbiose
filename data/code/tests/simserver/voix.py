@@ -18,7 +18,7 @@ def test_voix():
     s = ServerProc()
     init = s.send(cmd="init", config="full", seed=7)
     check("protocole bumpé à 0.6.39 (lames bornées ②, couper au pont)",
-          init["engine_version"] == "0.6.42", init.get("engine_version"))
+          init["engine_version"] == "0.6.43", init.get("engine_version"))
     import platform
     check("init porte la version de Python du moteur (fluidité PC ①)",
           init.get("python", {}).get("version") == platform.python_version(),
