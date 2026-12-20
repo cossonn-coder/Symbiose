@@ -1,5 +1,8 @@
 # Conception — INTÉRIEURS EN SPLATS (D166)
 
+> ⚠️ **Révisée le 2026-12-20 par D185** : `docs/joueur/outils/conception_abri_etabli.md` (vue en perspective au
+> lieu de I1 « de face », abri de jardin neuf, établi complet + mini-jeux ; §3, §5 et §7 supplantés).
+
 FIGÉE le 2026-12-20 (`/conception`, arbitrages de Nico en deux lots). Source : [D166](../../../DETTE.md)
 (retour F5 du 2026-12-17 : « sous l'abri il n'y a pas assez de place pour lire les outils, et les arbres devant ne sont
 pas transparents → les onglets prennent tout l'écran et montrent la pièce, où l'on clique directement les objets »).

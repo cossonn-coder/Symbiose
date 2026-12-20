@@ -1,22 +1,25 @@
-# Sprint INTÉRIEUR ATELIER (D166, 2ᵉ sprint) — état partagé
+# Sprint INTÉRIEUR ATELIER (D185, 3ᵉ des 4 sprints — réécrit) — état partagé
 
-> ⏸ **EN ATTENTE depuis le 2026-12-20** : bloqué par [D185](../../../../DETTE.md) (pièce en perspective + établi de jardin). Ne PAS lancer avant la reprise de conception D185, qui réécrira ces kickoffs.
-
-Conception FIGÉE le 2026-12-20 : `docs/rendu/splatting/conception_interieurs_splats.md` (§5 pour ce sprint).
-**Préalable : `sprint_interieur_appentis` CLOS** (nœud de pièce générique, échelle, outils de face, ranger à un lieu).
-Golden `bce813af…` intact à tous les tronçons. Absorbe D178 (b). Pas de DeepSeek.
+Conception FIGÉE le 2026-12-20 : `docs/joueur/outils/conception_abri_etabli.md` (§3, §4, §5 effets de `q`).
+Les kickoffs D166 (vue de face) sont gardés sous `supplante/`. **Préalable : `sprint_perspective_interieurs` CLOS**
+(caméra en perspective, ancres, tables de places). Suite : `sprints/joueur/gestes/sprint_minijeux_atelier/`.
+Golden `bce813af…` **intact à tous les tronçons**. Absorbe D178 (b). Pas de DeepSeek. Jamais `test_epaisseur_500ans`.
 
 ## Décisions clés
-- Même nœud de pièce que l'appentis, autre décor + table de places. Vue de face, lumière fixe par la fenêtre.
-- Établi + étau au centre → menu : construire (panier, tuteurs), Emmancher, Démonter l'atelier.
-- Outils d'atelier (marteau, rabot, vilebrequin, maillet, équerre) = DÉCOR, bulle seule, aucune mécanique.
-- Avant l'Atelier bâti : onglet Atelier = page texte actuelle (`AtelierPanel`) ; bâti → pièce (onglet + clic bâtiment).
+- Atelier = construire / entretenir / réparer. **Un seul établi complet, à GAUCHE** (mur le plus visible),
+  une place par objet, vide tant qu'il n'est pas possédé (pas de silhouette : on ne révèle pas le catalogue).
+- Objets d'établi : pierre (kit de départ, à l'abri — se range aussi à l'atelier), **meule, étau, brosse, huile de
+  lin** (petite mécanique), enclumette, lime (bulle) — commandés au catalogue du Magazine.
+- Les actions reçoivent une **qualité `q ∈ [0,1]`** (défaut 1.0 = comportement d'avant) ; les mini-jeux qui la
+  produisent sont le sprint suivant. Ici la vue envoie `q = 1`.
 
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_cuisson_atelier.md` — décor de l'atelier en panneaux | à faire |
-| ② | `02_vue_atelier.md` — pièce de l'atelier, menus de l'établi, banc, clôture + §F5 | à faire |
+| ① | `01_moteur_etabli.md` — objets d'établi, meule/étau/brosse/huile, paramètre `q`, pont | à faire |
+| ② | `02_cuisson_decor_atelier.md` — décor de l'atelier + établi à gauche, places | à faire |
+| ③ | `03_cuisson_objets_etabli.md` — objets d'établi et outils à leur place | à faire |
+| ④ | `04_vue_atelier.md` — pièce de l'atelier, menus, banc, §F5 | à faire |
 
 ## REPRISE
-EN ATTENTE de `/conception` D185 ; les kickoffs 01/02 seront révisés (vue en perspective, une seule caméra).
+Vérifier que `sprint_perspective_interieurs` est clos, puis lancer ① (`/sprint-auto sprint_interieur_atelier`).

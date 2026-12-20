@@ -1,0 +1,26 @@
+# ④ Vue Godot — l'abri et l'appentis en perspective (sprint PERSPECTIVE DES INTÉRIEURS, D185)
+
+Lire d'abord : `CLAUDE.md`, `00_etat.md` (§①-③ : noms de familles, ancres, places), conception §1-§3,
+`sprint_interieur_appentis/00_etat.md` §④ (nœud de pièce, table de places, banc). Vue C#. Golden **INCHANGÉ**.
+
+## À faire
+1. **Chargement** : pièces posées par leur **ancre écran** du manifeste (plus d'attache « centre du cadre »
+   uniforme) — adapter `visuals/InterieurSplats.cs` / `world/PieceInterieure.cs` sans casser le contrat `IContenuPiece`.
+2. **Table de l'abri** (ex. `world/PlacesAbri.cs`) : outils `lieu == "abri"` présents à leur place ; possédés ailleurs
+   → silhouette + bulle « où » ; jamais possédés → rien ; menus Prendre / Affûter (si émoussé ET pierre présente) /
+   Ranger ici (`lieu: "abri"`).
+3. **Table de l'appentis** (`world/PlacesAppentis.cs` réduite aux ressources + hache + broyeur) : bulles du stock
+   comme D166 ; hache : Prendre / Ranger ici (`lieu: "appentis"` si le ① de l'abri l'a gardé ainsi — relire son §①).
+4. **Accès** : clic sur l'abri au jardin + onglet « Abri » → pièce de l'abri ; clic sur l'appentis + onglet
+   « Appentis » → pièce de l'appentis (remplace le chemin provisoire du sprint ABRI ②).
+5. **Banc** `tools/capture_vm.sh -b full --interieur abri|appentis` (états vide / plein / mêlé + bulle + menu) →
+   `planche/piece_abri_*.png`, `planche/piece_appentis_*.png`. LIRE les images.
+6. **Clôture** : `00_etat.md` §④ + **§F5** exhaustive (accès ×2 par pièce, pause, places, silhouettes, bulles, menus,
+   perspective ressentie, grandes résolutions) ; LDC ; `DETTE.md` (D185 : sprint 2/4 clos côté code) ; `BACKLOG.md` ;
+   journal.
+
+## Ne PAS faire
+Pas de moteur ; pas d'atelier ; ne pas supprimer `AppentisPanel` ni le code D166 supplanté.
+
+## Vérifier
+Golden `bce813af…` ; `dotnet build` vert, 0 avertissement neuf ; images lues.
