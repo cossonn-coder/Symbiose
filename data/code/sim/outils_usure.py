@@ -30,7 +30,7 @@ et `sim.vigueur` ; lit l'état des outils directement (pas d'import de
 from __future__ import annotations
 
 from constants import PLOT_CM
-from sim import vigueur
+from sim import maitrise, vigueur
 from sim.outils import OUTILS, outil_servant
 
 CLE = "outils_objets"   # même clé que `sim.outils_objets.CLE`
@@ -71,7 +71,15 @@ SEUIL_MANCHE_USE = 0.5
 # jamais par un littéral.
 APPENTIS = "appentis"
 ATELIER = "atelier"
-RANGES = (APPENTIS, ATELIER)
+# ABRI DE JARDIN ① (D185 §1) : troisième lieu, celui des OUTILS. Posé par le pont dans
+# les mondes de jeu (`sim/abri_lieu.py`, même clé lue ici sans import → pas de cycle).
+# Tant qu'il existe, l'appentis ne reçoit plus que la HACHE (sa place est au billot) ;
+# monde sans abri (bancs, tests) → règles d'avant, inchangées.
+ABRI = "abri"
+ABRI_CLE = "abri_lieu"
+HACHE = "hache"
+PIERRE = "pierre"   # pierre à aiguiser : requise pour affûter dans un monde à abri
+RANGES = (APPENTIS, ABRI, ATELIER)
 # Lieux à l'abri : rangé, ou encore dans son colis à la boîte.
 ABRIS = RANGES + ("boite",)
 # Ancien nom du lieu rangé (D149, Atelier abstrait) : la table de migration douce
@@ -119,9 +127,40 @@ def atelier_bati(game_state: dict, player: str) -> bool:
     return ((game_state.get("atelier") or {}).get(player) or {}).get("etat") == "bati"
 
 
-def lieu_rangement(game_state: dict, player: str) -> str:
-    """Où l'on range par défaut (G7) : l'Atelier s'il est bâti, sinon l'appentis."""
-    return ATELIER if atelier_bati(game_state, player) else APPENTIS
+def abri_present(game_state: dict) -> bool:
+    """Le monde a-t-il son abri de jardin (monde de jeu) ? Lecture pure."""
+    return game_state.get(ABRI_CLE) is not None
+
+
+def lieu_abri(game_state: dict, outil: str | None = None) -> str:
+    """Le lieu rangé « de la maison » d'un outil (livraison directe, démontage de
+    l'Atelier) : l'abri, sauf la hache qui retourne au billot de l'appentis. Monde
+    sans abri → l'appentis, comme avant."""
+    if abri_present(game_state) and outil != HACHE:
+        return ABRI
+    return APPENTIS
+
+
+def lieu_rangement(game_state: dict, player: str, outil: str | None = None) -> str:
+    """Où l'on range par défaut. Monde à abri (D185 §1) : l'abri (la hache : l'appentis),
+    même si l'Atelier est bâti — l'Atelier se choisit (`ranger(lieu=...)`). Sans abri
+    (G7, inchangé) : l'Atelier s'il est bâti, sinon l'appentis."""
+    if abri_present(game_state) or not atelier_bati(game_state, player):
+        return lieu_abri(game_state, outil)
+    return ATELIER
+
+
+def refus_lieu(game_state: dict, player: str, outil: str, lieu: str) -> str | None:
+    """Pourquoi `outil` ne peut pas être rangé à `lieu` (en mots), ou None. Lecture pure."""
+    if lieu not in RANGES:
+        return f"on ne range pas à « {lieu} »"
+    if lieu == ATELIER and not atelier_bati(game_state, player):
+        return "pas d'atelier bâti"
+    if lieu == ABRI and not abri_present(game_state):
+        return "pas d'abri dans ce jardin"
+    if lieu == APPENTIS and abri_present(game_state) and outil != HACHE:
+        return "à l'appentis, le bois ; les outils vont à l'abri"
+    return None
 
 
 # --- Lecture ------------------------------------------------------------------
@@ -282,17 +321,28 @@ def tick_usure_outils(game_state: dict) -> None:
 
 
 def affuter(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
-    """Affûter la lame d'un outil RANGÉ (appentis ou Atelier, une pierre suffit) : lame → 1.
-    Coût FAIBLE, payé en entier ou refusé. Le métal rouillé ne se répare pas."""
-    obj = (_objets(game_state, player) or {}).get(outil)
+    """Affûter la lame d'un outil RANGÉ : lame → 1. Coût FAIBLE, payé en entier ou
+    refusé. Le métal rouillé ne se répare pas.
+    ABRI DE JARDIN ① (D185 §1) : dans un monde à abri, on affûte à l'abri ou à
+    l'Atelier (pas au billot de l'appentis), et il faut la PIERRE au même lieu que
+    l'outil — refus en mots AVANT dépense. Sans abri (bancs) : tout lieu rangé, sans
+    pierre, comme avant."""
+    objs = _objets(game_state, player) or {}
+    obj = objs.get(outil)
     if obj is None:
         return False, f"{outil} : pas à toi"
     if "lame" not in obj["pieces"]:
         return False, f"{outil} : rien à affûter"
-    if obj["lieu"] not in RANGES:
+    lieux = (ABRI, ATELIER) if abri_present(game_state) else RANGES
+    if obj["lieu"] not in lieux:
         return False, f"{outil} : à ranger à l'abri pour l'affûter"
+    pierre = objs.get(PIERRE)
+    if abri_present(game_state) and (pierre is None or pierre["lieu"] != obj["lieu"]):
+        return False, "il te faudrait une pierre"
     if vigueur.spend(game_state, player, COUT_AFFUTER) < 1.0:
         return False, "trop las pour affûter"
     obj["pieces"]["lame"] = 1.0
     _histoire(game_state, player)["affute"] = True
+    if pierre is not None:   # s'en servir, c'est la connaître (fiche d'encyclopédie)
+        maitrise.decouvrir(game_state, player, OUTILS[PIERRE]["fiche"])
     return True, f"{outil} affûté"

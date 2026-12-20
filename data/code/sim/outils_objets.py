@@ -7,6 +7,8 @@ Avant ce sprint, posséder un outil n'était qu'un MARQUEUR (`posseder_secateur`
 l'outil n'existait nulle part. Ici chaque outil possédé a un LIEU :
   - `jardin`  : posé au sol, position continue (x_cm, y_cm) dans le repère MONDE ;
   - `appentis` : rangé, à l'abri (APPENTIS VISIBLE ①, D153 §3 — ex-`atelier`) ;
+  - `abri`    : rangé à l'abri de jardin (ABRI DE JARDIN ①, D185) — le lieu des outils
+                dans un monde de jeu ; l'appentis n'y garde que la hache ;
   - `main`    : tenu — l'outil ACTIF, un seul à la fois ;
   - `porte`   : sur soi, pas en main (INVENTAIRE DES OUTILS ①, D153 §2) ;
   - `boite`   : colis livré pas encore pris (le ④ s'en servira).
@@ -46,9 +48,9 @@ from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
 from sim.outils import _possede   # possession par marqueur (INTÉRIEUR APPENTIS ①)
 from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
-from sim.outils_usure import APPENTIS, migrer_lieux   # lieu rangé (APPENTIS VISIBLE ①)
-from sim.outils_usure import lieu_rangement          # Atelier bâti s'il existe (ATELIER BÂTI ①)
-from sim.outils_usure import ATELIER, RANGES, atelier_bati   # « Ranger ici » (INTÉRIEUR APPENTIS ①)
+from sim.outils_usure import migrer_lieux   # lieux anciens (APPENTIS VISIBLE ①)
+from sim.outils_usure import lieu_rangement          # abri / Atelier bâti / appentis (ABRI DE JARDIN ①)
+from sim.outils_usure import refus_lieu              # « Ranger ici » (INTÉRIEUR APPENTIS ①, ABRI ①)
 
 CLE = "outils_objets"
 
@@ -61,9 +63,9 @@ DISTANCE_MUR_CM = (100.0, 300.0)
 MARGE_MONDE_CM = 50.0      # jamais au ras du bord du monde
 
 # Ranger à l'abri = un aller-retour à la maison : coût FAIBLE (§2.3).
-# `LIEU_RANGEMENT` = où arrive un outil acheté sans colis. Le geste `ranger` va, lui,
-# à l'Atelier s'il est bâti, sinon à l'appentis (`lieu_rangement`, ATELIER BÂTI ① G7).
-LIEU_RANGEMENT = APPENTIS
+# Où arrive un outil acheté sans colis : `sim.outils_usure.lieu_abri` (l'abri de jardin
+# dans un monde de jeu, la hache à l'appentis ; l'appentis sans abri). Le geste `ranger`
+# va à `lieu_rangement` (ABRI DE JARDIN ①, D185 ; ex-`LIEU_RANGEMENT`, retiré).
 COUT_RANGER = 2.0          # placeholder, calibrage F5
 
 # Capacité de l'inventaire (D153 §2, I2) : placeholders de calibrage F5.
@@ -216,7 +218,7 @@ def init_outils_depart(game_state: dict, player: str) -> dict:
 
 
 def livrer(game_state: dict, player: str, outil: str, lieu: str) -> bool:
-    """Fait exister un outil acquis à `lieu` (`LIEU_RANGEMENT` pour un achat direct,
+    """Fait exister un outil acquis à `lieu` (`lieu_abri` pour un achat direct,
     `boite` au ④). No-op (False) dans un monde sans outils incarnés, ou si l'outil
     existe déjà (on ne double pas un objet)."""
     objs = objets(game_state, player)
@@ -281,28 +283,27 @@ def poser(game_state: dict, player: str, outil: str, x_cm, y_cm) -> tuple[bool, 
 
 def ranger(game_state: dict, player: str, outil: str | None = None,
            lieu: str | None = None) -> tuple[bool, str]:
-    """Range l'outil porté désigné (défaut : l'actif) à l'abri — l'Atelier s'il est
-    bâti, sinon l'appentis. Coût Vigueur FAIBLE, payé en entier ou refusé (un outil
-    n'est pas « à moitié rangé »).
-    INTÉRIEUR APPENTIS ① (D166 §4) : `lieu` optionnel = « Ranger ICI » depuis la pièce
-    vue de face. Il doit être un lieu rangé (`RANGES`) qui existe dans ce monde :
-    l'atelier seulement s'il est BÂTI ; l'appentis toujours (c'est déjà le lieu par
-    défaut de tout monde, opt-in ou non). Refus en mots AVANT toute dépense. None =
-    choix automatique, à l'identique d'avant."""
-    if lieu is not None and lieu not in RANGES:
-        return False, f"on ne range pas à « {lieu} »"
-    if lieu == ATELIER and not atelier_bati(game_state, player):
-        return False, "pas d'atelier bâti"
+    """Range l'outil porté désigné (défaut : l'actif) à l'abri — `lieu_rangement` :
+    l'abri de jardin dans un monde de jeu (la hache : l'appentis, ABRI DE JARDIN ①),
+    sinon l'Atelier s'il est bâti, sinon l'appentis. Coût Vigueur FAIBLE, payé en
+    entier ou refusé (un outil n'est pas « à moitié rangé »).
+    INTÉRIEUR APPENTIS ① (D166 §4) : `lieu` optionnel = « Ranger ICI » depuis une
+    pièce. Il doit être un lieu rangé qui existe dans ce monde et qui accueille cet
+    outil (`refus_lieu` : atelier BÂTI, abri présent, appentis = hache seule quand
+    l'abri existe). Refus en mots AVANT toute dépense. None = choix automatique."""
     if outil is None:
         outil = en_main(game_state, player)
         if outil is None:
             return False, "rien en main à ranger"
+    refus = None if lieu is None else refus_lieu(game_state, player, outil, lieu)
+    if refus is not None:
+        return False, refus
     obj = (objets(game_state, player) or {}).get(outil)
     if obj is None or obj["lieu"] not in SUR_SOI:
         return False, f"{outil} : pas sur toi"
     if vigueur.spend(game_state, player, COUT_RANGER) < 1.0:
         return False, "trop las pour aller ranger"
-    lieu = lieu or lieu_rangement(game_state, player)
+    lieu = lieu or lieu_rangement(game_state, player, outil)
     obj.update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
     return True, f"{outil} rangé à l'{lieu}"
 
@@ -333,7 +334,7 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     if lieu != "porte" and len(portes(game_state, player)) >= capacite(game_state, player):
         vieux = min(portes(game_state, player),
                     key=lambda o: objs[o].get("activation", 0))
-        lieu = lieu_rangement(game_state, player)
+        lieu = lieu_rangement(game_state, player, vieux)
         objs[vieux].update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
     saisir(game_state, player, outil)
 

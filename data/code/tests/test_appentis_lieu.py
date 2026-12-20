@@ -81,10 +81,11 @@ def test_lieu_range():
     OO.saisir(gs, J, "secateur")
     ok, msg = OO.ranger(gs, J, "secateur")
     obj = OO.objets(gs, J)["secateur"]
-    check("ranger → lieu appentis", ok and obj["lieu"] == "appentis" == obj["retour"], msg)
+    # ABRI DE JARDIN ① (D185) : en monde de jeu, l'outil va à l'ABRI (plus à l'appentis).
+    check("ranger → lieu abri", ok and obj["lieu"] == "abri" == obj["retour"], msg)
     obj["pieces"]["lame"] = 0.3
     ok, msg = OU.affuter(gs, J, "secateur")
-    check("affûter à l'appentis", ok and obj["pieces"]["lame"] == 1.0, msg)
+    check("affûter à l'abri (pierre du kit)", ok and obj["pieces"]["lame"] == 1.0, msg)
     # ATELIER BÂTI ① : `atelier` redevient un lieu RÉEL — la migration est retirée.
     obj.update(lieu="atelier", retour="atelier")
     check("`atelier` est un lieu réel (plus de migration vers l'appentis)",

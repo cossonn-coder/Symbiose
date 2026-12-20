@@ -42,6 +42,7 @@ from sim.actions.deblocage import marquer_action, evaluer_deblocages, condition_
 from sim.actions.paillage import mulch_stock
 from sim.outils import OUTILS, MATERIAUX, _possede
 from sim import outils_objets as OO
+from sim.outils_usure import lieu_abri   # ABRI DE JARDIN ① : où arrive un outil hors colis
 
 CLE = "boite"
 
@@ -137,10 +138,11 @@ def _recevoir_outil(game_state: dict, player: str, outil: str) -> None:
     obj = objs[outil]
     # INVENTAIRE ① (D153 §2) : l'outil pris va SUR SOI s'il reste de la place, sinon
     # à l'abri — plus de rangement forcé de l'outil tenu.
+    rangé = lieu_abri(game_state, outil)   # ABRI DE JARDIN ① : l'abri (la hache : l'appentis)
     if spec["en_main"] and len(OO.portes(game_state, player)) < OO.capacite(game_state, player):
-        obj.update(lieu="porte", retour=OO.LIEU_RANGEMENT)
+        obj.update(lieu="porte", retour=rangé)
     else:
-        obj.update(lieu=OO.LIEU_RANGEMENT, retour=OO.LIEU_RANGEMENT)
+        obj.update(lieu=rangé, retour=rangé)
 
 
 def prendre_colis(game_state: dict, player: str) -> tuple[bool, str, list[str]]:

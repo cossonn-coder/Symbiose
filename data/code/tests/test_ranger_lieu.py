@@ -8,6 +8,7 @@ Couvre (kickoff `sprints/rendu/splatting/sprint_interieur_appentis/01_moteur_pon
   3. `lieu="atelier"` non bâti → refus en mots, Vigueur NON payée, outil toujours sur soi.
   4. Lieu hors `RANGES` → refus, Vigueur non payée.
   5. Pont : clé `lieu` relayée ; type invalide → erreur ; `materiel_possede` au snapshot.
+     ABRI DE JARDIN ① (D185) : en monde de jeu, `appentis` refusé pour la bêche, `abri` admis.
 
 Usage (depuis data/code/) :
   python3 -m tests.test_ranger_lieu
@@ -95,9 +96,15 @@ def test_pont():
     check("lieu=atelier non bâti → refus relayé",
           rep["ok"] and not rep["result"]["applied"]
           and OO.objets(gs, J)["beche"]["lieu"] in OO.SUR_SOI, rep["result"]["message"])
+    # ABRI DE JARDIN ① (D185) : monde de jeu = abri présent → l'appentis ne reçoit
+    # plus que la hache ; la bêche se range à l'abri.
     rep = srv.cmd_ranger_outil({"lieu": "appentis"})
-    check("lieu=appentis relayé → appentis",
-          rep["result"]["applied"] and OO.objets(gs, J)["beche"]["lieu"] == "appentis",
+    check("lieu=appentis (bêche, abri présent) → refus relayé",
+          not rep["result"]["applied"]
+          and OO.objets(gs, J)["beche"]["lieu"] in OO.SUR_SOI, rep["result"]["message"])
+    rep = srv.cmd_ranger_outil({"lieu": "abri"})
+    check("lieu=abri relayé → abri",
+          rep["result"]["applied"] and OO.objets(gs, J)["beche"]["lieu"] == "abri",
           rep["result"]["message"])
     joueur = srv._snapshot()["player"]
     check("snapshot : materiel_possede présent (liste)",

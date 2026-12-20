@@ -208,6 +208,18 @@ OUTILS: dict[str, dict] = {
         "gestes": ("poser_bac",), "en_main": False,
         "pieces": (), "provenance": "catalogue",
     },
+    # --- Objet d'ÉTABLI du kit de départ (ABRI DE JARDIN ①, D185 §4) --------------
+    # La pierre à aiguiser n'ouvre aucun geste : elle est REQUISE pour affûter dans un
+    # monde à abri (`sim/outils_usure.affuter`). Posée rangée à l'abri à l'ouverture
+    # (`sim/abri_lieu.equiper`) ; sa fiche se découvre au premier affûtage.
+    "pierre": {
+        "marqueur": "posseder_pierre",
+        "cout_vigueur": 10.0,   # pas vendue aujourd'hui ; placeholder F5
+        "offre": False,
+        "fiche": "pierre-à-aiguiser",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "depart",
+    },
 }
 
 # Champs ajoutés par OUTILS INCARNÉS ① à chaque entrée :
@@ -217,7 +229,8 @@ OUTILS: dict[str, dict] = {
 #                    la girouette, qui restent gérés comme avant (posséder suffit) ;
 #   - `pieces`     : `lame` / `manche` / `metal`, usées par `sim/outils_usure.py` (②).
 #                    Toute lame porte aussi `metal` : elle rouille dehors (doc §3) ;
-#   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③).
+#   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③),
+#                    `depart` (kit de départ rangé à l'abri : la pierre, ABRI DE JARDIN ①).
 # OUTILS INCARNÉS ④ : `offre` veut désormais dire « au CATALOGUE » (commande livrée
 # par colis, `sim/catalogue.py`) ; `cout_vigueur` = prix de la commande. L'Atelier ne
 # vend plus rien.
@@ -335,8 +348,9 @@ def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
     # OUTILS INCARNÉS ① : l'outil acheté devient un OBJET rangé à l'abri (l'appentis
     # depuis APPENTIS VISIBLE ① ; no-op dans un monde sans outils incarnés). Import
     # différé : `outils_objets` lit ce registre, l'importer en tête ferait un cycle.
-    from sim.outils_objets import livrer, LIEU_RANGEMENT
-    livrer(game_state, player, outil, LIEU_RANGEMENT)
+    from sim.outils_objets import livrer
+    from sim.outils_usure import lieu_abri   # ABRI DE JARDIN ① : l'abri, la hache à l'appentis
+    livrer(game_state, player, outil, lieu_abri(game_state, outil))
     if "fiche" in OUTILS[outil]:
         maitrise.decouvrir(game_state, player, OUTILS[outil]["fiche"])
     evaluer_deblocages(game_state, player)

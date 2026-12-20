@@ -391,6 +391,20 @@ FICHES_OUTIL: dict[str, dict[int, str]] = {
            "par plaisir plus que par besoin.",
     },
 
+    # --- Objet d'ÉTABLI (ABRI DE JARDIN ①, D185 §4) -------------------------------
+    "pierre-à-aiguiser": {
+        1: "Une pierre plate et longue, au grain fin, qu'on humecte avant de la passer "
+           "le long d'une lame. Elle tient dans la main et vit à l'abri, près des outils.",
+        2: "La pierre rend le FIL d'une lame émoussée : sécateur, greffoir, serpe. On la "
+           "mouille, on tient l'angle de la lame et on glisse régulièrement d'un bout à "
+           "l'autre du tranchant. Une lame vive coupe net et cicatrise propre ; une lame "
+           "émoussée écrase et blesse, et fatigue le bras.",
+        3: "Un coup de pierre souvent vaut mieux qu'un grand affûtage rarement : la lame "
+           "qu'on entretient ne s'use presque pas. Et l'outil rangé sec, essuyé après "
+           "l'usage, garde son fil bien plus longtemps — le meilleur affûtage est celui "
+           "que le soin a rendu inutile.",
+    },
+
     "anémomètre": {
         1: "Un mât léger coiffé d'une croix de bras, au bout desquels tournent des "
            "coupelles creuses. Plus le vent est fort, plus elles tournent vite.",

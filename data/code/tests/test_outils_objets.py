@@ -159,8 +159,9 @@ def test_pont():
           and r.get("outil_requis") == "arrosoir"
           and V.ensure_player(gs, J)["courante"] == v0, r)
     snap = srv.cmd_snapshot({})["snapshot"]["player"]
-    check("snapshot : trois outils au jardin + table gestes_outil",
-          [o["id"] for o in snap["outils"]] == ["secateur", "arrosoir", "beche"]
+    # ABRI DE JARDIN ① (D185) : + la pierre à aiguiser du kit, rangée à l'abri.
+    check("snapshot : trois outils au jardin (+ pierre à l'abri) + table gestes_outil",
+          [o["id"] for o in snap["outils"]] == ["secateur", "arrosoir", "beche", "pierre"]
           and snap["gestes_outil"]["arroser"] == "arrosoir", snap["outils"])
     check("snapshot : arroser reste SU (palette honnête)",
           "arroser" in snap["gestes_debloques"])
@@ -179,8 +180,8 @@ def test_pont():
           rep["result"]["applied"] and arr["lieu"] == "jardin")
     srv.cmd_saisir_outil({"outil": "beche"})
     rep = srv.cmd_ranger_outil({})
-    check("ranger_outil → bêche à l'atelier",
-          rep["result"]["applied"] and OO.objets(gs, J)["beche"]["lieu"] == "appentis")
+    check("ranger_outil → bêche à l'abri (monde de jeu, ABRI DE JARDIN ①)",
+          rep["result"]["applied"] and OO.objets(gs, J)["beche"]["lieu"] == "abri")
 
 
 def test_inventaire():

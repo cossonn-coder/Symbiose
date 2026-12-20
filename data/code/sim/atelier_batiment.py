@@ -36,7 +36,7 @@ from sim import appentis as AP
 from sim import vigueur
 from sim.actions.deblocage import _a_evenement
 from sim.actions.gestes import appliquer_deracinage
-from sim.outils_usure import APPENTIS, ATELIER
+from sim.outils_usure import ATELIER, lieu_abri
 
 CLE = "atelier"
 MARQUEUR_PERMIS = "atelier_permis"
@@ -239,9 +239,10 @@ def demonter_atelier(game_state: dict, player: str) -> tuple[bool, str]:
         for r, c in sorted(plots):        # sol tassé par les murs et les pas
             sol.set(r, c, sol.at_plot(r, c) * (1.0 - TASSEMENT))
     AP.ajouter_bois_mele(game_state, player, at["masse_bois"] * PART_BOIS_RECUP, 0.0)
-    for obj in ((game_state.get("outils_objets") or {}).get(player) or {}).values():
-        if obj["lieu"] == ATELIER:
-            obj.update(lieu=APPENTIS, retour=APPENTIS)
+    for outil, obj in ((game_state.get("outils_objets") or {}).get(player) or {}).items():
+        if obj["lieu"] == ATELIER:   # ABRI DE JARDIN ① : à l'abri s'il existe (hache : appentis)
+            lieu = lieu_abri(game_state, outil)
+            obj.update(lieu=lieu, retour=lieu)
     del game_state[CLE][player]
     _log(game_state, f"  🪵 Atelier démonté ({at['tile']})")
     return True, "l'atelier est démonté, le bois rangé à l'appentis"

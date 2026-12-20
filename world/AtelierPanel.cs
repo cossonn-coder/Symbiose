@@ -75,12 +75,12 @@ namespace Symbiose
 			var etat = o["etat"].AsGodotArray();
 			var pieces = o["pieces"].AsGodotDictionary();
 			Ligne($"• {WorldView.NomObjet(id)} — {Lieu(lieu)} — {EtatEnMots(etat)}");
-			if (lieu == "appentis" || lieu == "porte")   // D5 : en main + geste armé ; refus → message en tête
+			if (lieu == "appentis" || lieu == "abri" || lieu == "porte")   // D5 : en main + geste armé ; refus → message en tête
 				Bouton($"Prendre le {WorldView.NomObjet(id)}", () => Bridge.SaisirOutil(id),
 					   resp => { if (Applique(resp)) SurPris?.Invoke(id); });
 			if (lieu == "main" || lieu == "porte")   // inventaire ② : tout outil porté se range
 				Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
-			if (lieu != "appentis") return;   // rangé (appentis visible ①, ex-« atelier »)
+			if (lieu != "appentis" && lieu != "abri") return;   // rangé (appentis visible ① ; abri ①, D185)
 			if (Contient(etat, "emousse")) Bouton($"Affûter le {WorldView.NomObjet(id)}", () => Bridge.Affuter(id));
 			bool abime = Contient(etat, "manche_casse") || Contient(etat, "sans_manche") || Contient(etat, "manche_use");
 			if (!pieces.ContainsKey("manche") || !abime || ap == null) return;
@@ -133,7 +133,7 @@ namespace Symbiose
 		internal static string Lieu(string lieu) => lieu switch   // aussi la bulle de la pièce (PlacesAppentis)
 		{
 			"main" => "en main", "porte" => "sur toi", "appentis" => "rangé à l'appentis", "jardin" => "laissé au jardin",
-			"atelier" => "rangé à l'atelier",
+			"atelier" => "rangé à l'atelier", "abri" => "rangé à l'abri",
 			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
 		};
 

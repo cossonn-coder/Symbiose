@@ -1090,7 +1090,14 @@ from __future__ import annotations
 #       optionnel (`appentis` | `atelier` bâti ; refus en mots sinon, sans Vigueur) ;
 #       `player.materiel_possede` = [noms] possédés sans objet incarné (tuteurs,
 #       girouette). Golden neutre.
-ENGINE_VERSION = "0.6.43"
+# 0.6.44 (ABRI DE JARDIN ①, D185 §1) : `world.abri` = {x0_cm, y0_cm, x1_cm, y1_cm,
+#       cote, hauteur_cm} au pignon OPPOSÉ à `world.appentis` (None hors jeu). Lieu
+#       d'outil `abri` : défaut de `ranger_outil` et des livraisons hors colis dans un
+#       monde de jeu ; `ranger_outil {lieu: "abri"}` accepté ; `lieu: "appentis"` réservé
+#       à la hache (refus en mots sinon). `player.outils` gagne `pierre` (provenance
+#       `depart`, lieu `abri`, sans pièces) ; `affuter` exige la pierre au même lieu que
+#       l'outil (abri ou atelier) — « il te faudrait une pierre ». Golden neutre.
+ENGINE_VERSION = "0.6.44"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

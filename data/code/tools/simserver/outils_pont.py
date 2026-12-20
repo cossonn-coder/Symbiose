@@ -26,6 +26,8 @@ plus au changement de geste). Le geste ARME son outil s'il est porté (`OO.armer
 
 INTÉRIEUR APPENTIS ① (D166, 0.6.43) : `ranger_outil` prend aussi un `lieu` optionnel
 (`appentis` / `atelier`, « Ranger ici » depuis la pièce de face) ; absent = choix auto.
+ABRI DE JARDIN ① (D185, 0.6.44) : `lieu` accepte aussi `abri` ; la règle (appentis = hache
+seule quand l'abri existe) vit dans `sim/outils_usure.refus_lieu`.
 
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.

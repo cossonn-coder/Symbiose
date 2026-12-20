@@ -215,7 +215,8 @@ def test_abri_construction_demontage():
     check("chantier : on ne construit pas encore", not ok and "atelier" in msg, msg)
     AB.lire(gs, J)["etat"] = "bati"
     OO.saisir(gs, J, "beche")
-    ok, msg = OO.ranger(gs, J, "beche")
+    # ABRI DE JARDIN ① (D185) : le défaut est l'abri ; l'Atelier se CHOISIT.
+    ok, msg = OO.ranger(gs, J, "beche", lieu="atelier")
     check("ranger → à l'Atelier bâti", ok and OO.objets(gs, J)["beche"]["lieu"] == "atelier", msg)
     ok, msg = AC.construire(gs, J, "tuteurs")
     check("Atelier bâti : on construit", ok, msg)
@@ -232,6 +233,7 @@ def test_abri_construction_demontage():
     secateur = OO.objets(gs, J)["secateur"]
     secateur.update(lieu="atelier", retour="atelier")
     secateur["pieces"]["lame"] = 0.3
+    OO.objets(gs, J)["pierre"].update(lieu="atelier", retour="atelier")   # ABRI ① : pierre au même lieu
     ok, _ = OU.affuter(gs, J, "secateur")
     check("affûter à l'Atelier", ok and secateur["pieces"]["lame"] == 1.0)
     check("l'Atelier est un abri (pas de rouille)", "atelier" in OU.ABRIS)

@@ -36,6 +36,7 @@ from sim.outils_objets import init_outils_depart   # outils trouvés au jardin (
 from sim.appentis import etat as appentis_etat     # appentis des bois (outils incarnés ③)
 from sim.catalogue import etat as boite_etat       # boîte aux lettres (outils incarnés ④)
 from sim.appentis_lieu import poser as poser_appentis   # appentis au pignon (D153 §3)
+from sim import abri_lieu   # abri de jardin au pignon opposé + pierre (D185, 0.6.44)
 # Registre des bancs d'essai (sprint dédié) : mondes paramétrés montés par
 # `init config="<banc>"` pour forcer/observer un signe. Import au niveau module
 # (paquet `bancs/` au sommet, peut tout importer) ; jamais monté pour smoke/full.
@@ -273,6 +274,8 @@ class CommandsMixin:
             appentis_etat(game_state, game_state["current_player"])   # ③ : l'appentis, vide
             boite_etat(game_state, game_state["current_player"])      # ④ : la boîte, vide
             poser_appentis(game_state)   # APPENTIS VISIBLE ① : le lieu, contre un pignon
+            abri_lieu.poser(game_state)  # ABRI DE JARDIN ① : l'autre pignon, lieu des outils
+            abri_lieu.equiper(game_state, game_state["current_player"])   # la pierre, à l'abri
             # Option d'init « Panier offert (test) » (FINITIONS INVENTAIRE ①, D163 g,
             # 0.6.38), patron `vigueur_infinie` : un panier posé à l'appentis → 3ᵉ case
             # d'inventaire (`outils_objets.capacite`) avant l'Atelier bâti. Monde à

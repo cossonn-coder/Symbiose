@@ -104,7 +104,10 @@ INSTRUMENTS: frozenset[str] = frozenset({"girouette", "anémomètre"})
 # `couper`, dont le tuple statique ne nomme que le sécateur ; découvertes à la
 # réception du colis (clé `fiche` du registre `sim/outils.py`).
 LAMES: frozenset[str] = frozenset({"coupe-branches", "scie"})
-OUTILS: frozenset[str] = (_MEMBRES_OBJETS - TECHNIQUES) | INSTRUMENTS | LAMES
+# Objets d'ÉTABLI (ABRI DE JARDIN ①, D185 §4) : aucun geste ne les touche ; la pierre
+# à aiguiser se découvre au premier affûtage (`sim/outils_usure.affuter`).
+ETABLI: frozenset[str] = frozenset({"pierre-à-aiguiser"})
+OUTILS: frozenset[str] = (_MEMBRES_OBJETS - TECHNIQUES) | INSTRUMENTS | LAMES | ETABLI
 
 # --- geste : les verbes d'action (clés de COUTS) -----------------------------
 GESTES: frozenset[str] = frozenset(COUTS)
