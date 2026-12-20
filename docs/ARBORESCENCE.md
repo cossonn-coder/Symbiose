@@ -114,7 +114,7 @@ dans la carte : leur nom est déductible du dossier.
 |---|---|
 | `vie_macro/` | `conception_faune_dediee.md`, `conception_saisonnalite_vie_macro.md`, `conception_vie_macro.md`, `conception_vie_macro_identifiable.md` |
 | `trophique/` | `conception_equilibre_invasion.md`, `conception_sommet_trophique.md` |
-| `pollinisation/` | `conception_pollinisation_cycle_vie.md` |
+| `pollinisation/` | `conception_pollinisation_cycle_vie.md`, `conception_nids_pollinisateurs.md` |
 | `mycelium/` | `conception_mycelium_interconnexions.md` |
 
 ### `joueur/` — mécaniques joueur

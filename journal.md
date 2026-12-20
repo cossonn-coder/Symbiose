@@ -287,6 +287,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-18 — sprint **LAMES BORNÉES** (D165 A) clos côté code : un seul geste `couper`, la lame borne et nomme, scie + coupe-branches, refus en rouge ; F5 attendu](journal/242_2026-12-18_sprint-lames-bornees-CLOS.md)
 - [2026-12-18 — sprint **GESTES DE MAIN** (D165 B) clos côté code : clic bref = pincer aimanté, maintenu + glissé = tirer (force ∝ durée), main 5 états, plante qui se tend ; pont 0.6.40, F5 attendu](journal/243_2026-12-18_sprint-gestes-de-main-CLOS.md)
 - [2026-12-18 — sprint **ATELIER BÂTI** (D153 ③) clos côté code : lettre de Gaston, Atelier posé sur 6×4 plots, chantier → bâti, effets de milieu, pose fantôme jugée par le moteur, debug Maj+F10 ; pont 0.6.42, F5 attendu](journal/244_2026-12-18_sprint-atelier-batiment-CLOS.md)
+- [2026-12-20 — conception **NIDS DES POLLINISATEURS** (D177) figée : terme NID qui limite osmie + bourdon, hampes sèches debout, couvain d'hiver, nichoir en cannes ; 6 tronçons ; dettes D180-D184](journal/245_2026-12-20_conception-nids-pollinisateurs-FIGEE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
