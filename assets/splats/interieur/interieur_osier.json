@@ -1,0 +1,22 @@
+{
+ "recette": "interieur_osier",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"fixe":[-0.39144712878957494,0.8062177826491069,0.3863703305156274],"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 1,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 1,
+ "vue": ["Interieur.osier"],
+ "notes": {"attache":"pied (milieu du bas de la botte, au sol)","px_par_cm":1.4671,"hauteur_cm":124,"teinte":"vert / qui sèche / sec = teinte de `osier`"},
+ "poses": {"botte":0},
+ "couches": ["osier","lien"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
+ "planches": {"x2_66":"interieur_osier_x2_66.png"},
+ "pieces": [
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"osier","planche":"x2_66","rect":[0,0,26,183],"attache":[21,182]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"lien","planche":"x2_66","rect":[27,0,14,75],"attache":[11,106]}
+ ]
+}

@@ -16,7 +16,7 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
 |---|---|---|
 | ① | `01_moteur_pont.md` — ranger à un lieu choisi, pont +1 patch | **FAIT** 2026-12-20 (pont 0.6.43, golden intact) |
 | ② | `02_cuisson_decor_outils.md` — décor en panneaux + 11 outils debout de face | **FAIT** 2026-12-20 (golden intact, build vert) |
-| ③ | `03_cuisson_stock.md` — fagots, osier, bois mêlé, feuilles, objets d'étagère | à faire |
+| ③ | `03_cuisson_stock.md` — fagots, osier, bois mêlé, feuilles, objets d'étagère | **FAIT** 2026-12-20 (golden intact, pas de C#) |
 | ④ | `04_vue_piece.md` — nœud de pièce générique, places, silhouettes, bulles, menus, banc, §F5 | à faire |
 
 ## Mesures / verdicts
@@ -63,6 +63,40 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
   - **Pour ④** : le broyeur (devant le râtelier) masque le bas des manches ; la pioche est ~3 cm sur le coin de la
     bêche — lisible à la planche, à juger au F5. Rampes de la planche = témoins, la palette par couche vient de la vue.
 
+- **③** (pure cuisson, golden `bce813af…` intact, aucun `.cs` touché) — 5 recettes, famille `interieur`, palier 2,66,
+  soleil et repère de `recettes/interieur.js`, **attache = PIED** de chaque objet (milieu du dessous) → la vue pose
+  l'attache sur `notes.places_px[…]` de `interieur_appentis` (places ③ du ② gardées telles quelles) :
+  - `interieur_fagot` : **10 poses** `<grosseur>_<droit|tordu>` ; couches `bois, bout, lien`. **Le pont a 5 mots de
+    grosseur, pas 3** (`_grosseur` : brin / doigt / manche / poignet / cuisse, table `notes.grosseur_mots`) → kickoff
+    corrigé. vert/qui sèche/sec = teinte de `bois`+`bout`. `notes.hauteur_cm[grosseur]` = pas d'EMPILEMENT des bottes
+    à la place `fagots`. court/long NON dessiné (longueur visuelle fixe 56 cm, la place fait ~54 cm).
+  - `interieur_osier` : 1 pose `botte` (124 cm debout contre le mur, tête en gerbe) ; couches `osier, lien`. Sert
+    aussi aux fagots dont le texte commence par « osier, » (le pont les range parmi les fagots).
+  - `interieur_bois_mele` / `interieur_feuilles` : poses `petit, moyen, gros`. **Mots → tailles** (`notes.taille_de`,
+    sur le mot de `quantite_en_mots`, après le « — » pour le bois mêlé) : une pincée, une poignée → petit ; une
+    brassée → moyen ; un panier plein, une pleine charretée → gros. encore solide / vermoulu = teinte. Feuilles :
+    couches `feuille, feuille_claire`.
+  - `interieur_objets` : poses `panier, pots, voile, tuteurs` (une pièce chacun) ; couches `osier, pot, voile, bois,
+    bout, lien` ; place = `notes.places` (panier → place `paniers` : la vue répète le panier `paniers` fois, décalé).
+    Voile et tuteurs couchés EN PROFONDEUR (l'étagère n'a que ~16 cm entre places).
+  - Briques communes (botte en spirale de Vogel, liens, coupes) : `recettes/interieur_stock.js` (non cuit).
+  - **Temps** [VM, n=1, `-P 12`, charge 2,1 avant / 2,7 après] : 21 prises, **17,2 min CPU** au total, ~4,5 min
+    murales ; plus chère = **osier 4,4 min** (cadre 130 cm de rayon, attache au pied) puis fagot `brin_tordu` 3,3 min
+    — porte 30 min tenue partout. Leçon : coût ∝ brins fins (60 brins de 1 cm = 3 min, 5 rondins = 22 s).
+  - **Poids** : 15 fichiers **30 852 o** (PNG 16 385 o). Planche `planche/stock.png` 117 755 o :
+    `node tools/splat/controle_interieur_stock.js sprints/rendu/splatting/sprint_interieur_appentis/planche/stock.png`
+    (ligne 1 = l'appentis composé avec tout le stock ; lignes 2-3 = toutes les poses, sécateur + bêche en étalon).
+    Lue : échelles cohérentes (osier ≈ bêche), coupes claires visibles au bout gauche des bottes, panier/pots
+    lisibles ; `cuisse_tordu` un peu pâteux ; voile lu comme « rouleau blanc » (spirale illisible à ce grain).
+  - **Brouette / autres objets incarnés** : aucun au moteur à cette date (`brouette` n'apparaît qu'en commentaire de
+    `sim/outils_objets.py`, « au sprint ④ » d'ATELIER & EAU) → rien de cuit ; la table de places du ④ doit tolérer
+    un objet absent de la table.
+  - **Pour ④** : empiler les fagots par `hauteur_cm × px_par_cm` (vert en haut = le dernier rangé ?) ; la pile de
+    3 bottes déborde déjà sur l'osier et monte à mi-mur ; au-delà de ~4 bottes, plafonner ou décaler (à décider) ;
+    tuteurs et voile se chevauchent un peu sur l'étagère.
+
 ## REPRISE
-①② FAITS. `/sprint-auto sprint_interieur_appentis` (③ → ④), puis `/sprint-auto sprint_interieur_atelier`.
-③ : réutiliser `recettes/interieur.js` (palier 2,66, soleil, repère) et les places proposées de `interieur_appentis`.
+①②③ FAITS. Reste ④ (`04_vue_piece.md`), puis `/sprint-auto sprint_interieur_atelier`.
+④ : manifestes du stock = `interieur_{fagot,osier,bois_mele,feuilles,objets}` (attache = pied sur la place ; mots →
+poses par `notes.grosseur_mots`, `notes.taille_de`) ; ordre de pose suggéré : décor → osier → fagots (empilés) →
+bois mêlé → feuilles → objets d'étagère → outils → cadre (cf. `controle_interieur_stock.js`).
