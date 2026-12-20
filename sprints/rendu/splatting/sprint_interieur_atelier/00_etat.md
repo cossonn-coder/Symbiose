@@ -1,5 +1,7 @@
 # Sprint INTÉRIEUR ATELIER (D166, 2ᵉ sprint) — état partagé
 
+> ⏸ **EN ATTENTE depuis le 2026-12-20** : bloqué par [D185](../../../../DETTE.md) (pièce en perspective + établi de jardin). Ne PAS lancer avant la reprise de conception D185, qui réécrira ces kickoffs.
+
 Conception FIGÉE le 2026-12-20 : `docs/rendu/splatting/conception_interieurs_splats.md` (§5 pour ce sprint).
 **Préalable : `sprint_interieur_appentis` CLOS** (nœud de pièce générique, échelle, outils de face, ranger à un lieu).
 Golden `bce813af…` intact à tous les tronçons. Absorbe D178 (b). Pas de DeepSeek.
@@ -17,4 +19,4 @@ Golden `bce813af…` intact à tous les tronçons. Absorbe D178 (b). Pas de Deep
 | ② | `02_vue_atelier.md` — pièce de l'atelier, menus de l'établi, banc, clôture + §F5 | à faire |
 
 ## REPRISE
-Après `sprint_interieur_appentis` : `/sprint-auto sprint_interieur_atelier`.
+EN ATTENTE de `/conception` D185 ; les kickoffs 01/02 seront révisés (vue en perspective, une seule caméra).
