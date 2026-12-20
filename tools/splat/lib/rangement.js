@@ -35,6 +35,8 @@ const FAMILLES = {
   appentis: 'structures',
   // ATELIER BÂTI ③ : l'Atelier posé au jardin (chantier → bâti).
   atelier: 'structures',
+  // INTÉRIEUR APPENTIS ② (D166) : pièces des intérieurs vus de face (décor en panneaux, outils debout).
+  interieur: 'interieur',
 };
 
 // Sous-dossier (relatif à assets/splats) d'un nom de fichier ou de recette ; '' = racine.

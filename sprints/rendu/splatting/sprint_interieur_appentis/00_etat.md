@@ -15,7 +15,7 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_moteur_pont.md` — ranger à un lieu choisi, pont +1 patch | **FAIT** 2026-12-20 (pont 0.6.43, golden intact) |
-| ② | `02_cuisson_decor_outils.md` — décor en panneaux + 11 outils debout de face | à faire |
+| ② | `02_cuisson_decor_outils.md` — décor en panneaux + 11 outils debout de face | **FAIT** 2026-12-20 (golden intact, build vert) |
 | ③ | `03_cuisson_stock.md` — fagots, osier, bois mêlé, feuilles, objets d'étagère | à faire |
 | ④ | `04_vue_piece.md` — nœud de pièce générique, places, silhouettes, bulles, menus, banc, §F5 | à faire |
 
@@ -28,5 +28,41 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
   girouette ; `OO.possedes_sans_objet`). Pont **0.6.43**. Test `tests/test_ranger_lieu.py` 14/14 ; suites
   outils vertes ; golden `bce813af…` intact.
 
+- **②** (pure cuisson, golden `bce813af…` intact, `dotnet build` vert — seul `.cs` touché : miroir `SplatRangement`) :
+  - **Échelle retenue : palier Z = 2,66** (pas ×8 : à ×8 1 cm = 4,41 px → 1 324 px de large). À 2,66 : 1 cm =
+    1,467 px d'art, 300 cm = 440 px, cadre 480 × 270 px = 327 × 184 cm ; planches `*_x2_66.png`, lues à 1 texel =
+    1 px d'art, agrandies ×4 par la vue. Constantes dans `tools/splat/recettes/interieur.js` (Z, PX_CM, SOLEIL,
+    repère scène cm : x droite, y haut, z vers l'œil, origine = centre du cadre). ③ et l'atelier les reprennent.
+  - **Famille `interieur`** → `assets/splats/interieur/` (ajoutée à `lib/rangement.js` ET `visuals/SplatRangement.cs`).
+  - **Décor** `interieur_appentis` : 9 poses = panneaux, TOUTES à l'attache = centre du cadre ; ordre de pose
+    (manifeste `notes.ordre`) : mur → toit → sol → planche → etagere → ratelier → billot → pierre → objets/outils →
+    **cadre** (poteaux + sablière, devant tout). Couches `bois, terre, metal, pierre, ecorce, bout`. Sol et pan vus
+    en raccourci (plans inclinés de 20°). Mobilier dans `recettes/interieur_meubles.js` (réutilisable à l'atelier).
+  - **Table des places** = `notes.places_cm` / `notes.places_px` du manifeste (source unique : les crochets et
+    encoches sont sculptés aux x de cette table). Outils : crochets y 27 cm (coupe-branches, scie, serpe, sécateur,
+    greffoir), râtelier (pioche, bêche, grelinette, bout du manche au sol), sol (arrosoir, broyeur), hache sur le
+    billot. Places ③ PROPOSÉES (pots, paniers, voile, tuteurs sur l'étagère ; fagots, bois mêlé, osier, feuilles).
+  - **Outils de face** `interieur_outil_<nom>` (11) : fabrique `recettes/interieur_outil.js` qui RÉUTILISE
+    `outil_formes.js` (aucune forme dupliquée) par un `P`/`S` qui rotent le repère de la forme (et détassent
+    l'OBLIQUE). Mêmes poses/couches qu'au sol. Orientations : `pendu` (manche en haut), `ratelier` (tête en haut),
+    `debout`, `plantee` (hache, taillant dans le billot, manche à gauche à 30°). **Attache = ancre** (`notes.ancre_cm`,
+    `notes.attache`) : crochet / bout du manche au sol / pied / fil du taillant. Manche cassé = la tête reste à sa
+    hauteur (tenue par le râtelier ou le crochet), le moignon dessous.
+  - **Temps** [VM, n=1, charge 1,6-2,5 hors cuisson, `-P 12`] : 43 prises, **64 min CPU** au total, ~8 min murales ;
+    pièce la plus chère = **mur 7,1 min CPU** (porte 30 min tenue) ; autres panneaux 3,4-4 min ; outils 8 s-1,7 min.
+    Leçon : grain d'une boîte = sa dimension MÉDIANE (sur l'épaisseur : > 2 min de sculpture pour le seul mur), tubes
+    ≥ 1,5 mm. Coût photo ∝ pixels de la toile (~40 µs/px suréchantillonné), pas aux splats.
+  - **Poids** : `assets/splats/interieur/` = **71 742 o** (36 fichiers ; PNG 38 555 o). Planche
+    `planche/decor_outils.png` 83 136 o.
+  - **Vérif à l'octet** : `outil_secateur` recuit (4 vues, ×0,5 → ×8) = identique à `assets/` (59 fichiers).
+  - Planche : `node tools/splat/controle_interieur.js sprints/rendu/splatting/sprint_interieur_appentis/planche/decor_outils.png`.
+    Lue : échelles cohérentes (sécateur ≈ 32 px = 22 cm, bêche ≈ 147 px), outils reconnaissables, lumière homogène.
+  - **Écarts au kickoff** : palier 2,66 au lieu de ×8 (prévu par le kickoff) ; soleil re-réglé plus rasant après la
+    1ʳᵉ lecture (trop frontal : tout en clair/éclat) ; poteau central de l'appentis omis (il masquerait la planche :
+    « 4ᵉ mur » de théâtre) ; la hache plantée pose son taillant SUR le billot (pas enfoncé : la vue la dessine après).
+  - **Pour ④** : le broyeur (devant le râtelier) masque le bas des manches ; la pioche est ~3 cm sur le coin de la
+    bêche — lisible à la planche, à juger au F5. Rampes de la planche = témoins, la palette par couche vient de la vue.
+
 ## REPRISE
-① FAIT. `/sprint-auto sprint_interieur_appentis` (② → ④), puis `/sprint-auto sprint_interieur_atelier`.
+①② FAITS. `/sprint-auto sprint_interieur_appentis` (③ → ④), puis `/sprint-auto sprint_interieur_atelier`.
+③ : réutiliser `recettes/interieur.js` (palier 2,66, soleil, repère) et les places proposées de `interieur_appentis`.
