@@ -144,7 +144,7 @@ dans la carte : leur nom est déductible du dossier.
 | `ambiance/` | `conception_rendu_ambiance.md`, `conception_ombres_murs.md` *(D156)* |
 | `feuillage/` | `conception_rendu_feuillage.md` |
 | `spatial/` | `conception_modele_spatial.md` |
-| `splatting/` | `conception_precuisson_splats.md` · `prototype/` (étude 3D + gaussian splats, 2026-11-20) |
+| `splatting/` | `conception_precuisson_splats.md` · `conception_interieurs_splats.md` · `prototype/` (étude 3D + gaussian splats, 2026-11-20) |
 
 ### `perf/` — performance
 
