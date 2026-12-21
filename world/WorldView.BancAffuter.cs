@@ -64,7 +64,7 @@ namespace Symbiose
 		private static GDict AvecMains(GDict bloc, bool sur)
 		{
 			var mains = new GDict();
-			foreach (string a in new[] { "affuter_pierre", "affuter_meule", "emmancher" }) mains[a] = new GDict { ["tolerance"] = 1.0, ["sur_possible"] = sur };
+			foreach (string a in new[] { "affuter_pierre", "affuter_meule", "emmancher", "derouiller", "huiler" }) mains[a] = new GDict { ["tolerance"] = 1.0, ["sur_possible"] = sur };
 			bloc["mains"] = mains;
 			bloc["etabli"] = new GDict { ["angles_deg"] = new GDict { ["scie"] = 22.5, ["hache"] = 30.0 } };
 			return bloc;
@@ -86,7 +86,7 @@ namespace Symbiose
 			p.SurReponse = _ => reponses++;
 			string nom = $"piece_{BancLieu}_affuter_{avec}_";
 
-			var j = await OuvrirJeu(p, objet, verbe);
+			var j = await OuvrirJeu<MiniJeuAffuter>(p, objet, verbe);
 			if (j == null) { VerdictAffuter(avec, false, "le mini-jeu ne s'ouvre pas"); p.Fermer(); return; }
 			VerdictAffuter(avec + ", geste sûr absent", !p.Objets[p.DernierClic].Menu.Exists(m => m.Verbe.Contains("geste sûr")), objet);
 			await ClichePieceImage(nom + "debut.png");
@@ -96,12 +96,12 @@ namespace Symbiose
 			VerdictAffuter(avec + ", Échap", reponses == 0 && p.MessageAffiche == "" && p.JeuOuvert == null && IsInstanceValid(p) && !p.IsQueuedForDeletion()
 				&& GetTree().Paused, $"{reponses} commande envoyée, pièce ouverte et en pause");
 
-			j = await OuvrirJeu(p, objet, verbe);
+			j = await OuvrirJeu<MiniJeuAffuter>(p, objet, verbe);
 			await Glisser(j, bon, 0.8f, null, arreter: g => g.Usure > 0.05);
 			await Abandon(p, Key.None);
 			VerdictAffuter(avec + ", clic droit", reponses == 0 && p.JeuOuvert == null && !p.IsQueuedForDeletion(), $"{reponses} commande envoyée");
 
-			j = await OuvrirJeu(p, objet, verbe);
+			j = await OuvrirJeu<MiniJeuAffuter>(p, objet, verbe);
 			await Glisser(j, bon, 0.8f, nom + "bon_angle.png", arreter: null);
 			double q = j.Q;
 			await ClichePieceImage(nom + "fin.png");
@@ -111,14 +111,14 @@ namespace Symbiose
 			await Images(2);
 		}
 
-		private async Task<MiniJeuAffuter> OuvrirJeu(PieceInterieure p, string objet, string verbe)
+		private async Task<T> OuvrirJeu<T>(PieceInterieure p, string objet, string verbe) where T : MiniJeu
 		{
 			await Images(2);
 			if (p.PointDe(objet) is not Vector2 pt) return null;
 			await ClicReel(pt);
 			if (p.BoutonsMenu().Find(b => b.Text == verbe) is not Button b) return null;
 			await ClicReel(b.GetGlobalRect().GetCenter());
-			return p.JeuOuvert as MiniJeuAffuter;
+			return p.JeuOuvert as T;
 		}
 
 		/// <summary>Glisse le long du fil, clic tenu, jusqu'à la fin du jeu (ou `arreter`) ; `image` est prise au
@@ -173,6 +173,7 @@ namespace Symbiose
 		private async Task JouerSiJeu(PieceInterieure p, float angle)
 		{
 			if (p.JeuOuvert is MiniJeuEmmancher e) { await JouerEmmancher(p, e, new Main4(), null); return; }
+			if (p.JeuOuvert is MiniJeuDerouiller or MiniJeuHuiler) { await JouerEntretien(p, new MainPlate(), null); return; }
 			if (p.JeuOuvert is not MiniJeuAffuter j) return;
 			await Glisser(j, angle, 0.8f, null, null);
 			for (int i = 0; i < 600 && p.JeuOuvert != null; i++) await Images(1);
@@ -186,7 +187,7 @@ namespace Symbiose
 			var bloc = AvecMains(BancLieu == "atelier" ? BlocAtelierMele() : BlocMele(), true);
 			var p = PieceBanc(() => bloc);
 			p.SurReponse = ReponseOutilDepuisPanneau;
-			await OuvrirJeu(p, "scie —", verbe);
+			await OuvrirJeu<MiniJeuAffuter>(p, "scie —", verbe);
 			VerdictAffuter("geste sûr, un clic", p.JeuOuvert == null && p.MessageAffiche.Contains("assez sûre"), $"« {p.MessageAffiche} »");
 			p.Fermer();
 			await Images(2);

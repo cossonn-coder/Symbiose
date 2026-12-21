@@ -14,7 +14,7 @@ namespace Symbiose
 {
 	internal static class MiniJeux
 	{
-		private const double AngleParDefaut = 22.5;
+		private const double AngleParDefaut = 22.5, MetalParDefaut = 0.5;   // blocs forgés sans ces clés
 
 		/// <summary>`envoyer(q, sur)` = la commande du pont ; `jeu(tolérance)` = le mini-jeu neuf.</summary>
 		public static IEnumerable<Choix> Lignes(GDict joueur, string action, string verbe,
@@ -44,6 +44,20 @@ namespace Symbiose
 		public static IEnumerable<Choix> Emmancher(SimBridge bridge, GDict joueur, string outil, int lot, string texte) =>
 			Lignes(joueur, "emmancher", texte, (q, sur) => bridge.Construire("manche", lot, outil, q, sur),
 				tolerance => new MiniJeuEmmancher(tolerance));
+
+		/// <summary>Dérouiller `o` (entrée de `player.outils`) : ses plaques suivent l'état de son métal.</summary>
+		public static IEnumerable<Choix> Derouiller(SimBridge bridge, GDict joueur, GDict o)
+		{
+			string outil = o["id"].AsString();
+			var pieces = Bloc(o, "pieces");
+			double metal = pieces != null && pieces.ContainsKey("metal") ? pieces["metal"].AsDouble() : MetalParDefaut;
+			return Lignes(joueur, "derouiller", "Dérouiller", (q, sur) => bridge.Derouiller(outil, q, sur),
+				tolerance => new MiniJeuDerouiller(outil, metal, tolerance));
+		}
+
+		/// <summary>Huiler le manche d'`outil`.</summary>
+		public static IEnumerable<Choix> Huiler(SimBridge bridge, GDict joueur, string outil) =>
+			Lignes(joueur, "huiler", "Huiler le manche", (q, sur) => bridge.Huiler(outil, q, sur), tolerance => new MiniJeuHuiler(tolerance));
 
 		private static GDict Bloc(GDict d, string cle) =>
 			d != null && d.ContainsKey(cle) && d[cle].VariantType == Variant.Type.Dictionary ? d[cle].AsGodotDictionary() : null;

@@ -54,6 +54,7 @@ namespace Symbiose
 			await GesteSurReel();
 			await VerbeAtelier("hache —", "affûté", "Affûter à la meule");
 			await VerbeAtelier("scie —", "affûté", "Affûter à la pierre");
+			await EntretienReel();
 			await VerbeAtelier("arrosoir —", "dérouillé", "Dérouiller");
 			await VerbeAtelier("pioche —", "manche huilé", "Huiler le manche");
 			// Fagot forgé, inconnu du moteur : le refus prouve que l'outil et le fagot choisis lui sont parvenus.

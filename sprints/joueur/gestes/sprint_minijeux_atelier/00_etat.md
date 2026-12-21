@@ -20,7 +20,7 @@ Jamais `test_epaisseur_500ans`.
 | ① | `01_moteur_main.md` — main qui apprend, geste sûr, pont | **FAIT** (2026-12-21, golden intact, non commité) |
 | ② | `02_affuter.md` — médaillon pierre + meule (abri et atelier) | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 | ③ | `03_emmancher.md` — étau, plane, maillet, cheville | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
-| ④ | `04_gratter_huiler.md` — brosse + pinceau | à faire |
+| ④ | `04_gratter_huiler.md` — brosse + pinceau | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 | ⑤ | `05_panier_tuteur.md` — tresser ; choisir, ébrancher, appointer ; clôture §F5 de la série D185 | à faire |
 
 ## §① — fait (2026-12-21)
@@ -177,5 +177,63 @@ rebond 0,05 ; clic de cheville ignoré au-delà de 20 px ; pause de 0,7 s entre 
 6. Durée : ~14 s pour un bon geste [simulé, pas joué à la main] ; trop long pour un geste répété ?
 7. Échap et clic droit à chaque temps : rien de dépensé, pièce ouverte. Alt+Tab maillet levé : il attend la souris (il frappera au retour).
 
+## §④ — fait côté code (2026-12-21)
+**Fichiers neufs** : mesures pures `world/BrossageGeste.cs`, `world/HuilageGeste.cs`, `world/PlaquesRouille.cs` (où est la rouille) ; dessin et souris
+`world/MiniJeuDerouiller.cs`, `world/MiniJeuHuiler.cs` ; `visuals/FormesOutils.cs` (silhouette à plat des 11 outils à métal) ; `world/WorldView.BancEntretien.cs`.
+`ToileMiniJeu.Etabli(lampe)` = second fond, l'établi vu de dessus. `SimBridge.Derouiller` / `Huiler` ont `sur`. `MiniJeux.Derouiller` / `Huiler` au menu.
+
+### Dérouiller — `q` = min(1, part effacée / 0,95) × min(1, part du chemin à bonne allure / 0,8)
+- Plaques semées par le hash du NOM de l'outil (FNV-1a), sur la part `1 − metal` de sa surface (bornée à 0,2-0,9) ; `metal` = `pieces.metal` du pont.
+- La brosse n'use que dans sa fenêtre d'allure, et d'autant plus que le trait est long depuis le dernier demi-tour. Le chemin fait hors du métal ne compte pas.
+- **Fin** : 95 % effacés (les miettes tombent), ou 3 fois le chemin utile. Se lit : plaques qui pâlissent, grains qui volent, brosse qui saute, poussière au bord.
+### Huiler — `q` = min(1, couverture / 0,96) × (1 − excès), excès ≤ 0,5
+- Le pinceau rend de l'huile au TEMPS passé : trop vif = pâle, trop lent, arrêté ou repassé = trop. Aucune fenêtre de vitesse à part.
+- Couverture = moyenne de min(1, dose / plein) ; excès = moyenne de (dose − limite) / limite, bornée à 0-1.
+- **Fin** : 96 % couverts (le bois finit de boire), ou godet vide. Se lit : bois qui fonce, puis luit, coulures, godet qui baisse. Trois traits suffisent.
+
+**Placeholders F5** : brosse de rayon 9 px d'art, 4 passages par plaque, allure 240 px/s × ou ÷ 2^tolérance, trait plein 26 px ÷ tolérance ; pinceau 10 × 10 px,
+90 px/s pour une dose de 1, plein 0,6^tolérance, limite 1 / plein, godet = 2,5 doses par pixel de manche.
+
+### Vérifié
+- Bancs `--interieur atelier` et `abri` : sortie 0, aucun ÉCHEC ; affûter et emmancher donnent les mêmes `q` qu'au ③, « scie affûté », « hache affûté », « pioche
+  emmanché à neuf ».
+- **`q` simulé** (60 images/s) : brosse, bon geste 1,00 (six outils) · moitié gauche 0,72 · sur place 0,07 · trop vive ou trop lente 0 · trop vive, main exercée
+  (tolérance 2,5) 1,00. Huile, bon geste 0,97 · traits qui se recouvrent 0,73 · trop lent 0,39 (main exercée 0,73) · milieu seulement 0,25 · sur place 0,06.
+- **À la souris** (vrais événements) : bonne partie 1,00 et 1,00 ; moitié brossée 0,61, huile en trop 0,67 ; une commande chacune.
+- **Échap et clic droit** en plein geste, dans les deux jeux : 0 commande, pièce ouverte et en pause.
+- **Vrai moteur** : arrosoir brossé à `q` = 0,816 → métal 0,698 à 0,821, la valeur attendue ; pioche huilée à 0,25 → « l'huile s'en va », à 1,00 → « huilé ». Geste
+  sûr refusé en mots.
+- Images lues : `planche/derouiller_*.png`, `planche/huiler_*.png`, plus les 11 outils en aperçu hors Godot. Corrigé en route : bois huilé trop proche du
+  bois sec en haut et en bas ; tache de rouille ou coin pâle encore visible à la fin d'un geste parfait.
+- Golden `bce813af…` INCHANGÉ (aucun Python) ; build vert, 0 avertissement ; LDC : `BancEntretien` 184, le reste ≤ 92.
+- **Pas vérifié** : la main humaine, Alt+Tab, le geste sûr acquis (18 gestes). Vu, non corrigé : avant le premier mouvement de souris, la brosse est dessinée
+  dans le coin haut gauche (cadre commun).
+
+### Écarts au kickoff
+- **`pieces.metal` est noté « DEBUG seulement, jamais en HUD » au pont** : lu ici pour la DENSITÉ de la rouille dessinée, jamais montré en chiffre. À valider ;
+  sinon, un mot de plus dans `etat` (moteur).
+- **Couverture et excès par pixel**, et pas « le long » seulement : sur une seule ligne, un trait d'une seconde finissait le jeu.
+- Les pièces cuites de l'atelier ne font que quelques pixels : les outils à plat sont redessinés en formes simples.
+- Kickoff suffisant : rien d'autre à signaler.
+
+### À savoir pour ⑤
+- « Trop rongé » (métal sous 0,25, seuil du moteur) n'est dit qu'APRÈS le brossage, comme « trop las » : joué pour rien. La vue ne connaît pas le seuil. Non corrigé.
+- « arrosoir dérouillé » et « manche huilé » sont dits quel que soit `q` (décision de Nico du ② : les mots suivent le résultat, pour affûter seulement).
+- Un manche déjà huilé est dessiné sec, et le menu propose toujours de l'huiler.
+- Banc : `OuvrirJeu<T>` ouvre n'importe quel mini-jeu ; `JouerEntretien` joue un balayage de zone ; ajouter `panier` et `tuteurs` à `AvecMains`, le jeu neuf à
+  `JouerSiJeu`. Dans une zone surtout hors du métal, la séance de brosse ne finit pas : choisir la zone en conséquence.
+- Aperçu rapide sans Godot : les classes `*Geste`, `PlaquesRouille` et `FormesOutils` compilent dans un petit projet console qui référence `GodotSharp.dll`.
+- `GestesEtabli.Etabli(appentis)` ne reçoit toujours pas le bloc joueur : le lui passer (tolérance, geste sûr). `Geste(…)` ne sert plus qu'au panier et aux tuteurs.
+
+### §F5 — dérouiller et huiler (Nico, en fin de série)
+1. Atelier, outil rouillé et brosse présente → « Dérouiller » : reconnaît-on l'outil ? La rouille semble-t-elle suivre son état ?
+2. Allure de la brosse : trouve-t-on le long va-et-vient sans lire l'aide ? Petits coups sur place : voit-on qu'ils n'usent presque rien ?
+3. Le manche de la brosse cache-t-il le travail ? La poussière au bord se remarque-t-elle ?
+4. Durée : 4 à 12 s selon l'outil [simulé, pas joué à la main] ; l'arrosoir est le plus long.
+5. « Huiler le manche » : trois traits se tiennent-ils à la souris ? Coulures et reflet assez clairs ? Un trait vif puis un second marche aussi : voulu ?
+6. Fin automatique (métal net, manche couvert) : trop brusque ?
+7. Échap, clic droit, Alt+Tab en plein geste : rien de dépensé, pièce ouverte.
+
 ## REPRISE
-①②③ faits. Lancer ④ (`04_gratter_huiler.md`) : lire « Cadre commun — mode d'emploi » (§②), « À savoir pour ④ » (§③) et les clés de pont du §①.
+①②③④ faits. Lancer ⑤ (`05_panier_tuteur.md`, dernier) : lire « Cadre commun — mode d'emploi » (§②), « À savoir pour ④ » (§③), « À savoir pour ⑤ » (§④) et
+les clés de pont du §①.

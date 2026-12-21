@@ -13,7 +13,8 @@ namespace Symbiose
 {
 	internal sealed class ToileMiniJeu
 	{
-		private static readonly Color Bord = new("6a4c30"), Fond = new("4c4450"), Lueur = new("94796a");
+		private static readonly Color Bord = new("6a4c30"), Fond = new("4c4450"), Lueur = new("94796a"),
+			Planche = new("4e3c34"), PlancheClaire = new("5e483a"), Joint = new("3c2e2c");
 		public readonly int W, H;
 		private readonly byte[] _rgba;
 		private readonly ImageTexture _texture;
@@ -45,6 +46,19 @@ namespace Symbiose
 				{
 					float d = lampe.DistanceTo(new Vector2(x, y));
 					if (d < 46f || d < 58f && (x + y) % 2 == 0) Point(x, y, Lueur);
+				}
+		}
+
+		/// <summary>L'autre fond : l'établi vu de DESSUS, planches et lueur de lampe, quand la pièce est posée à plat.</summary>
+		public void Etabli(Vector2 lampe)
+		{
+			Rect(3, 0, W - 6, H, Bord); Rect(0, 3, W, H - 6, Bord);
+			for (int y = 3; y < H - 3; y++)
+				for (int x = 3; x < W - 3; x++)
+				{
+					float d = lampe.DistanceTo(new Vector2(x, y));
+					bool clair = d < 74f || d < 92f && (x + y) % 2 == 0, fil = (x + y / 7 * 53) % 61 < 17 && y % 7 == 3;
+					Point(x, y, y % 39 == 38 ? Joint : clair ? (fil ? Planche : PlancheClaire) : fil ? Joint : Planche);
 				}
 		}
 

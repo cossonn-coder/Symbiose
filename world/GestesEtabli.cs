@@ -8,7 +8,7 @@
 // droit ? La ligne reste, l'appel part, et c'est le refus du moteur (sans dépense) qui l'explique.
 //
 // ACTION → MINI-JEU → qualité q ∈ [0, 1] → moteur : les lignes d'une action JOUÉE viennent de world/MiniJeux.cs
-// (affûter, emmancher : MINI-JEUX DE L'ATELIER ②③). Les actions sans mini-jeu passent encore par `Geste`, à q = 1 : les tronçons
+// (affûter, emmancher, dérouiller, huiler : MINI-JEUX DE L'ATELIER ②③④). Les actions sans mini-jeu passent encore par `Geste`, à q = 1 : les tronçons
 // suivants du sprint les remplacent une à une.
 //
 // 📖 Pédagogie C# : chaque action est écrite comme une fonction de q (`q => _bridge.Affuter(…, q)`),
@@ -41,10 +41,10 @@ namespace Symbiose
 				if (present("pierre")) l.AddRange(MiniJeux.Affuter(_bridge, joueur, id, "pierre", "Affûter à la pierre"));
 				if (present("meule")) l.AddRange(MiniJeux.Affuter(_bridge, joueur, id, "meule", "Affûter à la meule"));
 			}
-			if (etat.Contains("rouille") && present("brosse")) l.Add(Geste("Dérouiller", q => _bridge.Derouiller(id, q)));
+			if (etat.Contains("rouille") && present("brosse")) l.AddRange(MiniJeux.Derouiller(_bridge, joueur, o));
 			bool sans = etat.Contains("manche_casse") || etat.Contains("sans_manche");
 			bool manche = o.ContainsKey("pieces") && o["pieces"].AsGodotDictionary().ContainsKey("manche");
-			if (manche && !sans && present("huile_lin")) l.Add(Geste("Huiler le manche", q => _bridge.Huiler(id, q)));
+			if (manche && !sans && present("huile_lin")) l.AddRange(MiniJeux.Huiler(_bridge, joueur, id));
 			if (sans || etat.Contains("manche_use")) l.Add(AvecFagot("Emmancher", "manche", present("etau") ? PlacesPiece.Appentis(joueur) : null, id, joueur));
 			return l;
 		}

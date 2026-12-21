@@ -57,13 +57,13 @@ namespace Symbiose
 		public GDict Affuter(string outil, string avec = "pierre", double q = 1.0, bool sur = false) =>
 			Request(new GDict { ["cmd"] = "affuter", ["outil"] = outil, ["avec"] = avec, ["q"] = q, ["sur"] = sur });
 
-		/// <summary>Brosse la rouille d'un outil rangé à l'Atelier (brosse métallique).</summary>
-		public GDict Derouiller(string outil, double q = 1.0) =>
-			Request(new GDict { ["cmd"] = "derouiller", ["outil"] = outil, ["q"] = q });
+		/// <summary>Brosse la rouille d'un outil rangé à l'Atelier (brosse métallique) ; `q`, `sur` comme `Affuter`.</summary>
+		public GDict Derouiller(string outil, double q = 1.0, bool sur = false) =>
+			Request(new GDict { ["cmd"] = "derouiller", ["outil"] = outil, ["q"] = q, ["sur"] = sur });
 
-		/// <summary>Huile le manche d'un outil rangé à l'Atelier (huile de lin).</summary>
-		public GDict Huiler(string outil, double q = 1.0) =>
-			Request(new GDict { ["cmd"] = "huiler", ["outil"] = outil, ["q"] = q });
+		/// <summary>Huile le manche d'un outil rangé à l'Atelier (huile de lin) ; `q`, `sur` comme `Affuter`.</summary>
+		public GDict Huiler(string outil, double q = 1.0, bool sur = false) =>
+			Request(new GDict { ["cmd"] = "huiler", ["outil"] = outil, ["q"] = q, ["sur"] = sur });
 
 		/// <summary>L'Atelier construit `recette` (manche, panier, tuteurs) depuis l'appentis ;
 		/// `lot` = id du fagot choisi (sinon le moteur prend le premier qui convient),
