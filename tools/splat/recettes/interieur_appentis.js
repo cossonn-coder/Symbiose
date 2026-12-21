@@ -1,4 +1,6 @@
 // SYMBIOSE — tools/splat/recettes/interieur_appentis.js (sprint INTÉRIEUR APPENTIS ②, D166)
+// ⚠️ SUPPLANTÉ par recettes/interieur_appentis_decor.js (perspective, D185 ③, 2026-12-21). CONSERVÉ : la vue C#
+// (world/PlacesAppentis.cs) lit encore cette cuisson jusqu'au tronçon ④.
 // LE DÉCOR de l'appentis vu DE FACE (conception `docs/rendu/splatting/conception_interieurs_splats.md`
 // §3), cuit EN PANNEAUX : une POSE par panneau, toutes à la MÊME ATTACHE (centre du cadre 480 × 270
 // px d'art, repère recettes/interieur.js) → la vue les empile au centre sans calcul, dans l'ordre :

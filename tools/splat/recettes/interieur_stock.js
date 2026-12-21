@@ -1,4 +1,5 @@
 // SYMBIOSE — tools/splat/recettes/interieur_stock.js (sprint INTÉRIEUR APPENTIS ③, D166)
+// CUISSONS vues de face SUPPLANTÉES par interieur_appentis_<nom> (perspective, D185 ③) ; ces FORMES servent aux deux.
 // LES BRIQUES DU STOCK de l'appentis vu de face (repère scène : recettes/interieur.js — cm, x droite,
 // y haut, z vers l'œil). Ce fichier ne se cuit pas seul : il sert les recettes interieur_fagot,
 // interieur_osier, interieur_bois_mele, interieur_feuilles et interieur_objets.
@@ -29,23 +30,32 @@ const couche = a => ({ u: [Math.cos(a), 0, -Math.sin(a)], a1: [0, 1, 0], a2: [Ma
 // Repère scène → repère d'axes ink (pour les ellipsoïdes/boîtes/tours orientés) : [x, y, z] locaux.
 const axes = (x, y, z) => [I.dir(x), I.dir(y), I.dir(z)];
 
+// Les n places d'un nid d'abeilles (unité : le diamètre), du centre vers le bord ; une rangée est horizontale.
+function alveoles(n) {
+  const ps = [];
+  for (let j = -3; j <= 3; j++) for (let i = -4; i <= 4; i++) ps.push([j * Math.sqrt(3) / 2, i + (j & 1) / 2]);
+  return ps.sort((a, b) => Math.hypot(...a) - Math.hypot(...b) || a[0] - b[0] || a[1] - b[1]).slice(0, n);
+}
+
 // BOTTE : n brins de diamètre d (cm) le long de l'axe u (longueur L, centrée en c), rangés en
 // spirale de Vogel dans le plan (a1, a2), section aplatie de `ecrase` sur a1 (la botte se tasse).
 //   o.liens : abscisses (cm, le long de u) des liens ; o.tordu : brins torses + ergots ;
 //   o.evase(t) : facteur de rayon de section le long de la botte (t ∈ [0,1]), défaut 1 ;
+//   o.serre : GROS rondins rangés en nid d'abeilles (ils se touchent, la spirale laissait voir le mur entre eux) ;
 //   o.bouts : coupes claires aux deux bouts (couche k.bout) ; o.g : graine des tirages.
 // Retourne le rayon de section R (cm).
 function botte(ctx, h, o) {
   const { c, u, a1, a2, L, d, n, k, g = 0, ecrase = 0.85, liens = [], tordu = false, bouts = true } = o;
-  const evase = o.evase || (() => 1), r = d / 2, R = r * Math.sqrt(n / 0.82);
+  const evase = o.evase || (() => 1), r = d / 2, nid = o.serre && alveoles(n);
+  const R = nid ? d * Math.hypot(...nid[n - 1]) : r * Math.sqrt(n / 0.82);
   const pince = s => 1 - liens.reduce((m, sl) => Math.max(m, 0.16 * Math.exp(-(((s - sl) / 5) ** 2))), 0);
   const NP = 9;
   for (let i = 0; i < n; i++) {
     const rr = R * Math.sqrt((i + 0.5) / n), th = i * OR + 6 * h(g, 7);
-    const q1 = rr * Math.sin(th) * ecrase, q2 = rr * Math.cos(th);
+    const q1 = (nid ? nid[i][0] * d : rr * Math.sin(th)) * ecrase, q2 = nid ? nid[i][1] * d : rr * Math.cos(th);
     const jeu = tordu ? 7 : 2;                                     // bouts inégaux (cm)
     const s0 = -L / 2 + jeu * h(g + 1, i), s1 = L / 2 - jeu * h(g + 2, i);
-    const amp = tordu ? 1.2 + 0.3 * d : 0.08 * d, ph1 = 6.3 * h(g + 3, i), ph2 = 6.3 * h(g + 4, i);
+    const amp = (tordu ? 1.2 + 0.3 * d : 0.08 * d) * (nid ? 0.5 : 1), ph1 = 6.3 * h(g + 3, i), ph2 = 6.3 * h(g + 4, i);
     const f = tordu ? (d >= 6 ? 0.8 : 1.5) + (d >= 6 ? 0.6 : 2) * h(g + 5, i) : 1;   // un rondin se tord large
     const pts = [];
     for (let j = 0; j < NP; j++) {

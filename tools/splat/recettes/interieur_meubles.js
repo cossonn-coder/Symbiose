@@ -55,9 +55,9 @@ function ratelier(ctx, h, x0, x1, ys, yh, places, k) {
 }
 
 // BILLOT : rondelle de tronc (pied en p = [x, y sol], rayon r, haut ht), axe penché de 20° vers
-// l'œil (on voit le dessus) ; écorce = couche k.ecorce, dessus scié clair = k.bout + cernes creusés.
-function billot(ctx, h, [x, y], r, ht, k) {
-  const A = 0.35, ax = incline(A), nS = [0, -Math.sin(A), Math.cos(A)];   // nS : axe « vers l'œil » du dessus (scène)
+// l'œil (on voit le dessus ; `A` = 0 en perspective : l'œil est déjà au-dessus) ; écorce = couche k.ecorce, dessus scié clair = k.bout + cernes creusés.
+function billot(ctx, h, [x, y], r, ht, k, A = 0.35) {
+  const ax = incline(A), nS = [0, -Math.sin(A), Math.cos(A)];   // nS : axe « vers l'œil » du dessus (scène)
   const c = s => [x, y + Math.cos(A) * s, Math.sin(A) * s];               // point de l'axe à la hauteur s
   // Fût d'un seul tenant, bouts PLATS (S.lathe) : des anneaux empilés faisaient des crêpes, un tube un dôme.
   ctx.S.lathe(pt(c(0)), ht * CM, [r * CM, r * 0.97 * CM], ctx.mat(k.ecorce), { res: RES, ax });

@@ -1,0 +1,26 @@
+{
+ "recette": "interieur_appentis_feuilles",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"fixe":[-0.39144712878957494,0.8062177826491069,0.3863703305156274],"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 1,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 3,
+ "vue": ["Interieur.appentis.feuilles"],
+ "notes": {"attache":"pied (milieu du tas, au sol)","taille_de":{"une pincée":"petit","une poignée":"petit","une brassée":"moyen","un panier plein":"gros","une pleine charretée":"gros"},"place_cm":[124,0,62],"ancre_px":[405,245]},
+ "poses": {"petit":0,"moyen":1,"gros":2},
+ "couches": ["feuille","feuille_claire"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
+ "planches": {"x2_66":"interieur_appentis_feuilles_x2_66.png"},
+ "pieces": [
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"feuille","planche":"x2_66","rect":[0,0,29,12],"attache":[15,10]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"feuille_claire","planche":"x2_66","rect":[30,0,26,12],"attache":[14,9]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"feuille","planche":"x2_66","rect":[57,0,42,18],"attache":[21,14]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"feuille_claire","planche":"x2_66","rect":[100,0,39,18],"attache":[18,14]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"feuille","planche":"x2_66","rect":[140,0,53,26],"attache":[26,20]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"feuille_claire","planche":"x2_66","rect":[194,0,52,23],"attache":[27,19]}
+ ]
+}

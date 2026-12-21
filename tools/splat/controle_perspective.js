@@ -14,7 +14,8 @@ const path = require('path');
 const { rampe } = require('./controle_faune');
 const C = require('./controle_fenetre_meteo');
 
-const DECOR = { bois: rampe('#8a6a48'), plancher: rampe('#6e5a44'), meuble: rampe('#6a4c30'), metal: rampe('#4a4e54') };
+const DECOR = { bois: rampe('#8a6a48'), plancher: rampe('#6e5a44'), meuble: rampe('#6a4c30'), metal: rampe('#4a4e54'),
+  terre: rampe('#6e5a44'), pierre: rampe('#8a8c90'), ecorce: rampe('#5a4836'), bout: rampe('#c8a878') };
 
 // `objets(scene)` : ce qui se pose entre les panneaux et le `cadre` (controle_perspective_objets.js).
 function composer(man, objets = () => {}) {
@@ -43,4 +44,4 @@ function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { composer };
+module.exports = { composer, croix };

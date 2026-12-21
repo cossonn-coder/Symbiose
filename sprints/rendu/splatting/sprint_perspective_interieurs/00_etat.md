@@ -19,7 +19,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 |---|---|---|
 | ① | `01_camera_decor_abri.md` — caméra perspective commune + décor de l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ② | `02_outils_en_place.md` — outils (et pierre) cuits à leur place dans l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
-| ③ | `03_appentis_ressources.md` — appentis recuit : décor + stock à leur place | à faire |
+| ③ | `03_appentis_ressources.md` — appentis recuit : décor + stock à leur place | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ④ | `04_vue_pieces.md` — tables de places abri + appentis, accès, banc, §F5 | à faire |
 
 ## §① — fait (2026-12-21)
@@ -87,5 +87,46 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 - **À juger au F5** : bêche au manche cassé suspendue en l'air (la tête garde sa hauteur, comme en D166) ; coupe-branches dont le
   crochet passe entre les deux bras ; pas d'ombre portée des objets sur le mur ni le sol (cuits à part) ; voile roulé petit (~18 px).
 
+## §③ — fait (2026-12-21)
+- **Noms NEUFS** (écart au kickoff) : la vue D166 (`world/PlacesAppentis.cs`) lit encore `interieur_appentis`, `interieur_fagot`,
+  `_osier`, `_bois_mele`, `_feuilles`, `interieur_outil_hache|broyeur` avec l'ancienne caméra → aucun n'est recuit ni écrasé.
+  **④ doit basculer sur** (`assets/splats/interieur/`) :
+  | Famille | Poses | Couches |
+  |---|---|---|
+  | `interieur_appentis_decor` | mur, gauche, droite, toit, sol, billot, cadre | bois, terre, pierre, ecorce, bout |
+  | `interieur_appentis_fagot` | `<grosseur>_<droit\|tordu>_n<0\|1\|2>` (30) | bois, bout, lien |
+  | `interieur_appentis_osier` | botte | osier, lien |
+  | `interieur_appentis_bois_mele` | petit, moyen, gros | bois, bout |
+  | `interieur_appentis_feuilles` | petit, moyen, gros | feuille, feuille_claire |
+  | `interieur_appentis_outil_hache` | tete_nette, tete_emoussee, manche, moignon | metal, bois, tranchant |
+  | `interieur_appentis_outil_broyeur` | tete | metal, caisse |
+- **Ancres** : `notes.ancre_px` = [x, y] partout, SAUF `interieur_appentis_fagot` : dictionnaire pose → [x, y] (la hauteur du niveau
+  y est déjà). Mêmes places dans `interieur_appentis_decor.notes.places_px`, clés = noms des familles (`fagot`, et non `fagots`).
+  Mots → poses : `taille_de`, `grosseur_mots`, `forme_mots` repris tels quels dans `notes`.
+- **Empilement** : mur → gauche → droite → toit → sol → billot → osier → fagots (de bas en haut) → broyeur → manche|moignon puis tête de la
+  hache → feuilles → bois mêlé → `cadre`. Plus de planche, d'étagère, de râtelier ni de pierre : pots, paniers, voile, tuteurs → abri.
+- **Pile de fagots : translation simple REFUSÉE, trois niveaux cuits** (0, 35, 70 cm ; `notes.niveaux_cm`). « Cuire chaque étage »
+  n'a pas de sens ici : les hauteurs de botte varient (8,3 à 24,7 cm), donc l'étage n n'a pas de hauteur fixe.
+  **Règle** : h = somme des `notes.hauteur_cm` des bottes dessous ; i = niveau le plus proche de h ; poser `<pose>_n<i>` à son ancre,
+  remontée de `round((h − niveaux_cm[i]) × notes.px_par_cm_place)` px. Plafond : arrêt si h + hauteur > 100 cm.
+  Code témoin : `pile()` de `tools/splat/controle_perspective_ressources.js`. ⚠️ `hauteur_cm` a changé pour poignet et cuisse : lire le manifeste neuf.
+- **Mesure** (écart de contour, translatée contre cuite pour de vrai [5 poses sur 10 à 9 hauteurs, plus brin_droit à 3 hauteurs]) :
+  du sol à 90 cm : p95 2,0-2,2 px, max 2-3 px [5 poses] → au-delà de 1 px ; décalage ≤ 17,5 cm : p95 1,0 px, max 2,0 px (doigt_tordu ; 1,4 ailleurs)
+  [arrondi au pixel compris] ; brin à 91,7 cm depuis le niveau 70 (pire cas de la règle) : max 1,0 px [n=1].
+- **Écarts à D166** (planche lue) : (a) **bottes tournées dans l'autre sens** : la pile est à gauche de l'œil, les deux bouts étaient vus
+  par la tranche ; les coupes claires se voient maintenant à droite ; (b) **rondins (poignet, cuisse) en nid d'abeilles**, 13 et 7 au lieu
+  de 9 et 5 : on voyait le mur entre eux ; (c) **feuilles** : noyau plus bas, peau plus fournie (vu d'en haut, le tas se lisait comme
+  une tarte) ; (d) billot droit (option `A` = 0), sol de **terre battue** plan (l'appentis est ouvert ; l'abri a un plancher).
+  Tout passe par `ctx.plongee` / une option : `interieur_feuilles` et `interieur_fagot` ortho recuits = identiques à l'octet.
+  Le code ortho est conservé, marqué supplanté.
+- **Temps** : CPU total ~57 min, ~10 min réelles à 12 prises de front [VM, n=1] ; fagots 40 min à eux seuls (les 6 poses `brin`,
+  ~4 min chacune), mur 4,5 min, osier 4,2 min, toit 3,3 min. La porte de 30 min est tenue **par prise** (max 4,5 min), pas pour la famille fagot entière.
+  **Poids** : PNG 68 169 o + JSON 30 373 o au total.
+- **Recettes** : `interieur_appentis_decor.js` (PLACES, source unique), fabrique `interieur_appentis_stock.js`, 6 recettes d'une ligne.
+- **Planche** `planche/appentis_ressources.png` (`node tools/splat/controle_perspective_ressources.js SORTIE.png`) : plein ; mêlé (hache en
+  silhouette, petit tas vermoulu, places vides) ; vide avec les places en croix. Lue : pile lisible ; le gros tas de bois mêlé mord un peu le pied de la pile.
+- **À juger au F5** : botte d'osier qui se lit comme un **balai** (forme D166 inchangée) ; mur du fond très nu quand l'appentis est vide ;
+  plateau de roue du broyeur qui se lit comme une boule ; pas d'ombre portée au sol (cuits à part) ; hache posée SUR le billot, pas plantée dedans.
+
 ## REPRISE
-①② faits. Lancer ③ `03_appentis_ressources.md` (lire §① et §② ci-dessus). F5 en fin de série.
+①②③ faits. Lancer ④ `04_vue_pieces.md` (lire §①, §② et §③ : noms neufs de l'appentis, règle de pile). F5 en fin de série.
