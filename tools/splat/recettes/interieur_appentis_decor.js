@@ -40,13 +40,23 @@ function sol(ctx, h) {
   }
 }
 
+// Entaille du billot (⑤), sous le fer de la hache : fente creusée le long du fil du taillant, fond sombre.
+// Elle reste quand la hache est prise.
+function entaille(ctx) {
+  const [x, y, z] = PLACES.hache;
+  I.boule(ctx, [x - 2, y + 0.3, z + 2], [11.5, 2.4, 4.6], K.ecorce, undefined, true);
+}
+
 const PANNEAUX = {
   mur: (ctx, h) => B.murFond(ctx, h, Y_FOND + 4, K.bois),
   gauche: (ctx, h) => B.murCote(ctx, h, -1, Y_OUVERT, K.bois),
   droite: (ctx, h) => B.murCote(ctx, h, 1, Y_OUVERT, K.bois),
   toit: (ctx, h) => B.pan(ctx, h, Y_FOND, Y_OUVERT, K.bois),
   sol,
-  billot: (ctx, h) => M.billot({ ...ctx, S: I.deplacer(ctx.S, BILLOT.pied) }, h, [0, 0], BILLOT.rayon, BILLOT.haut, K, 0),
+  billot(ctx, h) {
+    M.billot({ ...ctx, S: I.deplacer(ctx.S, BILLOT.pied) }, h, [0, 0], BILLOT.rayon, BILLOT.haut, K, 0);
+    entaille(ctx);
+  },
   cadre: (ctx, h) => B.cadre(ctx, h, K.bois),
 };
 const POSES = Object.keys(PANNEAUX);

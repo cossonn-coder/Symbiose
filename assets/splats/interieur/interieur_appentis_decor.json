@@ -44,7 +44,7 @@
   {"palier":2.66,"inclinaison_deg":0,"variante":5,"lacet_deg":0,"couche":"bois","planche":"x2_66","rect":[1662,0,0,0],"attache":[240,135]},
   {"palier":2.66,"inclinaison_deg":0,"variante":5,"lacet_deg":0,"couche":"terre","planche":"x2_66","rect":[1663,0,0,0],"attache":[240,135]},
   {"palier":2.66,"inclinaison_deg":0,"variante":5,"lacet_deg":0,"couche":"pierre","planche":"x2_66","rect":[1664,0,0,0],"attache":[240,135]},
-  {"palier":2.66,"inclinaison_deg":0,"variante":5,"lacet_deg":0,"couche":"ecorce","planche":"x2_66","rect":[1665,0,50,58],"attache":[-84,-59]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":5,"lacet_deg":0,"couche":"ecorce","planche":"x2_66","rect":[1665,0,50,62],"attache":[-84,-55]},
   {"palier":2.66,"inclinaison_deg":0,"variante":5,"lacet_deg":0,"couche":"bout","planche":"x2_66","rect":[1716,0,48,12],"attache":[-85,-51]},
   {"palier":2.66,"inclinaison_deg":0,"variante":6,"lacet_deg":0,"couche":"bois","planche":"x2_66","rect":[0,271,480,270],"attache":[240,135]},
   {"palier":2.66,"inclinaison_deg":0,"variante":6,"lacet_deg":0,"couche":"terre","planche":"x2_66","rect":[481,271,0,0],"attache":[240,135]},

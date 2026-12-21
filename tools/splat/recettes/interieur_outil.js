@@ -29,6 +29,9 @@
 // piece = { nom: 'abri', places: PLACES } → `interieur_<piece>_outil_<nom>` : même forme, mêmes poses et
 // couches, sculptée à `places[nom]` et photographiée par la caméra commune ; attache = la place projetée
 // (`notes.ancre_px`). Sans `piece` : l'outil ortho de D166, inchangé.
+// HACHE PLANTÉE (⑤) : en place, orientation `fichee` (fer plus droit dans le fil du bois) et ancre remontée
+// de ENFONCE cm sur le fer ; tout ce qui passe SOUS la place (dessus du billot) est retranché, donc
+// caché par le bois. L'entaille, elle, appartient au billot (interieur_appentis_decor.js).
 //
 // 📖 Pédagogie : réutiliser un dessin 3D sous un autre angle, c'est n'appliquer qu'une matrice de
 // rotation à tous ses points ET à tous ses axes — comme on remonte une pièce sur un autre gabarit.
@@ -36,12 +39,14 @@
 const { CM, OBLIQUE, recette } = require('../lib/organe');
 const I = require('./interieur');
 
+const FICHE = (22 * Math.PI) / 180, ENFONCE = 5;   // manche à 22° ; cm de fer dans le bois, au milieu du fil
 const S30 = Math.sin(Math.PI / 6), C30 = Math.cos(Math.PI / 6);
 const ORIENT = {
   pendu: { x: [0, 1, 0], z: [1, 0, 0] },
   ratelier: { x: [0, -1, 0], z: [-1, 0, 0] },
   debout: { x: [1, 0, 0], z: [0, 0, 1] },
   plantee: { x: [-C30, S30, 0], z: [-S30, -C30, 0] },
+  fichee: { x: [-Math.cos(FICHE), Math.sin(FICHE), 0], z: [-Math.sin(FICHE), -Math.cos(FICHE), 0] },
 };
 // Orientation et ancre (cm, repère de la forme AVANT son décalage `o`) de chaque outil.
 const FACE = {
@@ -50,6 +55,8 @@ const FACE = {
   pioche: ['ratelier', [50.2, 2.2, 0]], beche: ['ratelier', [46.6, 2, 0]], grelinette: ['ratelier', [56.8, 1.9, 0]],
   arrosoir: ['debout', [0, 0, 0]], broyeur: ['debout', [0, 0, 0]], hache: ['plantee', [-33, 1.1, 14.8]],
 };
+// Remplace FACE pour un outil cuit à sa place.
+const FACE_EN_PLACE = { hache: ['fichee', [-33, 1.1, 14.8 - ENFONCE / Math.cos(FICHE)]] };
 
 const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
@@ -87,7 +94,7 @@ function enPlace(nom, piece, orient, ancre, f) {
 }
 
 function interieurOutil(nom, piece = null) {
-  const f = require('./outil_formes')[nom], [orient, ancre] = FACE[nom];
+  const f = require('./outil_formes')[nom], [orient, ancre] = (piece && FACE_EN_PLACE[nom]) || FACE[nom];
   const poses = [...(f.lame ? ['tete_nette', 'tete_emoussee'] : ['tete']), ...(f.manche ? ['manche', 'moignon'] : [])];
   const R = rotation(orient), A = ancre.map((v, i) => (v + f.o[i]) * CM);
   const p = piece && enPlace(nom, piece, orient, ancre, f);
@@ -98,15 +105,19 @@ function interieurOutil(nom, piece = null) {
     ...p,
     notes: { orientation: orient, ancre_cm: ancre, dims_cm: f.dims, ...(p ? p.notes : { px_par_cm: +I.PX_CM.toFixed(4) }),
       attache: { pendu: 'crochet (bout du manche)', ratelier: 'bout du manche au sol', debout: 'pied au sol',
-        plantee: 'fil du taillant (dessus du billot)' }[orient],
+        plantee: 'fil du taillant (dessus du billot)', fichee: 'fer au ras du dessus du billot' }[orient],
       pieces: 'tete* puis manche|moignon à la même attache ; rouille = teinte de `metal`' },
     sculpter(ctx, h) {
       const P = q => R(q.map((v, i) => v - A[i]));
       const S = p ? I.deplacer(ctx.S, p.notes.place_cm) : ctx.S;
       const pose = poses[ctx.variante];
-      const c = { ...ctx, P, S: sculpteur(S, R, !!p), o: f.o, nette: pose === 'tete_nette', k: n => ctx.mat(f.couches.indexOf(n)) };
+      const c = { ...ctx, P, S: sculpteur(S, R, !!p), o: f.o, enPlace: !!p, nette: pose === 'tete_nette', k: n => ctx.mat(f.couches.indexOf(n)) };
       if (pose.startsWith('tete')) f.tete(c, h);
       else f.manche(c, pose === 'moignon', h);
+      if (orient === 'fichee') {   // la part enfoncée : retranchée sous le dessus du billot
+        const [x, y, z] = p.notes.place_cm;
+        I.bloc(ctx, [x, y - 15, z], [25, 15, 15], 0, undefined, 0, true);
+      }
       return [];
     }
   });

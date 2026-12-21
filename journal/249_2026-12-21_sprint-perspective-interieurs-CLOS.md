@@ -16,6 +16,9 @@ les objets d'étagère et le stock cuits chacun à sa place ; pile de fagots cui
 - Banc : un vrai clic par objet, puis chaque outil pris et rangé au vrai pont (14 sur 14). Il a trouvé deux défauts datant de D166,
   corrigés : bulle courte écrite à la verticale, bulle qui avalait le clic sur l'objet voisin.
 
+## ⑤ retouches
+Hache plantée de 5 cm dans le billot, entaille portée par le décor ; roue du broyeur à rayons dans la pièce (celle du jardin garde son disque plein).
+
 **Question :** le moteur range le broyeur à l'abri, la conception le place à l'appentis (la vue l'y dessine) ; la hache émoussée ne peut pas
 être affûtée avant l'atelier. À trancher au sprint suivant.
 

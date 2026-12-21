@@ -21,6 +21,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 | ② | `02_outils_en_place.md` — outils (et pierre) cuits à leur place dans l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ③ | `03_appentis_ressources.md` — appentis recuit : décor + stock à leur place | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ④ | `04_vue_pieces.md` — tables de places abri + appentis, accès, banc, §F5 | **FAIT côté code** 2026-12-21 (golden intact, build vert, F5 attendu) |
+| ⑤ | `05_retouches_hache_roue.md` — hache plantée, roue à rayons | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 
 ## §① — fait (2026-12-21)
 - **Caméra** = `CAMERA` dans `recettes/interieur.js` (optique : `lib/perspective.js`, neuf). Repère cm : x = 0 milieu de la
@@ -161,6 +162,17 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 - (d) **Arrosoir, broyeur** : sans silhouette (conception §3), donc pas de « Ranger ici » dans la pièce ; on les range depuis l'inventaire
   ou l'onglet Atelier. **Composteur** : rangé à l'abri par le moteur, sans place cuite → invisible (une ligne au journal).
 
+## §⑤ — fait (2026-12-21)
+- **Hache** : 5 cm de fer dans le billot, manche à 22° (au lieu de 30°, fer plus droit dans le fil). `recettes/interieur_outil.js` : orientation
+  `fichee` + `FACE_EN_PLACE`, propres à la pièce en perspective ; le fer sous le dessus du billot est retranché. Ancre inchangée [351, 191].
+- **Entaille** : portée par le DÉCOR (panneau `billot` seul changé, les six autres identiques au pixel) ; elle reste quand la hache est
+  prise et ne déforme pas la silhouette.
+- **Broyeur** : jante, moyeu, 5 rayons (`roue()` de `outil_formes.js`, drapeau `enPlace`). **Le broyeur du jardin (`outil_broyeur`) garde ses
+  disques pleins** : le retoucher demanderait de recuire toutes ses vues. Ortho D166 `interieur_outil_hache|broyeur` recuits : identiques à l'octet.
+- **Écart** : le fil est dans le bois, donc `tete_nette` et `tete_emoussee` ont la même image ici (un seul pixel d'écart avant) ; seule la
+  bulle dit « émoussée ».
+- **Lu** : `planche/appentis_ressources.png` et captures `piece_appentis_*` refaites ; les 4 poses, la rouille et la silhouette.
+
 ## §F5 (Nico, en fin de série) — reprend les points des §①-③
 **Accès et pause**
 1. Abri : clic sur le bâtiment, puis onglet « Abri » → la même pièce. Appentis : idem avec « Appentis ». Aussi avec un outil en main.
@@ -186,10 +198,10 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 13. Toit « de théâtre » qui monte vers l'œil ; plancher de bois à l'abri, terre battue à l'appentis ; deux poteaux seulement devant.
 14. Aucune ombre portée des objets sur murs et sol (cuits à part) : gênant ?
 15. Bêche au manche cassé suspendue en l'air ; crochet du coupe-branches entre les deux bras ; voile roulé petit.
-16. Osier qui se lit comme un balai ; roue du broyeur comme une boule ; hache posée SUR le billot ; appentis vide très nu ; gros bois
+16. Osier-balai et mur nu : validés (Nico, 2026-12-21). ⑤ : hache plantée, entaille visible hache prise, roue à rayons lisible ? Gros bois
     mêlé qui mord le pied de la pile.
 17. Grandes résolutions / fenêtre redimensionnée : grain entier, image centrée, clic toujours juste (non vérifié au banc, 1920 × 1080 seul).
 
 ## REPRISE
-Sprint CLOS côté code (①②③④), golden intact, build vert ; F5 en fin de série (§F5). Suivant : `/sprint-auto sprint_interieur_atelier`
+Sprint CLOS côté code (①②③④⑤), golden intact, build vert ; F5 en fin de série (§F5). Suivant : `/sprint-auto sprint_interieur_atelier`
 (lire §④ : `PlacesPiece`, banc à étendre à `--interieur atelier`). Trancher (a) et (b) dans son tronçon moteur ①.

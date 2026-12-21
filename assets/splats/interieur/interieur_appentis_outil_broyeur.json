@@ -16,7 +16,7 @@
  "vue_orientation": 0,
  "planches": {"x2_66":"interieur_appentis_outil_broyeur_x2_66.png"},
  "pieces": [
-  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x2_66","rect":[0,0,69,96],"attache":[32,88]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x2_66","rect":[0,0,69,94],"attache":[32,88]},
   {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"caisse","planche":"x2_66","rect":[70,0,46,34],"attache":[23,54]}
  ]
 }

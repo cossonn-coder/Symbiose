@@ -14,6 +14,14 @@ const { tube, plaque, caisse, lame, manche } = require('./outil');
 
 const M = ['metal', 'bois', 'tranchant'];
 
+// ROUE À RAYONS (axe ∥ z, moyeu en `m`, cm) : jante, moyeu saillant, 5 rayons épais (≥ 2 px d'art).
+function roue(c, m, r) {
+  const bord = (a, d) => [m[0] + Math.cos(a) * d, m[1] + Math.sin(a) * d, m[2]], T = 2 * Math.PI;
+  tube(c, Array.from({ length: 25 }, (_, i) => bord(T * i / 24, r - 1.1)), 1.1, 1.1, 'metal');
+  for (let i = 0; i < 5; i++) tube(c, [m, bord(T * (i / 5 + 0.25), r - 1.1)], 0.9, 0.9, 'metal');
+  tube(c, [[m[0], m[1], m[2] - 1.5], [m[0], m[1], m[2] + 1.5]], 2, 2, 'metal');
+}
+
 module.exports = {
   // Sécateur 20 cm : lame + contre-lame en crochet, boulon, deux poignées gainées qui s'écartent.
   secateur: { couches: ['metal', 'poignee', 'tranchant'], lame: true, o: [0, 0, 0], rayon: 13, emprise: 20,
@@ -125,7 +133,11 @@ module.exports = {
       tube(c, [[0, 43, 0], [0, 72, 0]], 9, 17, 'metal');
       caisse(c, [0, 18, 15.5], [6, 4, 2], 'metal');                          // goulotte de sortie
       for (const [x, z] of [[14, 12], [14, -12]]) tube(c, [[x, 22, z], [x + 2, 0, z]], 1.2, 1.2, 'metal');
-      for (const z of [-15, 15]) plaque(c, [-16, 9, z * 1.1], [1, 0, 0], [9, 9 / 0.816, 2.5], 'metal');
+      // À sa place dans la pièce (`enPlace`) : roues à rayons. Jardin et D166 : disque plein, cuissons inchangées.
+      for (const z of [-15, 15]) {
+        if (c.enPlace) roue(c, [-16, 9, z * 1.1], 9);
+        else plaque(c, [-16, 9, z * 1.1], [1, 0, 0], [9, 9 / 0.816, 2.5], 'metal');
+      }
       tube(c, [[16, 38, 0], [30, 60, 0]], 1.3, 1.3, 'metal');
     } },
 };
