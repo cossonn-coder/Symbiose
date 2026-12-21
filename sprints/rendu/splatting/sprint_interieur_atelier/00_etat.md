@@ -17,7 +17,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Absorbe D178 (b). Pas de 
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_moteur_etabli.md` — objets d'établi, meule/étau/brosse/huile, paramètre `q`, pont | **FAIT** (2026-12-21, non commité) |
-| ② | `02_cuisson_decor_atelier.md` — décor de l'atelier + établi à gauche, places | à faire |
+| ② | `02_cuisson_decor_atelier.md` — décor de l'atelier + établi à gauche, places | **FAIT** (2026-12-21, golden intact, pas de C#, non commité) |
 | ③ | `03_cuisson_objets_etabli.md` — objets d'établi et outils à leur place | à faire |
 | ④ | `04_vue_atelier.md` — pièce de l'atelier, menus, banc, §F5 | à faire |
 
@@ -62,5 +62,49 @@ vertes ; `test_sim_server` 414/414 ; `dotnet build` vert. Adaptés : `test_ateli
 - Toujours non tranchés (D185) : place du broyeur ; hache rangée à l'appentis, où elle ne s'affûte pas (il faut la porter à l'abri).
 - `tests/bancs/test_acces_gestes` : 64/65, échec PRÉ-EXISTANT (la pierre est offerte au catalogue dans un monde sans outils-objets).
 
+## §② — fait (2026-12-21)
+- **Famille** `interieur_atelier` (`assets/splats/interieur/`), plein cadre, `notes.ancre_px` = [240, 135] pour toutes les poses. Poses dans l'ordre :
+  mur → gauche → fenetre → droite → toit → sol → panneau → outils → ratelier → planche_atelier → **marteau, maillet, vilebrequin, equerre,
+  rabot** → etabli → (objets) → `cadre`. Les cinq outils d'atelier ont chacun leur pose (`notes.decor_a_bulle`) : bulle seule.
+- **Couches** : `bois, plancher, meuble, metal, bout` + trois NEUVES `acier` (#8e969e), `vitre` (#9cc0cc), `jour` (#e8c880), témoins de la planche.
+- **Places** (`notes.places_cm` / `places_px`), source unique `PLACES` de `recettes/interieur_atelier.js` ; clés = ids du moteur :
+  | Où | Places [x, y, z] cm |
+  |---|---|
+  | plateau (y 84) | etau (-91, 84, 21) · pierre (-122, 84, 24) · huile_lin (-137, 84, 50) |
+  | panneau mural, chevilles | brosse (-138, 152, 30) · lime (-138, 152, 66) |
+  | sol, près de l'établi | meule (-48, 0, 40) · enclumette (-6, 0, 112) |
+  | crochets (y 122, z 8) | hache -62 · coupe_branches -35 · scie -15 · serpe 2 · secateur 18 · greffoir 31 |
+  | râtelier (y 0, z 12) / sol | pioche 50 · beche 84 · grelinette 121 (comme l'abri) / arrosoir (30, 0, 24) |
+- **Plan de travail** libre : `notes.plan_de_travail` (x -142 à -84, z 66 à 138, y 84 ; `coins_px` : ~100 × 17 px d'art, très rasant).
+- **Lumière** : même soleil que les autres pièces (il vient de la gauche et de l'avant), donc fenêtre à gauche, vers l'avant ; la tache de soleil est
+  calculée carreau par carreau et tombe sur le plan de travail. Vitre opaque et claire : pas de dehors (D179).
+- **Temps** : 17 prises, **10,3 min CPU** [VM, n=1, charge 2-3], ~4 min réelles à 11 de front [VM, n=1] ; mur 3,8 min, toit 2,8 min, autres < 45 s
+  (porte 30 min tenue). **Poids** : PNG 50 298 o + JSON 21 797 o.
+- **Vérifié** : golden `bce813af…` ; aucune recette partagée touchée ; `abri_decor.png` refaite = identique à l'octet. LDC ≤ 92.
+- **Planche** `planche/atelier_decor.png` (`node tools/splat/controle_perspective.js interieur_atelier SORTIE.png`) : pièce, puis places (croix),
+  boîtes des objets d'établi (vert), plan de travail (magenta). Lue ; corrigé : têtes du maillet, de l'équerre et du rabot fondues dans la planche
+  (→ `bout`), croisée invisible dans la tache (ombre des bois épaissie à 2,8 cm).
+
+### Écarts et choix à juger
+- **Tout ne tient pas SUR l'établi** : le plateau ne fait que ~29 px de haut à l'écran. Meule sur bâti et enclumette (billot) sont au sol à côté,
+  lime et brosse au panneau mural. L'œil étant à droite, un objet haut à l'avant cacherait le plan de travail : l'étau est au FOND.
+- Outils d'atelier au-dessus du râtelier (de face, lisibles), pas au-dessus de l'établi (mur trop fuyant).
+- **Crochet pour la hache** : le moteur accepte de l'y ranger (`RANGES`) et la meule l'affûte. **Broyeur** : le moteur l'accepte aussi à l'atelier,
+  aucune place cuite (question déjà ouverte au §①).
+- Mur gauche dans l'ombre (soleil de face) : la lime et la brosse s'y détacheront par leur métal seul. À vérifier au ③.
+- Aucune ombre d'un panneau sur l'autre (cuits à part) : l'établi n'assombrit ni le sol ni le mur.
+
+### Pour ③
+- `notes.encombrements_cm` = boîte maximale de chaque objet d'établi [x0, x1, y0, y1, z0, z1] autour de sa place. Aucune ne se recouvre à l'écran, sauf
+  l'enclumette qui mord de ~9 px d'art le bas droit de la meule : l'affiner, ou garder le bâti de la meule plus étroit que sa boîte.
+- **Le billot de l'enclumette fait partie de l'objet** (rien au sol tant qu'elle n'est pas possédée).
+- Outils : `require('./interieur_outil')(nom, { nom: 'atelier', places: PLACES })`. La **hache** pend ici : la fabrique la forcerait en `fichee`
+  (`FACE_EN_PLACE`, vaut pour toute pièce) → rendre ce réglage propre à l'appentis, orientation `pendu`, ancre ≈ [38, 1.9, 0] ; prouver l'appentis
+  identique à l'octet. Écarts entre outils pendus et bec de l'arrosoir près de l'enclumette : calculés, pas encore vus.
+- Empilement conseillé : brosse, lime, pierre, étau, huile, outils pendus, râtelier, arrosoir, meule, enclumette, puis `cadre`.
+### Pour ④
+- Ajouter `acier`, `vitre`, `jour` à `PlacesPiece.CDecor`. Poser les cinq outils d'atelier avec un id (bulle) et non par `Decor` (id -1).
+- « Établi → Construire » : la pose `etabli` est la surface cliquable ; les objets se posent après elle, donc gagnent le clic.
+
 ## REPRISE
-① fait. Lancer ② `02_cuisson_decor_atelier.md` (`/sprint-auto sprint_interieur_atelier`).
+①② faits. Lancer ③ `03_cuisson_objets_etabli.md` (`/sprint-auto sprint_interieur_atelier`) ; lire §② « Pour ③ ».
