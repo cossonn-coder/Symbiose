@@ -18,7 +18,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Absorbe D178 (b). Pas de 
 |---|---|---|
 | ① | `01_moteur_etabli.md` — objets d'établi, meule/étau/brosse/huile, paramètre `q`, pont | **FAIT** (2026-12-21, non commité) |
 | ② | `02_cuisson_decor_atelier.md` — décor de l'atelier + établi à gauche, places | **FAIT** (2026-12-21, golden intact, pas de C#, non commité) |
-| ③ | `03_cuisson_objets_etabli.md` — objets d'établi et outils à leur place | à faire |
+| ③ | `03_cuisson_objets_etabli.md` — objets d'établi et outils à leur place | **FAIT** (2026-12-21, golden intact, pas de C#, non commité) |
 | ④ | `04_vue_atelier.md` — pièce de l'atelier, menus, banc, §F5 | à faire |
 
 ## §① — fait (2026-12-21)
@@ -106,5 +106,45 @@ vertes ; `test_sim_server` 414/414 ; `dotnet build` vert. Adaptés : `test_ateli
 - Ajouter `acier`, `vitre`, `jour` à `PlacesPiece.CDecor`. Poser les cinq outils d'atelier avec un id (bulle) et non par `Decor` (id -1).
 - « Établi → Construire » : la pose `etabli` est la surface cliquable ; les objets se posent après elle, donc gagnent le clic.
 
+## §③ — fait (2026-12-21)
+- **Objets d'établi** : UNE famille `interieur_atelier_objets` (`assets/splats/interieur/`). `notes.poses_de` = id du moteur → ses poses, dans
+  l'ordre où les empiler ; `notes.ancre_px` = dictionnaire **pose** → [x, y] (toutes les poses d'un objet ont la même ancre) :
+  | Id | Poses | Ancre px |
+  |---|---|---|
+  | brosse · lime | `brosse` · `lime` | [97, 57] · [82, 58] |
+  | pierre · huile_lin | `pierre` · `huile_lin` (pinceau compris) | [118, 135] · [90, 139] |
+  | etau | `etau` (fixe) → `etau_machoire` (mâchoire mobile, coulisse, vis, barre) | [154, 134] |
+  | meule | `meule_fond` → `meule_roue` → `meule_avant` → `meule_manivelle` | [199, 236] |
+  | enclumette | `enclumette` (billot compris) | [238, 266] |
+- **Pièces mobiles** : séparées, `notes.axes_px` donne l'axe de la roue [198, 197] et la vis de l'étau [163, 121]. La meule a quatre calques car la
+  roue tourne entre deux flancs. Une SEULE phase cuite : faire tourner la manivelle demandera des poses de plus (sprint des mini-jeux).
+- **Couches** des objets : `bois, metal, pierre, acier, bout, ecorce, pot, huile` (huit : le maximum de la cuisson).
+- **Outils** : `interieur_atelier_outil_<nom>` (hache, coupe_branches, scie, serpe, secateur, greffoir, pioche, beche, grelinette, arrosoir) ; mêmes
+  poses, couches et `notes.ancre_px` [x, y] qu'à l'abri. Comme à l'abri : pas de `manche` au sécateur ni à l'arrosoir, `tete` seule à la pioche, à la grelinette et à l'arrosoir.
+- **Empilement** : décor → brosse, lime, pierre, étau, huile → hache, coupe-branches, scie, serpe, sécateur, greffoir → pioche, bêche, grelinette →
+  arrosoir → meule → enclumette → `cadre`.
+- **Silhouettes** : outils de jardin seulement (hache et pioche lues sur la planche) ; objets d'établi absents = rien.
+- **Hache** : `FACE_EN_PLACE` de `recettes/interieur_outil.js` est maintenant PAR PIÈCE (`appentis` : fichée ; `atelier` : pendue, fer en bas, ancre
+  [37 ; 1,9 ; 0]). Preuve : les 24 familles qui passent par cette fabrique ou par l'abri (11 abri, 2 appentis, 11 ortho) recuites = **48 fichiers
+  sur 48 identiques à l'octet**. Seul fichier partagé touché.
+- **Temps** : 11 familles = 2,7 min CPU, 26 s réelles à 12 de front [VM, n=1, charge 3]. **Poids** : PNG 8 456 o + JSON 36 423 o. LDC ≤ 78.
+- **Planche** `planche/atelier_objets.png` (`node tools/splat/controle_perspective_etabli.js SORTIE.png`) : plein, mêlé, vide. Lue. Corrigé : manivelle
+  illisible (sa poignée, plus près de l'œil, cachait le bras) → tournée à gauche.
+- **Vérifié** : golden `bce813af…`. Chevauchements comptés pixel à pixel, tous objets présents : UN seul, enclumette sur meule, 9 px d'art.
+
+### Écarts au §②
+- **Meule plus basse que sa boîte** (haut de roue à 49 cm au lieu de 62) : à 62 elle cachait tout le fer de la hache pendue derrière. Deux px d'art
+  les séparent. `notes.encombrements_cm` du décor garde l'ancien maximum (non recuit).
+- La pierre de l'abri ne se transposait pas (autre place) : recuite, même forme.
+- Lime et brosse se détachent bien du mur sombre ; la brosse déborde un peu sur le mur du fond.
+
+### Pour ④
+- **Rampes** : ni `CDecor` ni `CStock` ne conviennent telles quelles (`bois` de la meule = teinte `meuble`). Prendre un dictionnaire propre aux
+  objets d'établi, valeurs `OBJET` de `controle_perspective_etabli.js` : bois #6a4c30, metal #4a4e54, pierre #8a8c90, acier #8e969e, bout #c8a878,
+  ecorce #5a4836, pot #b0603a, huile #c8902c.
+- Poser toutes les poses de `poses_de[id]` avec le MÊME numéro d'objet (une bulle, un clic).
+- Cibles étroites : greffoir 3 px d'art de large, lime 6, scie 6 : tolérance de clic de l'abri nécessaire.
+- **Broyeur** : rien de cuit, sa place à l'atelier reste à trancher par Nico ; d'ici là un broyeur rangé ici passe par `PlacesPiece.Signaler`.
+
 ## REPRISE
-①② faits. Lancer ③ `03_cuisson_objets_etabli.md` (`/sprint-auto sprint_interieur_atelier`) ; lire §② « Pour ③ ».
+①②③ faits. Lancer ④ `04_vue_atelier.md` (`/sprint-auto sprint_interieur_atelier`) ; lire « Pour ④ » des §①, §② et §③.

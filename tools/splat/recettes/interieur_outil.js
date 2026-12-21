@@ -29,7 +29,7 @@
 // piece = { nom: 'abri', places: PLACES } → `interieur_<piece>_outil_<nom>` : même forme, mêmes poses et
 // couches, sculptée à `places[nom]` et photographiée par la caméra commune ; attache = la place projetée
 // (`notes.ancre_px`). Sans `piece` : l'outil ortho de D166, inchangé.
-// HACHE PLANTÉE (⑤) : en place, orientation `fichee` (fer plus droit dans le fil du bois) et ancre remontée
+// HACHE PLANTÉE (⑤) : à l'appentis, orientation `fichee` (fer plus droit dans le fil du bois) et ancre remontée
 // de ENFONCE cm sur le fer ; tout ce qui passe SOUS la place (dessus du billot) est retranché, donc
 // caché par le bois. L'entaille, elle, appartient au billot (interieur_appentis_decor.js).
 //
@@ -55,8 +55,12 @@ const FACE = {
   pioche: ['ratelier', [50.2, 2.2, 0]], beche: ['ratelier', [46.6, 2, 0]], grelinette: ['ratelier', [56.8, 1.9, 0]],
   arrosoir: ['debout', [0, 0, 0]], broyeur: ['debout', [0, 0, 0]], hache: ['plantee', [-33, 1.1, 14.8]],
 };
-// Remplace FACE pour un outil cuit à sa place.
-const FACE_EN_PLACE = { hache: ['fichee', [-33, 1.1, 14.8 - ENFONCE / Math.cos(FICHE)]] };
+// Remplace FACE pour un outil cuit à sa place, PAR PIÈCE : la hache est fichée dans le billot de
+// l'appentis, mais pendue au crochet de l'atelier (fer en bas, comme les autres).
+const FACE_EN_PLACE = {
+  appentis: { hache: ['fichee', [-33, 1.1, 14.8 - ENFONCE / Math.cos(FICHE)]] },
+  atelier: { hache: ['pendu', [37, 1.9, 0]] },
+};
 
 const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
@@ -94,7 +98,7 @@ function enPlace(nom, piece, orient, ancre, f) {
 }
 
 function interieurOutil(nom, piece = null) {
-  const f = require('./outil_formes')[nom], [orient, ancre] = (piece && FACE_EN_PLACE[nom]) || FACE[nom];
+  const f = require('./outil_formes')[nom], [orient, ancre] = (piece && FACE_EN_PLACE[piece.nom]?.[nom]) || FACE[nom];
   const poses = [...(f.lame ? ['tete_nette', 'tete_emoussee'] : ['tete']), ...(f.manche ? ['manche', 'moignon'] : [])];
   const R = rotation(orient), A = ancre.map((v, i) => (v + f.o[i]) * CM);
   const p = piece && enPlace(nom, piece, orient, ancre, f);
