@@ -54,7 +54,7 @@ namespace Symbiose
 
 			bool pierre = Ici("pierre");
 			foreach (string id in Pendus)
-				if (outils.TryGetValue(id, out var o)) _p.Outil(t, objets, o, "interieur_abri_outil_" + id, Ici(id), pierre);
+				if (outils.TryGetValue(id, out var o)) _p.Outil(t, objets, o, "interieur_abri_outil_" + id, Ici(id), pierre, joueur: pl);
 			if (outils.TryGetValue("arrosoir", out var a))
 				_p.Outil(t, objets, a, "interieur_abri_outil_arrosoir", Ici("arrosoir"), pierre, silhouette: false);
 			PlacesPiece.Decor(t, Decor, "cadre");

@@ -2,7 +2,7 @@
 // L'ATELIER de la maison normande ne VEND plus (on commande au catalogue, onglet Magazine) :
 // il CONSTRUIT depuis l'appentis et ENTRETIENT les outils, contre Vigueur.
 //   • Outils : chacun dit où il est (en main, rangé, au jardin, au colis) et son état EN
-//     MOTS (lame émoussée, rouillé, manche cassé…). Rangé ici : AFFÛTER une lame émoussée,
+//     MOTS (lame émoussée, rouillé, manche cassé…). Rangé ici :
 //     REMPLACER le manche avec un fagot de l'appentis (la matière se choisit : un bouton par
 //     fagot qui convient). En main : le RANGER à l'abri. Rangé ou porté non actif : le
 //     PRENDRE (FINITIONS INVENTAIRE ① D5) — il arrive en main et son geste principal s'arme.
@@ -84,7 +84,8 @@ namespace Symbiose
 			if (lieu == "main" || lieu == "porte")   // inventaire ② : tout outil porté se range
 				Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
 			if (lieu != "appentis" && lieu != "abri") return;   // rangé (appentis visible ① ; abri ①, D185)
-			if (Contient(etat, "emousse")) Bouton($"Affûter le {WorldView.NomObjet(id)}", () => Bridge.Affuter(id));
+			// Affûter est un mini-jeu (MINI-JEUX DE L'ATELIER ②) : il se joue dans la pièce, pas depuis cette page.
+			if (Contient(etat, "emousse")) Ligne("   à affûter : cela se fait dans l'abri, sur la pierre");
 			bool abime = Contient(etat, "manche_casse") || Contient(etat, "sans_manche") || Contient(etat, "manche_use");
 			if (!pieces.ContainsKey("manche") || !abime || ap == null) return;
 			var lots = Fagots(ap, "manche");

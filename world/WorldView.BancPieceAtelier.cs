@@ -51,6 +51,7 @@ namespace Symbiose
 
 		private async Task VerbesAtelierReels()
 		{
+			await GesteSurReel();
 			await VerbeAtelier("hache —", "affûté", "Affûter à la meule");
 			await VerbeAtelier("scie —", "affûté", "Affûter à la pierre");
 			await VerbeAtelier("arrosoir —", "dérouillé", "Dérouiller");
@@ -73,6 +74,7 @@ namespace Symbiose
 			foreach (string ligne in lignes)
 				if (p.BoutonsMenu().Find(b => b.Text == ligne) is Button b) await ClicReel(b.GetGlobalRect().GetCenter());
 				else GD.Print($"[BancPiece] ÉCHEC : pas de « {ligne} » sur « {objet} »");
+			await JouerSiJeu(p, 22.5f);   // blocs forgés sans `etabli` : angle par défaut
 			bool ok = System.Array.Exists(attendu.Split('|'), p.MessageAffiche.Contains);
 			GD.Print($"[BancPiece] {objet} {string.Join(" > ", lignes)} : {(ok ? "ok" : "ÉCHEC")} — « {p.MessageAffiche} »");
 			p.Fermer();

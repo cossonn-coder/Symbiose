@@ -61,8 +61,8 @@ namespace Symbiose
 			Etabli(t, objets, outils, ap);
 
 			foreach (string id in SurEtabli) ObjetEtabli(t, objets, outils, id);
-			foreach (string id in Pendus) Outil(t, objets, outils, id, Ici, ap, silhouette: true);
-			Outil(t, objets, outils, "arrosoir", Ici, ap, silhouette: false);
+			foreach (string id in Pendus) Outil(t, objets, outils, id, Ici, pl, silhouette: true);
+			Outil(t, objets, outils, "arrosoir", Ici, pl, silhouette: false);
 			foreach (string id in AuSol) ObjetEtabli(t, objets, outils, id);
 			PlacesPiece.Decor(t, Decor, "cadre");
 
@@ -104,13 +104,13 @@ namespace Symbiose
 
 		// Un outil de jardin : dessin, « Prendre » et silhouette communs ; ici s'ajoute l'entretien.
 		private void Outil(ToileInterieure t, List<PieceInterieure.Objet> objets, Dictionary<string, GDict> outils, string id,
-			System.Predicate<string> ici, GDict ap, bool silhouette)
+			System.Predicate<string> ici, GDict pl, bool silhouette)
 		{
 			if (!outils.TryGetValue(id, out var o)) return;
 			int k = _p.PoserOutil(t, objets, o, "interieur_atelier_outil_" + id, ici(id), silhouette, out var etat);
 			if (k < 0 || !ici(id)) return;
 			if (o.ContainsKey("huile") && o["huile"].VariantType == Variant.Type.String) objets[k].Bulle += ", " + o["huile"].AsString();
-			objets[k].Menu.AddRange(_gestes.Entretien(o, etat, ici, ap));
+			objets[k].Menu.AddRange(_gestes.Entretien(o, etat, ici, pl));
 		}
 	}
 }

@@ -52,9 +52,10 @@ namespace Symbiose
 			Request(new GDict { ["cmd"] = "poser_outil", ["outil"] = outil, ["x_cm"] = xCm, ["y_cm"] = yCm });
 
 		/// <summary>Affûte la lame d'un outil rangé (abri ou Atelier), `avec` la pierre ou la meule (Atelier).
-		/// `q` ∈ [0, 1] = qualité du geste (protocole 0.6.45) ; 1 = geste plein.</summary>
-		public GDict Affuter(string outil, string avec = "pierre", double q = 1.0) =>
-			Request(new GDict { ["cmd"] = "affuter", ["outil"] = outil, ["avec"] = avec, ["q"] = q });
+		/// `q` ∈ [0, 1] = qualité du geste (protocole 0.6.45) ; 1 = geste plein. `sur` = geste sûr (0.6.46), refusé tant
+		/// que la main ne l'a pas acquis ; `q` est alors ignorée.</summary>
+		public GDict Affuter(string outil, string avec = "pierre", double q = 1.0, bool sur = false) =>
+			Request(new GDict { ["cmd"] = "affuter", ["outil"] = outil, ["avec"] = avec, ["q"] = q, ["sur"] = sur });
 
 		/// <summary>Brosse la rouille d'un outil rangé à l'Atelier (brosse métallique).</summary>
 		public GDict Derouiller(string outil, double q = 1.0) =>

@@ -11,6 +11,8 @@
 //   • VISÉE TOLÉRANTE (PERSPECTIVE ④, D185) : le pixel exact d'abord, sinon l'objet le plus proche à
 //     `ToleranceArt` pixels d'art — chaque outil répond, même fin comme le greffoir ;
 //   • PAUSE comme les onglets (ConsultationPanel) : sim gelée, pause d'avant restaurée ;
+//   • MINI-JEU (MINI-JEUX DE L'ATELIER ②, D185) : une ligne `Jeu` ouvre un médaillon (world/MiniJeu.cs) ; la commande
+//     ne part qu'à la FIN du jeu, et sa réponse suit le même chemin ; Échap y renonce sans rien envoyer ;
 //   • FERMER : Échap, clic droit hors objet, ou le bouton discret « ✕ ».
 //
 // 📖 Pédagogie Godot : un CanvasLayer (couche 10, au-dessus du monde et du HUD) dont l'enfant
@@ -40,11 +42,12 @@ namespace Symbiose
 	{
 		/// <summary>Un verbe du menu (`Appel` null = ligne INACTIVE, qui dit seulement où cela se fait) : l'appel au pont ; s'il est appliqué, la pièce se ferme
 		/// d'abord si `Fermer`, puis `SiApplique` (ex. armer le geste de l'outil pris). `Suite` (INTÉRIEUR ATELIER ④) : la
-		/// ligne ouvre un second menu à la place du premier (choix du fagot, confirmation) ; suite vide = renoncer.</summary>
+		/// ligne ouvre un second menu à la place du premier (choix du fagot, confirmation) ; suite vide = renoncer. `Jeu` : la ligne ouvre un
+		/// mini-jeu, qui porte l'appel au pont (fonction de la qualité du geste).</summary>
 		public sealed record Choix(string Verbe, System.Func<GDict> Appel, bool Fermer = false, System.Action SiApplique = null,
-			List<Choix> Suite = null)
+			List<Choix> Suite = null, System.Func<MiniJeu> Jeu = null)
 		{
-			public bool Actif => Appel != null || Suite != null;
+			public bool Actif => Appel != null || Suite != null || Jeu != null;
 		}
 
 		/// <summary>Un objet cliquable : sa bulle en mots, ses verbes (vide = bulle seule).</summary>
@@ -74,6 +77,7 @@ namespace Symbiose
 		private PanelContainer _bulle, _menu;
 		private Label _bulleTexte, _message;
 		private Button _fermer;
+		private MiniJeu _jeu;
 
 		/// <summary>Construit la pièce, gèle la sim (pause d'avant mémorisée), dessine.</summary>
 		public void Ouvrir(System.Action onFerme = null)
@@ -148,6 +152,7 @@ namespace Symbiose
 			foreach (var t in new[] { _image, _voile }) { t.Position = _origine; t.Size = taille; }
 			_fermer.Position = _origine + new Vector2(taille.X - 48f, 8f);
 			_message.Position = _origine + new Vector2(16f, taille.Y - 44f);
+			_jeu?.Disposer(_k);
 		}
 
 		public override void _Process(double delta)
@@ -215,7 +220,28 @@ namespace Symbiose
 				if (ch.Suite.Count > 0) OuvrirMenu(ch.Suite, _menu.Position);
 				return;
 			}
-			var resp = ch.Appel();
+			if (ch.Jeu != null) Jouer(ch);
+			else Repondre(ch, ch.Appel());
+		}
+
+		// Un mini-jeu DURE : on rend la main à Godot, et c'est `SurFin` qui reprend là où un appel direct aurait continué.
+		private void Jouer(Choix ch)
+		{
+			_message.Text = "";
+			var jeu = _jeu = ch.Jeu();
+			jeu.SurFin = joue =>
+			{
+				_jeu = null;
+				jeu.QueueFree();
+				if (joue) Repondre(ch, jeu.Envoyer(jeu.Q));
+			};
+			AddChild(jeu);
+			jeu.Ouvrir(_k);
+		}
+
+		// La réponse du pont : dite en bref, appliquée au monde, puis la pièce se ferme ou se redessine.
+		private void Repondre(Choix ch, GDict resp)
+		{
 			bool fait = resp != null && resp.ContainsKey("result") && resp["result"].AsGodotDictionary()["applied"].AsBool();
 			_message.Text = resp != null && resp.ContainsKey("result")
 				? resp["result"].AsGodotDictionary()["message"].AsString() : "le moteur ne répond pas";
@@ -267,6 +293,9 @@ namespace Symbiose
 			return l;
 		}
 
+		/// <summary>BANC : le mini-jeu ouvert (null si aucun).</summary>
+		internal MiniJeu JeuOuvert => _jeu;
+
 		/// <summary>BANC : la dernière réponse du moteur affichée.</summary>
 		internal string MessageAffiche => _message.Text;
 
@@ -293,7 +322,8 @@ namespace Symbiose
 		{
 			if (ev is not InputEventKey k || !k.Pressed || k.Echo || k.Keycode != Key.Escape) return;
 			GetViewport().SetInputAsHandled();
-			if (_menu.Visible) _menu.Visible = false;
+			if (_jeu != null) _jeu.Abandonner();
+			else if (_menu.Visible) _menu.Visible = false;
 			else Fermer();
 		}
 

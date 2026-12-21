@@ -7,13 +7,13 @@
 // Le menu PROPOSE d'après ce qu'on voit ; le moteur JUGE et répond en mots. Pas d'étau, pas de fagot
 // droit ? La ligne reste, l'appel part, et c'est le refus du moteur (sans dépense) qui l'explique.
 //
-// POINT D'ENTRÉE UNIQUE `Jouer` : action → mini-jeu → qualité q ∈ [0, 1] → moteur. Aujourd'hui q = 1.
-// Le sprint des mini-jeux (sprint_minijeux_atelier) n'a que CETTE méthode à remplacer. ⚠ Un mini-jeu
-// dure : `Choix.Appel` est synchrone, il faudra alors rappeler la pièce à la fin du jeu.
+// ACTION → MINI-JEU → qualité q ∈ [0, 1] → moteur : les lignes d'une action JOUÉE viennent de world/MiniJeux.cs
+// (affûter, MINI-JEUX DE L'ATELIER ②). Les actions sans mini-jeu passent encore par `Geste`, à q = 1 : les tronçons
+// suivants du sprint les remplacent une à une.
 //
 // 📖 Pédagogie C# : chaque action est écrite comme une fonction de q (`q => _bridge.Affuter(…, q)`),
-// une « lambda » = un pointeur de fonction qui emporte ses paramètres. `Jouer` décide QUAND l'appeler
-// et avec quel q, sans savoir de quelle action il s'agit.
+// une « lambda » = un pointeur de fonction qui emporte ses paramètres. Celui qui la reçoit décide QUAND
+// l'appeler et avec quel q, sans savoir de quelle action il s'agit.
 
 using System.Collections.Generic;
 using GDict = Godot.Collections.Dictionary;
@@ -28,26 +28,24 @@ namespace Symbiose
 
 		public GestesEtabli(SimBridge bridge, System.Action<string> dire) { _bridge = bridge; _dire = dire; }
 
-		/// <summary>TOUTE action de l'atelier passe ici : jouer le geste, en tirer q, l'envoyer au moteur.</summary>
-		private static GDict Jouer(System.Func<double, GDict> envoyer) => envoyer(1.0);
-
-		private static Choix Geste(string verbe, System.Func<double, GDict> envoyer) => new(verbe, () => Jouer(envoyer));
+		// Une action qui n'a pas encore son mini-jeu : geste plein.
+		private static Choix Geste(string verbe, System.Func<double, GDict> envoyer) => new(verbe, () => envoyer(1.0));
 
 		/// <summary>L'entretien d'un outil rangé ici. `present` : l'objet d'établi est-il à l'atelier ?</summary>
-		public List<Choix> Entretien(GDict o, HashSet<string> etat, System.Predicate<string> present, GDict appentis)
+		public List<Choix> Entretien(GDict o, HashSet<string> etat, System.Predicate<string> present, GDict joueur)
 		{
 			var l = new List<Choix>();
 			string id = o["id"].AsString();
 			if (etat.Contains("emousse"))
 			{
-				if (present("pierre")) l.Add(Geste("Affûter à la pierre", q => _bridge.Affuter(id, "pierre", q)));
-				if (present("meule")) l.Add(Geste("Affûter à la meule", q => _bridge.Affuter(id, "meule", q)));
+				if (present("pierre")) l.AddRange(MiniJeux.Affuter(_bridge, joueur, id, "pierre", "Affûter à la pierre"));
+				if (present("meule")) l.AddRange(MiniJeux.Affuter(_bridge, joueur, id, "meule", "Affûter à la meule"));
 			}
 			if (etat.Contains("rouille") && present("brosse")) l.Add(Geste("Dérouiller", q => _bridge.Derouiller(id, q)));
 			bool sans = etat.Contains("manche_casse") || etat.Contains("sans_manche");
 			bool manche = o.ContainsKey("pieces") && o["pieces"].AsGodotDictionary().ContainsKey("manche");
 			if (manche && !sans && present("huile_lin")) l.Add(Geste("Huiler le manche", q => _bridge.Huiler(id, q)));
-			if (sans || etat.Contains("manche_use")) l.Add(AvecFagot("Emmancher", "manche", present("etau") ? appentis : null, id));
+			if (sans || etat.Contains("manche_use")) l.Add(AvecFagot("Emmancher", "manche", present("etau") ? PlacesPiece.Appentis(joueur) : null, id));
 			return l;
 		}
 

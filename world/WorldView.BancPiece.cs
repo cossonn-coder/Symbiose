@@ -49,6 +49,7 @@ namespace Symbiose
 				await ClichePiece(() => partiel, "mele_etabli", "établi", true);
 				await BalayerClics(() => garni, "plein");
 				await BalayerClics(() => partiel, "mêlé");
+				await BancAffuter();
 				await BancPieceReel();
 				return;
 			}
@@ -61,6 +62,7 @@ namespace Symbiose
 			if (abri) await ClichePiece(() => mele, "mele_affuter", "scie —", true);
 			await BalayerClics(() => plein, "plein");
 			await BalayerClics(() => mele, "mêlé");
+			if (abri) await BancAffuter();
 			await BancPieceReel();
 		}
 

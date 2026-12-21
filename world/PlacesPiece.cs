@@ -2,7 +2,7 @@
 // Ce que les TABLES DE PLACES ont en commun (world/PlacesAbri.cs, world/PlacesAppentis.cs,
 // world/PlacesAtelier.cs) : poser le décor en panneaux, poser un objet cuit À SA PLACE par l'ancre de son manifeste
 // (`notes.ancre_px`), et composer un OUTIL avec sa bulle et son menu :
-//   • rangé ici → l'outil dans son état ; « Prendre » (en main, geste armé), « Affûter » si la lame
+//   • rangé ici → l'outil dans son état ; « Prendre » (en main, geste armé), « Affûter » (mini-jeu) si la lame
 //     est émoussée et qu'une pierre est là, « Emmancher » INACTIF si le manche manque (dit où aller) ;
 //   • possédé ailleurs → silhouette (même pochoir, une seule teinte) + bulle « où » ; « Ranger ici »
 //     s'il est sur soi ; sans silhouette (gros objets au sol) → rien ;
@@ -84,10 +84,11 @@ namespace Symbiose
 
 		// --- Bloc joueur -------------------------------------------------------------
 
-		/// <summary>Clé du bloc joueur que lisent les pièces : outils, appentis, matériel possédé.</summary>
+		/// <summary>Clé du bloc joueur que lisent les pièces : outils, appentis, matériel possédé, mains (tolérance et
+		/// geste sûr des mini-jeux : ils bougent à chaque réussite).</summary>
 		public static string Cle(GDict pl) => pl == null ? "" : Json.Stringify(new GDict
 		{
-			["o"] = Lire(pl, "outils"), ["a"] = Lire(pl, "appentis"), ["m"] = Lire(pl, "materiel_possede"),
+			["o"] = Lire(pl, "outils"), ["a"] = Lire(pl, "appentis"), ["m"] = Lire(pl, "materiel_possede"), ["g"] = Lire(pl, "mains"),
 		});
 
 		private static Variant Lire(GDict d, string k) => d != null && d.ContainsKey(k) ? d[k] : default;
@@ -115,15 +116,15 @@ namespace Symbiose
 		// --- Outils --------------------------------------------------------------------
 
 		/// <summary>Un outil à manche et tête, dans son état ; `ici` = rangé dans cette pièce ; `pierre` = on
-		/// peut y affûter ; `silhouette` = l'outil absent laisse son ombre (faux : gros objets au sol).</summary>
+		/// peut y affûter (mini-jeu réglé par le bloc `joueur`) ; `silhouette` = l'outil absent laisse son ombre (faux : gros objets au sol).</summary>
 		public void Outil(ToileInterieure t, List<PieceInterieure.Objet> objets, GDict o, string recette, bool ici,
-			bool pierre, bool silhouette = true)
+			bool pierre, bool silhouette = true, GDict joueur = null)
 		{
 			int k = PoserOutil(t, objets, o, recette, ici, silhouette, out var etat);
 			if (k < 0 || !ici) return;
 			string id = o["id"].AsString();
 			if (pierre && etat.Contains("emousse"))
-				objets[k].Menu.Add(new PieceInterieure.Choix("Affûter", () => _bridge.Affuter(id)));
+				objets[k].Menu.AddRange(MiniJeux.Affuter(_bridge, joueur, id, "pierre", "Affûter"));
 			if (etat.Contains("manche_casse") || etat.Contains("sans_manche"))
 				objets[k].Menu.Add(new PieceInterieure.Choix("Emmancher — cela se fait à l'atelier", null));
 		}

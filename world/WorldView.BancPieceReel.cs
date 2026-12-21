@@ -38,7 +38,7 @@ namespace Symbiose
 				if (await PrendreEtRanger(id)) bons++;
 			}
 			GD.Print($"[BancPiece] BILAN réel : {bons}/{n} outils pris dans la pièce puis rangés.");
-			if (BancLieu == "abri") { await AffuterReel(); await OutilPoseAuJardin(); }
+			if (BancLieu == "abri") { await GesteSurReel(); await AffuterReel(); await OutilPoseAuJardin(); }
 			if (BancLieu == "atelier") await VerbesAtelierReels();
 			await ClicheDehors();
 			if (BancLieu == "atelier") await DemonterReel();
@@ -53,6 +53,7 @@ namespace Symbiose
 			if (p.PointDe("scie —") is Vector2 pt) await ClicReel(pt);
 			var b = p.BoutonsMenu().Find(x => x.Text == "Affûter");
 			if (b != null) await ClicReel(b.GetGlobalRect().GetCenter());
+			await JouerSiJeu(p, 22.5f);
 			GD.Print($"[BancPiece] affûter : {(p.MessageAffiche == "scie affûté" ? "ok" : "ÉCHEC")} — « {p.MessageAffiche} »");
 			p.Fermer();
 			await Images(2);
