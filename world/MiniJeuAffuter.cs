@@ -21,7 +21,7 @@ namespace Symbiose
 		private const int FilX = 45, PasCase = 3, FilY = 142, PierreY = 92, Bas = 110;
 		private const float LongueurLame = 95f, RayonRoue = 80f, AngleMax = 45f, HautY = 14f, BasY = 146f;
 		private static readonly Vector2 Contact = new(78f, PierreY), Manivelle = new(212f, 84f);
-		private static readonly Color Bord = new("6a4c30"), Fond = new("4c4450"), Lueur = new("94796a"), Noir = new("241e26");
+		private static readonly Color Noir = new("241e26");
 		private static readonly Color Terne = new("5c5650"), Brillant = new("fff6d0"), Etincelle = new("ffc850"), Eau = new("7c9cac");
 		private static readonly Color[] Acier = ToileInterieure.Rampe(new Color("8e969e")), Pierre = ToileInterieure.Rampe(new Color("8a8c90")),
 			Bois = ToileInterieure.Rampe(new Color("6a4c30"));
@@ -61,14 +61,7 @@ namespace Symbiose
 		private protected override void Dessiner(ToileMiniJeu t)
 		{
 			_image++;
-			t.Rect(3, 0, t.W - 6, t.H, Bord); t.Rect(0, 3, t.W, t.H - 6, Bord);   // cadre aux coins coupés
-			t.Rect(3, 3, t.W - 6, t.H - 6, Fond);
-			for (int y = 4; y < Bas; y++)   // la lampe derrière la lame : le jour sous le biseau se voit
-				for (int x = 4; x < t.W - 4; x++)
-				{
-					float d = Contact.DistanceTo(new Vector2(x, y));
-					if (d < 46f || d < 58f && (x + y) % 2 == 0) t.Point(x, y, Lueur);   // bord tramé, comme la pièce
-				}
+			t.Medaillon(Contact, Bas);   // la lampe derrière la lame : le jour sous le biseau se voit
 			if (_geste.Meule) Roue(t); else PierrePlate(t);
 			Coupe(t);
 			Profil(t);

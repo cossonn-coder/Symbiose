@@ -1,7 +1,7 @@
 // SYMBIOSE — MiniJeu.cs (sprint MINI-JEUX DE L'ATELIER ②, D185 §5)
 // Le CADRE COMMUN des mini-jeux : un médaillon posé sur la pièce (assombrie derrière), au grain de la pièce.
 // Une classe fille par action (world/MiniJeuAffuter.cs…) ne dit que :
-//   • `Taille` du médaillon (pixels d'art) et `Aide`, la ligne de mots dessous ;
+//   • `Taille` du médaillon (pixels d'art) et `Aide`, la ligne de mots dessous (relue à chaque image : elle peut changer) ;
 //   • `Avancer(dt)` : lit `Souris` (pixels d'art du médaillon) et `Appui` (clic gauche tenu) ; vrai = fini ;
 //   • `Dessiner(toile)` : l'état courant, redessiné à chaque image ;
 //   • `Q` : la qualité du geste, lue une seule fois, à la fin.
@@ -42,6 +42,7 @@ namespace Symbiose
 		protected bool Fini => _fin >= 0.0;
 
 		private double _fin = -1.0;
+		private bool _ailleurs;   // la fenêtre a perdu le regard (Alt+Tab) : le geste attend, sinon lâcher vaudrait frapper
 		private int _k = 1;
 		private ToileMiniJeu _toile;
 		private TextureRect _image;
@@ -80,7 +81,8 @@ namespace Symbiose
 		{
 			if (_toile == null) return;
 			if (Fini) _fin += delta;
-			else if (Avancer(delta)) _fin = 0.0;
+			else if (!_ailleurs && Avancer(delta)) _fin = 0.0;
+			_aide.Text = Aide;
 			Redessiner();
 			if (_fin >= MontrerFinS) Terminer(true);
 		}
@@ -105,6 +107,7 @@ namespace Symbiose
 		public override void _GuiInput(InputEvent ev)
 		{
 			if (ev is not InputEventMouse m) return;
+			_ailleurs = false;
 			Souris = (m.Position - _image.Position) / _k;
 			if (ev is InputEventMouseButton { ButtonIndex: MouseButton.Left } g) Appui = g.Pressed;
 			else if (ev is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true }) Abandonner();
@@ -113,7 +116,7 @@ namespace Symbiose
 
 		public override void _Notification(int what)
 		{
-			if (what == NotificationApplicationFocusOut || what == NotificationWMWindowFocusOut) Appui = false;
+			if (what == NotificationApplicationFocusOut || what == NotificationWMWindowFocusOut) { Appui = false; _ailleurs = true; }
 		}
 
 		/// <summary>BANC : un point du médaillon (pixels d'art) → pixel écran.</summary>

@@ -50,6 +50,7 @@ namespace Symbiose
 				await BalayerClics(() => garni, "plein");
 				await BalayerClics(() => partiel, "mêlé");
 				await BancAffuter();
+				await BancEmmancher();
 				await BancPieceReel();
 				return;
 			}

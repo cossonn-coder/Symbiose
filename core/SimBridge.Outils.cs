@@ -67,10 +67,10 @@ namespace Symbiose
 
 		/// <summary>L'Atelier construit `recette` (manche, panier, tuteurs) depuis l'appentis ;
 		/// `lot` = id du fagot choisi (sinon le moteur prend le premier qui convient),
-		/// `outil` = l'outil qui reçoit le manche ; `q` = qualité du geste.</summary>
-		public GDict Construire(string recette, int lot = -1, string outil = null, double q = 1.0)
+		/// `outil` = l'outil qui reçoit le manche ; `q` = qualité du geste ; `sur` = geste sûr (0.6.46), comme `Affuter`.</summary>
+		public GDict Construire(string recette, int lot = -1, string outil = null, double q = 1.0, bool sur = false)
 		{
-			var msg = new GDict { ["cmd"] = "construire", ["recette"] = recette, ["q"] = q };
+			var msg = new GDict { ["cmd"] = "construire", ["recette"] = recette, ["q"] = q, ["sur"] = sur };
 			if (lot >= 0) msg["lot"] = lot;
 			if (outil != null) msg["outil"] = outil;
 			return Request(msg);

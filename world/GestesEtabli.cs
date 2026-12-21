@@ -8,7 +8,7 @@
 // droit ? La ligne reste, l'appel part, et c'est le refus du moteur (sans dépense) qui l'explique.
 //
 // ACTION → MINI-JEU → qualité q ∈ [0, 1] → moteur : les lignes d'une action JOUÉE viennent de world/MiniJeux.cs
-// (affûter, MINI-JEUX DE L'ATELIER ②). Les actions sans mini-jeu passent encore par `Geste`, à q = 1 : les tronçons
+// (affûter, emmancher : MINI-JEUX DE L'ATELIER ②③). Les actions sans mini-jeu passent encore par `Geste`, à q = 1 : les tronçons
 // suivants du sprint les remplacent une à une.
 //
 // 📖 Pédagogie C# : chaque action est écrite comme une fonction de q (`q => _bridge.Affuter(…, q)`),
@@ -45,7 +45,7 @@ namespace Symbiose
 			bool sans = etat.Contains("manche_casse") || etat.Contains("sans_manche");
 			bool manche = o.ContainsKey("pieces") && o["pieces"].AsGodotDictionary().ContainsKey("manche");
 			if (manche && !sans && present("huile_lin")) l.Add(Geste("Huiler le manche", q => _bridge.Huiler(id, q)));
-			if (sans || etat.Contains("manche_use")) l.Add(AvecFagot("Emmancher", "manche", present("etau") ? PlacesPiece.Appentis(joueur) : null, id));
+			if (sans || etat.Contains("manche_use")) l.Add(AvecFagot("Emmancher", "manche", present("etau") ? PlacesPiece.Appentis(joueur) : null, id, joueur));
 			return l;
 		}
 
@@ -62,8 +62,9 @@ namespace Symbiose
 		};
 
 		// Les fagots qui conviennent sont DITS par le pont (`fagots[*].recettes`) : un sous-menu, une ligne
-		// par fagot. Aucun → l'appel part sans fagot et le moteur dit ce qui manque.
-		private Choix AvecFagot(string verbe, string recette, GDict appentis, string outil)
+		// par fagot (et son « geste sûr » s'il est acquis). Aucun → l'appel part sans fagot, sans mini-jeu, et le moteur
+		// dit ce qui manque.
+		private Choix AvecFagot(string verbe, string recette, GDict appentis, string outil, GDict joueur = null)
 		{
 			var suite = new List<Choix>();
 			if (appentis != null)
@@ -72,7 +73,9 @@ namespace Symbiose
 					var f = v.AsGodotDictionary();
 					if (!f["recettes"].AsGodotArray().Contains(recette)) continue;
 					int lot = f["id"].AsInt32();
-					suite.Add(Geste(f["texte"].AsString(), q => _bridge.Construire(recette, lot, outil, q)));
+					string texte = f["texte"].AsString();
+					if (recette == "manche") suite.AddRange(MiniJeux.Emmancher(_bridge, joueur, outil, lot, texte));
+					else suite.Add(Geste(texte, q => _bridge.Construire(recette, lot, outil, q)));
 				}
 			return suite.Count > 0 ? new Choix(verbe + " avec…", null, Suite: suite)
 				: Geste(verbe, q => _bridge.Construire(recette, -1, outil, q));

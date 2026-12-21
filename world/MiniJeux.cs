@@ -40,6 +40,11 @@ namespace Symbiose
 				tolerance => new MiniJeuAffuter(cible, tolerance, avec == "meule"));
 		}
 
+		/// <summary>Emmancher `outil` avec le fagot `lot` : une ligne par fagot, `texte` le dit en mots.</summary>
+		public static IEnumerable<Choix> Emmancher(SimBridge bridge, GDict joueur, string outil, int lot, string texte) =>
+			Lignes(joueur, "emmancher", texte, (q, sur) => bridge.Construire("manche", lot, outil, q, sur),
+				tolerance => new MiniJeuEmmancher(tolerance));
+
 		private static GDict Bloc(GDict d, string cle) =>
 			d != null && d.ContainsKey(cle) && d[cle].VariantType == Variant.Type.Dictionary ? d[cle].AsGodotDictionary() : null;
 	}

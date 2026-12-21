@@ -10,6 +10,8 @@ namespace Symbiose
 {
 	public partial class PlantRenderer
 	{
+		/// <summary>BANC (WorldView.BancEmmancher.cs) : la structure dessinée, en lecture.</summary>
+		internal PlantStructure StructureLue => _structure;
 		internal int NombreSegments => _structure?.Segments.Count ?? 0;
 
 		/// <summary>Milieu du segment `i`, en canvas : là où cliquer pour le tailler.</summary>

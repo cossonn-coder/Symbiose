@@ -13,6 +13,7 @@ namespace Symbiose
 {
 	internal sealed class ToileMiniJeu
 	{
+		private static readonly Color Bord = new("6a4c30"), Fond = new("4c4450"), Lueur = new("94796a");
 		public readonly int W, H;
 		private readonly byte[] _rgba;
 		private readonly ImageTexture _texture;
@@ -32,6 +33,20 @@ namespace Symbiose
 		public void Montrer() => _texture.Update(Image());
 
 		public void Effacer() => Array.Clear(_rgba);
+
+		/// <summary>Le fond commun des mini-jeux : cadre de bois aux coins coupés, et la lueur d'une lampe centrée en
+		/// `lampe`, coupée sous la ligne `bas`. Son bord est tramé, comme la pièce.</summary>
+		public void Medaillon(Vector2 lampe, int bas)
+		{
+			Rect(3, 0, W - 6, H, Bord); Rect(0, 3, W, H - 6, Bord);
+			Rect(3, 3, W - 6, H - 6, Fond);
+			for (int y = 4; y < bas; y++)
+				for (int x = 4; x < W - 4; x++)
+				{
+					float d = lampe.DistanceTo(new Vector2(x, y));
+					if (d < 46f || d < 58f && (x + y) % 2 == 0) Point(x, y, Lueur);
+				}
+		}
 
 		public void Point(int x, int y, Color c)
 		{

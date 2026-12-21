@@ -19,7 +19,7 @@ Jamais `test_epaisseur_500ans`.
 |---|---|---|
 | ① | `01_moteur_main.md` — main qui apprend, geste sûr, pont | **FAIT** (2026-12-21, golden intact, non commité) |
 | ② | `02_affuter.md` — médaillon pierre + meule (abri et atelier) | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
-| ③ | `03_emmancher.md` — étau, plane, maillet, cheville | à faire |
+| ③ | `03_emmancher.md` — étau, plane, maillet, cheville | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 | ④ | `04_gratter_huiler.md` — brosse + pinceau | à faire |
 | ⑤ | `05_panier_tuteur.md` — tresser ; choisir, ébrancher, appointer ; clôture §F5 de la série D185 | à faire |
 
@@ -105,8 +105,8 @@ pixels d'art : `Rect`, `Disque`, `Trait`, `Polygone`), `world/MiniJeuAffuter.cs`
 - Une ligne d'aide en mots sous le médaillon : sans elle, rien ne dit qu'il faut tenir le clic. À juger (philo #6).
 
 ### À savoir pour ③
-- **Le moteur dit « scie affûté » quel que soit `q`**, et `q` = 0 donne une lame à 0,6, qui n'est plus « émoussée » : la maladresse ne se lit que dans le
-  médaillon. À trancher par Nico (mots du moteur selon `q` ?) ; pas touché ici (pas de moteur dans ce tronçon).
+- **Mots du moteur après l'affûtage — TRANCHÉ par Nico (2026-12-21)** : ils suivent la lame OBTENUE (`outils_usure.mots_fil`) : ≥ 0,92 « affûté » ·
+  ≥ 0,76 « affûté, le fil accroche encore un peu » · en dessous « repassé, mais le fil accroche encore » [seuils placeholders F5]. Effet inchangé.
 - Un Control ajouté à un arbre vivant doit passer par `SetAnchorsAndOffsetsPreset` : `SetAnchorsPreset` lui laisse une taille nulle et il ne reçoit aucun clic.
 - Au banc la VM peint ~5 images/s [VM, charge 8-12] : bouger la souris à vitesse constante en suivant l'horloge, et la bouger encore juste avant la photo.
 - Deux `capture_vm.sh` de front : donner un `CAPTURE_DISPLAY` à chacun, sinon le premier fini coupe l'autre.
@@ -121,5 +121,61 @@ pixels d'art : `Rect`, `Disque`, `Trait`, `Polygone`), `world/MiniJeuAffuter.cs`
 7. Après plusieurs affûtages, la fenêtre s'élargit-elle de façon sensible ? À 18 gestes d'entretien, « — geste sûr » apparaît.
 8. Alt+Tab en plein geste : la lame se relève, on reprend.
 
+## §③ — fait côté code (2026-12-21)
+**Fichiers neufs** (dans `world/`) : `EmmanchageGeste.cs` (enchaîne les temps, pèse `q`), une mesure pure par temps `SerrageGeste.cs`, `PlaneGeste.cs`,
+`MailletGeste.cs`, `ChevilleGeste.cs` ; `MiniJeuEmmancher.cs` (souris) et `.Dessin.cs` (quatre scènes) ; `WorldView.BancEmmancher.cs` (banc).
+`MiniJeux.Emmancher` : une ligne par fagot du sous-menu « Emmancher avec… », et son geste sûr. `SimBridge.Construire` a `sur`.
+**Cadre commun touché** : `Aide` est relue à chaque image (elle change à chaque temps) ; après Alt+Tab le geste ATTEND que la souris revienne (sinon
+lâcher vaudrait frapper) ; le fond du médaillon est `ToileMiniJeu.Medaillon` (sorti de l'affûtage, dessin inchangé).
+
+### Emmancher
+**`q` = 0,20 × étau + 0,35 × plane + 0,30 × maillet + 0,15 × cheville.** Justesse commune : 1 jusqu'à mi-fenêtre, 0,5 au bord, 0 à une fenêtre et demie.
+| Temps | Main | Mesure | Se lit |
+|---|---|---|---|
+| étau | clic tenu, tourner la poignée ; lâcher 0,6 s = fini | tours : contact 1,5, cible 2,0 ± 0,25 | manche qui ballotte / droit / aplati et fendu |
+| plane | clic tenu, glisser vers la pointe ; revenir relâché | façonnage moyen × régularité (à rebours ou hors allure = mauvais chemin, 80 % suffit) | bout qui s'affine, copeau, éclats |
+| maillet | tenir lève, relâcher frappe | enfoncement × min(1, valeur moyenne des coups / 0,8) ; coup = force × (0,4 + 0,6 × rythme) | manche qui descend jusqu'au trait de crayon, ou ressaute |
+| cheville | un clic | écart au trou ± 4 px d'art | cheville dans le trou ou à côté |
+
+**Placeholders F5** (fenêtres × tolérance) : les poids et les fenêtres ci-dessus ; allure de plane 1,2 longueur/s × ou ÷ 2^tolérance, 3 passages par case,
+fin forcée à 8 longueurs ; levée pleine en 0,8 s, cible 0,5 ± 0,22 ; rythme = rapport de deux intervalles, ± 35 % ; 6 coups justes, 12 au plus,
+rebond 0,05 ; clic de cheville ignoré au-delà de 20 px ; pause de 0,7 s entre deux temps, clic à relâcher puis reprendre.
+
+### Vérifié
+- Bancs `--interieur atelier` et `abri` : sortie 0, aucun ÉCHEC ; affûtage inchangé (mêmes `q` simulés, « scie affûté », « hache affûté »).
+- **`q` simulé** (60 images/s), un seul temps raté à la fois : bon 1,00 · étau lâche ou écrasé 0,80 · plane trop lente ou trop vive 0,65 · plane tenue au
+  retour 0,86 · maillet trop fort ou trop mou 0,70 · à contretemps 0,89 · cheville à côté 0,85. Maladroit partout 0,25. Même main gauche : neuve 0,02, exercée
+  (tolérance 2,5) 0,96.
+- **À la souris** (vrais événements) : bonne partie 1,00, maladroite 0,25, une commande chacune.
+- **Échap et clic droit** à chacun des quatre temps : 0 commande, pièce ouverte et en pause.
+- **Vrai moteur** : deux fagots coupés au saule du jardin, le SECOND choisi au menu ; « pioche emmanché à neuf », `q` = 0,888 → pièce 0,955 ; c'est bien
+  ce fagot qui se vide, l'autre reste. Seul forçage : l'état « manche fatigué » lu par la vue, pour que le menu propose. Geste sûr refusé en mots.
+- Images lues : `planche/emmancher_*.png`. Corrigé en route : manche lâche qui flottait, fil du bois dessiné hors de la pointe, vide sous l'établi.
+- Golden `bce813af…` INCHANGÉ (aucun Python touché ici) ; build vert, 0 avertissement ; LDC : `BancEmmancher` 261, `.Dessin` 168, le reste ≤ 86.
+- **Pas vérifié** : la main humaine, Alt+Tab, le geste sûr acquis (18 gestes).
+
+### Écarts au kickoff
+- **« Trop fort » = levée trop haute** : un clic seul ne porte pas de force ; tenir lève le maillet, donc la force se voit avant le coup.
+- **Sans étau ou sans fagot qui convienne, pas de mini-jeu** : l'appel part tout de suite et le moteur dit ce qui manque.
+- **Moyenne pondérée** (kickoff) : rater un seul temps coûte peu (étau raté : `q` = 0,80 au plus). À sentir au F5.
+
+### À savoir pour ④
+- Deux fagots de même bois ont la MÊME phrase au pont (« fagot de saule, droit… ») : lignes de menu identiques, le bon `id` part mais Nico ne peut pas les
+  distinguer. Non corrigé (mots du pont, hors tronçon).
+- « Trop las » n'est dit qu'APRÈS le mini-jeu (affûter aussi) : le geste est joué pour rien. Non corrigé.
+- `emmanché à neuf` est dit quel que soit `q` ; décision de Nico (2026-12-21) pour `affuter` : les mots suivent le résultat ; emmancher inchangé.
+- `ToileMiniJeu.Medaillon(lampe, bas)` donne le fond. `SimBridge.Derouiller` / `Huiler` n'ont pas encore `sur`.
+- `AvecMains` (banc) : y ajouter les actions neuves. `JouerSiJeu` : y ajouter le mini-jeu neuf, sinon `VerbesAtelierReels` reste devant un médaillon ouvert.
+- Le banc de l'atelier dure ~10 min [VM, charge 8-10] : le lancer en arrière-plan.
+
+### §F5 — emmancher (Nico, en fin de série)
+1. Atelier, outil au manche fatigué ou cassé → « Emmancher avec… » → un fagot → médaillon. Chaque temps se comprend-il sans lire l'aide ?
+2. Étau : sent-on quand lâcher ? Trop serré, voit-on le bois s'écraser ? Tourner à l'envers rattrape.
+3. Plane : allure, et réflexe de relâcher pour revenir (sinon éclats). Le bout s'affine-t-il de façon plaisante ?
+4. Maillet : trouve-t-on la bonne levée en deux ou trois coups ? Le rebond est-il clair ? La cadence se tient-elle ?
+5. Cheville : trop facile ? Un coup de maillet de trop ne doit pas la planter.
+6. Durée : ~14 s pour un bon geste [simulé, pas joué à la main] ; trop long pour un geste répété ?
+7. Échap et clic droit à chaque temps : rien de dépensé, pièce ouverte. Alt+Tab maillet levé : il attend la souris (il frappera au retour).
+
 ## REPRISE
-①② faits. Lancer ③ (`03_emmancher.md`) : lire « Cadre commun — mode d'emploi » et « À savoir pour ③ » du §②, et les clés de pont du §①.
+①②③ faits. Lancer ④ (`04_gratter_huiler.md`) : lire « Cadre commun — mode d'emploi » (§②), « À savoir pour ④ » (§③) et les clés de pont du §①.
