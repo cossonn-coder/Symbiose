@@ -291,6 +291,19 @@ def effet_q(q: float) -> float:
     return Q_PLANCHER + (1.0 - Q_PLANCHER) * borner_q(q)
 
 
+# Mots du fil APRÈS l'affûtage (décision Nico 2026-12-21) : la maladresse se dit, elle ne
+# punit pas. On juge la lame OBTENUE et non le geste : une lame déjà bonne, que le geste
+# raté n'abîme pas, reste « affûté ». Seuils placeholders F5 (q ≈ 0,8 et q ≈ 0,4).
+FIL_NET = "affûté"
+FIL_SEUILS = ((0.92, FIL_NET), (0.76, "affûté, le fil accroche encore un peu"))
+FIL_RATE = "repassé, mais le fil accroche encore"
+
+
+def mots_fil(lame: float) -> str:
+    """`lame` rapportée au mieux que permet l'objet choisi (1 = fil parfait)."""
+    return next((mots for seuil, mots in FIL_SEUILS if lame >= seuil), FIL_RATE)
+
+
 def objet_present(objs: dict, objet: str, lieu: str) -> bool:
     """L'objet d'établi est-il possédé ET à ce lieu ? Lecture pure."""
     return objet in objs and objs[objet]["lieu"] == lieu
@@ -413,8 +426,10 @@ def affuter(game_state: dict, player: str, outil: str, avec: str = PIERRE,
     mains.exercer(game_state, player, action)
     if avec in objs:   # s'en servir, c'est la connaître (fiche d'encyclopédie)
         maitrise.decouvrir(game_state, player, OUTILS[avec]["fiche"])
+    fil = mots_fil(obj["pieces"]["lame"] / (1.0 if juste else G_MAUVAIS_EMPLOI))
     if juste:
-        return True, f"{outil} affûté"
-    return True, (f"{outil} affûté, mais la pierre est bien fine pour une si grosse lame"
-                  if avec == PIERRE else
-                  f"{outil} affûté, mais la meule est bien rude pour une lame si fine")
+        return True, f"{outil} {fil}"
+    lien = ", mais" if fil == FIL_NET else " ; et"
+    return True, f"{outil} {fil}{lien} " + (
+        "la pierre est bien fine pour une si grosse lame" if avec == PIERRE else
+        "la meule est bien rude pour une lame si fine")

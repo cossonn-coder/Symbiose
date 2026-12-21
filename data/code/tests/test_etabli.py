@@ -142,6 +142,27 @@ def test_affuter():
     _refus("sans meule refusé", gs, "meule", lambda: OU.affuter(gs, J, "beche", avec="meule"))
 
 
+def test_mots_du_fil():
+    """Les mots suivent la lame obtenue (décision Nico 2026-12-21), pas l'effet."""
+    print("\n[2 bis] affûter : les mots du fil")
+    gs = _monde()
+
+    def mots(avant, q, outil="secateur"):
+        V.ensure_player(gs, J)["courante"] = 100.0
+        OO.objets(gs, J)[outil]["pieces"]["lame"] = avant
+        return OU.affuter(gs, J, outil, q=q)[1]
+    check("bon geste : affûté", mots(0.2, 1.0) == "secateur affûté")
+    check("geste moyen : accroche un peu",
+          mots(0.2, 0.5) == "secateur affûté, le fil accroche encore un peu")
+    check("geste raté : accroche encore",
+          mots(0.2, 0.0) == "secateur repassé, mais le fil accroche encore")
+    check("raté sur une bonne lame : rien de reproché",
+          mots(0.95, 0.0) == "secateur affûté")
+    check("mauvais emploi, bon geste", "affûté, mais la pierre" in mots(0.2, 1.0, "beche"))
+    m = mots(0.2, 0.0, "beche")
+    check("mauvais emploi raté : les deux se disent", "repassé" in m and "pierre" in m, m)
+
+
 def _fagot(gs, espece="frene", diam=3.2, masse=2.0):
     AP.garder_fagot(gs, J, espece, masse, diam, 120.0, True)["sec"] = 1.0
 
@@ -281,7 +302,7 @@ if __name__ == "__main__":
         _srv.cmd_init({"config": "full", "seed": 42})
     _DEPART = {c: copy.deepcopy(_srv.engine.game_state[c]) for c in COUCHE_JOUEUR
                if c in _srv.engine.game_state}
-    for t in (test_catalogue, test_affuter, test_emmancher, test_panier_tuteurs,
+    for t in (test_catalogue, test_affuter, test_mots_du_fil, test_emmancher, test_panier_tuteurs,
               test_derouiller, test_huiler, test_pont):
         t()
     ok = sum(1 for _, c in _results if c)
