@@ -64,7 +64,7 @@ namespace Symbiose
 		private static GDict AvecMains(GDict bloc, bool sur)
 		{
 			var mains = new GDict();
-			foreach (string a in new[] { "affuter_pierre", "affuter_meule", "emmancher", "derouiller", "huiler" }) mains[a] = new GDict { ["tolerance"] = 1.0, ["sur_possible"] = sur };
+			foreach (string a in new[] { "affuter_pierre", "affuter_meule", "emmancher", "derouiller", "huiler", "panier", "tuteurs" }) mains[a] = new GDict { ["tolerance"] = 1.0, ["sur_possible"] = sur };
 			bloc["mains"] = mains;
 			bloc["etabli"] = new GDict { ["angles_deg"] = new GDict { ["scie"] = 22.5, ["hache"] = 30.0 } };
 			return bloc;
@@ -174,6 +174,7 @@ namespace Symbiose
 		{
 			if (p.JeuOuvert is MiniJeuEmmancher e) { await JouerEmmancher(p, e, new Main4(), null); return; }
 			if (p.JeuOuvert is MiniJeuDerouiller or MiniJeuHuiler) { await JouerEntretien(p, new MainPlate(), null); return; }
+			if (p.JeuOuvert is MiniJeuPanier or MiniJeuTuteurs) { await JouerConstruire(p, new MainFine(), null); return; }
 			if (p.JeuOuvert is not MiniJeuAffuter j) return;
 			await Glisser(j, angle, 0.8f, null, null);
 			for (int i = 0; i < 600 && p.JeuOuvert != null; i++) await Images(1);

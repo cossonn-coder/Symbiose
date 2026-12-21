@@ -293,6 +293,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-21 — sprint **ABRI DE JARDIN** (D185, 1/4) clos côté code : abri fermé en splats au pignon opposé, maison rognée des deux côtés, clic → onglet Abri ; pont 0.6.44, golden intact ; F5 en fin de série](journal/248_2026-12-21_sprint-abri-jardin-CLOS.md)
 - [2026-12-21 — sprint **PERSPECTIVE DES INTÉRIEURS** (D185, 2/4) clos côté code : abri et appentis en perspective, chaque outil cliquable avec son menu, plus d'outil rangé dehors ; golden intact ; F5 en fin de série](journal/249_2026-12-21_sprint-perspective-interieurs-CLOS.md)
 - [2026-12-21 — sprint **INTÉRIEUR ATELIER** (D185, 3/4) clos côté code : objets d'établi, dérouiller et huiler, pièce de l'atelier avec un menu par outil et l'établi pour construire ; D166 close, D178 (b) fermée ; pont 0.6.45, golden intact ; F5 en fin de série](journal/250_2026-12-21_sprint-interieur-atelier-CLOS.md)
+- [2026-12-21 — sprint **MINI-JEUX DE L'ATELIER** (D185, 4/4) clos côté code : sept actions jouées à la main, tolérance qui s'élargit, geste sûr ; **D185 close côté code**, D190 ouverte (reliquats) ; pont 0.6.46, golden intact ; F5 de toute la série attendu](journal/251_2026-12-21_sprint-minijeux-atelier-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

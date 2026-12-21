@@ -69,6 +69,7 @@ Pas de DeepSeek. Ne jamais lancer `test_epaisseur_500ans`.
 - Banc : des plantes grimpantes (non masquées par le banc) cachent l'abri en vue 3 ×8.
 
 ## §F5 (Nico, en fin de série)
+> Liste unique de la série D185, à jouer à la place de celle-ci : [`sprint_minijeux_atelier`](../../gestes/sprint_minijeux_atelier/00_etat.md) §F5.
 1. L'abri au pignon opposé à l'appentis, distinct au premier regard (fermé, porte, toit noir à liteaux) ; teintes.
 2. Corps de la maison raccourci des deux côtés : pignon, faîte, fenêtres cohérents aux 4 vues.
 3. Clic sur l'abri → onglet « Abri » ; « Prendre » arme le geste ; `ranger` (défaut) → l'outil apparaît couché devant.

@@ -52,6 +52,7 @@ namespace Symbiose
 				await BancAffuter();
 				await BancEmmancher();
 				await BancEntretien();
+				await BancConstruire();
 				await BancPieceReel();
 				return;
 			}
@@ -61,6 +62,7 @@ namespace Symbiose
 			await ClichePiece(() => plein, "plein", abri ? "greffoir —" : "empilés derrière", false);
 			await ClichePiece(() => mele, "mele", abri ? "pioche —" : "hache —", false);
 			await ClichePiece(() => mele, "mele_menu", abri ? "bêche —" : "hache —", true);
+			if (abri) await ClichePiece(() => plein, "plein_paniers", "des paniers", false);
 			if (abri) await ClichePiece(() => mele, "mele_affuter", "scie —", true);
 			await BalayerClics(() => plein, "plein");
 			await BalayerClics(() => mele, "mêlé");
@@ -190,6 +192,7 @@ namespace Symbiose
 				{
 					["fagots"] = fagots, ["bois_mele"] = "bois mort mêlé, encore solide — un panier plein",
 					["osier"] = true, ["feuilles"] = "une pleine charretée", ["paniers"] = 3, ["tas"] = "gros",
+					["paniers_qualite"] = new GArray { "lâche", "serré", "serré" }, ["tuteurs_qualite"] = "à peu près droits",
 				},
 			};
 		}

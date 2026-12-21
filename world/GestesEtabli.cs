@@ -7,9 +7,9 @@
 // Le menu PROPOSE d'après ce qu'on voit ; le moteur JUGE et répond en mots. Pas d'étau, pas de fagot
 // droit ? La ligne reste, l'appel part, et c'est le refus du moteur (sans dépense) qui l'explique.
 //
-// ACTION → MINI-JEU → qualité q ∈ [0, 1] → moteur : les lignes d'une action JOUÉE viennent de world/MiniJeux.cs
-// (affûter, emmancher, dérouiller, huiler : MINI-JEUX DE L'ATELIER ②③④). Les actions sans mini-jeu passent encore par `Geste`, à q = 1 : les tronçons
-// suivants du sprint les remplacent une à une.
+// ACTION → MINI-JEU → qualité q ∈ [0, 1] → moteur : toutes les lignes viennent de world/MiniJeux.cs. Quand le pont dit
+// DÉJÀ que l'action sera refusée (pas d'osier, pas de fagot, tuteurs déjà taillés), on ne fait pas jouer pour rien :
+// `Refus` envoie l'appel tout de suite, et le moteur répond.
 //
 // 📖 Pédagogie C# : chaque action est écrite comme une fonction de q (`q => _bridge.Affuter(…, q)`),
 // une « lambda » = un pointeur de fonction qui emporte ses paramètres. Celui qui la reçoit décide QUAND
@@ -28,8 +28,8 @@ namespace Symbiose
 
 		public GestesEtabli(SimBridge bridge, System.Action<string> dire) { _bridge = bridge; _dire = dire; }
 
-		// Une action qui n'a pas encore son mini-jeu : geste plein.
-		private static Choix Geste(string verbe, System.Func<double, GDict> envoyer) => new(verbe, () => envoyer(1.0));
+		// Un refus certain, dit par le moteur : pas de mini-jeu devant.
+		private Choix Refus(string verbe, string recette, string outil = null) => new(verbe, () => _bridge.Construire(recette, -1, outil));
 
 		/// <summary>L'entretien d'un outil rangé ici. `present` : l'objet d'établi est-il à l'atelier ?</summary>
 		public List<Choix> Entretien(GDict o, HashSet<string> etat, System.Predicate<string> present, GDict joueur)
@@ -50,21 +50,26 @@ namespace Symbiose
 		}
 
 		/// <summary>Ce que l'établi propose : construire, puis démonter l'atelier.</summary>
-		public List<Choix> Etabli(GDict appentis) => new()
+		public List<Choix> Etabli(GDict joueur)
 		{
-			Geste("Tresser un panier d'osier", q => _bridge.Construire("panier", q: q)),
-			AvecFagot("Tailler des tuteurs", "tuteurs", appentis, null),
-			new Choix("Démonter l'atelier…", null, Suite: new List<Choix>
+			const string Tresser = "Tresser un panier d'osier";
+			var appentis = PlacesPiece.Appentis(joueur);
+			bool osier = appentis != null && appentis["osier"].AsBool(), tailles = PlacesPiece.Liste(joueur, "materiel_possede").Contains("tuteurs");
+			var l = new List<Choix>();
+			if (osier) l.AddRange(MiniJeux.Panier(_bridge, joueur, Tresser)); else l.Add(Refus(Tresser, "panier"));
+			l.Add(AvecFagot("Tailler des tuteurs", "tuteurs", tailles ? null : appentis, null, joueur));
+			l.Add(new Choix("Démonter l'atelier…", null, Suite: new List<Choix>
 			{
 				new("Oui, démonter (la moitié du bois revient à l'appentis)", Demonter, Fermer: true),
 				new("Non, le garder", null, Suite: new List<Choix>()),
-			}),
-		};
+			}));
+			return l;
+		}
 
 		// Les fagots qui conviennent sont DITS par le pont (`fagots[*].recettes`) : un sous-menu, une ligne
 		// par fagot (et son « geste sûr » s'il est acquis). Aucun → l'appel part sans fagot, sans mini-jeu, et le moteur
 		// dit ce qui manque.
-		private Choix AvecFagot(string verbe, string recette, GDict appentis, string outil, GDict joueur = null)
+		private Choix AvecFagot(string verbe, string recette, GDict appentis, string outil, GDict joueur)
 		{
 			var suite = new List<Choix>();
 			if (appentis != null)
@@ -74,11 +79,10 @@ namespace Symbiose
 					if (!f["recettes"].AsGodotArray().Contains(recette)) continue;
 					int lot = f["id"].AsInt32();
 					string texte = f["texte"].AsString();
-					if (recette == "manche") suite.AddRange(MiniJeux.Emmancher(_bridge, joueur, outil, lot, texte));
-					else suite.Add(Geste(texte, q => _bridge.Construire(recette, lot, outil, q)));
+					suite.AddRange(recette == "manche" ? MiniJeux.Emmancher(_bridge, joueur, outil, lot, texte) : MiniJeux.Tuteurs(_bridge, joueur, lot, texte));
 				}
 			return suite.Count > 0 ? new Choix(verbe + " avec…", null, Suite: suite)
-				: Geste(verbe, q => _bridge.Construire(recette, -1, outil, q));
+				: Refus(verbe, recette, outil);
 		}
 
 		// Démonté : la pièce n'existe plus, elle se ferme ; la phrase du moteur passe au jardin.

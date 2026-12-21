@@ -59,6 +59,15 @@ namespace Symbiose
 		public static IEnumerable<Choix> Huiler(SimBridge bridge, GDict joueur, string outil) =>
 			Lignes(joueur, "huiler", "Huiler le manche", (q, sur) => bridge.Huiler(outil, q, sur), tolerance => new MiniJeuHuiler(tolerance));
 
+		/// <summary>Tresser un panier.</summary>
+		public static IEnumerable<Choix> Panier(SimBridge bridge, GDict joueur, string verbe) =>
+			Lignes(joueur, "panier", verbe, (q, sur) => bridge.Construire("panier", q: q, sur: sur), tolerance => new MiniJeuPanier(tolerance));
+
+		/// <summary>Tailler des tuteurs dans le fagot `lot` ; `texte`, ses mots, dit la grosseur à dessiner.</summary>
+		public static IEnumerable<Choix> Tuteurs(SimBridge bridge, GDict joueur, int lot, string texte) =>
+			Lignes(joueur, "tuteurs", texte, (q, sur) => bridge.Construire("tuteurs", lot, q: q, sur: sur),
+				tolerance => new MiniJeuTuteurs(lot, texte, tolerance));
+
 		private static GDict Bloc(GDict d, string cle) =>
 			d != null && d.ContainsKey(cle) && d[cle].VariantType == Variant.Type.Dictionary ? d[cle].AsGodotDictionary() : null;
 	}

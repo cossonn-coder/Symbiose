@@ -49,7 +49,7 @@ namespace Symbiose
 			Pose("voile", Etagere);
 			foreach (var m in PlacesPiece.Liste(pl, "materiel_possede"))
 				if (m.AsString() == "tuteurs")
-					PlacesPiece.Poser(t, Etagere, "tuteurs", PlacesPiece.Stock, PlacesPiece.Ajouter(objets, WorldView.NomObjet("tuteurs")));
+					PlacesPiece.Poser(t, Etagere, "tuteurs", PlacesPiece.Stock, PlacesPiece.Ajouter(objets, WorldView.NomObjet("tuteurs") + Soin(PlacesPiece.Appentis(pl), "tuteurs_qualite")));
 			Pose("pierre", "interieur_abri_pierre");
 
 			bool pierre = Ici("pierre");
@@ -65,12 +65,22 @@ namespace Symbiose
 			return objets;
 		}
 
+		// Le soin mis à l'ouvrage, dans les mots du pont (un mot, ou un par panier sans les redire) ; rien s'il n'en dit rien.
+		private static string Soin(GDict ap, string cle)
+		{
+			if (ap == null || !ap.ContainsKey(cle)) return "";
+			var mots = new List<string>();
+			foreach (var m in ap[cle].VariantType == Variant.Type.Array ? ap[cle].AsGodotArray() : new Godot.Collections.Array { ap[cle] })
+				if (m.VariantType == Variant.Type.String && !mots.Contains(m.AsString())) mots.Add(m.AsString());
+			return mots.Count == 0 ? "" : " — " + string.Join(", ", mots);
+		}
+
 		// Paniers tressés (compteur du pont) : 3 dessinés au plus, décalés de 6 px d'art.
 		private static void Paniers(ToileInterieure t, List<PieceInterieure.Objet> objets, GDict ap)
 		{
 			int n = ap != null ? Mathf.Min(ap["paniers"].AsInt32(), PaniersMax) : 0;
 			if (n <= 0) return;
-			int id = PlacesPiece.Ajouter(objets, n == 1 ? "un panier d'osier, prêt pour glaner" : "des paniers d'osier, prêts pour glaner");
+			int id = PlacesPiece.Ajouter(objets, (n == 1 ? "un panier d'osier, prêt pour glaner" : "des paniers d'osier, prêts pour glaner") + Soin(ap, "paniers_qualite"));
 			for (int i = 0; i < n; i++)
 				PlacesPiece.Poser(t, Etagere, "panier", PlacesPiece.Stock, id, decal: new Vector2I(i * 6 - (n - 1) * 3, 0));
 		}

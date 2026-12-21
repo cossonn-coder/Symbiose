@@ -51,14 +51,13 @@ namespace Symbiose
 		{
 			var objets = new List<PieceInterieure.Objet>();
 			var outils = PlacesPiece.ParId(pl);
-			var ap = PlacesPiece.Appentis(pl);
 			bool Ici(string id) => outils.TryGetValue(id, out var o) && o["lieu"].AsString() == Lieu;
 
 			PlacesPiece.Decor(t, Decor, "mur", "gauche", "fenetre", "droite", "toit", "sol", "panneau", "outils", "ratelier",
 				"planche_atelier");
 			foreach (var (pose, nom) in OutilsAtelier)
 				PlacesPiece.Poser(t, Decor, pose, PlacesPiece.TeinteDecor, PlacesPiece.Ajouter(objets, nom));
-			Etabli(t, objets, outils, ap);
+			Etabli(t, objets, outils, pl);
 
 			foreach (string id in SurEtabli) ObjetEtabli(t, objets, outils, id);
 			foreach (string id in Pendus) Outil(t, objets, outils, id, Ici, pl, silhouette: true);
@@ -77,13 +76,13 @@ namespace Symbiose
 		private static bool ASaPlace(string id) => SansSilhouette(id) || System.Array.IndexOf(Pendus, id) >= 0;
 
 		// L'établi : construire, ranger ici ce qu'on porte et qui n'a pas de silhouette, démonter (en dernier).
-		private void Etabli(ToileInterieure t, List<PieceInterieure.Objet> objets, Dictionary<string, GDict> outils, GDict ap)
+		private void Etabli(ToileInterieure t, List<PieceInterieure.Objet> objets, Dictionary<string, GDict> outils, GDict pl)
 		{
 			int k = PlacesPiece.Ajouter(objets, "établi");
 			PlacesPiece.Poser(t, Decor, "etabli", PlacesPiece.TeinteDecor, k);
 			t.Fonds.Add(k);
 			var menu = objets[k].Menu;
-			menu.AddRange(_gestes.Etabli(ap));
+			menu.AddRange(_gestes.Etabli(pl));
 			foreach (var (id, o) in outils)
 				if (SansSilhouette(id) && o["lieu"].AsString() is "main" or "porte")
 					menu.Insert(menu.Count - 1, _p.RangerIci(id, $"Ranger ici : {WorldView.NomObjet(id)}"));

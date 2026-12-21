@@ -21,7 +21,7 @@ Jamais `test_epaisseur_500ans`.
 | ② | `02_affuter.md` — médaillon pierre + meule (abri et atelier) | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 | ③ | `03_emmancher.md` — étau, plane, maillet, cheville | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 | ④ | `04_gratter_huiler.md` — brosse + pinceau | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
-| ⑤ | `05_panier_tuteur.md` — tresser ; choisir, ébrancher, appointer ; clôture §F5 de la série D185 | à faire |
+| ⑤ | `05_panier_tuteur.md` — tresser ; choisir, ébrancher, appointer ; clôture §F5 de la série D185 | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 
 ## §① — fait (2026-12-21)
 **Clés de pont réelles (0.6.46)** :
@@ -234,6 +234,148 @@ rebond 0,05 ; clic de cheville ignoré au-delà de 20 px ; pause de 0,7 s entre 
 6. Fin automatique (métal net, manche couvert) : trop brusque ?
 7. Échap, clic droit, Alt+Tab en plein geste : rien de dépensé, pièce ouverte.
 
+## §⑤ — fait côté code (2026-12-21)
+**Fichiers neufs** (dans `world/`) : mesures pures `TressageGeste.cs`, `EbranchageGeste.cs`, `PointeGeste.cs`, `TuteurGeste.cs` (enchaîne et pèse) ; dessin et
+souris `MiniJeuPanier.cs`, `MiniJeuTuteurs.cs` et `.Dessin.cs` ; bancs `WorldView.BancConstruire.cs`, `WorldView.BancConstruireReel.cs`.
+`MiniJeux.Panier` / `Tuteurs` au menu ; `GestesEtabli.Etabli` reçoit le bloc joueur ; `PlacesAbri` dit le soin du panier et des tuteurs (clés
+`paniers_qualite`, `tuteurs_qualite` du pont, jusque-là lues par personne).
+
+### Tresser — `q` = mailles justes / 18
+- Neuf montants (impair : l'alternance s'inverse seule à chaque tour), deux tours à faire, trois déjà faits qui montrent le motif. La main prend le bout du brin
+  et tourne ; clic tenu = dessus, relâché = dessous.
+- Une maille est juste si le brin est du bon côté en croisant le montant, à la fenêtre près. Plus d'un changement dans la fenêtre = fausse (sinon cliquer en
+  rafale ferait un panier parfait). Fausse, elle bâille hors du rang.
+### Tailler des tuteurs — `q` = 0,60 × ébranchage + 0,40 × pointe
+| Temps | Main | Mesure | Se lit |
+|---|---|---|---|
+| ébrancher | un clic par ramille (5 à 7, du hash de l'id du fagot) | hauteur de coupe : cible 1 px au-dessus de l'écorce, ± 4 px ; moyenne | rond clair au ras, chicot, ou écorce entamée |
+| appointer | 6 coups : clic tenu, glisser vers le bout, relâcher | angle avec la branche : 25° ± 12° ; à rebours = 0 ; moyenne | pointe fine, camuse ou en éclisse ; entailles |
+
+Justesse commune du §③ (1 jusqu'à mi-fenêtre, 0,5 au bord, 0 à une fenêtre et demie). **Placeholders F5** (fenêtres × tolérance) : poids et fenêtres
+ci-dessus ; panier ± 0,14 pas de montant (plafond 0,45) ; coup de serpe d'au moins 22 px d'art ; pause de 0,7 s entre les deux temps.
+
+### Vérifié
+- Bancs `--interieur atelier` et `abri` : sortie 0, aucun ÉCHEC. Affûter, emmancher, dérouiller et huiler rejoués : verdicts tous verts, « scie affûté »,
+  « hache affûté », « pioche emmanché à neuf » (`q` = 0,888), métal de l'arrosoir rendu à la valeur attendue.
+- **`q` simulé** (60 images/s), panier : bon 1,00 · une maille fausse sur trois 0,67 · jamais levé 0,50 · clic en rafale 0 · un peu en retard 1,00 · franchement en
+  retard 0 (main exercée, tolérance 2,5 : 1,00). Tuteur : bon 1,00 · chicots 0,40 · écorce blessée 0,40 · coupe au bord 0,70 · pointe camuse, en éclisse ou à rebours
+  0,60 · raté partout 0. Même main gauche : tolérance 1 → 0,15, tolérance 2,5 → 0,93.
+- **À la souris** (vrais événements) : bonnes parties 1,00 et 1,00 ; mailles fausses 0,67 ; chicots et pointe camuse 0 ; une commande chacune.
+- **Échap et clic droit** en plein geste (panier, et chacun des deux temps du tuteur) : 0 commande, pièce ouverte et en pause.
+- **Vrai moteur, bloc joueur vrai** : osier coupé au saule, lettre de Gaston venue avec les semaines ; panier à 0,67 → « un peu lâche », à 1,00 → « serré ». Deux
+  fagots coupés (charme, noisetier), le second choisi : « une botte de tuteurs appointés », 0,70 → « à peu près droits », c'est bien lui qui se vide. Ensuite « tu as
+  déjà des tuteurs » sans mini-jeu. Bulles de l'abri justes. Geste sûr refusé en mots.
+- Images lues : `planche/panier_*.png`, `planche/tuteur_*.png`. Corrigé en route : montants trop proches de l'osier, le dessus-dessous ne se lisait pas.
+- Golden `bce813af…` INCHANGÉ (aucun Python) ; build vert, 0 avertissement ; LDC : `BancConstruire` 181, `MiniJeuTuteurs.Dessin` 160, le reste ≤ 110. Aucun
+  fichier de la série au-dessus de 300. Seul fichier du dépôt au-dessus de 400 : `data/code/tests/test_croissance.py` (424, dette D97, d'avant la série).
+- **Pas vérifié** : la main humaine, Alt+Tab, le geste sûr acquis, un fagot « fin comme un brin » dans Godot (vu en aperçu seulement).
+
+### Écarts au kickoff
+- **Pas de plafond de `q` pour une branche tordue ou trop fine** : le moteur écarte déjà les tordues ; il n'a pas de minimum de grosseur, et le pont ne la dit
+  qu'en mots. La vue la dessine plus fine, sans la juger ([D190](../../../../DETTE.md) i).
+- **Refus déjà connus dits sans jouer** (pas d'osier, pas de fagot, tuteurs déjà taillés). Le savoir de vannerie, lui, n'est pas au bloc joueur : sans la lettre,
+  on tresse puis le moteur refuse (D190 c).
+- **« Au bon moment » = au croisement du montant**, à l'allure de la main : lentement, c'est facile. Ne jamais lever le brin donne 0,5.
+- La branche tourne seule entre deux coups de serpe : on taille toujours du même côté (l'autre marche aussi).
+
+## §F5 de la SÉRIE D185 (Nico) — les quatre sprints, numérotation continue
+Remplace les §F5 séparés de `sprint_abri_jardin`, `sprint_perspective_interieurs`, `sprint_interieur_atelier` et des §②-④ ci-dessus (gardés comme détail).
+Raccourci : Maj+F10 deux fois (lettre de Gaston, puis perches), poser l'atelier, laisser passer 3 semaines, commander au Magazine, une semaine, prendre le colis.
+
+### A. L'abri au jardin
+1. Au pignon opposé à l'appentis, distinct au premier regard (fermé, porte, toit noir à liteaux) ; teintes.
+2. Corps de la maison raccourci des deux côtés : pignon, faîte, fenêtres cohérents aux 4 vues.
+3. Ombres des plantes sur l'abri (plan à l'égout : décalage sur le pan ?).
+4. Dehors, plus aucun outil devant l'abri ni sous l'avant-toit de l'atelier ; sous l'appentis, seulement la hache et le bois. Un outil posé au jardin se voit et
+   se prend d'un clic.
+
+### B. Accès, pause, sortie (les trois pièces)
+5. Abri, appentis, atelier bâti : clic sur le bâtiment, puis onglet du hub → la même pièce. Aussi avec un outil en main.
+6. Atelier en chantier : clic → page en texte, avec « Démonter ». Bâti : le survol l'allume ; son losange de survol, large, gêne-t-il ?
+7. Jeu figé pièce ouverte, pause d'avant rendue (en planification ET en saison).
+8. Fermer : Échap (le menu d'abord), clic droit hors objet, « ✕ ».
+9. Grandes résolutions, fenêtre redimensionnée : grain entier, image centrée, clic juste (banc : 1920 × 1080 seul).
+
+### C. Regard et dessin
+10. Perspective : fuite au tiers droit, assez douce ? mur gauche bien visible ? outils assez grands ?
+11. Toit « de théâtre » qui monte vers l'œil ; deux poteaux devant ; plancher à l'abri, terre battue à l'appentis.
+12. Aucune ombre portée des objets sur murs, sol ou voisins (cuits à part) : gênant ?
+13. Abri : bêche au manche cassé suspendue en l'air ; crochet du coupe-branches entre les deux bras ; voile roulé petit ; voile et tuteurs qui se touchent.
+14. Appentis : hache plantée au billot, entaille visible une fois prise ; roue à rayons lisible ; gros bois mêlé qui mord le pied de la pile.
+15. Atelier : l'établi à gauche est-il le premier objet qu'on voit ? « Un seul établi complet » (étau, pierre, huile dessus ; lime et brosse au mur ; meule et
+    enclumette au sol) ? Tache de soleil sur le plateau, vitre sans dehors (voulu).
+16. Atelier : lime et brosse lisibles dans l'ombre ; meule basse sous le fer de la hache ; enclumette qui mord un peu la meule ; manivelle lisible ?
+
+### D. Outils et ressources
+17. Chaque outil à sa place ; survol = nom + état ; chaque clic ouvre SON menu, y compris les minces (greffoir, sécateur, scie, lime, pierre). Tolérance de 6 px
+    d'art : trop large, trop juste ?
+18. Prendre → pièce fermée, outil en main, geste armé ; « les mains pleines » si l'inventaire est plein.
+19. Silhouettes : outil ailleurs → ombre + « où » ; sur soi → « Ranger ici » ; jamais possédé → rien. Objets d'établi absents : place vide, sans silhouette.
+20. Arrosoir ou pierre sur soi → établi → « Ranger ici : … ». Outil rangé à l'atelier : geste grisé « rangé » dans la palette, armer le geste le prend.
+21. Abri, manche cassé : « Emmancher — cela se fait à l'atelier », grisé.
+22. Étagère : pots, 1 à 3 paniers (décalés de 6 px), voile, tuteurs, pierre.
+23. Appentis : pile de fagots (jusqu'à 1 m, le reste dit par la botte du haut), vert / sec ; osier ; bois mêlé ; feuilles ; bulles en mots. Hache : Prendre /
+    Ranger ici ; broyeur : Prendre.
+24. Marteau, maillet, vilebrequin, équerre, rabot, enclumette, lime : bulle seule.
+
+### E. Magazine et objets d'établi
+25. Avant l'atelier bâti : meule, étau, brosse, huile, enclumette, lime non proposés ; après : proposés, noms français.
+26. Commander, une semaine, prendre le colis : l'objet est à sa place dans la pièce sans qu'on le range.
+
+### F. Tous les mini-jeux
+27. Comprend-on chaque geste SANS lire la ligne d'aide ? Faut-il la garder (philo #6) ?
+28. Échap, puis clic droit, en plein geste : rien de dépensé, pièce ouverte ; un second Échap ferme la pièce.
+29. Alt+Tab en plein geste : il attend la souris, on reprend (maillet levé : il frappe au retour).
+30. Fenêtre redimensionnée pendant un jeu : médaillon centré, geste toujours juste.
+31. Durées, bon geste [simulé, pas joué à la main] : affûter 6 à 10 s, emmancher ~14 s, dérouiller 4 à 12 s, tresser ~10 s, tuteur ~15 s. Plaisir ou corvée ?
+32. **La main apprend** : après plusieurs affûtages, la fenêtre s'élargit-elle de façon sensible ? Un seul savoir pour les quatre entretiens : juste ?
+33. **Geste sûr** : « … — geste sûr » apparaît après 18 gestes du savoir-faire (entretien ; vannerie ; taille, exercée aussi au jardin) et réussit en un clic.
+    **Succès jamais vu au banc, seulement le refus.**
+
+### G. Affûter
+34. Abri : outil émoussé → « Affûter ». Atelier : « à la pierre » si la pierre y est, « à la meule » si elle y est.
+35. L'angle se trouve-t-il à l'œil (biseau à plat, plus de jour dessous) ? Écart sensible entre greffoir (couché) et hache (dressée) ?
+36. Allure : la lame sursaute quand on va trop vite ; trop lent, rien ne s'éclaire. Trop facile, trop dur ?
+37. Meule : tenir le clic, la roue se lance, étincelles ; un coup trop vif la cale, elle repart seule. Elle coûte moitié moins de Vigueur.
+38. Juste emploi : serpe, sécateur, scie, greffoir, coupe-branches → pierre ; hache, bêche → meule. Mauvais choix : le message le dit, lame seulement correcte.
+39. Mots selon le fil obtenu (« affûté », « le fil accroche encore un peu », « repassé, mais le fil accroche encore ») : bons seuils ?
+
+### H. Emmancher
+40. Manche fatigué ou cassé → « Emmancher avec… » → un fagot. Sans étau ou sans fagot droit : refus en mots, sans jeu, Vigueur intacte.
+41. Étau : sent-on quand lâcher ? Trop serré, voit-on le bois s'écraser ? Tourner à l'envers rattrape.
+42. Plane : allure, réflexe de relâcher pour revenir (sinon éclats) ; le bout s'affine-t-il de façon plaisante ?
+43. Maillet : bonne levée trouvée en deux ou trois coups ? rebond clair ? cadence tenable ?
+44. Cheville : trop facile ? Un coup de maillet de trop ne doit pas la planter.
+
+### I. Dérouiller, huiler
+45. Reconnaît-on l'outil ? La rouille semble-t-elle suivre son état ? (Sa densité lit `pieces.metal`, noté « debug » au pont : d'accord ?)
+46. Brosse : trouve-t-on le long va-et-vient ? Petits coups sur place : voit-on qu'ils n'usent presque rien ? Le manche de la brosse cache-t-il le travail ?
+47. Arrosoir trop rongé → refus en mots, mais après le jeu ([D190](../../../../DETTE.md)).
+48. Huile : trois traits tenables à la souris ? coulures et reflet assez clairs ? Un trait vif puis un second marche aussi : voulu ?
+49. Fin automatique (métal net, manche couvert) : trop brusque ?
+50. Outil huilé laissé dehors : « l'huile s'en va », puis sans mention ; son manche pourrit moins vite.
+
+### J. Tresser un panier
+51. Sans osier : refus en mots, sans jeu. Avec osier mais avant la lettre de vannerie : on tresse, PUIS le moteur refuse ([D190](../../../../DETTE.md)).
+52. Comprend-on qu'il faut prendre le bout du brin qui luit, puis tourner ? Dans le sens des aiguilles d'une montre seulement : gênant pour un gaucher ?
+53. Tenir = dessus, relâcher = dessous : l'alternance se lit-elle sur les trois tours déjà faits ? La cadence devient-elle agréable ?
+54. Clic un peu en retard accepté : trop indulgent, trop sévère ? Aller lentement rend le jeu facile : à corriger ?
+55. Une maille lâche se voit-elle tout de suite ? Ne jamais lever le brin donne la moitié des mailles justes (« un peu lâche ») : acceptable ?
+56. À l'abri, la bulle du panier dit son soin (« serré », « un peu lâche », « lâche »).
+
+### K. Tailler des tuteurs (une seule botte par avatar)
+57. « Tailler des tuteurs avec… » → le fagot. Une seconde fois : « tu as déjà des tuteurs », sans jeu.
+58. Ébrancher : la lame montre-t-elle assez où elle coupera ? Au ras, chicot, écorce blessée : les trois se distinguent-ils ?
+59. Appointer : trouve-t-on le geste en biais ? L'angle qui convient se devine-t-il à la forme de la pointe ?
+60. Une seule branche jouée pour toute la botte, et une seule fois : la main n'y apprend rien. Voulu ?
+61. À l'abri, la bulle des tuteurs dit leur soin (« nets et bien appointés », « à peu près droits », « mal ébranchés »).
+
+### L. Démonter
+62. « Démonter l'atelier… » → confirmation ; « Non, le garder » referme ; « Oui » ferme la pièce, le message passe au bandeau, les outils retournent à l'abri
+    (hache : appentis).
+
+**Calibrages à sentir (placeholders)** : coûts en Vigueur, part de rouille rendue, tenue de l'huile, prix au Magazine, toutes les fenêtres des mini-jeux.
+
 ## REPRISE
-①②③④ faits. Lancer ⑤ (`05_panier_tuteur.md`, dernier) : lire « Cadre commun — mode d'emploi » (§②), « À savoir pour ④ » (§③), « À savoir pour ⑤ » (§④) et
-les clés de pont du §①.
+Sprint CLOS côté code (①→⑤), golden intact, build vert. **Série D185 finie côté code** : reste le F5 de Nico (§F5 ci-dessus, 62 points). Reliquats :
+[D190](../../../../DETTE.md).

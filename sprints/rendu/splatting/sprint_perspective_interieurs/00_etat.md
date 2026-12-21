@@ -174,6 +174,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 - **Lu** : `planche/appentis_ressources.png` et captures `piece_appentis_*` refaites ; les 4 poses, la rouille et la silhouette.
 
 ## §F5 (Nico, en fin de série) — reprend les points des §①-③
+> Liste unique de la série D185, à jouer à la place de celle-ci : [`sprint_minijeux_atelier`](../../../joueur/gestes/sprint_minijeux_atelier/00_etat.md) §F5.
 **Accès et pause**
 1. Abri : clic sur le bâtiment, puis onglet « Abri » → la même pièce. Appentis : idem avec « Appentis ». Aussi avec un outil en main.
 2. Sim figée pièce ouverte, pause d'avant rendue (en planification ET en saison). Fermer : Échap (le menu d'abord), clic droit hors

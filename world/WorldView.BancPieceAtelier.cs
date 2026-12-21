@@ -62,6 +62,7 @@ namespace Symbiose
 			await VerbeAtelier("établi", "tresser", "Tresser un panier d'osier");
 			await VerbeAtelier("établi", "tuteurs|brins droits", "Tailler des tuteurs avec…", "fagot de noisetier, droit, gros comme le doigt, long, sec");
 			await EmmancherReel();
+			await ConstruireReel();   // après : il coupe lui aussi au saule
 			await PierreParLEtabli();
 		}
 

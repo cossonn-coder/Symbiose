@@ -180,6 +180,7 @@ vertes ; `test_sim_server` 414/414 ; `dotnet build` vert. Adaptés : `test_ateli
 - (c) Le menu de l'inventaire dit « Ranger à l'Atelier » alors que le moteur range à l'abri (hache : appentis), depuis `sprint_abri_jardin`. Non touché.
 
 ## §F5 (Nico, en fin de série)
+> Liste unique de la série D185, à jouer à la place de celle-ci : [`sprint_minijeux_atelier`](../../../joueur/gestes/sprint_minijeux_atelier/00_etat.md) §F5.
 Raccourci : Maj+F10 deux fois (lettre de Gaston, puis perches), poser l'atelier, laisser passer 3 semaines ; commander ensuite au Magazine.
 
 **Accès**
