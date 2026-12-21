@@ -9,6 +9,11 @@ Lire d'abord : `CLAUDE.md`, `00_etat.md` (§①-③ : noms de familles, ancres, 
 2. **Table de l'abri** (ex. `world/PlacesAbri.cs`) : outils `lieu == "abri"` présents à leur place ; possédés ailleurs
    → silhouette + bulle « où » ; jamais possédés → rien ; menus Prendre / Affûter (si émoussé ET pierre présente) /
    Ranger ici (`lieu: "abri"`).
+   **CHAQUE outil présent est sélectionnable et ouvre son menu** (Nico, 2026-12-21) : tous, arrosoir au sol compris ;
+   survol = nom + état. Les outils sont petits (greffoir ≈ 20 px d'art) : tolérance de clic autour de la silhouette, le
+   plus proche gagne en cas de chevauchement (pioche / bêche). « Prendre » → outil en main + geste armé. Manche cassé →
+   ligne « Emmancher » présente mais inactive, avec le lieu où cela se fait, en mots (le moteur exige l'atelier).
+   Banc : vérifier par script que chaque outil répond au clic (un clic simulé par place).
 3. **Table de l'appentis** (`world/PlacesAppentis.cs` réduite aux ressources + hache + broyeur) : bulles du stock
    comme D166 ; hache : Prendre / Ranger ici (`lieu: "appentis"` si le ① de l'abri l'a gardé ainsi — relire son §①).
 4. **Accès** : clic sur l'abri au jardin + onglet « Abri » → pièce de l'abri ; clic sur l'appentis + onglet

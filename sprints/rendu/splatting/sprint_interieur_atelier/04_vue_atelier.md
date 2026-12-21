@@ -12,6 +12,8 @@ Lire d'abord : `CLAUDE.md`, `00_etat.md` (§①-③ : clés de pont, places), co
    tuteurs : fagots qui conviennent), Démonter l'atelier (confirmation). Toutes les actions envoient **`q = 1`** (les
    mini-jeux arrivent au sprint suivant : laisser un point d'entrée unique « action → mini-jeu → q »).
    Reprendre les appels et messages de `world/AtelierPanel.cs`.
+   **Chaque outil et chaque objet d'établi est sélectionnable** (Nico, 2026-12-21, même règle et même tolérance de clic
+   que l'abri) ; bêche au manche cassé → « Emmancher » depuis son propre menu, sans passer par une liste.
 3. **Accès** : Atelier BÂTI → clic sur le bâtiment (`world/WorldView.Atelier.cs`) et onglet ouvrent la pièce ; NON
    bâti → page texte actuelle (`AtelierPanel` gardé). Absorbe D178 (b).
    Atelier bâti : **plus d'outils rangés couchés dehors** sous l'avant-toit (Nico, F5 du 2026-12-21, même règle que
