@@ -16,7 +16,9 @@ Lire d'abord : `CLAUDE.md`, `00_etat.md` (§③, §④). Pure cuisson. Golden **
 L'osier (« balai ») est validé tel quel ; le mur nu aussi, en attendant les étagères (D137).
 
 ## À inscrire en DETTE à la clôture (à concevoir, PAS à coder ici)
-- **D186 — Billot vivant et fendre une bûche** : (a) le billot s'use à mesure qu'on y coupe du bois, puis se remplace
+- **D186 — Billot vivant, bois fendu, charpente** — ⏳ **LOINTAIN, PAS URGENT** (Nico, 2026-12-21 : « quand le jardin
+  sera impeccable », même rang que la topologie D158 ; l'inscrire 🟢 et en fin de BACKLOG, ne pas la proposer comme
+  prochain sprint) : (a) le billot s'use à mesure qu'on y coupe du bois, puis se remplace
   par un tronçon pris au jardin ; (b) fendre une bûche = mini-jeu (à joindre à `sprint_minijeux_atelier`). Préalable
   constaté au `grep` : **aucun geste « fendre » au moteur** aujourd'hui, donc rien ne peut user le billot ; à concevoir :
   ce qu'on fend, ce que ça donne, à quoi ça sert.
