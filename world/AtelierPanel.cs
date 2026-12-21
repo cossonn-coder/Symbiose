@@ -15,6 +15,9 @@
 // la vue ne connaît aucune règle. Le moteur juge tout (savoir, matière, Vigueur) et répond par
 // un message affiché en tête.
 //
+// INTÉRIEUR ATELIER ④ (D185) : cette page ne sert plus que tant que l'Atelier n'est PAS BÂTI (bâtir, suivre le
+// chantier, y renoncer) ; bâti, la pièce la remplace (world/PlacesAtelier.cs, world/GestesEtabli.cs).
+//
 // 📖 Pédagogie Godot/C# : chaque bouton appelle le pont (synchrone, comme un achat), puis
 // `SurReponse` fait appliquer le snapshot joint au monde (WorldView) ; on relit ensuite le
 // bloc joueur frais via `Joueur` et on redessine l'onglet. L'ancienne vitrine d'achat

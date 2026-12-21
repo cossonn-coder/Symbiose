@@ -21,19 +21,27 @@ namespace Symbiose
 		{
 			ToutPosseder();
 			await Images(5);
+			if (BancLieu == "atelier") RangerALAtelier();
 			await BancAcces();
 			int bons = 0, n = 0;
 			foreach (string id in new List<string>(_outils.Keys))
 			{
 				string lieu = _outils[id].Lieu;
-				bool ici = BancLieu == "abri" ? lieu == "abri" && id is not ("broyeur" or "composteur") : id is "hache" or "broyeur";
+				bool ici = BancLieu switch
+				{
+					"abri" => lieu == "abri" && id is not ("broyeur" or "composteur"),
+					"atelier" => lieu == "atelier" && System.Array.IndexOf(OutilNode.Outils, id) >= 0,
+					_ => id is "hache" or "broyeur",
+				};
 				if (!ici) continue;
 				n++;
 				if (await PrendreEtRanger(id)) bons++;
 			}
 			GD.Print($"[BancPiece] BILAN réel : {bons}/{n} outils pris dans la pièce puis rangés.");
 			if (BancLieu == "abri") { await AffuterReel(); await OutilPoseAuJardin(); }
+			if (BancLieu == "atelier") await VerbesAtelierReels();
 			await ClicheDehors();
+			if (BancLieu == "atelier") await DemonterReel();
 		}
 
 		// « Affûter » : pièce forgée (scie émoussée), vrai moteur (scie et pierre à l'abri) → sa réponse en mots.
@@ -92,8 +100,9 @@ namespace Symbiose
 
 		private async Task BancAcces()
 		{
-			bool abri = BancLieu == "abri";
-			for (int q = 0; q < 4 && !(abri ? _abri?.Face == true : _appentis?.Ouvert == true); q++)
+			bool abri = BancLieu == "abri", atelier = BancLieu == "atelier";
+			string onglet = abri ? "Abri" : atelier ? "Atelier" : "Appentis";
+			for (int q = 0; q < 4 && !atelier && !(abri ? _abri?.Face == true : _appentis?.Ouvert == true); q++)
 			{
 				RotateView(+1);
 				await ToSignal(GetTree().CreateTimer(3.0), SceneTreeTimer.SignalName.Timeout);
@@ -104,21 +113,22 @@ namespace Symbiose
 				if (porte == "clic, outil en main") _gesteIndex = 0;
 				if (porte.StartsWith("clic"))
 				{
-					Vector2 m = abri ? _abri.Position - new Vector2(0f, AbriNode.AttacheCm * PxPerCmZ)
+					Vector2 m = atelier ? _atelierNode.Position - new Vector2(0f, AtelierNode.MurCm / 2f * PxPerCmZ) : abri ? _abri.Position - new Vector2(0f, AbriNode.AttacheCm * PxPerCmZ)
 						: _appentis.Position - new Vector2(0f, AppentisNode.AttacheCm * PxPerCmZ);
-					if (abri) ClicSurAbri(m); else ClicSurAppentis(m);
+					if (atelier) { if (ObjetSous(m)?.Cle == "atelier") ClicSurAtelier(m); }   // même cible au survol et au clic
+					else if (abri) ClicSurAbri(m); else ClicSurAppentis(m);
 				}
-				else if (porte == "onglet") OuvrirConsultation(abri ? "Abri" : "Appentis");
+				else if (porte == "onglet") OuvrirConsultation(onglet);
 				else
 				{
 					OuvrirConsultation("Carnet");
 					var tabs = _consultation.FindChildren("*", "TabContainer", true, false)[0] as TabContainer;
 					for (int i = 0; i < tabs.GetTabCount(); i++)
-						if (tabs.GetTabTitle(i) == (abri ? "Abri" : "Appentis")) tabs.CurrentTab = i;
+						if (tabs.GetTabTitle(i) == onglet) tabs.CurrentTab = i;
 				}
 				await Images(3);
 				bool ok = IsInstanceValid(_piece) && GetTree().Paused
-					&& (abri ? _piece.Contenu is PlacesAbri : _piece.Contenu is PlacesAppentis);
+					&& (abri ? _piece.Contenu is PlacesAbri : atelier ? _piece.Contenu is PlacesAtelier : _piece.Contenu is PlacesAppentis);
 				if (IsInstanceValid(_piece)) _piece.Fermer();
 				await Images(2);
 				ok &= GetTree().Paused == avant;
@@ -145,22 +155,23 @@ namespace Symbiose
 			bool arme = ouvert ? geste != null && (sert || !exige) : geste == null;
 			DesarmerGeste();
 			bool silhouette = id is not ("arrosoir" or "broyeur");
-			if (silhouette) await VerbeReel(nom, "Ranger ici");
+			if (id == "arrosoir" && BancLieu == "atelier") await VerbeReel("établi", "Ranger ici : arrosoir");
+			else if (silhouette) await VerbeReel(nom, "Ranger ici");
 			else ReponseOutilDepuisPanneau(_bridge.RangerOutil(id));   // gros objet au sol : pas de silhouette
 			if (IsInstanceValid(_piece)) _piece.Fermer();
 			await Images(2);
-			string attendu = id == "hache" ? "appentis" : "abri";
+			string attendu = BancLieu == "atelier" ? "atelier" : id == "hache" ? "appentis" : "abri";
 			bool range = _outils[id].Lieu == attendu;
 			bool ok = pris && arme && range;
 			GD.Print($"[BancPiece] réel {id} : {(ok ? "ok" : "ÉCHEC")} — en main {pris}, geste armé {geste ?? "(aucun geste ouvert)"}, "
-				+ $"rangé {(silhouette ? "par la silhouette" : "par le pont (sans silhouette)")} {range}");
+				+ $"rangé {(silhouette ? "par la silhouette" : BancLieu == "atelier" ? "par l'établi" : "par le pont (sans silhouette)")} {range}");
 			return ok;
 		}
 
 		// Ouvre la pièce, clique l'objet, clique son verbe — par de vrais événements souris.
 		private async Task<bool> VerbeReel(string nom, string verbe)
 		{
-			if (BancLieu == "abri") OuvrirPieceAbri(); else OuvrirPieceAppentis();
+			if (BancLieu == "abri") OuvrirPieceAbri(); else if (BancLieu == "atelier") OuvrirPieceAtelier(); else OuvrirPieceAppentis();
 			var p = _piece;
 			await Images(2);
 			if (p.PointDe(nom) is not Vector2 pt) { GD.Print($"[BancPiece] ÉCHEC : « {nom} » introuvable"); return false; }
@@ -174,7 +185,7 @@ namespace Symbiose
 		// Le bâtiment dehors, tous les outils rangés : rien devant l'abri ; hache et bois à l'appentis.
 		private async Task ClicheDehors()
 		{
-			Node2D n = BancLieu == "abri" ? _abri : _appentis;
+			Node2D n = BancLieu == "abri" ? _abri : BancLieu == "atelier" ? _atelierNode : _appentis;
 			foreach (var pn in _plantNodes.Values) pn.Modulate = Colors.Transparent;   // Visible est repris par le tri de vue
 			PoserCamera(System.Array.IndexOf(ZoomSteps, 4f), n.Position - new Vector2(0f, 60f * PxPerCmZ));
 			await ToSignal(GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
@@ -185,6 +196,7 @@ namespace Symbiose
 				GD.Print($"[BancPiece] dehors : outil sous l'appentis {o?.Outil ?? "aucun"}{(o?.Outil == "hache" && o.Silhouette.HasArea() ? "" : " ÉCHEC")} "
 					+ $"(pos {o?.Position}, {o?.Silhouette}, visible {o?.IsVisibleInTree()}, lus {OutilsRanges().Count}, ouvert {_appentis.Ouvert}, pause {GetTree().Paused})");
 			}
+			if (BancLieu == "atelier") GD.Print($"[BancPiece] dehors : {OutilsAtelier().Count} outil devant l'atelier{(OutilsAtelier().Count > 0 ? " ÉCHEC" : "")}");
 			if (BancLieu == "abri") GD.Print($"[BancPiece] dehors : {_abri.OutilsPoses} outil devant l'abri{(_abri.OutilsPoses > 0 ? " ÉCHEC" : "")}");
 		}
 	}

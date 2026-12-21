@@ -25,6 +25,8 @@ namespace Symbiose
 		public readonly byte[] Rgba;
 		public readonly int[] Ids;
 		public readonly Dictionary<int, Rect2I> Bornes = new();
+		/// <summary>Objets de FOND (l'établi) : à la visée, un objet proche posé dessus passe avant eux.</summary>
+		public readonly HashSet<int> Fonds = new();
 
 		private static readonly Color Froid = Color.Color8(0x14, 0x1c, 0x34), Chaud = Color.Color8(0xff, 0xf4, 0xc0);
 
@@ -87,18 +89,22 @@ namespace Symbiose
 		public int IdEn(Vector2I p) => p.X < 0 || p.Y < 0 || p.X >= W || p.Y >= H ? -1 : Ids[p.Y * W + p.X];
 
 		/// <summary>L'objet VISÉ au pixel `p` : celui du pixel exact, sinon le plus proche à `rayon` pixels d'art
-		/// au plus (PERSPECTIVE ④ : un greffoir ne fait que 3 px de large). −1 si rien d'assez près.</summary>
+		/// au plus (PERSPECTIVE ④ : un greffoir ne fait que 3 px de large). Un FOND ne répond qu'à défaut d'objet
+		/// proche. −1 si rien d'assez près.</summary>
 		public int IdProche(Vector2I p, int rayon)
 		{
 			int id = IdEn(p), best = rayon * rayon + 1;
-			if (id >= 0) return id;
+			if (id >= 0 && !Fonds.Contains(id)) return id;
+			int fond = id;   // −1 (décor) ou l'établi
 			for (int dy = -rayon; dy <= rayon; dy++)
 				for (int dx = -rayon; dx <= rayon; dx++)
 				{
 					int d = dx * dx + dy * dy;
 					if (d >= best) continue;
 					int i = IdEn(p + new Vector2I(dx, dy));
-					if (i >= 0) { best = d; id = i; }
+					if (i < 0 || i == fond || (fond >= 0 && Fonds.Contains(i))) continue;
+					best = d;
+					id = i;
 				}
 			return id;
 		}

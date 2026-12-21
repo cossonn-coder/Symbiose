@@ -292,6 +292,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-20 — conception **D185 FIGÉE** : abri de jardin neuf, pièces en perspective, établi complet à l'atelier, un mini-jeu par action ; 4 sprints, golden intact](journal/247_2026-12-20_conception-abri-etabli-FIGEE.md)
 - [2026-12-21 — sprint **ABRI DE JARDIN** (D185, 1/4) clos côté code : abri fermé en splats au pignon opposé, maison rognée des deux côtés, clic → onglet Abri ; pont 0.6.44, golden intact ; F5 en fin de série](journal/248_2026-12-21_sprint-abri-jardin-CLOS.md)
 - [2026-12-21 — sprint **PERSPECTIVE DES INTÉRIEURS** (D185, 2/4) clos côté code : abri et appentis en perspective, chaque outil cliquable avec son menu, plus d'outil rangé dehors ; golden intact ; F5 en fin de série](journal/249_2026-12-21_sprint-perspective-interieurs-CLOS.md)
+- [2026-12-21 — sprint **INTÉRIEUR ATELIER** (D185, 3/4) clos côté code : objets d'établi, dérouiller et huiler, pièce de l'atelier avec un menu par outil et l'établi pour construire ; D166 close, D178 (b) fermée ; pont 0.6.45, golden intact ; F5 en fin de série](journal/250_2026-12-21_sprint-interieur-atelier-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

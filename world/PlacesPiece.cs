@@ -1,6 +1,6 @@
 // SYMBIOSE — PlacesPiece.cs (sprint PERSPECTIVE DES INTÉRIEURS ④, D185 §2-§3)
-// Ce que les TABLES DE PLACES ont en commun (world/PlacesAbri.cs, world/PlacesAppentis.cs ; l'atelier
-// ensuite) : poser le décor en panneaux, poser un objet cuit À SA PLACE par l'ancre de son manifeste
+// Ce que les TABLES DE PLACES ont en commun (world/PlacesAbri.cs, world/PlacesAppentis.cs,
+// world/PlacesAtelier.cs) : poser le décor en panneaux, poser un objet cuit À SA PLACE par l'ancre de son manifeste
 // (`notes.ancre_px`), et composer un OUTIL avec sa bulle et son menu :
 //   • rangé ici → l'outil dans son état ; « Prendre » (en main, geste armé), « Affûter » si la lame
 //     est émoussée et qu'une pierre est là, « Emmancher » INACTIF si le manche manque (dit où aller) ;
@@ -27,6 +27,7 @@ namespace Symbiose
 		{
 			["bois"] = new("8a6a48"), ["plancher"] = new("6e5a44"), ["meuble"] = new("6a4c30"), ["metal"] = new("4a4e54"),
 			["terre"] = new("6e5a44"), ["pierre"] = new("8a8c90"), ["ecorce"] = new("5a4836"), ["bout"] = new("c8a878"),
+			["acier"] = new("8e969e"), ["vitre"] = new("9cc0cc"), ["jour"] = new("e8c880"),   // atelier
 		};
 		private static readonly Dictionary<string, Color> CStock = new()
 		{
@@ -55,7 +56,7 @@ namespace Symbiose
 
 		public static void Decor(ToileInterieure t, string recette, params string[] panneaux)
 		{
-			foreach (string p in panneaux) Poser(t, recette, p, c => Base(CDecor, c), -1);
+			foreach (string p in panneaux) Poser(t, recette, p, TeinteDecor, -1);
 		}
 
 		/// <summary>Pose une pièce cuite à SA place (ancre du manifeste), décalée de `decal` px d'art au besoin.</summary>
@@ -71,6 +72,9 @@ namespace Symbiose
 			objets.Add(new PieceInterieure.Objet { Bulle = bulle });
 			return objets.Count - 1;
 		}
+
+		/// <summary>Teinte de base d'une couche du DÉCOR.</summary>
+		public static Color TeinteDecor(string couche) => Base(CDecor, couche);
 
 		/// <summary>Teinte de base d'une couche de STOCK (bois, osier, pots, feuilles…).</summary>
 		public static Color Stock(string couche) => Base(CStock, couche);
@@ -115,14 +119,7 @@ namespace Symbiose
 		public void Outil(ToileInterieure t, List<PieceInterieure.Objet> objets, GDict o, string recette, bool ici,
 			bool pierre, bool silhouette = true)
 		{
-			var r = InterieurSplats.De(recette);
-			if (r == null) return;
-			var etat = new HashSet<string>();
-			foreach (var e in o["etat"].AsGodotArray()) etat.Add(e.AsString());
-			bool lame = r.Poses.ContainsKey("tete_nette"), rouille = etat.Contains("rouille");
-			string[] poses = ici ? new[] { OutilNode.PoseManche(etat), OutilNode.PoseTete(etat, lame) }
-				: new[] { "manche", lame ? "tete_nette" : "tete" };
-			int k = Objet(t, objets, o, recette, poses, c => OutilNode.TeinteCouche(c, rouille), ici, silhouette);
+			int k = PoserOutil(t, objets, o, recette, ici, silhouette, out var etat);
 			if (k < 0 || !ici) return;
 			string id = o["id"].AsString();
 			if (pierre && etat.Contains("emousse"))
@@ -130,6 +127,25 @@ namespace Symbiose
 			if (etat.Contains("manche_casse") || etat.Contains("sans_manche"))
 				objets[k].Menu.Add(new PieceInterieure.Choix("Emmancher — cela se fait à l'atelier", null));
 		}
+
+		/// <summary>L'outil dessiné dans son état, avec « Prendre » ou « Ranger ici », sans verbe d'entretien (chaque
+		/// pièce ajoute les siens). Rend son numéro (−1 si rien n'est posé) et ses états lus.</summary>
+		public int PoserOutil(ToileInterieure t, List<PieceInterieure.Objet> objets, GDict o, string recette, bool ici,
+			bool silhouette, out HashSet<string> etat)
+		{
+			etat = new HashSet<string>();
+			var r = InterieurSplats.De(recette);
+			if (r == null) return -1;
+			foreach (var e in o["etat"].AsGodotArray()) etat.Add(e.AsString());
+			bool lame = r.Poses.ContainsKey("tete_nette"), rouille = etat.Contains("rouille");
+			string[] poses = ici ? new[] { OutilNode.PoseManche(etat), OutilNode.PoseTete(etat, lame) }
+				: new[] { "manche", lame ? "tete_nette" : "tete" };
+			return Objet(t, objets, o, recette, poses, c => OutilNode.TeinteCouche(c, rouille), ici, silhouette);
+		}
+
+		/// <summary>« Ranger ici » un objet qu'on porte.</summary>
+		public PieceInterieure.Choix RangerIci(string id, string verbe = "Ranger ici") =>
+			new(verbe, () => _bridge.RangerOutil(id, _lieu));
 
 		/// <summary>Un objet du registre (outil, pots, voile, pierre) : présent → « Prendre » ; ailleurs →
 		/// silhouette, « Ranger ici » s'il est sur soi. Rend son numéro, −1 si rien n'est posé.</summary>
@@ -145,7 +161,7 @@ namespace Symbiose
 				objets[k].Menu.Add(new PieceInterieure.Choix("Prendre", () => _bridge.SaisirOutil(id), Fermer: true,
 					SiApplique: () => _armer?.Invoke(id)));
 			else if (lieu == "main" || lieu == "porte")
-				objets[k].Menu.Add(new PieceInterieure.Choix("Ranger ici", () => _bridge.RangerOutil(id, _lieu)));
+				objets[k].Menu.Add(RangerIci(id));
 			return k;
 		}
 	}

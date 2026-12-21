@@ -101,7 +101,7 @@
 #         chantier → bâti, heatmaps F6 lumière et humidité autour ; puis les 4 façades × 3 poses
 #         (forcées côté vue) aux 4 vues, ×4 et ×8 ; images DOSSIER/atelier_*.png ; SANS Movie
 #         Maker, le jeu quitte seul — ATELIER BÂTI ③ (ex. -b full --atelier)
-#     --interieur LIEU  BANC DE LA PIÈCE INTÉRIEURE (LIEU = abri | appentis), en perspective : 3 états
+#     --interieur LIEU  BANC DE LA PIÈCE INTÉRIEURE (LIEU = abri | appentis | atelier), en perspective : 3 états
 #         (vide de départ = vrai pont ; plein ; mêlé = blocs forgés côté vue), bulle et menu, un clic
 #         simulé PAR objet, puis au vrai pont « Prendre » / « Ranger ici » pour chaque outil et le
 #         bâtiment vu dehors ; verdicts `[BancPiece]` dans godot.log (ÉCHEC → code de sortie 1), images
@@ -278,7 +278,7 @@ if [ -n "${ATELIERBANC:-}" ]; then
   FILM=()
 fi
 if [ -n "${INTERIEURBANC:-}" ]; then
-  case "$INTERIEURBANC" in abri|appentis) ;; *) echo "--interieur : abri ou appentis" >&2; exit 2 ;; esac
+  case "$INTERIEURBANC" in abri|appentis|atelier) ;; *) echo "--interieur : abri, appentis ou atelier" >&2; exit 2 ;; esac
   ARGS+=(--capture-interieur-lieu="$INTERIEURBANC")
   ARGS+=(--capture-interieur="$(cd "$SORTIE" && pwd)")
   FILM=()

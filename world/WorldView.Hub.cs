@@ -82,6 +82,8 @@ namespace Symbiose
 			// PERSPECTIVE ④ (D185) : l'Abri aussi.
 			if (ongletInitial == "Appentis") { OuvrirPieceAppentis(); return; }
 			if (ongletInitial == "Abri") { OuvrirPieceAbri(); return; }
+			// INTÉRIEUR ATELIER ④ (D185) : l'Atelier BÂTI est une pièce ; avant, sa page en texte (bâtir, chantier).
+			if (ongletInitial == "Atelier" && AtelierBati) { OuvrirPieceAtelier(); return; }
 
 			// Onglets VOIX : chacun met la sim en PAUSE (on lit en pause, A2).
 			var onglets = new List<ConsultationPanel.Onglet>
@@ -92,6 +94,7 @@ namespace Symbiose
 				OngletVoix("Pages",        new PagesPanel()),
 				OngletVoix("Courrier",     new CourrierPanel { SurInstruments = InstrumentsDepuisReponse }),
 				// OUTILS INCARNÉS ⑦ : l'Atelier construit et entretient ; l'Appentis montre le stock.
+				AtelierBati ? new ConsultationPanel.Onglet("Atelier", new Control(), MetEnPause: true) :
 				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse,
 														   Joueur = JoueurAffiche, SurReponse = ReponseOutilDepuisPanneau,
 														   SurPris = ArmerOutilPris, SurPoserAtelier = ArmerPoseAtelier }),

@@ -47,7 +47,7 @@ namespace Symbiose
 					DemiLosange(Mathf.Max(r.Size.X, 2f * OutilPickMinPx), Mathf.Max(r.Size.Y, 2f * OutilPickMinPx)));
 			}
 			bool ranges = OutilsRangesDehors && mainsLibres;   // PERSPECTIVE ④ : le bâtiment entier, plus ses outils
-			return AbriSous(canvas, ranges) ?? AbriJardinSous(canvas, ranges);   // ABRI DE JARDIN ②
+			return AbriSous(canvas, ranges) ?? AbriJardinSous(canvas, ranges) ?? AtelierSous(canvas);   // ABRI ② ; ATELIER ④ (D185)
 		}
 
 		/// <summary>Chaque image (_Process, après UpdateCurseur) : surligne l'objet sous la souris

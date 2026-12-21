@@ -39,8 +39,13 @@ namespace Symbiose
 	public partial class PieceInterieure : CanvasLayer
 	{
 		/// <summary>Un verbe du menu (`Appel` null = ligne INACTIVE, qui dit seulement où cela se fait) : l'appel au pont ; s'il est appliqué, la pièce se ferme
-		/// d'abord si `Fermer`, puis `SiApplique` (ex. armer le geste de l'outil pris).</summary>
-		public sealed record Choix(string Verbe, System.Func<GDict> Appel, bool Fermer = false, System.Action SiApplique = null);
+		/// d'abord si `Fermer`, puis `SiApplique` (ex. armer le geste de l'outil pris). `Suite` (INTÉRIEUR ATELIER ④) : la
+		/// ligne ouvre un second menu à la place du premier (choix du fagot, confirmation) ; suite vide = renoncer.</summary>
+		public sealed record Choix(string Verbe, System.Func<GDict> Appel, bool Fermer = false, System.Action SiApplique = null,
+			List<Choix> Suite = null)
+		{
+			public bool Actif => Appel != null || Suite != null;
+		}
 
 		/// <summary>Un objet cliquable : sa bulle en mots, ses verbes (vide = bulle seule).</summary>
 		public sealed class Objet
@@ -183,23 +188,33 @@ namespace Symbiose
 			_menu.Visible = false;
 			int id = DernierClic = ObjetSous(ecran);
 			if (id < 0 || _objets[id].Menu.Count == 0) { Survoler(ecran); return; }
+			OuvrirMenu(_objets[id].Menu, ecran + new Vector2(8f, 8f));
+		}
+
+		private void OuvrirMenu(List<Choix> lignes, Vector2 ou)
+		{
 			var vb = _menu.GetChild<VBoxContainer>(0);
 			foreach (Node n in vb.GetChildren()) { vb.RemoveChild(n); n.QueueFree(); }   // retirés tout de suite : la taille du menu suit
-			foreach (var ch in _objets[id].Menu)
+			foreach (var ch in lignes)
 			{
-				var b = new Button { Text = ch.Verbe, Alignment = HorizontalAlignment.Left, Disabled = ch.Appel == null };
+				var b = new Button { Text = ch.Verbe, Alignment = HorizontalAlignment.Left, Disabled = !ch.Actif };
 				b.Pressed += () => Agir(ch);
 				vb.AddChild(b);
 			}
 			_bulle.Visible = false;
 			_menu.Visible = true;
 			_menu.ResetSize();
-			Placer(_menu, ecran + new Vector2(8f, 8f));
+			Placer(_menu, ou);
 		}
 
 		private void Agir(Choix ch)
 		{
 			_menu.Visible = false;
+			if (ch.Suite != null)
+			{
+				if (ch.Suite.Count > 0) OuvrirMenu(ch.Suite, _menu.Position);
+				return;
+			}
 			var resp = ch.Appel();
 			bool fait = resp != null && resp.ContainsKey("result") && resp["result"].AsGodotDictionary()["applied"].AsBool();
 			_message.Text = resp != null && resp.ContainsKey("result")
@@ -239,7 +254,7 @@ namespace Symbiose
 			for (int m = ToleranceArt; m > 0; m--)
 				for (int y = b.Position.Y; y < b.End.Y; y++)
 					foreach (int x in new[] { b.Position.X - m, b.End.X - 1 + m })
-						if (_toile.IdEn(new Vector2I(x, y)) < 0 && _toile.IdProche(new Vector2I(x, y), ToleranceArt) == id)
+						if ((_toile.IdEn(new Vector2I(x, y)) is var sous && sous < 0 || _toile.Fonds.Contains(sous)) && sous != id && _toile.IdProche(new Vector2I(x, y), ToleranceArt) == id)
 							return _origine + new Vector2(x + 0.5f, y + 0.5f) * _k;
 			return null;
 		}

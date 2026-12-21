@@ -151,7 +151,7 @@ namespace Symbiose
 			foreach (var icon in _slotIcons)
 				if (icon != null) icon.OutilAilleurs = LieuOutilDu(icon.Verb) switch
 				{
-					"jardin" => "au jardin", "appentis" or "abri" => "rangé", "boite" => "à la boîte aux lettres", _ => null,
+					"jardin" => "au jardin", "appentis" or "abri" or "atelier" => "rangé", "boite" => "à la boîte aux lettres", _ => null,
 				};
 		}
 
@@ -211,7 +211,7 @@ namespace Symbiose
 			if (_outils.Count == 0) return;   // monde sans outils incarnés
 			if (!_gestesOutil.TryGetValue(verbe, out string requis)) { RafraichirInventaire(); return; }
 			string lieu = LieuOutilDu(verbe);
-			if (lieu == "appentis" || lieu == "abri")   // rangé (appentis visible ① ; abri de jardin ①, D185)
+			if (lieu == "appentis" || lieu == "abri" || lieu == "atelier")   // rangé (appentis visible ① ; abri ①, atelier ④, D185)
 				CommandeOutil(() => _bridge.SaisirOutil(requis), $"saisir {requis}");
 			else if (lieu == "jardin" || lieu == "boite")
 			{
@@ -315,6 +315,9 @@ namespace Symbiose
 			"pierre" => "pierre à aiguiser",
 			"pots" => "pots",
 			"botte_paille" => "botte de paille",
+			"etau" => "étau",
+			"brosse" => "brosse métallique",
+			"huile_lin" => "huile de lin",
 			_ => cle?.Replace('_', ' '),
 		};
 	}

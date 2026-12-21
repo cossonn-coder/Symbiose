@@ -23,6 +23,7 @@ namespace Symbiose
 		{
 			"saisir_outil", "reposer_outil", "ranger_outil", "poser_outil", "affuter",
 			"construire", "commander_objet", "prendre_colis",
+			"derouiller", "huiler",   // INTÉRIEUR ATELIER ④ (pont 0.6.45)
 			"poser_atelier", "demonter_atelier", "debug_atelier",   // ATELIER BÂTI ③ (SimBridge.Atelier.cs)
 		};
 
@@ -50,16 +51,25 @@ namespace Symbiose
 		public GDict PoserOutil(string outil, float xCm, float yCm) =>
 			Request(new GDict { ["cmd"] = "poser_outil", ["outil"] = outil, ["x_cm"] = xCm, ["y_cm"] = yCm });
 
-		/// <summary>Affûte la lame d'un outil rangé à l'Atelier.</summary>
-		public GDict Affuter(string outil) =>
-			Request(new GDict { ["cmd"] = "affuter", ["outil"] = outil });
+		/// <summary>Affûte la lame d'un outil rangé (abri ou Atelier), `avec` la pierre ou la meule (Atelier).
+		/// `q` ∈ [0, 1] = qualité du geste (protocole 0.6.45) ; 1 = geste plein.</summary>
+		public GDict Affuter(string outil, string avec = "pierre", double q = 1.0) =>
+			Request(new GDict { ["cmd"] = "affuter", ["outil"] = outil, ["avec"] = avec, ["q"] = q });
+
+		/// <summary>Brosse la rouille d'un outil rangé à l'Atelier (brosse métallique).</summary>
+		public GDict Derouiller(string outil, double q = 1.0) =>
+			Request(new GDict { ["cmd"] = "derouiller", ["outil"] = outil, ["q"] = q });
+
+		/// <summary>Huile le manche d'un outil rangé à l'Atelier (huile de lin).</summary>
+		public GDict Huiler(string outil, double q = 1.0) =>
+			Request(new GDict { ["cmd"] = "huiler", ["outil"] = outil, ["q"] = q });
 
 		/// <summary>L'Atelier construit `recette` (manche, panier, tuteurs) depuis l'appentis ;
 		/// `lot` = id du fagot choisi (sinon le moteur prend le premier qui convient),
-		/// `outil` = l'outil qui reçoit le manche.</summary>
-		public GDict Construire(string recette, int lot = -1, string outil = null)
+		/// `outil` = l'outil qui reçoit le manche ; `q` = qualité du geste.</summary>
+		public GDict Construire(string recette, int lot = -1, string outil = null, double q = 1.0)
 		{
-			var msg = new GDict { ["cmd"] = "construire", ["recette"] = recette };
+			var msg = new GDict { ["cmd"] = "construire", ["recette"] = recette, ["q"] = q };
 			if (lot >= 0) msg["lot"] = lot;
 			if (outil != null) msg["outil"] = outil;
 			return Request(msg);

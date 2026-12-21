@@ -1,6 +1,6 @@
 // SYMBIOSE — WorldView.BancPiece.cs (partial de WorldView ; INTÉRIEUR APPENTIS ④, D166 ; PERSPECTIVE ④, D185)
 // BANC VM des PIÈCES INTÉRIEURES (les « yeux » de l'agent avant le F5, pas un livrable joueur).
-// `tools/capture_vm.sh -b full --interieur abri|appentis` → `--capture-interieur=DOSSIER` et
+// `tools/capture_vm.sh -b full --interieur abri|appentis|atelier` → `--capture-interieur=DOSSIER` et
 // `--capture-interieur-lieu=LIEU`. Trois états, images `piece_{lieu}_{état}[_bulle|_menu].png` :
 //  1. VIDE de départ : le vrai bloc joueur du pont (monde full à son ouverture) ;
 //  2. PLEIN : tous les outils rangés neufs, étagère pleine, 8 fagots (pile au plafond), gros tas ;
@@ -9,7 +9,7 @@
 // Aux états 2 et 3, CHAQUE objet reçoit un clic simulé (vrais événements souris, chaîne Godot entière) :
 // en son milieu, puis à côté de lui (tolérance) ; l'objet visé et son menu sont vérifiés.
 // Les blocs 2 et 3 sont FORGÉS côté vue (phrases au format du pont) ; « Prendre » et « Ranger ici » sont
-// éprouvés au VRAI pont dans WorldView.BancPieceReel.cs. Banc : golden non concerné.
+// éprouvés au VRAI pont dans WorldView.BancPieceReel.cs. L'atelier : WorldView.BancPieceAtelier.cs. Banc : golden non concerné.
 
 using System.Threading.Tasks;
 using Godot;
@@ -38,6 +38,20 @@ namespace Symbiose
 			await ToSignal(GetTree().CreateTimer(5.0), SceneTreeTimer.SignalName.Timeout);
 			await PipeLibre();
 			GD.Print($"[BancPiece] DEBUT ({BancLieu})");
+			if (BancLieu == "atelier")
+			{
+				await BatirAtelierBanc();
+				GDict garni = BlocAtelierPlein(), partiel = BlocAtelierMele();
+				await ClichePiece(JoueurAffiche, "vide", null, false);
+				await ClichePiece(() => garni, "plein", "étau", false);
+				await ClichePiece(() => partiel, "mele", "pioche —", false);
+				await ClichePiece(() => partiel, "mele_menu", "bêche —", true);
+				await ClichePiece(() => partiel, "mele_etabli", "établi", true);
+				await BalayerClics(() => garni, "plein");
+				await BalayerClics(() => partiel, "mêlé");
+				await BancPieceReel();
+				return;
+			}
 			bool abri = BancLieu == "abri";
 			GDict plein = BlocPlein(), mele = BlocMele();
 			await ClichePiece(JoueurAffiche, "vide", null, false);
@@ -50,8 +64,12 @@ namespace Symbiose
 			await BancPieceReel();
 		}
 
-		private IContenuPiece ContenuBanc() =>
-			BancLieu == "abri" ? new PlacesAbri(_bridge, null) : new PlacesAppentis(_bridge, null);
+		private IContenuPiece ContenuBanc() => BancLieu switch
+		{
+			"abri" => new PlacesAbri(_bridge, null),
+			"atelier" => new PlacesAtelier(_bridge, null, null),
+			_ => new PlacesAppentis(_bridge, null),
+		};
 
 		private PieceInterieure PieceBanc(System.Func<GDict> joueur)
 		{
@@ -91,7 +109,7 @@ namespace Symbiose
 				if (ok) bons++;
 				if (cote) cotes++;
 				GD.Print($"[BancPiece] {etat} : {(ok ? "clic ok" : "ÉCHEC du clic")}, à côté {(cote ? "ok" : "non")} — {nom} → "
-					+ (o.Menu.Count == 0 ? "(bulle seule)" : string.Join(" | ", o.Menu.ConvertAll(m => m.Verbe + (m.Appel == null ? " [inactif]" : "")))));
+					+ (o.Menu.Count == 0 ? "(bulle seule)" : string.Join(" | ", o.Menu.ConvertAll(m => m.Verbe + (!m.Actif ? " [inactif]" : "")))));
 			}
 			GD.Print($"[BancPiece] BILAN {etat} : {bons}/{p.Objets.Count} objets répondent au clic, {cotes} aussi à côté d'eux.");
 			p.Fermer();
@@ -104,7 +122,7 @@ namespace Symbiose
 			var b = p.BoutonsMenu();
 			bool ok = p.DernierClic == i && b.Count == o.Menu.Count;
 			for (int j = 0; ok && j < b.Count; j++)
-				ok = b[j].Text == o.Menu[j].Verbe && b[j].Disabled == (o.Menu[j].Appel == null);
+				ok = b[j].Text == o.Menu[j].Verbe && b[j].Disabled != o.Menu[j].Actif;
 			if (b.Count > 0)   // Échap ferme le menu (pas la pièce) avant le clic suivant
 			{
 				GetViewport().PushInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }, true);

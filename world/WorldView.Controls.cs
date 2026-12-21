@@ -237,7 +237,7 @@ namespace Symbiose
 					// ABRI DE JARDIN ② : un clic sur l'abri à outils ouvre sa pièce (WorldView.Abri.cs).
 					// RELIQUATS INVENTAIRE ① (R2) : un outil posé ne capte le clic que MAINS LIBRES ; boîte
 					// et abri s'ouvrent même outil en main (Nico 2026-12-18, WorldView.ObjetsCliquables.cs).
-					// ATELIER BÂTI ③ : la pose fantôme armée prend le clic ; sinon un clic sur le bâtiment ouvre l'onglet Atelier.
+					// ATELIER BÂTI ③ : la pose fantôme armée prend le clic ; sinon un clic sur le bâtiment ouvre sa pièce (chantier : l'onglet Atelier).
 					if (ClicPoseAtelier() || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas)
 						|| ClicSurAppentis(canvas) || ClicSurAbri(canvas) || ClicSurAtelier(canvas))
 						return;

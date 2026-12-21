@@ -6,7 +6,8 @@
 //     bascule au bout de SEMAINES_CHANTIER = 3 semaines, sim/atelier_batiment.py) ;
 //   • la FAÇADE (porte, avant-toit, bûches percées) regarde la direction MONDE de `face` ;
 //   • les OUTILS RANGÉS à l'Atelier (lieu `atelier`) couchés au sol sous l'avant-toit, dans leur
-//     état d'usure (OutilNode, comme sous l'appentis) — seulement une fois bâti.
+//     état d'usure (OutilNode, comme sous l'appentis) — seulement une fois bâti. DÉBRANCHÉ depuis INTÉRIEUR
+//     ATELIER ④ (D185) : WorldView n'envoie plus d'outil (`OutilsRangesDehors`), seul le banc en pose.
 // La vue montre, elle ne décide rien : emprise, état et lieu des outils viennent du moteur.
 // Ombres reçues (D156, ombres de plantes sur façade/toit) : NON branchées ici (reliquat noté au
 // 00_etat du sprint) — le bâtiment est cuit au soleil fixe comme l'appentis.

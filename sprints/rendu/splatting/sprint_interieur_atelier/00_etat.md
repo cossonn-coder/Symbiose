@@ -19,7 +19,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Absorbe D178 (b). Pas de 
 | ① | `01_moteur_etabli.md` — objets d'établi, meule/étau/brosse/huile, paramètre `q`, pont | **FAIT** (2026-12-21, non commité) |
 | ② | `02_cuisson_decor_atelier.md` — décor de l'atelier + établi à gauche, places | **FAIT** (2026-12-21, golden intact, pas de C#, non commité) |
 | ③ | `03_cuisson_objets_etabli.md` — objets d'établi et outils à leur place | **FAIT** (2026-12-21, golden intact, pas de C#, non commité) |
-| ④ | `04_vue_atelier.md` — pièce de l'atelier, menus, banc, §F5 | à faire |
+| ④ | `04_vue_atelier.md` — pièce de l'atelier, menus, banc, §F5 | **FAIT côté code** (2026-12-21, golden intact, build vert, F5 attendu, non commité) |
 
 ## §① — fait (2026-12-21)
 **Pour ④, clés de pont réelles (0.6.45)** ; toutes les commandes répondent comme `saisir_outil` (`result.applied/message/vigueur`, `snapshot`) :
@@ -146,5 +146,88 @@ vertes ; `test_sim_server` 414/414 ; `dotnet build` vert. Adaptés : `test_ateli
 - Cibles étroites : greffoir 3 px d'art de large, lime 6, scie 6 : tolérance de clic de l'abri nécessaire.
 - **Broyeur** : rien de cuit, sa place à l'atelier reste à trancher par Nico ; d'ici là un broyeur rangé ici passe par `PlacesPiece.Signaler`.
 
+## §④ — fait côté code (2026-12-21)
+- **Table** `world/PlacesAtelier.cs` ; **verbes** `world/GestesEtabli.cs`. Point d'entrée unique des mini-jeux : `GestesEtabli.Jouer(q => …)`,
+  aujourd'hui `q = 1`. ⚠ `Choix.Appel` est synchrone : un mini-jeu dure, le sprint suivant devra rappeler la pièce à la fin du jeu. « Affûter »
+  de l'abri ne passe pas encore par `Jouer` (abri laissé tel quel ; il envoie `q = 1`).
+- **Menus** : outil → Prendre · Affûter à la pierre / à la meule (une ligne par objet présent) · Dérouiller · Huiler le manche · Emmancher avec…
+  (sous-menu des fagots) ; silhouette → Ranger ici ; établi → panier · tuteurs avec… · Ranger ici : X · Démonter l'atelier… (confirmation).
+- **Pièce générique** : `Choix.Suite` = second menu. `ToileInterieure.Fonds` : l'établi ne gagne le clic que si aucun objet n'est à 6 px d'art
+  (sinon la pierre, haute de 3 px, serait presque impossible à viser).
+- **Accès** : bâti → clic sur le bâtiment et onglet ouvrent la pièce ; chantier ou rien → page en texte (`AtelierPanel` gardé). Le bâtiment s'allume
+  au survol, comme l'abri. Plus d'outil couché dehors (`OutilsRangesDehors`). D178 (b) fermée.
+- **Pont** (vue) : `SimBridge.Affuter(outil, avec, q)`, `Construire(…, q)`, `Derouiller`, `Huiler`. Aucun changement Python.
+- **Trouvé en route, corrigé** : un outil rangé à l'atelier n'était ni grisé « rangé » dans la palette, ni pris en armant son geste.
+- **Banc** `tools/capture_vm.sh -b full --interieur atelier` (`WorldView.BancPieceAtelier.cs`), ~3 min [VM, n=1, trois bancs de front] : 23/23 et 20/20
+  objets répondent, autant à côté d'eux ; 4 accès ; 10/10 outils pris puis rangés ; affûter, dérouiller, huiler acceptés par le vrai moteur ;
+  pierre rangée par l'établi ; démontage. **Emmancher, panier, tuteurs : seul le REFUS en mots est vu au banc** (pas de bois ni de savoir dans ce monde).
+- **Non-régression** : bancs abri (14/14, 12/12, 12/12 outils) et appentis (9/9, 5/5, 2/2) verts ; leurs 14 images de pièce sont identiques à l'octet
+  à celles du sprint précédent (seules les vues dehors, vivantes, diffèrent ; relues).
+- Golden `bce813af…` INCHANGÉ ; build vert, 0 avertissement ; LDC : `PlacesAtelier` 80, `GestesEtabli` 60, `PieceInterieure` 238.
+- **Images lues** : `planche/piece_atelier_{vide,plein,plein_bulle,mele,mele_bulle,mele_menu,mele_etabli,demonter,dehors}.png`.
+
+### Écarts au kickoff
+- **Emmancher reste au menu sans étau ni fagot** : l'appel part et le moteur refuse en mots, sans dépense (« il te faudrait un étau… »). Masquer la
+  ligne aurait laissé un manche cassé sans explication. Proposé aussi pour un manche fatigué (comme `AtelierPanel`).
+- **« Ranger ici : X » sur l'établi** pour ce qui n'a pas de silhouette (arrosoir, pierre, objets d'établi) : sans cela l'arrosoir ne pouvait pas
+  entrer à l'atelier, donc pas être dérouillé.
+- **Objets d'établi = bulle seule**, sauf la pierre (Prendre) : pris puis rangés depuis l'inventaire, ils iraient à l'abri, où rien ne les montre.
+
+### À trancher par Nico
+- (a) **Broyeur** : toujours aucune place à l'atelier ; rangé ici, il est invisible (une ligne au journal, `PlacesPiece.Signaler`).
+- (b) **Démonter** : le moteur renvoie étau, meule… à l'ABRI, où ils n'ont pas de place. On ne peut les reprendre que par la page en texte, AVANT que le
+  nouvel atelier soit bâti ; après, ils sont inaccessibles. Pistes : le moteur les ramène à la fin du chantier, ou l'établi propose de les rapporter.
+- (c) Le menu de l'inventaire dit « Ranger à l'Atelier » alors que le moteur range à l'abri (hache : appentis), depuis `sprint_abri_jardin`. Non touché.
+
+## §F5 (Nico, en fin de série)
+Raccourci : Maj+F10 deux fois (lettre de Gaston, puis perches), poser l'atelier, laisser passer 3 semaines ; commander ensuite au Magazine.
+
+**Accès**
+1. Atelier en chantier : clic sur le chantier → page en texte de l'onglet Atelier, avec « Démonter ».
+2. Atelier bâti : le survol allume le bâtiment ; clic → la pièce plein écran. Onglet « Atelier » du hub → la même pièce. Aussi avec un outil en main.
+3. Jeu figé pièce ouverte, pause d'avant rendue. Fermer : Échap (le menu d'abord), clic droit hors objet, « ✕ ».
+4. Dehors : plus aucun outil couché sous l'avant-toit. Le losange de survol, large, ne gêne-t-il pas ?
+
+**Magazine (①)**
+5. Avant l'atelier bâti : meule, étau, brosse, huile, enclumette, lime non proposés. Après : proposés, avec leurs noms français (« étau », « brosse
+   métallique », « huile de lin »).
+6. Commander, attendre une semaine, prendre le colis : l'objet est à sa place dans la pièce, sans qu'on le range.
+
+**Regard et dessin (②③)**
+7. L'établi à gauche est-il le premier objet qu'on voit ? Tache de soleil de la fenêtre sur le plateau ; vitre claire sans dehors (voulu, D179).
+8. Rien n'est possédé → crochets et plateau vides, sans silhouette d'objet d'établi.
+9. Répartition : étau, pierre, huile SUR l'établi ; lime et brosse au mur ; meule et enclumette au sol. Est-ce assez « un seul établi complet » ?
+10. Lime et brosse lisibles dans l'ombre du mur gauche ; la brosse déborde un peu sur le mur du fond.
+11. Meule basse sous le fer de la hache ; enclumette qui mord un peu la meule ; manivelle lisible ?
+12. Hache PENDUE ici, plantée dans le billot à l'appentis. Marteau, maillet, vilebrequin, équerre, rabot au-dessus du râtelier : bulle seule.
+13. Aucune ombre portée d'un objet sur l'autre (cuits à part) : gênant ?
+
+**Outils**
+14. Chaque outil : survol = nom + état (+ « huilé » / « l'huile s'en va ») ; clic = SON menu, y compris greffoir, scie, lime et pierre (minces).
+15. Prendre → pièce fermée, outil en main, geste armé. Silhouette d'un outil sur soi → « Ranger ici ».
+16. Arrosoir ou pierre sur soi → clic sur l'établi → « Ranger ici : … ».
+17. Outil rangé à l'atelier : son geste est grisé « rangé » dans la palette ; armer le geste le prend.
+
+**Entretien** (message en bas à gauche, l'outil se redessine)
+18. Lame émoussée : « Affûter à la pierre » si la pierre est ici, « à la meule » si elle y est. Serpe, sécateur, scie, greffoir, coupe-branches → pierre ;
+    hache, bêche → meule. Mauvais choix : le message le dit, la lame est seulement correcte.
+19. La meule coûte moitié moins de Vigueur que la pierre.
+20. Outil rouillé + brosse → « Dérouiller » : une part de la rouille part ; arrosoir trop rongé → refus en mots.
+21. Huile → « Huiler le manche » ; laissé dehors, l'outil devient « l'huile s'en va » puis sans mention, et son manche pourrit moins vite.
+22. Manche cassé (bêche) : « Emmancher avec… » dans SON menu → choix du fagot → manche neuf. **À vérifier surtout : le succès n'a pas été vu au banc.**
+    Sans étau, ou sans fagot droit : refus en mots, Vigueur intacte.
+
+**Établi**
+23. « Tresser un panier d'osier » : refus avant la lettre de vannerie ; ensuite, avec de l'osier, un panier de plus à l'abri. Succès non vu au banc.
+24. « Tailler des tuteurs avec… » : choix du fagot, une botte à l'abri ; une seconde fois → « tu as déjà des tuteurs ». Succès non vu au banc.
+25. « Démonter l'atelier… » → confirmation ; « Non, le garder » referme ; « Oui » ferme la pièce, le message passe au bandeau, les outils retournent à
+    l'abri (hache : appentis).
+
+**Non-régression**
+26. Abri et appentis : comme avant (§F5 de `sprint_perspective_interieurs`).
+
+**Calibrages à sentir (placeholders)** : coûts d'affûtage, de brossage et d'huilage ; part de rouille rendue ; tenue de l'huile ; prix au Magazine.
+
 ## REPRISE
-①②③ faits. Lancer ④ `04_vue_atelier.md` (`/sprint-auto sprint_interieur_atelier`) ; lire « Pour ④ » des §①, §② et §③.
+Sprint CLOS côté code (①②③④), golden intact, build vert ; F5 en fin de série (§F5). Suivant : `/sprint-auto sprint_minijeux_atelier`
+(`sprints/joueur/gestes/`) ; lire §④ (`GestesEtabli.Jouer`, `Choix.Appel` synchrone) et « Pour ④ » des §②-③ (plan de travail, axes de la meule et de l'étau).

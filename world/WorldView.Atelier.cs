@@ -1,10 +1,13 @@
 // SYMBIOSE — WorldView.Atelier.cs (partial de WorldView, sprint ATELIER BÂTI ③, D153 §4)
 // L'ATELIER posé au jardin, lu au pont (`player.atelier`, tools/simserver/atelier_pont.py) :
-//  • le nœud AtelierNode (chantier qui monte, bâtiment fini, outils rangés sous l'avant-toit),
+//  • le nœud AtelierNode (chantier qui monte, bâtiment fini),
 //    reposé à chaque snapshot (et après RebuildWorld : rotation D35, `_objects` recréé) ;
 //  • les OMBRES REÇUES (D156) une fois bâti : le bâtiment vu comme une boîte (dessus à la hauteur
 //    des murs + face sud) — approximation : le toit, plus haut, n'est pas un récepteur à part ;
-//  • le CLIC sur le bâtiment : ouvre l'onglet Atelier du hub (démonter s'y trouve).
+//  • le CLIC sur le bâtiment, que le survol surligne : BÂTI → la PIÈCE de l'atelier (INTÉRIEUR ATELIER ④, D185,
+//    world/PlacesAtelier.cs) ; en chantier → la page en texte de l'onglet Atelier (démonter s'y trouve).
+// Les outils rangés ici ne sont plus dessinés couchés sous l'avant-toit (Nico, F5 du 2026-12-21, même règle que
+// l'abri : `OutilsRangesDehors`, WorldView.Abri.cs) : ils se voient et se prennent dans la pièce. Code gardé.
 // Lecture TOLÉRANTE : clé absente (smoke, bancs, vieux pont) → rien.
 //
 // 📖 Pédagogie : la vue ne décide ni OÙ ni QUAND (le moteur pose, bâtit au bout de 3 semaines,
@@ -75,21 +78,31 @@ namespace Symbiose
 		private List<(string Id, string[] Etat)> OutilsAtelier()
 		{
 			var l = new List<(string Id, string[] Etat)>();
+			if (!OutilsRangesDehors) return l;
 			foreach (var o in _outils.Values)
 				if (o.Lieu == "atelier") l.Add((o.Id, o.Etat));
 			l.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
 			return l;
 		}
 
-		/// <summary>Clic gauche sur le bâtiment (ou le chantier) : l'onglet Atelier du hub.</summary>
+		/// <summary>L'Atelier est-il fini (moteur) ? Alors il a une pièce ; sinon, la page en texte.</summary>
+		private bool AtelierBati => _atelierBloc != null && _atelierBloc.ContainsKey("etat") && _atelierBloc["etat"].AsString() == "bati";
+
+		/// <summary>Clic gauche sur le bâtiment (ou le chantier) : la pièce, ou la page Atelier du hub.</summary>
 		private bool ClicSurAtelier(Vector2 canvas)
 		{
-			if (!IsInstanceValid(_atelierNode) || _atelierNode.GetParent() != _objects) return false;
-			Vector2 milieu = _atelierNode.Position - new Vector2(0f, AtelierNode.MurCm / 2f * PxPerCmZ);
-			float r = AtelierNode.LongCm / 2f * PxPerCmX;
-			if (canvas.DistanceTo(milieu) > r) return false;
+			if (AtelierSous(canvas) == null) return false;
 			OuvrirConsultation("Atelier");
 			return true;
+		}
+
+		/// <summary>Le bâtiment (ou le chantier) sous la souris → sa zone de clic, que le survol surligne ; null sinon.</summary>
+		private ObjetVise? AtelierSous(Vector2 canvas)
+		{
+			if (!IsInstanceValid(_atelierNode) || _atelierNode.GetParent() != _objects) return null;
+			Vector2 milieu = _atelierNode.Position - new Vector2(0f, AtelierNode.MurCm / 2f * PxPerCmZ);
+			float r = AtelierNode.LongCm / 2f * PxPerCmX;
+			return canvas.DistanceTo(milieu) > r ? null : new ObjetVise("atelier", milieu, r * Mathf.Sqrt(5f));
 		}
 	}
 }
