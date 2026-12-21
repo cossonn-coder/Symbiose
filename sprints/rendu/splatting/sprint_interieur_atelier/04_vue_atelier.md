@@ -14,6 +14,8 @@ Lire d'abord : `CLAUDE.md`, `00_etat.md` (§①-③ : clés de pont, places), co
    Reprendre les appels et messages de `world/AtelierPanel.cs`.
 3. **Accès** : Atelier BÂTI → clic sur le bâtiment (`world/WorldView.Atelier.cs`) et onglet ouvrent la pièce ; NON
    bâti → page texte actuelle (`AtelierPanel` gardé). Absorbe D178 (b).
+   Atelier bâti : **plus d'outils rangés couchés dehors** sous l'avant-toit (Nico, F5 du 2026-12-21, même règle que
+   l'abri) — dessin débranché, code gardé ; ils se voient et se prennent dans la pièce.
 4. **Banc** `--interieur atelier` (bâti, établi vide / plein / mêlé + menu) → `planche/piece_atelier_*.png`. LIRE.
 5. **Clôture** : `00_etat.md` §④ + **§F5** exhaustive ; LDC ; `DETTE.md` (D185 : sprint 3/4 ; D166 CLOSE côté code ;
    D178 (b) fermée) ; `BACKLOG.md` ; journal.

@@ -13,6 +13,10 @@ Lire d'abord : `CLAUDE.md`, `00_etat.md` (§①-③ : noms de familles, ancres, 
    comme D166 ; hache : Prendre / Ranger ici (`lieu: "appentis"` si le ① de l'abri l'a gardé ainsi — relire son §①).
 4. **Accès** : clic sur l'abri au jardin + onglet « Abri » → pièce de l'abri ; clic sur l'appentis + onglet
    « Appentis » → pièce de l'appentis (remplace le chemin provisoire du sprint ABRI ②).
+   **Plus aucun outil RANGÉ dessiné dehors** devant l'abri ni l'appentis (Nico, F5 du 2026-12-21 : « c'est bizarre, les
+   outils rangés en dehors ») : ils se voient et se prennent dans la pièce. Retirer l'appel de dessin et le clic
+   « outil couché » de ces deux bâtiments, garder le code (règle « ne jamais jeter »). Un outil POSÉ au jardin reste
+   visible ; hache au billot et tas de bois de l'appentis (ouvert) restent visibles dehors.
 5. **Banc** `tools/capture_vm.sh -b full --interieur abri|appentis` (états vide / plein / mêlé + bulle + menu) →
    `planche/piece_abri_*.png`, `planche/piece_appentis_*.png`. LIRE les images.
 6. **Clôture** : `00_etat.md` §④ + **§F5** exhaustive (accès ×2 par pièce, pause, places, silhouettes, bulles, menus,
