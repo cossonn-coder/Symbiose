@@ -20,6 +20,12 @@ L'osier (« balai ») est validé tel quel ; le mur nu aussi, en attendant les �
   par un tronçon pris au jardin ; (b) fendre une bûche = mini-jeu (à joindre à `sprint_minijeux_atelier`). Préalable
   constaté au `grep` : **aucun geste « fendre » au moteur** aujourd'hui, donc rien ne peut user le billot ; à concevoir :
   ce qu'on fend, ce que ça donne, à quoi ça sert.
+  Direction donnée par Nico (2026-12-21) : le bois fendu alimente le **foyer**, donne des **planches** (étagères,
+  appentis, atelier, pergola…), des **piquets**, des **manches** ; ouvrir ensuite une **parenthèse CHARPENTE**
+  (tenon-mortaise, assemblages chevillés). Nico veut s'inspirer de la liste des usages du bois de fente : bûches,
+  petit bois ; piquets, échalas, ganivelles, lattis ; bardeaux, planches et merrains fendus ; manches, chevilles, coins,
+  barreaux ; éclisses de vannerie ; ruches, bacs, bancs ; copeaux et cendre rendus au sol. Pistes : l'ESSENCE décide
+  (fil droit, tenue au pourri), le SÉCHAGE prend des saisons (bûche) ou s'évite (fendre et assembler vert).
 - **D137 (existante, fruits récoltés) à compléter** : étagères sur le mur de l'appentis pour les récoltes et produits
   transformés qui supportent le dehors.
 
