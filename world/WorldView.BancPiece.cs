@@ -1,15 +1,15 @@
-// SYMBIOSE — WorldView.BancPiece.cs (partial de WorldView, sprint INTÉRIEUR APPENTIS ④, D166)
-// BANC VM de la PIÈCE DE L'APPENTIS (les « yeux » de l'agent avant le F5, pas un livrable joueur).
-// `tools/capture_vm.sh -b full --interieur` → `--capture-interieur=DOSSIER` ; trois états :
-//  1. VIDE de départ : le vrai bloc joueur du pont (monde full à son ouverture) — `piece_vide.png` ;
-//  2. PLEIN : tous les outils rangés neufs, pots, voile, tuteurs, 2 paniers, osier, 8 fagots (la
-//     pile atteint son plafond : la botte du haut dit les autres), bois mêlé et feuilles en gros —
-//     `piece_plein.png`, `piece_plein_bulle.png` (survol de la botte du haut) ;
-//  3. MÊLÉ : outils ailleurs → silhouettes (en main, porté, au jardin, à l'atelier, au colis), un
-//     rouillé, un émoussé, un manche cassé, un objet sans place (composteur : ignoré au journal) —
-//     `piece_mele.png`, `piece_mele_bulle.png` (silhouette survolée), `piece_mele_menu.png` (menu).
-// Les blocs 2 et 3 sont FORGÉS côté vue (phrases au format du pont, tools/simserver/appentis_pont.py) :
-// le banc juge le dessin, pas le moteur — aucun appel d'action, golden non concerné.
+// SYMBIOSE — WorldView.BancPiece.cs (partial de WorldView ; INTÉRIEUR APPENTIS ④, D166 ; PERSPECTIVE ④, D185)
+// BANC VM des PIÈCES INTÉRIEURES (les « yeux » de l'agent avant le F5, pas un livrable joueur).
+// `tools/capture_vm.sh -b full --interieur abri|appentis` → `--capture-interieur=DOSSIER` et
+// `--capture-interieur-lieu=LIEU`. Trois états, images `piece_{lieu}_{état}[_bulle|_menu].png` :
+//  1. VIDE de départ : le vrai bloc joueur du pont (monde full à son ouverture) ;
+//  2. PLEIN : tous les outils rangés neufs, étagère pleine, 8 fagots (pile au plafond), gros tas ;
+//  3. MÊLÉ : outils ailleurs → silhouettes, un rouillé, un émoussé, un manche cassé, la pierre absente ou
+//     non, un objet sans place (composteur : ignoré au journal).
+// Aux états 2 et 3, CHAQUE objet reçoit un clic simulé (vrais événements souris, chaîne Godot entière) :
+// en son milieu, puis à côté de lui (tolérance) ; l'objet visé et son menu sont vérifiés.
+// Les blocs 2 et 3 sont FORGÉS côté vue (phrases au format du pont) ; « Prendre » et « Ranger ici » sont
+// éprouvés au VRAI pont dans WorldView.BancPieceReel.cs. Banc : golden non concerné.
 
 using System.Threading.Tasks;
 using Godot;
@@ -21,13 +21,14 @@ namespace Symbiose
 	public partial class WorldView
 	{
 		private static readonly string CaptureInterieur = ArgCapture("interieur");
+		private static readonly string BancLieu = ArgCapture("interieur-lieu") ?? "abri";
 
 		// Appelé en fin d'AppliquerCapture.
 		private async void LancerBancPiece()
 		{
 			if (CaptureInterieur == null || _bridge == null) return;
 			try { await DeroulerBancPiece(); }
-			catch (System.Exception e) { GD.PrintErr($"[BancPiece] échec : {e}"); }
+			catch (System.Exception e) { GD.Print($"[BancPiece] ÉCHEC : {e}"); }
 			GD.Print($"[BancPiece] FIN → {CaptureInterieur}");
 			GetTree().Quit();
 		}
@@ -36,29 +37,97 @@ namespace Symbiose
 		{
 			await ToSignal(GetTree().CreateTimer(5.0), SceneTreeTimer.SignalName.Timeout);
 			await PipeLibre();
-			GD.Print("[BancPiece] DEBUT");
-			var plein = BlocPlein();
-			var mele = BlocMele();
-			await ClichePiece(JoueurAffiche, "piece_vide", null, false);
-			await ClichePiece(() => plein, "piece_plein", "empilés derrière", false);
-			await ClichePiece(() => mele, "piece_mele", "coupe-branches —", false);
-			await ClichePiece(() => mele, "piece_mele_menu", "scie —", true);
+			GD.Print($"[BancPiece] DEBUT ({BancLieu})");
+			bool abri = BancLieu == "abri";
+			GDict plein = BlocPlein(), mele = BlocMele();
+			await ClichePiece(JoueurAffiche, "vide", null, false);
+			await ClichePiece(() => plein, "plein", abri ? "greffoir —" : "empilés derrière", false);
+			await ClichePiece(() => mele, "mele", abri ? "pioche —" : "hache —", false);
+			await ClichePiece(() => mele, "mele_menu", abri ? "bêche —" : "hache —", true);
+			if (abri) await ClichePiece(() => mele, "mele_affuter", "scie —", true);
+			await BalayerClics(() => plein, "plein");
+			await BalayerClics(() => mele, "mêlé");
+			await BancPieceReel();
 		}
 
-		private async Task ClichePiece(System.Func<GDict> joueur, string nom, string vise, bool clic)
+		private IContenuPiece ContenuBanc() =>
+			BancLieu == "abri" ? new PlacesAbri(_bridge, null) : new PlacesAppentis(_bridge, null);
+
+		private PieceInterieure PieceBanc(System.Func<GDict> joueur)
 		{
-			var p = new PieceInterieure { Contenu = new PlacesAppentis(_bridge, null), Joueur = joueur };
+			var p = new PieceInterieure { Contenu = ContenuBanc(), Joueur = joueur };
 			AddChild(p);
 			p.Ouvrir();
-			await ClichePieceImage(nom + ".png");
+			return p;
+		}
+
+		private async Task ClichePiece(System.Func<GDict> joueur, string etat, string vise, bool clic)
+		{
+			string nom = $"piece_{BancLieu}_{etat}";
+			var p = PieceBanc(joueur);
+			if (!clic) await ClichePieceImage(nom + ".png");
 			if (vise != null && p.PointDe(vise) is Vector2 pt)
 			{
 				if (clic) p.Cliquer(pt); else p.Survoler(pt);
 				await ClichePieceImage(clic ? nom + ".png" : nom + "_bulle.png");
 			}
-			else if (vise != null) GD.Print($"[BancPiece] {nom} : rien à viser pour « {vise} »");
+			else if (vise != null) GD.Print($"[BancPiece] ÉCHEC {nom} : rien à viser pour « {vise} »");
 			p.Fermer();
-			await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+			await Images(2);
+		}
+
+		// Un vrai clic sur chaque objet, puis un clic juste à côté : le bon objet, le bon menu.
+		private async Task BalayerClics(System.Func<GDict> joueur, string etat)
+		{
+			var p = PieceBanc(joueur);
+			await Images(2);
+			int bons = 0, cotes = 0;
+			for (int i = 0; i < p.Objets.Count; i++)
+			{
+				var o = p.Objets[i];
+				string nom = o.Bulle.Split('\n')[0];
+				bool ok = p.PointDe(o.Bulle) is Vector2 c && await ClicVise(p, c, i, o);
+				bool cote = p.PointACote(o.Bulle) is Vector2 d && await ClicVise(p, d, i, o);
+				if (ok) bons++;
+				if (cote) cotes++;
+				GD.Print($"[BancPiece] {etat} : {(ok ? "clic ok" : "ÉCHEC du clic")}, à côté {(cote ? "ok" : "non")} — {nom} → "
+					+ (o.Menu.Count == 0 ? "(bulle seule)" : string.Join(" | ", o.Menu.ConvertAll(m => m.Verbe + (m.Appel == null ? " [inactif]" : "")))));
+			}
+			GD.Print($"[BancPiece] BILAN {etat} : {bons}/{p.Objets.Count} objets répondent au clic, {cotes} aussi à côté d'eux.");
+			p.Fermer();
+			await Images(2);
+		}
+
+		private async Task<bool> ClicVise(PieceInterieure p, Vector2 pt, int i, PieceInterieure.Objet o)
+		{
+			await ClicReel(pt);
+			var b = p.BoutonsMenu();
+			bool ok = p.DernierClic == i && b.Count == o.Menu.Count;
+			for (int j = 0; ok && j < b.Count; j++)
+				ok = b[j].Text == o.Menu[j].Verbe && b[j].Disabled == (o.Menu[j].Appel == null);
+			if (b.Count > 0)   // Échap ferme le menu (pas la pièce) avant le clic suivant
+			{
+				GetViewport().PushInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }, true);
+				await Images(1);
+				ok &= p.BoutonsMenu().Count == 0;
+			}
+			return ok;
+		}
+
+		// Des événements souris poussés dans la fenêtre : survol, appui, relâchement.
+		private async Task ClicReel(Vector2 pt)
+		{
+			var vp = GetViewport();
+			vp.PushInput(new InputEventMouseMotion { Position = pt, GlobalPosition = pt }, true);
+			foreach (bool appui in new[] { true, false })
+				vp.PushInput(new InputEventMouseButton { Position = pt, GlobalPosition = pt, ButtonIndex = MouseButton.Left,
+					ButtonMask = appui ? MouseButtonMask.Left : 0, Pressed = appui }, true);
+			await Images(2);
+		}
+
+		private async Task Images(int n)
+		{
+			for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 		}
 
 		private async Task ClichePieceImage(string nom)
@@ -77,9 +146,8 @@ namespace Symbiose
 		private static GDict BlocPlein()
 		{
 			var outils = new GArray();
-			foreach (string o in OutilNode.Outils) outils.Add(Outil(o, "appentis", "neuf"));
-			outils.Add(Outil("pots", "appentis", "neuf"));
-			outils.Add(Outil("voile", "appentis", "neuf"));
+			foreach (string o in OutilNode.Outils) outils.Add(Outil(o, o == "hache" ? "appentis" : "abri", "neuf"));
+			foreach (string o in new[] { "pots", "voile", "pierre" }) outils.Add(Outil(o, "abri", "neuf"));
 			var fagots = new GArray
 			{
 				Fagot(1, "fagot de noisetier, droit, gros comme la cuisse, long, sec", "un panier plein"),
@@ -99,7 +167,7 @@ namespace Symbiose
 				["appentis"] = new GDict
 				{
 					["fagots"] = fagots, ["bois_mele"] = "bois mort mêlé, encore solide — un panier plein",
-					["osier"] = true, ["feuilles"] = "une pleine charretée", ["paniers"] = 2, ["tas"] = "gros",
+					["osier"] = true, ["feuilles"] = "une pleine charretée", ["paniers"] = 3, ["tas"] = "gros",
 				},
 			};
 		}
@@ -109,11 +177,12 @@ namespace Symbiose
 			["outils"] = new GArray
 			{
 				Outil("secateur", "jardin", "neuf"), Outil("coupe_branches", "main", "neuf"),
-				Outil("scie", "appentis", "emousse"), Outil("serpe", "appentis", "rouille"),
+				Outil("scie", "abri", "emousse"), Outil("serpe", "abri", "rouille"),
 				Outil("greffoir", "boite", "neuf"), Outil("pioche", "atelier", "neuf"),
-				Outil("beche", "appentis", "manche_casse"), Outil("grelinette", "porte", "neuf"),
-				Outil("hache", "appentis", "emousse", "rouille"), Outil("arrosoir", "jardin", "neuf"),
-				Outil("broyeur", "appentis", "neuf"), Outil("composteur", "appentis", "neuf"),
+				Outil("beche", "abri", "manche_casse"), Outil("grelinette", "porte", "neuf"),
+				Outil("hache", "porte", "neuf"), Outil("arrosoir", "abri", "rouille"),
+				Outil("broyeur", "jardin", "neuf"), Outil("composteur", "abri", "neuf"),
+				Outil("pierre", "abri", "neuf"), Outil("voile", "jardin", "neuf"),
 			},
 			["materiel_possede"] = new GArray(),
 			["appentis"] = new GDict

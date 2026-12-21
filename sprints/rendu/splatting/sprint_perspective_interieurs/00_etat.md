@@ -20,7 +20,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 | ① | `01_camera_decor_abri.md` — caméra perspective commune + décor de l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ② | `02_outils_en_place.md` — outils (et pierre) cuits à leur place dans l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ③ | `03_appentis_ressources.md` — appentis recuit : décor + stock à leur place | **FAIT** 2026-12-21 (golden intact, pas de C#) |
-| ④ | `04_vue_pieces.md` — tables de places abri + appentis, accès, banc, §F5 | à faire |
+| ④ | `04_vue_pieces.md` — tables de places abri + appentis, accès, banc, §F5 | **FAIT côté code** 2026-12-21 (golden intact, build vert, F5 attendu) |
 
 ## §① — fait (2026-12-21)
 - **Caméra** = `CAMERA` dans `recettes/interieur.js` (optique : `lib/perspective.js`, neuf). Repère cm : x = 0 milieu de la
@@ -128,5 +128,68 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 - **À juger au F5** : botte d'osier qui se lit comme un **balai** (forme D166 inchangée) ; mur du fond très nu quand l'appentis est vide ;
   plateau de roue du broyeur qui se lit comme une boule ; pas d'ombre portée au sol (cuits à part) ; hache posée SUR le billot, pas plantée dedans.
 
+## §④ — fait côté code (2026-12-21)
+- **Chargement** : `InterieurSplats.Recette.Ancre(pose)` lit `notes.ancre_px` ([x, y] ou dictionnaire pose → [x, y]). Contrat
+  `IContenuPiece` INCHANGÉ. Un `Choix` sans `Appel` = ligne de menu inactive.
+- **Tables** : `world/PlacesPiece.cs` (commun : décor, ancre, `Outil`, `Objet`, teintes, lecture du bloc joueur), `world/PlacesAbri.cs`
+  (55 LDC), `world/PlacesAppentis.cs` (ressources + hache + broyeur, règle de pile du ③). **L'atelier = une table de plus** sur
+  `PlacesPiece(bridge, armer, "atelier")` + une ligne dans `WorldView.PieceAppentis.cs` (`OuvrirPiece(nom, contenu)`).
+  D166 de face gardé, débranché : `world/PlacesAppentisFace.cs` ; `AppentisPanel` débranché aussi en mode Abri.
+- **Visée** : pixel exact d'abord (celui qu'on voit gagne : pioche / bêche), sinon l'objet le plus proche à 6 px d'art
+  (`ToleranceArt`, placeholder F5) — `ToileInterieure.IdProche`.
+- **Menus** : Prendre · Affûter (émoussé ET `pierre` au lieu `abri`) · « Emmancher — cela se fait à l'atelier » inactif (manche cassé ou
+  absent) · Ranger ici (sur soi). Pots, voile et pierre suivent la même règle (Prendre, silhouette) : ce sont des objets du moteur.
+- **Dehors** : `OutilsRangesDehors = false` (`WorldView.Abri.cs`) débranche dessin et clic des outils couchés ; la **hache** reste dessinée
+  sous l'appentis, avec le tas de bois ; tout clic ouvre la pièce. L'Atelier bâti n'est pas touché.
+- **Banc** `tools/capture_vm.sh -b full --interieur abri|appentis -o DIR` (code 1 si un `ÉCHEC`) : `WorldView.BancPiece.cs` (images, un vrai
+  clic par objet) + `WorldView.BancPieceReel.cs` (vrai pont : tout commandé, puis chaque outil pris et rangé). Résultats : abri 14/14
+  et 12/12 objets, appentis 9/9 et 5/5 ; **14/14 outils pris dans la pièce puis rangés**, geste armé pour 12 ; les 4 accès de chaque
+  pièce rendent la pause ; Affûter répond ; bêche posée au jardin visible, survolée, prise. Le banc `-X` montre encore des outils
+  couchés : il force l'état, ce n'est plus le jeu.
+- **Images lues** : `planche/piece_abri_{vide,plein,plein_bulle,mele,mele_bulle,mele_menu,mele_affuter,dehors}.png`,
+  `planche/piece_appentis_{vide,plein,plein_bulle,mele,mele_bulle,mele_menu,dehors}.png`.
+- **Bugs trouvés par le banc, corrigés** (déjà là depuis D166) : bulle courte écrite **à la verticale** (une lettre par ligne) ; bulle qui
+  **captait la souris** et avalait le clic sur l'objet voisin.
+
+### Écarts et points à trancher
+- (a) **Broyeur** : le moteur le range à l'`abri` (`refus_lieu` : l'appentis n'accepte que la hache) alors que sa place cuite est à
+  l'appentis (conception §1). La vue le dessine à l'appentis pour les deux lieux. Propre = l'admettre à l'appentis au moteur.
+- (b) **Hache émoussée** : elle ne s'affûte qu'à l'abri ou à l'atelier, mais rien dans la vue ne permet de la ranger à l'abri (pas de
+  place cuite). Avant l'atelier (sprint 3/4), elle ne peut donc pas être affûtée. Aucune ligne au menu ne le dit.
+- (c) **Grelinette, pierre** : « Prendre » met en main mais n'arme rien — le geste `grelinette` n'est pas encore appris dans ce monde
+  (savoir, ≠ outil) ; la pierre n'a pas de geste.
+- (d) **Arrosoir, broyeur** : sans silhouette (conception §3), donc pas de « Ranger ici » dans la pièce ; on les range depuis l'inventaire
+  ou l'onglet Atelier. **Composteur** : rangé à l'abri par le moteur, sans place cuite → invisible (une ligne au journal).
+
+## §F5 (Nico, en fin de série) — reprend les points des §①-③
+**Accès et pause**
+1. Abri : clic sur le bâtiment, puis onglet « Abri » → la même pièce. Appentis : idem avec « Appentis ». Aussi avec un outil en main.
+2. Sim figée pièce ouverte, pause d'avant rendue (en planification ET en saison). Fermer : Échap (le menu d'abord), clic droit hors
+   objet, « ✕ ».
+3. Dehors : plus aucun outil devant l'abri ; sous l'appentis, seulement la hache et le bois. Un outil posé au jardin se voit et se prend.
+
+**Outils (abri)**
+4. Chaque outil à sa place, survol = nom + état ; chaque clic ouvre SON menu, y compris greffoir, sécateur et pioche / bêche. Tolérance
+   (6 px d'art) : trop large, trop juste ?
+5. Prendre → pièce fermée, outil en main, geste armé (sauf (c)) ; « les mains pleines » si l'inventaire est plein.
+6. Affûter seulement si la lame est émoussée et la pierre sur l'étagère ; l'outil se redessine net. Message en bas à gauche.
+7. Manche cassé : « Emmancher — cela se fait à l'atelier », grisé.
+8. Silhouettes : outil ailleurs → ombre + « où » ; sur soi → Ranger ici ; jamais possédé → rien ; arrosoir absent → vide.
+9. Étagère : pots, 1 à 3 paniers (décalés de 6 px), voile, tuteurs, pierre ; voile et tuteurs se touchent.
+
+**Ressources (appentis)**
+10. Pile de fagots (jusqu'à 1 m, le reste dit par la botte du haut), vert / sec ; osier ; bois mêlé ; feuilles ; bulles en mots.
+11. Hache : Prendre / Ranger ici ; broyeur : Prendre.
+
+**Regard et dessin**
+12. Perspective : fuite au tiers droit, assez douce ? mur gauche bien visible ? outils assez grands (~25 % plus petits qu'en D166) ?
+13. Toit « de théâtre » qui monte vers l'œil ; plancher de bois à l'abri, terre battue à l'appentis ; deux poteaux seulement devant.
+14. Aucune ombre portée des objets sur murs et sol (cuits à part) : gênant ?
+15. Bêche au manche cassé suspendue en l'air ; crochet du coupe-branches entre les deux bras ; voile roulé petit.
+16. Osier qui se lit comme un balai ; roue du broyeur comme une boule ; hache posée SUR le billot ; appentis vide très nu ; gros bois
+    mêlé qui mord le pied de la pile.
+17. Grandes résolutions / fenêtre redimensionnée : grain entier, image centrée, clic toujours juste (non vérifié au banc, 1920 × 1080 seul).
+
 ## REPRISE
-①②③ faits. Lancer ④ `04_vue_pieces.md` (lire §①, §② et §③ : noms neufs de l'appentis, règle de pile). F5 en fin de série.
+Sprint CLOS côté code (①②③④), golden intact, build vert ; F5 en fin de série (§F5). Suivant : `/sprint-auto sprint_interieur_atelier`
+(lire §④ : `PlacesPiece`, banc à étendre à `--interieur atelier`). Trancher (a) et (b) dans son tronçon moteur ①.

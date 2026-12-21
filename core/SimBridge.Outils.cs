@@ -36,7 +36,7 @@ namespace Symbiose
 
 		/// <summary>Range un outil PORTÉ à l'Atelier (à l'abri ; coût Vigueur faible) ;
 		/// `outil` null = l'outil tenu (protocole 0.6.36). `lieu` (« Ranger ici » de la pièce,
-		/// INTÉRIEUR APPENTIS ④, protocole 0.6.43) : `appentis` / `atelier` ; null = le moteur choisit.</summary>
+		/// INTÉRIEUR APPENTIS ④, protocole 0.6.43) : `appentis` / `abri` / `atelier` ; null = le moteur choisit.</summary>
 		public GDict RangerOutil(string outil = null, string lieu = null)
 		{
 			var msg = new GDict { ["cmd"] = "ranger_outil" };

@@ -101,10 +101,11 @@
 #         chantier → bâti, heatmaps F6 lumière et humidité autour ; puis les 4 façades × 3 poses
 #         (forcées côté vue) aux 4 vues, ×4 et ×8 ; images DOSSIER/atelier_*.png ; SANS Movie
 #         Maker, le jeu quitte seul — ATELIER BÂTI ③ (ex. -b full --atelier)
-#     --interieur LIEU  BANC DE LA PIÈCE INTÉRIEURE (seul LIEU = appentis) : la pièce vue de face
-#         dans 3 états (vide de départ = vrai pont ; plein ; mêlé = silhouettes, rouillé, émoussé,
-#         manche cassé — blocs forgés côté vue), + bulle au survol et menu au clic ; images
-#         DOSSIER/piece_*.png ; SANS Movie Maker — INTÉRIEUR APPENTIS ④ (ex. -b full --interieur appentis)
+#     --interieur LIEU  BANC DE LA PIÈCE INTÉRIEURE (LIEU = abri | appentis), en perspective : 3 états
+#         (vide de départ = vrai pont ; plein ; mêlé = blocs forgés côté vue), bulle et menu, un clic
+#         simulé PAR objet, puis au vrai pont « Prendre » / « Ranger ici » pour chaque outil et le
+#         bâtiment vu dehors ; verdicts `[BancPiece]` dans godot.log (ÉCHEC → code de sortie 1), images
+#         DOSSIER/piece_LIEU_*.png ; SANS Movie Maker — D185 (ex. -b full --interieur abri)
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
@@ -276,7 +277,9 @@ if [ -n "${ATELIERBANC:-}" ]; then
   ARGS+=(--capture-atelier="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
-if [ -n "${INTERIEURBANC:-}" ]; then   # INTÉRIEUR APPENTIS ④ : seul « appentis » existe
+if [ -n "${INTERIEURBANC:-}" ]; then
+  case "$INTERIEURBANC" in abri|appentis) ;; *) echo "--interieur : abri ou appentis" >&2; exit 2 ;; esac
+  ARGS+=(--capture-interieur-lieu="$INTERIEURBANC")
   ARGS+=(--capture-interieur="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
@@ -315,7 +318,9 @@ if [ -n "${ATELIERBANC:-}" ]; then
   grep -q '\[BancAtelier\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/atelier_*.png; exit
 fi
 if [ -n "${INTERIEURBANC:-}" ]; then
-  grep -q '\[BancPiece\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/piece_*.png; exit
+  grep '\[BancPiece\]' "$SORTIE/godot.log" | grep -E 'BILAN|ÉCHEC|FIN' || true
+  ls "$SORTIE"/piece_*.png
+  grep -q '\[BancPiece\] FIN' "$SORTIE/godot.log" && ! grep -q '\[BancPiece\].*ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${INSTRUMENTS:-}" ]; then
   grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit

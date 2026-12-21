@@ -17,6 +17,7 @@
 // au jardin, WorldView.Abri.cs) en attendant la pièce en perspective (sprint suivant) : les outils
 // au lieu `abri`, chacun en mots (AtelierPanel.EtatEnMots) avec « Prendre » (D5 : en main, geste
 // armé, patron AtelierPanel). Hors mode Abri : la liste du stock, inchangée et toujours débranchée.
+// PERSPECTIVE DES INTÉRIEURS ④ (D185) : le mode Abri est débranché à son tour (world/PlacesAbri.cs).
 
 using Godot;
 using GDict = Godot.Collections.Dictionary;

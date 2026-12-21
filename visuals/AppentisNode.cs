@@ -9,6 +9,7 @@
 //      comme au jardin — axe long ∥ est-ouest monde, donc perpendiculaire au pignon : côte à côte,
 //      sur deux rangs (longs au milieu, courts devant la face ouverte), à côté du tas. Les icônes
 //      pendues de l'appentis ② (trop grosses au F5) restent dans DessinerOutilsPendus, non appelé.
+//      PERSPECTIVE ④ (D185) : en jeu, seule la HACHE y est encore passée (WorldView.Appentis.cs).
 // La vue montre, elle ne décide rien : charge du tas et lieu des outils viennent du moteur.
 //
 // Les cotes ci-dessous sont LUES par la cuisson (tools/splat/recettes/appentis.js, `dimCm`) :

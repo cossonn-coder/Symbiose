@@ -79,7 +79,9 @@ namespace Symbiose
 			if (_consultation != null && IsInstanceValid(_consultation))
 				_consultation.Fermer();
 			// INTÉRIEUR APPENTIS ④ : l'Appentis n'est plus une page, c'est la pièce plein écran.
+			// PERSPECTIVE ④ (D185) : l'Abri aussi.
 			if (ongletInitial == "Appentis") { OuvrirPieceAppentis(); return; }
+			if (ongletInitial == "Abri") { OuvrirPieceAbri(); return; }
 
 			// Onglets VOIX : chacun met la sim en PAUSE (on lit en pause, A2).
 			var onglets = new List<ConsultationPanel.Onglet>
@@ -98,12 +100,11 @@ namespace Symbiose
 				new ConsultationPanel.Onglet("Appentis", new Control(), MetEnPause: true),
 				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};
-			// ABRI DE JARDIN ② (D185) : l'onglet Abri (outils rangés, en mots) tant que la pièce en
-			// perspective n'existe pas — seulement si le monde a un abri (WorldView.Abri.cs).
+			// PERSPECTIVE ④ (D185) : l'onglet Abri OUVRE LA PIÈCE des outils (page vide, comme l'Appentis) —
+			// seulement si le monde a un abri (WorldView.Abri.cs). AppentisPanel en mode Abri n'est plus branché.
 			if (IsInstanceValid(_abri))
 				onglets.Insert(onglets.FindIndex(o => o.Nom == "Appentis") + 1,
-					OngletVoix("Abri", new AppentisPanel { Abri = true, Joueur = JoueurAffiche,
-						SurReponse = ReponseOutilDepuisPanneau, SurPris = ArmerOutilPris }));
+					new ConsultationPanel.Onglet("Abri", new Control(), MetEnPause: true));
 
 			// Onglet AUTOMATE dev-gated (A6) : présent uniquement s'il a été branché
 			// (touche A). Il NE met PAS en pause (on regarde la sim jouer, A2). On le

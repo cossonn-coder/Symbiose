@@ -10,8 +10,10 @@
 //  • les OMBRES des plantes reçues sur ses faces (OmbresRecues.Boite, patron Atelier/boîte aux
 //    lettres, D156) : une boîte de plus, recalculée au soleil fixe seulement — coût négligeable ;
 //  • le CLIC : mains libres, un outil couché devant l'abri est PRIS (saisir → geste armé) ; sinon
-//    l'onglet « Abri » du hub (AppentisPanel en mode abri : les outils rangés, en mots, à prendre).
-//    La pièce en perspective arrive au sprint suivant (sprint_perspective_interieurs).
+//    la PIÈCE de l'abri en perspective (WorldView.PieceAppentis.cs, world/PlacesAbri.cs).
+// PERSPECTIVE ④ (Nico, F5 du 2026-12-21) : plus AUCUN outil RANGÉ dessiné dehors, devant l'abri ni sous
+// l'appentis, sauf la hache au bois ; ils se voient et se prennent dans la pièce. Dessin et clic « outil
+// couché » gardés derrière `OutilsRangesDehors` (faux). Un outil POSÉ au jardin n'est pas concerné.
 // Lecture TOLÉRANTE : `world.abri` absent (smoke, bancs, pont < 0.6.44) → rien, maison d'avant.
 //
 // 📖 Pédagogie : la vue ne décide pas OÙ est l'abri (le pignon opposé à l'appentis, moteur) ;
@@ -26,6 +28,8 @@ namespace Symbiose
 	public partial class WorldView
 	{
 		private AbriNode _abri;
+		// Interrupteur (static readonly, pas const : le code débranché reste compilé sans alerte).
+		private static readonly bool OutilsRangesDehors = false;
 
 		// Lecture du bloc `world.abri` (null si absent).
 		private static GDict GeometrieAbri(GDict world) =>
@@ -67,6 +71,7 @@ namespace Symbiose
 		private List<(string Id, string[] Etat)> OutilsAbri()
 		{
 			var l = new List<(string Id, string[] Etat)>();
+			if (!OutilsRangesDehors) return l;
 			foreach (var o in _outils.Values)
 				if (o.Lieu == "abri") l.Add((o.Id, o.Etat));
 			l.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
@@ -81,17 +86,17 @@ namespace Symbiose
 
 		/// <summary>Clic gauche sur l'abri (façade côté caméra) : mains libres, un outil couché devant
 		/// est PRIS (puis son geste armé, ApresPriseOutil) ; sinon — ou outil EN MAIN (les bâtiments
-		/// s'ouvrent toujours, Nico 2026-12-18) — l'onglet « Abri ».</summary>
+		/// s'ouvrent toujours, Nico 2026-12-18) — la pièce de l'abri.</summary>
 		private bool ClicSurAbri(Vector2 canvas)
 		{
-			if (AbriJardinSous(canvas, _gesteIndex < 0) is not ObjetVise v) return false;
+			if (AbriJardinSous(canvas, OutilsRangesDehors && _gesteIndex < 0) is not ObjetVise v) return false;
 			if (v.Outil != null)
 			{
 				string outil = v.Outil;
 				if (CommandeOutil(() => _bridge.SaisirOutil(outil), $"saisir {outil} (abri)")) _armerApresPrise = outil;
 				return true;
 			}
-			OuvrirConsultation("Abri");
+			OuvrirPieceAbri();
 			return true;
 		}
 

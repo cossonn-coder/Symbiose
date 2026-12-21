@@ -6,6 +6,8 @@
 // premier regard. La façade regarde, à l'écran, la direction MONDE « hors de la maison ».
 // Les OUTILS RANGÉS à l'abri (lieu `abri`) sont couchés au sol sous l'avant-toit, dans leur état
 // d'usure (OutilNode, patron AtelierNode) — porte fermée, on ne les voit pas DEDANS.
+// PERSPECTIVE ④ (D185, Nico) : la vue ne lui en passe PLUS aucun (`OutilsRangesDehors`, WorldView.Abri.cs) :
+// ils se voient dans la pièce ; le code reste pour le banc.
 // La vue montre, elle ne décide rien : emprise et lieu des outils viennent du moteur.
 //
 // Les cotes ci-dessous sont LUES par la cuisson (tools/splat/recettes/abri.js, `dimCm`) : les

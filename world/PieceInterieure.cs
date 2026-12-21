@@ -1,13 +1,15 @@
 // SYMBIOSE — PieceInterieure.cs (sprint INTÉRIEUR APPENTIS ④, D166, conception §1-§4)
-// La PIÈCE INTÉRIEURE plein écran, vue DE FACE (I1) : la pièce elle-même remplace la liste en
+// La PIÈCE INTÉRIEURE plein écran, en perspective depuis D185 : la pièce elle-même remplace la liste en
 // texte (I2). Nœud GÉNÉRIQUE : il ne sait rien de l'appentis — un `IContenuPiece` (table de
-// places d'un lieu, ex. world/PlacesAppentis.cs ; l'Atelier au sprint 2) compose la toile et
+// places d'un lieu : world/PlacesAbri.cs, world/PlacesAppentis.cs) compose la toile et
 // rend la liste des OBJETS (bulle en mots, menu de verbes). Le nœud porte le reste :
 //   • l'image au grain 1 px d'art = k px écran (k entier, 4 en 1920 × 1080), Nearest, centrée,
 //     bandes de fond autour si l'écran n'est pas 16:9 ;
 //   • SURVOL → surlignage léger de l'objet + bulle ; CLIC → petit menu de verbes ; la réponse
 //     du pont s'affiche en bref, le snapshot joint est appliqué au monde (`SurReponse`), puis
 //     la pièce se redessine — SEULEMENT si le bloc joueur a changé (clé `Contenu.Cle`) ;
+//   • VISÉE TOLÉRANTE (PERSPECTIVE ④, D185) : le pixel exact d'abord, sinon l'objet le plus proche à
+//     `ToleranceArt` pixels d'art — chaque outil répond, même fin comme le greffoir ;
 //   • PAUSE comme les onglets (ConsultationPanel) : sim gelée, pause d'avant restaurée ;
 //   • FERMER : Échap, clic droit hors objet, ou le bouton discret « ✕ ».
 //
@@ -36,7 +38,7 @@ namespace Symbiose
 
 	public partial class PieceInterieure : CanvasLayer
 	{
-		/// <summary>Un verbe du menu : l'appel au pont ; s'il est appliqué, la pièce se ferme
+		/// <summary>Un verbe du menu (`Appel` null = ligne INACTIVE, qui dit seulement où cela se fait) : l'appel au pont ; s'il est appliqué, la pièce se ferme
 		/// d'abord si `Fermer`, puis `SiApplique` (ex. armer le geste de l'outil pris).</summary>
 		public sealed record Choix(string Verbe, System.Func<GDict> Appel, bool Fermer = false, System.Action SiApplique = null);
 
@@ -53,6 +55,7 @@ namespace Symbiose
 		/// <summary>Réponse d'une commande (snapshot joint) → monde (WorldView).</summary>
 		public System.Action<GDict> SurReponse;
 
+		private const int ToleranceArt = 6;   // placeholder F5 : 24 px écran à ×4
 		private static readonly Color Fond = Color.Color8(0x20, 0x1c, 0x22);
 		private bool _pauseAvant;
 		private System.Action _onFerme;
@@ -97,6 +100,8 @@ namespace Symbiose
 			_bulle = Cadre(out var vb);
 			_bulleTexte = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(360, 0) };
 			vb.AddChild(_bulleTexte);
+			// La bulle ne capte JAMAIS la souris : ouverte, elle recouvrait l'objet voisin et avalait son clic.
+			_bulle.MouseFilter = vb.MouseFilter = _bulleTexte.MouseFilter = Control.MouseFilterEnum.Ignore;
 			_menu = Cadre(out _);
 			Rafraichir(force: true);
 			GD.Print("[PieceInterieure] ouverte (sim en pause).");
@@ -148,7 +153,7 @@ namespace Symbiose
 		private int ObjetSous(Vector2 ecran)
 		{
 			var p = (Vector2I)((ecran - _origine) / _k).Floor();
-			int id = _toile.IdEn(p);
+			int id = _toile.IdProche(p, ToleranceArt);
 			return id >= 0 && id < _objets.Count ? id : -1;
 		}
 
@@ -164,7 +169,10 @@ namespace Symbiose
 			_bulle.Visible = id >= 0 && !_menu.Visible && !string.IsNullOrEmpty(_objets[id].Bulle);
 			if (!_bulle.Visible) return;
 			_bulleTexte.Text = _objets[id].Bulle;
-			_bulleTexte.CustomMinimumSize = new Vector2(_objets[id].Bulle.Length > 40 ? 360f : 0f, 0f);   // courte : à sa taille
+			// Courte : à sa taille, SANS retour à la ligne (avec, une largeur minimale nulle l'écrivait à la verticale).
+			bool longue = _objets[id].Bulle.Length > 40;
+			_bulleTexte.AutowrapMode = longue ? TextServer.AutowrapMode.WordSmart : TextServer.AutowrapMode.Off;
+			_bulleTexte.CustomMinimumSize = new Vector2(longue ? 360f : 0f, 0f);
 			_bulle.ResetSize();
 			Placer(_bulle, ecran + new Vector2(18f, 18f));
 		}
@@ -173,13 +181,13 @@ namespace Symbiose
 		internal void Cliquer(Vector2 ecran)
 		{
 			_menu.Visible = false;
-			int id = ObjetSous(ecran);
+			int id = DernierClic = ObjetSous(ecran);
 			if (id < 0 || _objets[id].Menu.Count == 0) { Survoler(ecran); return; }
 			var vb = _menu.GetChild<VBoxContainer>(0);
-			foreach (Node n in vb.GetChildren()) n.QueueFree();
+			foreach (Node n in vb.GetChildren()) { vb.RemoveChild(n); n.QueueFree(); }   // retirés tout de suite : la taille du menu suit
 			foreach (var ch in _objets[id].Menu)
 			{
-				var b = new Button { Text = ch.Verbe, Alignment = HorizontalAlignment.Left };
+				var b = new Button { Text = ch.Verbe, Alignment = HorizontalAlignment.Left, Disabled = ch.Appel == null };
 				b.Pressed += () => Agir(ch);
 				vb.AddChild(b);
 			}
@@ -216,6 +224,36 @@ namespace Symbiose
 					{ d = c.DistanceSquaredTo(new Vector2(x, y)); best = new Vector2(x, y); }
 			return d == float.MaxValue ? null : _origine + (best + new Vector2(0.5f, 0.5f)) * _k;
 		}
+
+		/// <summary>BANC : l'objet visé par le dernier clic gauche (−1 = aucun).</summary>
+		internal int DernierClic { get; private set; } = -1;
+
+		/// <summary>BANC : les objets de la pièce, dans l'ordre de pose.</summary>
+		internal IReadOnlyList<Objet> Objets => _objets;
+
+		/// <summary>BANC : le point ÉCRAN vide (décor) le plus loin de l'objet qui le vise encore — la tolérance.</summary>
+		internal Vector2? PointACote(string debut)
+		{
+			int id = _objets.FindIndex(o => o.Bulle != null && o.Bulle.Contains(debut));
+			if (id < 0 || !_toile.Bornes.TryGetValue(id, out var b)) return null;
+			for (int m = ToleranceArt; m > 0; m--)
+				for (int y = b.Position.Y; y < b.End.Y; y++)
+					foreach (int x in new[] { b.Position.X - m, b.End.X - 1 + m })
+						if (_toile.IdEn(new Vector2I(x, y)) < 0 && _toile.IdProche(new Vector2I(x, y), ToleranceArt) == id)
+							return _origine + new Vector2(x + 0.5f, y + 0.5f) * _k;
+			return null;
+		}
+
+		/// <summary>BANC : les boutons du menu ouvert (vide si aucun menu).</summary>
+		internal List<Button> BoutonsMenu()
+		{
+			var l = new List<Button>();
+			if (_menu.Visible) foreach (Node n in _menu.GetChild(0).GetChildren()) if (n is Button b) l.Add(b);
+			return l;
+		}
+
+		/// <summary>BANC : la dernière réponse du moteur affichée.</summary>
+		internal string MessageAffiche => _message.Text;
 
 		// Un cadre flottant près de la souris, gardé dans l'écran.
 		private void Placer(Control c, Vector2 voulu)

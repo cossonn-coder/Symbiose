@@ -46,7 +46,8 @@ namespace Symbiose
 				return new ObjetVise("outil:" + n.Outil, n.Position + r.GetCenter(),
 					DemiLosange(Mathf.Max(r.Size.X, 2f * OutilPickMinPx), Mathf.Max(r.Size.Y, 2f * OutilPickMinPx)));
 			}
-			return AbriSous(canvas, mainsLibres) ?? AbriJardinSous(canvas, mainsLibres);   // ABRI DE JARDIN ②
+			bool ranges = OutilsRangesDehors && mainsLibres;   // PERSPECTIVE ④ : le bâtiment entier, plus ses outils
+			return AbriSous(canvas, ranges) ?? AbriJardinSous(canvas, ranges);   // ABRI DE JARDIN ②
 		}
 
 		/// <summary>Chaque image (_Process, après UpdateCurseur) : surligne l'objet sous la souris

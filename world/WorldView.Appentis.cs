@@ -12,6 +12,8 @@
 //    du hub ; tant qu'aucun Atelier n'est bâti, « construire » y reçoit le refus du moteur.
 //    FINITIONS INVENTAIRE ② (D1/D5) : un clic SUR un outil couché sous l'abri le PREND — saisi
 //    (`saisir_outil`, créneau des actions), puis, accepté, son geste principal armé (ArmerOutilPris).
+//    PERSPECTIVE ④ (D185) : débranché (`OutilsRangesDehors`, WorldView.Abri.cs) — seule la hache reste
+//    dessinée dehors, et tout clic ouvre la pièce.
 // Lecture TOLÉRANTE : `world.appentis` absent ou nul (smoke, bancs, vieux pont) → maison entière,
 // pas d'appentis.
 //
@@ -69,7 +71,8 @@ namespace Symbiose
 		{
 			var l = new List<(string Id, string[] Etat)>();
 			foreach (var o in _outils.Values)
-				if (o.Lieu == "appentis") l.Add((o.Id, o.Etat));
+				if (o.Lieu == "appentis" && (OutilsRangesDehors || o.Id == "hache"))   // la hache reste près du bois
+					l.Add((o.Id, o.Etat));
 			l.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
 			return l;
 		}
@@ -91,7 +94,7 @@ namespace Symbiose
 		/// ramassage geste armé) — l'onglet Appentis.</summary>
 		private bool ClicSurAppentis(Vector2 canvas)
 		{
-			bool mainsLibres = _gesteIndex < 0;
+			bool mainsLibres = OutilsRangesDehors && _gesteIndex < 0;   // PERSPECTIVE ④ : la hache se prend dans la pièce
 			if (AbriSous(canvas, mainsLibres) is not ObjetVise v) return false;
 			if (v.Outil != null)
 			{

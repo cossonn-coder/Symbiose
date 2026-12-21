@@ -40,6 +40,23 @@ namespace Symbiose
 		{
 			public readonly Dictionary<string, List<Piece>> Poses = new();
 			public GDict Notes;
+
+			/// <summary>PERSPECTIVE ④ (D185) : pixel d'art où poser l'attache de `pose`. Un objet cuit À SA
+			/// PLACE la porte dans `notes.ancre_px` : [x, y] pour toute la recette, ou un dictionnaire
+			/// pose → [x, y]. null si la recette n'en a pas (cuissons de face, D166).</summary>
+			public Vector2I? Ancre(string pose)
+			{
+				if (Notes == null || !Notes.ContainsKey("ancre_px")) return null;
+				var a = Notes["ancre_px"];
+				if (a.VariantType == Variant.Type.Dictionary)
+				{
+					var d = a.AsGodotDictionary();
+					if (!d.ContainsKey(pose)) return null;
+					a = d[pose];
+				}
+				var p = a.AsInt32Array();
+				return new Vector2I(p[0], p[1]);
+			}
 		}
 
 		private static readonly Dictionary<string, Recette> _cache = new();

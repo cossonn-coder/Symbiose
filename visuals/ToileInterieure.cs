@@ -86,6 +86,23 @@ namespace Symbiose
 		/// <summary>L'objet sous le pixel d'art `p` (−1 = décor ou hors toile).</summary>
 		public int IdEn(Vector2I p) => p.X < 0 || p.Y < 0 || p.X >= W || p.Y >= H ? -1 : Ids[p.Y * W + p.X];
 
+		/// <summary>L'objet VISÉ au pixel `p` : celui du pixel exact, sinon le plus proche à `rayon` pixels d'art
+		/// au plus (PERSPECTIVE ④ : un greffoir ne fait que 3 px de large). −1 si rien d'assez près.</summary>
+		public int IdProche(Vector2I p, int rayon)
+		{
+			int id = IdEn(p), best = rayon * rayon + 1;
+			if (id >= 0) return id;
+			for (int dy = -rayon; dy <= rayon; dy++)
+				for (int dx = -rayon; dx <= rayon; dx++)
+				{
+					int d = dx * dx + dy * dy;
+					if (d >= best) continue;
+					int i = IdEn(p + new Vector2I(dx, dy));
+					if (i >= 0) { best = d; id = i; }
+				}
+			return id;
+		}
+
 		/// <summary>Image de la toile (une copie : la toile peut être jetée).</summary>
 		public Image Image() => Godot.Image.CreateFromData(W, H, false, Godot.Image.Format.Rgba8, Rgba);
 

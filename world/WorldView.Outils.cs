@@ -312,6 +312,7 @@ namespace Symbiose
 			"coupe_branches" => "coupe-branches",
 			"beche" => "bêche",
 			"voile" => "voile d'hivernage",
+			"pierre" => "pierre à aiguiser",
 			"pots" => "pots",
 			"botte_paille" => "botte de paille",
 			_ => cle?.Replace('_', ' '),

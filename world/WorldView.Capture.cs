@@ -330,7 +330,7 @@ namespace Symbiose
 			LancerBancInstruments(); // --capture-instruments : coq + anémomètre au vent (BancInstruments.cs, FENÊTRE MÉTÉO ⑥)
 			LancerBancOutils();      // --capture-outils : outils au sol + boîte aux lettres (BancOutils.cs, OUTILS INCARNÉS ⑦)
 			LancerBancAtelier();     // --capture-atelier : pose, chantier → bâti, F6, 4 façades × 4 vues (BancAtelier.cs, ATELIER BÂTI ③)
-			LancerBancPiece();       // --capture-interieur : la pièce de l'appentis, 3 états (BancPiece.cs, INTÉRIEUR APPENTIS ④)
+			LancerBancPiece();       // --capture-interieur : la pièce de l'abri ou de l'appentis (BancPiece.cs, D166 puis D185)
 			LancerBancGels();        // --capture-gels : gels simulés, attribution vérifiée (BancGels.cs, RAPPORT DES GELS ④)
 		}
 
