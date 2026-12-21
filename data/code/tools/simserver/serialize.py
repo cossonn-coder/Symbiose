@@ -38,6 +38,7 @@ from .main_pont import BLOC_MAIN, FAMILLES_MAIN, gestes_joueur   # GESTES DE MAI
 from sim.outils_objets import bloc_outils, capacite   # outils incarnés ① (0.6.30)
 from sim.outils_objets import possedes_sans_objet     # intérieur appentis ① (0.6.43)
 from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
+from .etabli_pont import bloc_etabli               # intérieur atelier ① (0.6.45)
 from .atelier_pont import bloc_atelier             # atelier bâti ① (0.6.41)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
 from sim.appentis_lieu import lire as appentis_lieu  # appentis visible ① (0.6.37)
@@ -636,6 +637,7 @@ class SerializeMixin:
                            **BLOC_MAIN,   # GESTES DE MAIN ② : `bornes_main` (0.6.40)
                            "appentis": bloc_appentis(gs, player),   # ③ (0.6.32), en mots
                            "atelier": bloc_atelier(gs, player),     # atelier bâti ① (0.6.41)
+                           "etabli": bloc_etabli(gs, player),       # intérieur atelier ① (0.6.45)
                            "boite": BAL.bloc_boite(gs, player),     # ④ (0.6.33)
                            **bloc_instruments(gs, player)},
                 "perf": perf,

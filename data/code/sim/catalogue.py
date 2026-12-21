@@ -14,7 +14,8 @@ Le chemin d'un objet commandé, en trois temps :
                         ce qui est en route arrive en COLIS à la boîte aux lettres ;
   3. `prendre_colis`  : clic sur la boîte → on prend TOUS les colis ; l'outil passe
                         en main (celui qu'on tenait part à l'Atelier), les objets de
-                        pose vont à l'Atelier, la girouette va sur la cheminée (rien
+                        pose vont à l'abri, ceux de l'ÉTABLI (meule, étau…, clé
+                        `rangement`) à l'Atelier, la girouette sur la cheminée (rien
                         que son marqueur), la matière va au stock de mulch.
 L'outil n'est À SOI (marqueur `posseder_*`, chaîne de déblocage) qu'une fois le
 colis pris — pas à la commande.
@@ -40,7 +41,7 @@ from __future__ import annotations
 from sim import maitrise, vigueur
 from sim.actions.deblocage import marquer_action, evaluer_deblocages, condition_remplie
 from sim.actions.paillage import mulch_stock
-from sim.outils import OUTILS, MATERIAUX, _possede
+from sim.outils import OUTILS, MATERIAUX, _possede, est_objet, rangement_pret
 from sim import outils_objets as OO
 from sim.outils_usure import lieu_abri   # ABRI DE JARDIN ① : où arrive un outil hors colis
 
@@ -76,6 +77,8 @@ def _rachetable(game_state: dict, player: str, outil: str) -> bool:
 def _outil_offert(game_state: dict, player: str, outil: str, spec: dict) -> bool:
     if "requiert" in spec and not condition_remplie(game_state, player, spec["requiert"]):
         return False                    # la girouette attend la fenêtre météo
+    if not rangement_pret(game_state, player, spec):
+        return False                    # un objet d'établi attend l'Atelier bâti
     if outil in _attendus(game_state, player):
         return False                    # déjà commandé
     if _possede(game_state, player, spec["marqueur"]):
@@ -118,7 +121,7 @@ def livrer_colis(game_state: dict) -> None:
     route arrive à la boîte. L'outil y existe comme objet (lieu `boite`, à l'abri)."""
     for player, b in game_state.get(CLE, {}).items():
         for article in b["en_route"]:
-            if article["type"] == "outil" and OUTILS[article["objet"]]["gestes"]:
+            if article["type"] == "outil" and est_objet(article["objet"]):
                 OO.livrer(game_state, player, article["objet"], "boite")
         b["colis"].extend(b["en_route"])
         b["en_route"] = []
@@ -130,7 +133,7 @@ def _recevoir_outil(game_state: dict, player: str, outil: str) -> None:
     if "fiche" in spec:
         maitrise.decouvrir(game_state, player, spec["fiche"])
     objs = OO.objets(game_state, player)
-    if objs is None or not spec["gestes"]:
+    if objs is None or not est_objet(outil):
         return                       # pas d'objets (bancs) ; girouette → la cheminée
     if outil in objs and objs[outil]["lieu"] != "boite":
         del objs[outil]              # rachat : le neuf remplace l'ancien
@@ -139,6 +142,10 @@ def _recevoir_outil(game_state: dict, player: str, outil: str) -> None:
     # INVENTAIRE ① (D153 §2) : l'outil pris va SUR SOI s'il reste de la place, sinon
     # à l'abri — plus de rangement forcé de l'outil tenu.
     rangé = lieu_abri(game_state, outil)   # ABRI DE JARDIN ① : l'abri (la hache : l'appentis)
+    # INTÉRIEUR ATELIER ① (D185 §4) : un objet d'établi va à l'Atelier — à l'abri si
+    # l'Atelier a été démonté pendant que le colis voyageait.
+    if "rangement" in spec and rangement_pret(game_state, player, spec):
+        rangé = spec["rangement"]
     if spec["en_main"] and len(OO.portes(game_state, player)) < OO.capacite(game_state, player):
         obj.update(lieu="porte", retour=rangé)
     else:

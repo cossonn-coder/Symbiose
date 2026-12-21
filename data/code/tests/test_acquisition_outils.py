@@ -83,10 +83,11 @@ def test_offre():
     check("le sécateur n'est plus offert (trouvé au jardin, ④)",
           "secateur" not in offre and "serpe" in offre, f"{offre}")
     # FENÊTRE MÉTÉO ③ : un outil à porte `requiert` (la girouette) n'est présenté
-    # qu'une fois sa condition remplie — absent ici, joueur vierge.
-    check("offre = les outils marqués `offre` sans porte `requiert`, ordre du registre",
+    # qu'une fois sa condition remplie — absent ici, joueur vierge. INTÉRIEUR ATELIER ① :
+    # un objet d'établi (`rangement`) attend l'Atelier bâti, absent ici aussi.
+    check("offre = les outils marqués `offre` sans porte `requiert`/`rangement`, ordre du registre",
           offre == [o for o, spec in outils.OUTILS.items()
-                    if spec.get("offre") and "requiert" not in spec])
+                    if spec.get("offre") and "requiert" not in spec and "rangement" not in spec])
 
 
 # ---------------------------------------------------------------------------

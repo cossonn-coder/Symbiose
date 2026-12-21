@@ -220,6 +220,60 @@ OUTILS: dict[str, dict] = {
         "gestes": (), "en_main": False,
         "pieces": (), "provenance": "depart",
     },
+    # --- Objets d'ÉTABLI commandés (INTÉRIEUR ATELIER ①, D185 §4) -------------------
+    # Aucun geste au jardin : ils servent les ACTIONS d'entretien (`sim/outils_usure.affuter`,
+    # `sim/etabli.py`, `sim/atelier_construire.py`). Clé `rangement` = le lieu qui les
+    # reçoit à la prise du colis ; tant que ce lieu n'existe pas (Atelier non bâti), ils ne
+    # sont pas offerts (`rangement_pret`). Coûts = placeholders F5 (petit matériel).
+    # Enclumette et lime : à regarder seulement (la faux n'existe pas, D189).
+    "meule": {
+        "marqueur": "posseder_meule",
+        "cout_vigueur": 40.0,   # placeholder, calibrage F5
+        "offre": True, "rangement": "atelier",
+        "fiche": "meule",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
+    "etau": {
+        "marqueur": "posseder_etau",
+        "cout_vigueur": 30.0,   # placeholder, calibrage F5
+        "offre": True, "rangement": "atelier",
+        "fiche": "étau",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
+    "brosse": {
+        "marqueur": "posseder_brosse",
+        "cout_vigueur": 15.0,   # placeholder, calibrage F5
+        "offre": True, "rangement": "atelier",
+        "fiche": "brosse-métallique",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
+    "huile_lin": {
+        "marqueur": "posseder_huile_lin",
+        "cout_vigueur": 15.0,   # placeholder, calibrage F5
+        "offre": True, "rangement": "atelier",
+        "fiche": "huile-de-lin",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
+    "enclumette": {
+        "marqueur": "posseder_enclumette",
+        "cout_vigueur": 20.0,   # placeholder, calibrage F5
+        "offre": True, "rangement": "atelier",
+        "fiche": "enclumette",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
+    "lime": {
+        "marqueur": "posseder_lime",
+        "cout_vigueur": 15.0,   # placeholder, calibrage F5
+        "offre": True, "rangement": "atelier",
+        "fiche": "lime",
+        "gestes": (), "en_main": False,
+        "pieces": (), "provenance": "catalogue",
+    },
 }
 
 # Champs ajoutés par OUTILS INCARNÉS ① à chaque entrée :
@@ -294,6 +348,22 @@ def _possede(game_state: dict, player: str, marqueur: str) -> bool:
     return bool(porte) and marqueur in porte
 
 
+def est_objet(outil: str) -> bool:
+    """L'article du catalogue devient-il un OBJET qui a un lieu ? Oui s'il sert un geste
+    ou se range à l'établi ; non pour la girouette (elle va sur la cheminée)."""
+    return bool(OUTILS[outil]["gestes"]) or "rangement" in OUTILS[outil]
+
+
+def rangement_pret(game_state: dict, player: str, spec: dict) -> bool:
+    """Le lieu qui doit recevoir l'objet (`rangement`) existe-t-il ? Vrai sans cette clé ;
+    un objet d'établi attend l'Atelier BÂTI. Lecture pure. (Pas une condition `requiert` :
+    sa grammaire lit des marqueurs définitifs, or l'Atelier peut être démonté.)"""
+    if "rangement" not in spec:
+        return True
+    from sim.outils_usure import atelier_bati   # différé : `outils_usure` lit ce registre
+    return atelier_bati(game_state, player)
+
+
 def offre_outils(game_state: dict, player: str) -> list[str]:
     """Outils présentés à l'Atelier pour ce joueur (spec §B) : ceux dont le drapeau
     `offre` est ouvert ET dont la condition `requiert` (optionnelle) est remplie —
@@ -303,6 +373,7 @@ def offre_outils(game_state: dict, player: str) -> list[str]:
     pour figer la signature (parité `magazine_offres`) et brancher un futur gating
     par état sans casser l'appelant."""
     return [outil for outil, spec in OUTILS.items() if spec.get("offre")
+            and rangement_pret(game_state, player, spec)
             and ("requiert" not in spec
                  or condition_remplie(game_state, player, spec["requiert"]))]
 

@@ -22,6 +22,11 @@ tant que l'Atelier n'est pas BÂTI (ATELIER BÂTI ①, G7) ; le manche s'y refai
 outil rangé À L'ATELIER. Monde sans appentis-lieu (bancs, tests) → construire comme
 avant (dispense implicite).
 
+INTÉRIEUR ATELIER ① (D185 §5) : `q` ∈ [0, 1] = qualité du geste (défaut 1 = résultat
+d'avant). Manche → état neuf `effet_q(q)` ; dans un monde de jeu il faut en plus un ÉTAU à
+l'Atelier. Panier et tuteurs : `q` est GARDÉE dans l'appentis (`paniers_q`, `tuteurs_q`)
+et dite en mots par le pont, sans effet mécanique (dette D188).
+
 Portes « refuser sans rien coûter » : pas d'atelier, recette inconnue, outil absent/pas rangé,
 matière insuffisante, savoir manquant → aucun débit. Puis la Vigueur, payée en
 entier ou rien n'est construit (patron `affuter`). Zéro RNG ; hors tick.
@@ -33,11 +38,12 @@ from sim.appentis_lieu import refus_construire, lire as lire_lieu
 from sim import maitrise, vigueur
 from sim.bois_qualites import qualites
 from sim.outils import OUTILS
-from sim.outils_usure import RANGES, ATELIER
+from sim.outils_usure import RANGES, ATELIER, borner_q, effet_q, objet_present
 from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
                                    _a_evenement, condition_remplie)
 
 RECETTES = ("manche", "panier", "tuteurs")
+ETAU = "etau"
 
 # --- Placeholders de calibrage F5 (coût MODÉRÉ, sous `couts.MODERE` = 15) --------
 COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0}
@@ -83,8 +89,9 @@ def bois_du_manche(f: dict) -> dict:
             "dehors": round(q["dehors"] * k, 6), "espece": f["espece"]}
 
 
-def _manche(game_state: dict, player: str, lot, outil) -> tuple[bool, str]:
-    obj = ((game_state.get("outils_objets") or {}).get(player) or {}).get(outil)
+def _manche(game_state: dict, player: str, lot, outil, q: float) -> tuple[bool, str]:
+    objs = (game_state.get("outils_objets") or {}).get(player) or {}
+    obj = objs.get(outil)
     if obj is None:
         return False, f"{outil} : pas à toi"
     if "manche" not in OUTILS[outil]["pieces"]:
@@ -92,20 +99,24 @@ def _manche(game_state: dict, player: str, lot, outil) -> tuple[bool, str]:
     if obj["lieu"] not in RANGES:
         return False, f"{outil} : à ranger à l'abri pour l'emmancher"
     # ATELIER BÂTI ① (G7) : en monde de jeu, on emmanche À L'ATELIER, pas à l'appentis.
-    if lire_lieu(game_state) is not None and obj["lieu"] != ATELIER:
-        return False, f"{outil} : à ranger à l'atelier pour l'emmancher"
+    if lire_lieu(game_state) is not None:
+        if obj["lieu"] != ATELIER:
+            return False, f"{outil} : à ranger à l'atelier pour l'emmancher"
+        if not objet_present(objs, ETAU, ATELIER):
+            return False, "il te faudrait un étau pour tenir le manche"
     f = _fagot(game_state, player, "manche", lot)
     if f is None:
         return False, "pas de bois droit de la bonne grosseur à l'appentis"
     if not _payer(game_state, player, "manche"):
         return False, "trop las pour emmancher"
     obj["bois"] = bois_du_manche(f)
-    obj["pieces"]["manche"] = 1.0
+    obj["pieces"]["manche"] = round(effet_q(q), 6)
+    obj.pop("huile", None)      # bois neuf, encore nu
     AP.retirer(game_state, player, f, MASSE_MANCHE)
     return True, f"{outil} emmanché à neuf"
 
 
-def _panier(game_state: dict, player: str) -> tuple[bool, str]:
+def _panier(game_state: dict, player: str, q: float) -> tuple[bool, str]:
     if not _a_evenement(game_state, player, "lettre_vannerie"):
         return False, "tu ne sais pas encore tresser l'osier"
     if AP.masse_osier(game_state, player) < MASSE_PANIER:
@@ -119,12 +130,14 @@ def _panier(game_state: dict, player: str) -> tuple[bool, str]:
         reste -= pris
         if reste <= 1e-9:
             break
-    AP.etat(game_state, player)["paniers"] += 1
+    ap = AP.etat(game_state, player)
+    ap["paniers"] += 1
+    ap.setdefault("paniers_q", []).append(borner_q(q))
     maitrise.decouvrir(game_state, player, "vannerie")
     return True, "un panier d'osier tressé"
 
 
-def _tuteurs(game_state: dict, player: str, lot) -> tuple[bool, str]:
+def _tuteurs(game_state: dict, player: str, lot, q: float) -> tuple[bool, str]:
     if condition_remplie(game_state, player, ("action", "posseder_tuteurs")):
         return False, "tu as déjà des tuteurs"
     f = _fagot(game_state, player, "tuteurs", lot)
@@ -133,24 +146,26 @@ def _tuteurs(game_state: dict, player: str, lot) -> tuple[bool, str]:
     if not _payer(game_state, player, "tuteurs"):
         return False, "trop las pour appointer des tuteurs"
     AP.retirer(game_state, player, f, MASSE_TUTEURS)
+    AP.etat(game_state, player)["tuteurs_q"] = borner_q(q)
     marquer_action(game_state, player, "posseder_tuteurs")
     evaluer_deblocages(game_state, player)
     return True, "une botte de tuteurs appointés"
 
 
 def construire(game_state: dict, player: str, recette: str, lot=None,
-               outil: str | None = None) -> tuple[bool, str]:
+               outil: str | None = None, q: float = 1.0) -> tuple[bool, str]:
     """Construit `recette` à l'Atelier. `lot` = id d'un fagot (sinon le premier qui
-    convient) ; `outil` = l'outil à emmancher (recette `manche`). → (fait, message)."""
+    convient) ; `outil` = l'outil à emmancher (recette `manche`) ; `q` = qualité du
+    geste. → (fait, message)."""
     refus = refus_construire(game_state, player)
     if refus is not None:
         return False, refus
     if recette == "manche":
         if outil not in OUTILS:
             return False, f"outil inconnu : {outil!r}"
-        return _manche(game_state, player, lot, outil)
+        return _manche(game_state, player, lot, outil, q)
     if recette == "panier":
-        return _panier(game_state, player)
+        return _panier(game_state, player, q)
     if recette == "tuteurs":
-        return _tuteurs(game_state, player, lot)
+        return _tuteurs(game_state, player, lot, q)
     return False, f"recette inconnue : {recette!r}"

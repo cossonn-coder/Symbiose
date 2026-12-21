@@ -16,8 +16,9 @@ L'usure pèse sur le JARDINIER, jamais sur une plante (philo #2) :
     branché dans `cout_action` À CÔTÉ du seam de maîtrise, sans le toucher) ;
   - manche à 0 → CASSÉ : outil inutilisable, geste refusé sans Vigueur (`casse`) ;
   - arrosoir rouillé → PERCÉ : il livre moins d'eau (`facteur_eau`), le reste est perdu.
-Remise en état : `affuter` (à l'Atelier, coût faible, lame → 1). Le métal ne se
-répare pas ; le manche se remplace au ③ (il demande du bois de l'appentis).
+Remise en état : `affuter` (coût faible, lame → 1 si le geste et l'objet sont justes) ;
+le manche se remplace au ③ (il demande du bois de l'appentis) ; dérouiller et huiler
+vivent dans `sim/etabli.py` (INTÉRIEUR ATELIER ①), l'huile ralentit ici la pourriture.
 
 Zéro RNG (philo #3) : la casse est un SEUIL, pas un tirage. OPT-IN : sans état des
 outils (`game_state["outils_objets"]`), toutes les fonctions sont NEUTRES (facteurs
@@ -50,6 +51,26 @@ K_LAME = 1.0        # lame à 0 → le geste coûte ×2
 K_DENS = 0.1        # manche de densité 1 → +10 % ; bois moyen → +5 %
 EAU_MIN = 0.4       # arrosoir entièrement rouillé : 40 % de la dose livrée
 COUT_AFFUTER = 3.0  # coût FAIBLE (même ordre que ranger)
+
+# --- QUALITÉ du geste et JUSTE EMPLOI (INTÉRIEUR ATELIER ①, D185 §5 ; placeholders F5) --
+# Une action d'entretien reçoit une qualité `q` ∈ [0, 1] : l'adresse du joueur, mesurée
+# par la vue (mini-jeu) et passée en PARAMÈTRE, comme les coordonnées d'un clic → le
+# moteur reste déterministe (philo #3). q = 1 (défaut) = le résultat plein d'avant.
+Q_PLANCHER = 0.6       # geste le plus maladroit : 60 % du résultat, jamais de dégât
+G_MAUVAIS_EMPLOI = 0.7 # grosse lame à la pierre, lame fine à la meule
+MEULE_COUT = 0.5       # la meule va vite : la moitié de l'effort
+MEULE = "meule"
+# Lame de chaque outil : `fin` → la pierre, `gros` → la meule. Les trois cas laissés
+# ouverts par la conception (serpe, coupe-branches, scie) sont `fin` : fil mince, qu'une
+# meule mangerait (la fiche de la pierre nomme déjà la serpe).
+EMPLOI = {"secateur": "fin", "greffoir": "fin", "serpe": "fin", "coupe_branches": "fin",
+          "scie": "fin", "hache": "gros", "beche": "gros"}
+JUSTE_EMPLOI = {"pierre": "fin", MEULE: "gros"}
+
+# --- Huile de lin sur le manche (`obj["huile"]` ∈ [0, 1], clé absente = bois nu) ------
+K_HUILE = 0.6          # manche bien huilé : pourrit 60 % moins vite dehors
+HUILE_PERTE = 0.1      # couche perdue par semaine passée dehors
+SEUIL_HUILE = 0.35     # au-dessous, l'huile « s'en va » (mot lu)
 
 # Dureté/effort du travail PAR VERBE (le moteur ne donne pas, à ce stade, la masse
 # coupée de façon uniforme : une constante par verbe, doc §3). 1 = tailler une tige.
@@ -252,6 +273,29 @@ def etat_lisible(outil: str, obj: dict) -> list[str]:
     return etats or ["neuf"]
 
 
+def huile_lisible(obj: dict) -> str | None:
+    """L'huile du manche EN MOTS (philo #5), None si le bois est nu. Séparée
+    d'`etat_lisible` : un outil huilé peut être neuf ou émoussé."""
+    h = obj.get("huile", 0.0)
+    if h <= 0.0:
+        return None
+    return "huilé" if h >= SEUIL_HUILE else "l'huile s'en va"
+
+
+def borner_q(q: float) -> float:
+    return min(1.0, max(0.0, float(q)))
+
+
+def effet_q(q: float) -> float:
+    """Résultat d'un geste de qualité `q` : de `Q_PLANCHER` (maladroit) à 1 (juste)."""
+    return Q_PLANCHER + (1.0 - Q_PLANCHER) * borner_q(q)
+
+
+def objet_present(objs: dict, objet: str, lieu: str) -> bool:
+    """L'objet d'établi est-il possédé ET à ce lieu ? Lecture pure."""
+    return objet in objs and objs[objet]["lieu"] == lieu
+
+
 # --- Écritures ------------------------------------------------------------------
 def _user(p: dict, piece: str, delta: float) -> None:
     if piece in p:
@@ -313,36 +357,58 @@ def tick_usure_outils(game_state: dict) -> None:
                 continue
             h = humidite_exposition(game_state, obj)
             p = obj["pieces"]
-            _user(p, "manche", P_POURRI * h / (0.5 + bois(obj)["dehors"]))
+            _user(p, "manche", P_POURRI * h / (0.5 + bois(obj)["dehors"])
+                  * (1.0 - K_HUILE * obj.get("huile", 0.0)))
+            if "huile" in obj:   # l'huile s'use dehors ; épuisée, le bois est nu
+                obj["huile"] = max(0.0, round(obj["huile"] - HUILE_PERTE, 6))
+                if obj["huile"] == 0.0:
+                    del obj["huile"]
             _user(p, "metal", R_ROUILLE * h)
             _user(p, "lame", R_LAME * (1.0 - p.get("metal", 1.0)))
             if "manche" in p and p["manche"] <= 0.0:
                 _histoire(game_state, player)["casse"] = True
 
 
-def affuter(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
-    """Affûter la lame d'un outil RANGÉ : lame → 1. Coût FAIBLE, payé en entier ou
-    refusé. Le métal rouillé ne se répare pas.
+def affuter(game_state: dict, player: str, outil: str, avec: str = PIERRE,
+            q: float = 1.0) -> tuple[bool, str]:
+    """Affûter la lame d'un outil RANGÉ. Coût FAIBLE, payé en entier ou refusé.
     ABRI DE JARDIN ① (D185 §1) : dans un monde à abri, on affûte à l'abri ou à
     l'Atelier (pas au billot de l'appentis), et il faut la PIERRE au même lieu que
     l'outil — refus en mots AVANT dépense. Sans abri (bancs) : tout lieu rangé, sans
-    pierre, comme avant."""
+    pierre, comme avant.
+    INTÉRIEUR ATELIER ① (D185 §5) : `avec` = `pierre` ou `meule` (à l'Atelier, moitié
+    moins de Vigueur). Lame → `effet_q(q) × juste emploi`, et jamais moins qu'avant : la
+    maladresse n'abîme pas. Le bon objet et q = 1 → lame 1, comme avant."""
     objs = _objets(game_state, player) or {}
     obj = objs.get(outil)
     if obj is None:
         return False, f"{outil} : pas à toi"
     if "lame" not in obj["pieces"]:
         return False, f"{outil} : rien à affûter"
+    if avec not in JUSTE_EMPLOI:
+        return False, f"on n'affûte pas avec « {avec} »"
     lieux = (ABRI, ATELIER) if abri_present(game_state) else RANGES
     if obj["lieu"] not in lieux:
         return False, f"{outil} : à ranger à l'abri pour l'affûter"
-    pierre = objs.get(PIERRE)
-    if abri_present(game_state) and (pierre is None or pierre["lieu"] != obj["lieu"]):
+    if avec == MEULE:
+        if obj["lieu"] != ATELIER:
+            return False, f"{outil} : à ranger à l'atelier pour passer à la meule"
+        if not objet_present(objs, MEULE, ATELIER):
+            return False, "il te faudrait une meule"
+    elif abri_present(game_state) and not objet_present(objs, PIERRE, obj["lieu"]):
         return False, "il te faudrait une pierre"
-    if vigueur.spend(game_state, player, COUT_AFFUTER) < 1.0:
+    cout = COUT_AFFUTER * (MEULE_COUT if avec == MEULE else 1.0)
+    if vigueur.spend(game_state, player, cout) < 1.0:
         return False, "trop las pour affûter"
-    obj["pieces"]["lame"] = 1.0
+    # Sans pierre-objet (bancs), l'affûtage reste celui d'avant : pas de juste emploi.
+    juste = EMPLOI[outil] == JUSTE_EMPLOI[avec] or avec not in objs
+    lame = round(effet_q(q) * (1.0 if juste else G_MAUVAIS_EMPLOI), 6)
+    obj["pieces"]["lame"] = max(obj["pieces"]["lame"], lame)
     _histoire(game_state, player)["affute"] = True
-    if pierre is not None:   # s'en servir, c'est la connaître (fiche d'encyclopédie)
-        maitrise.decouvrir(game_state, player, OUTILS[PIERRE]["fiche"])
-    return True, f"{outil} affûté"
+    if avec in objs:   # s'en servir, c'est la connaître (fiche d'encyclopédie)
+        maitrise.decouvrir(game_state, player, OUTILS[avec]["fiche"])
+    if juste:
+        return True, f"{outil} affûté"
+    return True, (f"{outil} affûté, mais la pierre est bien fine pour une si grosse lame"
+                  if avec == PIERRE else
+                  f"{outil} affûté, mais la meule est bien rude pour une lame si fine")

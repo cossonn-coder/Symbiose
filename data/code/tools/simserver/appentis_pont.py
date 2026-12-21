@@ -16,6 +16,9 @@ protocole 0.6.32).
 APPENTIS VISIBLE ① (D153 §3 AP4, 0.6.37) : `tas` ∈ vide|maigre|moyen|gros = la
 charge de bois que la vue dessine (fagots, osier compris, + bois mêlé), en MOTS.
 
+INTÉRIEUR ATELIER ① (D185, 0.6.45) : `construire` prend `q` ; `paniers_qualite` (un mot
+par panier tressé, dans l'ordre) et `tuteurs_qualite` disent le soin mis, sans autre effet.
+
 Lecture pure pour le snapshot (aucune clé créée). Opt-in joueur, hors tick → golden
 neutre.
 """
@@ -25,6 +28,7 @@ from plants import PERENNIAL_CATALOGUE
 from sim import appentis as AP
 from sim import atelier_construire as AC
 
+from .etabli_pont import lire_q
 from .mots import quantite_en_mots
 
 _GROSSEUR = ((1.5, "fin comme un brin"), (2.5, "gros comme le doigt"),
@@ -52,6 +56,15 @@ def tas_en_mots(ap: dict) -> str:
 
 def _grosseur(d: float) -> str:
     return next((mot for borne, mot in _GROSSEUR if d < borne), "gros comme la cuisse")
+
+
+# Le soin d'un ouvrage, en mots (placeholders F5) : q sous la borne → mot.
+_PANIER_Q = ((0.4, "lâche"), (0.75, "un peu lâche"))
+_TUTEURS_Q = ((0.4, "mal ébranchés"), (0.75, "à peu près droits"))
+
+
+def _soin(q: float, paliers, mieux: str) -> str:
+    return next((mot for borne, mot in paliers if q < borne), mieux)
 
 
 def _sec(s: float) -> str:
@@ -89,7 +102,10 @@ def bloc_appentis(gs: dict, player: str) -> dict | None:
     return {"fagots": fagots, "bois_mele": mele,
             "osier": AP.masse_osier(gs, player) >= AC.MASSE_PANIER,
             "feuilles": quantite_en_mots(feuilles) if feuilles > 0.0 else None,
-            "paniers": ap["paniers"], "tas": tas_en_mots(ap)}
+            "paniers": ap["paniers"], "tas": tas_en_mots(ap),
+            "paniers_qualite": [_soin(q, _PANIER_Q, "serré") for q in ap.get("paniers_q", [])],
+            "tuteurs_qualite": (_soin(ap["tuteurs_q"], _TUTEURS_Q, "nets et bien appointés")
+                                if "tuteurs_q" in ap else None)}
 
 
 class AppentisCmdMixin:
@@ -104,7 +120,10 @@ class AppentisCmdMixin:
         lot = msg.get("lot")
         if lot is not None and (not isinstance(lot, int) or isinstance(lot, bool)):
             return {"ok": False, "error": f"lot non entier : {lot!r}"}
+        q = lire_q(msg)
+        if q is None:
+            return {"ok": False, "error": f"q non numérique : {msg.get('q')!r}"}
         gs = self.engine.game_state
         fait, message = AC.construire(gs, gs["current_player"], recette, lot,
-                                      msg.get("outil"))
+                                      msg.get("outil"), q)
         return self._reponse_outil(msg, fait, message)

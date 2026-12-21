@@ -405,6 +405,70 @@ FICHES_OUTIL: dict[str, dict[int, str]] = {
            "que le soin a rendu inutile.",
     },
 
+    # --- Objets d'ÉTABLI commandés (INTÉRIEUR ATELIER ①, D185 §4) ------------------
+    "meule": {
+        1: "Une roue de grès sur son bâti, une manivelle, une auge d'eau dessous. La "
+           "pierre tourne mouillée et chante contre l'acier.",
+        2: "La meule est faite pour les GROSSES lames : hache, bêche. Elle mord vite, là "
+           "où la pierre à main demanderait une heure de bras. L'eau emporte la limaille "
+           "et garde l'acier froid. Une lame fine y perd plus de fer qu'elle n'y gagne "
+           "de fil.",
+        3: "L'acier trop chauffé bleuit et perd sa trempe : on tourne lentement, on "
+           "mouille, on s'arrête tôt. Une grosse lame tenue vive demande peu de "
+           "passages, et la roue dure alors plus longtemps que celui qui la tourne.",
+    },
+    "étau": {
+        1: "Deux mâchoires d'acier, une vis, une barre qu'on tourne à la main. Il est "
+           "boulonné au bord de l'établi.",
+        2: "L'étau tient ce que la main ne peut pas tenir : le manche qu'on taille et "
+           "qu'on ajuste à la douille de l'outil. Le bois serré ne tourne pas, et les "
+           "deux mains sont libres pour la plane et le maillet.",
+        3: "Trop serré, le bois garde la marque des mâchoires ; pas assez, il glisse. On "
+           "apprend à sentir le point où il ne bouge plus. Un manche bien ajusté tient "
+           "sans qu'on y revienne pendant des années.",
+    },
+    "brosse-métallique": {
+        1: "Une monture de bois garnie de fils d'acier raides, un peu ébouriffée. Elle "
+           "laisse sur l'établi une poussière rousse.",
+        2: "La brosse enlève la ROUILLE d'un outil laissé à la pluie et rend au métal "
+           "une part de sa surface. Une part seulement : ce que la rouille a mangé ne "
+           "revient pas, et un fer trop rongé ne se rattrape plus.",
+        3: "La rouille retient l'eau, et l'eau nourrit la rouille : brosser tôt arrête ce "
+           "cercle. L'outil essuyé et rangé au sec chaque soir n'a presque jamais "
+           "besoin d'elle.",
+    },
+    "huile-de-lin": {
+        1: "Un pot d'huile blonde qui sent la graine et la noisette, avec son pinceau. Le "
+           "bois qu'on en frotte fonce et prend un éclat doux.",
+        2: "L'huile de lin entre dans le bois du MANCHE et y durcit à l'air : la pluie "
+           "pénètre moins, le bois pourrit moins vite dehors. Elle s'en va en quelques "
+           "semaines de mauvais temps, et l'on recommence.",
+        3: "Une couche mince, qu'on laisse boire, vaut mieux qu'une épaisse qui colle. Le "
+           "lin qui donne cette huile a poussé dans un champ : le jardin entretient "
+           "ainsi ses propres outils. Un chiffon huilé s'étend à plat pour sécher, car "
+           "roulé en boule il peut s'échauffer seul.",
+    },
+    "enclumette": {
+        1: "Une petite enclume à pointe, plantée dans un billot bas, à la hauteur d'un "
+           "homme assis. Sa table est polie par les coups.",
+        2: "L'enclumette sert à BATTRE la faux : à petits coups de marteau, on étire le "
+           "bord de la lame jusqu'à l'amincir comme une feuille. La pierre finit "
+           "ensuite le fil.",
+        3: "Autrefois, les soirs de fenaison, on entendait battre d'une ferme à l'autre. "
+           "Le coup juste étire sans fendre, et cette justesse ne s'écrit pas : elle "
+           "passe d'une oreille à une main.",
+    },
+    "lime": {
+        1: "Une barre d'acier couverte de fines entailles croisées, emmanchée de bois. "
+           "Elle accroche le doigt dans un sens et glisse dans l'autre.",
+        2: "La lime enlève le métal en poussière, à froid. Elle efface une brèche, "
+           "adoucit une bavure, reprend une arête avant l'affûtage. Elle ne coupe qu'en "
+           "poussant : on la soulève au retour.",
+        3: "Une lime se garde sèche et ne se jette pas en vrac avec les autres : ses "
+           "dents s'émoussent l'une contre l'autre. Peu de coups, longs et droits, "
+           "font mieux que beaucoup de coups pressés.",
+    },
+
     "anémomètre": {
         1: "Un mât léger coiffé d'une croix de bras, au bout desquels tournent des "
            "coupelles creuses. Plus le vent est fort, plus elles tournent vite.",

@@ -47,7 +47,7 @@ from sim.appentis import lire as lire_appentis   # compteur de paniers (capacit�
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
 from sim.outils import _possede   # possession par marqueur (INTÉRIEUR APPENTIS ①)
-from sim.outils_usure import etat_lisible   # usure par pièce (②) : états lus à l'œil
+from sim.outils_usure import etat_lisible, huile_lisible   # usure par pièce (②) : états lus à l'œil
 from sim.outils_usure import migrer_lieux   # lieux anciens (APPENTIS VISIBLE ①)
 from sim.outils_usure import lieu_rangement          # abri / Atelier bâti / appentis (ABRI DE JARDIN ①)
 from sim.outils_usure import refus_lieu              # « Ranger ici » (INTÉRIEUR APPENTIS ①, ABRI ①)
@@ -351,6 +351,7 @@ def bloc_outils(game_state: dict, player: str) -> list[dict]:
              "provenance": OUTILS[outil]["provenance"],
              "gestes": list(OUTILS[outil]["gestes"]),
              "etat": etat_lisible(outil, objs[outil]),
+             "huile": huile_lisible(objs[outil]),   # mot ou None (INTÉRIEUR ATELIER ①)
              "pieces": dict(objs[outil]["pieces"])}
             for outil in OUTILS if outil in objs]
 

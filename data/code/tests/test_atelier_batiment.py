@@ -228,6 +228,7 @@ def test_abri_construction_demontage():
     ok, msg = AC.construire(gs, J, "manche", outil="beche")
     check("emmancher : outil à l'appentis refusé", not ok and "atelier" in msg, msg)
     beche.update(lieu="atelier", retour="atelier")
+    OO.livrer(gs, J, "etau", "atelier")   # INTÉRIEUR ATELIER ① (D185) : étau requis
     ok, msg = AC.construire(gs, J, "manche", outil="beche")
     check("emmancher : outil à l'Atelier", ok and beche["pieces"]["manche"] == 1.0, msg)
     secateur = OO.objets(gs, J)["secateur"]

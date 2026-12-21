@@ -1097,7 +1097,15 @@ from __future__ import annotations
 #       à la hache (refus en mots sinon). `player.outils` gagne `pierre` (provenance
 #       `depart`, lieu `abri`, sans pièces) ; `affuter` exige la pierre au même lieu que
 #       l'outil (abri ou atelier) — « il te faudrait une pierre ». Golden neutre.
-ENGINE_VERSION = "0.6.44"
+# 0.6.45 (INTÉRIEUR ATELIER ①, D185 §4-§5) : `affuter {outil, avec?: pierre|meule, q?}`,
+#       `construire {…, q?}`, NEUVES `derouiller {outil, q?}` et `huiler {outil, q?}`
+#       (`q` ∈ [0, 1], défaut 1 ; réponse de `saisir_outil`). `player.etabli` = {objets:
+#       {id: lieu}, angles_deg: {outil: degrés}, emploi: {outil: fin|gros}} ;
+#       `player.outils[*].huile` = mot ou None ; `player.appentis` gagne `paniers_qualite`
+#       [mots] et `tuteurs_qualite` (mot|None). Au catalogue une fois l'Atelier bâti :
+#       meule, etau, brosse, huile_lin, enclumette, lime (→ lieu `atelier`). Emmancher
+#       exige l'étau à l'Atelier. Golden neutre.
+ENGINE_VERSION = "0.6.45"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

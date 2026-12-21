@@ -28,6 +28,8 @@ INTÉRIEUR APPENTIS ① (D166, 0.6.43) : `ranger_outil` prend aussi un `lieu` op
 (`appentis` / `atelier`, « Ranger ici » depuis la pièce de face) ; absent = choix auto.
 ABRI DE JARDIN ① (D185, 0.6.44) : `lieu` accepte aussi `abri` ; la règle (appentis = hache
 seule quand l'abri existe) vit dans `sim/outils_usure.refus_lieu`.
+INTÉRIEUR ATELIER ① (D185, 0.6.45) : `affuter {outil, avec?, q?}` — `avec` = `pierre`
+(défaut) | `meule`, `q` ∈ [0, 1] (défaut 1). Dérouiller, huiler : `etabli_pont.py`.
 
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
@@ -40,6 +42,7 @@ from sim import vigueur as V
 from sim import outils_objets as OO
 from sim import outils_usure as OU
 
+from .etabli_pont import lire_q
 from .pont_delta import mode_delta
 
 
@@ -153,6 +156,11 @@ class OutilsCmdMixin:
         outil = msg.get("outil")
         if not isinstance(outil, str):
             return {"ok": False, "error": f"outil non fourni : {outil!r}"}
+        avec, q = msg.get("avec", OU.PIERRE), lire_q(msg)
+        if not isinstance(avec, str):
+            return {"ok": False, "error": f"avec invalide : {avec!r}"}
+        if q is None:
+            return {"ok": False, "error": f"q non numérique : {msg.get('q')!r}"}
         gs = self.engine.game_state
-        fait, message = OU.affuter(gs, gs["current_player"], outil)
+        fait, message = OU.affuter(gs, gs["current_player"], outil, avec, q)
         return self._reponse_outil(msg, fait, message)

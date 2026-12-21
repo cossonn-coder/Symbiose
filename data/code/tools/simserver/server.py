@@ -22,6 +22,7 @@ from .vision_cmds import VisionCmdsMixin
 from .fenetre_meteo_pont import LettreActionMixin
 from .outils_pont import OutilsCmdMixin
 from .appentis_pont import AppentisCmdMixin
+from .etabli_pont import EtabliCmdMixin
 from .atelier_pont import AtelierCmdMixin
 from .catalogue_pont import CatalogueCmdMixin
 from .segments_pont import SegmentsVue
@@ -32,7 +33,7 @@ from .perf import EmissionStep
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
                 VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin,
-                CatalogueCmdMixin, AtelierCmdMixin):
+                CatalogueCmdMixin, AtelierCmdMixin, EtabliCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -87,6 +88,9 @@ def main() -> int:
                 "poser_outil": server.cmd_poser_outil,
                 # Outils incarnés ② (0.6.31) : affûter la lame d'un outil rangé.
                 "affuter": server.cmd_affuter,
+                # Intérieur atelier ① (0.6.45) : brosse et huile de lin, à l'Atelier.
+                "derouiller": server.cmd_derouiller,
+                "huiler": server.cmd_huiler,
                 # Outils incarnés ③ (0.6.32) : l'Atelier construit depuis l'appentis.
                 "construire": server.cmd_construire,
                 # Atelier bâti ① (0.6.41) : poser l'Atelier sur le jardin (après la
