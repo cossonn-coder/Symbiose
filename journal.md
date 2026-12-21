@@ -290,6 +290,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-20 — conception **NIDS DES POLLINISATEURS** (D177) figée : terme NID qui limite osmie + bourdon, hampes sèches debout, couvain d'hiver, nichoir en cannes ; 6 tronçons ; dettes D180-D184](journal/245_2026-12-20_conception-nids-pollinisateurs-FIGEE.md)
 - [2026-12-20 — sprint **INTÉRIEUR APPENTIS** (D166, 1ᵉʳ sprint) clos côté code : `ranger(lieu)`, décor + outils + stock cuits au palier 2,66, pièce de face plein écran (bulles, menu, silhouettes) ; pont 0.6.43, golden intact ; F5 attendu](journal/246_2026-12-20_sprint-interieur-appentis-CLOS.md)
 - [2026-12-20 — conception **D185 FIGÉE** : abri de jardin neuf, pièces en perspective, établi complet à l'atelier, un mini-jeu par action ; 4 sprints, golden intact](journal/247_2026-12-20_conception-abri-etabli-FIGEE.md)
+- [2026-12-21 — sprint **ABRI DE JARDIN** (D185, 1/4) clos côté code : abri fermé en splats au pignon opposé, maison rognée des deux côtés, clic → onglet Abri ; pont 0.6.44, golden intact ; F5 en fin de série](journal/248_2026-12-21_sprint-abri-jardin-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

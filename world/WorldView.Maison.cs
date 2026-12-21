@@ -84,6 +84,7 @@ namespace Symbiose
 			bool longEastWest = (x1 - x0) >= (y1 - y0);
 			float fx0 = x0, fx1 = x1;
 			CorpsMaison(world, ref x0, ref x1);
+			CorpsAbri(world, ref x0, ref x1);   // ABRI DE JARDIN ② : l'autre pignon (WorldView.Abri.cs)
 
 			// Murs à ~62 % de la hauteur → le toit occupe le reste : forte pente
 			// d'ardoise (> 45°) comme au Cotentin (le placeholder était à 66 %,
@@ -144,6 +145,7 @@ namespace Symbiose
 			BuildInstruments(apexA, apexB, x0, y0, x1, y1);
 			BuildBoiteAuxLettres(world);   // OUTILS INCARNÉS ⑦ : boîte en lisière (WorldView.Boite.cs)
 			BuildAppentis(world);          // APPENTIS VISIBLE ② : l'abri au pignon (WorldView.Appentis.cs)
+			BuildAbri(world);              // ABRI DE JARDIN ② : l'abri à outils, pignon opposé (WorldView.Abri.cs)
 
 			_objects.AddChild(_house);
 			ApplyHouseGhost();   // ré-applique la transparence après un rebuild

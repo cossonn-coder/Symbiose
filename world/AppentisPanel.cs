@@ -12,6 +12,11 @@
 // 📖 Pédagogie Godot : l'onglet est bâti une fois à l'ouverture du conteneur ; on le relit
 // à chaque affichage (`VisibilityChanged`) — un fagot gardé ou un manche construit depuis
 // l'onglet Atelier se voit dès qu'on revient ici.
+//
+// ABRI DE JARDIN ② (D185) : REBRANCHÉ en mode `Abri` pour l'onglet « Abri » du hub (clic sur l'abri
+// au jardin, WorldView.Abri.cs) en attendant la pièce en perspective (sprint suivant) : les outils
+// au lieu `abri`, chacun en mots (AtelierPanel.EtatEnMots) avec « Prendre » (D5 : en main, geste
+// armé, patron AtelierPanel). Hors mode Abri : la liste du stock, inchangée et toujours débranchée.
 
 using Godot;
 using GDict = Godot.Collections.Dictionary;
@@ -22,13 +27,53 @@ namespace Symbiose
 	{
 		/// <summary>Bloc joueur affiché (fourni par WorldView : `_lastSnap.player`).</summary>
 		public System.Func<GDict> Joueur;
+		/// <summary>ABRI DE JARDIN ② : lister les outils rangés à l'abri au lieu du stock.</summary>
+		public bool Abri;
+		/// <summary>Mode Abri : réponse d'une commande (snapshot joint) → monde (WorldView).</summary>
+		public System.Action<GDict> SurReponse;
+		/// <summary>Mode Abri : « Prendre » accepté → WorldView arme le geste principal de l'outil.</summary>
+		public System.Action<string> SurPris;
+		private string _message;
 
 		public override void _Ready()
 		{
-			VisibilityChanged += () => { if (IsVisibleInTree() && Contenu != null) Afficher(); };
+			VisibilityChanged += () => { if (IsVisibleInTree() && Contenu != null) { if (Abri) AfficherAbri(); else Afficher(); } };
 		}
 
-		protected override void Remplir() => Afficher();
+		protected override void Remplir() { if (Abri) AfficherAbri(); else Afficher(); }
+
+		// Mode Abri : les outils au lieu `abri`, en mots, chacun avec « Prendre ».
+		private void AfficherAbri()
+		{
+			foreach (Node n in Contenu.GetChildren()) n.QueueFree();
+			if (_message != null) Ligne(_message);
+			Titre("Abri");
+			var pl = Joueur?.Invoke();
+			int n0 = 0;
+			if (pl != null && pl.ContainsKey("outils") && pl["outils"].VariantType == Variant.Type.Array)
+				foreach (var ov in pl["outils"].AsGodotArray())
+				{
+					var o = ov.AsGodotDictionary();
+					if (o["lieu"].AsString() != "abri") continue;
+					string id = o["id"].AsString(), nom = WorldView.NomObjet(id);
+					Ligne($"• {nom} — {AtelierPanel.EtatEnMots(o["etat"].AsGodotArray())}");
+					var b = new Button { Text = $"Prendre le {nom}", Alignment = HorizontalAlignment.Left };
+					b.Pressed += () => Prendre(id);
+					Contenu.AddChild(b);
+					n0++;
+				}
+			if (n0 == 0) Ligne("aucun outil rangé à l'abri");
+		}
+
+		private void Prendre(string id)
+		{
+			var resp = Bridge?.SaisirOutil(id);
+			var r = resp != null && resp.ContainsKey("result") ? resp["result"].AsGodotDictionary() : null;
+			_message = r != null ? r["message"].AsString() : "le moteur ne répond pas";
+			SurReponse?.Invoke(resp);
+			AfficherAbri();
+			if (r != null && r["applied"].AsBool()) SurPris?.Invoke(id);
+		}
 
 		private void Afficher()
 		{

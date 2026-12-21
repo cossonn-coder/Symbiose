@@ -234,11 +234,12 @@ namespace Symbiose
 					// posé au jardin (le saisir) passent avant le geste (WorldView.Boite/.Outils.cs).
 					// Inventaire ② : « Poser au sol » attend ce clic pour le point (avant tout).
 					// Appentis visible ② : un clic sur l'abri ouvre l'onglet Appentis (WorldView.Appentis.cs).
+					// ABRI DE JARDIN ② : un clic sur l'abri à outils ouvre l'onglet Abri (WorldView.Abri.cs).
 					// RELIQUATS INVENTAIRE ① (R2) : un outil posé ne capte le clic que MAINS LIBRES ; boîte
 					// et abri s'ouvrent même outil en main (Nico 2026-12-18, WorldView.ObjetsCliquables.cs).
 					// ATELIER BÂTI ③ : la pose fantôme armée prend le clic ; sinon un clic sur le bâtiment ouvre l'onglet Atelier.
 					if (ClicPoseAtelier() || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas)
-						|| ClicSurAppentis(canvas) || ClicSurAtelier(canvas))
+						|| ClicSurAppentis(canvas) || ClicSurAbri(canvas) || ClicSurAtelier(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");

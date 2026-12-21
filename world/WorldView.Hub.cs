@@ -98,6 +98,12 @@ namespace Symbiose
 				new ConsultationPanel.Onglet("Appentis", new Control(), MetEnPause: true),
 				OngletSemis(),   // D148 : les godets de la maison (WorldView.SemisInterieur.cs)
 			};
+			// ABRI DE JARDIN ② (D185) : l'onglet Abri (outils rangés, en mots) tant que la pièce en
+			// perspective n'existe pas — seulement si le monde a un abri (WorldView.Abri.cs).
+			if (IsInstanceValid(_abri))
+				onglets.Insert(onglets.FindIndex(o => o.Nom == "Appentis") + 1,
+					OngletVoix("Abri", new AppentisPanel { Abri = true, Joueur = JoueurAffiche,
+						SurReponse = ReponseOutilDepuisPanneau, SurPris = ArmerOutilPris }));
 
 			// Onglet AUTOMATE dev-gated (A6) : présent uniquement s'il a été branché
 			// (touche A). Il NE met PAS en pause (on regarde la sim jouer, A2). On le
