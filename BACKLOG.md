@@ -187,3 +187,4 @@ du sol D10, migration des arbres D91, lisibilité du décor D83…)
 | D32 — Optimisation du LightField (perf) | `sprints/dette_kickoffs/D32_optim_lightfield.md` |
 
 - **Climats et lieux au choix** (Nico, 2026-11-16, à concevoir `/conception`) : choisir à l'écran de sélection le climat et le lieu géographique (Normandie, Isère, Provence, Australie…), avec des quêtes propres au lieu. Première retombée : des bancs au climat aride (D138 (f)).
+- **Billot vivant, bois fendu, charpente** (Nico, 2026-12-21, D186) : LOINTAIN, « quand le jardin sera impeccable » ; même rang que la topologie (D158).
