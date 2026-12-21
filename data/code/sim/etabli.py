@@ -13,13 +13,14 @@ Deux actions d'entretien, à côté d'`affuter` (`sim/outils_usure.py`) et de l'
 `q` ∈ [0, 1] = qualité du geste, mesurée par la vue (mini-jeu) et reçue en paramètre ;
 défaut 1. Un geste maladroit rend moins, il n'abîme jamais. L'effet porte sur l'OUTIL,
 jamais sur une plante (philo #2). Refus en mots AVANT toute dépense de Vigueur.
+`sur` (MINI-JEUX ①) = geste sûr, q = 1 sans mini-jeu, s'il est acquis (`sim/mains.py`).
 
 COUCHES : niveau `sim`, hors tick, au-dessus d'`outils_usure` et de `catalogue`. Zéro RNG.
 Opt-in : sans outils-objets, tout est refusé et rien n'est écrit → golden intact.
 """
 from __future__ import annotations
 
-from sim import vigueur
+from sim import mains, vigueur
 from sim import outils_usure as OU
 from sim.catalogue import SEUIL_RACHAT
 
@@ -58,7 +59,8 @@ def _a_l_etabli(game_state: dict, player: str, outil: str, piece: str, rien: str
     return obj, ""
 
 
-def derouiller(game_state: dict, player: str, outil: str, q: float = 1.0) -> tuple[bool, str]:
+def derouiller(game_state: dict, player: str, outil: str, q: float = 1.0,
+               sur: bool = False) -> tuple[bool, str]:
     """Brosser la rouille : `metal += q × part × (1 − metal)`. → (fait, message)."""
     obj, refus = _a_l_etabli(game_state, player, outil, "metal", "pas de métal à brosser",
                              BROSSE, "il te faudrait une brosse métallique")
@@ -69,14 +71,19 @@ def derouiller(game_state: dict, player: str, outil: str, q: float = 1.0) -> tup
         return False, f"{outil} : pas de rouille"
     if metal < SEUIL_RACHAT:
         return False, f"{outil} : trop rongé, il faudrait le racheter"
+    q = mains.qualite(game_state, player, "derouiller", q, sur)
+    if q is None:
+        return False, mains.REFUS_SUR
     if vigueur.spend(game_state, player, COUT_DEROUILLER) < 1.0:
         return False, "trop las pour dérouiller"
     obj["pieces"]["metal"] = round(
         metal + OU.borner_q(q) * PART_DEROUILLEE * (1.0 - metal), 6)
+    mains.exercer(game_state, player, "derouiller")
     return True, f"{outil} dérouillé"
 
 
-def huiler(game_state: dict, player: str, outil: str, q: float = 1.0) -> tuple[bool, str]:
+def huiler(game_state: dict, player: str, outil: str, q: float = 1.0,
+           sur: bool = False) -> tuple[bool, str]:
     """Huiler le manche : couche `q`, sans jamais amincir celle qui reste. → (fait, message)."""
     obj, refus = _a_l_etabli(game_state, player, outil, "manche", "pas de manche à huiler",
                              HUILE, "il te faudrait de l'huile de lin")
@@ -84,7 +91,11 @@ def huiler(game_state: dict, player: str, outil: str, q: float = 1.0) -> tuple[b
         return False, refus
     if obj["pieces"]["manche"] <= 0.0:
         return False, f"{outil} : le manche est cassé, à refaire d'abord"
+    q = mains.qualite(game_state, player, "huiler", q, sur)
+    if q is None:
+        return False, mains.REFUS_SUR
     if vigueur.spend(game_state, player, COUT_HUILER) < 1.0:
         return False, "trop las pour huiler"
     obj["huile"] = max(obj.get("huile", 0.0), OU.borner_q(q))
+    mains.exercer(game_state, player, "huiler")
     return True, f"{outil} : manche huilé"

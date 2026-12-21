@@ -24,14 +24,14 @@ Zéro RNG (philo #3) : la casse est un SEUIL, pas un tirage. OPT-IN : sans état
 outils (`game_state["outils_objets"]`), toutes les fonctions sont NEUTRES (facteurs
 1.0, aucune écriture) → golden intact.
 
-COUCHES : niveau `sim`, au-dessus du tick. N'importe QUE le registre `sim.outils`
-et `sim.vigueur` ; lit l'état des outils directement (pas d'import de
+COUCHES : niveau `sim`, au-dessus du tick. N'importe QUE le registre `sim.outils`,
+`sim.vigueur`, `sim.maitrise` et `sim.mains` ; lit l'état des outils directement (pas d'import de
 `sim.outils_objets`, pour que `sim.actions.couts` puisse l'appeler sans cycle).
 """
 from __future__ import annotations
 
 from constants import PLOT_CM
-from sim import maitrise, vigueur
+from sim import mains, maitrise, vigueur
 from sim.outils import OUTILS, outil_servant
 
 CLE = "outils_objets"   # même clé que `sim.outils_objets.CLE`
@@ -370,7 +370,7 @@ def tick_usure_outils(game_state: dict) -> None:
 
 
 def affuter(game_state: dict, player: str, outil: str, avec: str = PIERRE,
-            q: float = 1.0) -> tuple[bool, str]:
+            q: float = 1.0, sur: bool = False) -> tuple[bool, str]:
     """Affûter la lame d'un outil RANGÉ. Coût FAIBLE, payé en entier ou refusé.
     ABRI DE JARDIN ① (D185 §1) : dans un monde à abri, on affûte à l'abri ou à
     l'Atelier (pas au billot de l'appentis), et il faut la PIERRE au même lieu que
@@ -378,7 +378,8 @@ def affuter(game_state: dict, player: str, outil: str, avec: str = PIERRE,
     pierre, comme avant.
     INTÉRIEUR ATELIER ① (D185 §5) : `avec` = `pierre` ou `meule` (à l'Atelier, moitié
     moins de Vigueur). Lame → `effet_q(q) × juste emploi`, et jamais moins qu'avant : la
-    maladresse n'abîme pas. Le bon objet et q = 1 → lame 1, comme avant."""
+    maladresse n'abîme pas. Le bon objet et q = 1 → lame 1, comme avant.
+    MINI-JEUX ① : `sur` = geste sûr (q = 1), refusé tant qu'il n'est pas acquis."""
     objs = _objets(game_state, player) or {}
     obj = objs.get(outil)
     if obj is None:
@@ -397,6 +398,10 @@ def affuter(game_state: dict, player: str, outil: str, avec: str = PIERRE,
             return False, "il te faudrait une meule"
     elif abri_present(game_state) and not objet_present(objs, PIERRE, obj["lieu"]):
         return False, "il te faudrait une pierre"
+    action = f"affuter_{avec}"
+    q = mains.qualite(game_state, player, action, q, sur)
+    if q is None:
+        return False, mains.REFUS_SUR
     cout = COUT_AFFUTER * (MEULE_COUT if avec == MEULE else 1.0)
     if vigueur.spend(game_state, player, cout) < 1.0:
         return False, "trop las pour affûter"
@@ -405,6 +410,7 @@ def affuter(game_state: dict, player: str, outil: str, avec: str = PIERRE,
     lame = round(effet_q(q) * (1.0 if juste else G_MAUVAIS_EMPLOI), 6)
     obj["pieces"]["lame"] = max(obj["pieces"]["lame"], lame)
     _histoire(game_state, player)["affute"] = True
+    mains.exercer(game_state, player, action)
     if avec in objs:   # s'en servir, c'est la connaître (fiche d'encyclopédie)
         maitrise.decouvrir(game_state, player, OUTILS[avec]["fiche"])
     if juste:

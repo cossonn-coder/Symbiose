@@ -16,7 +16,7 @@ protocole 0.6.32).
 APPENTIS VISIBLE ① (D153 §3 AP4, 0.6.37) : `tas` ∈ vide|maigre|moyen|gros = la
 charge de bois que la vue dessine (fagots, osier compris, + bois mêlé), en MOTS.
 
-INTÉRIEUR ATELIER ① (D185, 0.6.45) : `construire` prend `q` ; `paniers_qualite` (un mot
+INTÉRIEUR ATELIER ① (D185, 0.6.45) : `construire` prend `q` (et `sur`, 0.6.46) ; `paniers_qualite` (un mot
 par panier tressé, dans l'ordre) et `tuteurs_qualite` disent le soin mis, sans autre effet.
 
 Lecture pure pour le snapshot (aucune clé créée). Opt-in joueur, hors tick → golden
@@ -28,7 +28,7 @@ from plants import PERENNIAL_CATALOGUE
 from sim import appentis as AP
 from sim import atelier_construire as AC
 
-from .etabli_pont import lire_q
+from .etabli_pont import lire_geste
 from .mots import quantite_en_mots
 
 _GROSSEUR = ((1.5, "fin comme un brin"), (2.5, "gros comme le doigt"),
@@ -120,10 +120,10 @@ class AppentisCmdMixin:
         lot = msg.get("lot")
         if lot is not None and (not isinstance(lot, int) or isinstance(lot, bool)):
             return {"ok": False, "error": f"lot non entier : {lot!r}"}
-        q = lire_q(msg)
-        if q is None:
-            return {"ok": False, "error": f"q non numérique : {msg.get('q')!r}"}
+        q, sur, erreur = lire_geste(msg)
+        if erreur is not None:
+            return {"ok": False, "error": erreur}
         gs = self.engine.game_state
         fait, message = AC.construire(gs, gs["current_player"], recette, lot,
-                                      msg.get("outil"), q)
+                                      msg.get("outil"), q, sur)
         return self._reponse_outil(msg, fait, message)

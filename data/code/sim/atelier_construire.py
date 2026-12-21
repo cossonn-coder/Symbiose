@@ -35,7 +35,7 @@ from __future__ import annotations
 
 from sim import appentis as AP
 from sim.appentis_lieu import refus_construire, lire as lire_lieu
-from sim import maitrise, vigueur
+from sim import mains, maitrise, vigueur
 from sim.bois_qualites import qualites
 from sim.outils import OUTILS
 from sim.outils_usure import RANGES, ATELIER, borner_q, effet_q, objet_present
@@ -44,6 +44,7 @@ from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
 
 RECETTES = ("manche", "panier", "tuteurs")
 ETAU = "etau"
+MAIN_DE = {"manche": "emmancher", "panier": "panier", "tuteurs": "tuteurs"}   # → `sim/mains.py`
 
 # --- Placeholders de calibrage F5 (coût MODÉRÉ, sous `couts.MODERE` = 15) --------
 COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0}
@@ -153,19 +154,29 @@ def _tuteurs(game_state: dict, player: str, lot, q: float) -> tuple[bool, str]:
 
 
 def construire(game_state: dict, player: str, recette: str, lot=None,
-               outil: str | None = None, q: float = 1.0) -> tuple[bool, str]:
+               outil: str | None = None, q: float = 1.0,
+               sur: bool = False) -> tuple[bool, str]:
     """Construit `recette` à l'Atelier. `lot` = id d'un fagot (sinon le premier qui
     convient) ; `outil` = l'outil à emmancher (recette `manche`) ; `q` = qualité du
-    geste. → (fait, message)."""
+    geste ; `sur` = geste sûr (q = 1), refusé tant qu'il n'est pas acquis
+    (`sim/mains.py`). → (fait, message)."""
     refus = refus_construire(game_state, player)
     if refus is not None:
         return False, refus
+    if recette not in RECETTES:
+        return False, f"recette inconnue : {recette!r}"
+    if recette == "manche" and outil not in OUTILS:
+        return False, f"outil inconnu : {outil!r}"
+    action = MAIN_DE[recette]
+    q = mains.qualite(game_state, player, action, q, sur)
+    if q is None:
+        return False, mains.REFUS_SUR
     if recette == "manche":
-        if outil not in OUTILS:
-            return False, f"outil inconnu : {outil!r}"
-        return _manche(game_state, player, lot, outil, q)
-    if recette == "panier":
-        return _panier(game_state, player, q)
-    if recette == "tuteurs":
-        return _tuteurs(game_state, player, lot, q)
-    return False, f"recette inconnue : {recette!r}"
+        fait, message = _manche(game_state, player, lot, outil, q)
+    elif recette == "panier":
+        fait, message = _panier(game_state, player, q)
+    else:
+        fait, message = _tuteurs(game_state, player, lot, q)
+    if fait:
+        mains.exercer(game_state, player, action)
+    return fait, message

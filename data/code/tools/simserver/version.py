@@ -1105,7 +1105,13 @@ from __future__ import annotations
 #       [mots] et `tuteurs_qualite` (mot|None). Au catalogue une fois l'Atelier bâti :
 #       meule, etau, brosse, huile_lin, enclumette, lime (→ lieu `atelier`). Emmancher
 #       exige l'étau à l'Atelier. Golden neutre.
-ENGINE_VERSION = "0.6.45"
+# 0.6.46 (MINI-JEUX DE L'ATELIER ①, D185 §5) : `player.mains` = {action: {tolerance,
+#       sur_possible}} pour affuter_pierre, affuter_meule, emmancher, derouiller, huiler,
+#       panier, tuteurs (tolérance 1 → 2,5 : donnée de mini-jeu, jamais affichée).
+#       `affuter`, `construire`, `derouiller`, `huiler` acceptent `sur?` (booléen : geste
+#       sûr, q = 1 ; refus en mots sans dépense si `sur_possible` est faux). Technique
+#       NEUVE `entretien-des-outils`. Golden neutre.
+ENGINE_VERSION = "0.6.46"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

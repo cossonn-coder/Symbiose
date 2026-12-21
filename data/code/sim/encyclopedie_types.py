@@ -88,6 +88,9 @@ TECHNIQUES: frozenset[str] = frozenset({
     # Tresser l'osier (outils incarnés ③) : savoir appris par une lettre, exercé à
     # l'Atelier (recette `panier`), sans geste de palette.
     "vannerie",
+    # Affûter, emmancher, dérouiller, huiler (mini-jeux de l'atelier ①, D185) : un seul
+    # savoir-faire, exercé à l'établi (`sim/mains.py`), sans geste de palette.
+    "entretien-des-outils",
 })
 
 # Tous les membres statiques touchés par un geste (union des tuples), puis les

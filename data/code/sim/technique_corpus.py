@@ -386,4 +386,20 @@ FICHES_TECHNIQUE: dict[str, dict[int, str]] = {
            "condition de laisser la souche reprendre. Un saule rasé trop souvent, "
            "sans repos, s'épuise comme tout autre.",
     },
+
+    # MINI-JEUX DE L'ATELIER ① (D185) : découverte au premier outil remis en état.
+    "entretien-des-outils": {
+        1: "Rendre à un outil son fil, son manche et son métal net : le passer à la pierre "
+           "ou à la meule, brosser la rouille, huiler le bois, refaire un manche cassé.",
+        2: "Un outil s'use par trois voies. Le tranchant s'arrondit au travail ; l'humidité "
+           "ronge l'acier et ramollit le bois ; l'effort fatigue le manche. Chacune a son "
+           "remède, et chaque lame son angle : mince et fine pour trancher net une tige "
+           "verte, plus ouverte et trapue pour encaisser les chocs du bois ou des cailloux. "
+           "L'huile de lin sèche dans les fibres et y tient l'eau à distance.",
+        3: "L'outil soigné change ce que le jardin subit : une coupe nette se referme vite, "
+           "une coupe mâchée laisse une plaie ouverte aux champignons. Le manche refait "
+           "vient d'un frêne ou d'un noisetier qu'on a laissé pousser droit, l'outil tient "
+           "alors du lieu même. Mais chaque affûtage emporte un peu d'acier : l'abri sec et "
+           "le bon usage valent mieux que la pierre trop souvent reprise.",
+    },
 }
