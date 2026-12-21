@@ -110,8 +110,8 @@ function piece(photo, monde, tons, couche = 0, part = 0, opt = {}) {
 // (moyenne continue des échantillons, puis tramage ordonné en (X, Y)), l'orientation est « plate »
 // (8) : le shader lit ce ton tel quel. Sans `soleil` : comportement inchangé (volume + orientation).
 function grille(photo, monde, tons, couche = 0, part = 0, tonSplat = null, soleil = null) {
-  const { passes: P, cote, base, lacet, ss } = photo;
-  const grand = cote * ss, n = cote * cote, codes = new Uint8Array(n);
+  const { passes: P, cote, haut = cote, base, lacet, ss } = photo;   // `haut` : toile non carrée (lib/perspective.js)
+  const grand = cote * ss, n = cote * haut, codes = new Uint8Array(n);
   let plats = 0, posés = 0;
   const parCouche = new Int32Array(8);
   for (let i = 0; i < n; i++) {
@@ -156,14 +156,15 @@ function grille(photo, monde, tons, couche = 0, part = 0, tonSplat = null, solei
 }
 
 // Recadre une grille de codes sur sa boîte englobante → { w, h, rgba, attache, stats }.
-function decouper({ codes, stats }, { cote, demi }) {
-  let x0 = cote, y0 = cote, x1 = -1, y1 = -1;
-  for (let i = 0; i < cote * cote; i++) {
+// `haut`, `ancre` (lib/perspective.js) : toile non carrée, attache hors du centre.
+function decouper({ codes, stats }, { cote, demi, haut = cote, ancre = [demi, demi] }) {
+  let x0 = cote, y0 = haut, x1 = -1, y1 = -1;
+  for (let i = 0; i < cote * haut; i++) {
     if (!codes[i]) continue;
     const X = i % cote, Y = (i / cote) | 0;
     if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
   }
-  if (x1 < 0) return { w: 0, h: 0, rgba: new Uint8Array(0), attache: [demi, demi], stats };
+  if (x1 < 0) return { w: 0, h: 0, rgba: new Uint8Array(0), attache: ancre, stats };
   const w = x1 - x0 + 1, h = y1 - y0 + 1, rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -175,7 +176,7 @@ function decouper({ codes, stats }, { cote, demi }) {
       rgba[q + 1] = c;
       rgba[q + 3] = 255;
     }
-  return { w, h, rgba, attache: [demi - x0, demi - y0], stats };
+  return { w, h, rgba, attache: [ancre[0] - x0, ancre[1] - y0], stats };
 }
 
 module.exports = { TON_BASE, ORIENT_PLAT, SEUIL_PLAT, octetB, orientation, tonEclaire, tableTons, piece, grille, decouper };

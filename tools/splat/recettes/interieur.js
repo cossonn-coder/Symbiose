@@ -21,9 +21,19 @@
 // plafond, vus en raccourci, sont des plans INCLINÉS vers le spectateur. Ici pareil : le sol monte
 // vers le fond (on le voit de dessus), le pan du toit descend vers l'œil (on le voit de dessous).
 // Déterministe : aucun tirage hors h(i, j) des recettes.
+//
+// CAMÉRA EN PERSPECTIVE (sprint PERSPECTIVE DES INTÉRIEURS ①, D185 §2 ; optique : lib/perspective.js).
+// UNE caméra pour toutes les pièces (abri, appentis, atelier) : boîte de 300 cm de large × 150 de
+// profondeur. REPÈRE de ces scènes : x = 0 au milieu de la pièce, y = 0 au SOL, z = 0 au MUR DU FOND
+// (+150 = face ouverte). Œil debout à 170 cm, 450 cm devant l'ouverture → fond / ouverture = 450 / 600
+// = 0,75 ; point de fuite x = 320 px (tiers droit de 480). Échelle au fond 1,1 px/cm (et non les 1,467
+// de D166 : à 1,467 le pied du mur tombe 249 px sous l'horizon, il ne resterait ni sol ni toit dans
+// 270 px), 1,467 px/cm dans le plan de l'ouverture. L'ancienne photo ortho (Z, PX_CM, cadre centré)
+// reste pour les recettes D166.
 'use strict';
 const { CM, add, mul, cross } = require('../lib/organe');
 const { baseEcran, pxParUnite } = require('../lib/iso');
+const P = require('../lib/perspective');
 
 const { droite: D, haut: H } = baseEcran(Math.PI / 4);   // repère écran au lacet 0 (ciel.js)
 const V = cross(D, H);                                     // vers l'œil
@@ -61,4 +71,20 @@ function boule(ctx, c, r, k, ax = AXES, neg = false) {
   ctx.S.ball(pt(c), r.map(v => v * CM), ctx.mat(k), { res: grain(r), ax, ...(neg ? { neg: true } : {}) });
 }
 
-module.exports = { D, H, V, Z, PX_CM, CADRE_PX, CADRE_CM, SOLEIL, AXES, RES, pt, dir, incline, bloc, tube, boule };
+// Caméra des pièces en perspective (cm, px d'art). `ss` 3 = suréchantillonnage de D166 au palier Z.
+const CAMERA = { oeil: [54.5, 170, 600], fuite: [320, 36], k: 1.1, ss: 3, base: { D, H, V }, yaw: Math.PI / 4, pitch: Math.PI / 6 };
+const PIECE = { largeur: 300, profondeur: 150 };           // cm
+const projeter = c => P.projeter(CAMERA, c);               // scène (cm) → px d'art du cadre
+const ancrePx = c => projeter(c).map(Math.round);
+// Réglage `perspective` d'une recette : le DÉCOR (plein cadre, attache = centre du cadre)…
+const pleinCadre = () => ({ cam: CAMERA, fenetre: [0, 0, ...CADRE_PX], ancre: CADRE_PX.map(v => v / 2) });
+// … ou un OBJET cuit à sa place : attache = `ancre` (cm) projetée ; fenêtre = la boîte écran du cube de
+// demi-côté `rayon` (cm) autour de `centre`, NON rognée au cadre (une pièce peut en sortir).
+function aSaPlace(ancre, centre, rayon) {
+  const px = [], a = ancrePx(ancre);
+  for (const i of [-1, 1]) for (const j of [-1, 1]) for (const l of [-1, 1]) px.push(projeter([centre[0] + i * rayon, centre[1] + j * rayon, centre[2] + l * rayon]));
+  const x0 = Math.floor(Math.min(...px.map(p => p[0]))) - 1, y0 = Math.floor(Math.min(...px.map(p => p[1]))) - 1;
+  return { cam: CAMERA, ancre: a, fenetre: [x0, y0, Math.ceil(Math.max(...px.map(p => p[0]))) + 1 - x0, Math.ceil(Math.max(...px.map(p => p[1]))) + 1 - y0] };
+}
+
+module.exports = { CAMERA, PIECE, projeter, ancrePx, pleinCadre, aSaPlace, D, H, V, Z, PX_CM, CADRE_PX, CADRE_CM, SOLEIL, AXES, RES, pt, dir, incline, bloc, tube, boule };

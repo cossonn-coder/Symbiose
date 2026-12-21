@@ -17,10 +17,46 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 ## Tronçons
 | # | Kickoff | État |
 |---|---|---|
-| ① | `01_camera_decor_abri.md` — caméra perspective commune + décor de l'abri | à faire |
+| ① | `01_camera_decor_abri.md` — caméra perspective commune + décor de l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ② | `02_outils_en_place.md` — outils (et pierre) cuits à leur place dans l'abri | à faire |
 | ③ | `03_appentis_ressources.md` — appentis recuit : décor + stock à leur place | à faire |
 | ④ | `04_vue_pieces.md` — tables de places abri + appentis, accès, banc, §F5 | à faire |
 
+## §① — fait (2026-12-21)
+- **Caméra** = `CAMERA` dans `recettes/interieur.js` (optique : `lib/perspective.js`, neuf). Repère cm : x = 0 milieu de la
+  pièce, **y = 0 au sol, z = 0 au mur du fond**, z = 150 à la face ouverte. Œil (54,5 ; 170 ; 600), fuite **(320 ; 36) px**,
+  pièce 300 × 150 cm, fond / ouverture = 450/600 = 0,75. Échelle **1,1 px/cm au fond**, 1,467 à l'ouverture : les 1,467 au
+  fond de D166 mettent le pied du mur 249 px sous l'horizon (ni sol ni toit dans 270 px) → outils ~25 % plus petits qu'en D166.
+- **Point de fuite décalé** : ink n'a PAS de décentrement (vérifié). Au lieu de la toile large recadrée (640 × 468, 2,3 × les
+  pixels), la scène est **cisaillée** après `S.bake` = décentrement exact ; la toile ne couvre que la fenêtre utile.
+  Vérifié : silhouette identique au pixel à une photo sans cisaillement (~1 % de splats voisins permutés [n=1 essai]).
+- **`raw: true`** (saute la palette finale, inutile à la cuisson) : photo ~8 × plus rapide [VM, n=1 essai], `splatId`
+  identique. Posé SEULEMENT en perspective ; `lib/iso.js` pourrait en profiter (abri du jardin : 162 min CPU [VM, n=1]),
+  non touché ici : à vérifier à l'octet, hors périmètre.
+- **`cuire.js`** : recette avec `perspective(variante)` → `{cam, fenetre, ancre}`. Deux aides dans `interieur.js` :
+  `I.pleinCadre` (décor) et **`I.aSaPlace(ancreCm, centreCm, rayonCm)`** (objet : fenêtre autour de lui, attache = ancre
+  projetée ; testée : identique au plein cadre, 0,8 s la photo [VM, n=1]). `codes.js` accepte une toile non carrée ; une
+  recette ortho recuite (`interieur_bois_mele`) est identique à l'octet. Le palier 2,66 (`_x2_66`) n'est plus qu'une ÉTIQUETTE.
+- **Ancres** : décor → `notes.ancre_px` = [240, 135] pour toutes les poses. Objets (②③) : écrire
+  `notes.ancre_px = I.ancrePx(place)` (une par pose si les places diffèrent) ; la vue pose l'attache sur ce pixel.
+- **Décor** `interieur_abri` (`assets/splats/interieur/`), poses dans l'ordre : mur → gauche → droite → toit → sol → outils →
+  etagere → ratelier → (objets) → **cadre**. Couches `bois, plancher, meuble, metal` (`meuble` = teinte à part, plus de cas
+  spécial côté vue). Boîte réutilisable par ③ et l'atelier : `recettes/interieur_boite.js` ; meubles D166 repris tels quels.
+- **Places** (`notes.places_cm` [x, y, z] ; `notes.places_px`), source unique `PLACES` de `recettes/interieur_abri.js` :
+  crochets y 122, z 8 : coupe_branches -92, scie -70, serpe -51, secateur -33, greffoir -17 · râtelier y 0, z 12 : pioche 62,
+  beche 95, grelinette 126 · arrosoir (-105, 0, 75) · étagère y 147,3, z 14 : pots -98, paniers -75, voile -52, tuteurs -30, pierre -5.
+- **Temps** : 9 prises, **8,6 min CPU au total** [VM, n=1, charge 1-3] ; mur 3,8 min, toit 2,8 min, autres < 30 s (porte 30 min
+  tenue). **Poids** : PNG 38 837 o + JSON 6 782 o. Cuire : `--liste | xargs -P 9 … --seulement {} --cache D`, puis assemblage ;
+  `/usr/bin/time` n'existe pas sur la VM.
+- **Planche** `planche/abri_decor.png` (`node tools/splat/controle_perspective.js interieur_abri SORTIE.png`) : pièce, puis
+  places en croix rouges et fuite en bleu. Lue : mur gauche ~2 × plus large que le droit, plancher, rangs et chevrons fuient,
+  croix sur les crochets. Les veines des surfaces fuyantes ont été retirées (elles brouillaient les lignes).
+- **Écarts / à juger au F5** : (a) on regarde par la face de la porte, réduite à ses deux poteaux (sablière hors cadre) ;
+  (b) **toit de théâtre** : il monte vers l'œil (184 → 215 cm) alors que dehors il descend vers la porte (220 → 185), sinon son
+  dessous est invisible ; (c) plancher de bois (pas de terre battue) ; (d) panneaux cuits à part : aucune ombre d'un panneau
+  ou d'un meuble sur l'autre.
+- **Pour ②** : la pioche (~70 cm de tête) chevauchera un peu bêche et bord du râtelier, comme en D166. Pour ③ : la caméra vaut
+  telle quelle ; `controle_perspective.js` a ses rampes par couche, à compléter (écorce, bout…).
+
 ## REPRISE
-Vérifier que `sprint_abri_jardin` est clos, puis lancer ① (`/sprint-auto sprint_perspective_interieurs`).
+① fait. Lancer ② `02_outils_en_place.md` (lire §① ci-dessus). F5 en fin de série.

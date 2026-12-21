@@ -1,7 +1,7 @@
 # Sprint INTÉRIEUR ATELIER (D185, 3ᵉ des 4 sprints — réécrit) — état partagé
 
 Conception FIGÉE le 2026-12-20 : `docs/joueur/outils/conception_abri_etabli.md` (§3, §4, §5 effets de `q`).
-Les kickoffs D166 (vue de face) sont gardés sous `supplante/`. **Préalable : `sprint_perspective_interieurs` CLOS**
+Les kickoffs D166 (vue de face) sont gardés sous `supplante/`, sauf `01_cuisson_atelier.md` (racine, bandeau ⛔ : à ignorer). **Préalable : `sprint_perspective_interieurs` CLOS**
 (caméra en perspective, ancres, tables de places). Suite : `sprints/joueur/gestes/sprint_minijeux_atelier/`.
 Golden `bce813af…` **intact à tous les tronçons**. Absorbe D178 (b). Pas de DeepSeek. Jamais `test_epaisseur_500ans`.
 

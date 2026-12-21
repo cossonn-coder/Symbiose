@@ -61,6 +61,10 @@
 //   Vue 0 → `<recette>.json` (nom inchangé), vue o ≥ 1 → `<recette>_o<o>.json` + ses planches
 //   `<recette>_o<o>_x<z>.png`. `--soleil 0` = l'ancienne cuisson (volume seul, 1 jeu).
 //
+// PERSPECTIVE DES INTÉRIEURS ① (D185) : `perspective(variante)` (recette) → { cam, fenetre, ancre } :
+//   photo par lib/perspective.js (point de fuite décalé) au lieu de la caméra iso ; un seul palier,
+//   qui n'est alors qu'une étiquette de planche (l'échelle vient de la caméra).
+//
 // Déterministe : graines fixes, aucune horloge dans les fichiers écrits (les
 // temps ne vont qu'à la console). Golden non concerné (outil hors moteur).
 
@@ -71,6 +75,7 @@ const fs = require('fs');
 const ink = require('./vendor/ink');
 const png = require('./vendor/ink/cli/png.js');
 const iso = require('./lib/iso');
+const perspective = require('./lib/perspective');
 const { TROUS } = require('./lib/trous');
 const codes = require('./lib/codes');
 const planche = require('./lib/planche');
@@ -193,6 +198,7 @@ function groupesSoleil(lacets, avecSoleil, fixe = null) {
 function cuireRecette(recette, o) {
   const L = ink.load();
   const avecSoleil = o.soleil !== '0';
+  if (recette.perspective && !avecSoleil) throw new Error('perspective : cuisson au soleil seulement (lib/perspective.js)');
   const tons = avecSoleil ? soleil.tableCouches() : tableTons();
   const sol = avecSoleil ? { lumieres: soleil.tableLumieres(), tramer: soleil.tramer } : null;
   // RETOURS F5 SPLATS ⑤ (D146 k) : ×0,5 en APLATS — seuils sans trame, puis un ton par couche.
@@ -220,7 +226,8 @@ function cuireRecette(recette, o) {
           t = process.hrtime.bigint();
           const couches = o.details ? coucheDetails(recette) : recette.couches || [null];
           const prendre = z => {
-            const photo = iso.photographier(ink, monde, recette.rayonCm, z, (lacetDeg * Math.PI) / 180);
+            const photo = recette.perspective ? perspective.photographier(ink, monde, recette.perspective(variante))
+              : iso.photographier(ink, monde, recette.rayonCm, z, (lacetDeg * Math.PI) / 180);
             if (o.details) return couches.map((n, c) => (c < o.base ? codes.piece(photo, monde, tons, c, 0, { soleil: sol })
               : codes.piece(photo, monde, tons, c, PART_DETAIL, { soleil: sol })));
             if (solAplat && q.z <= soleil.PALIER_APLATS) return couches.map((n, c) => {

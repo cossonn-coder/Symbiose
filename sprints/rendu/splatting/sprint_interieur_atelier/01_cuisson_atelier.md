@@ -1,3 +1,6 @@
+> ⛔ **SUPPLANTÉ — NE PAS EXÉCUTER.** Ancien kickoff D166 (vue de face), remplacé par `01_moteur_etabli.md` et
+> `02_cuisson_decor_atelier.md` (D185). Gardé pour mémoire ; `/sprint-auto` doit l'ignorer.
+
 # ① Cuisson — décor de l'atelier (sprint INTÉRIEUR ATELIER, D166)
 
 Lire d'abord : `CLAUDE.md`, `00_etat.md`, `docs/rendu/splatting/conception_interieurs_splats.md` §5-§6, et
