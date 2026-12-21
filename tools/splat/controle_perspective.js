@@ -16,9 +16,13 @@ const C = require('./controle_fenetre_meteo');
 
 const DECOR = { bois: rampe('#8a6a48'), plancher: rampe('#6e5a44'), meuble: rampe('#6a4c30'), metal: rampe('#4a4e54') };
 
-function composer(man) {
+// `objets(scene)` : ce qui se pose entre les panneaux et le `cadre` (controle_perspective_objets.js).
+function composer(man, objets = () => {}) {
   const [W, H] = man.notes.cadre_px, s = C.scene(W, H, [0x20, 0x1c, 0x22]);
-  for (const v of Object.values(man.poses)) C.poser(s, man, { variante: v }, man.notes.ancre_px, DECOR);
+  for (const [p, v] of Object.entries(man.poses)) {
+    if (p === 'cadre') objets(s);
+    C.poser(s, man, { variante: v }, man.notes.ancre_px, DECOR);
+  }
   return s;
 }
 
@@ -39,3 +43,4 @@ function principal() {
 }
 
 if (require.main === module) principal();
+module.exports = { composer };

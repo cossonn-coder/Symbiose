@@ -18,7 +18,7 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_camera_decor_abri.md` — caméra perspective commune + décor de l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
-| ② | `02_outils_en_place.md` — outils (et pierre) cuits à leur place dans l'abri | à faire |
+| ② | `02_outils_en_place.md` — outils (et pierre) cuits à leur place dans l'abri | **FAIT** 2026-12-21 (golden intact, pas de C#) |
 | ③ | `03_appentis_ressources.md` — appentis recuit : décor + stock à leur place | à faire |
 | ④ | `04_vue_pieces.md` — tables de places abri + appentis, accès, banc, §F5 | à faire |
 
@@ -43,8 +43,8 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
   etagere → ratelier → (objets) → **cadre**. Couches `bois, plancher, meuble, metal` (`meuble` = teinte à part, plus de cas
   spécial côté vue). Boîte réutilisable par ③ et l'atelier : `recettes/interieur_boite.js` ; meubles D166 repris tels quels.
 - **Places** (`notes.places_cm` [x, y, z] ; `notes.places_px`), source unique `PLACES` de `recettes/interieur_abri.js` :
-  crochets y 122, z 8 : coupe_branches -92, scie -70, serpe -51, secateur -33, greffoir -17 · râtelier y 0, z 12 : pioche 62,
-  beche 95, grelinette 126 · arrosoir (-105, 0, 75) · étagère y 147,3, z 14 : pots -98, paniers -75, voile -52, tuteurs -30, pierre -5.
+  crochets y 122, z 8 : coupe_branches -92, scie -70, serpe -51, secateur -33, greffoir -17 · râtelier y 0, z 12 : pioche 50,
+  beche 84, grelinette 121 (déplacés au ②) · arrosoir (-105, 0, 75) · étagère y 147,3, z 14 : pots -98, paniers -75, voile -52, tuteurs -30, pierre -5.
 - **Temps** : 9 prises, **8,6 min CPU au total** [VM, n=1, charge 1-3] ; mur 3,8 min, toit 2,8 min, autres < 30 s (porte 30 min
   tenue). **Poids** : PNG 38 837 o + JSON 6 782 o. Cuire : `--liste | xargs -P 9 … --seulement {} --cache D`, puis assemblage ;
   `/usr/bin/time` n'existe pas sur la VM.
@@ -58,5 +58,34 @@ Golden `bce813af…` **intact à tous les tronçons**. Pas de DeepSeek. Ne jamai
 - **Pour ②** : la pioche (~70 cm de tête) chevauchera un peu bêche et bord du râtelier, comme en D166. Pour ③ : la caméra vaut
   telle quelle ; `controle_perspective.js` a ses rampes par couche, à compléter (écorce, bout…).
 
+## §② — fait (2026-12-21)
+- **Familles** (`assets/splats/interieur/`, une planche + un manifeste chacune) :
+  `interieur_abri_outil_<nom>` (coupe_branches, scie, serpe, secateur, greffoir, pioche, beche, grelinette, arrosoir) ;
+  `interieur_abri_objets` (poses `panier`, `pots`, `voile`, `tuteurs`) ; `interieur_abri_pierre` (pose et couche `pierre`).
+- **Poses et couches des outils = D166** : `tete_nette`/`tete_emoussee` (ou `tete`), `manche`/`moignon` ; `metal`, `bois`, `tranchant`,
+  `poignee`. Ordre : manche|moignon PUIS tête. Rouille = teinte de `metal`. Le sécateur n'a pas de pose `manche` (comme en D166).
+- **Ancres** : `notes.ancre_px` = [x, y] pour outils et pierre, mais **un dictionnaire pose → [x, y] pour `interieur_abri_objets`**.
+  La vue pose l'attache sur ce pixel. Les mêmes valeurs sont dans `interieur_abri.notes.places_px` (clé `paniers` pour la pose `panier`).
+- **Empilement** : décor → pots, panier, voile, tuteurs, pierre → outils du mur → pioche, bêche, grelinette → arrosoir → `cadre`.
+- **Silhouettes** : vérifiées sur la planche (sécateur, pioche). Masque = toutes les couches de manche + tête à la même ancre, une
+  seule teinte ; il se pose à la place de l'outil.
+- **Plusieurs paniers** : `PlacesAppentis.cs` les répète décalés de 6 px ; un tel décalage en perspective n'a pas été essayé (à voir au ④).
+- **Pour ③** : `require('./interieur_outil')(nom, { nom: 'appentis', places })` donne `interieur_appentis_outil_<nom>` (hache,
+  broyeur). `I.deplacer(ctx.S, place)` pose à sa place toute forme D166 sculptée autour de l'origine (patron :
+  `interieur_abri_objets.js`). `controle_perspective.composer(man, objets)` accepte les objets avant le cadre.
+- **Écarts au ① / à D166** (planche lue) :
+  (a) **râtelier déplacé et panneau recuit** (seule pose de `interieur_abri` recuite) : aux places du ①, la grelinette (manches écartés
+  à ±29 cm au sol) entrait dans le mur droit et mordait la bêche ; elle a maintenant DEUX encoches, une par manche ;
+  (b) **fûts à bouts plats** (en place seulement) : la panse de l'arrosoir était un tube à calottes, 10 cm sous le plancher et anse
+  avalée ; la trémie du broyeur en profitera au ③ (non essayé) ;
+  (c) **tuteurs en biais** (45° au lieu de 70°) et traits du voile grossis : illisibles sinon.
+  Les recettes ortho touchées restent identiques à l'octet (recuits comparés : objets, arrosoir, scie, hache).
+- **Temps** : les 11 familles = **1,8 min CPU, 17 s réelles** [VM, n=1, charge 2-3], assemblage compris ; râtelier ~6 s. Porte 30 min tenue.
+  **Poids** : PNG 5 750 o + JSON 25 103 o au total.
+- **Planche** `planche/abri_outils.png` (`node tools/splat/controle_perspective_objets.js SORTIE.png`) : en haut tout rangé, neuf ; en bas
+  serpe rouillée, scie émoussée, bêche au manche cassé, silhouettes. `abri_decor.png` refaite.
+- **À juger au F5** : bêche au manche cassé suspendue en l'air (la tête garde sa hauteur, comme en D166) ; coupe-branches dont le
+  crochet passe entre les deux bras ; pas d'ombre portée des objets sur le mur ni le sol (cuits à part) ; voile roulé petit (~18 px).
+
 ## REPRISE
-① fait. Lancer ② `02_outils_en_place.md` (lire §① ci-dessus). F5 en fin de série.
+①② faits. Lancer ③ `03_appentis_ressources.md` (lire §① et §② ci-dessus). F5 en fin de série.

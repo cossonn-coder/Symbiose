@@ -33,12 +33,16 @@ const PLACES = {
   // Mur à outils : outil pendu par son ancre (bout du manche) au crochet.
   coupe_branches: [-92, Y_CROCHET, Z_CROCHET], scie: [-70, Y_CROCHET, Z_CROCHET], serpe: [-51, Y_CROCHET, Z_CROCHET],
   secateur: [-33, Y_CROCHET, Z_CROCHET], greffoir: [-17, Y_CROCHET, Z_CROCHET],
-  // Râtelier : bout du manche au sol. Sol : pied de l'objet.
-  pioche: [62, 0, Z_RATELIER], beche: [95, 0, Z_RATELIER], grelinette: [126, 0, Z_RATELIER], arrosoir: [-105, 0, 75],
+  // Râtelier : bout du manche au sol. Écarts réglés au ② pour qu'aucun outil n'en morde un autre ni le mur
+  // droit (têtes : pioche ±25, bêche ±9, grelinette ±22 ; ses deux manches s'écartent à ±29 au sol).
+  pioche: [50, 0, Z_RATELIER], beche: [84, 0, Z_RATELIER], grelinette: [121, 0, Z_RATELIER],
+  // Sol : pied de l'objet.
+  arrosoir: [-105, 0, 75],
   // Étagère : pied sur le dessus de la tablette.
   pots: [-98, Y_TABLETTE, Z_TABLETTE], paniers: [-75, Y_TABLETTE, Z_TABLETTE], voile: [-52, Y_TABLETTE, Z_TABLETTE],
   tuteurs: [-30, Y_TABLETTE, Z_TABLETTE], pierre: [-5, Y_TABLETTE, Z_TABLETTE],
 };
+const COU_GRELINETTE = 18.4;   // demi-écart de ses deux manches à la hauteur de la traverse (une encoche chacun)
 const xs = noms => noms.map(n => PLACES[n][0]);
 
 const PANNEAUX = {
@@ -49,7 +53,7 @@ const PANNEAUX = {
   sol: (ctx, h) => B.plancher(ctx, h, PLANCHER),
   outils: (ctx, h) => M.plancheOutils(ctx, h, [-55, 85, 4], [52, 42], xs(['coupe_branches', 'scie', 'serpe', 'secateur', 'greffoir']), Y_CROCHET, K),
   etagere: (ctx, h) => M.etagere(ctx, h, [-52, Y_TABLETTE - 1.3, Z_TABLETTE], 62, K),
-  ratelier: (ctx, h) => M.ratelier(ctx, h, 40, 146, 0, 72, xs(['pioche', 'beche', 'grelinette']), K),
+  ratelier: (ctx, h) => M.ratelier(ctx, h, 40, 146, 0, 72, [...xs(['pioche', 'beche']), ...[-1, 1].map(s => PLACES.grelinette[0] + s * COU_GRELINETTE)], K),
   cadre: (ctx, h) => B.cadre(ctx, h, BOIS),
 };
 const POSES = Object.keys(PANNEAUX);

@@ -25,6 +25,11 @@
 // ATTACHE = l'ANCRE (cm, repère de la forme) : bout du manche (crochet, ou sol du râtelier), pied
 // (objet debout), fil du taillant (hache plantée). La vue pose l'ancre sur la place de l'objet.
 //
+// À SA PLACE EN PERSPECTIVE (sprint PERSPECTIVE DES INTÉRIEURS ②, D185) : `interieurOutil(nom, piece)`,
+// piece = { nom: 'abri', places: PLACES } → `interieur_<piece>_outil_<nom>` : même forme, mêmes poses et
+// couches, sculptée à `places[nom]` et photographiée par la caméra commune ; attache = la place projetée
+// (`notes.ancre_px`). Sans `piece` : l'outil ortho de D166, inchangé.
+//
 // 📖 Pédagogie : réutiliser un dessin 3D sous un autre angle, c'est n'appliquer qu'une matrice de
 // rotation à tous ses points ET à tous ses axes — comme on remonte une pièce sur un autre gabarit.
 'use strict';
@@ -48,40 +53,58 @@ const FACE = {
 
 const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-// Rotation (repère de la forme → ink de la scène) : colonnes = images de x, y, z.
-function rotation(nom) {
-  const o = ORIENT[nom], X = I.dir(o.x), Zz = I.dir(o.z), Y = croix(Zz, X);
+// Rotation (repère de la forme → ink ; `dir` = identité → cm de la scène) : colonnes = images de x, y, z.
+function rotation(nom, dir = I.dir) {
+  const o = ORIENT[nom], X = dir(o.x), Zz = dir(o.z), Y = croix(Zz, X);
   return v => [0, 1, 2].map(i => X[i] * v[0] + Y[i] * v[1] + Zz[i] * v[2]);
 }
 
 // `S` vu par la forme : rote positions et axes, détasse les demi-axes portés par y.
-function sculpteur(S, R) {
+// `plat` (outil en place) : un gros FÛT vertical (≥ 5 cm : panse d'arrosoir, trémie) a des bouts plats. En
+// tube, sa calotte ronde passait 10 cm sous le plancher et avalait l'anse (planche ② lue).
+function sculpteur(S, R, plat = false) {
+  const fut = (a, b, r0) => plat && r0 >= 5 * CM && Math.hypot(...a.map((v, i) => v - b[i])) > r0;
   const axes = ax => ax || [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   const detasse = (r, ax) => (Array.isArray(r) ? r.map((v, i) => (Math.abs(ax[i][1]) > 0.99 ? v / OBLIQUE : v)) : r);
   const pose = (r, o) => { const ax = axes(o.ax); return [detasse(r, ax), { ...o, ax: ax.map(R) }]; };
   return {
-    tube: (pts, r0, r1, k, o) => S.tube(pts, r0, r1, k, o),   // points déjà rotés par P
+    // points déjà rotés par P
+    tube: (pts, r0, r1, k, o) => (pts.length === 2 && fut(pts[0], pts[1], r0)
+      ? S.lathe(pts[0], Math.hypot(...pts[0].map((v, i) => v - pts[1][i])), [r0, r1], k, { ...o, ax: axes().map(R) })
+      : S.tube(pts, r0, r1, k, o)),
     ball(c, r, k, o = {}) { const [rr, oo] = pose(r, o); return S.ball(c, rr, k, oo); },
     box(c, d, k, o = {}) { const [dd, oo] = pose(d, o); return S.box(c, dd, k, oo); },
   };
 }
 
-function interieurOutil(nom) {
+// Champs de recette propres à un outil cuit à sa place : nom, vue, caméra, notes.
+function enPlace(nom, piece, orient, ancre, f) {
+  const place = piece.places[nom];
+  // Centre de la forme (son 0 après `o`), vu depuis l'ancre posée sur la place : la fenêtre l'entoure.
+  const c = rotation(orient, v => v)(ancre.map((v, i) => -(v + f.o[i]))).map((v, i) => v + place[i]);
+  return { nom: `interieur_${piece.nom}_outil_${nom}`, vue: [`Interieur.${piece.nom}.outil.${nom}`],
+    perspective: () => I.aSaPlace(place, c, f.rayon + 5), notes: { place_cm: place, ancre_px: I.ancrePx(place) } };
+}
+
+function interieurOutil(nom, piece = null) {
   const f = require('./outil_formes')[nom], [orient, ancre] = FACE[nom];
   const poses = [...(f.lame ? ['tete_nette', 'tete_emoussee'] : ['tete']), ...(f.manche ? ['manche', 'moignon'] : [])];
   const R = rotation(orient), A = ancre.map((v, i) => (v + f.o[i]) * CM);
+  const p = piece && enPlace(nom, piece, orient, ancre, f);
   return recette({
     nom: 'interieur_outil_' + nom, rayonCm: 2 * f.rayon + 5, variantes: poses.length,
     lacets: 1, inclinaisons: [0], paliers: [I.Z], couches: f.couches, soleilFixe: I.SOLEIL,
     poses: Object.fromEntries(poses.map((p, i) => [p, i])), vue: ['Interieur.outil.' + nom],
-    notes: { orientation: orient, ancre_cm: ancre, dims_cm: f.dims, px_par_cm: +I.PX_CM.toFixed(4),
+    ...p,
+    notes: { orientation: orient, ancre_cm: ancre, dims_cm: f.dims, ...(p ? p.notes : { px_par_cm: +I.PX_CM.toFixed(4) }),
       attache: { pendu: 'crochet (bout du manche)', ratelier: 'bout du manche au sol', debout: 'pied au sol',
         plantee: 'fil du taillant (dessus du billot)' }[orient],
       pieces: 'tete* puis manche|moignon à la même attache ; rouille = teinte de `metal`' },
     sculpter(ctx, h) {
       const P = q => R(q.map((v, i) => v - A[i]));
+      const S = p ? I.deplacer(ctx.S, p.notes.place_cm) : ctx.S;
       const pose = poses[ctx.variante];
-      const c = { ...ctx, P, S: sculpteur(ctx.S, R), o: f.o, nette: pose === 'tete_nette', k: n => ctx.mat(f.couches.indexOf(n)) };
+      const c = { ...ctx, P, S: sculpteur(S, R, !!p), o: f.o, nette: pose === 'tete_nette', k: n => ctx.mat(f.couches.indexOf(n)) };
       if (pose.startsWith('tete')) f.tete(c, h);
       else f.manche(c, pose === 'moignon', h);
       return [];

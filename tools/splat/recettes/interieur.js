@@ -87,4 +87,12 @@ function aSaPlace(ancre, centre, rayon) {
   return { cam: CAMERA, ancre: a, fenetre: [x0, y0, Math.ceil(Math.max(...px.map(p => p[0]))) + 1 - x0, Math.ceil(Math.max(...px.map(p => p[1]))) + 1 - y0] };
 }
 
-module.exports = { CAMERA, PIECE, projeter, ancrePx, pleinCadre, aSaPlace, D, H, V, Z, PX_CM, CADRE_PX, CADRE_CM, SOLEIL, AXES, RES, pt, dir, incline, bloc, tube, boule };
+// Sculpteur DÉPLACÉ : le même `S`, tout décalé de `place` (cm). Une forme D166 sculptée autour de
+// l'origine se pose ainsi À SA PLACE sans être réécrite (②, D185).
+function deplacer(S, place) {
+  const d = pt(place), q = c => add(c, d);
+  return { tube: (pts, ...r) => S.tube(pts.map(q), ...r), ball: (c, ...r) => S.ball(q(c), ...r),
+    box: (c, ...r) => S.box(q(c), ...r), lathe: (c, ...r) => S.lathe(q(c), ...r) };
+}
+
+module.exports = { CAMERA, PIECE, projeter, ancrePx, pleinCadre, aSaPlace, deplacer, D, H, V, Z, PX_CM, CADRE_PX, CADRE_CM, SOLEIL, AXES, RES, pt, dir, incline, bloc, tube, boule };

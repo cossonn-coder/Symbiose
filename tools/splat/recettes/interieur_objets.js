@@ -47,26 +47,28 @@ function pots(ctx) {
 }
 
 // Voile roulé : rouleau couché en profondeur (axe vers l'œil, tourné de 25°), spirale creusée au
-// bout, deux ficelles.
-function voile(ctx, h) {
+// bout (`tours`, rayon `rs` du trait), deux ficelles (rayon `rf`).
+function voile(ctx, h, tours = 2.6, rs = 0.3, rf = 0.3) {
   const r = 4.5, L = 24, a = 0.45, u = [Math.sin(a), 0, Math.cos(a)], a2 = [Math.cos(a), 0, -Math.sin(a)];
   const c = [0, r, 0], bout = B.v.add(c, B.v.mul(u, L / 2));
   ctx.S.lathe(I.pt(B.v.add(c, B.v.mul(u, -L / 2))), L * CM, [r * CM, r * CM], ctx.mat(K.voile),
     { res: 0.03, ax: B.axes(a2, u, [0, 1, 0]) });
   const sp = [];
-  for (let i = 0; i <= 40; i++) { const t = i / 40, q = 0.6 + (r - 1) * t, th = 2 * Math.PI * 2.6 * t; sp.push(B.v.comb([bout, 1], [a2, q * Math.cos(th)], [[0, 1, 0], q * Math.sin(th)])); }
-  I.tube(ctx, sp, 0.3, 0.3, K.voile, true);
-  for (const s of [-L * 0.28, L * 0.28]) B.lien(ctx, B.v.add(c, B.v.mul(u, s)), [0, 1, 0], a2, r + 0.15, 1, K.lien, 0.3);
+  for (let i = 0; i <= 40; i++) { const t = i / 40, q = 0.6 + (r - 1) * t, th = 2 * Math.PI * tours * t; sp.push(B.v.comb([bout, 1], [a2, q * Math.cos(th)], [[0, 1, 0], q * Math.sin(th)])); }
+  I.tube(ctx, sp, rs, rs, K.voile, true);
+  for (const s of [-L * 0.28, L * 0.28]) B.lien(ctx, B.v.add(c, B.v.mul(u, s)), [0, 1, 0], a2, r + 0.15, 1, K.lien, rf);
 }
 
-// Tuteurs : 12 baguettes de noisetier de 2 cm, couchées en profondeur (axe à 70° de x), liées.
-function tuteurs(ctx, h) {
-  const { u, a1, a2 } = B.couche(-1.22), d = 2, n = 12, R = (d / 2) * Math.sqrt(n / 0.82);
+// Tuteurs : 12 baguettes de noisetier de 2 cm, couchées en profondeur (axe à 70° de x : `angle`), liées.
+function tuteurs(ctx, h, angle = -1.22) {
+  const { u, a1, a2 } = B.couche(angle), d = 2, n = 12, R = (d / 2) * Math.sqrt(n / 0.82);
   B.botte(ctx, h, { c: [0, R * 0.9 + d / 2, 0], u, a1, a2, L: 44, d, n, ecrase: 0.9, k: K,
     liens: [-12, 12], g: 50 });
 }
 
 const OBJETS = { panier, pots, voile, tuteurs };
+
+const DEMI = { panier: 13, pots: 12, voile: 15, tuteurs: 24 };   // demi-emprise (cm), fenêtre de la photo en place
 
 module.exports = recette({
   nom: 'interieur_objets', rayonCm: 30, variantes: POSES.length,
@@ -76,3 +78,4 @@ module.exports = recette({
     places: { panier: 'paniers', pots: 'pots', voile: 'voile', tuteurs: 'tuteurs' } },
   sculpter(ctx, h) { OBJETS[POSES[ctx.variante]](ctx, h); return []; }
 });
+Object.assign(module.exports, { COUCHES, POSES, OBJETS, DEMI });   // recuits en place (interieur_abri_objets.js, D185)
