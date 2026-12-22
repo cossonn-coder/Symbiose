@@ -43,6 +43,7 @@ from sim.actions.deblocage import marquer_action, evaluer_deblocages, condition_
 from sim.actions.paillage import mulch_stock
 from sim.outils import OUTILS, MATERIAUX, _possede, est_objet, rangement_pret
 from sim import outils_objets as OO
+from sim.brouette import trop_lourd
 from sim.outils_usure import lieu_abri   # ABRI DE JARDIN ① : où arrive un outil hors colis
 
 CLE = "boite"
@@ -146,7 +147,9 @@ def _recevoir_outil(game_state: dict, player: str, outil: str) -> None:
     # l'Atelier a été démonté pendant que le colis voyageait.
     if "rangement" in spec and rangement_pret(game_state, player, spec):
         rangé = spec["rangement"]
-    if spec["en_main"] and len(OO.portes(game_state, player)) < OO.capacite(game_state, player):
+    # BROUETTE ① : le broyeur trop lourd va tout droit à l'abri si aucune brouette ne suit.
+    if (spec["en_main"] and OO.place_pour(game_state, player, outil)
+            and not trop_lourd(game_state, player, outil)):
         obj.update(lieu="porte", retour=rangé)
     else:
         obj.update(lieu=rangé, retour=rangé)

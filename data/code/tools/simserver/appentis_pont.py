@@ -19,6 +19,9 @@ charge de bois que la vue dessine (fagots, osier compris, + bois mêlé), en MOT
 INTÉRIEUR ATELIER ① (D185, 0.6.45) : `construire` prend `q` (et `sur`, 0.6.46) ; `paniers_qualite` (un mot
 par panier tressé, dans l'ordre) et `tuteurs_qualite` disent le soin mis, sans autre effet.
 
+BROUETTE ① (D153 §5, 0.6.47) : recette `brouette` (`lot` = le fagot des brancards) ;
+`recettes` d'un fagot peut contenir `brouette` ; `bois_brouette` = le bois y est-il en tout.
+
 Lecture pure pour le snapshot (aucune clé créée). Opt-in joueur, hors tick → golden
 neutre.
 """
@@ -91,7 +94,7 @@ def bloc_appentis(gs: dict, player: str) -> dict | None:
         return None
     fagots = [{"id": f["id"], "texte": fagot_en_mots(f),
                "quantite": quantite_en_mots(f["masse"]),
-               "recettes": [r for r in ("manche", "tuteurs") if AC.convient(r, f)]}
+               "recettes": [r for r in AC.FAGOT_AU_CHOIX if AC.convient(r, f)]}
               for f in ap["fagots"]]
     bm = ap["bois_mele"]
     mele = None
@@ -100,6 +103,7 @@ def bloc_appentis(gs: dict, player: str) -> dict | None:
         mele = f"bois mort mêlé, {etat} — {quantite_en_mots(bm['masse'])}"
     feuilles = (gs.get("mulch_stock") or {}).get("feuilles", 0.0)
     return {"fagots": fagots, "bois_mele": mele,
+            "bois_brouette": AC.bois_brouette(gs, player) is not None,   # 0.6.47
             "osier": AP.masse_osier(gs, player) >= AC.MASSE_PANIER,
             "feuilles": quantite_en_mots(feuilles) if feuilles > 0.0 else None,
             "paniers": ap["paniers"], "tas": tas_en_mots(ap),

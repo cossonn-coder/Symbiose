@@ -11,10 +11,13 @@ l'outil n'existait nulle part. Ici chaque outil possédé a un LIEU :
                 dans un monde de jeu ; l'appentis n'y garde que la hache ;
   - `main`    : tenu — l'outil ACTIF, un seul à la fois ;
   - `porte`   : sur soi, pas en main (INVENTAIRE DES OUTILS ①, D153 §2) ;
-  - `boite`   : colis livré pas encore pris (le ④ s'en servira).
+  - `boite`   : colis livré pas encore pris (le ④ s'en servira) ;
+  - `suit`    : la brouette seule (BROUETTE ①) — elle accompagne le joueur sans occuper
+                de place ; ses effets vivent dans `sim/brouette.py`.
 
 INVENTAIRE (D153 §2, retour F5 de D149) : un outil ramassé RESTE SUR SOI. `main` +
-`porte` = les outils portés, bornés par `capacite` (2, +1 avec un panier). Saisir un
+`porte` = les outils portés, bornés par `capacite` (2, +1 avec un panier, +3 avec
+la brouette ; le broyeur compte pour 2 places, `encombrement`). Saisir un
 autre outil ne repose plus rien : l'ancien actif passe `porte`. Armer un geste dont
 l'outil est porté en fait l'actif, sans coût (`armer`). Poser au jardin est un geste
 VOLONTAIRE (`poser`) ; `reposer` ne survit que pour compatibilité (obsolète).
@@ -42,7 +45,7 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from fields.noise import _hash_noise
-from sim import vigueur
+from sim import brouette, vigueur
 from sim.appentis import lire as lire_appentis   # compteur de paniers (capacité)
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
@@ -100,11 +103,39 @@ def portes(game_state: dict, player: str) -> list[str]:
 
 def capacite(game_state: dict, player: str) -> int:
     """Combien d'outils l'avatar peut porter. POINT D'EXTENSION : chaque contenant
-    ajoute son bonus ici (panier aujourd'hui ; la brouette, +3, au sprint ④)."""
+    ajoute son bonus ici (le panier ; la brouette qui suit, BROUETTE ①)."""
     n = CAPACITE_BASE
     if (lire_appentis(game_state, player) or {}).get("paniers", 0) >= 1:
         n += BONUS_PANIER
-    return n
+    return n + brouette.bonus_capacite(game_state, player)
+
+
+def encombrement(game_state: dict, player: str) -> int:
+    """Places occupées par les outils sur soi (BROUETTE ① : le broyeur en prend deux)."""
+    return sum(brouette.places(o) for o in portes(game_state, player))
+
+
+def place_pour(game_state: dict, player: str, outil: str) -> bool:
+    """Reste-t-il de quoi prendre `outil` sur soi ? Lecture pure."""
+    return (encombrement(game_state, player) + brouette.places(outil)
+            <= capacite(game_state, player))
+
+
+def _avec_soi(obj: dict) -> bool:
+    """Porté, ou qui suit : ce qu'on peut poser ou ranger."""
+    return obj["lieu"] in SUR_SOI or obj["lieu"] == brouette.SUIT
+
+
+def _refus_quitter(game_state: dict, player: str, outil: str) -> str | None:
+    """On ne laisse pas la brouette CHARGÉE : ce qu'elle porte ne tiendrait pas dans les
+    bras (ou ne se porte pas). None si `outil` peut quitter le joueur. Lecture pure."""
+    if outil != brouette.BROUETTE:
+        return None
+    sans = capacite(game_state, player) - brouette.bonus_capacite(game_state, player)
+    if (encombrement(game_state, player) > sans
+            or any(brouette.est_machine(o) for o in portes(game_state, player))):
+        return "la brouette est chargée : pose ou range d'abord des outils"
+    return None
 
 
 def _activer(objs: dict, outil: str) -> None:
@@ -245,8 +276,14 @@ def saisir(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
         return True, f"{outil} déjà en main"
     if obj["lieu"] == "boite":
         return False, f"{outil} : le colis attend à la boîte aux lettres"
+    if OUTILS[outil].get("suit"):   # BROUETTE ① : elle suit, elle n'occupe aucune place
+        if obj["lieu"] != brouette.SUIT:
+            obj.update(lieu=brouette.SUIT, retour="jardin")
+        return True, f"la {outil} te suit"
     if obj["lieu"] != "porte":
-        if len(portes(game_state, player)) >= capacite(game_state, player):
+        if brouette.trop_lourd(game_state, player, outil):
+            return False, f"{outil} : {brouette.REFUS_LOURD}"
+        if not place_pour(game_state, player, outil):
             return False, "les mains pleines"
         obj["retour"] = obj["lieu"]
     _activer(objs, outil)
@@ -272,8 +309,11 @@ def poser(game_state: dict, player: str, outil: str, x_cm, y_cm) -> tuple[bool, 
     """Geste VOLONTAIRE (0 Vigueur) : l'outil porté retombe au jardin au point
     MONDE donné (borné au monde). Il y rouillera comme tout outil laissé dehors."""
     obj = (objets(game_state, player) or {}).get(outil)
-    if obj is None or obj["lieu"] not in SUR_SOI:
+    if obj is None or not _avec_soi(obj):
         return False, f"{outil} : pas sur toi"
+    refus = _refus_quitter(game_state, player, outil)
+    if refus is not None:
+        return False, refus
     lx, ly = _etendue_monde(game_state)
     x = min(max(float(x_cm), 0.0), lx)
     y = min(max(float(y_cm), 0.0), ly)
@@ -299,8 +339,11 @@ def ranger(game_state: dict, player: str, outil: str | None = None,
     if refus is not None:
         return False, refus
     obj = (objets(game_state, player) or {}).get(outil)
-    if obj is None or obj["lieu"] not in SUR_SOI:
+    if obj is None or not _avec_soi(obj):
         return False, f"{outil} : pas sur toi"
+    refus = _refus_quitter(game_state, player, outil)
+    if refus is not None:
+        return False, refus
     if vigueur.spend(game_state, player, COUT_RANGER) < 1.0:
         return False, "trop las pour aller ranger"
     lieu = lieu or lieu_rangement(game_state, player, outil)
@@ -323,7 +366,8 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     """Pour l'AUTOMATE : s'il possède l'outil du geste et ne le tient pas, il va le
     chercher (où qu'il soit, hors colis). Il ne reçoit rien qu'il ne possède pas.
     Inventaire plein → il range d'abord à l'abri (sans Vigueur) le porté activé le
-    moins récemment : l'automate ne se bloque jamais."""
+    moins récemment, autant de fois qu'il faut : l'automate ne se bloque jamais. Une
+    machine trop lourde (broyeur sans brouette) reste où elle est."""
     objs = objets(game_state, player)
     outil = outil_servant(objs, verbe)
     if outil is None or objs is None or outil not in objs:
@@ -331,11 +375,14 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     lieu = objs[outil]["lieu"]
     if lieu in ("main", "boite"):
         return
-    if lieu != "porte" and len(portes(game_state, player)) >= capacite(game_state, player):
+    if lieu != "porte" and brouette.trop_lourd(game_state, player, outil):
+        return
+    while (lieu != "porte" and portes(game_state, player)
+           and not place_pour(game_state, player, outil)):
         vieux = min(portes(game_state, player),
                     key=lambda o: objs[o].get("activation", 0))
-        lieu = lieu_rangement(game_state, player, vieux)
-        objs[vieux].update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
+        abri = lieu_rangement(game_state, player, vieux)
+        objs[vieux].update(lieu=abri, retour=abri, x_cm=None, y_cm=None)
     saisir(game_state, player, outil)
 
 
@@ -350,6 +397,7 @@ def bloc_outils(game_state: dict, player: str) -> list[dict]:
              "x_cm": objs[outil]["x_cm"], "y_cm": objs[outil]["y_cm"],
              "provenance": OUTILS[outil]["provenance"],
              "gestes": list(OUTILS[outil]["gestes"]),
+             "places": brouette.places(outil),   # cases d'inventaire (BROUETTE ①)
              "etat": etat_lisible(outil, objs[outil]),
              "huile": huile_lisible(objs[outil]),   # mot ou None (INTÉRIEUR ATELIER ①)
              "pieces": dict(objs[outil]["pieces"])}

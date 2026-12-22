@@ -121,6 +121,7 @@ OUTILS: dict[str, dict] = {
         "cout_vigueur": 60.0,   # placeholder, calibrage F5
         "offre": True,
         "gestes": ("broyer",), "en_main": True,
+        "places": 2, "pousse": True,   # BROUETTE ① : une machine se pousse, ne se porte pas
         "pieces": ("metal",), "provenance": "catalogue",
     },
     "pots": {
@@ -208,6 +209,17 @@ OUTILS: dict[str, dict] = {
         "gestes": ("poser_bac",), "en_main": False,
         "pieces": (), "provenance": "catalogue",
     },
+    # --- La BROUETTE (sprint BROUETTE ①, D153 §5) ----------------------------------
+    # Construite à l'Atelier, jamais vendue (`cout_vigueur` 0 = hors catalogue, même dans
+    # un monde sans outils incarnés). Ses règles vivent dans `sim/brouette.py`. Pièce
+    # `manche` = ses brancards de bois : ils pourrissent dehors et se refont pareil.
+    "brouette": {
+        "marqueur": "posseder_brouette",
+        "cout_vigueur": 0.0,
+        "offre": False,
+        "gestes": (), "en_main": False, "suit": True,
+        "pieces": ("manche",), "provenance": "atelier",
+    },
     # --- Objet d'ÉTABLI du kit de départ (ABRI DE JARDIN ①, D185 §4) --------------
     # La pierre à aiguiser n'ouvre aucun geste : elle est REQUISE pour affûter dans un
     # monde à abri (`sim/outils_usure.affuter`). Posée rangée à l'abri à l'ouverture
@@ -285,6 +297,10 @@ OUTILS: dict[str, dict] = {
 #                    Toute lame porte aussi `metal` : elle rouille dehors (doc §3) ;
 #   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③),
 #                    `depart` (kit de départ rangé à l'abri : la pierre, ABRI DE JARDIN ①).
+# Clés optionnelles de BROUETTE ① (lues par `sim/brouette.py` et `sim/outils_objets.py`) :
+#   - `places` : places d'inventaire occupées (défaut 1) ;
+#   - `pousse` : machine à pousser, transportable seulement avec la brouette ;
+#   - `suit`   : saisi, l'objet SUIT le joueur au lieu d'aller en main (aucune place).
 # OUTILS INCARNÉS ④ : `offre` veut désormais dire « au CATALOGUE » (commande livrée
 # par colis, `sim/catalogue.py`) ; `cout_vigueur` = prix de la commande. L'Atelier ne
 # vend plus rien.

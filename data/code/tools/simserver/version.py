@@ -1111,7 +1111,17 @@ from __future__ import annotations
 #       `affuter`, `construire`, `derouiller`, `huiler` acceptent `sur?` (booléen : geste
 #       sûr, q = 1 ; refus en mots sans dépense si `sur_possible` est faux). Technique
 #       NEUVE `entretien-des-outils`. Golden neutre.
-ENGINE_VERSION = "0.6.46"
+# 0.6.47 (BROUETTE ①, D153 §5) : `construire {recette: "brouette", lot?}` ; `player.outils`
+#       gagne `brouette` (lieu NEUF `suit` : elle accompagne le joueur, x_cm/y_cm = son
+#       dernier geste, null avant le premier ; pièce `manche` = brancards, provenance
+#       `atelier`) et, sur chaque outil, `places` (broyeur 2, sinon 1) ; `capacite_outils`
+#       +3 tant qu'elle suit, brancards entiers. `saisir_outil` / `poser_outil` /
+#       `ranger_outil` l'acceptent (laisser une brouette chargée : refus en mots). Broyeur
+#       saisissable avec elle seule ; sans elle `broyer` marche à 4 m de la machine, sinon
+#       `result.refus = "outil_trop_lourd"` + `outil_requis`, sans dépense.
+#       `player.appentis.bois_brouette` (booléen) ; `fagots[*].recettes` peut contenir
+#       `brouette`. Golden neutre.
+ENGINE_VERSION = "0.6.47"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

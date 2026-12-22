@@ -46,7 +46,9 @@ GLANAGE_RENDEMENT = 2.0
 
 # OUTILS INCARNÉS ③ — le BOIS MORT se glane aussi, dans les mondes qui ont un
 # appentis (opt-in : ailleurs le bois reste au sol, comportement d'avant). Une
-# BRASSÉE par geste à mains nues ; le panier d'osier en porte le double.
+# BRASSÉE par geste à mains nues ; le panier d'osier en porte le double, la brouette qui
+# suit aussi (BROUETTE ①, cumulable). La litière TENDRE, elle, est déjà ramassée en entier
+# à chaque geste : la doubler créerait de la matière.
 # Placeholders F5 (même unité que la litière `bois` : 1,0 ≈ 33 cm de branche).
 BRASSEE_BOIS = 1.0
 PANIER_FACTEUR = 2.0
@@ -165,6 +167,9 @@ def glaner(game_state: dict, player: str, eco, r: int, c: int) -> float:
     if bois is not None:
         age = bois.age_sem
         brassee = BRASSEE_BOIS * (PANIER_FACTEUR if ap["paniers"] > 0 else 1.0)
+        if "outils_objets" in game_state:   # BROUETTE ① : paresseux (sim.outils importe sim.actions)
+            from sim.brouette import facteur_glanage
+            brassee *= facteur_glanage(game_state, player)
         pris = eco.retirer_litiere(r, c, "bois", brassee)
         appentis.ajouter_bois_mele(game_state, player, pris, age)
     eco.litiere[r][c] = [p for p in eco.litiere[r][c] if p.tissu not in TISSUS_GLANABLES]

@@ -163,7 +163,7 @@ class ActionsMixin:
 
         # OUTILS INCARNÉS ① (0.6.30) : un geste à outil sans l'outil EN MAIN est
         # refusé ICI, avant tout routage — donc avant toute dépense de Vigueur.
-        refus = refus_sans_outil(gs, player, verb, bilan)
+        refus = refus_sans_outil(gs, player, verb, bilan, target)
         if refus is not None:
             return refus
 

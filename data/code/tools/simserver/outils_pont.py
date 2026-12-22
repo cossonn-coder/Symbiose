@@ -31,6 +31,11 @@ seule quand l'abri existe) vit dans `sim/outils_usure.refus_lieu`.
 INTÉRIEUR ATELIER ① (D185, 0.6.45) : `affuter {outil, avec?, q?}` — `avec` = `pierre`
 (défaut) | `meule`, `q` ∈ [0, 1] (défaut 1), `sur?` = geste sûr (0.6.46). Dérouiller, huiler : `etabli_pont.py`.
 
+BROUETTE ① (D153 §5, 0.6.47) : `saisir_outil {brouette}` → lieu `suit` (elle avance au
+point de chaque geste réussi) ; `poser_outil` / `ranger_outil` la laissent, refusés tant
+qu'elle est chargée. Le broyeur ne se saisit qu'avec elle ; sans elle, `broyer` marche à
+portée de la machine, sinon refus `outil_trop_lourd`.
+
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
 Opt-in joueur, hors tick → golden neutre.
@@ -38,6 +43,7 @@ Opt-in joueur, hors tick → golden neutre.
 from __future__ import annotations
 
 from constants import PLOT_CM
+from sim import brouette as BR
 from sim import vigueur as V
 from sim import outils_objets as OO
 from sim import outils_usure as OU
@@ -64,11 +70,22 @@ def point_monde(gs: dict, target: dict):
     return tile.origin_x_cm + x, tile.origin_y_cm + y
 
 
-def refus_sans_outil(gs: dict, player: str, verb: str, bilan):
+def refus_sans_outil(gs: dict, player: str, verb: str, bilan, target: dict):
     """Le `bilan` de refus si `verb` demande un outil qui n'est pas en main, sinon
     None. Aucune Vigueur dépensée. `refus = "outil_absent"` + `outil_requis` = clés
     métier stables que la vue exploite (message diégétique, objet à aller chercher)."""
     outil = OO.refus_outil(gs, player, verb)
+    # BROUETTE ① : une machine sert aussi SUR PLACE, à sa portée ; plus loin, sans
+    # brouette pour l'amener, le refus dit pourquoi (colis non pris → refus ordinaire).
+    if BR.est_machine(outil):
+        obj = (OO.objets(gs, player) or {}).get(outil)
+        if BR.a_portee(gs, player, outil, point_monde(gs, target)):
+            outil = None
+        elif obj is not None and obj["lieu"] != "boite" and BR.trop_lourd(gs, player, outil):
+            b = bilan(False, 0.0, 0.0, f"{outil} : {BR.REFUS_LOURD}")
+            b["refus"] = "outil_trop_lourd"
+            b["outil_requis"] = outil
+            return b
     if outil is not None:
         b = bilan(False, 0.0, 0.0, f"pas l'outil sur toi ({outil})")
         b["refus"] = "outil_absent"
@@ -90,6 +107,7 @@ def apres_geste(gs: dict, player: str, verb: str, target: dict) -> None:
     (où le reposer)."""
     OU.user_au_geste(gs, player, verb)
     p = point_monde(gs, target)
+    BR.suivre(gs, player, verb, p)
     if p is not None:
         OO.noter_usage(gs, player, verb, *p)
 

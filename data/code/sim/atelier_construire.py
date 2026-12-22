@@ -4,7 +4,7 @@ L'ATELIER CONSTRUIT (sprint OUTILS INCARNÉS ③, D149) — à partir du bois de
 l'appentis (`sim/appentis.py`), contre Vigueur.
 Spec : `docs/joueur/outils/conception_outils_incarnes.md` §4.3.
 
-Trois recettes :
+Quatre recettes :
   - `manche`  : un fagot DROIT, gros comme un manche (2,5-4 cm), long d'au moins
                 80 cm, remplace le manche d'un outil RANGÉ à l'Atelier. Le manche
                 neuf prend les qualités du bois du fagot (`sim/bois_qualites.py`) ;
@@ -14,7 +14,11 @@ Trois recettes :
                 Gaston, marqueur `lettre_vannerie`). Le premier panier fait
                 découvrir la technique `vannerie` (découverte à l'usage) ;
   - `tuteurs` : un fagot droit et fin, assez long : pose le marqueur
-                `posseder_tuteurs` que lit la porte `palissage` (inchangée).
+                `posseder_tuteurs` que lit la porte `palissage` (inchangée) ;
+  - `brouette` : (BROUETTE ①, D153 §5) un fagot droit et gros pour les brancards, le
+                reste en bois de tout fagot sauf l'osier (caisse, roue de bois). Une seule
+                par avatar ; elle naît à l'Atelier (`sim/brouette.py`). Pas de mini-jeu :
+                `q` et `sur` y sont sans effet.
 
 APPENTIS VISIBLE ① (D153 §3 AP3) : dans un monde de JEU, on ne construit rien à
 l'appentis → refus « il te faudrait un atelier » (`sim/appentis_lieu.refus_construire`)
@@ -37,17 +41,21 @@ from sim import appentis as AP
 from sim.appentis_lieu import refus_construire, lire as lire_lieu
 from sim import mains, maitrise, vigueur
 from sim.bois_qualites import qualites
+from sim.brouette import BROUETTE
 from sim.outils import OUTILS
-from sim.outils_usure import RANGES, ATELIER, borner_q, effet_q, objet_present
+from sim.outils_objets import livrer
+from sim.outils_usure import (RANGES, ATELIER, atelier_bati, borner_q, effet_q, lieu_abri,
+                              objet_present)
 from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
                                    _a_evenement, condition_remplie)
 
-RECETTES = ("manche", "panier", "tuteurs")
+RECETTES = ("manche", "panier", "tuteurs", "brouette")
 ETAU = "etau"
 MAIN_DE = {"manche": "emmancher", "panier": "panier", "tuteurs": "tuteurs"}   # → `sim/mains.py`
+FAGOT_AU_CHOIX = ("manche", "tuteurs", "brouette")   # recettes où l'on désigne un `lot`
 
 # --- Placeholders de calibrage F5 (coût MODÉRÉ, sous `couts.MODERE` = 15) --------
-COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0}
+COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0, "brouette": 15.0}
 MANCHE_DIAM_CM = (2.5, 4.0)
 MANCHE_LONG_MIN_CM = 80.0
 MASSE_MANCHE = 1.0          # ~ 30 cm de brin au barème `BOIS_PAR_CM`
@@ -55,6 +63,9 @@ TUTEURS_DIAM_MAX_CM = 2.5
 TUTEURS_LONG_MIN_CM = 100.0
 MASSE_TUTEURS = 2.0
 MASSE_PANIER = 3.0
+MASSE_BROUETTE = 4.0        # tout compris
+BRANCARD_DIAM_MIN_CM = 3.0
+MASSE_BRANCARDS = 1.0       # part minimale du fagot droit (la longueur : celle d'un manche)
 VERT_MALUS = 0.5            # bois tout vert : chocs et tenue dehors × 0,5
 
 
@@ -63,6 +74,9 @@ def convient(recette: str, f: dict) -> bool:
         lo, hi = MANCHE_DIAM_CM
         return (f["droit"] and lo <= f["diam_cm"] <= hi
                 and f["longueur_cm"] >= MANCHE_LONG_MIN_CM and f["masse"] >= MASSE_MANCHE)
+    if recette == "brouette":   # le fagot des brancards
+        return (f["droit"] and f["diam_cm"] >= BRANCARD_DIAM_MIN_CM
+                and f["longueur_cm"] >= MANCHE_LONG_MIN_CM and f["masse"] >= MASSE_BRANCARDS)
     return (f["droit"] and f["diam_cm"] <= TUTEURS_DIAM_MAX_CM
             and f["longueur_cm"] >= TUTEURS_LONG_MIN_CM and f["masse"] >= MASSE_TUTEURS)
 
@@ -153,6 +167,42 @@ def _tuteurs(game_state: dict, player: str, lot, q: float) -> tuple[bool, str]:
     return True, "une botte de tuteurs appointés"
 
 
+def bois_brouette(game_state: dict, player: str, lot=None) -> list[dict] | None:
+    """Les fagots d'une brouette, brancards en tête, ou None si le bois manque. L'osier est
+    laissé aux paniers. Lecture pure (lue aussi par le pont)."""
+    brancards = _fagot(game_state, player, "brouette", lot)
+    if brancards is None:
+        return None
+    bois = [brancards] + [f for f in AP.lire(game_state, player)["fagots"]
+                          if f is not brancards and not AP.est_osier(f)]
+    return bois if sum(f["masse"] for f in bois) >= MASSE_BROUETTE else None
+
+
+def _brouette(game_state: dict, player: str, lot) -> tuple[bool, str]:
+    objs = (game_state.get("outils_objets") or {}).get(player)
+    if objs is None:
+        return False, "pas d'outils dans ce jardin"
+    if BROUETTE in objs:
+        return False, "tu as déjà une brouette"
+    bois = bois_brouette(game_state, player, lot)
+    if bois is None:
+        return False, "pas assez de bois à l'appentis, dont un fagot droit et gros pour les brancards"
+    if not _payer(game_state, player, "brouette"):
+        return False, "trop las pour monter une brouette"
+    livrer(game_state, player, BROUETTE, ATELIER if atelier_bati(game_state, player)
+           else lieu_abri(game_state, BROUETTE))
+    objs[BROUETTE]["bois"] = bois_du_manche(bois[0])
+    reste = MASSE_BROUETTE
+    for f in bois:
+        pris = min(reste, f["masse"])
+        AP.retirer(game_state, player, f, pris)
+        reste -= pris
+        if reste <= 1e-9:
+            break
+    marquer_action(game_state, player, OUTILS[BROUETTE]["marqueur"])
+    return True, "une brouette, roue de bois et brancards neufs"
+
+
 def construire(game_state: dict, player: str, recette: str, lot=None,
                outil: str | None = None, q: float = 1.0,
                sur: bool = False) -> tuple[bool, str]:
@@ -167,6 +217,8 @@ def construire(game_state: dict, player: str, recette: str, lot=None,
         return False, f"recette inconnue : {recette!r}"
     if recette == "manche" and outil not in OUTILS:
         return False, f"outil inconnu : {outil!r}"
+    if recette == "brouette":
+        return _brouette(game_state, player, lot)
     action = MAIN_DE[recette]
     q = mains.qualite(game_state, player, action, q, sur)
     if q is None:
