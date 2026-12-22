@@ -15,7 +15,7 @@ Doc §3.1, §3.2 et la création des lots du §3.3. `recolter` retire ce qu'il p
 
 ## À faire
 1. `sim/recolte_fiches.py` : par clé de catalogue, l'organe pris et son nom, l'effort, ce qu'il nourrit, la garde, séchable ou non. Fruits : effort et
-   nourrit viennent de `sim/nourriture.py` (D192), pas de doublon. Autres : valeurs proposées, à régler au ③. Test : toute espèce du catalogue a une réponse,
+   nourrit viennent de `sim/nourriture.py` (D192), pas de doublon. Autres : valeurs proposées, à régler au ④. Test : toute espèce du catalogue a une réponse,
    même « rien ».
 2. Brins : nombre par pied dans la fiche ; état sur la plante = places prises avec leur semaine, hors `_PLANT_ATTRS` du golden ; repousse par
    `semaines_rabattu` (`sim/actions/taille_herbacee.py`). La cible peut nommer une place, sinon la première libre.
@@ -25,7 +25,7 @@ Doc §3.1, §3.2 et la création des lots du §3.3. `recolter` retire ce qu'il p
    Pied entier et moisson : la plante part sans laisser de mort au sol ; la paille par le barème de `recolter_paille`.
 5. Feuille mangée sur la plante (`manger` sans fruit) : prend un brin quand la fiche en a.
 6. Route : message en mots, coût réel dans le bilan, refus sans dépense. Quêtes : le compte avance du NOMBRE pris, pour `recolter` seulement.
-7. Automate : ne propose `recolter` que s'il y a quelque chose à prendre ; sa récolte va dans la même réserve. Ses objectifs comptent toujours les gestes.
+7. Automate, le minimum pour ne rien casser : il ne propose `recolter` que s'il y a quelque chose à prendre ; sa récolte va dans la même réserve. Le reste est le ③.
 8. Tests `tests/test_recolte.py` : récolter deux fois ne prend pas deux fois le même fruit ; plus de source de Vigueur sans fin ; paliers ; solde court ;
    fruit vert refusé ; brin qui repousse ; carotte et blé partis ; trèfle à quatre feuilles ; quêtes. Adapter les attentes fausses par conception, en disant pourquoi.
 

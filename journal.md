@@ -296,7 +296,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-21 — sprint **MINI-JEUX DE L'ATELIER** (D185, 4/4) clos côté code : sept actions jouées à la main, tolérance qui s'élargit, geste sûr ; **D185 close côté code**, D190 ouverte (reliquats) ; pont 0.6.46, golden intact ; F5 de toute la série attendu](journal/251_2026-12-21_sprint-minijeux-atelier-CLOS.md)
 - [2026-12-22 — sprint **BROUETTE** (D153, 4/9) clos côté code : montée à l'établi, elle suit et porte, broyeur poussé, poche double ; D191 ouverte ; pont 0.6.47, golden intact ; F5 attendu](journal/252_2026-12-22_sprint-brouette-CLOS.md)
 - [2026-12-22 — conception **D192 FIGÉE** : économie de la Vigueur (forme, repos, faim, fiches par fruit) ; `sprint_economie_vigueur`, 4 tronçons, golden intact ; D137 reprend ensuite](journal/253_2026-12-22_conception-economie-vigueur-FIGEE.md)
-- [2026-12-22 — conception **D137 FIGÉE** : récolte gardée, troc du village, coup de main (3 sprints) ; `sprint_recolte_gardee` prêt, 5 tronçons, golden intact, après D192](journal/254_2026-12-22_conception-recolte-gardee-FIGEE.md)
+- [2026-12-22 — conception **D137 FIGÉE** : récolte gardée, troc du village, coup de main (3 sprints) ; `sprint_recolte_gardee` prêt, 6 tronçons, golden intact, après D192](journal/254_2026-12-22_conception-recolte-gardee-FIGEE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

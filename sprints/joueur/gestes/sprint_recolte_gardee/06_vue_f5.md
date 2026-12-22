@@ -1,4 +1,4 @@
-# ⑤ Vue Godot, clôture et recette F5
+# ⑥ Vue Godot, clôture et recette F5
 
 ## Objectif
 On cueille, on voit partir ce qu'on a pris, on le retrouve sur l'étagère.
@@ -16,8 +16,9 @@ On cueille, on voit partir ce qu'on a pris, on le retrouve sur l'étagère.
    le dire dans `00_etat.md` et réduire le pied en proportion.
 3. Étagères dans la pièce : contenants, bulles du pont, menu à partir des verbes donnés par le pont. La vue ne décide rien.
 4. Retour du geste en mots, déjà fait par le pont : vérifier qu'il s'affiche en entier.
-5. `dotnet build Symbiose.csproj` vert, 0 avertissement. Captures `tools/capture_vm.sh` : pommier avant / après, basilic avant / après, étagère garnie, lot gâté.
-6. Clôture : `DETTE.md` (D137 : sprint 1 clos, restent sprints 2 et 3 ; dette neuve « vrais fruits comptés pour poivron, haricot, myrtille »),
+5. Automate : sa récolte joue l'icône sur la plante, le fruit part aussi du dessin ; son onglet dit les gestes de réserve en français correct.
+6. `dotnet build Symbiose.csproj` vert, 0 avertissement. Captures `tools/capture_vm.sh` : pommier avant / après, basilic avant / après, étagère garnie, lot gâté.
+7. Clôture : `DETTE.md` (D137 : sprint 1 clos, restent sprints 2 et 3 ; dette neuve « vrais fruits comptés pour poivron, haricot, myrtille »),
    `docs/joueur/gestes/backlog_gestes.md` et `journal_gestes.md`, `BACKLOG.md` si le sujet y figure, `journal.md` + entrée.
 
 ## Recette F5 (à recopier dans `00_etat.md`)
@@ -28,6 +29,7 @@ On cueille, on voit partir ce qu'on a pris, on le retrouve sur l'étagère.
 5. Ouvrir l'appentis : tout est sur les étagères, chaque sorte se reconnaît.
 6. Manger une pièce, en faire sécher un lot, prendre les graines d'une tomate, porter le lot gâté au compost.
 7. Laisser passer quelques semaines : les fraises se gâtent avant les pommes, cela se voit sans lire.
+8. Allumer l'automate et laisser passer une saison : il cueille, les étagères se remplissent, les lots gâtés partent au compost.
 
 ## Cadre commun
 - Lire d’abord : `CLAUDE.md`, le `00_etat.md` de ce sprint, `docs/joueur/gestes/conception_recolte_gardee.md` (§3 = ce sprint ; §4-§5 hors périmètre).

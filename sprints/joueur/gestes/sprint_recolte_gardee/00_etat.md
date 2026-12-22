@@ -7,9 +7,10 @@
 |---|---|---|
 | ① prendre pour de vrai | `01_prendre.md` | à faire |
 | ② la réserve vit | `02_reserve.md` | à faire |
-| ③ pont, banc, calibrage | `03_pont_banc.md` | à faire |
-| ④ étagères en splats | `04_etageres_splats.md` | à faire |
-| ⑤ vue Godot, F5 | `05_vue_f5.md` | à faire |
+| ③ l'automate sait faire | `03_automate.md` | à faire |
+| ④ pont, banc, calibrage | `04_pont_banc.md` | à faire |
+| ⑤ étagères en splats | `05_etageres_splats.md` | à faire |
+| ⑥ vue Godot, F5 | `06_vue_f5.md` | à faire |
 
 Sprints suivants de D137, à figer après celui-ci : troc du village, puis coup de main (doc §4 et §5).
 
@@ -60,6 +61,7 @@ Récolter = prendre de vrais fruits et les mettre en réserve. Ce que ça rend e
 14. **Limite du troc** (Nico, J, « ok pour l'instant » : à revoir au F5) : panier jusqu'à 60 de travail, voisin servi pour 4 semaines, un
     seul coup de main à la fois.
 15. **Trois sprints en série** (Nico, K) : récolte gardée → troc du village → coup de main.
+16. **L'automate doit savoir faire tout cela** (Nico, 2026-12-22, après figeage) : cueillir et tenir la réserve → tronçon ③ ajouté.
 
 ## Village — spécialités proposées (tirées de leurs lettres, `sim/quetes_corpus.py`), à valider
 Gaston : construire, outils, osier. Augustin : tailler, greffer (ancien pépiniériste). Bertrand : ruches. Amélie : aromates,

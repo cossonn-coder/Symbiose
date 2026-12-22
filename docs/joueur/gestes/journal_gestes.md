@@ -12,4 +12,4 @@
 - [2026-06-13 — Sprint planter/arroser · Session C : pont `sim_server.py` (protocole 0.3.3) — sprint CLOS](../../../journal/44_2026-06-13_sprint-planter-arroser-session-c-pont-sim_server.md)
 - [2026-07-11 — Sprint PALETTE DE GESTES PERSONNALISABLE (①→⑤) — SPRINT TERMINÉ](../../../journal/113_2026-07-11_sprint-palette-gestes-CLOS-sprint-terminé.md)
 - [2026-11-12 — Conception **REFONTE DE L'ACCÈS AUX GESTES** (D133, D118 b-e) — FIGÉE : 20 gestes gatés sur 32 jamais ouverts (audit) ; portes des techniques, pressentis, tiroir par familles, icônes DA + curseur animé ; 3 sprints, golden intact](../../../journal/182_2026-11-12_conception-refonte-palette-FIGEE.md)
-- [2026-12-22 — conception **D137 FIGÉE** : récolte gardée, troc du village, coup de main (3 sprints) ; `sprint_recolte_gardee` prêt, 5 tronçons, golden intact, après D192](../../../journal/254_2026-12-22_conception-recolte-gardee-FIGEE.md)
+- [2026-12-22 — conception **D137 FIGÉE** : récolte gardée, troc du village, coup de main (3 sprints) ; `sprint_recolte_gardee` prêt, 6 tronçons, golden intact, après D192](../../../journal/254_2026-12-22_conception-recolte-gardee-FIGEE.md)

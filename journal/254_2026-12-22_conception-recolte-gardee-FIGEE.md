@@ -14,4 +14,4 @@
 Poivron, haricot et myrtille n'ont pas de fruits comptés au moteur : cueillis par brins, vrais fruits en dette.
 
 ## Suite
-`sprint_economie_vigueur` d'abord, puis `sprint_recolte_gardee` (5 tronçons, golden `bce813af…` intact).
+`sprint_economie_vigueur` d'abord, puis `sprint_recolte_gardee` (6 tronçons, dont un pour l'automate, golden `bce813af…` intact).

@@ -54,6 +54,11 @@ au moment de la cueillette, le goût, la masse de matière et, pour un fruit, se
 - **Étagères sur le mur nu de l'appentis** : un contenant par sorte de récolte, niveau de remplissage lisible, gâté reconnaissable. Bulle en mots
   (« des pommes, une bonne dizaine, encore fermes »), menu : manger, faire sécher, prendre les graines, porter au compost.
 
+### 3.5 L'automate
+Il connaît tout le circuit, avec les mêmes règles et les mêmes prix que le joueur : il cueille ce qui est mûr dans les zones cultivées, porte le gâté au
+compost, fait sécher ce qui va se perdre, garde une graine quand la banque n'en a plus. Quand il dépense la Vigueur du joueur, il mange aussi
+dans la réserve, en commençant par ce qui va se gâter. Il laisse au joueur le trèfle à quatre feuilles.
+
 ## 4. Sprint 2 — troc du village (direction)
 - Panier déposé à la boîte aux lettres pour UN voisin ; réponse par colis la semaine suivante. Pas d'argent, pas d'étal, personne à l'écran.
 - Valeur = somme de ce que nourrissent les pièces, sans rassasiement, jusqu'à 60 par panier. Ce voisin est ensuite servi 4 semaines.
