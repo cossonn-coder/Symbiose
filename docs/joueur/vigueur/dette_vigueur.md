@@ -8,3 +8,4 @@
 | Dette | Libellé court |
 |---|---|
 | [D85](../../../DETTE.md) | Vigueur : régénération trop lente, maximum qui ne monte pas |
+| [D192](../../../DETTE.md) | Économie de la Vigueur du joueur (conçue, à implémenter) |

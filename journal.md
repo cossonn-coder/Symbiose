@@ -295,6 +295,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-21 — sprint **INTÉRIEUR ATELIER** (D185, 3/4) clos côté code : objets d'établi, dérouiller et huiler, pièce de l'atelier avec un menu par outil et l'établi pour construire ; D166 close, D178 (b) fermée ; pont 0.6.45, golden intact ; F5 en fin de série](journal/250_2026-12-21_sprint-interieur-atelier-CLOS.md)
 - [2026-12-21 — sprint **MINI-JEUX DE L'ATELIER** (D185, 4/4) clos côté code : sept actions jouées à la main, tolérance qui s'élargit, geste sûr ; **D185 close côté code**, D190 ouverte (reliquats) ; pont 0.6.46, golden intact ; F5 de toute la série attendu](journal/251_2026-12-21_sprint-minijeux-atelier-CLOS.md)
 - [2026-12-22 — sprint **BROUETTE** (D153, 4/9) clos côté code : montée à l'établi, elle suit et porte, broyeur poussé, poche double ; D191 ouverte ; pont 0.6.47, golden intact ; F5 attendu](journal/252_2026-12-22_sprint-brouette-CLOS.md)
+- [2026-12-22 — conception **D192 FIGÉE** : économie de la Vigueur (forme, repos, faim, fiches par fruit) ; `sprint_economie_vigueur`, 4 tronçons, golden intact ; D137 reprend ensuite](journal/253_2026-12-22_conception-economie-vigueur-FIGEE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
