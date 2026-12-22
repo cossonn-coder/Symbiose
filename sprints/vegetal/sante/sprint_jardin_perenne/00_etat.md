@@ -49,7 +49,11 @@ Pistes de départ, non vérifiées : (a) asphyxie ; (b) sciaphiles et persistant
 1. **Relève par de vraies graines** au sol, qui lèvent selon lumière et eau (chemin des fruitiers), + **multiplication végétative**
    des touffes (achillée, consoude…). Pas de simple relèvement des taux.
 2. **Critère** : chaque vivace BIEN PLACÉE est encore présente à 10 ans, sur 3 seeds, sans jardinier. Une mal placée peut disparaître.
-3. **Eau du sol = sprint SÉPARÉ, après** la relève (drainage gravitaire, sécheresse ; protéger la mare).
+3. ~~Après la relève~~ → **ordre inversé (Nico, 2026-12-22) : EAU D'ABORD**, en regardant stockage ET drainage ; toujours un sprint SÉPARÉ (drainage gravitaire, sécheresse ; protéger la mare).
+
+4. **Une racine n'occupe pas un plot (Nico, 2026-12-22)** : supprimer cette limite pour la relève. Plusieurs racines partagent un plot ;
+   l'eau, les nutriments et la lumière les départagent. Sites à revoir (sprint RELÈVE) : `occupied` dans `mortalite._reproduction` (refus
+   net) et `root_density` dans `succession._lever_grains_en_attente` + `niche_index` (le balayage des adventices lit aussi ce dernier).
 
 ## Modèle pressenti (PAS validé par Nico)
 - **Graines** : en automne (11b), une vivace non arbre, sans archétype, dépose des `grain_sauvage` (`fields/seedbank.py` : dormance jusqu'au
@@ -89,9 +93,64 @@ Pistes de départ, non vérifiées : (a) asphyxie ; (b) sciaphiles et persistant
 - Prototype 2 = `/tmp/claude-1000/s/329609108172/scratchpad/proto2.py` : ces corrections, ortie sans rhizome, placements violette N(6,1), menthe N(8,15), consoude N(3,3),
   framboisier N(1,13), myrtille SO(7,0), thym S(10,13). Runs `q42`, `q7`, `q2026`, `ref42b` ; bilan `/tmp/claude-1000/s/329609108172/scratchpad/out/bilanq.txt`.
 
-## Questions ouvertes
-Critère tenu par le prototype 2 ? Coût perf ? Relève de la sphaigne ?
+### Résultat du prototype 2 : CRITÈRE NON TENU (automate OFF, 10 ans, n=1 run par seed)
+- Espèces à la fin : 24 / 20 / 22 (seeds 42 / 7 / 2026) contre 22 en référence 42. Plantes : 810 / 672 / 598 contre 313.
+- CPU en seed 42 : 20,2 min contre 14,2, soit +42 % [n=1 par côté] (budget +10 %).
+- **Achillée : 366 / 354 / 375 pieds** : rhizome (rayon 35, intervalle 10) + 60 graines × taux = tapis. À brider fortement.
+- Acquis : consoude présente sur les 3 seeds (51 / 50 / 39) ; violette, sphaigne, framboisier lèvent enfin en seed 42 (36, 41, 23 levées) mais meurent ensuite.
+- **L'EAU bloque la suite** : seed 7, thym, lavande, myrtille, jasmin morts de soif dès le 1er été (embolie 1,0, sol à 0) ;
+  sphaigne et rossolis noyés sur les 3 seeds (asphyxie 0,6-0,9) ; lierre et framboisier gorgés en seed 42 an 7.
+- Effet COMBINÉ relève + eau corrigée : non testé. Le drainage seul ne sauvait presque rien (24 espèces contre 22).
+
+### Bilan d'eau par tuile (s10-s35, n=1 run par seed)
+- **Seed 7 : la RIVIÈRE vide les tuiles de bord** : `tick_berge` −0,60 à −0,80 par plot en moyenne (NO, O, SO, S, SE), contre −0,03 à −0,42
+  pour les plantes. Lit en creux = ponction fixe chaque semaine, sans plancher, jusqu'à 0. Seed 42 : aucune ponction.
+  → les morts de soif de seed 7 (thym, lavande, jasmin, myrtille, près des bords) viennent de là, pas d'un manque de pluie.
+- Seed 42 : pluie +0,8 à +1,2, évaporation −0,4 à −0,6, drainage −0,2 à −0,9, plantes −0,05 à −0,6 [s10-s52] : rien n'évacue l'excès.
+- Une plante peut boire jusqu'à 0 : pas de point de flétrissement.
+
+## Modèle d'eau pressenti (PAS validé)
+1. **Stockage** : capacité au champ par texture (terre 1,9, argile 2,2, sable 1,3), relevée par l'humus et la profondeur (≤ +0,3). Les deux
+   « rétentions » actuelles, qui CRÉENT de l'eau, sont remplacées par cette capacité.
+2. **Drainage** : au-dessus de la capacité, l'eau descend vite (part/sem : terre 0,8, argile 0,5, sable 1,0) ; rien sous une nappe (mare, marais).
+3. **Rivière** : un lit en creux ne prend que l'eau au-dessus de la capacité.
+4. **Plantes** : arrêt au point de flétrissement (sable 0,1, terre 0,25, argile 0,4). Toutes valeurs provisoires.
+- Test : `/tmp/claude-1000/s/329609108172/scratchpad/eau_proto.py` ; runs `w42`, `w7` (eau seule), `wr42`, `wr7` (eau + relève bridée) ; bilan `/tmp/claude-1000/s/329609108172/scratchpad/out/bilanw.txt`.
+
+### Résultat du prototype d'eau (automate OFF, 10 ans, n=1 run par cas)
+- Espèces vivaces à la fin sur 36 : eau seule 24 (seed 42, réf. 21) et 23 (seed 7, pas de réf. OFF ; ON = 19) ;
+  eau + relève bridée 27 (seed 42) et 25 (seed 7). Critère des 10 ans toujours NON tenu.
+- Asphyxies hors mare : aucune notée an 2, 7, 10 avec l'eau seule (réf. seed 42 : 173 l'an 7). Tuile NE 1,3-1,5 contre 1,4-2,2 : flaques conservées.
+- Seed 7 : thym, lavande, myrtille ne meurent plus de soif la 1re année (thym an 2, myrtille an 4, lavande an 5, autres causes).
+- CPU seed 42 : eau seule 12,7 min contre 14,2 ; eau + relève 16,1 (+13 %, hors budget, à traiter dans la relève).
+- RESTE : (a) tuile NO à sec dans les DEUX seeds, avec ou sans le modèle : chêne mort embolie 1,0 (cause probable bambou, non isolée) ;
+  (b) sphaignes et rossolis au soleil encore noyés dans la mare (asphyxie 0,6-0,85) ; (c) achillée encore 262 / 344 pieds malgré le bridage.
+
+### ACCORD de Nico (2026-12-22) : modèle d'eau oui ; tourbe dans le sprint eau oui ; bambou au sprint relève oui
+Vérifications au code avant de figer (version propre = `/tmp/claude-1000/s/329609108172/scratchpad/head2/data/code`, comparer à `/tmp/claude-1000/s/329609108172/scratchpad/head3`) :
+- **Tuile NO à sec** : l'effet de famille des Poacées (`inject_field humidite −0,06`/sem PAR plante, bambou compris) vide le plot sans
+  regarder le stock. → il s'arrête au flétrissement, dans le sprint EAU. La propagation du bambou reste au sprint relève.
+- **Flétrissement unique 0,10** (et non par texture) : le stress « sec » du bilan naît à 0,15 ; au-dessus, la plante n'aurait jamais soif.
+- **Nappe** : pas de drainage gravitaire sous une nappe (sources, berge à ligne d'eau haute, flaque, marais), sinon plus de marécage de berge.
+- **Pots et bacs inchangés** (`drainage_override`). La perte gravitaire alimente `drainage_last` → le lessivage suit.
+- **Tourbe : ce n'était PAS la noyade d'abord.** La sphaigne mourait de faim l'hiver (`temp_min_growth` 5 °C) et d'un gel à −8 °C.
+  Activité −2 °C, gel tendre −15 °C, tolérance 15 (rossolis 10), `photo_max` 3, goût −1,0 / −0,8, plots au soleil :
+  5 plants sur 5 vivants après 100 semaines, seeds 42, 7, 2026 [n=1 run par seed]. Tolérance seule (15) : aucun effet sur la date de mort.
+- Tests rompus attendus : `test_eau` [5], `test_substrat` (défaut ≡ override), `test_peripherie*` (« le bord s'assèche »),
+  `test_banc_stress_au_bilan` (poivron/HYDRAULIQUE à relire), golden. `test_peripherie` avait DÉJÀ un échec avant (guildes à 0,0).
+- Validation 10 ans en cours : `/tmp/claude-1000/s/329609108172/scratchpad/out/r10_eau_*.txt` contre `r10_ref_*.txt`.
+
+### Eau du sol : CONÇUE et figée le 2026-12-23
+`docs/champs/eau/conception_eau_du_sol.md`, `sprints/champs/eau/sprint_eau_du_sol/` (4 tronçons). Validation 10 ans : sol sain dans
+les 3 seeds, mais 28-29 vivaces sur 36 seulement [n=1 run par seed] : la RELÈVE reste à concevoir.
+
+## Pour la conception RELÈVE (après le sprint eau)
+- Une racine n'occupe pas un plot (Nico) ; vraies graines + multiplication végétative ; critère des 10 ans, 3 seeds, sans jardinier.
+- Achillée à brider (262-375 pieds en prototype) ; propagation du bambou (71-89 ramets avec l'eau corrigée) ; budget CPU ≤ +10 %.
+- Toujours perdues dans les 3 seeds avec eau + tourbe : achillée, armoise, consoude, rossolis, fraisier, menthe, violette.
+- Placements plus clairs à reprendre du prototype 2 ; rossolis mort avant sa longévité (8 ans), cause à trouver.
+- Repartir de `proto2.py` et de l'extrait « levée » ci-dessus (scratchpad volatil : réécrire si perdu).
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, `DETTE.md` D187. Prochaine étape : lire `bilanq.txt` et les `q*.syn`, corriger au besoin,
-puis présenter le modèle à Nico pour accord. Rien n'est figé, aucun kickoff.
+Lire `CLAUDE.md`, ce fichier, la conception eau. Attendre la clôture de `sprint_eau_du_sol`, puis `/conception D187` : refaire la
+référence 10 ans sur le moteur à jour (`sprint_eau_du_sol/mesures/run10.py`), puis le modèle de relève. Rien n'est figé pour la relève.

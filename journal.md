@@ -298,6 +298,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-22 — conception **D192 FIGÉE** : économie de la Vigueur (forme, repos, faim, fiches par fruit) ; `sprint_economie_vigueur`, 4 tronçons, golden intact ; D137 reprend ensuite](journal/253_2026-12-22_conception-economie-vigueur-FIGEE.md)
 - [2026-12-22 — conception **D137 FIGÉE** : récolte gardée, troc du village, coup de main (3 sprints) ; `sprint_recolte_gardee` prêt, 6 tronçons, golden intact, après D192](journal/254_2026-12-22_conception-recolte-gardee-FIGEE.md)
 - [2026-12-22 — sprint **EAU DE L'ARROSOIR** (D153, 5/9) clos côté code : contenance de 4 doses, puits en splats, remplir au puits et à la rivière, niveau lisible dans le col ; D193 ouverte ; pont 0.6.48, golden intact ; F5 attendu](journal/255_2026-12-22_sprint-eau-arrosoir-CLOS.md)
+- [2026-12-23 — conception **D187, 1er volet FIGÉE** : l'eau du sol (réserve, drainage, rivière, flétrissement, tourbe) ; `sprint_eau_du_sol`, 4 tronçons, golden re-figé annoncé ; la relève des vivaces ensuite](journal/256_2026-12-23_conception-eau-du-sol-FIGEE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

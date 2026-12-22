@@ -1,0 +1,191 @@
+--- data/code/fields/ecofields/bordure.py
++++ data/code/fields/ecofields/bordure.py
+@@ -96,6 +96,7 @@
+ 
+         No-op strict si la ceinture est absente ou ne porte aucune ligne d'eau non
+         nulle. Zéro RNG (philo #3)."""
++        self.nappe_berge = set()
+         for secteur in ceinture or ():
+             ligne = secteur["ligne_eau"]
+             if ligne == 0.0:
+@@ -106,8 +107,11 @@
+                                              tile_origin, BERGE_PORTEE_CM):
+                 delta = flux * poids
+                 if delta < 0.0:                  # lit en creux : la nappe appelle l'eau
+-                    self.humidite.add(r, c, delta)
++                    libre = self.humidite.data[r][c] - self.capacite_champ(r, c)
++                    if libre > 0.0:
++                        self.humidite.add(r, c, max(delta, -libre))
+                     continue
++                self.nappe_berge.add((r, c))
+                 place = HUM_CAP - self.humidite.data[r][c]
+                 if delta <= place:
+                     self.humidite.add(r, c, delta)
+--- data/code/fields/ecofields/constants.py
++++ data/code/fields/ecofields/constants.py
+@@ -1510,3 +1510,8 @@
+     "Araliaceae": {"microbiome": +0.06},
+     "Oleaceae":   {"microbiome": +0.04},
+ }
++
++CAPACITE_CHAMP = {"terre": 1.9, "argile": 2.2, "sable": 1.3, "roche": 1.5}
++CAPACITE_HUMUS, CAPACITE_EPAISSEUR = 0.2, 0.1
++DRAINAGE_GRAVITAIRE = {"terre": 0.8, "argile": 0.5, "sable": 1.0, "roche": 0.8}
++FLETRISSEMENT = 0.10
+--- data/code/fields/ecofields/hydrologie.py
++++ data/code/fields/ecofields/hydrologie.py
+@@ -18,6 +18,15 @@
+ class HydrologieMixin:
+     """Cycle hydrologique complet de la tuile."""
+ 
++    def capacite_champ(self, r, c, soil_type=None):
++        return (CAPACITE_CHAMP.get(soil_type or self.soil_type, CAPACITE_CHAMP["terre"])
++                + CAPACITE_HUMUS * min(1.0, self.om_stable.data[r][c] / 5.0)
++                + CAPACITE_EPAISSEUR * min(1.0, self.epaisseur_sol.data[r][c] / EPAISSEUR_NORM_REF))
++
++    def sous_nappe(self, r, c):
++        return (self.marais_etat[r][c] or self.eau_surface.data[r][c] > SEUIL_FLAQUE
++                or (r, c) in self._nappe)
++
+     def tick_hydrology(self, soil_type: str = "terre",
+                        drainage_override: float | None = None,
+                        pluie_event: float = 0.0,
+@@ -98,6 +107,9 @@
+         relief_pluie = pluie_event > 0.0
+         apport = max(0.0, BASE_RAIN + pluie_event)   # part uniforme / fallback
+         pertes: list = []
++        pot = drainage_override is not None
++        vit = DRAINAGE_GRAVITAIRE.get(soil_type, DRAINAGE_GRAVITAIRE["terre"])
++        self._nappe = {(a, b) for a, b, _ in self.sources or ()} | getattr(self, "nappe_berge", set())
+         for r in range(self.rows):
+             for c in range(self.cols):
+                 h = self.humidite.data[r][c]
+@@ -158,7 +170,8 @@
+                 if apport_plots:                                    # égout du toit (②)
+                     pluie += apport_plots.get((r, c), 0.0)
+                 h += pluie * self.structure_sol.at_plot(r, c)       # 2. pluie (fond+météo) infiltrée
+-                h += self.soil_memory.at_plot(r, c) * SOIL_RETENTION  # 3. rétention
++                if pot:
++                    h += self.soil_memory.at_plot(r, c) * SOIL_RETENTION  # 3. rétention
+                 # 3b. RÉTENTION D'ÉPAISSEUR (D57 ①b) : miroir de la rétention (3),
+                 # un sol PROFOND garde l'eau. Lit `epaisseur_sol` du tick PRÉCÉDENT
+                 # (l'hydro tourne AVANT `tick_epaisseur` 13b-bis — décalage 1 tick
+@@ -171,14 +184,19 @@
+                 # nul ⇒ bit-identique pour eux.
+                 ep_n = min(1.0, self.epaisseur_sol.at_plot(r, c) / EPAISSEUR_NORM_REF)
+                 om_n = min(1.0, self.om_stable.at_plot(r, c) / 5.0)
+-                h += ep_n * EPAISSEUR_RETENTION * cec_norm_at(soil_type, om_n)  # 3b. épaisseur
++                if pot:
++                    h += ep_n * EPAISSEUR_RETENTION * cec_norm_at(soil_type, om_n)  # 3b. épaisseur
+                 perte = h * (1.0 - drainage)
++                if not pot:
++                    exces = h - perte - self.capacite_champ(r, c, soil_type)
++                    if exces > 0.0 and not self.sous_nappe(r, c):
++                        perte += exces * vit
+                 pertes.append((r, c, perte))                        # eau du fond (⑤)
+                 # On MÉMORISE la perte par plot (③) pour le lessivage amplifié de
+                 # `tick_decomposition` — on lit le flux déjà calculé, on ne RE-CALCULE
+                 # PAS l'hydrologie ailleurs (piège du kickoff, cf. sprint pots/bacs).
+                 self.drainage_last.set(r, c, perte)
+-                h *= drainage                                       # 4. drainage (par sol)
++                h -= perte
+                 # 5. CAPTURE DU SURPLUS (sprint hydrologie & marécages ②) : les pores
+                 # ne stockent pas au-delà de HUM_CAP. L'excédent `h − HUM_CAP` ne se
+                 # jette plus (écrêtage silencieux du GridField) mais part en LAME DE
+--- data/code/fields/ecofields/uptake.py
++++ data/code/fields/ecofields/uptake.py
+@@ -145,7 +145,7 @@
+                 # sous un ciel froid/couvert, la plante ne tire presque plus d'eau.
+                 amount *= transpiration
+             f = self.get_field(var)
+-            real = min(amount, f.at_plot(r, c))
++            real = min(amount, max(0.0, f.at_plot(r, c) - FLETRISSEMENT))
+             if real > 0:
+                 f.add(r, c, -real)
+                 consumed[var] = round(real, 3)
+--- data/code/plants/physiologie.py
++++ data/code/plants/physiologie.py
+@@ -84,7 +84,7 @@
+     "Nettle":     {"reserve_semaines": 12.0},                # rhizome jaune très fourni
+     "SweetViolet": {},                                       # sciaphile de sous-bois (défaut ombre)
+     "Mugwort":    {"reserve_semaines": 10.0},                # souche ligneuse à la base
+-    "Sphagnum":   {"reserve_semaines": 4.0, "photo_max": 2.0},  # mousse : pas d'organe de réserve
++    "Sphagnum":   {"reserve_semaines": 4.0, "photo_max": 3.0},  # mousse : pas d'organe de réserve
+     "Drosera":    {"reserve_semaines": 5.0, "photo_max": 2.0},  # petite rosette, hibernacle
+     "MedicagoLupulina": {"reserve_semaines": 6.0},           # vivace de courte vie
+     "PoaAnnua":   {"reserve_semaines": 4.0},                 # graminée minuscule, vie courte
+--- data/code/plants/species/sauvages.py
++++ data/code/plants/species/sauvages.py
+@@ -435,11 +435,13 @@
+     """
+     genus = "Sphagnum"
+     name = "Sphaigne"
++    temp_min_growth = -2.0
+     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
+-    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 15.0, 28.0, 40.0
++    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -15.0, 15.0, 28.0, 40.0
+     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
+     rarity = "Établie"
++    genetique = {"appetence_feuille": {"neutre": -1.0}}
+     keywords = ["Tourbière", "Ingénieur", "Acidophile", "Zone humide"]
+     silhouette = "tapis"             # tapis ras de mousse (pur descripteur rendu)
+     resilience_base = 1.25          # S — coussin lent et coriace des tourbières
+@@ -452,7 +454,7 @@
+     pollination_mode = "self"       # bryophyte (spores) — aucune fleur/butineur
+     ph_opt = 4.2                    # ACIDOPHILE STRICTE (tourbière) — la plus basse du catalogue
+     ph_tol = 1.0
+-    asphyxie_tolerance_base = 4.0   # quasi flottante : increvable au sol gorgé (⑤)
++    asphyxie_tolerance_base = 15.0   # quasi flottante : increvable au sol gorgé (⑤)
+     litter_tissue = "mousse"        # nécromasse-TOURBE (flux c) — decay quasi nul
+     t_germ_opt = 11.0               # milieu froid et humide
+     t_germ_tol = 10.0
+@@ -518,11 +520,12 @@
+     genus = "Drosera"
+     name = "Rossolis"
+     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
+-    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 15.0, 30.0, 42.0
++    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -15.0, 15.0, 30.0, 42.0
+     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+     nectar = 0.1  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
+     axe_couleur = (BLANC, ROSE)  # couleur de fleur (D139 ①) : petites fleurs blanches à roses
+     rarity = "Ancienne"                # curiosité rare des tourbières
++    genetique = {"appetence_feuille": {"neutre": -0.8}}
+     keywords = ["Carnivore", "Tourbière", "Acidophile", "Zone humide"]
+     silhouette = "tapis"               # rosette plaquée au sol (pur descripteur rendu)
+     resilience_base = 1.0              # intermédiaire — petite plante spécialiste, pas coriace
+@@ -531,7 +534,7 @@
+     carnivore = True                   # végétal-prédateur (puits moustique + N interne, ⑥)
+     ph_opt = 4.2                       # ACIDOPHILE STRICTE (tourbière), comme la sphaigne
+     ph_tol = 1.0
+-    asphyxie_tolerance_base = 3.0      # pieds dans la tourbe gorgée — increvable au sol noyé
++    asphyxie_tolerance_base = 10.0      # pieds dans la tourbe gorgée — increvable au sol noyé
+     space_tolerance_weeks = 3
+     life_cycle = "perennial"
+     winter_strategy = "dormant"        # rosette d'hiver (hibernacle) au ras du sol
+--- data/code/sim/effects/resolution.py
++++ data/code/sim/effects/resolution.py
+@@ -108,6 +108,8 @@
+                 part = share
+                 if champ is not None:
+                     part *= max(0.0, 1.0 - champ.at_plot(rr, cc) / sature_a)
++                if variable == "humidite" and part < 0.0:
++                    part = max(part, -max(0.0, eco.humidite.at_plot(rr, cc) - 0.10))
+                     if part <= 0.0:
+                         continue
+                 mutations.append(InjectField(tile.tile_id, variable, part, rr, cc,
+--- data/code/sim/mare_initiale.py
++++ data/code/sim/mare_initiale.py
+@@ -73,9 +73,9 @@
+ # dans un premier placement : un aulne posé dans un angle de tuile s'asphyxiait,
+ # vitalité 0,2 en fin d'an 2 — on le garde hors des angles.)
+ SEMIS_MARE = [
+-    ("aulne",    10, 3), ("aulne",    10, 7),
+-    ("sphaigne",  6, 4), ("sphaigne",  6, 5), ("sphaigne",  8, 3),
+-    ("drosera",   6, 6), ("drosera",   8, 7),
++    ("aulne",     0, 3), ("aulne",     0, 8),
++    ("sphaigne", 10, 4), ("sphaigne", 10, 5), ("sphaigne",  9, 3),
++    ("drosera",  10, 6), ("drosera",   9, 7),
+ ]
+ 
+ 
