@@ -33,7 +33,7 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from sim import appentis as AP
-from sim import vigueur
+from sim import puits, vigueur
 from sim.actions.deblocage import _a_evenement
 from sim.actions.gestes import appliquer_deracinage
 from sim.outils_usure import ATELIER, lieu_abri
@@ -132,6 +132,10 @@ def _obstacle(game_state: dict, tile, eco, plots: frozenset) -> str | None:
     for s in tile.supports:
         if (int(s.y_cm // PLOT_CM), int(s.x_cm // PLOT_CM)) in plots:
             return f"{_STRUCTURES} occupe déjà la place"
+    if any(puits.touche(game_state, tile.origin_x_cm + c * PLOT_CM, tile.origin_y_cm + r * PLOT_CM,
+                        tile.origin_x_cm + (c + 1) * PLOT_CM, tile.origin_y_cm + (r + 1) * PLOT_CM)
+           for r, c in plots):
+        return "le puits est là, il faudrait bâtir ailleurs"
     for ctn in game_state.get("containers", ()):
         if ctn.tile_eco is eco and ctn.tile_rc in plots:
             return f"{_STRUCTURES} occupe déjà la place"

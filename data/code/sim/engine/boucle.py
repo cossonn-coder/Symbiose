@@ -826,6 +826,9 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
         if "outils_objets" in self.game_state:
             from sim.outils_usure import tick_usure_outils
             tick_usure_outils(self.game_state)
+            # EAU DE L'ARROSOIR ① : percé par cette rouille, l'arrosoir perd son eau.
+            from sim.eau_arrosoir import tick_fuite
+            tick_fuite(self.game_state)
         # OUTILS INCARNÉS ③ : les fagots sèchent à l'appentis (même pas hebdo joueur,
         # GARDÉ par la présence de l'appentis → no-op golden ; import paresseux idem).
         if "appentis" in self.game_state:

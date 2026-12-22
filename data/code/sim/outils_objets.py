@@ -45,7 +45,7 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from fields.noise import _hash_noise
-from sim import brouette, vigueur
+from sim import brouette, eau_arrosoir, vigueur
 from sim.appentis import lire as lire_appentis   # compteur de paniers (capacité)
 from sim.actions.deblocage import marquer_action, evaluer_deblocages
 from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
@@ -193,8 +193,11 @@ def armer(game_state: dict, player: str, verbe: str) -> None:
 
 # --- Création -----------------------------------------------------------------
 def _objet(outil: str, lieu: str, x_cm=None, y_cm=None) -> dict:
-    return {"lieu": lieu, "x_cm": x_cm, "y_cm": y_cm, "retour": lieu,
-            "pieces": {p: 1.0 for p in OUTILS[outil]["pieces"]}}
+    obj = {"lieu": lieu, "x_cm": x_cm, "y_cm": y_cm, "retour": lieu,
+           "pieces": {p: 1.0 for p in OUTILS[outil]["pieces"]}}
+    if outil == eau_arrosoir.ARROSOIR:   # EAU DE L'ARROSOIR ① : un contenant, livré plein
+        obj["eau"] = eau_arrosoir.CONTENANCE
+    return obj
 
 
 def _etendue_monde(game_state: dict) -> tuple[float, float]:
@@ -401,6 +404,7 @@ def bloc_outils(game_state: dict, player: str) -> list[dict]:
              "places": brouette.places(outil),   # cases d'inventaire (BROUETTE ①)
              "etat": etat_lisible(outil, objs[outil]),
              "huile": huile_lisible(objs[outil]),   # mot ou None (INTÉRIEUR ATELIER ①)
+             "eau": eau_arrosoir.eau_lisible(objs[outil]),   # mot ou None (EAU DE L'ARROSOIR ①)
              "pieces": dict(objs[outil]["pieces"])}
             for outil in OUTILS if outil in objs]
 

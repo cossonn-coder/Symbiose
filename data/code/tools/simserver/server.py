@@ -86,6 +86,8 @@ def main() -> int:
                 "ranger_outil": server.cmd_ranger_outil,
                 # Inventaire des outils ① (0.6.36) : poser un outil porté au jardin.
                 "poser_outil": server.cmd_poser_outil,
+                # Eau de l'arrosoir ① (0.6.48) : le remplir au puits ou à la rivière.
+                "remplir": server.cmd_remplir,
                 # Outils incarnés ② (0.6.31) : affûter la lame d'un outil rangé.
                 "affuter": server.cmd_affuter,
                 # Intérieur atelier ① (0.6.45) : brosse et huile de lin, à l'Atelier.

@@ -19,6 +19,7 @@ from __future__ import annotations
 from sim.actions.couts import cout_action
 from sim.magazine import COUT_MAGAZINE
 from sim import vigueur as V
+from sim import eau_arrosoir as EA
 from sim.engine.calendrier import saison_de
 
 from .perception import percevoir
@@ -118,6 +119,7 @@ class JardinierAutomate:
         tick) — un geste moins cher plus loin peut encore passer. En mode LIBRE, non
         appelé : tous les plans passent (le refus interne des gestes fait foi)."""
         solde = V.ensure_player(gs, player)["courante"]
+        eau = EA.reste(gs, player)   # doses ; None = illimité (EAU DE L'ARROSOIR ①)
         retenus = []
         for p in plans:
             verbe = p[4].verbe
@@ -126,9 +128,15 @@ class JardinierAutomate:
             # amont pour la cohérence budget (survie mieux priorisée passe d'abord).
             cout = (COUT_MAGAZINE if verbe == "acheter_magazine"
                     else cout_action(gs, player, _COUT_KEY.get(verbe, verbe), None))
+            # Arrosoir vide à ce point de la file : l'arrosage coûte aussi l'aller au puits.
+            a_sec = verbe == "arroser" and eau == 0
+            if a_sec:
+                cout += EA.COUT_REMPLIR["puits"]
             if cout <= solde:
                 retenus.append(p)
                 solde -= cout
+                if verbe == "arroser" and eau is not None:
+                    eau = (EA.CONTENANCE if a_sec else eau) - 1
         return retenus
 
     def _tuple_creatif(self, engine, plan):

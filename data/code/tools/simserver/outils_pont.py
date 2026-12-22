@@ -36,6 +36,9 @@ point de chaque geste réussi) ; `poser_outil` / `ranger_outil` la laissent, ref
 qu'elle est chargée. Le broyeur ne se saisit qu'avec elle ; sans elle, `broyer` marche à
 portée de la machine, sinon refus `outil_trop_lourd`.
 
+EAU DE L'ARROSOIR ① (D153 §6, 0.6.48) : `remplir {source}` ; `arroser` à vide → refus
+`arrosoir_vide`, sans Vigueur (`sim/eau_arrosoir.py`).
+
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
 Opt-in joueur, hors tick → golden neutre.
@@ -44,6 +47,7 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from sim import brouette as BR
+from sim import eau_arrosoir as EA
 from sim import vigueur as V
 from sim import outils_objets as OO
 from sim import outils_usure as OU
@@ -95,6 +99,11 @@ def refus_sans_outil(gs: dict, player: str, verb: str, bilan, target: dict):
     # ② : en main, mais manche cassé → inutilisable, refus SANS Vigueur aussi.
     outil = OU.casse(gs, player, verb)
     if outil is None:
+        # EAU DE L'ARROSOIR ① : rien à verser → refus SANS Vigueur, à remplir.
+        if verb == "arroser" and EA.a_vide(gs, player):
+            b = bilan(False, 0.0, 0.0, EA.REFUS_VIDE)
+            b["refus"] = "arrosoir_vide"
+            return b
         return None
     b = bilan(False, 0.0, 0.0, f"le manche est cassé ({outil})")
     b["refus"] = "outil_casse"
@@ -114,7 +123,7 @@ def apres_geste(gs: dict, player: str, verb: str, target: dict) -> None:
 
 class OutilsCmdMixin:
     """Commandes `saisir_outil` / `reposer_outil` / `ranger_outil` / `poser_outil` /
-    `affuter`."""
+    `affuter` / `remplir`."""
 
     def _reponse_outil(self, msg: dict, fait: bool, message: str) -> dict:
         gs = self.engine.game_state
@@ -166,6 +175,17 @@ class OutilsCmdMixin:
             return {"ok": False, "error": "poser_outil : x_cm/y_cm MONDE requis"}
         gs = self.engine.game_state
         fait, message = OO.poser(gs, gs["current_player"], outil, x, y)
+        return self._reponse_outil(msg, fait, message)
+
+    def cmd_remplir(self, msg: dict) -> dict:
+        """EAU DE L'ARROSOIR ① (0.6.48) : `remplir {source: puits|riviere|tonne}`."""
+        if self.engine is None:
+            return {"ok": False, "error": "remplir avant init"}
+        source = msg.get("source")
+        if not isinstance(source, str):
+            return {"ok": False, "error": f"source non fournie : {source!r}"}
+        gs = self.engine.game_state
+        fait, message = EA.remplir(gs, gs["current_player"], source)
         return self._reponse_outil(msg, fait, message)
 
     def cmd_affuter(self, msg: dict) -> dict:

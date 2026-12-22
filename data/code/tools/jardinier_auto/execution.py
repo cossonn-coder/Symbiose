@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from sim import actions as ACT
+from sim import eau_arrosoir as EA   # eau de l'arrosoir ①
 from sim.magazine import acheter_au_magazine
 from sim.outils_objets import ramasser_pour   # outils incarnés ①
 from sim.outils_usure import user_au_geste   # outils incarnés ② : l'outil s'use au geste
@@ -65,6 +66,10 @@ def executer(game_state: dict, player: str, eco, plant, plan) -> str:
     # ne le bloque pas : un geste dont il n'a pas l'outil, il le joue comme avant
     # (dispense de fait, assumée — l'automate est un banc, pas un joueur).
     ramasser_pour(game_state, player, plan.verbe)
+    # EAU DE L'ARROSOIR ① : vide, il le remplit au puits d'abord (Vigueur payée comme
+    # le joueur ; trop las → l'arrosage échoue, comme tout geste impayable).
+    if plan.verbe == "arroser" and EA.a_vide(game_state, player):
+        EA.remplir(game_state, player, "puits")
     resultat = _jouer(game_state, player, eco, plant, plan)
     if resultat != "echec":
         user_au_geste(game_state, player, plan.verbe)

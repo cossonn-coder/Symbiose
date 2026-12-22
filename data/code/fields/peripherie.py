@@ -601,6 +601,12 @@ def porte_eau(secteur: dict) -> bool:
     return secteur["type"] == "riviere" or secteur["ligne_eau"] != 0.0
 
 
+def porte_riviere(ceinture) -> bool:
+    """Un bord du monde est-il une RIVIÈRE, où l'on puise de l'eau courante ? Une mare de
+    bordure creusée n'en est pas une. PURE ; monde sans ceinture → False."""
+    return any(s["type"] == "riviere" for s in ceinture or ())
+
+
 def deplacer_ligne_eau(secteur: dict, sens: int) -> float:
     """Endigue (`sens = +1`) ou dérive (`sens = -1`) : décale la ligne d'eau d'un pas
     et (re)pose l'OUVRAGE. Renvoie la nouvelle ligne d'eau.

@@ -43,6 +43,7 @@ from .atelier_pont import bloc_atelier             # atelier bâti ① (0.6.41)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
 from sim.appentis_lieu import lire as appentis_lieu  # appentis visible ① (0.6.37)
 from sim.abri_lieu import lire as abri_lieu          # abri de jardin ① (0.6.44)
+from sim.puits import lire as puits_lieu             # eau de l'arrosoir ① (0.6.48)
 # LOD des émetteurs d'ombre (D67, sprint perf-lod-ombre ③) : on relit le SEUIL de
 # pouvoir ombrageant pour DÉRIVER, par plante, si elle émet une ombre (miroir exact
 # de la métrique de fields/light.py:compute). Lecture pure d'une constante de module
@@ -139,6 +140,8 @@ class SerializeMixin:
             "appentis": appentis_lieu(gs),
             # Abri de jardin ① (0.6.44) : même forme, pignon opposé (None hors jeu).
             "abri": abri_lieu(gs),
+            # Eau de l'arrosoir ① (0.6.48) : {x_cm, y_cm, rayon_cm} MONDE (None hors jeu).
+            "puits": puits_lieu(gs),
         }
 
     def _snapshot(self, delta=None) -> dict:

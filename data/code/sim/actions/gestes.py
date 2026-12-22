@@ -242,7 +242,14 @@ def arroser(game_state: dict, player: str, eco, r: int, c: int,
     tout-ou-rien (modèle `deraciner`) : NI `humidite` NI `aspersion_last` ne sont écrits
     tant que le coût n'est pas intégralement payé — forcer le geste à vide draine la
     Vigueur sans rien arroser.
+    EAU DE L'ARROSOIR ① : dans un monde à outils incarnés, une dose sort de l'arrosoir ;
+    vide → False AVANT toute dépense de Vigueur.
     Renvoie True si le geste a été pleinement payé (et donc appliqué)."""
+    incarne = "outils_objets" in game_state
+    if incarne:
+        from sim import eau_arrosoir   # paresseux : sim.outils importe sim.actions
+        if eau_arrosoir.a_vide(game_state, player):
+            return False
     cost = (cout_action(game_state, player, "arroser", OBJETS_TOUCHES["arroser"])
             * (URGENCE_MULT if urgence else 1.0))
     if spend(game_state, player, cost) < 1.0:
@@ -250,9 +257,10 @@ def arroser(game_state: dict, player: str, eco, r: int, c: int,
     # OUTILS INCARNÉS ② : un arrosoir rouillé est PERCÉ, il livre moins (le reste est
     # perdu en chemin, aucune eau ailleurs). Sans outils incarnés : dose pleine.
     dose = DOSE_ARROSAGE
-    if "outils_objets" in game_state:
-        from sim.outils_usure import facteur_eau   # paresseux : sim.outils importe sim.actions
+    if incarne:
+        from sim.outils_usure import facteur_eau   # paresseux, idem
         dose *= facteur_eau(game_state, player)
+        eau_arrosoir.consommer(game_state, player)
     h = eco.humidite.at_plot(r, c)
     eco.humidite.set(r, c, min(3.0, h + dose))
     if feuillage:

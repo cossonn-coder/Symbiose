@@ -1121,7 +1121,14 @@ from __future__ import annotations
 #       `result.refus = "outil_trop_lourd"` + `outil_requis`, sans dépense.
 #       `player.appentis.bois_brouette` (booléen) ; `fagots[*].recettes` peut contenir
 #       `brouette`. Golden neutre.
-ENGINE_VERSION = "0.6.47"
+# 0.6.48 (EAU DE L'ARROSOIR ①, D153 §6) : `world.puits` = {x_cm, y_cm, rayon_cm} MONDE,
+#       centre de la margelle, sur une allée (None hors jeu). `player.outils[*].eau` = mot
+#       (`vide` | `bas` | `à moitié` | `plein`), null hors arrosoir. Commande NEUVE
+#       `remplir {source: puits|riviere|tonne}` (réponse de `saisir_outil` ; refus en mots
+#       sans dépense). `action arroser` consomme une dose ; à vide `result.refus =
+#       "arrosoir_vide"`, sans dépense. `poser_atelier` / `sonder_atelier` refusent
+#       l'emprise du puits. Golden neutre.
+ENGINE_VERSION = "0.6.48"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les
