@@ -76,7 +76,7 @@ Prompt autosuffisant (le sous-agent démarre à froid, il ne sait rien) :
 > Lis d'abord `CLAUDE.md` (racine), puis `<sprint>/00_etat.md`, puis le
 > kickoff `<sprint>/0N_*.md`. **Implémente UNIQUEMENT ce tronçon 0N**,
 > rien d'autre, en respectant toutes les règles du projet (déterminisme, philo
-> de design, un fichier = une responsabilité, ~350 lignes de code pur max,
+> de design, un fichier = une responsabilité, bande de taille 300/400 de `CLAUDE.md`,
 > français, GDScript interdit / C# namespace Symbiose, moteur Python source de
 > vérité).
 >
@@ -117,7 +117,7 @@ est sur le disque.
 
 - **Sain** (golden inchangé OU re-figeage prévu par le kickoff ; build vert ou
   non concerné ; pas de blocage) → **commit** (message style projet, HEREDOC,
-  terminé par `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>`), puis
+  terminé par la ligne d'attribution que donne la session), puis
   tronçon suivant.
 - **Échec bloquant** → voir §4. Tu stoppes (pousse ce qui est sain et commité avant le rapport).
 
@@ -151,7 +151,7 @@ jamais `git add -A` aveugle (ajoute les fichiers du tronçon nommément).
 7. **Rapport final à Nico** : tronçons faits, hash golden final, **scissions
    refactor éventuelles**, **liste précise des points F5 à valider**, ce qui reste
    éventuellement, **+ une ligne de coût** issue de l'étape 5 (total du run,
-   part portage, tronçon le plus cher — et le verdict du deep-dive s'il a eu lieu).
+   part portage, tronçon le plus cher).
 
 ## 4. Échec bloquant = la seule cause d'arrêt anticipé
 

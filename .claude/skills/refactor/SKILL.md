@@ -94,7 +94,7 @@ Pour chaque fichier ciblé, dans l'ordre :
 3. **Verdict :**
    - **Golden inchangé + tests verts + build vert** → **commit** ce seul fichier
      scindé (message style projet, HEREDOC terminé par
-     `Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>` ; ajoute les
+     la ligne d'attribution que donne la session ; ajoute les
      fichiers nommément, jamais `git add -A`). Fichier suivant.
    - **Golden bougé OU test rouge OU build rouge** → **le découpage a cassé qqch.**
      Annule (`git checkout`/restaure l'état pré-scission), **ne commit pas**, et

@@ -24,23 +24,23 @@ structurel, 2026-06-03), est la **source de vérité écologique** du jeu :
 
 - `constants.py` — échelle (`PLOT_CM`)
 - `plants/` — `genetics.py` (gènes, `clamp_gene`, `species_compatible`),
-  `base.py` (`GrowthStage`/`PlantInstance`/`ConflictNotification`/`PlantBase`
-  + 5 familles + empreintes + registre d'effets), `species.py`,
+  `base/` (`GrowthStage`/`PlantInstance`/`ConflictNotification`/`PlantBase`
+  + familles + empreintes + registre d'effets), `species/`,
   `perennials/`, `catalogue.py`
 - `world/` — `tile.py` (`Tile`, `StakeSlot`, `RONDELLE_TYPES`), `building.py`
   (`House` paramétrable, ombre + albédo espalier)
 - `fields/` — `noise.py` (fondation déterministe), `grids.py`, `light.py`,
-  `seedbank.py`, `ecofields.py`, `population.py` (vie macro, 4 guildes),
+  `seedbank.py`, `ecofields/`, `population/` (vie macro),
   `peripherie.py` (ceinture 4 secteurs : état + géométrie MONDE + cinétiques)
-- `sim/` — `effects.py`, `seeds.py`, `reproduction.py`, `succession.py`,
-  `engine.py`, `weather.py` (météo pure `weather_at`), `growth.py`
+- `sim/` — `effects/`, `seeds.py`, `reproduction.py`, `succession.py`,
+  `engine/`, `weather.py` (météo pure `weather_at`), `growth/`
   (morphogénèse segments + auxine + phototropisme), `vigueur.py` /
-  `vigueur_plante.py` / `vigueur_macro.py`, `actions.py` (gestes joueur +
+  `vigueur_plante.py` / `vigueur_macro.py`, `actions/` (gestes joueur +
   `cout_action`), `maitrise.py` / `maitrise_detection.py`
 - `main.py` (démo 8 tuiles + maison, banc d'essai — n'est plus le golden) ;
   `tools/` (`render_structure.py` maquettes SVG, `export_structure.py` pont
   JSON → Godot) ; `tests/` (`test_golden.py` = smoke test déterministe
-  2 tuiles × 4 ans + 11 suites ciblées : génétique, croissance, maîtrise,
+  2 tuiles × 4 ans + suites ciblées : génétique, croissance, maîtrise,
   vigueur, population, ombre maison, phototropisme, sénescence, signes…)
 
 Règle de couches : `plants ← fields ← sim ← engine ← main` (les couches basses
@@ -49,7 +49,7 @@ n'importent jamais les hautes). Imports absolus ; lancement depuis `data/code/`
 
 - Toute mécanique Godot doit avoir un équivalent Python ou être propagée
   vers Python avant intégration.
-- Quand Python et C# divergent (cf D10 dans `DETTE.md`), prioriser
+- Quand Python et C# divergent, prioriser
   l'alignement vers Python sauf décision explicite contraire de Nico.
 - `main.py` tourne — il a simulé 500+ ans sans crash. C'est la référence
   comportementale. **Tout changement du moteur doit préserver le golden output**
@@ -63,8 +63,8 @@ n'importent jamais les hautes). Imports absolus ; lancement depuis `data/code/`
 - **Build C# sur la VM** : `dotnet` SDK 8.0 est installé en local utilisateur
   (`~/.dotnet`, dans le PATH via `~/.bashrc`). `dotnet build Symbiose.csproj`
   est lançable directement — c'est le **filet de compilation** pour tout
-  tronçon C# (le **F5 visuel reste à Nico**, Godot n'est pas sur la VM). Pas de
-  `dotnet`/Godot système, pas de `sudo` (mot de passe requis). Installé le
+  tronçon C# (le **F5 visuel reste à Nico** ; sur la VM, Godot tourne sans écran,
+  pour des captures PNG : `tools/capture_vm.sh`). Pas de `dotnet`/Godot système, pas de `sudo` (mot de passe requis). Installé le
   2026-06-16 (SS⑥ refactor).
 - Namespace `Symbiose` sur tous les fichiers de gameplay
 - **GDScript INTERDIT** — tout en C#
@@ -270,9 +270,9 @@ prévisible** — récompense rare qui cristallise la philo non-action.
   partial) + `visuals/PlantShadow.cs` (ombre-capsule) — rendu pixel des branches
   (LOD silhouette ; projection déléguée à `WorldView.WorldToScreen`)
 - `visuals/FieldOverlay.cs` (heatmaps debug F6) · `visuals/MacroLife.cs` (vie macro)
-- `world/WorldView.cs` (+ 8 partials par concept, SS⑥) + `WorldView.tscn` —
+- `world/WorldView.cs` (+ partials par concept, SS⑥) + `WorldView.tscn` —
   **scène principale** : monde complet du snapshot, projection unique calibrée
-  78×39 px/plot, placeholders procéduraux tuiles + maison (D34, caméra D35)
+  78×39 px/plot (caméra D35) ; maison = `visuals/HouseNode.cs` + `MaisonSplats.cs`
 
 > **Stubs C# du portage intégral SUPPRIMÉS au SS⑦** (Option B actée : Godot est
 > une VUE, le portage C# de la simulation est abandonné). `GameManager`,
@@ -282,7 +282,7 @@ prévisible** — récompense rare qui cristallise la philo non-action.
 
 ### Systèmes à concevoir / dette technique
 
-La **dette technique consolidée** (D1–D35 : magazine, carnet, extension
+La **dette technique consolidée** (magazine, carnet, extension
 terrain, pages secrètes, organes comestibles, structure du sol, couleur
 physiologique, pont Godot, etc.) vit désormais dans **[`DETTE.md`](DETTE.md)**
 — source unique, plus de duplication.
@@ -303,9 +303,8 @@ physiologique, pont Godot, etc.) vit désormais dans **[`DETTE.md`](DETTE.md)**
   stade ; racines = rayon continu → plots exploités (remplace `RootOffsets`).
 
 ### Données calibrage
-- Sprites tuiles **78×57** sur disque (et non 96×48 codé dans `TileGrid.cs`)
+- Sprites tuiles **78×57** sur disque
 - Sprites plantes : sheets 1408×768 + PNG individuels en RGB sans alpha
-- Pas de sprite maison à ce jour
 
 Voir `journal.md` pour le détail de l'avancement et les décisions
 historiques.
@@ -316,11 +315,13 @@ historiques.
   identifiants code en anglais ou français selon le fichier existant.
 - **Pédagogie explicite** à chaque proposition d'architecture — Nico
   apprend Godot/C# en frontend, vient du C/Python embarqué.
-- **Pas de fichier créé sans demande explicite** — concevoir en
-  conversation d'abord, puis ne créer que sur « OK », « vas-y », « lets go ».
-- **Un fichier modifié à la fois** sauf demande contraire (cette règle
-  est suspendue quand une synchro cohérente multi-fichiers est explicitement
-  demandée — typiquement avant un commit).
+- **Pendant la conception** (une fois la conception figée : carte blanche,
+  implémenter sans valider chaque étape, rendre compte après) :
+  - **Pas de fichier créé sans demande explicite** — concevoir en
+    conversation d'abord, puis ne créer que sur « OK », « vas-y », « lets go ».
+  - **Un fichier modifié à la fois** sauf demande contraire (cette règle
+    est suspendue quand une synchro cohérente multi-fichiers est explicitement
+    demandée — typiquement avant un commit).
 - **Taille des fichiers — garde-fou, pas dogme** (gravé au refactor global
   SS⑦, 2026-06-16 ; bande recalibrée le 2026-06-30). Règle réelle : **un fichier
   = une responsabilité cohérente** (une classe / un concept), court pour relire
@@ -387,19 +388,9 @@ Le **backlog des sprints** (terminés + à venir, avec les kickoffs
 autosuffisants de `sprints/`) vit désormais dans **[`BACKLOG.md`](BACKLOG.md)**
 — source unique, plus de duplication.
 
-**Sprint en cours** : **Intégration Godot ↔ Python** — tranches **1 à 6
-CLOSES**, toutes confirmées F5 : 1 (pont `sim_server.py`/`SimBridge`),
-2 (monde statique `WorldView` scène principale, placeholders, D34 assets),
-3 (saison animée Planification↔Saison↔Pause) le 2026-06-10 ; 4 (caméra D35 +
-actions joueur protocole v1 + ombre solaire animée + perfs F4) et 5 (taille
-au segment près à la souris, protocole 0.2.1) le 2026-06-11 ; 6 (organes
-procéduraux + vie macro `MacroLife` + heatmaps debug F6 `FieldOverlay`,
-protocole 0.2.2→0.3.0, golden jamais re-figé) le 2026-06-12 —
-`DebugSecondsPerWeek` remis à 0 (rythme design 60 s/semaine). **Reste
-tranche 7 = packaging PyInstaller** (gel du moteur en binaire, export Godot
-pour amis/famille), dernière tranche du sprint — kickoff
-`sprints/meta/sprint_integration_godot/07_packaging.md`. Reprise :
-`sprints/meta/sprint_integration_godot/00_etat.md` §REPRISE.
+**État d'un sprint** : il se lit dans son `00_etat.md` (§REPRISE), pas ici.
+Packaging (tranche 7 de l'intégration Godot) en attente du build Windows de Nico,
+cf. `sprints/meta/sprint_integration_godot/00_etat.md`.
 
 À l'ouverture d'une session, Nico donne « lis `sprints/<type>/<theme>/sprint_X.md` »
 (sprint simple) ou « lis `sprints/<type>/<theme>/sprint_X/00_etat.md` puis

@@ -50,7 +50,7 @@ Annonce à Nico le périmètre retenu avant de commencer.
 
 ## 2. Plan CONCEPTION
 
-Source : `docs/<type>/<theme>/conception_*.md` (les 56 conceptions sont rangées
+Source : `docs/<type>/<theme>/conception_*.md` (les conceptions sont rangées
 par type puis thème — carte et table « ancien chemin → nouveau » dans
 `docs/ARBORESCENCE.md` ; balayage : `find docs -name 'conception_*.md'`),
 `DETTE.md`, les fragments `docs/**/backlog_<theme>.md` + l'index `BACKLOG.md`,
@@ -78,16 +78,16 @@ Si un `<sujet>` est donné (ex. `conception CONCEPTION_VENT`), **restreins** l'a
 Source : `data/code/` (Python, vérité), les `.cs` (C#, vue), `tools/`.
 
 - **Garde-fou taille fichiers** — lance `python3 tools/compte_ldc.py` (depuis la
-  racine). Tout fichier > **~350 lignes de code pur** non signalé/justifié = 🟡.
+  racine) et juge selon la bande de `CLAUDE.md` (« Taille des fichiers ») :
+  300–400 lignes de code pur = 🟡, > 400 sans justification signalée = 🔴.
   Note le pire cas mesuré.
 - **Déterminisme / zéro RNG vivant** — `grep -rn "random\." data/code/sim
   data/code/fields` : tout appel RNG **dans le chemin du tick** (hors
   `weather_at`/`_hash_noise` purs, hors outils offline) = 🔴 (viole philo #3).
 - **Un fichier = une responsabilité** — repère les fichiers fourre-tout
   (plusieurs concepts non liés).
-- **Cohérence Python ↔ C#** — la divergence est tracée par D10 (PathogenPressure)
-  et D24 (portage). Vérifie qu'aucune **nouvelle** divergence non tracée n'est
-  apparue (une mécanique Godot sans équivalent Python = 🔴, cf. CLAUDE.md).
+- **Cohérence Python ↔ C#** — Python est le moteur, Godot une vue. Vérifie
+  qu'aucune divergence non tracée en dette n'est apparue (une mécanique Godot sans équivalent Python = 🔴, cf. CLAUDE.md).
 - **Voix narratives des espèces** — règle « toute plante = ses 5 voix »
   (encyclopédie / carnet / pages / magazine / événements). Repère une espèce du
   catalogue qui serait muette = 🟡.
@@ -170,7 +170,7 @@ Chaque ligne de constat : `🔴/🟡/🟢 — description courte — (Dxx | spri
 **Affiche à l'écran** la **Synthèse** + les **Points forts** + les 🔴 (le détail
 vit dans le fichier). Puis **commit `AUDIT.md`** (Nico l'a autorisé), message
 style projet en HEREDOC terminé par
-`Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>` ; pousse (`git push origin main`) une fois le travail fini, sans demander (règle Nico 2026-10-23), jamais
+la ligne d'attribution que donne la session ; pousse (`git push origin main`) une fois le travail fini, sans demander (règle Nico 2026-10-23), jamais
 `--no-verify`, ajoute `AUDIT.md` nommément.
 
 ## 6. Ce que ce skill ne fait JAMAIS
