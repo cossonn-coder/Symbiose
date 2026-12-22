@@ -17,13 +17,13 @@ const { rampe } = require('./controle_faune');
 const C = require('./controle_fenetre_meteo');
 const { composer } = require('./controle_perspective');
 
-const NEUF = { metal: rampe('#9aa0a8'), tranchant: rampe('#eef0f2'), bois: rampe('#a57a4c'), poignee: rampe('#b8402c') };
+const NEUF = { metal: rampe('#9aa0a8'), tranchant: rampe('#eef0f2'), bois: rampe('#a57a4c'), poignee: rampe('#b8402c'), planche: rampe('#6e4a2e') };
 const ROUILLE = { ...NEUF, metal: rampe('#8a4a2a') };
 const OMBRE = { _: Array(5).fill([0x4a, 0x36, 0x24]) };
 const OBJET = { osier: rampe('#b08850'), pot: rampe('#b0603a'), voile: rampe('#dcdcd2'), bois: rampe('#7c6248'),
   bout: rampe('#d4bc8c'), lien: rampe('#4e3c26'), pierre: rampe('#8a8c90') };
 // Ordre d'empilement : étagère, mur, râtelier (de gauche à droite), puis l'arrosoir, plus près de l'œil.
-const OUTILS = ['coupe_branches', 'scie', 'serpe', 'secateur', 'greffoir', 'pioche', 'beche', 'grelinette', 'arrosoir'];
+const OUTILS = ['coupe_branches', 'scie', 'serpe', 'secateur', 'greffoir', 'pioche', 'beche', 'grelinette', 'arrosoir', 'brouette'];
 const ETAGERE = ['pots', 'panier', 'voile', 'tuteurs'];
 const MELE = { serpe: [null, ROUILLE], scie: [['manche', 'tete_emoussee'], NEUF], beche: [['moignon', 'tete_nette'], NEUF],
   secateur: [null, OMBRE], pioche: [null, OMBRE] };

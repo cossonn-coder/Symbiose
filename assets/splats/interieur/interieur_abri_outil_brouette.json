@@ -1,0 +1,32 @@
+{
+ "recette": "interieur_abri_outil_brouette",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"fixe":[-0.39144712878957494,0.8062177826491069,0.3863703305156274],"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 1,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 3,
+ "vue": ["Interieur.abri.outil.brouette"],
+ "notes": {"orientation":"debout","ancre_cm":[0,0,0],"dims_cm":{"long":136,"haut":60,"large":50,"fond":33},"place_cm":[15,0,92],"ancre_px":[269,257],"attache":"pied au sol","pieces":"tete* puis manche|moignon à la même attache ; rouille = teinte de `metal`"},
+ "poses": {"tete":0,"manche":1,"moignon":2},
+ "couches": ["planche","bois","metal","toile"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
+ "planches": {"x2_66":"interieur_abri_outil_brouette_x2_66.png"},
+ "pieces": [
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"planche","planche":"x2_66","rect":[0,0,84,44],"attache":[45,76]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"bois","planche":"x2_66","rect":[85,0,133,72],"attache":[89,60]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"metal","planche":"x2_66","rect":[219,0,8,12],"attache":[69,29]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"toile","planche":"x2_66","rect":[228,0,0,0],"attache":[133,154]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"planche","planche":"x2_66","rect":[229,0,0,0],"attache":[133,154]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"bois","planche":"x2_66","rect":[230,0,57,33],"attache":[-36,61]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"metal","planche":"x2_66","rect":[288,0,0,0],"attache":[133,154]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":1,"lacet_deg":0,"couche":"toile","planche":"x2_66","rect":[289,0,0,0],"attache":[133,154]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"planche","planche":"x2_66","rect":[290,0,0,0],"attache":[133,154]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"bois","planche":"x2_66","rect":[291,0,27,25],"attache":[-36,53]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"metal","planche":"x2_66","rect":[319,0,0,0],"attache":[133,154]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":2,"lacet_deg":0,"couche":"toile","planche":"x2_66","rect":[320,0,0,0],"attache":[133,154]}
+ ]
+}

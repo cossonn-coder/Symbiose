@@ -13,6 +13,10 @@
 // iso). Il ne se redessine que si l'état lu ou la signature de vue (palier, soleil,
 // interrupteur Maj+F11) change — jamais par image.
 //
+// BROUETTE ② (D153 §5) : la brouette qui suit le joueur se dessine CHARGÉE dès qu'il porte un outil : après la
+// tête, la pièce `charge` (outils couchés dans la caisse) ou, s'il emmène le broyeur, la pièce du broyeur elle-même
+// reposée au fond de la caisse ; puis `avant`, le côté vu de la caisse, qui en cache le bas.
+//
 // Repli : splats coupés ou planche absente → un trait (manche) et un pavé (tête) en
 // aplats, pour que l'outil reste trouvable. Purement visuel : golden non concerné.
 
@@ -24,14 +28,16 @@ namespace Symbiose
 	public partial class OutilNode : Node2D
 	{
 		internal static readonly string[] Outils =
-			{ "secateur", "coupe_branches", "scie", "greffoir", "serpe", "hache", "pioche", "beche", "grelinette", "arrosoir", "broyeur" };
+			{ "secateur", "coupe_branches", "scie", "greffoir", "serpe", "hache", "pioche", "beche", "grelinette", "arrosoir", "broyeur", "brouette" };
 		private static readonly string[] Recettes = System.Array.ConvertAll(Outils, o => "outil_" + o);
 		// Hauteur de l'attache (cm au-dessus du sol) des outils DEBOUT (notes.dims_cm du ⑥).
-		private static readonly Dictionary<string, float> AttacheDebout = new() { ["arrosoir"] = 18f, ["broyeur"] = 36f };
+		private static readonly Dictionary<string, float> AttacheDebout = new() { ["arrosoir"] = 18f, ["broyeur"] = 36f, ["brouette"] = 30f };
+		private const float FondCaisseCm = 33f;   // fond de la caisse au-dessus du sol (notes.dims_cm.fond de la brouette)
 		// Teintes de base des couches (celles de la planche de contrôle du ⑥,
 		// tools/splat/controle_outils.js) ; la rouille ne change QUE le métal.
 		private static readonly Color Metal = new("9aa0a8"), Rouille = new("8a4a2a"), Fil = new("eef0f2"),
-			Bois = new("a57a4c"), Poignee = new("b8402c"), Caisse = new("d0702c");
+			Bois = new("a57a4c"), Poignee = new("b8402c"), Caisse = new("d0702c"),
+			Planche = new("6e4a2e"), Toile = new("b89c68");
 
 		/// <summary>Clé du registre (`beche`, `secateur`…).</summary>
 		public string Outil;
@@ -54,6 +60,7 @@ namespace Symbiose
 
 		private HashSet<string> _etat = new();
 		private string _etatCle = "";
+		private string _charge;   // brouette : null = vide, "outils" ou "broyeur"
 		private int _signature = int.MinValue;
 		private readonly Passes _passes = new();
 
@@ -67,6 +74,14 @@ namespace Symbiose
 			if (cle == _etatCle) return;
 			_etat = e;
 			_etatCle = cle;
+			QueueRedraw();
+		}
+
+		/// <summary>Brouette : ce qu'elle transporte (null = vide, « outils », « broyeur »).</summary>
+		public void PoserCharge(string charge)
+		{
+			if (charge == _charge) return;
+			_charge = charge;
 			QueueRedraw();
 		}
 
@@ -91,8 +106,19 @@ namespace Symbiose
 			if (manche != null && poses.ContainsKey(manche))
 				StructuresSplats.Poser(lot, j, r, manche, attache, Teinte);
 			StructuresSplats.Poser(lot, j, r, PoseTete(_etat, poses.ContainsKey("tete_nette")), attache, Teinte);
+			if (_charge != null && poses.ContainsKey("avant")) DessinerCharge(lot, j, r, attache);
 			NoterSilhouette(lot.Bornes());
 			_passes.Dessiner(this);
+		}
+
+		// Le contenu de la caisse, puis son côté vu par-dessus.
+		private void DessinerCharge(LotTriangles lot, PiecesSol.Jeu j, string r, Vector2 attache)
+		{
+			if (_charge == "broyeur")
+				StructuresSplats.Poser(lot, j, "outil_broyeur", "tete",
+					new Vector2(0f, -(FondCaisseCm + AttacheDebout["broyeur"]) * WorldView.PxPerCmZ), c => TeinteCouche(c, false));
+			else StructuresSplats.Poser(lot, j, r, "charge", attache, Teinte);
+			StructuresSplats.Poser(lot, j, r, "avant", attache, Teinte);
 		}
 
 		// AIDES PARTAGÉES (INTÉRIEUR APPENTIS ④) : la pièce de face (world/PlacesAppentis.cs) compose
@@ -113,6 +139,8 @@ namespace Symbiose
 			"bois" => Bois,
 			"poignee" => Poignee,
 			"caisse" => Caisse,
+			"planche" => Planche,
+			"toile" => Toile,
 			_ => Metal,
 		};
 

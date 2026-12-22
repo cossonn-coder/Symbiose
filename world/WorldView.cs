@@ -587,7 +587,7 @@ namespace Symbiose
 				{
 					var res = act.Result["result"].AsGodotDictionary();
 					bool applied = res["applied"].AsBool();
-					_lastActionMsg = res["message"].AsString();
+					_lastActionMsg = MotRefusLourd(res) ?? res["message"].AsString();
 					GD.Print($"[WorldView] action {(applied ? "OK" : "REFUSÉE")} : "
 							 + $"{_lastActionMsg} (coût {(res.ContainsKey("cost") ? res["cost"].AsDouble() : 0.0):F1}, "
 							 + $"Vigueur {res["vigueur"].AsDouble():F1}).");

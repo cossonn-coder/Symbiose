@@ -63,6 +63,8 @@ namespace Symbiose
 			foreach (string id in Pendus) Outil(t, objets, outils, id, Ici, pl, silhouette: true);
 			Outil(t, objets, outils, "arrosoir", Ici, pl, silhouette: false);
 			foreach (string id in AuSol) ObjetEtabli(t, objets, outils, id);
+			// Brouette (BROUETTE ②) : son ombre seulement quand elle suit → « Ranger ici », puis « Emmancher ».
+			Outil(t, objets, outils, "brouette", Ici, pl, outils.TryGetValue("brouette", out var b) && b["lieu"].AsString() == "suit");
 			PlacesPiece.Decor(t, Decor, "cadre");
 
 			foreach (string id in outils.Keys)   // broyeur (sa place ici n'est pas tranchée), pots, voile…
@@ -73,7 +75,7 @@ namespace Symbiose
 		private static bool SansSilhouette(string id) =>
 			id == "arrosoir" || System.Array.IndexOf(SurEtabli, id) >= 0 || System.Array.IndexOf(AuSol, id) >= 0;
 
-		private static bool ASaPlace(string id) => SansSilhouette(id) || System.Array.IndexOf(Pendus, id) >= 0;
+		private static bool ASaPlace(string id) => id == "brouette" || SansSilhouette(id) || System.Array.IndexOf(Pendus, id) >= 0;
 
 		// L'établi : construire, ranger ici ce qu'on porte et qui n'a pas de silhouette, démonter (en dernier).
 		private void Etabli(ToileInterieure t, List<PieceInterieure.Objet> objets, Dictionary<string, GDict> outils, GDict pl)

@@ -32,6 +32,8 @@ namespace Symbiose
 		private static readonly Color Cuir = new(0.27f, 0.17f, 0.10f, 0.92f), CuirVide = new(0.27f, 0.17f, 0.10f, 0.45f),
 			Couture = new(0.78f, 0.62f, 0.40f, 0.85f), Bord = new(0.12f, 0.07f, 0.04f, 0.95f);
 		private const int Arrondi = 7;              // rayon des coins (px), les gestes sont carrés
+		private int _places = 1;                   // poche double pour ce qui se pousse (broyeur)
+		private bool _poche = true;                // faux : la brouette, posée à côté des poches, sans cuir
 		private Vector2? _appui;                   // position locale de l'appui gauche (ou null)
 
 		/// <summary>Clic droit sur une case pleine (WorldView ouvre le menu).</summary>
@@ -51,15 +53,21 @@ namespace Symbiose
 		}
 
 		/// <summary>Remplit la case (outil null = vide). Redessine seulement au changement.</summary>
-		public void Poser(string outil, string[] etat)
+		public void Poser(string outil, string[] etat, int places = 1, bool poche = true)
 		{
 			etat ??= System.Array.Empty<string>();
-			if (outil == Outil && string.Join(",", etat) == string.Join(",", _etat)) return;
+			if (outil == Outil && places == _places && poche == _poche && string.Join(",", etat) == string.Join(",", _etat)) return;
 			Outil = outil;
 			_etat = etat;
+			_places = places;
+			_poche = poche;
+			CustomMinimumSize = new Vector2(Largeur, GesteIcon.Taille);
 			TooltipText = outil == null ? "" : WorldView.NomObjet(outil);   // nom au survol seulement
 			QueueRedraw();
 		}
+
+		// Deux cases et leur intervalle (4 px, séparation de la rangée) pour une poche double.
+		private float Largeur => _places * GesteIcon.Taille + (_places - 1) * 4f;
 
 		public override void _GuiInput(InputEvent ev)
 		{
@@ -93,18 +101,16 @@ namespace Symbiose
 
 		public override void _Draw()
 		{
-			var rect = new Rect2(0f, 0f, GesteIcon.Taille, GesteIcon.Taille);
+			var rect = new Rect2(0f, 0f, Largeur, GesteIcon.Taille);
 			// Poche de cuir : StyleBoxFlat arrondi (bord sombre), puis la couture en pointillé.
 			var poche = new StyleBoxFlat { BgColor = Outil == null ? CuirVide : Cuir, BorderColor = Bord };
 			poche.SetCornerRadiusAll(Arrondi);
 			poche.SetBorderWidthAll(2);
-			DrawStyleBox(poche, rect);
-			DessinerCouture(rect.Grow(-5f));
+			if (_poche) { DrawStyleBox(poche, rect); DessinerCouture(rect.Grow(-5f)); }
 			if (Outil == null) return;   // poche vide : « il reste de la place sur toi »
 			ImageTexture tex = IconeOutil.Texture(Outil, _etat, EchelleIcone);
 			if (tex == null) return;
-			float bord = (GesteIcon.Taille - tex.GetWidth()) / 2f;
-			DrawTexture(tex, new Vector2(bord, bord));
+			DrawTexture(tex, ((rect.Size - tex.GetSize()) / 2f).Floor());
 		}
 
 		// Couture : un point sur deux le long des 4 côtés (2 px plein, 2 px vide), coins exclus.

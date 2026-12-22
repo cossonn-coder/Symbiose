@@ -5,6 +5,7 @@
 //     devenu le FIL clair `W` (la denture affûtée) ; poignée de bois = le manche ;
 //   • coupe-branches : le sécateur EN GRAND — bec et contre-lame en haut à gauche, boulon jaune,
 //     DEUX longs bras de bois qui s'écartent (le manche : tous deux se cassent ensemble).
+// et de la BROUETTE construite à l'Atelier (BROUETTE ②), sans lame.
 // Les variantes (émoussé, manche cassé, sans manche, rouille) restent CALCULÉES par IconeOutil.
 // Fichier de DONNÉES : aucune logique (le seul code est l'ajout au dictionnaire de l'autre moitié).
 //
@@ -96,6 +97,44 @@ namespace Symbiose
 				".......mmmm.....",
 				"........mmmm....",
 				".........mm.....",
+			});
+			// Brouette (BROUETTE ②) : roue de bois à gauche, caisse, pied, poignée à droite (le manche).
+			d["brouette"] = (new[]
+			{
+				"................",
+				"................",
+				"................",
+				".KKKKKKKKKKK....",
+				".KCCCCCCCCCK....",
+				"..KCCCCCCCBK.KKK",
+				"..KKKKKKKKKKKCCK",
+				"..KCCCCCCCKKCCK.",
+				"...KBBBBBBKCCK..",
+				"..KKKKKKKKCCK...",
+				".KTCTKCCCCCK....",
+				"KTCMCTK.KBK.....",
+				"KCMSMCK.KBK.....",
+				"KTCMCTK.KBK.....",
+				".KTCTK..KKK.....",
+				"..KKK...........",
+			}, new[]
+			{
+				"................",
+				"................",
+				"................",
+				"................",
+				"................",
+				".............mmm",
+				"............mmmm",
+				"...........mmmm.",
+				"...........mmm..",
+				"...........cc...",
+				"................",
+				"................",
+				"................",
+				"................",
+				"................",
+				"................",
 			});
 			return d;
 		}

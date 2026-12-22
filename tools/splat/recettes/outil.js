@@ -11,7 +11,8 @@
 //     tranchant clair (couche `tranchant`), l'émoussée non : 2 poses, 0 forme neuve ;
 //   • `tete` (outil sans lame : pioche, grelinette, arrosoir, broyeur) ;
 //   • `manche` (entier) / `moignon` (cassé : le bout côté tête + 3 éclats) — outil à MANCHE seulement ;
-//     « sans manche » = la tête seule. La vue pose le manche (ou le moignon) PUIS la tête.
+//     « sans manche » = la tête seule. La vue pose le manche (ou le moignon) PUIS la tête ;
+//   • `extras` (brouette) : pièces de plus, posées par la vue après la tête (`charge`, `avant`).
 // ROUILLE = teinte de base de la couche `metal` à l'affichage (palette), 0 recuisson.
 //
 // ATTACHE = l'origine de la sculpture : CENTRE AU SOL de l'outil couché (axe long ∥ est) ; pour un
@@ -83,7 +84,8 @@ function manche(ctx, a, b, r0, r1, casse, h, g = 0) {
 // Recette de l'outil `nom` (forme dans outil_formes.js).
 function outil(nom) {
   const f = require('./outil_formes')[nom];
-  const poses = [...(f.lame ? ['tete_nette', 'tete_emoussee'] : ['tete']), ...(f.manche ? ['manche', 'moignon'] : [])];
+  const poses = [...(f.lame ? ['tete_nette', 'tete_emoussee'] : ['tete']), ...(f.manche ? ['manche', 'moignon'] : []),
+    ...Object.keys(f.extras || {})];
   return recette('outil_' + nom, {
     prefixe: '', vue: 'Outil.' + nom, emprise_cm: f.emprise, rayonCm: f.rayon, couches: f.couches, poses,
     paliers: [0.5, 1, 2, 4, 8],
@@ -92,6 +94,7 @@ function outil(nom) {
     sculpter(ctx, h, pose) {
       const c = { ...ctx, o: f.o, nette: pose === 'tete_nette', k: n => ctx.mat(f.couches.indexOf(n)) };
       if (pose.startsWith('tete')) f.tete(c, h);
+      else if (f.extras && f.extras[pose]) f.extras[pose](c, h);
       else f.manche(c, pose === 'moignon', h);
     }
   });

@@ -38,6 +38,7 @@ const PLACES = {
   pioche: [50, 0, Z_RATELIER], beche: [84, 0, Z_RATELIER], grelinette: [121, 0, Z_RATELIER],
   // Sol : pied de l'objet.
   arrosoir: [-105, 0, 75],
+  brouette: [15, 0, 92],   // au milieu du plancher, vide (BROUETTE ②)
   // Étagère : pied sur le dessus de la tablette.
   pots: [-98, Y_TABLETTE, Z_TABLETTE], paniers: [-75, Y_TABLETTE, Z_TABLETTE], voile: [-52, Y_TABLETTE, Z_TABLETTE],
   tuteurs: [-30, Y_TABLETTE, Z_TABLETTE], pierre: [-5, Y_TABLETTE, Z_TABLETTE],

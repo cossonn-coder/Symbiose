@@ -19,12 +19,12 @@ const { composer } = require('./controle_perspective');
 
 const OBJET = { bois: rampe('#6a4c30'), metal: rampe('#4a4e54'), pierre: rampe('#8a8c90'), acier: rampe('#8e969e'),
   bout: rampe('#c8a878'), ecorce: rampe('#5a4836'), pot: rampe('#b0603a'), huile: rampe('#c8902c') };
-const NEUF = { metal: rampe('#9aa0a8'), tranchant: rampe('#eef0f2'), bois: rampe('#a57a4c'), poignee: rampe('#b8402c') };
+const NEUF = { metal: rampe('#9aa0a8'), tranchant: rampe('#eef0f2'), bois: rampe('#a57a4c'), poignee: rampe('#b8402c'), planche: rampe('#6e4a2e') };
 const ROUILLE = { ...NEUF, metal: rampe('#8a4a2a') };
 const OMBRE = { _: Array(5).fill([0x4a, 0x36, 0x24]) };
 // Du mur vers l'œil : établi, mur, râtelier, sol (la meule et l'enclumette, plus près, en dernier).
 const ORDRE = ['brosse', 'lime', 'pierre', 'etau', 'huile_lin', 'hache', 'coupe_branches', 'scie', 'serpe', 'secateur', 'greffoir',
-  'pioche', 'beche', 'grelinette', 'arrosoir', 'meule', 'enclumette'];
+  'pioche', 'beche', 'grelinette', 'arrosoir', 'meule', 'enclumette', 'brouette'];
 const MELE = { serpe: [null, ROUILLE], scie: [['manche', 'tete_emoussee'], NEUF], beche: [['moignon', 'tete_nette'], NEUF],
   hache: [null, OMBRE], pioche: [null, OMBRE] };
 const ABSENTS = ['brosse', 'lime', 'huile_lin', 'meule', 'enclumette'];

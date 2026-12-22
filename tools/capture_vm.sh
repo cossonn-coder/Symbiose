@@ -106,6 +106,10 @@
 #         simulé PAR objet, puis au vrai pont « Prendre » / « Ranger ici » pour chaque outil et le
 #         bâtiment vu dehors ; verdicts `[BancPiece]` dans godot.log (ÉCHEC → code de sortie 1), images
 #         DOSSIER/piece_LIEU_*.png ; SANS Movie Maker — D185 (ex. -b full --interieur abri)
+#     --brouette  BANC DE LA BROUETTE : montée, prise, menée, chargée, laissée au vrai pont, puis blocs forgés
+#         (vide, outils, broyeur, brancards cassés) aux 4 vues ×4 et ×8 et inventaires ; verdicts
+#         `[BancBrouette]` (ÉCHEC → code 1), images DOSSIER/brouette_*.png ; SANS Movie Maker — BROUETTE ②
+#         (ex. -b full --brouette)
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
@@ -191,6 +195,7 @@ while [ $# -gt 0 ]; do
     -i) INSTRUMENTS=1; shift ;;
     -X) OUTILSBANC=1; shift ;;
     --atelier) ATELIERBANC=1; shift ;;
+    --brouette) BROUETTEBANC=1; shift ;;
     --interieur) INTERIEURBANC="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
@@ -277,6 +282,10 @@ if [ -n "${ATELIERBANC:-}" ]; then
   ARGS+=(--capture-atelier="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
+if [ -n "${BROUETTEBANC:-}" ]; then
+  ARGS+=(--capture-brouette="$(cd "$SORTIE" && pwd)" --capture-interieur-lieu=atelier)
+  FILM=()
+fi
 if [ -n "${INTERIEURBANC:-}" ]; then
   case "$INTERIEURBANC" in abri|appentis|atelier) ;; *) echo "--interieur : abri, appentis ou atelier" >&2; exit 2 ;; esac
   ARGS+=(--capture-interieur-lieu="$INTERIEURBANC")
@@ -316,6 +325,10 @@ if [ -n "${OUTILSBANC:-}" ]; then
 fi
 if [ -n "${ATELIERBANC:-}" ]; then
   grep -q '\[BancAtelier\] FIN' "$SORTIE/godot.log" && ls "$SORTIE"/atelier_*.png; exit
+fi
+if [ -n "${BROUETTEBANC:-}" ]; then
+  grep '\[BancBrouette\]\|ÉCHEC' "$SORTIE/godot.log" || true
+  grep -q '\[BancBrouette\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${INTERIEURBANC:-}" ]; then
   grep '\[BancPiece\]' "$SORTIE/godot.log" | grep -E 'BILAN|ÉCHEC|FIN' || true

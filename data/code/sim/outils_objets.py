@@ -318,7 +318,7 @@ def poser(game_state: dict, player: str, outil: str, x_cm, y_cm) -> tuple[bool, 
     x = min(max(float(x_cm), 0.0), lx)
     y = min(max(float(y_cm), 0.0), ly)
     obj.update(lieu="jardin", retour="jardin", x_cm=round(x, 1), y_cm=round(y, 1))
-    return True, f"{outil} posé"
+    return True, "la brouette reste ici" if outil == brouette.BROUETTE else f"{outil} posé"
 
 
 def ranger(game_state: dict, player: str, outil: str | None = None,
@@ -348,7 +348,8 @@ def ranger(game_state: dict, player: str, outil: str | None = None,
         return False, "trop las pour aller ranger"
     lieu = lieu or lieu_rangement(game_state, player, outil)
     obj.update(lieu=lieu, retour=lieu, x_cm=None, y_cm=None)
-    return True, f"{outil} rangé à l'{lieu}"
+    return True, (f"la brouette est rangée à l'{lieu}" if outil == brouette.BROUETTE
+                  else f"{outil} rangé à l'{lieu}")
 
 
 def noter_usage(game_state: dict, player: str, verbe: str, x_cm, y_cm) -> None:

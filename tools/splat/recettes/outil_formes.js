@@ -14,12 +14,20 @@ const { tube, plaque, caisse, lame, manche } = require('./outil');
 
 const M = ['metal', 'bois', 'tranchant'];
 
-// ROUE À RAYONS (axe ∥ z, moyeu en `m`, cm) : jante, moyeu saillant, 5 rayons épais (≥ 2 px d'art).
-function roue(c, m, r) {
+// ROUE À RAYONS (axe ∥ z, moyeu en `m`, cm) : jante (demi-épaisseur `e`), moyeu saillant, 5 rayons épais
+// (≥ 2 px d'art), dans la couche `k`.
+function roue(c, m, r, k = 'metal', e = 1.1) {
   const bord = (a, d) => [m[0] + Math.cos(a) * d, m[1] + Math.sin(a) * d, m[2]], T = 2 * Math.PI;
-  tube(c, Array.from({ length: 25 }, (_, i) => bord(T * i / 24, r - 1.1)), 1.1, 1.1, 'metal');
-  for (let i = 0; i < 5; i++) tube(c, [m, bord(T * (i / 5 + 0.25), r - 1.1)], 0.9, 0.9, 'metal');
-  tube(c, [[m[0], m[1], m[2] - 1.5], [m[0], m[1], m[2] + 1.5]], 2, 2, 'metal');
+  tube(c, Array.from({ length: 25 }, (_, i) => bord(T * i / 24, r - e)), e, e, k);
+  for (let i = 0; i < 5; i++) tube(c, [m, bord(T * (i / 5 + 0.25), r - e)], 0.9, 0.9, k);
+  tube(c, [[m[0], m[1], m[2] - 1.5], [m[0], m[1], m[2] + 1.5]], 2, 2, k);
+}
+
+// Un côté long de la caisse de la brouette (z = ±Z) : deux planches et leur jour, la haute déborde.
+function cote(c, z) {
+  caisse(c, [0, 37.5, z], [28, 4.6, 1.2], 'planche', 0.4);
+  caisse(c, [-1, 48, z * 1.07], [30, 4.8, 1.2], 'planche', 0.4);
+  for (const x of [-20, 20]) caisse(c, [x, 42, z * 1.13], [1.6, 10, 0.8], 'bois', 0.3);   // montants
 }
 
 module.exports = {
@@ -139,5 +147,38 @@ module.exports = {
         else plaque(c, [-16, 9, z * 1.1], [1, 0, 0], [9, 9 / 0.816, 2.5], 'metal');
       }
       tube(c, [[16, 38, 0], [30, 60, 0]], 1.3, 1.3, 'metal');
+    } },
+
+  // Brouette de bois 136 cm (debout, BROUETTE ②) : roue à rayons à l'ouest, caisse de planches, deux
+  // pieds, brancards à l'est. La pièce `manche` = les seules POIGNÉES qui dépassent derrière la caisse : cassées,
+  // il n'en reste que deux moignons (le châssis dessous appartient à la tête). `extras` = pièces que la vue
+  // empile APRÈS la tête quand elle est chargée : `charge` (outils couchés dans la caisse), puis `avant` (le côté
+  // vu de la caisse, qui cache le bas de la charge — ou du broyeur, dont la vue repose la pièce telle quelle).
+  brouette: { couches: ['planche', 'bois', 'metal', 'toile'], manche: true, debout: true, o: [0, -30, 0], rayon: 74, emprise: 136,
+    dims: { long: 136, haut: 60, large: 50, fond: 33 },
+    tete(c) {
+      roue(c, [-50, 18, 0], 18, 'bois', 2);
+      tube(c, [[-50, 18, -12], [-50, 18, 12]], 1.3, 1.3, 'metal');                                // essieu
+      for (const s of [-1, 1]) {
+        tube(c, [[-54, 18, 11 * s], [-28, 27, 18 * s], [32, 30, 21 * s]], 2, 2, 'bois');         // châssis
+        tube(c, [[20, 32, 19 * s], [25, 0, 21 * s]], 2, 1.7, 'bois');                              // pieds
+      }
+      caisse(c, [0, 32, 0], [28, 1.2, 21], 'planche', 0.4);
+      cote(c, -21);
+      for (const y of [37.5, 48]) caisse(c, [-29, y + 1, 0], [1.2, 4.8, 21.5], 'planche', 0.4);   // devant, côté roue
+      caisse(c, [28.5, 37.5, 0], [1.2, 4.6, 21], 'planche', 0.4);                                 // derrière, plus bas
+      cote(c, 21);
+    },
+    manche(c, casse, h) { for (const s of [-1, 1]) manche(c, [31, 30, 21 * s], [68, 39, 25 * s], 2, 1.7, casse, h, s + 2); },
+    extras: {
+      charge(c) {
+        plaque(c, [-10, 45, 2], [1, 0, 0.2], [15, 10, 13], 'toile');                              // sac de jute
+        tube(c, [[1, 53, -2], [4, 57, -2]], 3, 1.6, 'toile');
+        for (const [a, b] of [[[-24, 51, -12], [48, 58, -9]], [[-20, 54, -5], [52, 53, 6]], [[-16, 50, 12], [44, 60, 13]]])
+          tube(c, [a, b], 1.7, 1.7, 'bois');                                                       // manches
+        caisse(c, [-33, 52, -12], [11, 1, 8], 'metal', 1);                                         // fer de bêche
+        tube(c, [[-20, 55, -17], [-21, 54, 6]], 1.8, 1, 'metal');                                  // fer de pioche
+      },
+      avant(c) { cote(c, 21); },
     } },
 };

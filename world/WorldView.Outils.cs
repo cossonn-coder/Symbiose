@@ -33,7 +33,7 @@ namespace Symbiose
 {
 	public partial class WorldView
 	{
-		private readonly record struct OutilLu(string Id, string Lieu, Vector2 MondeCm, string[] Etat);
+		private readonly record struct OutilLu(string Id, string Lieu, Vector2 MondeCm, string[] Etat, int Places = 1);
 
 		// Gestes qui coupent du bois (doc §4.1, vérifié au ③) : réglage « laisser / garder ».
 		private static readonly HashSet<string> GestesQuiCoupent = new() { "tailler", "couper", "abattre", "receper", "eteter" };
@@ -65,10 +65,12 @@ namespace Symbiose
 					if (o.ContainsKey("etat")) foreach (var m in o["etat"].AsGodotArray()) etat.Add(m.AsString());
 					Vector2 p = o["x_cm"].VariantType == Variant.Type.Nil ? Vector2.Zero
 						: new Vector2((float)o["x_cm"].AsDouble(), (float)o["y_cm"].AsDouble());
-					_outils[o["id"].AsString()] = new OutilLu(o["id"].AsString(), o["lieu"].AsString(), p, etat.ToArray());
+					_outils[o["id"].AsString()] = new OutilLu(o["id"].AsString(), o["lieu"].AsString(), p, etat.ToArray(),
+						o.ContainsKey("places") ? o["places"].AsInt32() : 1);
 				}
 			LireGestesOutils(pl);
 			LireCapaciteOutils(pl);
+			GarerBrouette();   // celle qui suit a sa place à l'écran (WorldView.Brouette.cs)
 			PoserOutilsAuJardin();
 			MarquerPaletteOutils();
 			RafraichirInventaire();
@@ -117,14 +119,14 @@ namespace Symbiose
 			{
 				var n = _outilNodes[id];
 				bool garde = IsInstanceValid(n) && n.GetParent() == _objects
-					&& _outils.TryGetValue(id, out var o) && o.Lieu == "jardin";
+					&& _outils.TryGetValue(id, out var o) && AuSol(o);
 				if (garde) continue;
 				if (IsInstanceValid(n) && n.GetParent() == _objects) n.QueueFree();
 				_outilNodes.Remove(id);
 			}
 			foreach (var o in _outils.Values)
 			{
-				if (o.Lieu != "jardin" || System.Array.IndexOf(OutilNode.Outils, o.Id) < 0) continue;
+				if (!AuSol(o) || System.Array.IndexOf(OutilNode.Outils, o.Id) < 0) continue;
 				if (!_outilNodes.TryGetValue(o.Id, out var n))
 				{
 					n = new OutilNode { Name = "Outil_" + o.Id, Outil = o.Id };
@@ -136,6 +138,7 @@ namespace Symbiose
 				n.Position = WorldToScreen(o.MondeCm.X, o.MondeCm.Y) - new Vector2(0f, leve);
 				n.ZIndex = ZObjet(o.MondeCm.X, o.MondeCm.Y);
 				n.PoserEtat(o.Etat);
+				if (o.Id == Brouette) n.PoserCharge(ChargeBrouette());
 			}
 		}
 
@@ -151,6 +154,7 @@ namespace Symbiose
 			foreach (var icon in _slotIcons)
 				if (icon != null) icon.OutilAilleurs = LieuOutilDu(icon.Verb) switch
 				{
+					_ when SertSurPlace(icon.Verb) => null,   // le broyeur : on va travailler à côté de lui
 					"jardin" => "au jardin", "appentis" or "abri" or "atelier" => "rangé", "boite" => "à la boîte aux lettres", _ => null,
 				};
 		}
@@ -166,6 +170,7 @@ namespace Symbiose
 			OutilNode n = OutilJardinSous(canvas);
 			if (n == null) return false;
 			string id = n.Outil;
+			if (id == Brouette && LaisserBrouette()) return true;
 			if (CommandeOutil(() => _bridge.SaisirOutil(id), $"saisir {id}"))
 				_armerApresPrise = _retombeSiRefus = id;
 			return true;
@@ -211,7 +216,8 @@ namespace Symbiose
 			if (_outils.Count == 0) return;   // monde sans outils incarnés
 			if (!_gestesOutil.TryGetValue(verbe, out string requis)) { RafraichirInventaire(); return; }
 			string lieu = LieuOutilDu(verbe);
-			if (lieu == "appentis" || lieu == "abri" || lieu == "atelier")   // rangé (appentis visible ① ; abri ①, atelier ④, D185)
+			if (SertSurPlace(verbe)) DireAuJardin(MotSurPlace(requis));
+			else if (lieu == "appentis" || lieu == "abri" || lieu == "atelier")   // rangé (appentis visible ① ; abri ①, atelier ④, D185)
 				CommandeOutil(() => _bridge.SaisirOutil(requis), $"saisir {requis}");
 			else if (lieu == "jardin" || lieu == "boite")
 			{

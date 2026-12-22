@@ -53,7 +53,7 @@ const FACE = {
   secateur: ['pendu', [10.5, 0.9, 0]], greffoir: ['pendu', [9.8, 0.9, 0]], serpe: ['pendu', [17.8, 1.6, 0]],
   coupe_branches: ['pendu', [35.5, 1.3, 0]], scie: ['pendu', [25, 1.3, 1.5]],
   pioche: ['ratelier', [50.2, 2.2, 0]], beche: ['ratelier', [46.6, 2, 0]], grelinette: ['ratelier', [56.8, 1.9, 0]],
-  arrosoir: ['debout', [0, 0, 0]], broyeur: ['debout', [0, 0, 0]], hache: ['plantee', [-33, 1.1, 14.8]],
+  arrosoir: ['debout', [0, 0, 0]], broyeur: ['debout', [0, 0, 0]], brouette: ['debout', [0, 0, 0]], hache: ['plantee', [-33, 1.1, 14.8]],
 };
 // Remplace FACE pour un outil cuit à sa place, PAR PIÈCE : la hache est fichée dans le billot de
 // l'appentis, mais pendue au crochet de l'atelier (fer en bas, comme les autres).

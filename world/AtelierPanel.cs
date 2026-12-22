@@ -70,6 +70,7 @@ namespace Symbiose
 			Bouton("Tresser un panier d'osier", () => Bridge.Construire("panier"));
 			foreach (var (id, texte) in Fagots(ap, "tuteurs"))
 				Bouton($"Tailler des tuteurs dans : {texte}", () => Bridge.Construire("tuteurs", id));
+			if (!PlacesPiece.ParId(pl).ContainsKey("brouette")) Bouton("Monter une brouette", () => Bridge.Construire("brouette"));
 		}
 
 		private void AfficherOutil(GDict o, GDict ap)
@@ -79,10 +80,10 @@ namespace Symbiose
 			var pieces = o["pieces"].AsGodotDictionary();
 			Ligne($"• {WorldView.NomObjet(id)} — {Lieu(lieu)} — {EtatEnMots(etat)}");
 			if (lieu == "appentis" || lieu == "abri" || lieu == "porte")   // D5 : en main + geste armé ; refus → message en tête
-				Bouton($"Prendre le {WorldView.NomObjet(id)}", () => Bridge.SaisirOutil(id),
+				Bouton($"Prendre {LeLa(id)} {WorldView.NomObjet(id)}", () => Bridge.SaisirOutil(id),
 					   resp => { if (Applique(resp)) SurPris?.Invoke(id); });
-			if (lieu == "main" || lieu == "porte")   // inventaire ② : tout outil porté se range
-				Bouton($"Ranger le {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
+			if (lieu is "main" or "porte" or "suit")   // inventaire ② : tout outil porté se range
+				Bouton($"Ranger {LeLa(id)} {WorldView.NomObjet(id)} à l'abri", () => Bridge.RangerOutil(id));
 			if (lieu != "appentis" && lieu != "abri") return;   // rangé (appentis visible ① ; abri ①, D185)
 			// Affûter est un mini-jeu (MINI-JEUX DE L'ATELIER ②) : il se joue dans la pièce, pas depuis cette page.
 			if (Contient(etat, "emousse")) Ligne("   à affûter : cela se fait dans l'abri, sur la pierre");
@@ -93,6 +94,9 @@ namespace Symbiose
 			foreach (var (lot, texte) in lots)
 				Bouton($"   Emmancher avec : {texte}", () => Bridge.Construire("manche", lot, id));
 		}
+
+		private static string LeLa(string id) =>
+			id is "scie" or "serpe" or "hache" or "pioche" or "beche" or "grelinette" or "brouette" or "pierre" ? "la" : "le";
 
 		// ATELIER BÂTI ③ : le bâtiment lui-même — l'armer, le dire, le démonter. Rien sans `player.atelier`.
 		private void AfficherBatiment(GDict pl)
@@ -136,7 +140,7 @@ namespace Symbiose
 
 		internal static string Lieu(string lieu) => lieu switch   // aussi la bulle de la pièce (PlacesAppentis)
 		{
-			"main" => "en main", "porte" => "sur toi", "appentis" => "rangé à l'appentis", "jardin" => "laissé au jardin",
+			"main" => "en main", "porte" => "sur toi", "suit" => "te suit", "appentis" => "rangé à l'appentis", "jardin" => "laissé au jardin",
 			"atelier" => "rangé à l'atelier", "abri" => "rangé à l'abri",
 			"boite" => "dans un colis, à la boîte aux lettres", _ => lieu,
 		};

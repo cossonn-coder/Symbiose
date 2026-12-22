@@ -43,6 +43,8 @@ const PLACES = {
   serpe: [2, Y_CROCHET, Z_CROCHET], secateur: [18, Y_CROCHET, Z_CROCHET], greffoir: [31, Y_CROCHET, Z_CROCHET],
   // Râtelier : mêmes écarts que l'abri (réglés à son ②). Arrosoir au sol.
   pioche: [50, 0, Z_RATELIER], beche: [84, 0, Z_RATELIER], grelinette: [121, 0, Z_RATELIER], arrosoir: [30, 0, 24],
+  // Brouette vide sur le plancher libre, devant le râtelier (BROUETTE ②).
+  brouette: [78, 0, 88],
 };
 // Boîte de chaque objet d'établi autour de sa place : [x0, x1, y0, y1, z0, z1] (cm).
 const ENCOMBREMENTS = {

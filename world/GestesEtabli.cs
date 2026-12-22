@@ -3,7 +3,8 @@
 //   • sur un outil rangé ici : Affûter (à la pierre, à la meule : une ligne par objet présent),
 //     Dérouiller (brosse présente, outil rouillé), Huiler (huile présente, manche entier),
 //     Emmancher (manche fatigué, cassé ou absent ; le fagot se choisit) ;
-//   • sur l'établi : tresser un panier, tailler des tuteurs (le fagot se choisit), démonter l'atelier.
+//   • sur l'établi : tresser un panier, tailler des tuteurs (le fagot se choisit), monter une brouette (celui des
+//     brancards se choisit ; pas de mini-jeu), démonter l'atelier.
 // Le menu PROPOSE d'après ce qu'on voit ; le moteur JUGE et répond en mots. Pas d'étau, pas de fagot
 // droit ? La ligne reste, l'appel part, et c'est le refus du moteur (sans dépense) qui l'explique.
 //
@@ -58,12 +59,28 @@ namespace Symbiose
 			var l = new List<Choix>();
 			if (osier) l.AddRange(MiniJeux.Panier(_bridge, joueur, Tresser)); else l.Add(Refus(Tresser, "panier"));
 			l.Add(AvecFagot("Tailler des tuteurs", "tuteurs", tailles ? null : appentis, null, joueur));
+			if (!PlacesPiece.ParId(joueur).ContainsKey("brouette")) l.Add(Brouette(appentis));   // une seule par jardinier
 			l.Add(new Choix("Démonter l'atelier…", null, Suite: new List<Choix>
 			{
 				new("Oui, démonter (la moitié du bois revient à l'appentis)", Demonter, Fermer: true),
 				new("Non, le garder", null, Suite: new List<Choix>()),
 			}));
 			return l;
+		}
+
+		// La brouette : bois en suffisance (dit par le pont) → le fagot des brancards ; sinon l'appel part et le moteur refuse.
+		private Choix Brouette(GDict appentis)
+		{
+			var suite = new List<Choix>();
+			if (appentis != null && appentis.ContainsKey("bois_brouette") && appentis["bois_brouette"].AsBool())
+				foreach (var v in appentis["fagots"].AsGodotArray())
+				{
+					var f = v.AsGodotDictionary();
+					if (!f["recettes"].AsGodotArray().Contains("brouette")) continue;
+					int lot = f["id"].AsInt32();
+					suite.Add(new Choix("brancards : " + f["texte"].AsString(), () => _bridge.Construire("brouette", lot)));
+				}
+			return suite.Count > 0 ? new Choix("Monter une brouette avec…", null, Suite: suite) : Refus("Monter une brouette", "brouette");
 		}
 
 		// Les fagots qui conviennent sont DITS par le pont (`fagots[*].recettes`) : un sous-menu, une ligne

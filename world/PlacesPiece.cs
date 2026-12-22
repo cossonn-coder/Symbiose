@@ -161,7 +161,7 @@ namespace Symbiose
 			if (ici)
 				objets[k].Menu.Add(new PieceInterieure.Choix("Prendre", () => _bridge.SaisirOutil(id), Fermer: true,
 					SiApplique: () => _armer?.Invoke(id)));
-			else if (lieu == "main" || lieu == "porte")
+			else if (lieu is "main" or "porte" or "suit")
 				objets[k].Menu.Add(RangerIci(id));
 			return k;
 		}

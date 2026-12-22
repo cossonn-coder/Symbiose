@@ -13,7 +13,7 @@ Série ATELIER & EAU (D153), sprint **④/9**. Conception FIGÉE le 2026-12-16 :
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_moteur_pont.md` — recette, objet, capacité, broyeur, glanage, pont | **FAIT** (2026-12-22) |
-| ② | `02_vue.md` — brouette en splats (au sol, chargée), inventaire, banc, §F5 | à faire |
+| ② | `02_vue.md` — brouette en splats (au sol, chargée), inventaire, banc, §F5 | **FAIT** (2026-12-22), F5 attendu |
 
 ## §① — fait (2026-12-22)
 - `sim/brouette.py` (neuf, 56 LDC) : `sert`, `bonus_capacite`, `facteur_glanage`, `trop_lourd`, `a_portee`, `suivre`.
@@ -70,7 +70,37 @@ Conséquence : posée au jardin sans qu'on la reprenne, elle n'aide pas, même d
 - L'automate ne déplace pas la brouette (il passe par les façades, pas par `cmd_action`).
 - Pas de fiche d'encyclopédie (non demandée) : la brouette y est muette, à décider en ②.
 
+## §② — fait (2026-12-22)
+- **Splats** : `outil_brouette` (jardin, 4 vues, ×0,5 → ×8 ; pièces en plus `charge` et `avant`), et sa place au sol dans les
+  pièces de l'abri et de l'atelier.
+- **`world/WorldView.Brouette.cs`** (neuf) : garée à 115 cm du dernier geste, sur une place libre ; vide, chargée d'outils ou du
+  broyeur ; un clic la laisse là où on la voit, un autre la reprend. Brancards courts quand ils sont cassés.
+- **Inventaire** : la rangée compte les `places` (broyeur = poche double) ; la brouette est au bout, hors poche, tant qu'elle suit.
+- **Établi** : « Monter une brouette avec… » puis le choix des brancards ; pas de mini-jeu.
+- **Broyeur** : armer « broyer » sans brouette n'envoie plus `saisir_outil` ; la vue dit de travailler près de lui. Refus
+  `outil_trop_lourd` dit en une phrase.
+- **Python, deux phrases seulement** (`sim/outils_objets.py`) : « la brouette reste ici », « la brouette est rangée à l'… ».
+- **Banc** : `tools/capture_vm.sh -b full --brouette` (vrai pont, puis blocs forgés aux 4 vues ×4 et ×8).
+
+### Écarts au kickoff
+- « Chargée » = au moins un outil porté (contrat du ①), pas « plus de deux ».
+- La charge montre des outils ou le broyeur, pas de fagots : le glanage va droit à l'appentis.
+- « Onglet Atelier » : depuis D185 c'est l'établi de la pièce ; la page texte d'avant le bâtiment a sa ligne aussi.
+- Ajout : la place de la brouette dans les pièces de l'abri et de l'atelier, sans quoi on ne pourrait pas la reprendre.
+
+## §F5 — checklist (Nico)
+Il faut l'Atelier bâti et un fagot droit et gros à l'appentis.
+- [ ] Établi : « Monter une brouette avec… » se comprend ; sans bois, le refus aussi.
+- [ ] Atelier, abri : la brouette se lit dans la pièce ; elle cache le bas des outils du râtelier, est-ce gênant ?
+- [ ] « Prendre » : la rangée gagne trois poches et la brouette apparaît au bout.
+- [ ] Elle suit d'un geste à l'autre sans couvrir la plante visée (décalage de 115 cm [placeholder]).
+- [ ] Vide, chargée d'outils, chargée du broyeur, brancards cassés : les quatre se distinguent en ×4 et en ×8.
+- [ ] Vues tournées : elle pointe toujours du même côté de l'écran, comme les autres outils ; acceptable ?
+- [ ] Clic sur la brouette : la laisser, la reprendre ; chargée, elle refuse et dit pourquoi.
+- [ ] Broyeur : poche double ; sans brouette, « broyer » marche près de lui et refuse au loin, phrases claires.
+- [ ] Portée du broyeur : 4 m [placeholder], trop court ou trop long ?
+- [ ] Glaner du bois avec elle : la brassée doublée se sent.
+
 ## §REPRISE
-① fait, prochain = ② `02_vue.md` (lire d'abord « Contrat de pont » ci-dessus).
-`/sprint-auto sprint_brouette` — lire `CLAUDE.md`, ce fichier, puis le premier kickoff « à faire ».
-Prérequis : sprints ①②③ de la série clos.
+**Sprint CLOS côté code le 2026-12-22** (①②), F5 attendu. Reliquats : [D191](../../../../DETTE.md).
+Prochain de la série : `sprint_eau_arrosoir` → `/sprint-auto sprint_eau_arrosoir`.

@@ -2,7 +2,7 @@
 // La TABLE DE PLACES de l'ABRI DE JARDIN, la pièce des OUTILS (lieu `abri` du moteur) :
 //   • ÉTAGÈRE : pots, paniers, voile, tuteurs, pierre à aiguiser ;
 //   • MUR (crochets) : coupe-branches, scie, serpe, sécateur, greffoir ; RÂTELIER : pioche, bêche, grelinette ;
-//   • AU SOL : l'arrosoir (absent → place vide, sans silhouette).
+//   • AU SOL : l'arrosoir (absent → place vide, sans silhouette), la brouette (BROUETTE ②).
 // L'ordre d'écriture EST la profondeur (peintre) : décor, étagère, mur, râtelier, arrosoir, cadre.
 // Tout outil présent ouvre son menu ; on n'affûte que si la pierre est rangée ici (dit par le pont).
 // Règles communes, bulles et verbes : world/PlacesPiece.cs. Hache et broyeur : world/PlacesAppentis.cs.
@@ -57,11 +57,13 @@ namespace Symbiose
 				if (outils.TryGetValue(id, out var o)) _p.Outil(t, objets, o, "interieur_abri_outil_" + id, Ici(id), pierre, joueur: pl);
 			if (outils.TryGetValue("arrosoir", out var a))
 				_p.Outil(t, objets, a, "interieur_abri_outil_arrosoir", Ici("arrosoir"), pierre, silhouette: false);
+			if (outils.TryGetValue("brouette", out var b))   // son ombre, seulement quand elle suit : « Ranger ici »
+				_p.Outil(t, objets, b, "interieur_abri_outil_brouette", Ici("brouette"), pierre, b["lieu"].AsString() == "suit");
 			PlacesPiece.Decor(t, Decor, "cadre");
 
 			foreach (string id in outils.Keys)   // composteur… : rangé ici mais sans place cuite
 				if (Ici(id) && System.Array.IndexOf(Pendus, id) < 0 && System.Array.IndexOf(Ailleurs, id) < 0
-					&& id is not ("arrosoir" or "pots" or "voile" or "pierre")) PlacesPiece.Signaler(id, Lieu);
+					&& id is not ("arrosoir" or "brouette" or "pots" or "voile" or "pierre")) PlacesPiece.Signaler(id, Lieu);
 			return objets;
 		}
 

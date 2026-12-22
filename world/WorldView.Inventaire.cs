@@ -4,6 +4,8 @@
 // `main` ou `porte`) dans son état d'usure ; les cases libres sont dessinées vides. Pas de
 // chiffre (philo #5). FINITIONS INVENTAIRE ① (D3) : plus de surlignage d'outil armé — le
 // seul surlignage est celui du geste dans la palette ; le curseur montre l'outil (D2).
+// BROUETTE ② : un outil prend `places` cases (le broyeur : une double) ; la brouette qui suit n'en prend aucune, elle
+// ferme la rangée, à part, et se pose ou se range comme un outil porté.
 //
 // POSER est un geste VOLONTAIRE (plus aucun reposé automatique) :
 //  • glisser une case et la lâcher sur le jardin → `poser_outil` au point du sol lâché ;
@@ -30,6 +32,7 @@ namespace Symbiose
 
 		private HBoxContainer _inventaireBox;
 		private readonly List<CaseOutil> _cases = new();
+		private CaseOutil _caseBrouette;      // au bout de la rangée, visible tant qu'elle suit
 		private int _capaciteOutils;          // 0 = pas d'inventaire (clé absente)
 		private string _outilAPoser;          // outil en cours de glisser OU en attente du point
 		private bool _poseAuClic;             // « Poser au sol » choisi : le prochain clic pose
@@ -67,14 +70,12 @@ namespace Symbiose
 			if (_inventaireBox == null) return;
 			_inventaireBox.Visible = _capaciteOutils > 0 && _outils.Count > 0;
 			var portes = OutilsPortes();
-			int n = System.Math.Max(_capaciteOutils, portes.Count);   // jamais d'outil invisible
+			int pris = 0;
+			foreach (var o in portes) pris += o.Places;
+			int n = portes.Count + System.Math.Max(0, _capaciteOutils - pris);   // jamais d'outil invisible
 			while (_cases.Count < n)
 			{
-				var c = new CaseOutil { OnMenu = OuvrirMenuCase, OnGlisse = DebutGlisse, OnLache = LacheCase };
-				c.OnGlisseAnnule = () => { if (!_poseAuClic) _outilAPoser = null; };
-				c.OnClic = ArmerOutilPris;   // RELIQUATS INVENTAIRE ① R1 : cliquer sa poche = le prendre en main
-				_inventaireBox.AddChild(c);
-				_cases.Add(c);
+				_cases.Add(NouvelleCase());
 			}
 			while (_cases.Count > n)
 			{
@@ -82,9 +83,30 @@ namespace Symbiose
 				_cases.RemoveAt(_cases.Count - 1);
 			}
 			for (int i = 0; i < n; i++)
-				_cases[i].Poser(i < portes.Count ? portes[i].Id : null, i < portes.Count ? portes[i].Etat : null);
+				_cases[i].Poser(i < portes.Count ? portes[i].Id : null, i < portes.Count ? portes[i].Etat : null, i < portes.Count ? portes[i].Places : 1);
+			RafraichirCaseBrouette();
 			// L'outil qu'on s'apprêtait à poser n'est plus sur soi (rangé, posé) → on oublie.
-			if (_outilAPoser != null && !portes.Exists(o => o.Id == _outilAPoser)) AnnulerPoseOutil();
+			if (_outilAPoser != null && !portes.Exists(o => o.Id == _outilAPoser)
+				&& !(_outilAPoser == Brouette && BrouetteSuit)) AnnulerPoseOutil();
+		}
+
+		private CaseOutil NouvelleCase()
+		{
+			var c = new CaseOutil { OnMenu = OuvrirMenuCase, OnGlisse = DebutGlisse, OnLache = LacheCase };
+			c.OnGlisseAnnule = () => { if (!_poseAuClic) _outilAPoser = null; };
+			c.OnClic = ArmerOutilPris;   // RELIQUATS INVENTAIRE ① R1 : cliquer sa poche = le prendre en main
+			_inventaireBox.AddChild(c);
+			return c;
+		}
+
+		private void RafraichirCaseBrouette()
+		{
+			if (_caseBrouette == null && !BrouetteSuit) return;
+			_caseBrouette ??= NouvelleCase();
+			_caseBrouette.Visible = BrouetteSuit;
+			if (!BrouetteSuit) return;
+			_inventaireBox.MoveChild(_caseBrouette, -1);
+			_caseBrouette.Poser(Brouette, _outils[Brouette].Etat, poche: false);
 		}
 
 		private void DebutGlisse(string outil)
