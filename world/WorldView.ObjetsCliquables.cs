@@ -3,7 +3,7 @@
 // est SURLIGNÉ (ObjetSurligne, même losange que le plot) — un seul à la fois, et c'est
 // EXACTEMENT la cible du clic gauche : le survol et le clic interrogent les mêmes tests de zone
 // (BoiteSous, OutilJardinSous, AbriSous), dans l'ORDRE du clic (WorldView.Controls.cs :
-// boîte → outil posé → abri). Geste armé (Q5) : un outil posé ne s'allume pas, le clic va au
+// boîte → outil posé → puits → abri → rivière). Geste armé (Q5) : un outil posé ne s'allume pas, le clic va au
 // geste ; boîte et abri s'allument et s'ouvrent quand même (Nico 2026-12-18).
 // Tant qu'un objet est surligné, le losange du plot s'efface (une seule cible lisible).
 //
@@ -46,8 +46,9 @@ namespace Symbiose
 				return new ObjetVise("outil:" + n.Outil, n.Position + r.GetCenter(),
 					DemiLosange(Mathf.Max(r.Size.X, 2f * OutilPickMinPx), Mathf.Max(r.Size.Y, 2f * OutilPickMinPx)));
 			}
+			if (PuitsSous(canvas) is ObjetVise p) return p;   // EAU DE L'ARROSOIR ② (WorldView.EauArrosoir.cs)
 			bool ranges = OutilsRangesDehors && mainsLibres;   // PERSPECTIVE ④ : le bâtiment entier, plus ses outils
-			return AbriSous(canvas, ranges) ?? AbriJardinSous(canvas, ranges) ?? AtelierSous(canvas);   // ABRI ② ; ATELIER ④ (D185)
+			return AbriSous(canvas, ranges) ?? AbriJardinSous(canvas, ranges) ?? AtelierSous(canvas) ?? RiviereSous(canvas);   // ABRI ② ; ATELIER ④ (D185) ; EAU DE L'ARROSOIR ②
 		}
 
 		/// <summary>Chaque image (_Process, après UpdateCurseur) : surligne l'objet sous la souris

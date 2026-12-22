@@ -332,6 +332,7 @@ namespace Symbiose
 			LancerBancAtelier();     // --capture-atelier : pose, chantier → bâti, F6, 4 façades × 4 vues (BancAtelier.cs, ATELIER BÂTI ③)
 			LancerBancPiece();       // --capture-interieur : la pièce de l'abri ou de l'appentis (BancPiece.cs, D166 puis D185)
 			LancerBancBrouette();    // --capture-brouette : la brouette, vrai pont puis 4 vues (BancBrouette.cs, BROUETTE ②)
+			LancerBancEau();         // --capture-eau : puits, rivière et niveaux de l'arrosoir (BancEauArrosoir.cs, EAU DE L'ARROSOIR ②)
 			LancerBancGels();        // --capture-gels : gels simulés, attribution vérifiée (BancGels.cs, RAPPORT DES GELS ④)
 		}
 

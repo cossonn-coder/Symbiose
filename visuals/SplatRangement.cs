@@ -44,6 +44,8 @@ namespace Symbiose
 			["atelier"] = "structures/",
 			// ABRI DE JARDIN ② (D185) : l'abri à outils adossé au pignon opposé à l'appentis.
 			["abri"] = "structures/",
+			// EAU DE L'ARROSOIR ② : le puits.
+			["puits"] = "structures/",
 			// INTÉRIEUR APPENTIS ② (D166) : pièces des intérieurs vus de face (décor en panneaux, outils debout).
 			["interieur"] = "interieur/",
 		};

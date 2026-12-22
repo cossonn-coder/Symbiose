@@ -13,7 +13,7 @@ Série ATELIER & EAU (D153), sprint **⑤/9**. Conception FIGÉE le 2026-12-16 :
 | # | Kickoff | État |
 |---|---|---|
 | ① | `01_moteur_pont.md` — contenance, remplir (puits, rivière), fuite, automate, pont | **FAIT** (2026-12-22) |
-| ② | `02_vue.md` — puits en splats, niveau de l'arrosoir lisible, remplir au clic, banc, §F5 | à faire |
+| ② | `02_vue.md` — puits en splats, niveau de l'arrosoir lisible, remplir au clic, banc, §F5 | **FAIT** (2026-12-22) |
 
 ## §① — fait (2026-12-22)
 - `sim/eau_arrosoir.py` (neuf) : `CONTENANCE`, `reste`, `a_vide`, `eau_lisible`, `consommer`, `remplir`, `tick_fuite`,
@@ -53,6 +53,36 @@ Série ATELIER & EAU (D153), sprint **⑤/9**. Conception FIGÉE le 2026-12-16 :
 - Suites voisines vertes (35/36) ; `test_peripherie` a 1 check rouge (« guildes restent à 0.0 »), identique sur HEAD.
 - Taille : `serialize.py` 365, `boucle.py` (moteur) 334, `gestes.py` 324 LDC, déjà en vigilance avant ce tronçon.
 
+## §② — fait (2026-12-22)
+- **Puits en splats** (`tools/splat/recettes/puits.js`, `visuals/PuitsNode.cs`) : margelle de pierre, eau au fond, treuil,
+  seau ; 4 vues, ×0,5 → ×8. Il ne tarit pas, donc une seule pièce, sans état.
+- **`world/WorldView.EauArrosoir.cs`** (neuf) : survol et clic du puits et de la rivière → `remplir`. La rivière réutilise la
+  géométrie du décor (`DecorLayer.EauRiviereA`).
+- **Niveau d'eau** : le col de l'arrosoir est ouvert et montre l'eau (vide, bas, à moitié, plein), dans la case et au curseur
+  (`visuals/icones/IconesOutils.Eau.cs`). La grille de l'arrosoir a été redessinée pour ça.
+- **À vide** : geste de refus et « l'arrosoir est vide ». Remplir joue un petit geste, pas l'eau qui coule.
+- **Banc** : `tools/capture_vm.sh -b full -S 1 --eau`, vrais clics au vrai pont, puis le puits aux 4 vues ×2, ×4, ×8.
+
+### Règles de clic (choix de vue)
+- Mains libres ou « arroser » armé : le clic remplit, et « arroser » se retrouve armé. Un autre geste armé garde son clic, car
+  remplir coûte de la Vigueur.
+- Le puits répond toujours (le moteur dit pourquoi il refuse) ; la rivière seulement si l'arrosoir est sur soi.
+- Zone du puits : la margelle et le seau, pas tout le rectangle (on vise les plantes entre les montants).
+
+## §F5 — checklist (Nico)
+Il faut une graine avec rivière pour les deux points « rivière » (1, 2 ou 3 ; la 42 n'en a pas).
+- [ ] Le puits se trouve-t-il ? Dans la vue de départ du monde `full`, un arbre le cache (graines 1 et 42 [n=2]) : tourner la vue.
+- [ ] Il se lit en ×4 et en ×8 ; teintes de la pierre et de l'eau.
+- [ ] Sa taille : margelle 60 cm, treuil 160 cm [placeholders].
+- [ ] Vues tournées : il passe bien derrière et devant les plantes et la maison.
+- [ ] L'arrosoir dans la case : les quatre niveaux se distinguent d'un coup d'œil ; au curseur aussi.
+- [ ] Quatre arrosages, puis le refus : le geste et la phrase suffisent à comprendre qu'il faut de l'eau.
+- [ ] Clic sur le puits, « arroser » armé puis mains libres : l'arrosoir se remplit, on peut arroser aussitôt.
+- [ ] Clic sur la rivière : l'eau réagit au survol, la berge non.
+- [ ] Un autre geste armé au-dessus du puits : il ne remplit pas ; est-ce ce que tu attends ?
+- [ ] Coûts 3 (puits) et 6 (rivière), contenance 4 doses [placeholders] : va-et-vient supportable en été ?
+- [ ] Arrosoir percé : il se vide, le niveau baisse à la case.
+
 ## §REPRISE
-① clos, reste ② (`02_vue.md`). `/sprint-auto sprint_eau_arrosoir` — lire `CLAUDE.md`, ce fichier, puis le premier kickoff « à faire ».
-Prérequis : sprints ①-④ de la série clos.
+**Sprint CLOS côté code le 2026-12-22** (①②), F5 attendu. Reliquats : [D193](../../../../DETTE.md).
+Prochain de la série : `sprint_tonne_eau` → `/sprint-auto sprint_tonne_eau`.

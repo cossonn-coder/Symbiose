@@ -144,6 +144,7 @@ namespace Symbiose
 			// FENÊTRE MÉTÉO ⑥ : girouette sur la souche, anémomètre sur le faîtage (WorldView.Instruments.cs).
 			BuildInstruments(apexA, apexB, x0, y0, x1, y1);
 			BuildBoiteAuxLettres(world);   // OUTILS INCARNÉS ⑦ : boîte en lisière (WorldView.Boite.cs)
+			BuildPuits(world);             // EAU DE L'ARROSOIR ② : le puits (WorldView.EauArrosoir.cs)
 			BuildAppentis(world);          // APPENTIS VISIBLE ② : l'abri au pignon (WorldView.Appentis.cs)
 			BuildAbri(world);              // ABRI DE JARDIN ② : l'abri à outils, pignon opposé (WorldView.Abri.cs)
 

@@ -23,6 +23,7 @@ namespace Symbiose
 		{
 			"saisir_outil", "reposer_outil", "ranger_outil", "poser_outil", "affuter",
 			"construire", "commander_objet", "prendre_colis",
+			"remplir",   // EAU DE L'ARROSOIR ② (pont 0.6.48)
 			"derouiller", "huiler",   // INTÉRIEUR ATELIER ④ (pont 0.6.45)
 			"poser_atelier", "demonter_atelier", "debug_atelier",   // ATELIER BÂTI ③ (SimBridge.Atelier.cs)
 		};
@@ -50,6 +51,9 @@ namespace Symbiose
 		/// 0 Vigueur (inventaire ②, protocole 0.6.36). Le moteur borne le point au monde.</summary>
 		public GDict PoserOutil(string outil, float xCm, float yCm) =>
 			Request(new GDict { ["cmd"] = "poser_outil", ["outil"] = outil, ["x_cm"] = xCm, ["y_cm"] = yCm });
+
+		/// <summary>Remplit l'arrosoir porté (il passe en main) à `source` : `puits` ou `riviere` (protocole 0.6.48).</summary>
+		public GDict Remplir(string source) => Request(new GDict { ["cmd"] = "remplir", ["source"] = source });
 
 		/// <summary>Affûte la lame d'un outil rangé (abri ou Atelier), `avec` la pierre ou la meule (Atelier).
 		/// `q` ∈ [0, 1] = qualité du geste (protocole 0.6.45) ; 1 = geste plein. `sur` = geste sûr (0.6.46), refusé tant

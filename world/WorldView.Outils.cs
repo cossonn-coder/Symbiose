@@ -63,6 +63,7 @@ namespace Symbiose
 					var o = v.AsGodotDictionary();
 					var etat = new List<string>();
 					if (o.ContainsKey("etat")) foreach (var m in o["etat"].AsGodotArray()) etat.Add(m.AsString());
+					if (MotEau(o) is string eau) etat.Add(eau);   // niveau de l'arrosoir (WorldView.EauArrosoir.cs)
 					Vector2 p = o["x_cm"].VariantType == Variant.Type.Nil ? Vector2.Zero
 						: new Vector2((float)o["x_cm"].AsDouble(), (float)o["y_cm"].AsDouble());
 					_outils[o["id"].AsString()] = new OutilLu(o["id"].AsString(), o["lieu"].AsString(), p, etat.ToArray(),
@@ -198,7 +199,14 @@ namespace Symbiose
 		{
 			string id = _armerApresPrise, sol = _retombeSiRefus;
 			_armerApresPrise = _retombeSiRefus = null;
-			if (applique && id != null) ArmerOutilPris(id);
+			bool rempli = _remplissage;   // le bandeau garde la phrase du moteur (armer un geste l'efface)
+			string dit = _lastActionMsg;
+			_remplissage = false;
+			if (applique && id != null)
+			{
+				ArmerOutilPris(id);
+				if (rempli) { _lastActionMsg = dit; UpdateActionHud(); }
+			}
 			else if (!applique && sol != null && _outilNodes.TryGetValue(sol, out var n) && IsInstanceValid(n))
 			{
 				Vector2 p = n.Position;

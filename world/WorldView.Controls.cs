@@ -238,8 +238,9 @@ namespace Symbiose
 					// RELIQUATS INVENTAIRE ① (R2) : un outil posé ne capte le clic que MAINS LIBRES ; boîte
 					// et abri s'ouvrent même outil en main (Nico 2026-12-18, WorldView.ObjetsCliquables.cs).
 					// ATELIER BÂTI ③ : la pose fantôme armée prend le clic ; sinon un clic sur le bâtiment ouvre sa pièce (chantier : l'onglet Atelier).
-					if (ClicPoseAtelier() || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas)
-						|| ClicSurAppentis(canvas) || ClicSurAbri(canvas) || ClicSurAtelier(canvas))
+					// EAU DE L'ARROSOIR ② : puits et eau de la rivière remplissent l'arrosoir (WorldView.EauArrosoir.cs).
+					if (ClicPoseAtelier() || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas) || ClicSurPuits(canvas)
+						|| ClicSurAppentis(canvas) || ClicSurAbri(canvas) || ClicSurAtelier(canvas) || ClicSurRiviere(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");

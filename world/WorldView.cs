@@ -595,7 +595,8 @@ namespace Symbiose
 					// Le curseur-geste répond : son mouvement, ou le « non » (④) — sauf le refus de
 					// BORNE d'une lame, qui clignote en rouge à la place (WorldView.RefusLame.cs, D165).
 					bool borne = !applied && EstRefusDeBorne(res);
-					if (!borne) JouerAnimationCurseur(applied ? AnimationGeste.Sorte.Execution : AnimationGeste.Sorte.Refus);
+					if (!borne) JouerAnimationCurseur(!applied ? AnimationGeste.Sorte.Refus
+						: _remplissage ? AnimationGeste.Sorte.Tap : AnimationGeste.Sorte.Execution);
 					ApplySnapshot(act.Result["snapshot"].AsGodotDictionary());
 					if (borne) ClignoterRefusBorne(res, targetNode);
 					ApresPriseOutil(applied);   // outil pris sous l'abri → son geste (finitions ②, D5)

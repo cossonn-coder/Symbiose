@@ -9,6 +9,8 @@
 //   sans_manche  → manche ET moignon (`m` + `c`) s'effacent : il reste la tête, l'œil vide ;
 //   rouille      → le métal (S clair, M sombre) prend des TACHES de rouille (O, B) en motif fixe —
 //                  une teinte appliquée par code, aucune grille de plus (D12) ;
+//   eau_*        → l'intérieur du col de l'arrosoir (vide, bas, à moitié, plein : IconesOutils.Eau.cs), que
+//                  la rouille ne tache pas ;
 //   manche_use   → rien à l'icône (D8 : seuls entier / cassé / absent se voient) ; `neuf` → la grille.
 //
 // Les lettres restent celles de l'alphabet unique (`IconeGeste`) : la variante est une GRILLE, cuite
@@ -87,6 +89,11 @@ namespace Symbiose
 						if (g[y][x] == 'S' && (x + 2 * y) % 3 != 0) g[y][x] = 'O';
 						else if (g[y][x] == 'M' && (2 * x + y) % 3 != 0) g[y][x] = 'B';
 					}
+			foreach (string mot in e)
+				if (IconesOutils.NiveauxEau.TryGetValue(mot, out string[] col))
+					for (int y = 0; y < col.Length; y++)
+						for (int x = 0; x < col[y].Length; x++)
+							if (col[y][x] != '.') g[IconesOutils.ColArrosoir.Y + y][IconesOutils.ColArrosoir.X + x] = col[y][x];
 			return g.Select(l => new string(l)).ToArray();
 		}
 
@@ -118,6 +125,7 @@ namespace Symbiose
 			var v = new List<string[]> { new[] { "neuf" } };
 			if (lame) v.Add(new[] { "emousse" });
 			v.Add(new[] { "rouille" });
+			if (outil == "arrosoir") foreach (string eau in IconesOutils.NiveauxEau.Keys) v.Add(new[] { eau });
 			if (manche) { v.Add(new[] { "manche_casse" }); v.Add(new[] { "sans_manche" }); }
 			var pire = new List<string> { "rouille" };
 			if (lame) pire.Add("emousse");

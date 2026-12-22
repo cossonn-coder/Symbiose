@@ -82,6 +82,29 @@ namespace Symbiose
 			SurEau(s, () => DrawBerges(s, half, berge, dense: true));   // ④ : berges densifiées (RETOUCHES ④ : jusqu'au fond des coins)
 		}
 
+		/// <summary>Le point MONDE (cm) est-il sur l'EAU d'une rivière (entre ses deux rives, berge exclue) ? Même axe,
+		/// même largeur et même étendue que RubanLit ; un affluent compte jusqu'à l'axe de sa principale.
+		/// EAU DE L'ARROSOIR ② : le clic de `remplir riviere`.</summary>
+		public bool EauRiviereA(Vector2 m)
+		{
+			if (_profile.Secteurs == null) return false;
+			const float W = WorldView.WorldCm;
+			foreach (Secteur s in _profile.Secteurs)
+			{
+				if (s.Motif != Motif.Riviere) continue;
+				(float u, float d) = s.Cote switch   // inverse d'EdgeMonde
+				{
+					0 => (m.X, -m.Y), 1 => (m.Y, m.X - W), 2 => (m.X, m.Y - W), _ => (m.Y, -m.X),
+				};
+				if (d <= 0f || Mathf.Abs(d - AxeLit(s, u)) >= DemiEauRiviere(s)) continue;
+				(float de, float a) = EtendueLit(s);
+				if (_confBas[s.Cote] >= 0) de = -FinSurAxe(s, _profile.Secteurs[_confBas[s.Cote]], false, 0f);
+				if (_confHaut[s.Cote] >= 0) a = W + FinSurAxe(s, _profile.Secteurs[_confHaut[s.Cote]], true, 0f);
+				if (u >= de && u <= a) return true;
+			}
+			return false;
+		}
+
 		/// <summary>Une pose du tapis en (u, d) tombe-t-elle dans le lit à éviter ?</summary>
 		private bool EviteLit(Secteur s, float u, float d) =>
 			_litDemi > 0f && Mathf.Abs(d - AxeLit(s, u)) < _litDemi;
