@@ -1,6 +1,17 @@
-# Sprint RÉCOLTE GARDÉE (D137) — carnet de conception
+# Sprint RÉCOLTE GARDÉE (D137, 1/3) — état et carnet de conception
 
-**Phase A : dialogue. RIEN N'EST FIGÉ, aucun kickoff.** Ouvert le 2026-12-22 (`/conception D137`). Nom provisoire.
+**CONCEPTION FIGÉE le 2026-12-22 (accord de Nico).** Doc qui fait foi : `docs/joueur/gestes/conception_recolte_gardee.md`.
+**Prérequis : `sprint_economie_vigueur` (D192) CLOS.** Golden `bce813af…` INCHANGÉ à chaque tronçon.
+
+| Tronçon | Kickoff | État |
+|---|---|---|
+| ① prendre pour de vrai | `01_prendre.md` | à faire |
+| ② la réserve vit | `02_reserve.md` | à faire |
+| ③ pont, banc, calibrage | `03_pont_banc.md` | à faire |
+| ④ étagères en splats | `04_etageres_splats.md` | à faire |
+| ⑤ vue Godot, F5 | `05_vue_f5.md` | à faire |
+
+Sprints suivants de D137, à figer après celui-ci : troc du village, puis coup de main (doc §4 et §5).
 
 ## Sujet
 Où vont les fruits récoltés, comment les garder et les transformer. Étagères prévues sur le mur nu de l'appentis
@@ -42,6 +53,13 @@ Récolter = prendre de vrais fruits et les mettre en réserve. Ce que ça rend e
 11. **On ne voit pas le voisin : on voit l'automate s'activer, par ses icônes** (Nico, 2026-12-22, G). Pas de personnage.
 12. **Un clic = un fruit ; la maîtrise de la récolte augmente le nombre de fruits par clic**, jusqu'à récolter tout l'arbre
     d'un clic, en dépensant la Vigueur associée (Nico, H). La maîtrise fait gagner des clics, pas de la Vigueur.
+
+13. **Le don automatique de graines à l'automne RESTE** (Nico, 2026-12-22, I, contre la reco de Claude). Ne pas rouvrir.
+    Conséquence (lecture de Claude, à confirmer) : extraire est un PLUS, jamais un passage obligé : graines d'un fruit choisi, et graines
+    des récoltes reçues des voisins (décision 7), que le don d'automne ne donne pas.
+14. **Limite du troc** (Nico, J, « ok pour l'instant » : à revoir au F5) : panier jusqu'à 60 de travail, voisin servi pour 4 semaines, un
+    seul coup de main à la fois.
+15. **Trois sprints en série** (Nico, K) : récolte gardée → troc du village → coup de main.
 
 ## Village — spécialités proposées (tirées de leurs lettres, `sim/quetes_corpus.py`), à valider
 Gaston : construire, outils, osier. Augustin : tailler, greffer (ancien pépiniériste). Bertrand : ruches. Amélie : aromates,
@@ -90,8 +108,34 @@ G. Voit-on le voisin travailler, ou seulement ses traces et sa lettre ? H. Arbre
 ## Coût perf estimé
 ~0 : un pas hebdo sur les lots de la réserve, hors boucle des plantes. Golden `bce813af…` intact visé.
 
+## Reprise du 2026-12-22, après D192 figée — constats neufs au code
+- **Les graines arrivent déjà toutes seules** : au tick de récolte, chaque plante vivante, fécondée et fertile dépose une graine dans
+  `player_seed_bank` (`sim/engine/boucle.py`, phase 11), sans geste. Ce don reste (décision 13).
+- La technique `récolte` a déjà un palier, crédité à l'usage (`tools/simserver/actions.py`) : il peut porter la décision 12.
+- Les lettres qui comptent des `recolter` (tomate 4 et 5, basilic 3) resteront valables si le compte se fait par FRUIT ou brin pris.
+- Le sol reçoit déjà un résidu à chaque `recolter` : il faudra le lier à ce qui est pris, sinon cueillir 100 cerises = 100 résidus.
+- Ordre d'exécution : `sprint_economie_vigueur` (D192) doit être CLOS avant le premier sprint de D137 (fiches, faim, effort).
+
+## Propositions de Claude (défauts, valables sauf objection de Nico)
+- Fruits par clic selon le palier de `récolte` : 1, 3, 10, 30, tout l'arbre [placeholder]. Mûrs seulement, le fruit cliqué d'abord ;
+  Vigueur insuffisante → on prend ce qu'on peut payer.
+- Garde en semaines [placeholders] : fraise et framboise 1, cerise et figue 2, tomate 3, courgette 4, pomme 20, noix, noisette, gland et
+  faîne 40 ; séché 40. Un lot gâté reste sur l'étagère, un clic le porte au compost : rien ne disparaît du cycle.
+- Fruit mangé depuis la réserve : même faim et même fiche que D192, × fraîcheur.
+- Chantier faisable seul : le travail à fournir remplace les 3 semaines ; il se paie en plusieurs fois, par soi ou par un voisin.
+- Poivron, haricot, myrtille : cueillis par « brins » (le poivron n'a pas de squelette pour porter des fruits) ; vrais fruits = dette.
+- Découpage en trois sprints : ① récolte gardée (prendre, réserve, perte, sécher, graines, étagères) ; ② troc du village (panier, colis,
+  récoltes étrangères) ; ③ coup de main (chantier en travail, tâche confiée, automate à budget). Chacun finit par sa vue Godot.
+
+## Questions posées à Nico (lot 5) — I, J, K TRANCHÉES (décisions 13 à 15)
+I. Graines : pour les plantes à fruits comptés, supprimer le don automatique d'automne (la graine vient du fruit cueilli) ? Reco : oui.
+J. Limite du troc : un panier vaut la somme de ce que ses fruits nourrissent (fiches D192, comme mangés avec faim, sans rassasiement),
+   jusqu'à 60 de travail [placeholder] ; ensuite ce voisin est servi pour 4 semaines [placeholder] ; un seul coup de main à la fois. Reco : oui.
+   Repères : un arrosage coûte 15, 30 pommes = 60. Le verger mûr borne le total : ~670 de travail par an [4 arbres, 1 pied chacun, moyenne
+   de 2 seeds, fiches provisoires], contre 880 au plus aujourd'hui pour le joueur [calcul, sans maîtrise].
+   Écarté : la formule de faim de D192 appliquée au voisin (20 au plus par panier = un arrosage, trop maigre).
+K. Trois sprints en série au lieu d'un ? Reco : oui.
+
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, D137. **D137 EN PAUSE, en attente de D192** (Vigueur). Prochaine étape :
-`/conception D192` (coût par fruit, valeur d'un panier en travail, ce que manger rend), puis revenir finir D137 : paliers de
-fruits par clic, valeurs du troc, étagères, automate et quêtes, taille des sprints, kickoffs. À confirmer au retour : table des
-spécialités, chantier faisable seul.
+Vérifier que `sprint_economie_vigueur` est clos. Puis lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
+Après ce sprint : `/conception D137` pour figer le sprint 2.
