@@ -12,15 +12,25 @@
 - **Réseau fongique qui ne reçoit pas les sucres payés par la plante** : D142 (a).
 
 ## Sprints, dans l'ordre
-Ordre proposé, à faire juger par le scrummaster (mission 2).
+Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sprint_trois_profondeurs` trop gros. Coupé en deux, comme `uptake.py` sépare déjà l'eau des minéraux.
 
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | à faire | |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à faire | |
+| `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
 | `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |
+
+Ce que porte chacun :
+1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
+2. **trois_profondeurs, l'eau** : profils par graine de monde (DEC-5, DEC-6), eau sur trois étages, drainage par le fond, arrosoir 40 mm, soif lue sur l'eau reçue, couleur de la terre, rives,
+   réglages de la sphaigne ET du rossolis (`temp_min_growth` 0 °C, `photo_max` 2,5 : EX-17 en dépend). DEC-9 y est à l'essai.
+3. **nourriture_racines** : minéraux sur trois étages, lessivage vers le milieu, retour des minéraux ralenti, froid et phosphore, feuilles pourpres, racines vivantes (DEC-17, budget à mesurer ici), gène de profondeur (DEC-24).
+4. **reseaux_fongiques** : quatre réseaux, paie, moutarde, sorties décalées (DEC-19 à 23, DEC-30). EX-20 (pourpre) y est rejouée, le phosphore reçu change.
+5. **releve_vivaces** : graines, touffes, gel, menu des ravageurs, pieds, rosettes filles du rossolis ; EX-32 (parasite à dix ans) ; accélère la faune en dernier (DEC-3).
+6. **lire_sous_terre** : carnet, encyclopédie, trou creusé.
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -133,16 +143,15 @@ Dans l'ordre :
    Vivaces 36 / 33 / 33 sur 36 contre 25 / 22 / 24 ; plus nombreuse : violette 68, fraisier 82, bambou 75 ; calcul total −5 / +5 / −8 % [dix ans, graines 42 / 7 / 2026, lancés ensemble].
    **À DIRE à Nico** : la dernière année seule, la semaine médiane coûte +41 / +27 / +5 % [mêmes essais], donc au-dessus de DEC-3 en fin de partie ; la faune, première dépense, est à accélérer (DEC-3 le prévoit).
 3. Parasite : réglé en graines 7 et 2026 (0,003 à dix ans), encore 0,000 en graine 42 [essai E]. À reprendre dans la fiche du réseau, une exigence le vérifie.
-4. Compléter `dossiers/06_releve.md` (section des dix ans) et `05_champignons.md` avec ces chiffres.
+4. FAIT : `dossiers/06_releve.md` et `05_champignons.md` portent ces chiffres.
 5. FAIT : `02_exigences.md` écrit (40, contrôle conforme) par `mesures/brouillon_exigences.py`, à relancer depuis le dossier de l'epic si on y touche. EX du budget : +20 % sur dix ans ET sur la dixième année
    seule ; l'essai G ne tient pas encore la seconde (+24 % en moyenne [médianes de la dernière année, n=3 graines]) : `sprint_releve_vivaces` finit par accélérer la faune.
    Mission 1 du scrummaster FAITE le 2026-12-23, « à reprendre », neuf points, tous corrigés dans les dossiers et les exigences (44, conforme). Choix techniques pris : réseau des racines dans l'étage du haut seul ;
    rosé des prés et clitocybe (`fields/fongique.py`) passent au réseau de l'humus ; l'écran de la soif (`sim/semiologie.py`, signe `secheresse`) lira l'eau reçue ; froid et phosphore dans l'étage du haut seul ;
    DEC-17 et le ralentissement de `RECHARGE_DEMI_VIE_ANS` vont dans `sprint_trois_profondeurs`.
-   EN COURS : essai H (G + `recharge` : retour des minéraux deux fois plus lent, cinq ans), `copie/.../res/H_*.txt`, à comparer à G an 5 et à écrire dans `dossiers/02_terre.md`. Puis mission 2 (ordre).
-6. Sprints pressentis, à faire juger par le scrummaster (missions 1 et 2) : `sprint_sous_sol_commun` (cellules du monde, partage, levée en surface, terrain par graine) ; `sprint_trois_profondeurs`
-   (eau, minéraux, froid, profondeur héritée, couleur de la terre, flétrissement, pourpre) ; `sprint_reseaux_fongiques` ; `sprint_releve_vivaces` ; `sprint_lire_sous_terre` (carnet, encyclopédie, trou).
-   La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les quatre premiers, à annoncer. Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
+   EN COURS : essai H (G + `recharge` : retour des minéraux deux fois plus lent, cinq ans), à comparer à G an 5 et à écrire dans `dossiers/02_terre.md`.
+6. FAIT : mission 2 (ordre), six sprints, tableau ci-dessus. La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les cinq premiers, à annoncer.
+   Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
 7. Critique (méthode `/conception` §2). Points déjà vus : la boucle `sim/engine/boucle.py` traite une tuile après l'autre, or le partage des racines veut l'eau de TOUTES les tuiles d'abord : couper la
    boucle en deux avant `_apply_uptake` (l'essai ne le fait pas). Hors tuile, les racines doivent aussi porter allélopathie, exsudats, campagnol, structure (`grep root_plots`) ; pots inchangés ; fichiers sous 400 lignes.
 8. Récit d'une année, puis la question d'accord.

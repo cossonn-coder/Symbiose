@@ -29,11 +29,11 @@
 
 ### EX-3 — Deux graines de monde donnent deux terrains
 - **Sert** : UC-9
-- **Sprint** : `sprint_sous_sol_commun`
+- **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : relief, humus et profondeurs de chaque tuile, à l'ouverture
-- **Où** : `fields` → `altitude` et `om_active` ; `world.tiles[].profil` (surface, milieu, fond), à ajouter au pont par `sprint_sous_sol_commun`
+- **Où** : `fields` → `altitude` et `om_active` ; `world.tiles[].profil` (surface, milieu, fond), à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 0 semaine
@@ -237,11 +237,11 @@
 
 ### EX-19 — Une lignée à racines profondes tient mieux le sable sec, et pousse moins en terre arrosée
 - **Sert** : UC-9
-- **Sprint** : `sprint_trois_profondeurs`
+- **Sprint** : `sprint_nourriture_racines`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : survie et sucres gagnés de deux lignées de plantain, profondeur de racines basse et haute
-- **Où** : gène `profondeur_racines` dans `plants[].genes` ; banc `lignees_racines`, à ajouter au pont par `sprint_trois_profondeurs`
+- **Où** : gène `profondeur_racines` dans `plants[].genes` ; banc `lignees_racines`, à ajouter au pont par `sprint_nourriture_racines`
 - **Monde** : banc `lignees_racines`
 - **Graines** : 42, 7, 2026
 - **Durée** : 26 semaines
@@ -250,11 +250,11 @@
 
 ### EX-20 — Au printemps froid, les feuilles sont pourpres puis reverdissent ; en terre pauvre, elles le restent
 - **Sert** : UC-6
-- **Sprint** : `sprint_trois_profondeurs`
+- **Sprint** : `sprint_nourriture_racines`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : le signe « feuilles pourpres » de plantains en terre riche et en terre pauvre en phosphore
-- **Où** : `plants[].leaf_symptoms`, signe `pourpre` à ajouter par `sprint_trois_profondeurs` ; banc `phosphore`, à ajouter par `sprint_trois_profondeurs`
+- **Où** : `plants[].leaf_symptoms`, signe `pourpre` à ajouter par `sprint_nourriture_racines` ; banc `phosphore`, à ajouter par `sprint_nourriture_racines`
 - **Monde** : banc `phosphore`
 - **Graines** : 42, 7, 2026
 - **Durée** : de la semaine 1 à la semaine 20
@@ -263,11 +263,11 @@
 
 ### EX-21 — Bêcher ne touche que le dessus
 - **Sert** : UC-5
-- **Sprint** : `sprint_trois_profondeurs`
+- **Sprint** : `sprint_nourriture_racines`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : eau et azote du milieu et du fond de la parcelle bêchée, avant et juste après le geste
-- **Où** : `fields` → `eau_milieu`, `eau_fond`, `n_milieu`, `n_fond` ; geste `becher`
+- **Où** : `fields` → `eau_milieu`, `eau_fond`, et `n_milieu`, `n_fond`, à ajouter au pont par `sprint_nourriture_racines` ; geste `becher`
 - **Monde** : full
 - **Graines** : 42, 7
 - **Durée** : 0 semaine
@@ -276,11 +276,11 @@
 
 ### EX-22 — Arrosée peu souvent mais beaucoup, une plante descend ses racines
 - **Sert** : UC-3
-- **Sprint** : `sprint_trois_profondeurs`
+- **Sprint** : `sprint_nourriture_racines`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : part des racines au milieu et au fond, pour deux carrés de plantain qui reçoivent la même eau : un gros arrosage toutes les quatre semaines, ou un petit chaque semaine
-- **Où** : `plants[].racines_etages` (trois parts), à ajouter au pont par `sprint_trois_profondeurs` ; banc `arrosages`, à ajouter par `sprint_trois_profondeurs`
+- **Où** : `plants[].racines_etages` (trois parts), à ajouter au pont par `sprint_nourriture_racines` ; banc `arrosages`, à ajouter par `sprint_nourriture_racines`
 - **Monde** : banc `arrosages`
 - **Graines** : 42, 7, 2026
 - **Durée** : 20 semaines, à partir de mai, sans pluie
@@ -384,7 +384,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : azote descendu au milieu et au fond à la fin de l'hiver, sous moutarde et sous terre nue
-- **Où** : `fields` → `n_milieu`, `n_fond`, à ajouter au pont par `sprint_trois_profondeurs` ; même banc, variante couvert
+- **Où** : `fields` → `n_milieu`, `n_fond` ; même banc, variante couvert
 - **Monde** : banc `moutarde_ble`
 - **Graines** : 42, 7, 2026
 - **Durée** : de la semaine 24 à la semaine 52
@@ -406,7 +406,7 @@
 
 ### EX-32 — Le parasite reste au jardin sans tuer un arbre sain
 - **Sert** : UC-7
-- **Sprint** : `sprint_reseaux_fongiques`
+- **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : réseau du parasite et arbres morts

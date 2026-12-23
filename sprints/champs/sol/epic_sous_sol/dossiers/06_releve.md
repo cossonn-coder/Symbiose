@@ -102,7 +102,7 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - Les vivaces posées trop à l'ombre à l'ouverture sont remises au clair, sur une autre tuile s'il le faut.
 - Le trèfle avance de 30 cm par an, avec trois stolons par pied ; le fraisier aussi fait trois stolons [nombre supposé].
 - L'ombre du tapis freine deux fois la graine de plein soleil, à la chute puis à la levée. Comptée une seule fois, l'achillée envahit : 63 à 113 pieds en cinq ans [n=3 graines].
-- Le rossolis pousse dès 0 °C et fait des rosettes filles : sans cela il meurt de vieillesse, sans descendance.
+- Le rossolis pousse dès 0 °C (réglé avec l'eau de la mare) et fait des rosettes filles (réglées avec la relève) : sans cela il meurt de vieillesse, sans descendance.
 
 ## Sources
 - Touffes et graines : [bourgeons des prairies](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6612937/) ; achillée, [Garden Organic](https://www.gardenorganic.org.uk/weeds/yarrow) ;
