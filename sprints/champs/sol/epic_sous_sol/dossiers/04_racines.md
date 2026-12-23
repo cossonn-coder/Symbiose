@@ -64,20 +64,14 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 ### DEC-15 — Trois profondeurs, 0-20, 20-60 et 60-200 cm, avec des données réalistes et sourcées
 - **État** : prise le 2026-12-23
 
-### DEC-16 — Quand l'eau ou la nourriture manque, qui se sert ?
-- **État** : à prendre
-- **Pourquoi** : c'est ce qui décide du sort d'une laitue au pied d'un arbre.
-- **Options** : A, chacun selon ses racines sur place ; B, à parts égales
-- **Conseil** : A, comme dans la nature.
+### DEC-16 — Quand l'eau ou la nourriture manque, chacun se sert selon ses racines sur place
+- **État** : prise le 2026-12-23
+- **Pourquoi** : comme dans la nature ; l'arbre domine à son pied.
 
-### DEC-17 — Les racines d'une plante s'adaptent-elles à la façon dont on l'arrose ?
-- **État** : à prendre
-- **Pourquoi** : arrosée peu souvent mais beaucoup, une plante descendrait et tiendrait mieux l'été.
-- **Options** : A, profondeur fixée par l'espèce ; B, racines qui se déplacent lentement vers l'étage qui les nourrit
-- **Conseil** : B, si la mesure dans le moteur tient le budget ; sinon A.
+### DEC-17 — Les racines s'adaptent lentement : elles vont vers l'étage qui les nourrit
+- **État** : prise le 2026-12-23
+- **Pourquoi** : arrosée peu souvent mais beaucoup, une plante descend et tient mieux l'été. Si la mesure dans le moteur dépasse le budget, reposer la question.
 
-### DEC-18 — Les arbres remontent-ils de l'eau la nuit pour leurs voisins ?
-- **État** : à prendre
-- **Pourquoi** : le phénomène est réel, mais son ampleur change beaucoup d'une étude à l'autre.
-- **Options** : A, oui, dans cet epic ; B, plus tard, noté en dette ; C, non
-- **Conseil** : B, l'effet se verrait peu.
+### DEC-18 — L'eau que les arbres remontent la nuit : plus tard
+- **État** : prise le 2026-12-23
+- **Pourquoi** : l'effet se verrait peu. À écrire en dette à la clôture de l'epic.

@@ -52,10 +52,10 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
   Lire `couverture_sol` (tapis bas seul). Ses mesures (plantes, tick +6 / -3 / +3 % [an 5, n=3 graines]) valent pour l'ancienne lecture seulement.
 - **Essai DANS le moteur à faire avant de figer** (copie hors dépôt, 10 ans, 3 graines, en parallèle) : trois étages, eau au rythme moitié, partage, levée sur `couverture_sol` ;
   mesurer morts de soif, vivaces restantes, coût du tick.
+- À écrire en dette à la clôture : plusieurs cœurs (DEC-4), eau remontée la nuit par les arbres (DEC-18).
 
 ## §REPRISE
-Étape 2. Carte et quatre dossiers écrits (`01_calcul.md` à `04_racines.md`). DEC-1 à DEC-15 prises.
-**Trois questions attendent la réponse de Nico** : DEC-16 (qui se sert quand ça manque), DEC-17 (racines qui s'adaptent), DEC-18 (eau remontée par les arbres).
-Après sa réponse : l'écrire dans `04_racines.md`, régénérer la page, puis dossiers suivants : champignons, relève, ce qu'on voit.
-Reste à trancher ensuite : concurrence des réseaux et retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et
+Étape 2. Carte et quatre dossiers écrits (`01_calcul.md` à `04_racines.md`). DEC-1 à DEC-18 prises.
+Prochain geste : dossier `05_champignons.md`, puis relève, puis ce qu'on voit.
+Reste à trancher : concurrence des réseaux et retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et
 du bambou, relève du rossolis ; signes en surface.
