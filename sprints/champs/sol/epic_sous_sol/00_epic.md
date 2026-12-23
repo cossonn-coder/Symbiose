@@ -56,13 +56,12 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - UC-6 vérifié hors moteur : `mesures/uc6_moutarde.py` et `resultats/uc6_moutarde.txt`. L'écart se lit dans le bilan du plantain, peu dans sa taille : prévoir un signe (dossier « ce qu'on voit »).
 - Avantage de la moutarde (reprendre l'azote qui descend) : attendu, pas mesuré ; à lire dans l'essai DANS le moteur.
 - **Génétique** (Nico, 2026-12-23) : tout ce que l'epic change doit se lire dans l'hérédité. Chaque dossier dit quels gènes il touche ; à reprendre dans la relève et les exigences. Lus au
-  code : `tolerance_secheresse`, `tolerance_asphyxie`, `mycorhization`. Aucun gène de profondeur de racines ni d'acidité ; un gène neuf s'ajoute en queue du registre (`plants/caracteres.py`).
+  code : `tolerance_secheresse`, `tolerance_asphyxie`, `mycorhization`. Aucun gène de profondeur de racines (à créer, DEC-24, avec un coût en sucres) ni d'acidité ; un gène neuf s'ajoute en queue du registre (`plants/caracteres.py`).
 - Préférence de Nico, 2026-12-23 : parler simple. Dire la règle et son effet en jeu, pas le nom d'un prototype ni d'une variable.
 
 ## §REPRISE
-Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-23 prises.
-**Une question attend la réponse de Nico** : DEC-24 (la profondeur des racines se transmet-elle aux graines, dans `04_racines.md`). Il a répondu à 22 et 23, pas à celle-ci.
-Après sa réponse : l'écrire dans `04_racines.md`, régénérer et mettre à jour la page, commiter, puis dossiers suivants :
-1. `06_releve.md` : achillée, ortie, bambou à brider ; rossolis qui meurt avant 8 ans ; graines et touffes. Matière : `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md`.
-2. `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).
+Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-24 prises. Aucune question n'attend.
+**En cours** : `06_releve.md` (achillée, ortie, bambou à brider ; rossolis qui meurt avant 8 ans ; graines et touffes). Matière :
+`sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md` ; essai de dix ans `mesures/releve_vraie_vitesse.py` (mode d'emploi en tête).
+Ensuite `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).
 Puis : essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.

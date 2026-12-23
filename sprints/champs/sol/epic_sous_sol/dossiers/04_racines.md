@@ -81,8 +81,6 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 - **État** : prise le 2026-12-23
 - **Pourquoi** : l'effet se verrait peu. À écrire en dette à la clôture de l'epic.
 
-### DEC-24 — La profondeur des racines se transmet-elle aux graines ?
-- **État** : à prendre
-- **Pourquoi** : au fil des générations, une lignée née sur du sable descendrait plus bas, une autre sur roche mince s'étalerait.
-- **Options** : A, oui, un caractère hérité de plus, avec un prix : des racines profondes coûtent des sucres ; B, non, seule la plante s'adapte pendant sa vie
-- **Conseil** : A, c'est ce qui rend chaque jardin unique avec le temps.
+### DEC-24 — La profondeur des racines se transmet aux graines, et des racines profondes coûtent des sucres
+- **État** : prise le 2026-12-23
+- **Pourquoi** : au fil des générations, une lignée née sur du sable descend plus bas, une autre sur roche mince s'étale ; chaque jardin devient unique.
