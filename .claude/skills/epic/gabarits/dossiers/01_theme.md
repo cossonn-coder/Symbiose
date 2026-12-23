@@ -1,7 +1,7 @@
 # La réserve d'eau
 <!-- Gabarit d'un dossier de thème : un fichier `dossiers/0n_<theme>.md` par thème. Exemple rempli : à remplacer.
 Lu par `tools/verif/page_epic.py` : titre et phrase d'ouverture = 1re diapositive, puis une diapositive par titre « ## ».
-Se lit sur un téléphone : titre court, 5 puces au plus par section, phrases courtes, pas de tableau (le mettre dans une étude, en lien).
+Se lit sur la page de l'epic (PC, deux colonnes) : titre court, 5 puces au plus par section, phrases courtes, pas de tableau (le mettre dans une étude, en lien).
 Chiffre fragile : sa limite entre crochets, collée au chiffre. Mot de métier : l'expliquer la première fois. -->
 Arroser moins souvent, mais que cela serve.
 

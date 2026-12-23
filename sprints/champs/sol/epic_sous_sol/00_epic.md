@@ -182,6 +182,6 @@ Historique de la conception :
    Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
 7. FAIT : critique (méthode `/conception` §2), section « Critique » ci-dessus ; aucun drapeau rouge, une question visible en jeu : DEC-33.
 8. FAIT : récit d'une année, accord donné.
-Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
+Page : Nico la lit sur son PC (dit le 2026-12-23), au format écran large ; pas depuis son téléphone. La mettre à jour aux moments prévus par `/epic`, donner le lien, et dire l'essentiel dans le message.
 À reprendre dans les exigences : feuilles pourpres à deux causes (DEC-28), sortie des champignons décalée (DEC-30). Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py`
 (`sample_carpophores`) sort tout la semaine qui suit une pluie.

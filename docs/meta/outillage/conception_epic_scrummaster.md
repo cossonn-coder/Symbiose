@@ -17,7 +17,7 @@ jour. Un **epic** pense plusieurs conceptions **ensemble**, les fige toutes, pui
 | E5 | Une fois l'epic conçu, tout est automatique ; `/epic` lance lui-même `/verifier`. Des agents indépendants travaillent ensemble. |
 | E6 | En conception : beaucoup plus de questions, des informations plus riches et de meilleure qualité ; une vision claire de tout le système. |
 | E7 | Quota : arrêt propre AVANT la fin, reprise automatique, sans contexte incomplet ni encombré. |
-| E8 | La vision d'ensemble est une page interactive pensée pour le téléphone, « comme un PowerPoint mais mieux ». |
+| E8 | La vision d'ensemble est une page interactive, « comme un PowerPoint mais mieux ». Pensée d'abord pour le téléphone ; pour l'écran d'ordinateur depuis le 2026-12-23 (demande de Nico). |
 | E9 | Recette de taille variable, pas de barrières dures : des repères, pas des plafonds. |
 
 ## 3. Les étapes

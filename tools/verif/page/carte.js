@@ -9,6 +9,7 @@ const riche = t => esc(t)
   .replace(/\[[^\]<>]+\]/g, '<span class="lim">$&</span>');
 const phrase = t => riche(t && t[0].toUpperCase() + t.slice(1));   // un champ commence en minuscule, une ligne en majuscule
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const large = matchMedia('(min-width: 1000px)');   // écran d'ordinateur : la mise en page de référence
 const CLASSE = {'existe': 'existe', 'à moitié': 'moitie', 'manque': 'manque'};
 
 // ── Dessins des acteurs, dans une boîte de 64 centrée sur 0 ─────────────
@@ -36,30 +37,33 @@ const enDeux = nom => {               // une étiquette longue passe sur deux li
   return [nom.slice(0, c), nom.slice(c + 1)];
 };
 
-function placer(W) {
-  const H = 126, rangs = [], lieu = {};
+function placer(W, dispo) {
+  const rangs = [], lieu = {};
   for (const e of ETAGES) {
     const ici = acteurs.filter(a => a['Étage'] === e);
-    const parRang = Math.max(1, Math.min(Math.floor(W / 112), 5));
+    const parRang = Math.max(1, Math.min(Math.floor(W / 112), large.matches ? 7 : 5));
     for (let i = 0; i < ici.length; i += parRang) rangs.push([e, ici.slice(i, i + parRang)]);
   }
+  // Grand écran : la coupe remplit la hauteur libre, et les dessins grossissent avec elle.
+  const H = Math.max(126, Math.min(290, dispo / rangs.length)), k = Math.min(H / 126, W < 640 ? 1 : 1.8);
   rangs.forEach(([, ici], r) => ici.forEach((a, i) => {
-    lieu[a.nom] = {x: W * (i + .5) / ici.length, y: r * H + 46 + (ici.length > 1 && i % 2 ? 12 : 0), e: a['Étage']};
+    lieu[a.nom] = {x: W * (i + .5) / ici.length, y: r * H + 46 * k + (ici.length > 1 && i % 2 ? 12 : 0), e: a['Étage']};
   }));
-  return {H, rangs, lieu};
+  return {H, k, rangs, lieu};
 }
 
 function dessiner() {
   const svg = $('dessin'), W = svg.clientWidth;
   if (!W || !acteurs.length) return;
-  const {H, rangs, lieu} = placer(W), haut = rangs.length * H + 8;
+  const scene = document.querySelector('.scene'), dispo = large.matches ? scene.clientHeight - scene.firstElementChild.offsetHeight - 10 : 0;
+  const {H, k: gros, rangs, lieu} = placer(W, dispo), haut = rangs.length * H + 8;
   svg.setAttribute('viewBox', `0 0 ${W} ${haut}`);
   svg.style.height = haut + 'px';
   const vague = (y, a) => `M0 ${y}Q${W * .25} ${y - a} ${W * .5} ${y}T${W} ${y}V${haut}H0z`;
   let fond = '';
   rangs.forEach(([e], r) => {
     if (r && rangs[r - 1][0] === e) return;
-    if (e === 'surface') fond += `<path d="${vague(r * H + 66, 7)}" fill="var(--herbe)"/><path d="${vague(r * H + 75, 7)}" fill="var(--humus)"/>`;
+    if (e === 'surface') fond += `<path d="${vague(r * H + 66 * gros, 7)}" fill="var(--herbe)"/><path d="${vague(r * H + 75 * gros, 7)}" fill="var(--humus)"/>`;
     else if (e !== 'air') fond += `<path d="${vague(r * H + 2, 9)}" fill="var(${TEINTE[e]})"/>`;
   });
   // Cailloux et filaments : places fixes, pour que deux versions de la page se ressemblent.
@@ -71,7 +75,7 @@ function dessiner() {
   const lies = new Set([choisi]);
   const fils = flux.map((f, i) => {
     const a = lieu[f.de], b = lieu[f.vers], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
-    const bosse = 16 + l * .1, vif = f.de === choisi || f.vers === choisi, k = 33 / l;
+    const bosse = 16 + l * .1, vif = f.de === choisi || f.vers === choisi, k = 33 * gros / l;
     if (vif) lies.add(f.de).add(f.vers);
     const cx = (a.x + b.x) / 2 - dy / l * bosse, cy = (a.y + b.y) / 2 + dx / l * bosse;
     const d = `M${a.x + dx * k} ${a.y + dy * k}Q${cx} ${cy} ${b.x - dx * k} ${b.y - dy * k}`;
@@ -86,8 +90,8 @@ function dessiner() {
     const p = lieu[a.nom], mots = enDeux(a.nom);
     return `<g class="acteur ${lies.has(a.nom) ? '' : 'loin'}" role="button" tabindex="0" data-nom="${esc(a.nom)}"
       aria-label="${esc(a.nom)}" aria-pressed="${a.nom === choisi}" transform="translate(${p.x} ${p.y})">
-      <rect x="-50" y="-40" width="100" height="112" fill="transparent"/><circle class="halo" r="38"/>
-      ${DESSIN[a.Dessin]}${mots.map((m, i) => `<text class="${p.e}" y="${52 + i * 15}">${esc(m)}</text>`).join('')}</g>`;
+      <g transform="scale(${gros})"><rect x="-50" y="-40" width="100" height="112" fill="transparent"/><circle class="halo" r="38"/>
+      ${DESSIN[a.Dessin]}</g>${mots.map((m, i) => `<text class="${p.e}" y="${38 * gros + 15 + i * 16}">${esc(m)}</text>`).join('')}</g>`;
   }).join('');
   svg.innerHTML = fond + fils + noeuds;
 }
@@ -123,3 +127,4 @@ $('fiche').addEventListener('click', e => {
 ficher();
 const veille = new ResizeObserver(dessiner);
 veille.observe(document.querySelector('.scene'));
+addEventListener('resize', dessiner);      // la hauteur de la fenêtre compte aussi

@@ -62,7 +62,8 @@ question qui surgit ici se pose à Nico : la conception n'était pas finie. Tout
 silence, un « intéressant » n'en sont pas. Date notée sur la ligne « Accords de Nico ». Sans les deux, jamais d'étape 3.
 
 ## La page
-Vue d'ensemble pour le téléphone de Nico : carte, thèmes, décisions, suivi. Il la lit là, il répond dans la conversation.
+Vue d'ensemble pour l'écran d'ordinateur de Nico (dit le 2026-12-23), encore lisible sur téléphone : carte, thèmes, décisions, suivi. Il la lit sur son PC, il répond dans la
+conversation, souvent depuis son téléphone où la page ne s'ouvre pas : le message dit donc toujours l'essentiel sans elle.
 **Quand** : dès que la carte est écrite, puis après chaque tour de questions (questions écrites, avant de les poser ; réponses reçues), après
 chaque verdict, à chaque arrêt, et à la recette.
 1. `python3 -B tools/verif/page_epic.py <epic>` écrit `<epic>/page/index.html`. Sortie 1 : corriger les fichiers qu'il nomme, jamais le HTML.

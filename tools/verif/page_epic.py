@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""page_epic — produire la page de l'epic pour téléphone, depuis ses fichiers.
+"""page_epic — produire la page de l'epic (écran d'ordinateur, lisible sur téléphone), depuis ses fichiers.
 
     python3 -B tools/verif/page_epic.py <dossier-epic> [--sortie fichier.html]
 
@@ -70,6 +70,15 @@ def paragraphes(corps):
     return rendu
 
 
+def titre_sprint(nom):
+    """Titre du carnet du sprint, avec ses accents ; à défaut, le nom du dossier."""
+    for fichier in (ICI.parents[2] / "sprints").glob(f"*/*/{nom}/00_etat.md"):
+        trouve = re.search(r"^# Sprint (.+?)(?: — état)?$", lire(fichier), re.M)
+        if trouve:
+            return trouve[1].capitalize()
+    return nom.removeprefix("sprint_").replace("_", " ").capitalize()
+
+
 def lire_etat(epic):
     texte = lire(epic / "00_epic.md")
     parties = dict(sections(texte))
@@ -85,7 +94,7 @@ def lire_etat(epic):
         "etape": int(etape[0]) if etape else 1,
         "accords": ligne("Accords de Nico"),
         "note": ligne("Note de page"),
-        "sprints": [{"nom": l[0].strip("`"), "etat": l[2]}
+        "sprints": [{"nom": l[0].strip("`"), "titre": titre_sprint(l[0].strip("`")), "etat": l[2]}
                     for l in tableau(parties.get("Sprints, dans l'ordre", "")) if len(l) > 2],
         "reprise": paragraphes(parties.get("§REPRISE", "")),
     }
