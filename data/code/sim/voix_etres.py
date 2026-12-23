@@ -109,7 +109,7 @@ def besoins_plante(plant, tile, eco, saison, ctx: dict | None = None) -> list[tu
     # Sol : UNE source de vérité avec la croissance (D120 ③) — le facteur de nutrition
     # qui escompte vraiment sa cible (Liebig relatif à la roche, poids du stade, sans N
     # pour une carnivore, P mycorhizé) et le nutriment limitant de ce même calcul.
-    facteur, limitant = nutrition_plante(plant, eco, plots)
+    facteur, limitant = nutrition_plante(plant, eco)
     if limitant is not None:
         out.append((_ramp(1.0 - facteur, 0.0, FAIM_PLEINE), "faim",
                     {"nutriment": NUTRIMENTS[limitant.lower()]}))

@@ -326,6 +326,11 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # → golden NEUTRE. Exposés AUTO au registre `get_field` (overlay debug F6 / pont ④).
     couvert_pose:     GridField = field(default=None)
     ombre_pose:       GridField = field(default=None)
+    # Place de cette tuile dans le SOUS-SOL COMMUN (`fields/sous_sol`, sous-sol commun ②) :
+    # sa `Fenetre` sur l'index des cellules du monde, posée à l'étape 8 du tick. None =
+    # terre hors de tout monde (pot, test) : les racines restent chez elles. Un index, pas
+    # un champ : reconstruit au besoin, hors `summary()`, jamais comparé ni affiché.
+    sous_sol:         object = field(default=None, init=False, compare=False, repr=False)
     # Allélopathie racinaire (sprint ALLÉLOPATHIE ①, D4) — concentration agrégée
     # d'allélochimiques par plot, bornée [0, ALLELO_MAX]. Champ de sol UNIQUE (D4 :
     # pas un dict par molécule). ALIMENTÉ par les émetteurs via `inject_field

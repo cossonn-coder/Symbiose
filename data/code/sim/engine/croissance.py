@@ -1,8 +1,8 @@
 """
 SYMBIOSE — sim/engine/croissance.py
 Échanges sol ↔ plante hebdomadaires : avancement de stade (conditionné par le
-milieu), uptake racinaire spatial, exsudats (boucle rhizosphère) et mise à jour
-des mémoires physiologiques.
+milieu), exsudats (boucle rhizosphère) et mise à jour des mémoires physiologiques.
+Le prélèvement des racines, commun à tout le jardin, est dans `prelevement.py`.
 
 Regroupés en `CroissanceMixin` — un thème (« la plante puise, dépose et
 mémorise son milieu chaque semaine »). L'`Engine` (boucle.py) hérite ce mixin ;
@@ -22,7 +22,7 @@ from fields.ecofields.constants import (T_PLANTE_ALPHA, ROSEE_SURFACE_REF,
                                         ASPERSION_WET_GAIN, DOSE_ARROSAGE)
 from plants import EXPR_GAIN, EXPR_MIN, EXPR_MAX, TAU_UP, TAU_DOWN
 from .calendrier import saison_de, wiy_de
-from .transpiration import facteur_transpiration, feuillage_present
+from .transpiration import feuillage_present
 from .racines import eau_percue, pression_parasite, maj_pourriture, pression_asphyxie
 from .feuille import t_feuille_de
 from fields.ecofields.thermique import t_max_jour
@@ -229,47 +229,6 @@ class CroissanceMixin:
         if lim == "sec":
             return f"    ⏸  {nom}@{pos} stagne (sec hum={hum:.2f})"
         return f"    ⏸  {nom}@{pos} stagne (bilan {plant.bilan_net:+.2f})"
-
-    def _apply_uptake(self, tile, eco, saison=None, week_in_year=None,
-                      demande=None):
-        """
-        Uptake racinaire SPATIAL (chantier B) : la plante puise sur toute son
-        empreinte racinaire `root_plots`, pas seulement le plot central. La
-        quantité prélevée est répartie (share = 1/nb plots) — on ne duplique
-        pas la consommation. La compétition souterraine entre voisines devient
-        alors émergente : deux empreintes qui se chevauchent puisent le même sol.
-
-        Transpiration foliaire (sprint « le sol qui respire » ①, D111 §1c) : la
-        boucle passe la saison, la semaine et la `demande` climatique du tick → le
-        prélèvement d'EAU est modulé par plante (feuillage présent × type de
-        feuillage). `demande=None` (appelant sans météo) → facteur 1.0 historique.
-        """
-        log = []
-        for plant in tile.plants:
-            if not plant.is_alive: continue
-            transp = (1.0 if demande is None else
-                      facteur_transpiration(plant, saison, week_in_year, demande))
-            plots = [(r, c) for (r, c) in plant.root_plots
-                     if 0 <= r < eco.rows and 0 <= c < eco.cols]
-            if not plots:
-                plots = [plant.position]
-            share = 1.0 / len(plots)
-            total = {}
-            for r, c in plots:
-                consumed = eco.plant_uptake(r, c, plant.current_stage,
-                                            shade_memory=plant.shade_memory,
-                                            drought_memory=plant.drought_memory,
-                                            root_herbivory_memory=plant.root_herbivory_memory,
-                                            root_loss_tolerance=plant.plant_class.root_loss_tolerance_base,
-                                            share=share,
-                                            transpiration=transp,
-                                            mycorhization=plant.gene("mycorhization"))
-                for k, v in consumed.items():
-                    total[k] = round(total.get(k, 0.0) + v, 3)
-            if total:
-                parts = " ".join(f"{v}↓{d:.3f}" for v, d in total.items())
-                log.append(f"    🌿 {plant.name}@{plant.position} ×{len(plots)}plt : {parts}")
-        return log
 
     def _apply_exudates(self, tile, eco):
         """
@@ -507,8 +466,8 @@ class CroissanceMixin:
             # On lit la concentration MOYENNE de l'allélopathie EFFECTIVE de CETTE espèce
             # (`allelo_effectif` = ambiant + AUTOTOXICITÉ si la plante EST l'émetteur
             # récurrent du plot — la monoculture fatigue SA propre croissance) sur
-            # l'empreinte RACINAIRE déjà dérivée (`plant.root_plots`, la même que
-            # l'uptake — RÉUTILISÉE, pas recalculée) ; f_croissance ∈ [1−ESC_MAX, 1]
+            # l'empreinte RACINAIRE déjà dérivée (`plant.root_plots`, dans la tuile) ;
+            # f_croissance ∈ [1−ESC_MAX, 1]
             # rabote la PRODUCTION du bilan (② : plus la cible du growth_factor
             # directement — elle suit le surplus, qui en hérite). Champ nul → 1.0.
             roots = [(rr, cc) for (rr, cc) in plant.root_plots
@@ -517,12 +476,15 @@ class CroissanceMixin:
                              for (rr, cc) in roots) / len(roots)
             f_allelo = _f_croissance_allelo(allelo_rac,
                                             plant.plant_class.allelopathie_sensibilite)
-            # Escompte de NUTRITION (D120 ②) : même patron, même empreinte `roots`
-            # (réutilisée, pas relue). Une racine qui explore un sol vidé SOUS
+            # Escompte de NUTRITION (D120 ②) : une racine qui explore un sol vidé SOUS
             # l'équilibre de sa roche (Liebig, pondéré par le besoin du stade) voit
             # sa PRODUCTION escomptée ∈ [plancher, 1] (②, via le bilan) — jamais un
-            # coup de santé (philo #2). Cf. `sim/nutrition_plante.py`.
-            f_nut = facteur_nutrition(plant, eco, roots)
+            # coup de santé (philo #2). Cf. `sim/nutrition_plante.py`. MESURÉE pour tout
+            # le jardin juste après le prélèvement (sous-sol commun ②) : relue ici, elle
+            # dépendrait de l'ordre des tuiles, la voisine ayant déjà vécu sa passe.
+            # Repli : physiologie appelée seule (tests), sans prélèvement avant elle.
+            f_nut = (plant.nutrition_sentie[0] if plant.nutrition_sentie
+                     else facteur_nutrition(plant, eco))
             # BILAN CARBONE (D140 G ①, `sim/bilan.py`) : P − E − X de la semaine sur
             # les lectures DÉJÀ faites ci-dessus (lumière effective, eau ressentie,
             # T_feuille, nutrition, allélopathie — rien n'est relu deux fois). Depuis

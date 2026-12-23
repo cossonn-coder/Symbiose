@@ -9,9 +9,9 @@ subissait. Ici, la carence devient une CONTRAINTE écologique (philo #2) : elle
 ESCOMPTE la cible du `growth_factor` — exactement le patron de l'allélopathie dans
 `sim/engine/croissance.py`. Jamais de malus de santé, jamais de mort (D41).
 
-Modèle, par nutriment i ∈ {N, P, K}, sur l'empreinte racinaire :
+Modèle, par nutriment i ∈ {N, P, K}, sur les racines de la plante :
 
-    ratio_i  = min(1, stock_moyen_i / équilibre_roche_i)       (relatif au SOL)
+    ratio_i  = min(1, Σ_cellules poids · stock_i / équilibre_i)   (relatif au SOL)
     poids_i  = BESOIN[i][stade] / max_j BESOIN[j][stade]       (ce que le stade réclame)
     sat_i    = 1 − poids_i · (1 − ratio_i)                     (satisfaction ∈ [0,1])
     s        = min_i sat_i                                     (loi de Liebig)
@@ -25,6 +25,12 @@ un nutriment peu demandé à ce stade ne la freine presque pas. Pourquoi SEUIL_P
 une plante ne ralentit pas au premier gramme perdu — au-dessus de ce ratio la
 nutrition n'est plus le facteur limitant (sol simplement « correct »).
 
+Depuis le sous-sol commun ②, l'empreinte est celle du prélèvement : les cellules du
+MONDE où vont les racines, denses au pied (`fields/sous_sol.racines_de`), chacune
+rapportée à l'équilibre de SA terre. Un pommier sur sable qui étend une racine dans
+l'argile d'en face goûte donc l'argile comme une argile. Le tick la mesure pour tout le
+jardin juste après le prélèvement et la garde sur la plante (`nutrition_sentie`).
+
 Carnivore : N ignoré (son azote vient des proies, miroir de `qi_local`). Mycorhize :
 le P effectivement prélevable est amplifié (miroir de `plant_uptake`/`qi_local`).
 
@@ -35,8 +41,8 @@ from __future__ import annotations
 
 from fields.ecofields import MYCO_P_BONUS
 from fields.ecofields.constants import BESOIN
-from fields.ecofields.nutriments import equilibre_roche
 from fields.ecofields.uptake import myco_effectif
+from fields.sous_sol import racines_de
 
 # Rampe de nutrition — PLACEHOLDERS (calibrage mesuré au ②, cf. 00_etat.md).
 # PLANCHER : une plante affamée pousse encore (lentement) — jamais de croissance
@@ -49,36 +55,35 @@ NUTRITION_SEUIL_PLEIN = 0.6
 _NUTRIMENTS = ("N", "P", "K")
 
 
-def nutrition_plante(plant, eco, roots=None) -> tuple[float, str | None]:
+def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple[float, str | None]:
     """(facteur ∈ [PLANCHER, 1], nutriment limitant ou None si pleine nutrition).
 
-    `roots` : empreinte racinaire DÉJÀ filtrée par l'appelant (la croissance la
-    dérive une fois pour l'allélopathie et la réutilise ici — pas de relecture
-    en double). À défaut : `plant.root_plots` borné à la grille, repli plot-foyer."""
-    if roots is None:
-        roots = [(r, c) for (r, c) in (plant.root_plots or [plant.plot_foyer])
-                 if 0 <= r < eco.rows and 0 <= c < eco.cols] or [plant.plot_foyer]
+    `releve` : richesse des cellules déjà lues, `{cellule: richesse}`, complété ici. Un
+    balayage de tout le jardin sur un sol qui ne bouge pas le partage entre plantes
+    (jamais deux lectures de la même terre) ; None → lecture directe."""
     besoins = {nut: BESOIN[nut].get(plant.current_stage, 0.0) for nut in _NUTRIMENTS}
     if getattr(plant.plant_class, "carnivore", False):
         besoins["N"] = 0.0
     b_max = max(besoins.values())
     if b_max <= 0.0:                       # stade sans besoin : rien ne limite
         return 1.0, None
+    releve = {} if releve is None else releve
     n_tot = p_tot = k_tot = 0.0
     gm = plant.gene("mycorhization")
-    for (r, c) in roots:
-        n_tot += eco.n.at_plot(r, c)
-        p_tot += eco.p.at_plot(r, c) * (1.0 + MYCO_P_BONUS * myco_effectif(
-            eco.mycelium.at_plot(r, c), gm))           # × gène mycorhization (D139 ④)
-        k_tot += eco.k.at_plot(r, c)
-    nb = len(roots)
-    stocks = {"N": n_tot / nb, "P": p_tot / nb, "K": k_tot / nb}
-    equilibres = dict(zip(_NUTRIMENTS, equilibre_roche(eco.soil_type)))
+    for cellule, poids in racines_de(plant, eco):
+        terre = releve.get(cellule)
+        if terre is None:
+            terre = releve[cellule] = eco.sous_sol.sous_sol.richesse(cellule)
+        n, p, k, reseau = terre
+        n_tot += poids * n
+        p_tot += poids * p * (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm))
+        k_tot += poids * k                             # × gène mycorhization (D139 ④)
+    recu = {"N": n_tot, "P": p_tot, "K": k_tot}
     s, limitant = 1.0, None
     for nut in _NUTRIMENTS:
         if besoins[nut] <= 0.0:
             continue
-        ratio = min(1.0, stocks[nut] / max(1e-6, equilibres[nut]))
+        ratio = min(1.0, recu[nut])
         sat = 1.0 - (besoins[nut] / b_max) * (1.0 - ratio)
         if sat < s:
             s, limitant = sat, nut
@@ -88,6 +93,6 @@ def nutrition_plante(plant, eco, roots=None) -> tuple[float, str | None]:
     return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant
 
 
-def facteur_nutrition(plant, eco, roots=None) -> float:
+def facteur_nutrition(plant, eco) -> float:
     """Facteur seul (escompte de la cible du growth_factor). Cf. `nutrition_plante`."""
-    return nutrition_plante(plant, eco, roots)[0]
+    return nutrition_plante(plant, eco)[0]

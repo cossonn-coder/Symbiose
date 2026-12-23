@@ -11,6 +11,7 @@ Orientation :
   - `calendrier.py` — saisons, semaines, prédicats de phase (helpers purs)
   - `aleas.py`      — météo & ravageurs, dégât médié (Alea, appliquer_alea)
   - `croissance.py` — CroissanceMixin : échanges sol↔plante hebdo
+  - `prelevement.py` — PrelevementMixin : ce que les racines prennent, tout le jardin
   - `mortalite.py`  — MortaliteMixin : mort, reproduction, conflits, hiver
   - `decompo.py`    — DecompoMixin : litière (squelettes, abscission, fruits)
   - `passe_milieu.py` — PasseMilieuMixin : étapes 2 → 7 d'une tuile

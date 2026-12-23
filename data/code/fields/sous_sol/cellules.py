@@ -1,0 +1,288 @@
+"""
+SYMBIOSE — fields/sous_sol/cellules.py
+Les CELLULES du monde : l'index qui relie les parcelles de toutes les tuiles, la
+terre qui les entoure, et les racines d'une plante exprimées en cellules.
+
+📖 Pédagogie — une cellule est un carré de 50 cm repéré dans le MONDE, par (ligne,
+colonne) :
+  - dans une tuile, la cellule EST la parcelle existante : rien n'est recopié, on
+    garde seulement le chemin vers elle (tuile, r, c) ;
+  - hors des tuiles (allée, ceinture), elle n'existe pas tant qu'aucune racine n'y
+    va ; créée à la demande, elle ne porte que de l'eau et du N, P, K ;
+  - sous la maison, il n'y a pas de cellule du tout.
+
+Une cellule est désignée par un simple numéro : d'abord toutes les parcelles des
+tuiles, puis les cellules hors tuile, dans l'ordre de leur création. Cet ordre dépend
+de la première plante qui les atteint ; il ne décide RIEN (chaque cellule est servie
+seule, `service.py`).
+
+L'état qui dure (terre hors tuile) vit dans `game_state["sous_sol"]`, en listes et
+dictionnaires simples, prêts pour le JSON. L'index, lui, se reconstruit : chaque
+`EcoFields` y accède par `eco.sous_sol` (sa `Fenetre`), donc un appelant qui ne connaît
+que `(plante, eco)` trouve les mêmes racines que le tick.
+"""
+
+from __future__ import annotations
+from itertools import count
+from math import fsum, sqrt
+
+from constants import PLOT_CM
+from fields.ecofields.constants import HUM_CAP, PH_PAR_SOL, STRUCTURE_INIT_PAR_SOL
+from fields.ecofields.nutriments import dispo, equilibre_roche, recharge
+from fields.ecofields.uptake import FacteursSol, facteur_asphyxie
+from fields.peripherie import NORD, EST, SUD, OUEST
+
+# Terre hors tuile : (part d'eau, part de minéraux) de l'équilibre de la terre
+# [facteurs supposés, essayés dix ans, n=3 graines] (conception, point 2). Une allée
+# tassée est sèche et maigre ; un sol de forêt est riche ; une berge est humide.
+ALLEE = "allee"
+TERRE_HORS_TUILE = {ALLEE: (0.7, 0.4), "foret": (0.9, 1.2), "riviere": (1.3, 1.0),
+                    "falaise": (0.6, 0.5), "prairie": (1.0, 1.0), "friche": (1.0, 0.9)}
+RECHARGE_HORS = 0.03     # part de l'écart à l'équilibre regagnée par semaine (N, P, K)
+_EQUILIBRE = equilibre_roche("terre")
+
+# Poids d'une racine : 1 à la tige, décroît jusqu'au bout du rayon, jamais sous ce
+# plancher (il reste quelques racines au loin). Ensuite la somme est ramenée à 1.
+POIDS_LOIN = 0.05
+
+_JETONS = count(1)       # identité d'une fenêtre : périme les listes de racines gardées
+
+
+class Fenetre:
+    """Une tuile vue du sous-sol : où elle est dans le monde, où sont ses numéros."""
+    __slots__ = ("sous_sol", "eco", "ox", "oy", "ligne0", "colonne0", "base",
+                 "isolee", "equilibre", "jeton")
+
+    def __init__(self, sous_sol, eco, ox, oy, base, isolee):
+        self.sous_sol, self.eco, self.ox, self.oy = sous_sol, eco, ox, oy
+        self.ligne0, self.colonne0 = int(oy // PLOT_CM), int(ox // PLOT_CM)
+        self.base, self.isolee = base, isolee
+        self.equilibre = equilibre_roche(eco.soil_type)
+        self.jeton = next(_JETONS)
+
+    def parcelle(self, r: int, c: int) -> int | None:
+        """Numéro de la parcelle (r, c) de CETTE tuile, None hors de sa grille."""
+        if 0 <= r < self.eco.rows and 0 <= c < self.eco.cols:
+            return self.base + r * self.eco.cols + c
+        return None
+
+
+def _se_chevauchent(a, b) -> bool:
+    """Deux tuiles `(eco, ox, oy)` partagent-elles du terrain ?"""
+    (ea, xa, ya), (eb, xb, yb) = a, b
+    return (xa < xb + eb.cols * PLOT_CM and xb < xa + ea.cols * PLOT_CM
+            and ya < yb + eb.rows * PLOT_CM and yb < ya + ea.rows * PLOT_CM)
+
+
+def _isolees(tuiles) -> list[bool]:
+    """Les tuiles sans voisinage possible : celles qui se chevauchent (beaucoup de bancs
+    et de tests en montent plusieurs à la même origine) et celles qui ne sont pas
+    calées sur la grille de 50 cm. Chacune reste alors dans son propre repère."""
+    return [x % PLOT_CM != 0 or y % PLOT_CM != 0
+            or any(_se_chevauchent((eco, x, y), b)
+                   for j, b in enumerate(tuiles) if j != i)
+            for i, (eco, x, y) in enumerate(tuiles)]
+
+
+class SousSol:
+    """L'index des cellules du monde."""
+
+    def __init__(self, tuiles, maison=None, ceinture=None, etat=None, seule=False):
+        """`tuiles` = [(eco, origin_x_cm, origin_y_cm)], `maison` = emprise au sol
+        (x0, y0, x1, y1) ou None, `etat` = `game_state["sous_sol"]`. `seule` : tuile
+        sans monde autour (pot, eco monté à la main)."""
+        self.maison = maison
+        self.signature = _signature(tuiles, maison)
+        self.etat = etat if etat is not None else {"hors": []}
+        self.lieux: list[tuple] = []      # numéro → (eco, r, c), parcelles des tuiles
+        self.monde: list[tuple] = []      # numéro → (ligne, colonne) dans le monde
+        self.fenetres: list[Fenetre] = []
+        self._numeros: dict = {}          # (ligne, colonne) → numéro, None sous la maison
+        for (eco, ox, oy), isolee in zip(tuiles, [True] if seule else _isolees(tuiles)):
+            fen = eco.sous_sol = Fenetre(self, eco, ox, oy, len(self.lieux), isolee)
+            self.fenetres.append(fen)
+            for r in range(eco.rows):
+                for c in range(eco.cols):
+                    q = (fen.ligne0 + r, fen.colonne0 + c)
+                    if not isolee:
+                        self._numeros[q] = (None if self._couverte(*q)
+                                            else len(self.lieux))
+                    self.lieux.append((eco, r, c))
+                    self.monde.append(q)
+        reliees = [f for f in self.fenetres if not f.isolee]
+        self.etendue = reliees and (           # rectangle des tuiles reliées
+            min(f.ligne0 for f in reliees),
+            max(f.ligne0 + f.eco.rows for f in reliees) - 1,
+            min(f.colonne0 for f in reliees),
+            max(f.colonne0 + f.eco.cols for f in reliees) - 1)
+        # Terre hors tuile déjà connue de la partie : une cellule qu'une tuile neuve ou
+        # la maison recouvre disparaît, les autres gardent leur stock.
+        self.hors = self.etat["hors"]
+        gardees = [h for h in self.hors
+                   if (h["ligne"], h["colonne"]) not in self._numeros
+                   and not self._couverte(h["ligne"], h["colonne"])]
+        self.hors.clear()
+        for h in gardees:
+            h["cote"] = self._cote(h["ligne"], h["colonne"])
+            self._ajouter(h)
+        self._suivre(ceinture)
+
+    # --- géométrie ---------------------------------------------------------------
+    def sous_maison(self, x_cm: float, y_cm: float) -> bool:
+        """Le point (repère monde, cm) est-il sous la maison ?"""
+        if self.maison is None:
+            return False
+        x0, y0, x1, y1 = self.maison
+        return x0 <= x_cm < x1 and y0 <= y_cm < y1
+
+    def _couverte(self, ligne: int, colonne: int) -> bool:
+        return self.sous_maison((colonne + 0.5) * PLOT_CM, (ligne + 0.5) * PLOT_CM)
+
+    def _cote(self, ligne: int, colonne: int) -> int | None:
+        """Côté de la ceinture où tombe une cellule hors tuile ; None = allée. Un coin
+        revient au nord ou au sud."""
+        l0, l1, c0, c1 = self.etendue
+        if ligne < l0:
+            return NORD
+        if ligne > l1:
+            return SUD
+        if colonne > c1:
+            return EST
+        if colonne < c0:
+            return OUEST
+        return None
+
+    def cellule(self, ligne: int, colonne: int) -> int | None:
+        """Numéro de la cellule du monde, créée au besoin ; None sous la maison."""
+        q = (ligne, colonne)
+        if q in self._numeros:
+            return self._numeros[q]
+        if self._couverte(ligne, colonne):
+            self._numeros[q] = None
+            return None
+        cote = self._cote(ligne, colonne)
+        part_eau, part_min = self.terre_hors(cote)
+        n, p, k = (e * part_min for e in _EQUILIBRE)
+        return self._ajouter({"ligne": ligne, "colonne": colonne, "cote": cote,
+                              "eau": min(HUM_CAP, self._eau * part_eau),
+                              "n": n, "p": p, "k": k})
+
+    def _ajouter(self, h: dict) -> int:
+        numero = len(self.lieux) + len(self.hors)
+        self._numeros[(h["ligne"], h["colonne"])] = numero
+        self.hors.append(h)
+        self.monde.append((h["ligne"], h["colonne"]))
+        return numero
+
+    # --- terre hors tuile --------------------------------------------------------
+    def _suivre(self, ceinture) -> None:
+        self._types = {s["cote"]: s["type"] for s in ceinture or ()}
+        eaux = [v for f in self.fenetres if not f.isolee
+                for ligne in f.eco.humidite.data for v in ligne]
+        self._eau = fsum(eaux) / len(eaux) if eaux else 0.0
+
+    def terre_hors(self, cote: int | None) -> tuple[float, float]:
+        """(part d'eau, part de minéraux) d'une allée ou d'un côté de la ceinture. Sans
+        ceinture (golden, bancs), le jardin est entouré de prairie."""
+        return TERRE_HORS_TUILE[ALLEE if cote is None
+                                else self._types.get(cote, "prairie")]
+
+    def avancer_semaine(self, ceinture) -> None:
+        """Une semaine passe sur la terre hors tuile : son eau suit la moyenne des
+        tuiles, ses minéraux remontent lentement vers l'équilibre de leur côté."""
+        self._suivre(ceinture)
+        for h in self.hors:
+            part_eau, part_min = self.terre_hors(h["cote"])
+            h["eau"] = min(HUM_CAP, self._eau * part_eau)
+            for nut, eq in zip("npk", _EQUILIBRE):
+                h[nut] = recharge(h[nut], eq * part_min, RECHARGE_HORS)
+
+    # --- lectures par cellule ----------------------------------------------------
+    def facteurs(self, cellule: int) -> FacteursSol:
+        """Ce que la terre de la cellule laisse prendre (cf. `EcoFields.facteurs_sol`).
+        Hors tuile : une terre ordinaire, à ciel ouvert, sans vie ni réseau comptés."""
+        if cellule < len(self.lieux):
+            eco, r, c = self.lieux[cellule]
+            return eco.facteurs_sol(r, c)
+        eau = self.hors[cellule - len(self.lieux)]["eau"]
+        return FacteursSol(facteur_asphyxie(eau, STRUCTURE_INIT_PAR_SOL["terre"]),
+                           1.0, 1.0, _DISPO_HORS, 1.0, 0.0)
+
+    def richesse(self, cellule: int) -> tuple[float, float, float, float]:
+        """(N, P, K rapportés à l'équilibre de SA terre, réseau fongique brut)."""
+        if cellule < len(self.lieux):
+            eco, r, c = self.lieux[cellule]
+            n, p, k = eco.sous_sol.equilibre
+            return (eco.n.data[r][c] / n, eco.p.data[r][c] / p,
+                    eco.k.data[r][c] / k, eco.mycelium.data[r][c])
+        h = self.hors[cellule - len(self.lieux)]
+        part = self.terre_hors(h["cote"])[1]
+        n, p, k = _EQUILIBRE
+        return h["n"] / (n * part), h["p"] / (p * part), h["k"] / (k * part), 0.0
+
+
+_DISPO_HORS = tuple(dispo(PH_PAR_SOL["terre"], nut) for nut in ("N", "P", "K"))
+
+
+def _signature(tuiles, maison) -> tuple:
+    return (maison, tuple((x, y, eco.rows, eco.cols, eco.soil_type)
+                          for eco, x, y in tuiles))
+
+
+def sous_sol_du_monde(game_state: dict) -> SousSol:
+    """L'index du jardin, bâti à la première semaine et repris tant que ni les tuiles
+    ni la maison ne changent. Pose `game_state["sous_sol"]` s'il manque."""
+    ecos = game_state["eco"]
+    tuiles = [(ecos[t.tile_id], t.origin_x_cm, t.origin_y_cm)
+              for t in game_state["tiles"]]
+    maison = game_state.get("house")
+    maison = maison.footprint_bounds if maison is not None else None
+    etat = game_state.setdefault("sous_sol", {"hors": []})
+    fen = tuiles[0][0].sous_sol if tuiles else None
+    if (fen is not None and fen.sous_sol.etat is etat
+            and fen.sous_sol.signature == _signature(tuiles, maison)
+            and all(f.eco is eco and eco.sous_sol is f
+                    for f, (eco, _, _) in zip(fen.sous_sol.fenetres, tuiles))):
+        return fen.sous_sol
+    return SousSol(tuiles, maison, game_state.get("ceinture"), etat)
+
+
+def racines_de(plante, eco) -> list[tuple[int, float]]:
+    """Les racines d'une plante : [(cellule, poids)], poids denses au pied, somme 1.
+    Gardée sur la plante tant que ni sa place, ni son rayon, ni l'index ne changent
+    (sans l'index, un plant repiqué au même endroit d'une AUTRE tuile garderait
+    l'ancienne terre). À lire seulement. `eco` hors de tout monde (pot, test) : ses
+    seules parcelles."""
+    if eco.sous_sol is None:
+        SousSol([(eco, 0.0, 0.0)], seule=True)
+    fen = eco.sous_sol
+    rayon = plante.plant_class.root_radius_at(plante)
+    cle = (plante.x_cm, plante.y_cm, rayon, fen.jeton)
+    if plante._racines is None or plante._racines[0] != cle:
+        plante._racines = (cle, _explorer(plante, fen, rayon))
+    return plante._racines[1]
+
+
+def _explorer(plante, fen: Fenetre, rayon: float) -> list[tuple[int, float]]:
+    sol = fen.sous_sol
+    # Un pied planté sous l'emprise de la maison (quelques bancs) garde sa tuile.
+    pied_couvert = sol.sous_maison(plante.x_cm + fen.ox, plante.y_cm + fen.oy)
+    portee = max(rayon, PLOT_CM)
+    trouvees = []
+    for r, c in plante.root_plots:
+        x, y = (c + 0.5) * PLOT_CM, (r + 0.5) * PLOT_CM       # centre, repère tuile
+        if not (fen.isolee or pied_couvert):
+            cellule = sol.cellule(fen.ligne0 + r, fen.colonne0 + c)
+        elif pied_couvert or not sol.sous_maison(x + fen.ox, y + fen.oy):
+            cellule = fen.parcelle(r, c)
+        else:
+            cellule = None
+        if cellule is not None:
+            d = sqrt((x - plante.x_cm) ** 2 + (y - plante.y_cm) ** 2)
+            trouvees.append((cellule, max(POIDS_LOIN, 1.0 - d / portee)))
+    if not trouvees:                       # jamais sans terre : au pire, la parcelle du pied
+        r, c = plante.position
+        trouvees = [(fen.parcelle(min(max(r, 0), fen.eco.rows - 1),
+                                  min(max(c, 0), fen.eco.cols - 1)), 1.0)]
+    total = fsum(p for _, p in trouvees)
+    return [(cellule, p / total) for cellule, p in trouvees]

@@ -10,6 +10,7 @@ déjà dense). Aucun état propre : opère sur `self`. Comportement bit-identiqu
 """
 
 from __future__ import annotations
+from typing import NamedTuple
 
 from .constants import *          # UPTAKE, BESOIN, HUM_EXCES, ASPHYXIE_*, STRUCT_*…
 from .nutriments import dispo, immobilise_n   # cloche pH + immobilisation N
@@ -39,8 +40,90 @@ def facteur_racinaire(memoire: float, tolerance: float, mycelium: float) -> floa
     return max(ROOT_UPTAKE_FLOOR, 1.0 - root_loss * ROOT_HERBIVORY_UPTAKE_MALUS)
 
 
+# --- Facteurs communs au prélèvement des pots et à celui du jardin ---------------
+# Sortis de `plant_uptake` (sous-sol commun ②) : les plantes en pleine terre puisent
+# toutes ensemble (`sim/engine/prelevement.py`), celles des pots une par une
+# (`plant_uptake`). Les deux calculs lisent les MÊMES facteurs, ici et nulle part ailleurs.
+
+class FacteursSol(NamedTuple):
+    """Ce que la terre d'un plot laisse prendre, quelle que soit la plante."""
+    asphyxie:  float    # anoxie d'un sol gorgé × pénétration d'un sol tassé
+    lumiere:   float    # part de la transpiration due à la lumière du plot
+    micro:     float    # un sol vivant aide à assimiler N, P et K
+    dispo:     tuple    # disponibilité de (N, P, K) au pH du plot
+    epaisseur: float    # un sol épais met plus de son stock à portée
+    mycelium:  float    # réseau brut (× gène de la plante : `myco_effectif`)
+
+
+def facteur_asphyxie(hum: float, structure: float) -> float:
+    """Part de la fonction racinaire laissée par un sol gorgé (anoxie, aggravée par un
+    sol tassé) et par sa compacité (pénétration des racines). Pure."""
+    excess_norm = min(1.0, max(0.0, (hum - HUM_EXCES) / (3.0 - HUM_EXCES))
+                      * (2.0 - structure))
+    facteur = max(ASPHYXIE_UPTAKE_FLOOR, 1.0 - excess_norm * ASPHYXIE_UPTAKE_MALUS)
+    return facteur * (STRUCT_UPTAKE_MIN + (1.0 - STRUCT_UPTAKE_MIN) * structure)
+
+
+def frein_ombre(shade_memory: float) -> float:
+    """Une plante étiolée a moins de feuillage : elle transpire moins. Pure."""
+    return 1.0 - shade_memory * 0.2
+
+
+def frein_secheresse(drought_memory: float) -> float:
+    """Une plante endurcie au sec ferme ses stomates : elle boit moins. Pure."""
+    return max(0.5, 1.0 - drought_memory * 0.3)
+
+
 class UptakeMixin:
     """Consommation racinaire (eau + nutriments)."""
+
+    def facteurs_sol(self, r: int, c: int) -> FacteursSol:
+        """Les facteurs du sol au plot (r, c), lus sans rien écrire."""
+        micro_norm = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_EFFECT_REF)
+        # Asphyxie palier 1 (§2.3 b, doux & RÉVERSIBLE) : au-dessus de HUM_EXCES, le
+        # sol gorgé devient anoxique → les racines boivent mal → l'uptake de TOUT
+        # baisse ∝ l'excès courant (≠ mémoire : se lève dès que le sol s'assèche).
+        # En dessous du seuil (toute la tuile terre) → facteur 1.0, aucun effet.
+        # ⑧ STRUCTURE (deux couplages lecteurs, §2.3) : un sol compacté (structure
+        # basse) AGGRAVE l'anoxie (l'eau ne s'évacue pas des pores écrasés → la SÉVÉRITÉ
+        # de l'excès est multipliée par (2−structure) ∈ [1,2]) ET freine la PÉNÉTRATION
+        # racinaire (l'uptake résiduel descend jusqu'à STRUCT_UPTAKE_MIN en sol totalement
+        # tassé). On plie les deux dans `asphyxie`, appliqué à l'uptake eau ET au besoin
+        # N/P/K → la modulation se propage partout.
+        asphyxie = facteur_asphyxie(self.humidite.at_plot(r, c),
+                                    self.structure_sol.at_plot(r, c))
+        # ④ LOCKOUT pH : le besoin est aussi modulé par la cloche dispo(ph, nut) — un
+        # nutriment EN STOCK n'est pas forcément ASSIMILABLE (P bloqué hors zone
+        # neutre, N peu sensible). Module un FLUX, pas la plante (philo #2).
+        ph_local = self.ph.at_plot(r, c)
+        # ACCÈS NPK PAR L'ÉPAISSEUR (D57 ①b) : un sol PROFOND met une plus grande PART
+        # de son stock N/P/K à disposition (plus de volume de sol prospecté par les
+        # racines). Lit `epaisseur_sol` du tick PRÉCÉDENT (uptake étape 8 AVANT
+        # `tick_epaisseur` 13b-bis — même décalage 1 tick que l'hydro, déterministe).
+        # Amplificateur BORNÉ appliqué comme MYCO_P_BONUS : sur le BESOIN, pas sur le
+        # stock (le stock physique reste borné par le champ ; amplifier le besoin puis
+        # `min(besoin, dispo_stock)` garantit qu'on ne prélève JAMAIS plus que présent →
+        # aucun champ négatif, invariant conservé). ⚠️ D41 (famine édaphique VOULUE) : à
+        # epaisseur=0 le facteur vaut EXACTEMENT 1.0 → jamais PIRE que le baseline ; la
+        # famine reste possible sur sol maigre car le `min(besoin, dispo_stock)` de Liebig
+        # plafonne par le STOCK réel (un sol pauvre ne fait pas de miracle même épais).
+        # L'épaisseur ATTÉNUE la carence sur sol humifère profond, elle ne la SUPPRIME
+        # pas. Flux du sol, pas la plante (philo #2). PLAFONNÉ, jamais infini.
+        ep_uptake = 1.0 + EPAISSEUR_NPK_BONUS * min(
+            1.0, self.epaisseur_sol.at_plot(r, c) / EPAISSEUR_NORM_REF)
+        return FacteursSol(asphyxie, 0.5 + self.lumiere.at_plot(r, c) * 0.5,
+                           1.0 + micro_norm * UPTAKE_MICRO_BONUS,
+                           (dispo(ph_local, "N"), dispo(ph_local, "P"), dispo(ph_local, "K")),
+                           ep_uptake, self.mycelium.at_plot(r, c))
+
+    def azote_libre(self, r: int, c: int) -> float:
+        """Azote assimilable du plot = stock − part immobilisée par le bois frais.
+        ⑦ FAIM D'AZOTE : la litière C-riche fraîche (bois/BRF + substrat) immobilise
+        une part de l'azote LOCAL → seul `n − immob` est assimilable ce tick. Le champ
+        `n` n'est PAS amputé : le bridage est RECALCULÉ chaque tick depuis la masse de
+        bois présente, donc auto-réversible (bois mûri ⇒ immob → 0 ⇒ azote de nouveau
+        disponible)."""
+        return max(0.0, self.n.at_plot(r, c) - immobilise_n(self.bois_fresh_at(r, c)))
 
     def plant_uptake(self, r: int, c: int, stage_index: int,
                       shade_memory: float = 0.0,
@@ -96,39 +179,20 @@ class UptakeMixin:
         nutriments (bonus borné UPTAKE_MICRO_BONUS) — la boucle vertueuse côté plante.
         """
         share *= volume_factor   # confinement de réservoir : flux rapporté au volume
-        micro_norm = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_EFFECT_REF)
-        # Asphyxie palier 1 (§2.3 b, doux & RÉVERSIBLE) : au-dessus de HUM_EXCES, le
-        # sol gorgé devient anoxique → les racines boivent mal → l'uptake de TOUT
-        # baisse ∝ l'excès courant (≠ mémoire : se lève dès que le sol s'assèche).
-        # En dessous du seuil (toute la tuile terre) → facteur 1.0, aucun effet.
-        # ⑧ STRUCTURE (deux couplages lecteurs, §2.3) : un sol compacté (structure
-        # basse) AGGRAVE l'anoxie (l'eau ne s'évacue pas des pores écrasés → la SÉVÉRITÉ
-        # de l'excès est multipliée par (2−structure) ∈ [1,2]) ET freine la PÉNÉTRATION
-        # racinaire (l'uptake résiduel descend jusqu'à STRUCT_UPTAKE_MIN en sol totalement
-        # tassé). On plie les deux dans `asphyxie_factor`, déjà appliqué à l'uptake eau ET
-        # au besoin N/P/K → la modulation se propage partout. structure terre 0.7 < 1.0
-        # → mix < 1 systématique → golden re-figé maîtrisé.
-        hum_local = self.humidite.at_plot(r, c)
-        structure_local = self.structure_sol.at_plot(r, c)
-        excess_norm = min(1.0, max(0.0, (hum_local - HUM_EXCES) / (3.0 - HUM_EXCES))
-                          * (2.0 - structure_local))
-        asphyxie_factor = max(ASPHYXIE_UPTAKE_FLOOR,
-                              1.0 - excess_norm * ASPHYXIE_UPTAKE_MALUS)
-        asphyxie_factor *= STRUCT_UPTAKE_MIN + (1.0 - STRUCT_UPTAKE_MIN) * structure_local
+        sol = self.facteurs_sol(r, c)   # anoxie, structure, lumière, vie, pH, épaisseur
         # HERBIVORIE RACINAIRE (campagnol, sprint santé & résilience ③, §3) : le chevelu
         # rongé prélève moins → on RABOTE l'uptake comme l'asphyxie (facteur multiplicatif
         # replié dans `asphyxie_factor`, donc propagé à l'eau ET au N/P/K). Trois couches :
         #   1. perte = mémoire / tolérance d'espèce (racines profondes encaissent mieux) ;
         #   2. la MYCORHIZE la compense (le réseau touchant la racine relaie eau/nutriments
-        #      que les racines rongées n'atteignent plus) — `mycelium.at_plot` DÉJÀ lu plus
-        #      bas pour le bonus P → zéro coût de lecture neuf ;
+        #      que les racines rongées n'atteignent plus) — le même réseau que le bonus P ;
         #   3. root_factor = 1 − perte·MALUS, jamais sous ROOT_UPTAKE_FLOOR (une plante
         #      rongée boit encore un minimum). mémoire = 0 (aucun campagnol) ⇒ root_factor
         #      = 1.0 ⇒ uptake bit-identique ⇒ golden NEUTRE. Philo #2 : on module un FLUX
         #      du sol vers la racine, jamais la plante.
-        myco = myco_effectif(self.mycelium.at_plot(r, c), mycorhization)
+        myco = myco_effectif(sol.mycelium, mycorhization)
         root_factor = facteur_racinaire(root_herbivory_memory, root_loss_tolerance, myco)
-        asphyxie_factor *= root_factor
+        asphyxie_factor = sol.asphyxie * root_factor
         consumed = {}
         for var, by_stage in UPTAKE.items():
             amount = by_stage.get(stage_index, 0.0) * share * asphyxie_factor
@@ -136,11 +200,9 @@ class UptakeMixin:
                 continue
             if var == "humidite":
                 # Ombre réduit la transpiration
-                light = self.lumiere.at_plot(r, c)
-                shade_factor = 1.0 - shade_memory * 0.2
-                amount *= (0.5 + light * 0.5) * shade_factor
+                amount *= sol.lumiere * frein_ombre(shade_memory)
                 # Stress hydrique adaptatif (plante économise l'eau)
-                amount *= max(0.5, 1.0 - drought_memory * 0.3)
+                amount *= frein_secheresse(drought_memory)
                 # Transpiration foliaire saisonnière (D111 ①) : sans feuilles ou
                 # sous un ciel froid/couvert, la plante ne tire presque plus d'eau.
                 amount *= transpiration
@@ -155,36 +217,11 @@ class UptakeMixin:
         # (loi de Liebig : un sol carencé limite naturellement le prélèvement, sans
         # gate de croissance neuf — portage fidèle). Microbiome riche → meilleure
         # assimilation (bonus borné, ex-branche fertilite).
-        # ④ LOCKOUT pH : le besoin est aussi modulé par la cloche dispo(ph, nut) — un
-        # nutriment EN STOCK n'est pas forcément ASSIMILABLE (P bloqué hors zone
-        # neutre, N peu sensible). Module un FLUX, pas la plante (philo #2).
-        # ⑦ FAIM D'AZOTE : la litière C-riche fraîche (bois/BRF + substrat) immobilise
-        # une part de l'azote LOCAL → seul `n − immob` est assimilable ce tick. Le
-        # champ `n` n'est PAS amputé (on retire seulement le `real` réellement prélevé) :
-        # le bridage est RECALCULÉ chaque tick depuis la masse de bois présente, donc
-        # auto-réversible (bois mûri ⇒ immob → 0 ⇒ azote de nouveau disponible). La
-        # plante ressent via l'uptake Liebig (③) qui plafonne sur ce N réduit → jaunit.
-        ph_local = self.ph.at_plot(r, c)
-        immob = immobilise_n(self.bois_fresh_at(r, c))
-        # ACCÈS NPK PAR L'ÉPAISSEUR (D57 ①b) : un sol PROFOND met une plus grande PART
-        # de son stock N/P/K à disposition (plus de volume de sol prospecté par les
-        # racines). Lit `epaisseur_sol` du tick PRÉCÉDENT (uptake étape 8 AVANT
-        # `tick_epaisseur` 13b-bis — même décalage 1 tick que l'hydro, déterministe).
-        # Amplificateur BORNÉ appliqué comme MYCO_P_BONUS : sur le BESOIN, pas sur le
-        # stock (le stock physique reste borné par le champ ; amplifier le besoin puis
-        # `min(besoin, dispo_stock)` garantit qu'on ne prélève JAMAIS plus que présent →
-        # aucun champ négatif, invariant conservé). ⚠️ D41 (famine édaphique VOULUE) : à
-        # epaisseur=0 le facteur vaut EXACTEMENT 1.0 → jamais PIRE que le baseline ; la
-        # famine reste possible sur sol maigre car le `min(besoin, dispo_stock)` de Liebig
-        # plafonne par le STOCK réel (un sol pauvre ne fait pas de miracle même épais).
-        # L'épaisseur ATTÉNUE la carence sur sol humifère profond, elle ne la SUPPRIME
-        # pas. Flux du sol, pas la plante (philo #2). PLAFONNÉ, jamais infini.
-        ep_uptake = 1.0 + EPAISSEUR_NPK_BONUS * min(
-            1.0, self.epaisseur_sol.at_plot(r, c) / EPAISSEUR_NORM_REF)
-        for nut, fld in (("N", self.n), ("P", self.p), ("K", self.k)):
+        # Le pH, l'épaisseur et la faim d'azote : `facteurs_sol` et `azote_libre`.
+        for nut, fld, dispo_ph in (("N", self.n, sol.dispo[0]), ("P", self.p, sol.dispo[1]),
+                                   ("K", self.k, sol.dispo[2])):
             besoin = (BESOIN[nut].get(stage_index, 0.0) * share * asphyxie_factor
-                      * (1.0 + micro_norm * UPTAKE_MICRO_BONUS)
-                      * dispo(ph_local, nut) * ep_uptake)   # épaisseur : accès NPK (①b)
+                      * sol.micro * dispo_ph * sol.epaisseur)   # épaisseur : accès NPK (①b)
             # ③ MYCORHIZE (§2.2) : le réseau fongique relie ses hyphes aux racines et
             # fait passer le PHOSPHORE — P SEULEMENT (jamais N/K, décision figée ii).
             # Là où `mycelium` touche cette racine vivante, le FLUX prélevable de P est
@@ -197,9 +234,8 @@ class UptakeMixin:
                 besoin *= 1.0 + MYCO_P_BONUS * myco
             if besoin <= 0:
                 continue
-            dispo_stock = fld.at_plot(r, c)
-            if nut == "N":
-                dispo_stock = max(0.0, dispo_stock - immob)   # part immobilisée non assimilable
+            # N : la part immobilisée par le bois frais n'est pas assimilable (⑦).
+            dispo_stock = self.azote_libre(r, c) if nut == "N" else fld.at_plot(r, c)
             real = min(besoin, dispo_stock)
             if real > 0:
                 fld.add(r, c, -real)

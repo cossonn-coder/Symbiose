@@ -39,6 +39,7 @@ from .calendrier import saison_de, est_debut_saison
 from .aleas import (appliquer_alea, ALEAS_RAVAGEURS, WEATHER_ALEA, ORAGE_VENT,
                     HAIL_SEVERITY_REF)
 from .croissance import CroissanceMixin
+from .prelevement import PrelevementMixin   # étape 8, tout le jardin ensemble
 from .mortalite import MortaliteMixin
 from .decompo import DecompoMixin
 from .floraison import FloraisonMixin
@@ -52,7 +53,7 @@ from .passe_vivant import PasseVivantMixin   # étapes 8b → 17, une tuile
 
 
 @dataclass
-class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
+class Engine(CroissanceMixin, PrelevementMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
              ButineurMixin, AnemophilieMixin, CarnivoreMixin, ReponseThermiqueMixin,
              PasseMilieuMixin, PasseVivantMixin):
     game_state: dict
@@ -228,10 +229,9 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
                                vent_dir=vent_dir, vent_force=vent_force,
                                pluie_event=pluie_event, hr_air=hr_air,
                                batis_lum=batis_lum, batis_vent=batis_vent)
-        # 8. Uptake racinaire (après effets, avant physiologie)
-        for tile, tampon in zip(self.tiles, journaux):
-            tampon += self._apply_uptake(tile, self._eco(tile), saison, week_in_year,
-                                         demande_eau)
+        # 8. Uptake racinaire (après effets, avant physiologie) : toutes les plantes du
+        #    jardin demandent, puis chaque cellule du sous-sol sert une seule fois.
+        self._prelever(journaux, saison, week_in_year, demande_eau)
         # Étapes 8b → 17 : exsudats, physiologie, croissance, mort, reproduction…
         for tile, tampon in zip(self.tiles, journaux):
             self._passe_vivant(tile, tampon, week=week, week_in_year=week_in_year,

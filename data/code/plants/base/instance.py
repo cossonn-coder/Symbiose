@@ -209,6 +209,14 @@ class PlantInstance:
     _foliar_cache: list = field(default_factory=list, init=False, compare=False, repr=False)
     _root_key: tuple | None = field(default=None, init=False, compare=False, repr=False)
     _root_cache: list = field(default_factory=list, init=False, compare=False, repr=False)
+    # Racines en CELLULES DU MONDE (sous-sol commun ②) : (clé, [(cellule, poids)]), même
+    # mémoïsation. Écrit et lu par `fields.sous_sol.racines_de` seul. Hors `_PLANT_ATTRS`.
+    _racines: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    # Nourriture RESSENTIE (sous-sol commun ②) : (facteur de croissance, nutriment limitant),
+    # mesurée pour tout le jardin juste après le prélèvement de la semaine
+    # (`sim/engine/prelevement.py`), lue plus tard dans le tick par la croissance. None =
+    # jamais prélevé (plante née ce tick, plante en pot). Hors `_PLANT_ATTRS`.
+    nutrition_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # État post-mortem (décompo·compost ②, phase B). Defaults → plante vivante
     # strictement inchangée (golden de structure intact). À la mort, le sujet n'est
     # plus retiré : `sim.effects.deposer_mort` le marque squelette, puis
