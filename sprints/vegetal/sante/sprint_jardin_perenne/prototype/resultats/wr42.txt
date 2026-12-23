@@ -1,0 +1,90 @@
+===== wr42 dernière sem 520
+-- humidité moyenne par an : moy / part de plots >2.6 / lame / vivants
+NO  1.70/0.00/0.00/26 0.93/0.00/0.00/27 0.38/0.00/0.00/27 0.32/0.00/0.00/12 0.34/0.00/0.00/20 0.40/0.00/0.00/72 0.42/0.00/0.00/53 0.46/0.00/0.00/69 0.45/0.00/0.00/110 0.43/0.00/0.00/67
+N   1.41/0.00/0.00/22 1.58/0.00/0.00/36 1.75/0.00/0.00/42 1.63/0.00/0.00/39 1.52/0.00/0.00/57 1.64/0.00/0.00/54 1.83/0.00/0.00/56 1.54/0.00/0.00/67 1.66/0.00/0.00/63 1.64/0.00/0.00/68
+NE  1.32/0.10/0.04/35 1.37/0.09/0.04/71 1.39/0.09/0.04/98 1.30/0.08/0.03/102 1.22/0.08/0.03/106 1.35/0.09/0.04/107 1.51/0.10/0.05/71 1.31/0.09/0.04/77 1.45/0.09/0.05/77 1.42/0.10/0.04/83
+O   1.41/0.00/0.00/19 1.61/0.00/0.00/24 1.78/0.00/0.00/29 1.70/0.00/0.00/28 1.64/0.00/0.00/32 1.74/0.00/0.00/33 1.85/0.00/0.00/33 1.61/0.00/0.00/38 1.75/0.00/0.00/40 1.69/0.00/0.00/42
+E   1.83/0.00/0.00/7 1.90/0.00/0.00/7 2.09/0.00/0.00/12 2.01/0.00/0.00/34 1.79/0.00/0.00/73 1.64/0.00/0.00/147 1.82/0.00/0.00/170 1.30/0.00/0.00/202 1.10/0.00/0.00/199 1.00/0.00/0.00/203
+SO  0.89/0.00/0.00/10 0.98/0.00/0.00/20 1.14/0.00/0.00/22 1.06/0.00/0.00/32 0.90/0.00/0.00/33 1.05/0.00/0.00/36 1.24/0.00/0.00/32 1.04/0.00/0.00/22 1.22/0.00/0.00/13 1.20/0.00/0.00/11
+S   1.10/0.00/0.00/99 0.89/0.00/0.00/165 0.91/0.00/0.00/134 0.85/0.00/0.00/124 0.64/0.00/0.00/116 0.89/0.00/0.00/155 1.60/0.00/0.00/144 1.06/0.00/0.00/157 1.14/0.00/0.00/151 1.15/0.00/0.00/154
+SE  1.78/0.00/0.00/8 1.80/0.00/0.00/15 2.02/0.00/0.00/16 2.00/0.00/0.00/16 1.92/0.00/0.00/14 2.03/0.00/0.00/15 2.19/0.00/0.00/16 1.98/0.00/0.00/16 2.08/0.00/0.00/15 2.06/0.00/0.00/14
+-- fondateurs vivaces/ligneux morts : esp tuile an sem | réserve feuil net limitant lum asph pourri soif embol âge
+achillee 0/5 vivants
+     NO@an3s8:secheresse lum0.24 asph0.0 pour0.0 soif0.531 emb0.802 hum0.54 lim[('froid', 16), ('sec', 10)]
+     NE@an2s11:ombre lum0.48 asph0.0 pour0.0 soif0.0 emb0.0 hum1.11 lim[('froid', 21), ('ombre', 5)]
+     E@an6s12:ombre lum0.33 asph0.0 pour0.0 soif0.0 emb0.0 hum1.53 lim[('froid', 23), ('ombre', 3)]
+     S@an6s15:herbivorie lum0.46 asph0.0 pour0.0 soif0.049 emb0.0 hum0.78 lim[('froid', 20), ('ombre', 4)]
+armoise 0/1 vivants
+     O@an2s40:froid lum0.23 asph0.0 pour0.0 soif0.0 emb0.0 hum1.54 lim[('ombre', 16), ('froid', 10)]
+aulne 2/2 vivants
+bambou 0/1 vivants
+     NO@an2s18:secheresse lum0.41 asph0.0 pour0.0 soif0.323 emb1.0 hum0.0 lim[('froid', 13), ('sec', 8)]
+bouleau 1/1 vivants
+cerisier 1/1 vivants
+charme 1/1 vivants
+chene 0/1 vivants
+     NO@an7s22:secheresse lum0.78 asph0.0 pour0.0 soif0.46 emb1.0 hum0.0 lim[('froid', 14), ('sec', 10)]
+consoude 0/1 vivants
+     N@an8s5:froid lum0.26 asph0.0 pour0.0 soif0.0 emb0.0 hum1.77 lim[('froid', 26)]
+dactyle 0/1 vivants
+     O@an4s2:froid lum0.55 asph0.0 pour0.0 soif0.0 emb0.0 hum1.92 lim[('froid', 23), ('ombre', 3)]
+drosera 0/2 vivants
+     NE@an3s6:asphyxie lum0.78 asph0.682 pour0.422 soif0.0 emb0.0 hum2.94 lim[('froid', 26)]
+     NE@an2s25:herbivorie lum0.57 asph0.0 pour0.0 soif0.0 emb0.0 hum1.61 lim[('', 16), ('froid', 9)]
+fetuque 0/1 vivants
+     O@an4s20:ombre lum0.22 asph0.0 pour0.0 soif0.0 emb0.0 hum1.64 lim[('froid', 14), ('ombre', 12)]
+figuier 1/1 vivants
+fraisier 0/1 vivants
+     S@an1s27:grele lum0.73 asph0.0 pour0.0 soif0.096 emb0.0 hum0.37 lim[('', 17), ('chaud', 1)]
+framboisier 0/1 vivants
+     N@an8s13:herbivorie lum0.37 asph0.0 pour0.0 soif0.0 emb0.008 hum1.68 lim[('froid', 23), ('', 3)]
+frene 1/1 vivants
+hetre 1/1 vivants
+jasmin 1/1 vivants
+lavande 0/1 vivants
+     SE@an4s4:froid lum0.73 asph0.0 pour0.0 soif0.0 emb0.109 hum2.26 lim[('froid', 26)]
+lierre 1/1 vivants
+menthe 0/1 vivants
+     N@an2s5:froid lum0.37 asph0.0 pour0.0 soif0.0 emb0.0 hum1.91 lim[('froid', 26)]
+minette 0/1 vivants
+     O@an2s42:froid lum0.42 asph0.0 pour0.0 soif0.0 emb0.0 hum1.64 lim[('froid', 15), ('', 10)]
+myrtille 0/1 vivants
+     SO@an4s35:froid lum0.58 asph0.0 pour0.0 soif0.0 emb0.057 hum0.88 lim[('', 15), ('froid', 7)]
+noisetier 1/1 vivants
+noyer 1/1 vivants
+ortie 0/1 vivants
+     N@an7s9:ombre lum0.25 asph0.0 pour0.0 soif0.0 emb0.0 hum1.97 lim[('froid', 25), ('ombre', 1)]
+paturin 0/1 vivants
+     O@an2s50:froid lum0.43 asph0.0 pour0.0 soif0.0 emb0.0 hum1.53 lim[('froid', 23), ('', 3)]
+pissenlit 0/1 vivants
+     O@an7s7:froid lum0.65 asph0.0 pour0.0 soif0.0 emb0.0 hum1.97 lim[('froid', 26)]
+plantain 0/1 vivants
+     O@an2s48:froid lum0.37 asph0.0 pour0.0 soif0.0 emb0.0 hum1.55 lim[('froid', 18), ('ombre', 8)]
+pommier 1/1 vivants
+sapin 1/1 vivants
+saule 1/1 vivants
+sphaigne 0/3 vivants
+     NE@an2s4:froid lum0.77 asph0.769 pour0.2 soif0.0 emb0.0 hum2.98 lim[('froid', 26)]
+     NE@an1s37:froid lum0.74 asph0.634 pour0.13 soif0.0 emb0.0 hum2.97 lim[('noyé', 11), ('froid', 9)]
+     NE@an3s7:froid lum0.63 asph0.695 pour0.208 soif0.0 emb0.0 hum2.97 lim[('froid', 26)]
+thym 0/1 vivants
+     S@an2s16:herbivorie lum1.00 asph0.0 pour0.0 soif0.059 emb0.0 hum0.32 lim[('froid', 17), ('', 9)]
+trefle 0/5 vivants
+     NO@an3s6:secheresse lum0.19 asph0.0 pour0.0 soif0.523 emb0.877 hum0.43 lim[('froid', 20), ('sec', 6)]
+     NE@an2s34:froid lum0.17 asph0.0 pour0.0 soif0.0 emb0.0 hum1.41 lim[('ombre', 21), ('froid', 4)]
+     E@an3s6:froid lum0.48 asph0.0 pour0.0 soif0.0 emb0.0 hum2.18 lim[('froid', 26)]
+     S@an2s20:secheresse lum0.25 asph0.0 pour0.0 soif0.15 emb0.0 hum0.26 lim[('froid', 14), ('ombre', 5)]
+violette 0/1 vivants
+     N@an2s3:froid lum0.37 asph0.0 pour0.0 soif0.0 emb0.0 hum1.76 lim[('froid', 26)]
+-- morts par cause par an
+1 {'ombre': 14, 'froid': 84, 'secheresse': 2, 'herbivorie': 5, 'grele': 29, 'gel': 9}
+2 {'froid': 139, 'asphyxie': 11, 'ombre': 59, 'secheresse': 415, 'herbivorie': 39}
+3 {'froid': 142, 'secheresse': 354, 'asphyxie': 16, 'gel': 36, 'ombre': 50, 'herbivorie': 43, 'grele': 29, 'maladie': 1}
+4 {'froid': 188, 'secheresse': 312, 'asphyxie': 13, 'maladie': 4, 'ombre': 68, 'herbivorie': 48, 'grele': 43}
+5 {'froid': 160, 'secheresse': 362, 'ombre': 82, 'asphyxie': 7, 'herbivorie': 33, 'maladie': 1}
+6 {'froid': 151, 'secheresse': 238, 'ombre': 115, 'asphyxie': 9, 'herbivorie': 33, 'gel': 1, 'maladie': 2}
+7 {'froid': 258, 'secheresse': 528, 'ombre': 185, 'asphyxie': 12, 'maladie': 6, 'herbivorie': 93}
+8 {'froid': 229, 'secheresse': 296, 'asphyxie': 5, 'ombre': 153, 'herbivorie': 63, 'maladie': 4}
+9 {'secheresse': 261, 'froid': 197, 'gel': 83, 'ombre': 139, 'herbivorie': 31, 'maladie': 8, 'grele': 120}
+10 {'secheresse': 405, 'froid': 218, 'ombre': 193, 'asphyxie': 5, 'herbivorie': 41, 'maladie': 2}
+-- levées ligneux par an {1: {'thym': 2, 'framboisier': 5, 'lierre': 4, 'bouleau': 1}, 2: {'cerisier': 2, 'pommier': 1, 'lierre': 3, 'framboisier': 3}, 3: {'noisetier': 9, 'pommier': 2, 'framboisier': 3, 'cerisier': 2, 'lierre': 2, 'saule': 1}, 4: {'lierre': 5, 'noyer': 2, 'framboisier': 5}, 5: {'framboisier': 2, 'noyer': 5, 'lierre': 1}, 6: {'noyer': 2, 'lierre': 4, 'framboisier': 1, 'cerisier': 1, 'saule': 1}, 7: {'lierre': 2, 'noyer': 1, 'chene': 3, 'sapin': 1}, 8: {'lierre': 7, 'noyer': 4, 'cerisier': 1, 'framboisier': 2}, 9: {'lierre': 7, 'pommier': 2, 'cerisier': 1}, 10: {'cerisier': 1, 'lierre': 5}}

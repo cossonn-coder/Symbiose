@@ -1,0 +1,1 @@
+cd /tmp/claude-1000/s/329609108172/scratchpad/head/data/code && python3 /tmp/claude-1000/s/329609108172/scratchpad/cf_drain.py . on 11 /tmp/claude-1000/s/329609108172/scratchpad/out/essai.pkl 42 && echo ok

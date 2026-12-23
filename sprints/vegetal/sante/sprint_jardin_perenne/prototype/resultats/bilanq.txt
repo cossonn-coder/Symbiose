@@ -1,0 +1,21 @@
+vivants à 10 ans (levées) ref42b q42 q7 q2026
+achillee     0(0) 366(2815) 354(3325) 375(3557)
+thym         0(0) 0(2) 0(0) 0(0)
+lavande      0(0) 0(1) 0(0) 0(0)
+menthe       0(23) 0(124) 0(4) 48(748)
+consoude     0(0) 51(99) 50(186) 39(135)
+fraisier     0(14) 0(13) 0(2) 0(2)
+ortie        23(99) 68(300) 69(313) 33(213)
+myrtille     0(0) 0(0) 0(0) 0(0)
+framboisier  0(2) 0(23) 0(0) 0(1)
+violette     0(0) 0(36) 0(6) 0(3)
+lierre       0(0) 0(25) 0(17) 0(6)
+jasmin       1(0) 0(3) 0(0) 0(5)
+armoise      0(0) 0(22) 4(98) 0(7)
+sphaigne     0(0) 0(41) 0(35) 0(10)
+drosera      0(0) 0(0) 0(1) 0(1)
+bambou       22(2608) 69(2437) 0(900) 9(1419)
+ref42b plantes/an [272, 260, 307, 237, 281, 307, 304, 309, 319] espèces fin 22 top [('minette', 84), ('trefle', 44), ('paturin', 42), ('pissenlit', 31)]
+q42 plantes/an [352, 408, 528, 683, 684, 642, 698, 699, 806] espèces fin 24 top [('achillee', 366), ('trefle', 85), ('minette', 72), ('bambou', 69)]
+q7 plantes/an [194, 289, 312, 434, 516, 540, 651, 672, 677] espèces fin 20 top [('achillee', 354), ('ortie', 69), ('minette', 69), ('consoude', 50)]
+q2026 plantes/an [281, 288, 461, 655, 496, 726, 651, 647, 716] espèces fin 22 top [('achillee', 375), ('menthe', 48), ('consoude', 39), ('ortie', 33)]

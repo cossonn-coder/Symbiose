@@ -1,0 +1,21 @@
+vivants à 10 ans (levées) w42 w7 wr42 wr7
+achillee     0(0) 1(2) 262(1160) 344(1361)
+thym         0(0) 0(0) 0(2) 0(4)
+lavande      0(0) 0(0) 0(0) 0(0)
+menthe       0(24) 0(3) 0(105) 0(4)
+consoude     0(0) 0(0) 38(58) 57(165)
+fraisier     0(14) 0(8) 0(15) 0(8)
+ortie        31(56) 29(96) 61(133) 33(141)
+myrtille     0(0) 0(0) 0(0) 0(1)
+framboisier  0(2) 0(0) 1(21) 0(0)
+violette     0(0) 0(0) 0(17) 0(5)
+lierre       1(0) 0(0) 8(40) 0(17)
+jasmin       1(0) 2(1) 1(0) 1(2)
+armoise      0(0) 0(0) 10(76) 3(78)
+sphaigne     0(0) 0(0) 0(28) 0(21)
+drosera      0(0) 0(0) 0(0) 0(0)
+bambou       37(2771) 18(1811) 21(2793) 8(1878)
+w42 plantes/an [287, 272, 323, 257, 346, 326, 282, 303, 270] espèces fin 24 top [('trefle', 77), ('bambou', 37), ('minette', 35), ('ortie', 31)]
+w7 plantes/an [206, 289, 257, 217, 267, 206, 261, 238, 245] espèces fin 24 top [('minette', 40), ('dactyle', 36), ('ortie', 29), ('paturin', 29)]
+wr42 plantes/an [333, 396, 422, 478, 518, 677, 686, 665, 714] espèces fin 27 top [('achillee', 262), ('trefle', 108), ('ortie', 61), ('consoude', 38)]
+wr7 plantes/an [231, 338, 308, 280, 356, 481, 608, 580, 659] espèces fin 26 top [('achillee', 344), ('consoude', 57), ('minette', 40), ('ortie', 33)]
