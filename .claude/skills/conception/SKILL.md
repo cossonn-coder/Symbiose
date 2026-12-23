@@ -70,6 +70,17 @@ de conception — un sprint est rangé comme sa conception (cf. §7 de
 
 Si l'argument manque, déduis le sujet du contexte ; en cas de doute, **demande**.
 
+## 0ter. Dans un epic
+
+Seulement si `/epic` t'a lancé en nommant le dossier de l'epic. Trois différences,
+le reste ne change pas :
+- l'accord de Nico est celui de l'epic, daté dans son `00_epic.md` ; il n'est pas
+  redemandé. Un choix visible en jeu encore ouvert se pose quand même ;
+- le découpage vise **moins de 100 échanges par tronçon** (un repère, pas un
+  plafond), en coupant d'abord les tronçons vue Godot ;
+- le message final (§4.4) n'est pas donné : ni `/clear`, ni `/sprint-auto`. Une fois
+  docs et kickoffs commités, continue `/epic` là où il en était.
+
 ## 1. Cadre — lis les invariants AVANT de challenger
 
 Charge-toi le contexte qui rend ta critique pertinente (lecture seule) :

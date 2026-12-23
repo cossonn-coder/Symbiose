@@ -1,10 +1,11 @@
 # EPIC <NOM> — état
 <!-- Gabarit. Seul fichier d'état de l'epic. Exemple rempli : à remplacer. -->
 **Étape** : 3. Dérouler (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
-**Accords de Nico** : cadre le 2026-01-05 ; conception figée le 2026-01-07.
+**Accords de Nico** : cadre le 2026-01-05 ; conception figée le 2026-01-07 ; recette : en attente.
 
 ## Sprints, dans l'ordre
-<!-- Lu par script : première cellule = nom du dossier de sprint, entre accents graves. -->
+<!-- Lu par script : première cellule = nom du dossier de sprint, entre accents graves.
+     État : à faire | en cours | à vérifier[, n] | correction n | à trier | conforme | bloqué (<état d'avant>) ; n = corrections faites. -->
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_exemple_reserve` | `sprints/champs/sol/sprint_exemple_reserve/` | en cours | `abc1234` |
@@ -17,5 +18,11 @@
 | Le puits est mal éclairé la nuit | dette |
 | (décision figée contredite) | arrêt, question à Nico |
 
+## À regarder à la recette
+<!-- Rempli par /sprint-auto. Première cellule : UC-n ou « hors use case », jamais un nom de sprint. -->
+| Use case | À regarder | Vient de |
+|---|---|---|
+| UC-1 | la terre arrosée ne doit pas paraître boueuse | `sprint_exemple_reserve` |
+
 ## §REPRISE
-Ligne de base faite. `sprint_exemple_reserve` : reste la vérification.
+Ligne de base faite. `sprint_exemple_reserve` en cours : lancer `/sprint-auto` pour ses tronçons restants.

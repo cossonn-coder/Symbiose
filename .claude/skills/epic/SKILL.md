@@ -1,0 +1,124 @@
+---
+name: epic
+description: >-
+  Mène un epic Symbiose de bout en bout : plusieurs conceptions pensées ENSEMBLE, figées avec
+  Nico, puis codées et vérifiées en automatique jusqu'à la recette. Quatre étapes : cadrer,
+  concevoir, dérouler, recette. Lit l'état sur disque et reprend à la bonne étape, même après
+  une coupure. S'appuie sur /conception, /sprint-auto et /verifier. À utiliser quand Nico dit
+  « epic », « reprends l'epic », ou veut mener plusieurs sprints liés vers un même but.
+  Usage : /epic <nom ou sujet>  (ex. /epic sous-sol)
+---
+
+# /epic — plusieurs conceptions, un seul but
+
+Tu es le **chef d'orchestre**, dans la session principale, et le seul à parler à Nico. Tu ne codes pas, tu ne testes pas.
+Conception : `docs/meta/outillage/conception_epic_scrummaster.md` (§3 fait foi).
+
+## 0. Retrouver l'étape
+Nom en minuscules, sans accent, `_` pour les séparateurs (« sous-sol » → `epic_sous_sol`) :
+`find sprints -maxdepth 4 -type d -name 'epic_<nom>'`. Sans argument : `epic_*`, hors `_clos/`.
+- **Aucun** → epic neuf, étape 1. **Plusieurs** → demander lequel.
+- **Un** → lire `CLAUDE.md`, son `00_epic.md`, `git status --short`, `git log --oneline -10`, puis reprendre à la **première ligne** qui convient :
+
+| Ce que dit `00_epic.md` | Suite |
+|---|---|
+| une question à Nico attend dans §REPRISE | la reposer ; rien d'autre avant sa réponse |
+| pas d'accord sur le cadre | étape 1 |
+| cadre accordé, pas d'accord sur la conception | étape 2 |
+| conception accordée, docs ou kickoffs manquants | étape 2, « Figer » |
+| tout écrit, aucun `verif/verdicts_*_base*.md` commité | étape 3, ligne de base |
+| un sprint pas `conforme` | étape 3, premier sprint non conforme, à la ligne de son état |
+| tous `conforme`, pas d'accord sur la recette | étape 4 |
+
+Les fichiers font foi, pas le souvenir de la conversation ; la ligne « Étape » se corrige d'après ce tableau. **`00_epic.md` est le seul état** : mis à jour et commité à
+chaque pas, §REPRISE dit toujours le prochain geste. Il remplace `HANDOFF.md`, comme dans `/conception` §0bis.
+
+## 1. Cadrer
+1. Créer `sprints/<type>/<theme>/epic_<nom>/00_epic.md` dès le premier échange (gabarits : `.claude/skills/epic/gabarits/`).
+   Relire la dette, le backlog et les carnets ou sprints déjà ouverts sur le sujet : ils entrent dans l'epic, ils ne se refont pas.
+2. Avec Nico : but, dedans, dehors, use cases → `01_cahier_des_charges.md`, marqué « proposé ».
+3. Lui montrer le cadre et demander : **« d'accord pour ce cadre ? »**
+
+## 2. Concevoir
+Dans cet ordre, tout écrit au fil de l'eau dans `dossiers/` :
+1. **Carte du système** (`dossiers/carte.md`), avant toute question de détail : acteurs, flux entre eux, ce qui existe au code
+   (vérifié, avec le fichier), ce qui manque.
+2. **Un dossier par thème** : la nature (sources citées), le jeu aujourd'hui, les options, leurs conséquences sur les autres
+   thèmes, le coût, le conseil. Un chiffre douteux se prototype hors dépôt avant d'être figé.
+3. **Questions à Nico, 3 au plus par message, sans limite de tours**, thème par thème, chaque fois avec la liste de ce qui reste à
+   trancher. Choix visible en jeu : le demander, jamais combler un trou en silence. Choix purement technique : le prendre et le dire.
+   Chaque réponse va aussitôt dans le dossier, avec sa date.
+4. Critique de chaque conception : méthode de `/conception` §1 et §2. Puis `02_exigences.md` et le tableau des sprints.
+   `python3 -B tools/verif/controle.py exigences <epic>` doit être conforme.
+5. Agent `scrummaster`, mission 1 (cohérence), puis mission 2 (ordre). « À reprendre » → retour au point concerné.
+6. **Récit de bout en bout** à Nico : une année du système, un être suivi du début à la fin. Puis les décisions, les sprints, les
+   re-figeages du golden prévus, et : **« d'accord pour tout figer ? Ensuite je déroule sans toi jusqu'à la recette. »**
+
+**Figer**, après cet accord : pour chaque sprint, `/conception <sujet>`, en précisant « dans l'epic `<dossier>` », écrit et commite docs et kickoffs. Une
+question qui surgit ici se pose à Nico : la conception n'était pas finie. Tout écrit et commité → étape 3, sans redemander.
+
+**Les deux accords** (cadre, conception) sont des « oui » explicites à ces deux questions. Une réponse à une question de détail, un
+silence, un « intéressant » n'en sont pas. Date notée sur la ligne « Accords de Nico ». Sans les deux, jamais d'étape 3.
+
+## 3. Dérouler, sans Nico
+**Ligne de base**, une fois : `/verifier <epic>` (sans sprint). Conforme → commit. Test à reprendre → relancer. Exigence en cause → arrêt
+(aucun sprint n'est `bloqué` : la question dans §REPRISE suffit). Agent `scrummaster` absent de la session : un agent
+`general-purpose` avec le texte de `.claude/agents/scrummaster.md` en consigne, en le disant.
+
+Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux codeurs en même temps** :
+
+| État du sprint | Geste | État suivant |
+|---|---|---|
+| `à faire` | a. quota ; b. scrummaster mission 3 (« décision contredite » → arrêt) ; commit s'il a corrigé ; noter le numéro du dernier commit dans « Commit de départ », commit | `en cours` |
+| `en cours` | a. quota ; c. `/sprint-auto <sprint>, dans l'epic <dossier>` | `à vérifier` |
+| `à vérifier` | d. `/verifier <epic> <sprint>` | selon sa conclusion, ci-dessous |
+| `correction n` | a. quota ; e. un codeur neuf | `à vérifier, n` (n corrections faites) |
+| `à trier` | f. scrummaster mission 4 ; commit, `git push origin main` | `conforme`, puis sprint suivant |
+
+- **a. Quota** : `tools/verif/quota.sh`. Il dit de s'arrêter → arrêt propre. Absent ou muet → continuer, en le disant.
+- **d. Conclusion de `/verifier`** (il commite lui-même ses verdicts). Une exigence d'un sprint précédent qui retombe se corrige dans le sprint en cours :
+  - *conforme* → `à trier` ;
+  - *à corriger* → `correction 1`, ou `correction 2` après `à vérifier, 1`. Après `à vérifier, 2` → arrêt.
+    À chaque passage en `correction`, **remplacer « Commit de départ » par le commit des verdicts** : le testeur a pu corriger ses tests,
+    le contrôle du codeur repart de là ;
+  - *test à reprendre* → `/verifier` de nouveau, avec l'exigence concernée ; ce n'est pas une correction. Le noter dans §REPRISE ;
+    une deuxième reprise du même test sans issue vaut *exigence en cause* ;
+  - *exigence en cause*, ou `verif/` modifié par un autre que le testeur → arrêt.
+- **e. Correction** : consigne de `/sprint-auto` §2a (golden, build, pas de commit), où le travail à faire est le fichier de verdicts et les exigences en
+  échec, sans conseil de code. Ajouter : « N'écris rien dans `verif/`. Si le test te semble contredire le texte de l'exigence, dis-le au lieu de coder. »
+  Vérifier comme `/sprint-auto` §2b et §2c, puis commiter. S'il conteste : mettre son code inachevé de côté (`git stash push -u -- <ses fichiers>`), revenir à l'état
+  d'avant (`correction 1` → `à vérifier`, `correction 2` → `à vérifier, 1`), puis *test à reprendre*.
+- Le compte des corrections est dans l'état du sprint, pas dans ta mémoire. **Au moins un commit par ligne du tableau**, fichiers nommés un par un,
+  attribution donnée par la session. Entre deux lignes, tu ne rends pas la main à Nico.
+
+### Arrêts
+1. Décision figée contredite, ou exigence en cause.  2. Deux corrections sans succès.  3. Échec bloquant de `/sprint-auto` (son §4) ou `verif/` touché.
+   → état `bloqué (<état d'avant>)`, question dans §REPRISE, commit et push du sain, puis à Nico : **ce qui bloque, les options, le conseil**.
+   Sa réponse s'écrit d'abord (décision datée, exigence ou kickoff mis à jour), puis la boucle reprend à l'état d'avant.
+   S'il demande une nouvelle tentative après deux corrections, le compte repart : `correction 1`.
+4. Quota : finir le pas en cours, commiter, écrire l'heure de reprise dans §REPRISE, s'arrêter. Aucune question.
+   Session ouverte : Claude Code repart seul ; sinon Nico tape `/epic <nom>`.
+
+Rien d'autre n'arrête l'epic. Un point à voir à l'écran attend la recette.
+
+### Reprise après une coupure
+Jamais de suite donnée à un agent coupé : un agent **neuf**, qui lit l'état et `git status`. Arbre propre → suivre le tableau. Arbre sale, selon l'état :
+- `à faire` : relecture inachevée → scrummaster mission 3, qui relit aussi ces modifications ;
+- `en cours` : `/sprint-auto` la reprend (son §1bis) ;
+- `correction n` : un codeur neuf relit ce travail, le termine, le fait juger par le golden. Même numéro ;
+- `à vérifier` : essais inachevés du testeur → `git stash push -u -- <epic>/verif`, puis `/verifier` de nouveau ;
+- `à trier` : tri inachevé → scrummaster mission 4, qui complète.
+Pendant la ligne de base : un testeur neuf complète `verif/`.
+
+Tout `git stash` est noté dans §REPRISE et signalé à la recette, jamais supprimé. Tout autre arbre sale (fichier que ni le kickoff ni le verdict
+n'expliquent, code modifié pendant `à vérifier`) : ne pas y toucher, demander à Nico. `verif/` modifié pendant `en cours` ou `correction n` → arrêt 3.
+
+## 4. Recette
+1. Pousser. Donner à Nico les use cases de `01_cahier_des_charges.md` à jouer (noter dans §REPRISE que c'est fait) : situation, ce qu'il fait, ce qu'il doit voir, et le tableau « À regarder à la recette ».
+   Dire aussi ce que la machine a déjà vérifié. Pas de nombre maximal de points.
+2. Chaque retour : une exigence n'est pas tenue → écrire ce qu'il a vu dans `verif/verdicts_<date>_recette.md`, commit : c'est le
+   verdict que reçoit le codeur et le nouveau « Commit de départ ». Le **dernier** sprint du tableau repasse en `correction 1`, étape 3
+   (`/verifier` y rejoue ainsi toutes les exigences), puis Nico rejoue ce use case ; une envie neuve → `DETTE.md`.
+   Les exigences de preuve « Nico » prennent l'état `passe` ou `échoue` d'après ce qu'il dit, jamais avant.
+3. Demander : **« valides-tu l'epic ? »** Après son oui : date dans « Accords de Nico », `DETTE.md`, `BACKLOG.md`, `journal.md`, epic et
+   sprints déplacés sous `sprints/_clos/`, commit, push.

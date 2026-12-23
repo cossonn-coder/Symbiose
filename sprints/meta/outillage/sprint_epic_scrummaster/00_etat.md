@@ -6,7 +6,7 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
 | Tronçon | Kickoff | État |
 |---|---|---|
 | ① gabarits, agent testeur, `/verifier` | `01_verification.md` | fait le 2026-12-23 |
-| ② agent scrummaster, `/epic`, raccords | `02_epic.md` | à faire |
+| ② agent scrummaster, `/epic`, raccords | `02_epic.md` | fait le 2026-12-23 |
 | ③ capteur de quota, arrêt propre, reprise | `03_quota.md` | à faire |
 | ④ page interactive pour téléphone | `04_page.md` | à faire |
 | ⑤ essai à blanc, défauts glissés exprès | `05_essai_a_blanc.md` | à faire |
@@ -36,6 +36,18 @@ Tout se lance de la racine, en `python3 -B`. Sortie 0 = conforme, 1 = fautes, 2 
 - `tools/capture_vm.sh` ne vise que le dépôt : une preuve « image » ne marche pas sur une copie sabotée.
 - Ligne de base : « non observable » n'est admis pour une nouveauté que si l'exigence porte « à ajouter au pont » (ajout de ①, absent de la conception).
 
+## Livré par ②, à savoir pour la suite
+- `.claude/skills/epic/SKILL.md` (quatre étapes, tableau de reprise, boucle, arrêts), `.claude/agents/scrummaster.md` ; raccords `/conception` §0ter, `/sprint-auto` §1bis,
+  actifs seulement si `/epic` les lance en nommant le dossier de l'epic.
+- États d'un sprint dans `00_epic.md` : `à faire`, `en cours`, `à vérifier[, n]`, `correction n`, `à trier`, `conforme`, `bloqué (…)`. Le compte des corrections y vit.
+- « Commit de départ » avance au commit des verdicts avant chaque correction : sinon `inchange` accuserait le codeur des retouches du testeur.
+- Points F5 : tableau « À regarder à la recette » de `00_epic.md`, pas dans le cahier (figé, et lu par le testeur). Sa 1ʳᵉ cellule n'est jamais un nom de
+  sprint : `exigences.py` prendrait la ligne pour un sprint.
+- Pour ③ : `/epic` appelle déjà `tools/verif/quota.sh` avant chaque relecture, sprint et correction ; y préciser la sortie du script. Pour ④ : rien n'y parle encore de la page.
+- Lecture à froid : trois agents `general-purpose` [aucune exécution réelle], preuves en résumé dans le §REPRISE.
+
 ## §REPRISE
-① fait, golden `bce813af…` inchangé. Pas encore joué : `/verifier` de bout en bout avec un vrai testeur (c'est ⑤). Suite : ②. Après ⑤ : `/epic sous-sol`, premier epic
+① et ② faits, golden `bce813af…` inchangé. Lecture à froid de `/epic` sur des `00_epic.md` d'exemple : les quatre étapes et les reprises (`en cours`, `à vérifier`, `correction`)
+donnent le bon geste suivant ; les trous signalés (contestation du codeur, déblocage, échec en recette, priorité du tableau) sont corrigés dans le skill.
+Pas encore joué en vrai : `/epic`, le scrummaster, `/verifier` de bout en bout (⑤). Suite : ③. Après ⑤ : `/epic sous-sol`, premier epic
 (D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.

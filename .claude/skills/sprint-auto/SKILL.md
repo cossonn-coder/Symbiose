@@ -63,6 +63,22 @@ Annonce à Nico la liste des tronçons que tu vas enchaîner, puis démarre.
 > **Pas de DeepSeek** — DeepSeek (`ask-deepseek`) est **arrêté** depuis le 2026-12-10 (décision Nico : jugé peu utile). Aucun appel, ni toi ni
 > les sous-agents.
 
+## 1bis. Dans un epic
+
+Seulement si `/epic` t'a lancé en nommant le dossier de l'epic. Le reste ne
+change pas :
+- **Arbre sale** (§1.1) laissé par un tronçon coupé de CE sprint : ne stoppe pas.
+  Un sous-agent neuf reçoit la consigne du §2a, plus : « un travail non commité
+  t'attend, commence par `git status` et `git diff`, relis-le, termine-le ».
+  Modifications étrangères au sprint : stop, comme d'habitude.
+- **Consigne de chaque sous-agent** (§2a), à ajouter : « N'écris rien dans le
+  dossier `verif/` de l'epic. Note tes découvertes dans `00_etat.md`. » Au §2b,
+  vérifie que `verif/` n'a pas bougé ; sinon c'est un échec bloquant.
+- **Points F5** : pas de liste à Nico. Verse chacun dans le tableau « À regarder à la
+  recette » du `00_epic.md`, en face de son use case (« hors use case » sinon).
+- **À la fin (§3) ou sur échec bloquant (§4)** : pas de rapport final à Nico. Commite
+  l'état, puis continue `/epic` avec le résultat, sans rendre la main.
+
 ## 2. Boucle orchestrateur — STRICTEMENT séquentielle
 
 Les tronçons dépendent les uns des autres (le témoin passe par `00_etat.md`).
