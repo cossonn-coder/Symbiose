@@ -151,10 +151,10 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **État** : à prendre
 - **Pourquoi** : aujourd'hui, le trèfle monte à 57 % des plantes en cours de route, puis retombe [n=3 graines] ; l'exigence EX-35 ne regarde que la fin.
 - **Options** : A, on ne juge qu'au bout de dix ans ; B, on juge à la fin de chaque année.
-- **Conseil** : B. L'essai retenu la tient : 69 pieds et 23 % au plus [fins d'année, 13 espèces suivies, n=3 graines].
+- **Conseil** : B. Le jeu actuel y échoue sur les trois graines (trèfle à 49 %, 39 % et 34 % la première ou la troisième année [fins d'année, n=3 graines]) ; l'essai retenu la tient : 69 pieds et 23 % au plus [fins d'année, 13 espèces suivies, n=3 graines].
 
 ### DEC-35 — Les jeunes se comptent-ils sur toutes les vivaces basses posées au départ, et pas seulement sur celles qui ont survécu ?
 - **État** : à prendre
-- **Pourquoi** : aujourd'hui, 5 à 6 espèces sur 18 survivent, et l'exigence EX-34 est déjà tenue sans rien changer [n=3 graines].
-- **Options** : A, compter sur les survivantes ; B, compter sur les 18 : il en faut 9 avec un pied de moins de trois ans.
-- **Conseil** : B, plus exigeant. L'essai n'a pas mesuré l'âge des pieds.
+- **Pourquoi** : comptée sur les survivantes, l'exigence EX-34 est déjà tenue sans rien changer. Sur les 18 posées, 8, 7 et 8 ont un jeune pied aujourd'hui [dix ans, graines 42 / 7 / 2026, liste du moteur].
+- **Options** : A, compter sur les survivantes ; B, compter sur les 18, il en faut 9 avec un pied de moins de trois ans ; C, pareil, il en faut 12.
+- **Conseil** : B. Le seuil est juste au-dessus d'aujourd'hui, mais l'essai n'a pas mesuré l'âge des pieds : rien ne dit que 12 est atteignable.

@@ -159,6 +159,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 année) et DEC-35 (EX-34 comptée sur les 18 vivaces basses posées) avec, dans la même question, l'accord pour les corrections d'étiquettes ci-dessous.
 **Après sa réponse** : dater les deux décisions ; corriger par `mesures/brouillon_exigences.py` : EX-34, EX-35 ; EX-17 en « nouveauté » ; EX-16 sur les graines 7 et 2026 ; EX-33 avec les 36 noms du moteur et « aujourd'hui 16 à 19 » ;
 « à ajouter au pont par … » dans EX-6, 8, 11, 12, 13, 16, 20, 27, 29, 30, 39 ; contrôle ; `/verifier` de nouveau sur EX-16, 17, 33, 34, 35 ; puis premier sprint `à faire`.
+Le verdict de base dit « 5 à 6 sur 18 » pour EX-34 : c'est la liste du testeur ; avec celle du moteur, 8, 7 et 8 [graines 42 / 7 / 2026].
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :
 1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
