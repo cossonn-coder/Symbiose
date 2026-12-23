@@ -41,6 +41,20 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Les vivaces restent presque autant** : 29 à 33 sur 36 [dix ans, n=3 graines].
 - **Mais la violette disparaît** partout, et la menthe dans deux jardins sur trois [n=3 graines].
 
+## Ce qui coinçait encore, trouvé dans le moteur
+- **Le trèfle courait trop vite** : 484 à 738 pousses de stolon en trois ans, contre 5 à 10 graines levées [n=3 graines]. Ni la lumière ni le phosphore n'y changeaient rien.
+- **À sa vraie vitesse, il disparaissait** : une pousse par an ne suffit pas, et les limaces mangeaient tout. Il lui faut plusieurs stolons par an, et sa défense naturelle.
+- **Un gel de printemps tuait net** fraisiers, menthes et bambous, réserves pleines [un gel, graine 2026]. Dehors, ils perdent leurs feuilles et repartent.
+- **Un seul pied à l'ouverture** : le thym, la lavande et l'armoise ne font que 1 à 7 graines en trois ans [n=3 graines]. Un accident suffit à les perdre.
+
+## Les options : le gel de printemps
+- **A. Le gel brûle les feuilles, la souche repart** : fraisier, menthe, ortie, bambou, consoude, violette. Seul un froid extrême les tue. Le paillis garde son utilité : il sauve les feuilles.
+- **B. Comme aujourd'hui** : quatre degrés sous leur limite, elles meurent.
+
+## Les options : combien de pieds à l'ouverture
+- **A. Trois pieds** pour les vivaces qui n'en ont qu'un : thym, lavande, armoise, menthe, consoude, violette, fraisier.
+- **B. Un seul pied**, comme aujourd'hui : le jardin est plus vide au départ, et une espèce peut se perdre sur un accident.
+
 ## Les options : ce qui empêche une espèce de tout prendre
 - **A. Chaque graine a son besoin** : terre riche pour l'ortie, plein soleil pour l'achillée, le thym et la lavande. Le terrain décide.
 - **B. Le besoin, et l'âge** : en plus, chaque espèce ne sème qu'à l'âge où elle fleurit vraiment, le plus souvent la deuxième année.
@@ -69,7 +83,8 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 
 ## Le conseil
 - **B**, l'âge étant écrit espèce par espèce dans sa fiche, avec sa source : une règle de la plante, pas une règle du jeu.
-- Donner aussi son besoin au trèfle : de la lumière. Dehors, une terre riche en azote fait monter l'herbe, qui lui fait de l'ombre et le chasse.
+- Au trèfle : sa vraie vitesse, plusieurs stolons par an, et des limaces qui le boudent un peu. Dehors aussi, il dure par ses stolons bien plus que par ses graines.
+- Pour le gel : A. Pour les pieds : A.
 
 ## Ce qui reste à régler
 - **Le fraisier** disparaît dans tous les essais [n=3 graines] : ses stolons n'étaient pas dans l'essai, il faut les lui donner.
@@ -78,6 +93,8 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 ## Choix techniques pris
 - Une touffe s'étend une fois par an, au printemps, et une pousse de moins d'un an n'en fait pas d'autre.
 - Les vivaces posées trop à l'ombre à l'ouverture sont remises au clair, sur une autre tuile s'il le faut.
+- Le trèfle avance de 30 cm par an, avec trois stolons par pied ; le fraisier aussi fait trois stolons [nombre supposé].
+- L'ombre du tapis freine deux fois la graine de plein soleil, à la chute puis à la levée. Comptée une seule fois, l'achillée envahit : 63 à 113 pieds en cinq ans [n=3 graines].
 - Le rossolis pousse dès 0 °C et fait des rosettes filles : sans cela il meurt de vieillesse, sans descendance.
 
 ## Sources
@@ -91,6 +108,11 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - Thym et escargots : [Linhart et Thompson 1995](https://link.springer.com/article/10.1007/BF00333320), sur l'escargot petit-gris, pas sur la limace ; lu par extrait.
 - Terre fatiguée : [RHS](https://www.rhs.org.uk/prevention-protection/replant-disease), lue par extrait ; la lavande n'est pas dans sa liste.
 
+- Trèfle : stolons, 13 mm par semaine au bord d'une tache, [FAO](https://www.fao.org/4/V2350E/v2350e0t.htm) ; 4 % des jeunes plants survivent,
+  [collines de Nouvelle-Zélande](https://agris.fao.org/search/en/records/647363ed2c1d629bc97f7481). Lus par extraits.
+- Trèfle et limaces : [Dirzo et Harper 1982](https://link.springer.com/article/10.1007%2FBF00385261), les limaces mangent moins les trèfles qui portent du cyanure ; lu par extrait.
+- Gel : [fraisier des bois, RHS](https://www.rhs.org.uk/plants/7280/fragaria-vesca-f/details), classé H6, soit −15 à −20 °C ; lu par extrait.
+
 ## Décisions
 ### DEC-25 — Le terrain et l'âge tiennent chaque espèce : chaque graine a son besoin, et chaque plante ne sème qu'à l'âge où elle fleurit vraiment
 - **État** : prise le 2026-12-23
@@ -103,3 +125,15 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 ### DEC-27 — Chaque ravageur a ses plantes préférées ; le goût d'une plante pour Nico reste à part
 - **État** : prise le 2026-12-23
 - **Pourquoi** : un seul goût pour tous ne sauvait ni le thym ni la menthe [essai, n=3 graines, quatre ans].
+
+### DEC-31 — Un gel de printemps tue-t-il une vivace, ou brûle-t-il seulement ses feuilles ?
+- **État** : à prendre
+- **Pourquoi** : aujourd'hui un seul gel efface fraisiers, menthes et bambous d'un coup ; dehors, ils repartent de la souche.
+- **Options** : A, les feuilles brûlent et la souche repart ; B, elles meurent comme aujourd'hui
+- **Conseil** : A, c'est ce que fait la nature, et le paillis garde son utilité.
+
+### DEC-32 — Combien de pieds pour les vivaces qui n'en ont qu'un à l'ouverture du jardin ?
+- **État** : à prendre
+- **Pourquoi** : cela se voit dès l'ouverture : quatorze plantes de plus, au clair.
+- **Options** : A, trois pieds pour sept espèces ; B, un seul, comme aujourd'hui
+- **Conseil** : A, si les dix ans le confirment.

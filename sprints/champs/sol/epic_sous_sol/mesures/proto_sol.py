@@ -19,8 +19,8 @@ from sim.engine.transpiration import feuillage_present, COEF_FEUILLAGE
 RY = .5
 CM = (20, 40, 140)
 PAR_CM = {"terre": 1.40, "argile": 1.24, "sable": .88, "roche": .10}
-PART = {"terre": .8, "argile": .5, "sable": 1.0, "roche": .05}
-TROUS = {"terre": .6, "argile": .35, "sable": 1.0, "roche": 0.0}
+PART = {"terre": .8, "argile": .5, "sable": 1.0, "roche": .5}
+TROUS = {"terre": .6, "argile": .35, "sable": 1.0, "roche": 1.0}
 PLUIES = ("Pluie prolongée", "Orage", "Neige")
 # profils (milieu, fond) tirés de la graine du monde, la surface ne change pas (DEC-5, DEC-6) [poids supposés]
 PROFILS = {"terre": (("terre","terre",.35),("terre","argile",.25),("argile","argile",.12),("terre","sable",.13),("terre","roche",.10),("roche","roche",.05)),
@@ -313,7 +313,7 @@ BONUS_P = .4
 
 # ---------------------------------------------------------------- réseaux (option `reseaux`)
 # 0 = racines, 1 = parasite, 2 = humus ; le bois garde le champ `mycelium` du moteur (étalé de proche en proche).
-import os; AVANCE, DECLIN, BORD, SPORE = float(os.environ.get('AV', .25)), .03, float(os.environ.get('BORD', .15)), .0005      # une parcelle regagnée en 17 semaines au mieux, plus si peu nourrie, au sec ou au froid (DEC-23)
+import os; SOUCHE = float(os.environ.get("SOUCHE", .4)); AVANCE, DECLIN, BORD, SPORE = float(os.environ.get('AV', .25)), .03, float(os.environ.get('BORD', .15)), .0005      # une parcelle regagnée en 17 semaines au mieux, plus si peu nourrie, au sec ou au froid (DEC-23)
 import os; BAS, HAUT = float(os.environ.get('BAS', .6)), float(os.environ.get('HAUT', 1.2))      # paie pleine sous BAS, un dixième au-dessus de HAUT (P en part de l'équilibre)
 def voisins(q): return ((q[0]-1, q[1]), (q[0]+1, q[1]), (q[0], q[1]-1), (q[0], q[1]+1))
 def pousser_reseaux(nour):
@@ -322,19 +322,19 @@ def pousser_reseaux(nour):
         inv = {i: q for q, i in CELL.items() if i >= 0}
         for i in range(len(Q), G["nt"]+len(HORS)): Q.append(inv[i])
         G["vois"] = [[CELL[v] for v in voisins(q) if CELL.get(v, -1) >= 0] for q in Q]
-    V = G["vois"]; hum = [.6]*len(Q); tem = [1.0]*len(Q); bois = [0.0]*len(Q); hu = [0.0]*len(Q)
+    V = G["vois"]; hum = [.6]*len(Q); tem = [1.0]*len(Q); bois = [0.0]*len(Q); fb = [0.0]*len(Q); hu = [0.0]*len(Q)
     for t, e in TILES:
         for r in range(e.rows):
             for c in range(e.cols):
                 i = e._base+r*e.cols+c; h = e.humidite.data[r][c]; hum[i] = max(0.0, min(1.0, h/.8)); tem[i] = max(0.0, min(1.0, (e.temperature_sol.data[r][c]-2)/10))
-                bois[i] = min(1.0, e.bois_fresh_at(r, c)/1.0); hu[i] = min(1.0, e.om_active.data[r][c]/2.0)
+                bois[i] = min(1.0, e.bois_fresh_at(r, c)/1.0); fb[i] = min(1.0, e.mycelium.data[r][c]); hu[i] = min(1.0, e.om_active.data[r][c]/2.0)
     for k, manger in ((0, nour), (1, G["hote"]), (2, hu)):
         old = M[k]; new = {}
         for i in range(len(Q)):
             m = old.get(i, 0.0); s = min(1.0, manger[i]) if i < len(manger) else 0.0; v = V[i]
             bord = max([old.get(j, 0.0) for j in v] or [0.0])
+            if k == 1: s = max(s, SOUCHE*bois[i])*(1.0 - .7*fb[i])          # il vit aussi du bois mort, que les champignons du bois lui disputent (DEC-22)
             if m == 0.0 and s < .02: continue
-            if k == 1: s *= 1.0 - .7*min(1.0, bois[i])                     # le bois sain occupe la souche (DEC-22)
             m += AVANCE*s*hum[i]*tem[i]*(1-m)*(m + BORD*bord + SPORE) - DECLIN*m*(1-s)*(.3+.7*tem[i])
             if m > .001: new[i] = min(1.0, m)
         M[k] = new

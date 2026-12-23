@@ -105,23 +105,35 @@ Sorties `mesures/resultats/essai_dix_{tout,ref}_{42,7,2026}.txt`. Ordre des chif
 - **Terre sur roche** : haut gorgé 20 à 35 semaines par an [dix ans, n=3 graines] ; trop pour une tuile où vivent violette et consoude. Le tirage du profil peut éviter la roche sous la tuile N.
 - **Parasite : 0,000 à dix ans** [n=3 graines]. À corriger : la souche d'un arbre mort doit le nourrir des années.
 
+## Relève réglée dans la copie du moteur (2026-12-23, seconde session)
+Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus haut (phosphore du trèfle, tapis, filtres) sont tranchés :
+- **Trèfle** : ce n'était PAS le phosphore mais ses stolons, restés à la vitesse du moteur (484 à 738 pousses contre 5 à 10 graines levées [150 semaines, n=3 graines]). Options `trefle` (30 cm par an)
+  et `brins` (trois stolons par pied et par an, fraisier aussi).
+- **Ombre du tapis comptée deux fois** (chute puis levée) : à GARDER, sinon l'achillée envahit, 63 à 113 pieds [cinq ans, n=3 graines] contre 16 à 50 (option `unefois`, écartée).
+- **Roche** : erreur du brouillon, elle ne laissait RIEN sortir. Fendue (moitié de l'excès par semaine [supposé]) : 14 semaines gorgées au pire [cinq ans, n=3 graines] contre 35. Le tirage du profil n'a plus à éviter la tuile N.
+- **Gel** : `_marge_bourgeons` (`sim/engine/reponse_thermique.py`) tue toute herbacée 4 °C sous sa limite ; un gel efface fraisiers, menthes et bambous [graine 2026]. Option `souche` (marge 12 °C pour les vivaces basses) → DEC-31.
+- **Limaces et chenilles** vidaient trèfle et violette : option `menu2`.
+- **Pieds** : option `pieds`, 14 plantes de plus à l'ouverture, places dans le script → DEC-32.
+- **Parasite** : mange aussi du bois mort (`SOUCHE` 0,4) ; encore 0,000 à 0,001 à cinq ans [n=3 graines], donc PAS réglé.
+- **À cinq ans** : vivaces 36 / 35 / 35 sur 36 avec trois pieds (essai E), 36 / 35 / 36 avec un seul (essai F) ; trèfle 13 à 25 pieds, achillée 9 à 51 [graines 42 / 7 / 2026].
+  Manquent : framboisier (graine 7), myrtille (graine 2026, trois pieds). Dix ans : lancés, PAS lus au moment d'écrire ces lignes.
+
 ## §REPRISE
-Étape 2. Carte et sept dossiers écrits, DEC-1 à DEC-30 prises, essais lus. **Aucune question n'attend Nico.** Contexte de la session du 2026-12-23 presque plein : reprise à froid prévue ici.
-**Prochain geste : régler la relève dans la copie du moteur, puis relancer dix ans x 3 graines.** Dans l'ordre :
-1. Trèfle : besoin de phosphore à la levée, comme l'ortie (`riche`), graines ET pousses ; chercher une source (le trèfle blanc est dit exigeant en phosphore, à vérifier). Lire si thym, achillée, lavande lèvent alors.
-2. Poser deux ou trois pieds au lieu d'un pour les vivaces à pied unique (thym, lavande, armoise, menthe, violette, fraisier, consoude), à des places claires et non noyées : visible en jeu, à DIRE à Nico.
-3. Parasite nourri par les souches. Profil : pas de roche sous la tuile N, ou violette et consoude ailleurs.
-   Essais courts d'abord (100 semaines, option `suivi=espèce,…`), trois graines en parallèle ; dix ans seulement quand ils sont bons (11 min par essai [CPU, six ensemble]).
-   Critère : au moins 30 vivaces sur 36 dans chaque graine, trèfle sous 100 pieds, calcul sous +20 %.
-Copie de travail (perdable) : `/tmp/claude-1000/s/861442314012/scratchpad/copie/data/code` ; sinon la refaire d'après `mesures/essai_moteur.md`.
-Ensuite :
-4. Compléter `dossiers/06_releve.md` et `05_champignons.md` avec ces chiffres (pas encore fait) ; les dossiers 03, 04, 05 ont déjà les essais des use cases.
+Étape 2. **Deux questions attendent Nico : DEC-31 (gel de printemps) et DEC-32 (un ou trois pieds), dans `dossiers/06_releve.md`.** Les reposer si pas de réponse ; écrire la réponse aussitôt.
+Ensuite, dans l'ordre :
+1. **Lire les dix ans** : `/tmp/claude-1000/s/053119574077/scratchpad/copie/data/code/res/{E,F}_{42,7,2026}.txt` (lignes `AN`, `graine`, `SONDE`), les copier dans `mesures/resultats/`.
+   Perdus : refaire la copie (`mesures/essai_moteur.md`), puis `./lance.sh E 520 trefle pieds brins souche menu2` et `./lance.sh F 520 trefle brins souche menu2` (`mesures/lance.sh`, 10 à 15 min les six ensemble).
+   Critère : au moins 30 vivaces sur 36 dans chaque graine, trèfle sous 100 pieds. E contre F éclaire DEC-32.
+2. **Calcul** : le +3 à +5 % d'avant ne vaut plus (moins de trèfle). Relancer la référence (`ref`) ENSEMBLE avec l'essai retenu, sur le même moment.
+3. **Parasite** : regarder pourquoi le bois mort ne le nourrit pas (`pousser_reseaux`, `bois_fresh_at`).
+4. Compléter `dossiers/06_releve.md` (section des dix ans) et `05_champignons.md` avec ces chiffres.
 5. `02_exigences.md` : brouillon complet dans `mesures/brouillon_exigences.py` (37 exigences, à relire). Il écrit le fichier et remplit les renvois du cahier : `ecrire({...})` avec `@VIVACES`, `@S_VIVACES`,
    `@S_ENVAHIR` à fixer d'après les dix ans. Le lancer depuis le dossier de l'epic, puis `controle.py exigences`. Il lui faut le tableau des sprints ci-dessus rempli.
 6. Sprints pressentis, à faire juger par le scrummaster (missions 1 et 2) : `sprint_sous_sol_commun` (cellules du monde, partage, levée en surface, terrain par graine) ; `sprint_trois_profondeurs`
    (eau, minéraux, froid, profondeur héritée, couleur de la terre, flétrissement, pourpre) ; `sprint_reseaux_fongiques` ; `sprint_releve_vivaces` ; `sprint_lire_sous_terre` (carnet, encyclopédie, trou).
    La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les quatre premiers, à annoncer. Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
-7. Critique (méthode `/conception` §2). Points déjà vus : hors tuile, les racines doivent aussi porter allélopathie, exsudats, campagnol, structure (`grep root_plots`) ; pots inchangés ; fichiers sous 400 lignes.
+7. Critique (méthode `/conception` §2). Points déjà vus : la boucle `sim/engine/boucle.py` traite une tuile après l'autre, or le partage des racines veut l'eau de TOUTES les tuiles d'abord : couper la
+   boucle en deux avant `_apply_uptake` (l'essai ne le fait pas). Hors tuile, les racines doivent aussi porter allélopathie, exsudats, campagnol, structure (`grep root_plots`) ; pots inchangés ; fichiers sous 400 lignes.
 8. Récit d'une année, puis la question d'accord.
 Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
 À reprendre dans les exigences : feuilles pourpres à deux causes (DEC-28), sortie des champignons décalée (DEC-30). Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py`

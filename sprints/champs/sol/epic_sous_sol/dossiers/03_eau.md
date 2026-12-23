@@ -62,7 +62,8 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - L'argile a un peu moins d'eau utile que la terre, à l'inverse de la première conception.
 - La mare reste pleine sur toute la profondeur, nourrie par sa source.
 - Pots et bacs gardent leur calcul actuel.
-- La roche laisse passer très peu d'eau [5 % de l'excès par semaine, valeur supposée].
+- La roche est fendue : elle garde très peu d'eau mais laisse passer la moitié de l'excès par semaine [valeur supposée, aucune source trouvée]. Avec une roche fermée, la terre au-dessus
+  restait gorgée 20 à 35 semaines par an [dix ans, n=3 graines] ; fendue, 14 au pire, toutes tuiles comprises [cinq ans, n=3 graines].
 
 - Le flétrissement se lit sur l'eau reçue dans la semaine : il vient avec la soif et part avec la pluie. La mémoire lente reste, pour l'adaptation de la plante.
 

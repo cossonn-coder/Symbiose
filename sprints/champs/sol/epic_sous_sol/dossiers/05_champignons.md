@@ -57,6 +57,8 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - Se battre pour la même nourriture seulement, et revenir à la vitesse réelle : bêcher se paie, et laisser un bord intact sert à quelque chose.
 
 ## Choix techniques pris
+- Le parasite vit aussi du bois mort, que les champignons du bois lui disputent : sans cela il s'éteint quand aucun arbre n'est affaibli [dix ans, n=3 graines]. Dehors, il tient
+  jusqu'à 35 ans dans les grosses souches.
 - Un réseau vit dans un seul étage, celui de sa fiche : le haut pour le bois et l'humus, le haut et le milieu réunis pour les racines.
 - Chaque fiche de réseau dit la chaleur, l'eau et les réserves qu'il lui faut pour sortir, et son délai après la pluie ; deux coins du même réseau ne sortent pas la même semaine.
 - Loin de tout réseau vivant, les spores le ramènent en un an ou plus [durée supposée, aucune mesure trouvée].
@@ -67,6 +69,7 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - Concurrence : [revue de 2016](https://experts.umn.edu/en/publications/revisiting-the-gadgil-effect-do-interguild-fungal-interactions-co/) et
   [synthèse de 43 études](https://par.nsf.gov/biblio/10610868-mycorrhizal-fungi-modify-decomposition-metaanalysis), lues par extraits.
 - Bois : [Boddy et Hiscox 2017](https://orca.cardiff.ac.uk/100235/1/Boddy_Hiscox_2017_chapter.pdf), lu par extrait.
+- Parasite dans les souches : [Service des forêts des États-Unis](https://apps.fs.usda.gov/decaid/views/armillaria_root_disease.html), lu par extrait.
 - Moutarde, sucres et phosphore : étude du sous-sol, §2.
 - Moment de sortie : [forêt boréale, 2010](https://uqar.ca/app/uploads/2024/06/pinna_et_al_2010.pdf), chaque espèce répond à sa façon à la même terre ;
   [trente ans au Japon](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3507881/), les champignons des arbres et ceux du bois n'ont pas le même calendrier. Lus par extraits.

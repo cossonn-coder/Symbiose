@@ -5,7 +5,7 @@ from tools.simserver.chronique import _cle
 s = SimServer(); s.cmd_init({"config":"full","seed":int(sys.argv[1])}); s._snapshot = lambda *a, **k: {}; g = s.engine.game_state
 som = {t.tile_id: [[0.0]*g["eco"][t.tile_id].cols for _ in range(g["eco"][t.tile_id].rows)] for t in g["tiles"]}; n = 0
 pris = {t.tile_id: sorted({(*p.position, _cle(p)) for p in t.plants}) for t in g["tiles"]}
-for w in range(140):
+for w in range(30):
     s.cmd_step_week({})
     if 14 <= g["week"] % 52 <= 40:
         n += 1
