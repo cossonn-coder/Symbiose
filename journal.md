@@ -301,6 +301,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-23 — conception **D187, 1er volet FIGÉE** : l'eau du sol (réserve, drainage, rivière, flétrissement, tourbe) ; `sprint_eau_du_sol`, 4 tronçons, golden re-figé annoncé ; la relève des vivaces ensuite](journal/256_2026-12-23_conception-eau-du-sol-FIGEE.md)
 - [2026-12-23 — sprint **TONNE À EAU CLOS côté code** (D153 ⑥/9) : tonne en splats au pied d'un mur, descente de gouttière, menu, pose par clic sur la façade ; pont 0.6.49, golden `bce813af…` intact, D194 ouverte, F5 attendu](journal/257_2026-12-23_sprint-tonne-eau-CLOS.md)
 - [2026-12-23 — sprint **ÉCONOMIE DE LA VIGUEUR CLOS côté code** (D192) : effort, forme, repos, faim, fiches par fruit, le corps dit en mots à côté de la Vigueur ; pont 0.6.50, golden `bce813af…` intact, D195 ouverte (`qi_local` hors tuile), D137 peut reprendre, F5 attendu](journal/258_2026-12-23_sprint-economie-vigueur-CLOS.md)
+- [2026-12-23 — conception **EPIC + SCRUMMASTER FIGÉE** (D196) : plusieurs conceptions figées ensemble, sprints enchaînés, testeur indépendant du code, arrêt propre sur quota ; `sprint_epic_scrummaster`, 5 tronçons, golden intact](journal/259_2026-12-23_conception-epic-scrummaster-FIGEE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
