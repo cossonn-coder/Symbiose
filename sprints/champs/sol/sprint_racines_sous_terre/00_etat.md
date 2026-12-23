@@ -65,7 +65,7 @@ Déjà au moteur, à raccorder et ne pas doubler : `REGISTRE_FONGIQUE` (`fields/
 
 Vérifié au code le 2026-12-23 (reprise) :
 - Aucune espèce ne fixe le gène `mycorhization` : la moutarde et la bourse-à-pasteur profitent du réseau comme le pommier.
-- Le mycélium pousse sans plante (bois et humus seuls) : un tas de bois « mycorhize » un semis, une prairie vivante sans bois n'a presque rien.
+- Le mycélium pousse sans plante (bois et humus seuls) : un tas de bois « mycorhize » un semis, et une racine vivante n'entretient rien.
 - Le parasite lit ce même champ : du bois mort sain au pied d'un pommier affaibli compte comme de l'armillaire.
 - `REGISTRE_FONGIQUE` se raccorde par un seul champ de plus par champignon visible : le réseau qui le porte.
 Manques repérés par Claude, soumis à Nico (PAS validés) : concurrence entre réseaux sur un même plot, retour par spores (vent, faune), succession
