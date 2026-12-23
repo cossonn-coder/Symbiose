@@ -20,24 +20,51 @@ But : ne plus dériver dans des sous-projets.
   [résumé de la doc, à essayer]. Donc le dialogue reste dans le skill, le scrummaster est un contrôleur au regard neuf.
 - Un kickoff écrit longtemps avant son exécution vieillit : le code a bougé (mémoire `feedback_kickoff_prescription_verifiee`).
 
-## Modèle proposé (PAS validé)
+## Modèle proposé (grandes lignes acceptées, voir décisions 1 à 4)
 Un seul skill, `/epic <sujet>`, qui lit l'état et reprend à la bonne étape :
 1. **Cadrer** : cahier des charges (but, dedans, dehors) + use cases joués par Nico. Porte : accord de Nico.
 2. **Concevoir** : la liste des conceptions, menées ensemble avec la méthode de `/conception`, exigences numérotées. Contrôle de cohérence par le
    scrummaster. Porte : accord de Nico, tout est figé d'un coup.
-3. **Dérouler** : `/sprint-auto` sprint après sprint. Après chacun, le scrummaster vérifie les exigences avec leur preuve et trie les découvertes.
+3. **Dérouler** : `/sprint-auto` sprint après sprint. Après chacun, `/verifier` rend ses verdicts et le scrummaster trie les découvertes.
 4. **Recette** : Nico joue les use cases. Un use case raté se corrige dans l'epic ; le reste va en dette.
 
 - **Exigence** : un numéro, une phrase vérifiable, le use case servi, le sprint qui la livre, la preuve (test, mesure, F5), l'état.
-- **Scrummaster** (`.claude/agents/scrummaster.md`) : relit, ordonne, vérifie, trie. N'écrit pas de code, ne change pas une décision.
+- **Scrummaster** (`.claude/agents/scrummaster.md`) : relit, ordonne, trie. N'écrit pas de code, ne change pas une décision.
 - **Tri d'une découverte** : bloque une exigence → dans l'epic ; sinon → une ligne de dette, lue après l'epic. Jamais un nouveau sprint d'elle-même.
 - Dossier `epic_<nom>/` : `00_epic.md` (état), `01_cahier_des_charges.md` (use cases), `02_exigences.md`. Les sprints restent à leur place.
 - Pas de tronçon vue Godot : c'est de l'outillage de développement (exception à la règle permanente, à signaler).
 
-## Questions ouvertes (posées le 2026-12-23)
-- Q1 : que fige-t-on ? Reco : décisions et exigences figées ; le détail technique d'un kickoff est relu juste avant son sprint.
-- Q2 : que faire si une découverte contredit une décision figée ? Reco : arrêt et question à Nico ; tout le reste continue sans lui.
-- Q3 : premier epic = le sous-sol (racines, champignons, eau, relève des vivaces) ? Reco : oui.
+## Décisions de Nico (2026-12-23)
+1. **Tout est figé au départ** (décisions et exigences), « comme on le ferait dans l'industrie » ; le détail technique d'un kickoff est relu juste
+   avant son sprint.
+2. **Une découverte qui contredit une décision figée arrête l'epic** et lui est posée. Utile à une exigence : traitée dans l'epic. Le reste : dette.
+3. **Premier epic = le sous-sol** : racines, champignons, eau du sol, relève des vivaces (D195 + `sprint_eau_du_sol` + D187).
+4. **Un skill qui teste indépendamment du code**, en partant des exigences spécifiées, et vérifie qu'elles passent.
+
+## Vérification indépendante (proposition, PAS validée)
+Skill `/verifier <epic>`, exécuté par un agent `testeur` au contexte neuf, distinct de celui qui code et du scrummaster.
+- **Il lit** : cahier des charges, exigences, protocole du pont (en-tête de `data/code/tools/sim_server.py`). **Il ne lit pas** : moteur, kickoffs,
+  tests internes.
+- **Il teste en boîte noire par le pont** (`init`, `step_week`, `action`, `snapshot`, `fields`), comme Godot. Aucun `import` du moteur dans ses
+  tests : contrôlé par une commande, pas sur parole. Pour le visuel : captures sans écran (`tools/capture_vm.sh`).
+- **Avant le code** : les tests sont écrits dès les exigences figées et lancés sur le jeu actuel. Une exigence de nouveauté doit ÉCHOUER à ce moment,
+  sinon son test ne prouve rien. Une exigence de non-régression doit passer.
+- **Après chaque sprint** : exigences du sprint + toutes les précédentes. À la fin : tout, avant la recette de Nico.
+- **Verdicts** : passe / échoue / non observable / à jouer par Nico. Jamais « passe » sans mesure jointe.
+- **Celui qui code ne touche pas aux tests** (contrôle au `git diff`). Désaccord : le testeur relit l'exigence, corrige SON test si le texte lui donne
+  tort ; si l'exigence elle-même est en cause → Nico (décision 2). Deux corrections du code sans succès → arrêt.
+- **Exigence recevable** seulement si elle dit : quoi observer, où (donnée du pont), monde, graines, durée, seuil. Donnée absente du pont → le sprint
+  doit l'y ajouter, et c'est écrit dans l'exigence.
+- Un même calcul de 10 ans sert à toutes les exigences qui le lisent ; graines en parallèle.
+- Les tests internes (golden, `tests/`) restent : ils disent « le code fait ce que son auteur voulait », `/verifier` dit « il fait ce qui était demandé ».
+- Le scrummaster ne vérifie donc plus les preuves lui-même : il lit les verdicts, trie, ordonne.
+
+## Tronçons pressentis (à figer après accord)
+1. Gabarits (cahier, exigences) + agent `testeur` + skill `/verifier`.
+2. Agent `scrummaster`.
+3. Skill `/epic`, raccords dans `/conception` et `/sprint-auto`.
+4. Essai à blanc sur un sprint déjà codé, avec une exigence volontairement fausse et un défaut glissé dans une copie du moteur : il doit voir les
+   deux. À essayer aussi : sous-agents imbriqués, agent sans question possible.
 
 ## §REPRISE
-Lire `CLAUDE.md` et ce carnet. Reprendre aux réponses Q1-Q3, puis figer : skill, agent, gabarits, essai à blanc sur le premier epic.
+Lire `CLAUDE.md` et ce carnet. Attente : accord de Nico sur la vérification indépendante et sur le figeage. Ensuite phase B de `/conception`.
