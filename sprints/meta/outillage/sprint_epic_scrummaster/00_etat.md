@@ -45,6 +45,32 @@ Un seul skill, `/epic <sujet>`, qui lit l'état et reprend à la bonne étape :
    Conséquences proposées : les agents se parlent par les fichiers de l'epic (exigences, verdicts, état), que la session `/epic` leur fait lire ;
    un sprint à la fois, jamais deux codeurs en même temps ; arrêts = décision figée contredite, deux corrections sans succès, sprint cassé ;
    coupure (quota, session fermée) : `/epic <nom>` reprend à la dernière étape commitée.
+6. **Pendant la conception d'un epic : plus de questions, plus d'informations, et de meilleure qualité.** Nico veut une vision claire de tout le
+   système et de tout ce que l'epic englobe. Proposé : (a) carte du système d'abord : acteurs, flux, ce qui existe au code, ce qui manque ;
+   (b) par thème, un dossier : comment ça marche dans la nature, dans le jeu aujourd'hui, options, conséquences, coût, reco, sources ;
+   (c) questions par 3, en autant de tours qu'il faut, thème par thème, avec la liste de ce qui reste à trancher ; (d) avant de figer, relecture
+   complète : une journée du système racontée de bout en bout, contradictions cherchées par le scrummaster.
+7. **L'epic doit savoir s'arrêter quand les tokens sont épuisés**, « ce qui arrivera à coup sûr ». Un arrêt avant la fin est accepté.
+
+## Coût mesuré (archives `~/skills-lab`)
+- Sprints du 09 au 23-12 : 3 sous-agents ou moins, médiane 35 M par sprint et 17 M par sous-agent [n=14 sprints] ; 4 ou plus, 68 M et 14 M [n=13 sprints].
+  Un sprint court coûte moins au total, mais PAS moins par tronçon.
+- Ce qui coûte : la LONGUEUR d'un tronçon, chaque échange relit tout le contexte. Corrélation échanges / coût 0,96 [n=295 sous-agents depuis le 02-11].
+  Médianes : moins de 60 échanges 2 M, 60-100 10 M, 100-150 20 M, 150-250 34 M [tokens bruts, même échantillon, tous travaux confondus].
+- Les 20 % de tronçons les plus gros font 52 % du coût [même échantillon] ; en tête, des tronçons « vue Godot ».
+- Règle proposée : viser moins de 100 échanges par tronçon, couper en priorité les tronçons vue.
+
+## Quota (proposition)
+- La barre d'état reçoit l'usage des fenêtres de 5 h et de 7 jours et leur heure de remise à zéro (`rate_limits`, abonnés) [doc officielle]. Le capteur
+  `~/.claude/hooks/context-monitor.sh` peut l'écrire dans un fichier que `/epic` lit avant chaque tronçon.
+- Au-dessus d'un seuil (85 % pressenti, à calibrer) : ne rien lancer, commiter, écrire l'état, dire l'heure de reprise.
+- Claude Code sait attendre la remise à zéro et reprendre seul si la session reste ouverte, trois fois au plus, moins de 24 h [résumé de la doc, à essayer].
+- Sort d'un sous-agent coupé en plein travail : non documenté. À la reprise, regarder `git status` : un nouvel agent finit le tronçon, les tests jugent.
+
+## Questions ouvertes (posées le 2026-12-23)
+- Q4 : où lire la vision d'ensemble ? Reco : page web privée avec schémas, source au dépôt.
+- Q5 : quota épuisé : reprise automatique ou relance par Nico ? Reco : automatique si la session est ouverte.
+- Q6 : taille de la recette ? Reco : 10 use cases au plus, environ une heure.
 
 ## Vérification indépendante (proposition, PAS validée)
 Skill `/verifier <epic>`, exécuté par un agent `testeur` au contexte neuf, distinct de celui qui code et du scrummaster.
