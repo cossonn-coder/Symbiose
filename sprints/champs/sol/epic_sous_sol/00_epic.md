@@ -116,18 +116,22 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 - **Pieds** : option `pieds`, 14 plantes de plus à l'ouverture, places dans le script → DEC-32.
 - **Parasite** : mange aussi du bois mort (`SOUCHE` 0,4) ; encore 0,000 à 0,001 à cinq ans [n=3 graines], donc PAS réglé.
 - **À cinq ans** : vivaces 36 / 35 / 35 sur 36 avec trois pieds (essai E), 36 / 35 / 36 avec un seul (essai F) ; trèfle 13 à 25 pieds, achillée 9 à 51 [graines 42 / 7 / 2026].
-  Manquent : framboisier (graine 7), myrtille (graine 2026, trois pieds). Dix ans : lancés, PAS lus au moment d'écrire ces lignes.
+  Manquent : framboisier (graine 7), myrtille (graine 2026, trois pieds). 
+- **À dix ans** (`releve_dix_{E,F}_*.txt`) : vivaces 36 / 34 / 33 sur 36 avec trois pieds (E), 35 / 32 / 34 avec un seul (F), contre 25 / 22 / 24 aujourd'hui [graines 42 / 7 / 2026].
+  Trop de violettes, 135 / 140 / 64, et de menthes, 38 / 174 / 89 [essai E, mêmes graines] : des graines dès la première année (`AGE` 20 semaines, contraire à DEC-25). Bambou 38 / 41 / 71, il monte encore.
+  Trèfle 4 / 1 / 2 : il s'efface, proche de la disparition. Fétuque, framboisier, myrtille et armoise manquent dans une ou deux graines.
 
 ## §REPRISE
 Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** L'essai retenu est donc E (`trefle pieds brins souche menu2`).
 Dans l'ordre :
-1. **Lire les dix ans** : `/tmp/claude-1000/s/053119574077/scratchpad/copie/data/code/res/{E,F}_{42,7,2026}.txt` (lignes `AN`, `graine`, `SONDE`), les copier dans `mesures/resultats/`.
-   Perdus : refaire la copie (`mesures/essai_moteur.md`), puis `./lance.sh E 520 trefle pieds brins souche menu2` et `./lance.sh F 520 trefle brins souche menu2` (`mesures/lance.sh`, 10 à 15 min les six ensemble).
-   Critère : au moins 30 vivaces sur 36 dans chaque graine, trèfle sous 100 pieds. E contre F éclaire DEC-32.
-2. **Calcul** : le +3 à +5 % d'avant ne vaut plus (moins de trèfle). Relancer la référence (`ref`) ENSEMBLE avec l'essai retenu, sur le même moment.
-3. **Parasite** : regarder pourquoi le bois mort ne le nourrit pas (`pousser_reseaux`, `bois_fresh_at`).
+1. **Lire l'essai G** (E + `age2` : violette et menthe grainent la deuxième année, DEC-25) et la référence lancée AVEC lui, dix ans, trois graines :
+   `/tmp/claude-1000/s/053119574077/scratchpad/copie/data/code/res/{G,ref}_{42,7,2026}.txt` (lignes `AN`, `graine`), à copier dans `mesures/resultats/releve_dix_*`.
+   Perdus : refaire la copie (`mesures/essai_moteur.md`), puis `./lance.sh G 520 trefle pieds brins souche menu2 age2` et, en même temps, `python3 -B releve_vraie_vitesse.py <graine> 520 ref`.
+   Critère : au moins 30 vivaces sur 36 par graine, aucune espèce au-dessus de 100 pieds, calcul total sous +20 % (DEC-3) : le comparer entre G et `ref`, lancés ensemble.
+2. S'il reste une espèce au-dessus de 100 : la freiner par SON besoin (DEC-25), jamais par une règle générale. S'il faut un effet visible en jeu, le demander à Nico.
+3. Parasite : réglé en graines 7 et 2026 (0,003 à dix ans), encore 0,000 en graine 42 [essai E]. À reprendre dans la fiche du réseau, une exigence le vérifie.
 4. Compléter `dossiers/06_releve.md` (section des dix ans) et `05_champignons.md` avec ces chiffres.
-5. `02_exigences.md` : brouillon complet dans `mesures/brouillon_exigences.py` (37 exigences, à relire). Il écrit le fichier et remplit les renvois du cahier : `ecrire({...})` avec `@VIVACES`, `@S_VIVACES`,
+5. `02_exigences.md` : brouillon complet dans `mesures/brouillon_exigences.py` (40 exigences, dont trois pour DEC-31 et DEC-32, à relire). Il écrit le fichier et remplit les renvois du cahier : `ecrire({...})` avec `@VIVACES`, `@S_VIVACES`,
    `@S_ENVAHIR` à fixer d'après les dix ans. Le lancer depuis le dossier de l'epic, puis `controle.py exigences`. Il lui faut le tableau des sprints ci-dessus rempli.
 6. Sprints pressentis, à faire juger par le scrummaster (missions 1 et 2) : `sprint_sous_sol_commun` (cellules du monde, partage, levée en surface, terrain par graine) ; `sprint_trois_profondeurs`
    (eau, minéraux, froid, profondeur héritée, couleur de la terre, flétrissement, pourpre) ; `sprint_reseaux_fongiques` ; `sprint_releve_vivaces` ; `sprint_lire_sous_terre` (carnet, encyclopédie, trou).

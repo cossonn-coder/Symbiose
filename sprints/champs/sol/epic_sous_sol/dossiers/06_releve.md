@@ -47,6 +47,11 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Un gel de printemps tuait net** fraisiers, menthes et bambous, réserves pleines [un gel, graine 2026]. Dehors, ils perdent leurs feuilles et repartent.
 - **Un seul pied à l'ouverture** : le thym, la lavande et l'armoise ne font que 1 à 7 graines en trois ans [n=3 graines]. Un accident suffit à les perdre.
 
+## Dix ans, avec toutes ces corrections
+- **Les vivaces restent** : 33 à 36 sur 36, contre 22 à 25 aujourd'hui [dix ans, n=3 graines].
+- **Violette et menthe montaient trop** : 64 à 140 et 38 à 174 pieds [dix ans, n=3 graines]. L'essai les laissait grainer dès la première année, contre DEC-25 : à refaire avec la deuxième.
+- **Le trèfle s'efface** : 1 à 4 pieds [dix ans, n=3 graines]. Personne ne fauche, l'herbe et les touffes lui font de l'ombre.
+
 ## Les options : le gel de printemps
 - **A. Le gel brûle les feuilles, la souche repart** : fraisier, menthe, ortie, bambou, consoude, violette. Seul un froid extrême les tue. Le paillis garde son utilité : il sauve les feuilles.
 - **B. Comme aujourd'hui** : quatre degrés sous leur limite, elles meurent.

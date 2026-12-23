@@ -62,6 +62,9 @@ if 'trefle' in sys.argv: VITESSE['trefle'] = 30      # 13 mm par semaine au bord
 BRINS = dict(trefle=3, fraisier=3) if 'brins' in sys.argv else {}     # stolons par pied et par an
 SOLEIL = dict(achillee=(.35,.7), thym=(.4,.8), lavande=(.4,.8), armoise=(.35,.7)) if 'soleil' in sys.argv else {}
 if 'fiches' in sys.argv: SOLEIL['trefle'] = (.35,.7)
+if 'age2' in sys.argv:      # violette et menthe grainent la deuxième année, comme le veut DEC-25 ; violette un peu plus mangée ; quatre stolons au trèfle
+    AGE.update(violette=52, menthe=52); BRINS['trefle'] = 4
+    for x in ('limace','chenille'): MENU[x][1]['violette'] = .3
 LUM, LN = {}, Counter()        # lumière au sol cumulée, saison en cours et passée
 def clair(k, t, r, c):
     if k not in SOLEIL or not LN[t]: return 1.0
