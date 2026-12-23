@@ -73,14 +73,10 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - **État** : prise le 2026-12-23
 - **Pourquoi** : accordé « si cela marche dans le moteur » ; l'essai le confirme, la mesure dans le moteur reste à faire.
 
-### DEC-22 — Quels champignons se disputent la place ?
-- **État** : à prendre
-- **Pourquoi** : c'est ce qui décide si laisser du bois mort protège un verger du parasite, ou l'expose.
-- **Options** : A, seulement ceux qui mangent la même chose ; B, tous contre tous
-- **Conseil** : A, c'est ce que disent les études.
+### DEC-22 — Seuls les champignons qui mangent la même chose se disputent la place
+- **État** : prise le 2026-12-23
+- **Pourquoi** : les champignons du bois et le parasite se battent pour les souches ; celui des racines vit à côté.
 
-### DEC-23 — À quelle vitesse le réseau revient-il là où l'on a bêché ?
-- **État** : à prendre
-- **Pourquoi** : c'est le vrai prix d'un coup de bêche.
-- **Options** : A, vitesse réelle, 4 à 7 mois par parcelle [d'après deux essais sous serre] ; B, plus vite, environ 2 mois
-- **Conseil** : A.
+### DEC-23 — Après la bêche, le réseau revient à la vitesse réelle, depuis le bord intact
+- **État** : prise le 2026-12-23
+- **Pourquoi** : 4 à 7 mois par parcelle de 50 cm [d'après deux essais sous serre] ; bêcher a un vrai prix.

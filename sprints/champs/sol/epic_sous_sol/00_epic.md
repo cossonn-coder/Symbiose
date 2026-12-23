@@ -60,10 +60,9 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - Préférence de Nico, 2026-12-23 : parler simple. Dire la règle et son effet en jeu, pas le nom d'un prototype ni d'une variable.
 
 ## §REPRISE
-Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-21 prises.
-**Trois questions attendent la réponse de Nico** : DEC-22 (quels champignons se disputent la place), DEC-23 (vitesse du retour après la bêche), DEC-24 (profondeur des racines
-héritée, dans `04_racines.md`).
-Après sa réponse : l'écrire dans `05_champignons.md`, régénérer et mettre à jour la page, commiter, puis dossiers suivants :
+Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-23 prises.
+**Une question attend la réponse de Nico** : DEC-24 (la profondeur des racines se transmet-elle aux graines, dans `04_racines.md`). Il a répondu à 22 et 23, pas à celle-ci.
+Après sa réponse : l'écrire dans `04_racines.md`, régénérer et mettre à jour la page, commiter, puis dossiers suivants :
 1. `06_releve.md` : achillée, ortie, bambou à brider ; rossolis qui meurt avant 8 ans ; graines et touffes. Matière : `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md`.
 2. `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).
 Puis : essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
