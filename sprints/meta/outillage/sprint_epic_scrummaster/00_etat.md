@@ -40,6 +40,11 @@ Un seul skill, `/epic <sujet>`, qui lit l'état et reprend à la bonne étape :
 2. **Une découverte qui contredit une décision figée arrête l'epic** et lui est posée. Utile à une exigence : traitée dans l'epic. Le reste : dette.
 3. **Premier epic = le sous-sol** : racines, champignons, eau du sol, relève des vivaces (D195 + `sprint_eau_du_sol` + D187).
 4. **Un skill qui teste indépendamment du code**, en partant des exigences spécifiées, et vérifie qu'elles passent.
+5. **Tout est automatique une fois l'epic conçu** : `/epic` lance lui-même `/verifier`, le scrummaster et les sprints ; des agents indépendants
+   travaillent ensemble, sans Nico jusqu'à la recette.
+   Conséquences proposées : les agents se parlent par les fichiers de l'epic (exigences, verdicts, état), que la session `/epic` leur fait lire ;
+   un sprint à la fois, jamais deux codeurs en même temps ; arrêts = décision figée contredite, deux corrections sans succès, sprint cassé ;
+   coupure (quota, session fermée) : `/epic <nom>` reprend à la dernière étape commitée.
 
 ## Vérification indépendante (proposition, PAS validée)
 Skill `/verifier <epic>`, exécuté par un agent `testeur` au contexte neuf, distinct de celui qui code et du scrummaster.
