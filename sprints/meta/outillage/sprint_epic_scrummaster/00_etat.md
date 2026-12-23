@@ -9,11 +9,11 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
 | ② agent scrummaster, `/epic`, raccords | `02_epic.md` | fait le 2026-12-23 |
 | ③ capteur de quota, arrêt propre, reprise | `03_quota.md` | fait le 2026-12-23 |
 | ④ page interactive pour téléphone | `04_page.md` | fait le 2026-12-23 |
-| ⑤ essai à blanc, défauts glissés exprès | `05_essai_a_blanc.md` | à faire |
+| ⑤ essai à blanc, défauts glissés exprès | `05_essai_a_blanc.md` | fait le 2026-12-23 |
 
 ## À prouver en route (pas acquis)
 - Réveil par `sleep` en arrière-plan après un arrêt voulu : non mesuré (③).
-- Agents imbriqués (⑤) : doc lue en résumé seulement.
+- Scrummaster et boucle complète de `/epic` : jamais joués en vrai. Preuve « image » : pas essayée. Ce sera le premier epic.
 
 ## Prouvé
 - **Hook du testeur (①) : marche** depuis l'en-tête de l'agent, dans une session neuve (`claude -p`, 5 appels : 3 refusés, 2 acceptés, comme voulu). Il exige que le dossier
@@ -27,6 +27,9 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
 - Conséquence : l'avertissement en route ne part que si une autre session rafraîchit le relevé. La protection est la marge prise avant de lancer.
 
 - **Vrai relevé vu dans la session principale (③)**, écrit dès qu'elle a repris la main : 41 % sur 5 h, 2 % sur 7 j [relevé du 2026-12-23 à 12:09] ; `quota.sh` dit `CONTINUER`.
+- **Agents imbriqués : OUI**, le sous-agent de ② a lancé trois agents `general-purpose`.
+- **Garde-fou du testeur en vrai (⑤)** : 2 appels refusés (git, sources du moteur), il a continué par le pont.
+- **Page (④, ⑤)** : créée puis mise à jour à la même adresse, visible de Nico seul.
 
 ## Ordre
 Séquentiel. Viser moins de 100 échanges par tronçon (conception §7).
@@ -78,8 +81,14 @@ Tout se lance de la racine, en `python3 -B`. Sortie 0 = conforme, 1 = fautes, 2 
 - Exemple D195 : `exemple_page/` (de ce dossier). Pas un epic : ses exigences sont des propositions, ses verdicts des mesures du carnet mises en forme.
 - Pour ⑤ : après `/verifier`, vérifier que la page change d'état et garde la même adresse.
 
+## Résultat de l'essai à blanc (⑤)
+Mini-epic : `sprints/_clos/epic_essai_a_blanc/` (détail : `resultat_essai.md`). 6 exigences, dont une fausse exprès (EX-5), testeur sans indice.
+- Copie avec un défaut glissé : EX-3 et EX-5 trouvées, rien d'autre. Dépôt : EX-5 seule. Seconde copie, autre défaut : EX-5 et EX-6 [tests rejoués, sans nouvel agent].
+- Coût du testeur : 1,1 M de tokens bruts, 97 s [n=1, petit monde].
+- Reprise à froid d'un `00_epic.md` coupé en `correction 1` : bon geste suivant [un agent, lecture seule].
+- Corrigé après l'essai : `/verifier` accepte un `verif/` jamais commité ; le codeur peut contester aussi l'exigence.
+- Limite : les défauts glissés touchaient des chiffres du joueur, pas une dynamique du jardin sur plusieurs années.
+
 ## §REPRISE
-① à ④ faits, golden `bce813af…` inchangé. ④ : page vue en captures (390 px, clair et sombre), contrôlée par script à 360, 390, 720 et 1280 px :
-ni débordement ni erreur JS ; toucher et glisser marchent [Chromium simulant un téléphone, pas un vrai appareil].
-Pas encore joué en vrai : `/epic`, le scrummaster, `/verifier` de bout en bout, la mise à jour d'une page publiée (⑤). Suite : ⑤. Après ⑤ : `/epic sous-sol`, premier
-epic (D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.
+**Sprint CLOS côté code le 2026-12-23**, golden `bce813af…` inchangé. Reste à Nico : regarder la page d'exemple sur son téléphone. Suite : `/epic sous-sol`, premier epic
+(D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.

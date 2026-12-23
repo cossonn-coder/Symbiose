@@ -104,7 +104,7 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
     une deuxième reprise du même test sans issue vaut *exigence en cause* ;
   - *exigence en cause*, ou `verif/` modifié par un autre que le testeur → arrêt.
 - **e. Correction** : consigne de `/sprint-auto` §2a (golden, build, pas de commit), où le travail à faire est le fichier de verdicts et les exigences en
-  échec, sans conseil de code. Ajouter : « N'écris rien dans `verif/`. Si le test te semble contredire le texte de l'exigence, dis-le au lieu de coder. »
+  échec, sans conseil de code. Ajouter : « N'écris rien dans `verif/`. Si le test te semble contredire le texte de l'exigence, ou l'exigence contredire la conception, dis-le au lieu de coder. »
   Vérifier comme `/sprint-auto` §2b et §2c, puis commiter. S'il conteste : mettre son code inachevé de côté (`git stash push -u -- <ses fichiers>`), revenir à l'état
   d'avant (`correction 1` → `à vérifier`, `correction 2` → `à vérifier, 1`), puis *test à reprendre*.
 - Le compte des corrections est dans l'état du sprint, pas dans ta mémoire. **Au moins un commit par ligne du tableau**, fichiers nommés un par un,
