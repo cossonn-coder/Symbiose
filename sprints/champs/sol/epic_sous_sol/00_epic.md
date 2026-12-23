@@ -78,16 +78,12 @@ Base : moteur `7a3bf107` + `sprint_eau_du_sol/mesures/prototype.diff`, monde `fu
   avis contraire (Müller, Constance) ; renouvellement surtout par bourgeons (PMC6612937) ; rosettes filles du rossolis (fermanagh.bsbi.org/drosera-rotundifolia-l) ; violette, fleurs fermées (awkwardbotany.com).
 
 ## §REPRISE
-Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-24 prises. **Aucune question n'attend Nico.**
-**En cours : `06_releve.md`, pas encore écrit.** Dans l'ordre :
-1. Neuf essais lus (`mesures/resultats/releve_{A60,A15,B15}_*.txt`) : la terre qui se lasse, posée sur les seules graines et pousses, ne freine RIEN ; 15 graines au lieu de 60 retardent sans
-   arrêter (à 60, l'achillée plafonne d'elle-même ; à 15 elle monte encore à dix ans).
-2. Causes séparées (`mesures/releve/causes.py`) : ce sont les RAVAGEURS, limaces et chenilles à parts proches ; en retirer un seul ne suffit pas ; grêle et terre lasse ne comptent presque pas.
-   En cours le 2026-12-23 à 14 h 30, sorties dans `/tmp/claude-1000/s/918624809654/scratchpad/` : `causes/` (fin des variantes), `freins/` (7 ans : `an2`, `tapis`, `riche`, `menu`, mode d'emploi en
-   tête de `mesures/releve_vraie_vitesse.py`), `morts_*.txt` (`mesures/releve/morts_vivaces.py`, 5 ans). Perdus : les relancer.
-3. Écrire `06_releve.md` (gabarit `dossiers/01_theme.md`), avec les décisions à prendre pressenties : DEC-25 ce qui empêche une espèce de tout prendre (terre qui se lasse, ou moins de graines) ;
-   DEC-26 une touffe à rhizome ressort-elle de l'autre côté de l'allée ; DEC-27 le goût pour Nico et le goût pour les ravageurs, séparés ou non (touche D139).
-   Dire aussi : une touffe est une copie de sa mère, seules les graines changent la lignée (lien DEC-24).
-4. Page, commit, questions à Nico. Il lit la page sur son téléphone SANS être connecté à claude.ai : lui envoyer `page/index.html` par `SendUserFile` à chaque mise à jour (l'artefact reste privé).
-Ensuite `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).
-Puis : essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
+Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`) ; `06_releve.md` attend encore les essais de dix ans. DEC-1 à DEC-24 prises.
+**Questions posées à Nico le 2026-12-23, réponses attendues : DEC-26 (l'allée), DEC-28 (feuilles pourpres), DEC-29 (fils blancs sous la bêche).**
+Ensuite, dans l'ordre :
+1. Neuf essais de dix ans relancés le 2026-12-23 à 14 h 53 : `ref`, `besoin` (= options `riche soleil menu rossolis calme places`), `besoin_an2` (le même + `an2`), graines 42 / 7 / 2026.
+   Sorties : `/tmp/claude-1000/s/461717925990/scratchpad/dix/` ; moteur : `7a3bf107` + `prototype.diff` posé par `patch -p0`. Perdus : les relancer, avec `setsid nohup` (les premiers sont morts au `/clear`).
+2. D'après eux, dans `06_releve.md` : remplacer « L'essai en cours » et « Le coût », puis poser DEC-25 (ce qui empêche une espèce de tout prendre ; pressenti : chaque graine a
+   son besoin) et DEC-27 (le menu des ravageurs, séparé du goût de Nico ; touche D139). Les options sont déjà écrites dans le dossier.
+3. Essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
+Page : Nico la lit sur son téléphone SANS être connecté à claude.ai ; `SendUserFile` si l'outil existe, sinon tout dire dans le message (absent de la session du 2026-12-23 à 14 h 52).

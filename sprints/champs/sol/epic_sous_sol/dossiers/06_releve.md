@@ -29,3 +29,50 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Moins de graines**, ou des jeunes qui ne sèment pas la première année : cela retarde, sans arrêter [n=3 graines].
 - **Une espèce trop serrée qui s'affaiblit** : aucun effet en sept ans [n=3 graines].
 - **L'ortie en terre riche seulement** : 16 à 29 pieds au bout de sept ans, contre 92 à 198 [n=3 graines].
+
+## L'essai en cours
+- Dix ans, trois graines de monde, avec tout ensemble : chaque graine a son besoin, chaque ravageur a ses plantes, les vivaces au clair.
+
+## Les options : ce qui empêche une espèce de tout prendre
+- **A. Chaque graine a son besoin** : terre riche pour l'ortie, plein soleil pour l'achillée, le thym et la lavande. Le terrain décide.
+- **B. Moins de graines pour toutes** : simple, mais l'envahissement vient quand même, plus tard.
+- **C. Une espèce trop serrée s'affaiblit** : naturel aussi, mais sans effet dans l'essai [sept ans, n=3 graines].
+
+## Les options : l'allée
+- **A. Les touffes qui courent la traversent** : bambou, ortie, menthe et framboisier ressortent en face, comme les racines. La bêche les coupe au bord.
+- **B. Elles s'arrêtent au bord** : chaque tuile garde ses touffes, rien à surveiller.
+
+## Les options : le menu des ravageurs
+- **A. Chacun ses plantes** : la chenille va d'abord à l'ortie et aux choux, la limace laisse le thym et la lavande. Ton goût à toi reste à part.
+- **B. Un seul goût pour tous**, réglé plante par plante : essayé, le thym et la menthe meurent quand même [n=3 graines, quatre ans].
+
+## Effets sur les autres thèmes
+- **Terre** : enrichir un coin y appelle l'ortie ; l'ortie dit donc où la terre est riche.
+- **Racines** : une graine lève même au milieu des racines ; seule l'ombre des plantes basses la gêne.
+- **Eau** : l'étage du haut sèche le premier, donc un été sec coûte des jeunes plants.
+- **Faune** : un coin d'orties nourrit les chenilles, donc les papillons, et détourne les ravageurs du potager.
+- **Hérédité** : dans une même espèce, la lignée la plus douce à manger reste la plus broutée. Les graines portent aussi la profondeur des racines.
+
+## Le coût
+- Il suit le nombre de plantes : c'est donc le frein choisi qui le fixe. Mesure en cours.
+
+## Choix techniques pris
+- Une touffe s'étend une fois par an, au printemps, et une pousse de moins d'un an n'en fait pas d'autre.
+- Les vivaces posées trop à l'ombre à l'ouverture sont remises au clair, sur une autre tuile s'il le faut.
+- Le rossolis pousse dès 0 °C et fait des rosettes filles : sans cela il meurt de vieillesse, sans descendance.
+
+## Sources
+- Touffes et graines : [bourgeons des prairies](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6612937/) ; achillée, [Garden Organic](https://www.gardenorganic.org.uk/weeds/yarrow) ;
+  ortie, [ICL](https://icl-growingsolutions.com/en-gb/?p=93580) ; bambou, [RHS](https://www.rhs.org.uk/plants/types/grasses/bamboo-control). Lues par extraits.
+- Graines d'achillée : [thèse de 1978](https://agris.fao.org/search/ar/records/6765995b6784547a43e3680e), 37 % de levée dans le noir, 85 % à la lumière [un essai], lue par extrait.
+- Ortie et phosphore : [flore biologique, Taylor 2009](https://nora.nerc.ac.uk/id/eprint/8387/), lue par extrait.
+- Insectes spécialistes : [Forister 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4299246), plus de 7 500 espèces ; paon-du-jour : [étude](https://pmc.ncbi.nlm.nih.gov/articles/PMC4416804). Lues par extraits.
+- Thym et escargots : [Linhart et Thompson 1995](https://link.springer.com/article/10.1007/BF00333320), sur l'escargot petit-gris, pas sur la limace ; lu par extrait.
+- Terre fatiguée : [RHS](https://www.rhs.org.uk/prevention-protection/replant-disease), lue par extrait ; la lavande n'est pas dans sa liste.
+
+## Décisions
+### DEC-26 — Une touffe qui court ressort-elle de l'autre côté de l'allée ?
+- **État** : à prendre
+- **Pourquoi** : les racines passent déjà sous l'allée (DEC-13) ; bambou, ortie, menthe et framboisier courent par les leurs.
+- **Options** : A, oui, et la bêche les coupe au bord ; B, non, chaque tuile garde ses touffes
+- **Conseil** : A, c'est la même terre pour tous, et surveiller un bambou est un vrai geste de jardinier.
