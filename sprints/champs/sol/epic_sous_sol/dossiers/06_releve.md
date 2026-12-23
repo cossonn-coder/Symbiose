@@ -30,13 +30,22 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Une espèce trop serrée qui s'affaiblit** : aucun effet en sept ans [n=3 graines].
 - **L'ortie en terre riche seulement** : 16 à 29 pieds au bout de sept ans, contre 92 à 198 [n=3 graines].
 
-## L'essai en cours
-- Dix ans, trois graines de monde, avec tout ensemble : chaque graine a son besoin, chaque ravageur a ses plantes, les vivaces au clair.
+## Dix ans, tout ensemble
+- L'essai réunit : chaque graine a son besoin, chaque ravageur a ses plantes, les touffes à leur vraie vitesse, les vivaces remises au clair.
+- **Plus d'envahissement** : achillée 0 à 10 pieds, ortie 14 à 32, bambou 16 à 18 [dix ans, n=3 graines].
+- **Les vivaces restent** : 30 à 33 sur 36, contre 22 à 25 aujourd'hui [dix ans, n=3 graines].
+- **Mais le trèfle prend le relais** : 147 à 468 pieds, contre 42 à 86 aujourd'hui [dix ans, n=3 graines]. Aucun besoin ne lui avait été donné.
+
+## La même chose, sans graines la première année
+- **Le trèfle se calme** : 39 à 146 pieds ; l'achillée remonte un peu, 1 à 31 [dix ans, n=3 graines].
+- **Les vivaces restent presque autant** : 29 à 33 sur 36 [dix ans, n=3 graines].
+- **Mais la violette disparaît** partout, et la menthe dans deux jardins sur trois [n=3 graines].
 
 ## Les options : ce qui empêche une espèce de tout prendre
 - **A. Chaque graine a son besoin** : terre riche pour l'ortie, plein soleil pour l'achillée, le thym et la lavande. Le terrain décide.
-- **B. Moins de graines pour toutes** : simple, mais l'envahissement vient quand même, plus tard.
-- **C. Une espèce trop serrée s'affaiblit** : naturel aussi, mais sans effet dans l'essai [sept ans, n=3 graines].
+- **B. Le besoin, et l'âge** : en plus, chaque espèce ne sème qu'à l'âge où elle fleurit vraiment, le plus souvent la deuxième année.
+- **C. Moins de graines pour toutes** : simple, mais l'envahissement vient quand même, plus tard.
+- **D. Une espèce trop serrée s'affaiblit** : naturel aussi, mais sans effet dans l'essai [sept ans, n=3 graines].
 
 ## Les options : l'allée
 - **A. Les touffes qui courent la traversent** : bambou, ortie, menthe et framboisier ressortent en face, comme les racines. La bêche les coupe au bord.
@@ -54,7 +63,17 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Hérédité** : dans une même espèce, la lignée la plus douce à manger reste la plus broutée. Les graines portent aussi la profondeur des racines.
 
 ## Le coût
-- Il suit le nombre de plantes : c'est donc le frein choisi qui le fixe. Mesure en cours.
+- Il suit le nombre de plantes, donc le frein choisi.
+- **Avec A** : 10 à 18 % de calcul en plus [dix ans, serveur, n=3 graines].
+- **Avec B** : 3 à 9 % de calcul en moins [mêmes conditions].
+
+## Le conseil
+- **B**, l'âge étant écrit espèce par espèce dans sa fiche, avec sa source : une règle de la plante, pas une règle du jeu.
+- Donner aussi son besoin au trèfle : de la lumière. Dehors, une terre riche en azote fait monter l'herbe, qui lui fait de l'ombre et le chasse.
+
+## Ce qui reste à régler
+- **Le fraisier** disparaît dans tous les essais [n=3 graines] : ses stolons n'étaient pas dans l'essai, il faut les lui donner.
+- **Thym, armoise, rossolis, lavande, menthe et violette** manquent encore dans un à trois jardins sur trois, selon l'essai [n=3 graines]. À reprendre dans le moteur, avec l'eau et les racines neuves.
 
 ## Choix techniques pris
 - Une touffe s'étend une fois par an, au printemps, et une pousse de moins d'un an n'en fait pas d'autre.
@@ -66,11 +85,19 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
   ortie, [ICL](https://icl-growingsolutions.com/en-gb/?p=93580) ; bambou, [RHS](https://www.rhs.org.uk/plants/types/grasses/bamboo-control). Lues par extraits.
 - Graines d'achillée : [thèse de 1978](https://agris.fao.org/search/ar/records/6765995b6784547a43e3680e), 37 % de levée dans le noir, 85 % à la lumière [un essai], lue par extrait.
 - Ortie et phosphore : [flore biologique, Taylor 2009](https://nora.nerc.ac.uk/id/eprint/8387/), lue par extrait.
+- Âge des premières graines : [synthèse sur les vivaces](https://link.springer.com/doi/10.1007/BF02868921), la deuxième année est la plus fréquente, puis la première ; lue par extrait.
+- Trèfle, azote et ombre : [étude australienne de 1962](https://publish.csiro.au/CP/AR9620599), lue par extrait.
 - Insectes spécialistes : [Forister 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4299246), plus de 7 500 espèces ; paon-du-jour : [étude](https://pmc.ncbi.nlm.nih.gov/articles/PMC4416804). Lues par extraits.
 - Thym et escargots : [Linhart et Thompson 1995](https://link.springer.com/article/10.1007/BF00333320), sur l'escargot petit-gris, pas sur la limace ; lu par extrait.
 - Terre fatiguée : [RHS](https://www.rhs.org.uk/prevention-protection/replant-disease), lue par extrait ; la lavande n'est pas dans sa liste.
 
 ## Décisions
+### DEC-25 — Qu'est-ce qui empêche une espèce de tout prendre ?
+- **État** : à prendre
+- **Pourquoi** : avec de vraies graines et sans frein, l'achillée monte à 344 à 507 pieds en dix ans [n=3 graines].
+- **Options** : A, chaque graine a son besoin ; B, le besoin, et chaque espèce ne sème qu'à son âge vrai ; C, moins de graines pour toutes
+- **Conseil** : B, le trèfle se calme et le calcul baisse.
+
 ### DEC-26 — Les touffes qui courent traversent l'allée et ressortent en face ; la bêche les coupe au bord
 - **État** : prise le 2026-12-23
 - **Pourquoi** : bambou, ortie, menthe et framboisier courent par leurs racines, qui passent déjà sous l'allée (DEC-13).
