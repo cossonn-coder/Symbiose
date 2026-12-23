@@ -39,12 +39,15 @@ Ce que porte chacun :
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
 |---|---|---|
+| hors use case | Une pomme cueillie sur un pommier de bord de tuile rend plus de Vigueur qu'avant : est-ce trop ? (Qi du pommier environ ×3 [semaine 52, 4 graines, 1 pied]) | commun 03 |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
 |---|---|---|---|---|
 | commun 01 | 12 % | 16 % | 16 % | 17 % |
 | commun 02 | 16 % | 27 % | 17 % | 18 % |
+| commun 03, reprise après coupure | 42 % | 49 % | 20 % | 21 % |
+| commun 04 | 49 % | | 21 % | |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
