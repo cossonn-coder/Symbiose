@@ -3,6 +3,12 @@
 `sprints/champs/eau/sprint_eau_du_sol/mesures/prototype.diff`) :  python3 -B releve_vraie_vitesse.py <graine> <semaines> [ref]
 `ref` : ce même moteur sans rien changer. `graines=15` : moins de graines par pied (60 sinon). `lasse` : la terre se lasse d'une
 espèce là où elle pousse (pleine en deux ans, moitié oubliée en deux ans) et ses graines et pousses y prennent d'autant moins.
+`an2` : une plante de moins d'un an ne sème pas. `tapis` : la terre se lasse seulement là où l'espèce est SERRÉE (4 voisines à moins d'un
+mètre = plein effet, en deux ans) ; graines et pousses y prennent moins, et les plantes en place y produisent jusqu'à 40 % de moins.
+`image` : garder l'image du jardin faite chaque semaine pour Godot (à mettre pour comparer un temps de calcul aux essais d'avant).
+`riche` : graine ou pousse d'ortie ne prend que si la terre a du phosphore (rien sous 0,6, plein à 1,1).
+`menu` : chaque ravageur a ses plantes préférées (table MENU, valeurs supposées), et le goût pour le joueur ne compte plus pour lui.
+`rossolis` : il pousse dès 0 °C, produit 2,5 au lieu de 2 et fait des rosettes filles à 15 cm par an [supposé].
 Brouillon de mesure, pas du code à reprendre tel quel.
 Ce que l'essai change :
  - une graine lève selon la couverture au sol (tapis bas), plus selon les racines voisines ;
@@ -24,6 +30,23 @@ Su = sys.modules["sim.succession"]
 VITESSE = dict(achillee=20, ortie=50, bambou=100, menthe=50, armoise=30, lierre=50, framboisier=40, thym=15, myrtille=15, sphaigne=15)
 PAS = 40.0          # une nouvelle touffe naît à 40 cm au moins de sa mère ; une espèce lente en fait une tous les deux ou trois ans
 GRAINES = float(next((a[8:] for a in sys.argv if a.startswith('graines=')), 60))   # par pied et par an, avant taux d'espèce et fécondation [réglage d'essai]
+an2, tapis, riche = 'an2' in sys.argv, 'tapis' in sys.argv, 'riche' in sys.argv; lasse = lasse or tapis
+# Part de la bouchée normale que chaque ravageur prend sur une espèce [valeurs supposées, d'après l'écologie : chenilles spécialistes, limaces que le thymol rebute].
+MENU = dict(
+  chenille=(.15, dict(ortie=2.0, moutarde=2.0, bourse_pasteur=1.5, trefle=1.0, minette=1.0, violette=.5, framboisier=.5, fraisier=.3, pommier=1.0, cerisier=1.0, chene=1.0, charme=1.0,
+                      noisetier=1.0, bouleau=1.0, saule=1.0, aulne=.7, hetre=.7, tomate=.5, paturin=.5, dactyle=.5, fetuque=.5)),
+  limace=(1.0, dict(thym=.1, lavande=.1, basilic=1.0, armoise=.2, menthe=.4, fraisier=.4, violette=.5, achillee=.3, ortie=.3, consoude=.7, framboisier=.5, myrtille=.3, lierre=.2, sphaigne=.05,
+                    drosera=.1, jasmin=.3, paturin=.4, dactyle=.4, fetuque=.4, bambou=.3)),
+  puceron=(1.0, dict(thym=.3, lavande=.3, menthe=.7, drosera=.1, sphaigne=.05)))
+if 'menu' in sys.argv:
+    import inspect, sim.effects.herbivorie as H, sim.effects.perturbations as Pe
+    nom_de = {c: k for k, c in P.items()}
+    H.menu = lambda rav, plant: MENU[rav][1].get(nom_de.get(plant.plant_class), MENU[rav][0]) if rav in MENU else 1.0
+    H.facteur_gout = lambda plant: (1.0 - H.K_PARFUM_REPULSIF*(plant.gene("parfum")-1.0))/plant.gene("coriacite_feuille")
+    src = inspect.getsource(H.herbivorie_atteinte); b = "part = att * acc / len(plots)"; assert src.count(b) == 1
+    exec(src.replace(b, b+" * menu(rav.nom, plant)"), H.__dict__); Pe.herbivorie_atteinte = H.herbivorie_atteinte
+if 'rossolis' in sys.argv:
+    from plants import physiologie as Ph; P["drosera"].temp_min_growth = 0.0; Ph.SURCHARGES["Drosera"]["photo_max"] = 2.5; VITESSE["drosera"] = 15
 LASSE = defaultdict(float)      # (tuile, espèce, parcelle) -> lassitude de la terre, de 0 à 1
 if not ref:
     NV = dict(violette=("N",6,1),menthe=("N",8,15),consoude=("N",3,3),framboisier=("N",1,13),myrtille=("SO",7,0),thym=("S",10,13))
@@ -44,7 +67,7 @@ if not ref:
     def rep(self, tile, eco, week, *a, **k):
         for p in list(tile.plants):
             c = p.plant_class
-            if not p.is_alive or not cible(c) or not mur(p): continue
+            if not p.is_alive or not cible(c) or not mur(p) or (an2 and p.age_weeks < 40): continue
             fec = max(p.fecondation, .5) if c is P["violette"] else p.fecondation   # fleurs fermées de la violette : sans insecte
             r0,c0 = p.position; n = GRAINES*p.taux_graines()*fec
             n = int(n) + (_hash_noise(seed, week*71, r0, c0) < n-int(n))
@@ -54,6 +77,7 @@ if not ref:
                 an = 2*math.pi*_hash_noise(seed, week*73, r0*1009+i, c0); d = 150*math.sqrt(_hash_noise(seed, week*79, r0*1009+i, c0))
                 r,q = int((p.y_cm+d*math.sin(an))//50), int((p.x_cm+d*math.cos(an))//50)
                 if lasse and _hash_noise(seed, week*101, r0*1009+i, c0) < LASSE.get((tile.tile_id, c, (r,q)), 0.0): continue
+                if riche and c is P['ortie'] and tile.is_valid_plot(r,q) and _hash_noise(seed, week*107, r0*1009+i, c0) >= (eco.p.at_plot(r,q)-.6)/.5: continue
                 if tile.is_valid_plot(r,q): deposer_grain_sauvage(tile, r, q, grain_sauvage(c, g, x, "chute", week, None, None, F))
         return orig(self, tile, eco, week, *a, **k)
     Mo.MortaliteMixin._reproduction = rep
@@ -73,6 +97,7 @@ if not ref:
             tr, tc = Cl._plot_of(x, y)
             if not tile.is_valid_plot(tr, tc) or eco.couverture_sol.at_plot(tr, tc) >= Cl.COUVERTURE_SATURATION: continue
             if lasse and h(103) < LASSE.get((tile.tile_id, m.plant_class, (tr,tc)), 0.0): continue
+            if riche and k == 'ortie' and h(109) >= (eco.p.at_plot(tr,tc)-.6)/.5: continue
             if any(q.is_alive and q.plant_class is m.plant_class and math.hypot(q.x_cm-x, q.y_cm-y) < .8*PAS for q in tile.plants): continue
             f = tile.add_plant(m.plant_class, tr, tc)
             if f is None: continue
@@ -83,8 +108,18 @@ if not ref:
 from tools.simserver.server import SimServer
 from tools.simserver.chronique import _cle
 s = SimServer(); assert s.cmd_init({"config":"full","seed":seed}).get("ok"); g = s.engine.game_state
+if 'image' not in sys.argv: s._snapshot = lambda *a, **k: {}     # l'image envoyée à Godot, inutile ici (15 % du temps)
 viv = lambda p: getattr(p.plant_class,'life_cycle','perennial') == 'perennial'
 tous = lambda: {id(p):(p,_cle(p),t.tile_id) for t in g["tiles"] for p in t.plants if p.is_alive}
+TU = {}
+if tapis:
+    import sim.engine.croissance as Cr
+    sb = Cr.semaine_bilan
+    def bilan(p, **k):
+        t = TU.get(id(p))
+        if t is not None: k['f_allelo'] *= 1 - .4*LASSE.get((t, p.plant_class, p.position), 0.0)
+        return sb(p, **k)
+    Cr.semaine_bilan = bilan
 cur = tous(); garde = dict(cur); dep = sorted({k for p,k,_ in cur.values() if viv(p)}); nes = Counter(); traj = defaultdict(list); ms = []
 t0 = time.process_time()
 for w in range(N):
@@ -94,15 +129,27 @@ for w in range(N):
         for x in list(LASSE):
             LASSE[x] *= .5**(1/104)
             if LASSE[x] < .01: del LASSE[x]
-        for x in {(t, p.plant_class, pl) for p,k,t in ap.values() for pl in (*p.foliar_plots, p.position)}: LASSE[x] = min(1.0, LASSE[x] + 1/104)
+        if not tapis:
+            for x in {(t, p.plant_class, pl) for p,k,t in ap.values() for pl in (*p.foliar_plots, p.position)}: LASSE[x] = min(1.0, LASSE[x] + 1/104)
+        else:
+            gr = defaultdict(list); dose = {}
+            for p,k,t in ap.values():
+                if viv(p) and not getattr(p.plant_class,'ligneux',False): gr[t, p.plant_class].append(p)
+            for (t,c), ps in gr.items():
+                for p in ps:
+                    v = min(1.0, sum(math.hypot(q.x_cm-p.x_cm, q.y_cm-p.y_cm) < 100 for q in ps if q is not p)/4)
+                    for pl in {*p.foliar_plots, p.position}: dose[t,c,pl] = max(v, dose.get((t,c,pl),0.0))
+            for x,v in dose.items():
+                if v: LASSE[x] = min(1.0, LASSE[x] + v/104)
+            TU.clear(); TU.update({i: t for i,(p,k,t) in ap.items()})
     for i,(p,k,t) in ap.items():
         if i not in garde: nes[k] += 1; garde[i] = (p,k,t)
     if w%52 == 51:
         c = Counter(k for _,k,_ in ap.values())
         for k in dep: traj[k].append(c[k])
 fin = tous(); c = Counter(k for _,k,_ in fin.values())
-print(f"graine {seed} {'référence' if ref else f'vraie vitesse, graines {GRAINES:.0f}, terre qui se lasse {lasse}'} : {N//52} ans, plantes {sum(c.values())}, vivaces posées encore là {sum(k in c for k in dep)} sur {len(dep)}, "
-      f"CPU {(time.process_time()-t0)/60:.1f} min, semaine médiane an 5 {sorted(ms[208:260])[26] if N>=260 else 0:.0f} ms, dernier an {sorted(ms[-52:])[26]:.0f} ms")
+print(f"graine {seed} {'référence' if ref else f'vraie vitesse, graines {GRAINES:.0f}, terre qui se lasse {lasse}, an2 {an2}, tapis {tapis}, ortie en terre riche {riche}, menu {'menu' in sys.argv}, rossolis {'rossolis' in sys.argv}'} : {N//52} ans, plantes {sum(c.values())}, vivaces posées encore là {sum(k in c for k in dep)} sur {len(dep)}, "
+      f"CPU {(time.process_time()-t0)/60:.1f} min, semaine médiane an 5 {sorted(ms[208:260])[26] if N>=260 else 0:.0f} ms, dernier an {sorted(ms[-52:])[len(ms[-52:])//2]:.0f} ms")
 print("disparues :", ', '.join(k for k in dep if k not in c)); print("les plus nombreuses :", c.most_common(8))
 for k in dep: print(f"  {k:12s} nées {nes[k]:4d}  chaque année {traj[k]}")
 for k in ('bambou','ortie','achillee'):
