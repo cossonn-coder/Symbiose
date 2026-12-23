@@ -7,12 +7,13 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
 |---|---|---|
 | ① gabarits, agent testeur, `/verifier` | `01_verification.md` | fait le 2026-12-23 |
 | ② agent scrummaster, `/epic`, raccords | `02_epic.md` | fait le 2026-12-23 |
-| ③ capteur de quota, arrêt propre, reprise | `03_quota.md` | à faire |
+| ③ capteur de quota, arrêt propre, reprise | `03_quota.md` | fait le 2026-12-23 |
 | ④ page interactive pour téléphone | `04_page.md` | à faire |
 | ⑤ essai à blanc, défauts glissés exprès | `05_essai_a_blanc.md` | à faire |
 
 ## À prouver en route (pas acquis)
-- Quota : mise à jour pendant qu'un sous-agent travaille ; avertissement reçu par lui (③).
+- Quota (③) : le vrai relevé `/tmp/cc-quota.json`, jamais vu encore : la barre d'état n'a pas tourné pendant ③. À regarder dès le retour à la session principale.
+  Réveil par `sleep` en arrière-plan après un arrêt voulu : non mesuré.
 - Agents imbriqués (⑤) : doc lue en résumé seulement.
 
 ## Prouvé
@@ -20,6 +21,11 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
   soit approuvé dans Claude Code (c'est le cas). Sûr pour Read/Write/Edit (liste de ce qui est permis) ; sur Bash, il ne reconnaît que les chemins visibles.
 - **Agent neuf dans une session déjà ouverte (pour ⑤) : visible dans la session principale**, une fois terminé le sous-agent qui l'a créé (constaté par l'orchestrateur le
   2026-12-23, `testeur` et `/verifier` annoncés disponibles). Il ne l'était PAS depuis le sous-agent de ① lui-même (« Agent type 'testeur' not found »).
+- **Barre d'état pendant qu'un sous-agent travaille (③) : NON, elle ne bouge pas.** Relevé de la session principale daté de 12:04:04, inchangé à chaque
+  contrôle jusqu'à 12:08:32 [une seule session, un seul tronçon]. La doc le confirme (« can go quiet when the main session is idle »).
+- **Hook dans un sous-agent (③) : OUI**, avec le `session_id` de la session PRINCIPALE, plus un `agent_id` et un `agent_type` propres. Avertissement de
+  `quota-warn.sh` reçu en vrai par le sous-agent de ③, sur un relevé simulé, une fois et pas à l'appel suivant.
+- Conséquence : l'avertissement en route ne part que si une autre session rafraîchit le relevé. La protection est la marge prise avant de lancer.
 
 ## Ordre
 Séquentiel. Viser moins de 100 échanges par tronçon (conception §7).
@@ -46,8 +52,22 @@ Tout se lance de la racine, en `python3 -B`. Sortie 0 = conforme, 1 = fautes, 2 
 - Pour ③ : `/epic` appelle déjà `tools/verif/quota.sh` avant chaque relecture, sprint et correction ; y préciser la sortie du script. Pour ④ : rien n'y parle encore de la page.
 - Lecture à froid : trois agents `general-purpose` [aucune exécution réelle], preuves en résumé dans le §REPRISE.
 
+## Livré par ③, à savoir pour la suite
+- Hors dépôt, `~/.claude/hooks/` : `context-monitor.sh` écrit aussi `/tmp/cc-quota.json` (usage, remise à zéro, date du relevé, par fenêtre) et l'affiche ;
+  `quota-warn.sh`, neuf, branché en PreToolUse dans `~/.claude/settings.json`, pour TOUTES les sessions ; `context-warn.sh` inchangé.
+  Sauvegardes à côté des originaux : `context-monitor.sh`, `context-warn.sh` et `settings.json`, suffixe `.sauvegarde-2026-12-23`.
+- `tools/verif/quota.sh [epic]` : sortie 0 `CONTINUER`, 1 `S'ARRÊTER, reprise …` avec la commande `sleep` de réveil, 2 `ON NE SAIT PAS`.
+  Marge = 2 fois le plus gros tronçon de « Quota mesuré » (`00_epic.md`). Moins de 3 lignes : 20 % [supposé] pour 5 h, 3 % [supposé] pour 7 j.
+  Donc arrêt au-delà de 60 % [départ supposé] sur 5 h, 94 % [départ supposé] sur 7 j. `CC_QUOTA_FILE` vise un relevé simulé (pour ⑤).
+- Avertissement à 90 % [seuil non calibré] sur 5 h, 97 % [seuil non calibré] sur 7 j.
+- Règle d'arrêt et de reprise dans `/epic` §3 a et arrêt 4 ; `/sprint-auto` §1bis aussi (hors kickoff, mais lui seul passe entre deux tronçons).
+- Vu, non touché : `context-warn.sh` lit le contexte de la session principale même dans un sous-agent, et n'avertit qu'une fois par session : un sous-agent
+  peut donc recevoir l'alerte à la place de la session principale.
+- Possible, à décider par Nico : `refreshInterval` sur la barre d'état la ferait tourner pendant l'attente. Non essayé (hors autorisation) ; rien ne dit que
+  l'usage du sous-agent y serait compté, et un vieux chiffre prendrait une date fraîche.
+
 ## §REPRISE
-① et ② faits, golden `bce813af…` inchangé. Lecture à froid de `/epic` sur des `00_epic.md` d'exemple : les quatre étapes et les reprises (`en cours`, `à vérifier`, `correction`)
-donnent le bon geste suivant ; les trous signalés (contestation du codeur, déblocage, échec en recette, priorité du tableau) sont corrigés dans le skill.
-Pas encore joué en vrai : `/epic`, le scrummaster, `/verifier` de bout en bout (⑤). Suite : ③. Après ⑤ : `/epic sous-sol`, premier epic
+①, ② et ③ faits, golden `bce813af…` inchangé. ③ : `quota.sh` juste sur relevés simulés faible, haut, absent, périmé, illisible ; sans quota, les scripts
+d'avant donnent la même sortie que leurs sauvegardes. **D'abord** : `cat /tmp/cc-quota.json` puis `tools/verif/quota.sh` dans la session principale, pour voir le vrai relevé.
+Pas encore joué en vrai : `/epic`, le scrummaster, `/verifier` de bout en bout (⑤). Suite : ④. Après ⑤ : `/epic sous-sol`, premier epic
 (D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.

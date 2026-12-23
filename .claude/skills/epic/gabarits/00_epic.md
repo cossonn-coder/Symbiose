@@ -24,5 +24,12 @@
 |---|---|---|
 | UC-1 | la terre arrosée ne doit pas paraître boueuse | `sprint_exemple_reserve` |
 
+## Quota mesuré
+<!-- Lu par tools/verif/quota.sh : pourcentages utilisés, avant et après chaque codeur. `remise` si une remise à zéro tombe entre les deux.
+     Première cellule sans accents graves : ce n'est pas la liste des sprints. -->
+| Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
+|---|---|---|---|---|
+| sprint_exemple_reserve ① | 12 | 21 | 30 | 31 |
+
 ## §REPRISE
 Ligne de base faite. `sprint_exemple_reserve` en cours : lancer `/sprint-auto` pour ses tronçons restants.

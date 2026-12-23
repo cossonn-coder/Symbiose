@@ -74,6 +74,9 @@ change pas :
 - **Consigne de chaque sous-agent** (§2a), à ajouter : « N'écris rien dans le
   dossier `verif/` de l'epic. Note tes découvertes dans `00_etat.md`. » Au §2b,
   vérifie que `verif/` n'a pas bougé ; sinon c'est un échec bloquant.
+- **Quota** : avant chaque tronçon, `tools/verif/quota.sh <epic>`, puis usage avant et après
+  dans « Quota mesuré » du `00_epic.md` (règle du skill `/epic`, §3 a). Il dit de s'arrêter, ou
+  un sous-agent s'est arrêté sur l'avertissement : pas de tronçon suivant, retour à `/epic`, arrêt 4.
 - **Points F5** : pas de liste à Nico. Verse chacun dans le tableau « À regarder à la
   recette » du `00_epic.md`, en face de son use case (« hors use case » sinon).
 - **À la fin (§3) ou sur échec bloquant (§4)** : pas de rapport final à Nico. Commite

@@ -75,7 +75,13 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
 | `correction n` | a. quota ; e. un codeur neuf | `à vérifier, n` (n corrections faites) |
 | `à trier` | f. scrummaster mission 4 ; commit, `git push origin main` | `conforme`, puis sprint suivant |
 
-- **a. Quota** : `tools/verif/quota.sh`. Il dit de s'arrêter → arrêt propre. Absent ou muet → continuer, en le disant.
+- **a. Quota** : `tools/verif/quota.sh <epic>`, la 1ʳᵉ ligne et la sortie font foi :
+  - `CONTINUER` (0) → on lance ;
+  - `S'ARRÊTER, reprise …` (1) → arrêt 4 ;
+  - `ON NE SAIT PAS` (2) → le relancer une fois ; toujours pareil → continuer, en le disant. Ne jamais supposer un chiffre.
+  Noter l'usage avant et après chaque codeur (tronçon de `/sprint-auto`, correction) dans « Quota mesuré » de `00_epic.md` : c'est ce qui
+  règle la marge. Remise à zéro entre les deux : écrire `remise` à la place du chiffre d'après.
+  Le relevé ne bouge pas pendant qu'un sous-agent travaille : c'est la marge prise avant qui protège, pas l'avertissement en route.
 - **d. Conclusion de `/verifier`** (il commite lui-même ses verdicts). Une exigence d'un sprint précédent qui retombe se corrige dans le sprint en cours :
   - *conforme* → `à trier` ;
   - *à corriger* → `correction 1`, ou `correction 2` après `à vérifier, 1`. Après `à vérifier, 2` → arrêt.
@@ -96,8 +102,10 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
    → état `bloqué (<état d'avant>)`, question dans §REPRISE, commit et push du sain, puis à Nico : **ce qui bloque, les options, le conseil**.
    Sa réponse s'écrit d'abord (décision datée, exigence ou kickoff mis à jour), puis la boucle reprend à l'état d'avant.
    S'il demande une nouvelle tentative après deux corrections, le compte repart : `correction 1`.
-4. Quota : finir le pas en cours, commiter, écrire l'heure de reprise dans §REPRISE, s'arrêter. Aucune question.
-   Session ouverte : Claude Code repart seul ; sinon Nico tape `/epic <nom>`.
+4. Quota, sur réponse du script ou parce qu'un agent s'est arrêté sur l'avertissement : finir le pas en cours sans lancer d'agent, écrire l'heure de
+   reprise dans §REPRISE, commiter. L'état du sprint ne change pas ; un travail inachevé reste non commité, « Reprise après une coupure » s'en charge.
+   Puis lancer en arrière-plan (`run_in_background`) la commande `sleep` donnée par le script, et s'arrêter sans question. À son réveil, repartir du §0.
+   Claude Code ne repart seul qu'après une vraie coupure, pas après un arrêt voulu. Session fermée : Nico tape `/epic <nom>`.
 
 Rien d'autre n'arrête l'epic. Un point à voir à l'écran attend la recette.
 
