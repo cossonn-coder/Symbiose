@@ -1,0 +1,290 @@
+== 42 violette (6, 1) mort 56
+  trim 0  allelo 1.00 oidium 0.00 net 1.27 lum 0.66 nut 1.00 eau 1.44 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.32 lum 0.70 nut 0.96 eau 1.24 rés 0.93 feuil 0.88
+  trim 2  allelo 1.00 oidium 0.00 net -0.10 lum 0.73 nut 0.89 eau 1.15 rés 0.52 feuil 0.65
+  trim 3  allelo 1.00 oidium 0.00 net -0.05 lum 0.65 nut 0.84 eau 1.50 rés 0.14 feuil 0.32
+  trim 4  allelo 1.00 oidium 0.00 net -0.16 lum 0.73 nut 0.79 eau 1.74 rés 0.04 feuil 0.05
+  pertes {'feui s1 apply_mutations': 1.82, 'feui s0 apply_mutations': 1.52, 'rese s1 maj_bilan': 0.64, 'rese s0 maj_bilan': 0.47, 'rese s0 apply_mutations': 0.24, 'feui s2 apply_mutations': 0.13, 'rese s2 maj_bilan': 0.09, 'rese s1 apply_mutations': 0.08}
+== 42 framboisier (1, 13) mort None
+  trim 0  allelo 1.00 oidium 0.00 net 1.69 lum 0.40 nut 1.00 eau 1.47 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 1.22 lum 0.49 nut 0.99 eau 1.18 rés 0.98 feuil 0.99
+  trim 2  allelo 1.00 oidium 0.00 net 0.53 lum 0.45 nut 0.87 eau 0.99 rés 0.98 feuil 1.00
+  trim 3  allelo 1.00 oidium 0.00 net -0.03 lum 0.39 nut 0.83 eau 1.39 rés 0.90 feuil 0.98
+  trim 4  allelo 1.00 oidium 0.00 net 0.31 lum 0.46 nut 0.75 eau 1.69 rés 0.90 feuil 1.00
+  trim 5  allelo 1.00 oidium 0.00 net 0.73 lum 0.55 nut 0.76 eau 1.11 rés 0.99 feuil 1.00
+  trim 6  allelo 0.99 oidium 0.00 net 0.23 lum 0.47 nut 0.72 eau 0.82 rés 0.95 feuil 1.00
+  trim 7  allelo 0.96 oidium 0.00 net -0.05 lum 0.40 nut 0.59 eau 1.01 rés 0.84 feuil 0.96
+  trim 8  allelo 0.98 oidium 0.00 net -0.01 lum 0.46 nut 0.53 eau 1.45 rés 0.75 feuil 0.97
+  trim 9  allelo 1.00 oidium 0.00 net 0.29 lum 0.55 nut 0.57 eau 1.06 rés 0.77 feuil 1.00
+  trim 10  allelo 0.99 oidium 0.00 net 0.00 lum 0.47 nut 0.56 eau 1.00 rés 0.83 feuil 1.00
+  trim 11  allelo 1.00 oidium 0.00 net -0.04 lum 0.41 nut 0.68 eau 1.39 rés 0.70 feuil 1.00
+  trim 12  allelo 1.00 oidium 0.00 net 0.10 lum 0.46 nut 0.63 eau 1.75 rés 0.66 feuil 1.00
+  trim 13  allelo 1.00 oidium 0.00 net 0.15 lum 0.54 nut 0.53 eau 1.25 rés 0.72 feuil 1.00
+  trim 14  allelo 1.00 oidium 0.00 net 0.01 lum 0.47 nut 0.52 eau 0.93 rés 0.71 feuil 1.00
+  trim 15  allelo 1.00 oidium 0.00 net -0.05 lum 0.41 nut 0.63 eau 1.40 rés 0.61 feuil 0.98
+  trim 16  allelo 1.00 oidium 0.00 net 0.03 lum 0.46 nut 0.67 eau 1.59 rés 0.55 feuil 0.98
+  pertes {'feui s0 apply_mutations': 0.57, 'feui s2 apply_mutations': 0.54, 'feui s6 apply_mutations': 0.53, 'feui s4 apply_mutations': 0.48, 'rese s6 maj_bilan': 0.29, 'rese s4 maj_bilan': 0.29, 'feui s1 apply_mutations': 0.26, 'rese s2 maj_bilan': 0.26}
+== 42 menthe (8, 15) mort 72
+  trim 0  allelo 0.97 oidium 0.00 net 1.70 lum 0.40 nut 1.00 eau 1.43 rés 1.00 feuil 1.00
+  trim 1  allelo 0.93 oidium 0.00 net 0.81 lum 0.43 nut 0.94 eau 1.21 rés 0.97 feuil 0.97
+  trim 2  allelo 0.81 oidium 0.00 net 0.25 lum 0.44 nut 0.73 eau 1.01 rés 0.96 feuil 1.00
+  trim 3  allelo 0.73 oidium 0.00 net -0.04 lum 0.34 nut 0.42 eau 1.32 rés 0.82 feuil 0.89
+  trim 4  allelo 0.69 oidium 0.00 net -0.27 lum 0.37 nut 0.40 eau 1.59 rés 0.64 feuil 0.99
+  trim 5  allelo 0.66 oidium 0.00 net -0.58 lum 0.44 nut 0.40 eau 1.00 rés 0.18 feuil 0.99
+  pertes {'feui s0 apply_mutations': 1.11, 'feui s2 apply_mutations': 0.9, 'feui s1 apply_mutations': 0.85, 'rese s2 maj_bilan': 0.77, 'rese s1 maj_bilan': 0.3, 'rese s0 maj_bilan': 0.24, 'rese s0 apply_mutations': 0.07, 'rese s2 apply_mutations': 0.03}
+== 42 armoise (14, 8) mort None
+  trim 0  allelo 0.99 oidium 0.00 net 1.18 lum 0.33 nut 1.00 eau 1.46 rés 1.00 feuil 1.00
+  trim 1  allelo 0.99 oidium 0.00 net 0.42 lum 0.28 nut 0.96 eau 1.32 rés 0.99 feuil 1.00
+  trim 2  allelo 0.98 oidium 0.00 net 0.44 lum 0.36 nut 0.89 eau 1.29 rés 0.99 feuil 1.00
+  trim 3  allelo 0.98 oidium 0.00 net -0.03 lum 0.89 nut 0.86 eau 1.59 rés 0.90 feuil 0.99
+  trim 4  allelo 0.98 oidium 0.00 net 0.23 lum 0.41 nut 0.76 eau 1.82 rés 0.90 feuil 1.00
+  trim 5  allelo 0.98 oidium 0.00 net 0.22 lum 0.31 nut 0.76 eau 1.49 rés 0.99 feuil 1.00
+  trim 6  allelo 0.98 oidium 0.00 net 0.20 lum 0.38 nut 0.80 eau 1.50 rés 0.96 feuil 1.00
+  trim 7  allelo 0.98 oidium 0.00 net -0.05 lum 0.91 nut 0.80 eau 1.63 rés 0.82 feuil 0.99
+  trim 8  allelo 0.98 oidium 0.00 net 0.08 lum 0.41 nut 0.72 eau 1.87 rés 0.76 feuil 0.99
+  trim 9  allelo 0.98 oidium 0.00 net 0.25 lum 0.31 nut 0.73 eau 1.65 rés 0.98 feuil 1.00
+  trim 10  allelo 0.98 oidium 0.00 net 0.07 lum 0.38 nut 0.66 eau 1.71 rés 0.96 feuil 1.00
+  trim 11  allelo 0.98 oidium 0.00 net -0.04 lum 0.91 nut 0.75 eau 1.88 rés 0.84 feuil 1.00
+  trim 12  allelo 0.98 oidium 0.00 net 0.14 lum 0.41 nut 0.71 eau 1.89 rés 0.80 feuil 1.00
+  trim 13  allelo 0.98 oidium 0.00 net 0.03 lum 0.31 nut 0.64 eau 1.56 rés 0.92 feuil 1.00
+  trim 14  allelo 0.98 oidium 0.00 net 0.05 lum 0.38 nut 0.66 eau 1.41 rés 0.96 feuil 1.00
+  trim 15  allelo 0.98 oidium 0.00 net -0.04 lum 0.91 nut 0.78 eau 1.73 rés 0.81 feuil 1.00
+  trim 16  allelo 0.98 oidium 0.00 net 0.05 lum 0.42 nut 0.75 eau 1.85 rés 0.75 feuil 1.00
+  pertes {'rese s6 maj_bilan': 0.24, 'rese s7 maj_bilan': 0.22, 'rese s3 maj_bilan': 0.22, 'rese s5 maj_bilan': 0.2, 'rese s2 maj_bilan': 0.16, 'feui s6 apply_mutations': 0.15, 'feui s2 apply_mutations': 0.14, 'feui s4 apply_mutations': 0.14}
+== 42 myrtille (7, 0) mort 192
+  trim 0  allelo 1.00 oidium 0.00 net 1.70 lum 1.00 nut 1.00 eau 0.94 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.44 lum 0.94 nut 0.74 eau 0.78 rés 0.94 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net 0.33 lum 0.96 nut 0.66 eau 0.73 rés 0.85 feuil 0.90
+  trim 3  allelo 1.00 oidium 0.00 net -0.05 lum 0.99 nut 0.62 eau 0.97 rés 0.83 feuil 0.57
+  trim 4  allelo 1.00 oidium 0.00 net 0.14 lum 0.83 nut 0.53 eau 1.17 rés 0.70 feuil 0.94
+  trim 5  allelo 1.00 oidium 0.00 net 0.17 lum 0.80 nut 0.57 eau 0.84 rés 0.67 feuil 1.00
+  trim 6  allelo 1.00 oidium 0.00 net 0.27 lum 0.68 nut 0.63 eau 0.83 rés 0.73 feuil 0.98
+  trim 7  allelo 1.00 oidium 0.00 net -0.05 lum 0.97 nut 0.64 eau 0.94 rés 0.72 feuil 0.94
+  trim 8  allelo 1.00 oidium 0.00 net 0.04 lum 0.71 nut 0.57 eau 1.18 rés 0.65 feuil 0.99
+  trim 9  allelo 1.00 oidium 0.00 net 0.25 lum 0.94 nut 0.59 eau 0.93 rés 0.52 feuil 1.00
+  trim 10  allelo 1.00 oidium 0.00 net 0.08 lum 0.85 nut 0.54 eau 0.94 rés 0.34 feuil 0.98
+  trim 11  allelo 1.00 oidium 0.00 net -0.04 lum 0.99 nut 0.57 eau 1.17 rés 0.31 feuil 0.92
+  trim 12  allelo 1.00 oidium 0.00 net 0.05 lum 0.73 nut 0.50 eau 1.27 rés 0.24 feuil 0.99
+  trim 13  allelo 1.00 oidium 0.00 net 0.06 lum 0.68 nut 0.51 eau 0.92 rés 0.12 feuil 1.00
+  trim 14  allelo 1.00 oidium 0.00 net 0.12 lum 0.92 nut 0.52 eau 0.77 rés 0.03 feuil 0.94
+  pertes {'feui s4 apply_mutations': 1.6, 'feui s0 apply_mutations': 1.04, 'feui s1 apply_mutations': 0.97, 'feui s6 apply_mutations': 0.94, 'feui s2 apply_mutations': 0.9, 'feui s7 apply_mutations': 0.55, 'rese s4 maj_bilan': 0.51, 'rese s2 maj_bilan': 0.46}
+== 42 fraisier (5, 14) mort 28
+  trim 0  allelo 1.00 oidium 0.00 net 1.66 lum 0.65 nut 1.00 eau 1.35 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.12 lum 0.75 nut 0.81 eau 0.66 rés 0.83 feuil 0.70
+  trim 2  allelo 1.00 oidium 0.00 net -0.91 lum 0.75 nut 0.71 eau 0.37 rés 0.03 feuil 0.08
+  pertes {'feui s0 apply_mutations': 2.04, 'rese s0 maj_bilan': 0.81, 'rese s0 apply_mutations': 0.26, 'feui s1 apply_mutations': 0.17, 'rese s1 maj_bilan': 0.16, 'rese s1 apply_mutations': 0.03}
+== 42 thym (10, 13) mort 139
+  trim 0  allelo 0.98 oidium 0.00 net 1.62 lum 1.00 nut 1.00 eau 1.44 rés 1.00 feuil 1.00
+  trim 1  allelo 0.93 oidium 0.00 net 0.96 lum 1.00 nut 0.95 eau 1.10 rés 0.98 feuil 1.00
+  trim 2  allelo 0.83 oidium 0.00 net 0.60 lum 1.00 nut 0.86 eau 0.53 rés 0.98 feuil 1.00
+  trim 3  allelo 0.76 oidium 0.00 net -0.03 lum 1.00 nut 0.79 eau 0.68 rés 0.96 feuil 1.00
+  trim 4  allelo 0.72 oidium 0.00 net 0.14 lum 1.00 nut 0.73 eau 1.01 rés 0.93 feuil 1.00
+  trim 5  allelo 0.68 oidium 0.00 net -0.05 lum 1.00 nut 0.74 eau 0.51 rés 0.78 feuil 1.00
+  trim 6  allelo 0.65 oidium 0.00 net 0.18 lum 1.00 nut 0.82 eau 0.53 rés 0.58 feuil 1.00
+  trim 7  allelo 0.63 oidium 0.00 net -0.08 lum 1.00 nut 0.86 eau 0.78 rés 0.53 feuil 0.94
+  trim 8  allelo 0.61 oidium 0.00 net -0.08 lum 1.00 nut 0.81 eau 1.27 rés 0.28 feuil 0.97
+  trim 9  allelo 0.59 oidium 0.00 net 0.01 lum 1.00 nut 0.80 eau 1.13 rés 0.11 feuil 1.00
+  trim 10  allelo 0.58 oidium 0.00 net 0.02 lum 1.00 nut 0.65 eau 1.02 rés 0.01 feuil 0.98
+  pertes {'feui s2 apply_mutations': 1.46, 'feui s4 apply_mutations': 1.06, 'feui s0 apply_mutations': 0.79, 'feui s1 apply_mutations': 0.7, 'rese s2 maj_bilan': 0.63, 'rese s4 maj_bilan': 0.6, 'feui s3 apply_mutations': 0.45, 'rese s1 maj_bilan': 0.31}
+== 42 lavande (10, 9) mort 207
+  trim 0  allelo 0.98 oidium 0.00 net 1.62 lum 0.92 nut 1.00 eau 1.95 rés 1.00 feuil 1.00
+  trim 1  allelo 0.94 oidium 0.00 net 1.15 lum 0.74 nut 1.00 eau 1.74 rés 0.99 feuil 1.00
+  trim 2  allelo 0.84 oidium 0.00 net 0.53 lum 0.76 nut 1.00 eau 1.60 rés 0.98 feuil 1.00
+  trim 3  allelo 0.77 oidium 0.00 net -0.04 lum 0.99 nut 1.00 eau 1.79 rés 0.85 feuil 1.00
+  trim 4  allelo 0.72 oidium 0.00 net 0.35 lum 0.88 nut 1.00 eau 1.95 rés 0.88 feuil 1.00
+  trim 5  allelo 0.68 oidium 0.00 net 0.46 lum 0.78 nut 1.00 eau 1.64 rés 0.97 feuil 1.00
+  trim 6  allelo 0.65 oidium 0.00 net 0.22 lum 0.82 nut 1.00 eau 1.62 rés 0.96 feuil 1.00
+  trim 7  allelo 0.63 oidium 0.00 net -0.05 lum 0.98 nut 1.00 eau 1.76 rés 0.84 feuil 0.95
+  trim 8  allelo 0.61 oidium 0.00 net 0.08 lum 0.97 nut 1.00 eau 2.05 rés 0.73 feuil 0.93
+  trim 9  allelo 0.59 oidium 0.00 net 0.31 lum 0.79 nut 1.00 eau 1.93 rés 0.82 feuil 1.00
+  trim 10  allelo 0.58 oidium 0.00 net -0.07 lum 0.68 nut 0.84 eau 1.91 rés 0.81 feuil 1.00
+  trim 11  allelo 0.56 oidium 0.00 net -0.04 lum 0.98 nut 0.97 eau 2.12 rés 0.67 feuil 1.00
+  trim 12  allelo 0.55 oidium 0.00 net -0.09 lum 0.63 nut 0.92 eau 2.22 rés 0.53 feuil 1.00
+  trim 13  allelo 0.55 oidium 0.00 net -0.12 lum 0.64 nut 0.78 eau 1.96 rés 0.39 feuil 1.00
+  trim 14  allelo 0.54 oidium 0.00 net -0.16 lum 0.51 nut 0.76 eau 1.81 rés 0.21 feuil 1.00
+  trim 15  allelo 0.54 oidium 0.00 net -0.12 lum 0.96 nut 0.95 eau 2.04 rés 0.05 feuil 1.00
+  pertes {'feui s4 apply_mutations': 1.02, 'feui s2 apply_mutations': 0.97, 'feui s0 apply_mutations': 0.48, 'rese s6 maj_bilan': 0.47, 'rese s4 maj_bilan': 0.44, 'rese s2 maj_bilan': 0.41, 'feui s6 apply_mutations': 0.38, 'feui s3 apply_mutations': 0.37}
+== 7 violette (6, 1) mort 61
+  trim 0  allelo 1.00 oidium 0.00 net 1.27 lum 0.70 nut 1.00 eau 1.43 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.65 lum 0.75 nut 0.95 eau 1.19 rés 0.96 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net 0.14 lum 0.78 nut 0.87 eau 0.94 rés 0.85 feuil 0.99
+  trim 3  allelo 1.00 oidium 0.00 net -0.04 lum 0.70 nut 0.86 eau 1.12 rés 0.62 feuil 0.50
+  trim 4  allelo 1.00 oidium 0.00 net -0.38 lum 0.80 nut 0.70 eau 1.23 rés 0.34 feuil 0.12
+  pertes {'feui s1 apply_mutations': 2.16, 'feui s0 apply_mutations': 2.0, 'feui s2 apply_mutations': 0.94, 'rese s1 maj_bilan': 0.6, 'rese s2 maj_bilan': 0.57, 'rese s0 maj_bilan': 0.46, 'rese s0 apply_mutations': 0.2, 'rese s1 apply_mutations': 0.05}
+== 7 framboisier (1, 13) mort 163
+  trim 0  allelo 1.00 oidium 0.00 net 0.15 lum 0.17 nut 1.00 eau 1.46 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.00 lum 0.18 nut 1.00 eau 1.28 rés 0.96 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net -0.02 lum 0.20 nut 1.00 eau 1.08 rés 0.95 feuil 1.00
+  trim 3  allelo 1.00 oidium 0.00 net -0.04 lum 0.20 nut 1.00 eau 1.20 rés 0.84 feuil 0.94
+  trim 4  allelo 1.00 oidium 0.00 net 0.00 lum 0.21 nut 0.83 eau 1.27 rés 0.75 feuil 0.99
+  trim 5  allelo 1.00 oidium 0.00 net -0.13 lum 0.21 nut 0.77 eau 1.14 rés 0.63 feuil 1.00
+  trim 6  allelo 1.00 oidium 0.00 net -0.15 lum 0.21 nut 0.75 eau 0.99 rés 0.47 feuil 1.00
+  trim 7  allelo 1.00 oidium 0.00 net -0.05 lum 0.20 nut 0.96 eau 1.02 rés 0.36 feuil 0.98
+  trim 8  allelo 0.99 oidium 0.00 net -0.08 lum 0.21 nut 0.81 eau 1.26 rés 0.26 feuil 0.99
+  trim 9  allelo 1.00 oidium 0.00 net 0.08 lum 0.21 nut 0.89 eau 1.34 rés 0.20 feuil 1.00
+  trim 10  allelo 1.00 oidium 0.00 net -0.07 lum 0.21 nut 0.92 eau 1.29 rés 0.20 feuil 1.00
+  trim 11  allelo 1.00 oidium 0.00 net -0.05 lum 0.20 nut 0.92 eau 1.40 rés 0.10 feuil 1.00
+  trim 12  allelo 1.00 oidium 0.00 net -0.16 lum 0.21 nut 0.74 eau 1.46 rés 0.04 feuil 1.00
+  pertes {'rese s2 maj_bilan': 0.35, 'feui s2 apply_mutations': 0.32, 'feui s4 apply_mutations': 0.3, 'rese s4 maj_bilan': 0.23, 'rese s3 maj_bilan': 0.21, 'rese s1 maj_bilan': 0.2, 'feui s1 apply_mutations': 0.2, 'rese s5 maj_bilan': 0.18}
+== 7 menthe (8, 15) mort 69
+  trim 0  allelo 0.97 oidium 0.00 net 0.54 lum 0.24 nut 1.00 eau 1.42 rés 1.00 feuil 1.00
+  trim 1  allelo 0.93 oidium 0.00 net 0.15 lum 0.26 nut 0.94 eau 1.19 rés 0.95 feuil 0.99
+  trim 2  allelo 0.80 oidium 0.00 net -0.08 lum 0.28 nut 0.82 eau 0.95 rés 0.77 feuil 1.00
+  trim 3  allelo 0.75 oidium 0.00 net -0.04 lum 0.28 nut 0.75 eau 1.13 rés 0.58 feuil 0.88
+  trim 4  allelo 0.71 oidium 0.00 net -0.19 lum 0.29 nut 0.57 eau 1.21 rés 0.41 feuil 0.99
+  trim 5  allelo 0.68 oidium 0.00 net -0.58 lum 0.30 nut 0.52 eau 1.09 rés 0.10 feuil 0.97
+  pertes {'feui s1 apply_mutations': 1.03, 'feui s0 apply_mutations': 1.01, 'feui s2 apply_mutations': 0.9, 'feui s2 sa': 0.78, 'rese s2 maj_bilan': 0.53, 'rese s1 maj_bilan': 0.36, 'rese s0 maj_bilan': 0.16, 'rese s0 apply_mutations': 0.07}
+== 7 armoise (14, 8) mort None
+  trim 0  allelo 0.99 oidium 0.00 net 1.05 lum 0.30 nut 1.00 eau 1.45 rés 1.00 feuil 1.00
+  trim 1  allelo 0.98 oidium 0.00 net 0.44 lum 0.26 nut 0.97 eau 1.28 rés 1.00 feuil 1.00
+  trim 2  allelo 0.98 oidium 0.00 net 0.41 lum 0.33 nut 0.91 eau 1.11 rés 0.98 feuil 1.00
+  trim 3  allelo 0.98 oidium 0.00 net -0.04 lum 0.81 nut 0.92 eau 1.24 rés 0.89 feuil 0.94
+  trim 4  allelo 0.98 oidium 0.00 net 0.27 lum 0.37 nut 0.73 eau 1.30 rés 0.87 feuil 0.99
+  trim 5  allelo 0.98 oidium 0.00 net 0.05 lum 0.28 nut 0.69 eau 1.20 rés 0.92 feuil 1.00
+  trim 6  allelo 0.98 oidium 0.00 net 0.12 lum 0.34 nut 0.69 eau 1.21 rés 0.98 feuil 1.00
+  trim 7  allelo 0.98 oidium 0.00 net -0.05 lum 0.83 nut 0.85 eau 1.30 rés 0.88 feuil 0.98
+  trim 8  allelo 0.98 oidium 0.00 net 0.13 lum 0.37 nut 0.69 eau 1.55 rés 0.83 feuil 1.00
+  trim 9  allelo 0.98 oidium 0.00 net 0.26 lum 0.28 nut 0.78 eau 1.61 rés 1.00 feuil 1.00
+  trim 10  allelo 0.98 oidium 0.00 net 0.26 lum 0.35 nut 0.80 eau 1.59 rés 0.98 feuil 1.00
+  trim 11  allelo 0.97 oidium 0.00 net -0.04 lum 0.83 nut 0.81 eau 1.71 rés 0.90 feuil 0.94
+  trim 12  allelo 0.97 oidium 0.00 net 0.06 lum 0.37 nut 0.65 eau 1.77 rés 0.81 feuil 0.99
+  trim 13  allelo 0.97 oidium 0.00 net -0.06 lum 0.28 nut 0.76 eau 1.57 rés 0.74 feuil 1.00
+  trim 14  allelo 0.97 oidium 0.00 net 0.30 lum 0.35 nut 0.81 eau 1.57 rés 0.96 feuil 1.00
+  trim 15  allelo 0.97 oidium 0.00 net -0.05 lum 0.83 nut 0.77 eau 1.90 rés 0.91 feuil 1.00
+  trim 16  allelo 0.97 oidium 0.00 net -0.03 lum 0.39 nut 0.71 eau 1.90 rés 0.85 feuil 1.00
+  pertes {'rese s6 maj_bilan': 0.49, 'feui s6 apply_mutations': 0.35, 'feui s4 apply_mutations': 0.35, 'feui s2 apply_mutations': 0.34, 'feui s0 apply_mutations': 0.25, 'feui s5 apply_mutations': 0.25, 'rese s2 maj_bilan': 0.24, 'feui s1 apply_mutations': 0.21}
+== 7 myrtille (7, 0) mort None
+  trim 0  allelo 1.00 oidium 0.00 net 1.59 lum 1.00 nut 1.00 eau 0.93 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.62 lum 0.99 nut 0.74 eau 0.74 rés 0.99 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net 0.42 lum 1.00 nut 0.69 eau 0.57 rés 0.98 feuil 0.97
+  trim 3  allelo 1.00 oidium 0.00 net -0.04 lum 1.00 nut 0.71 eau 0.70 rés 0.95 feuil 0.70
+  trim 4  allelo 1.00 oidium 0.00 net 0.20 lum 0.93 nut 0.54 eau 0.74 rés 0.83 feuil 0.95
+  trim 5  allelo 1.00 oidium 0.00 net 0.15 lum 0.87 nut 0.55 eau 0.61 rés 0.81 feuil 1.00
+  trim 6  allelo 1.00 oidium 0.00 net 0.18 lum 0.92 nut 0.56 eau 0.62 rés 0.82 feuil 0.99
+  trim 7  allelo 1.00 oidium 0.00 net -0.05 lum 0.99 nut 0.70 eau 0.71 rés 0.81 feuil 0.97
+  trim 8  allelo 1.00 oidium 0.00 net 0.06 lum 0.86 nut 0.52 eau 0.92 rés 0.74 feuil 0.99
+  trim 9  allelo 1.00 oidium 0.00 net 0.24 lum 0.71 nut 0.57 eau 0.91 rés 0.68 feuil 1.00
+  trim 10  allelo 1.00 oidium 0.00 net 0.26 lum 0.88 nut 0.60 eau 0.85 rés 0.77 feuil 0.99
+  trim 11  allelo 1.00 oidium 0.00 net -0.05 lum 0.99 nut 0.64 eau 0.94 rés 0.76 feuil 0.94
+  trim 12  allelo 1.00 oidium 0.00 net 0.08 lum 0.83 nut 0.51 eau 0.98 rés 0.71 feuil 0.99
+  trim 13  allelo 1.00 oidium 0.00 net 0.00 lum 0.74 nut 0.59 eau 0.76 rés 0.58 feuil 1.00
+  trim 14  allelo 1.00 oidium 0.00 net 0.39 lum 0.87 nut 0.65 eau 0.73 rés 0.67 feuil 1.00
+  trim 15  allelo 1.00 oidium 0.00 net -0.05 lum 1.00 nut 0.62 eau 1.13 rés 0.70 feuil 0.98
+  trim 16  allelo 1.00 oidium 0.00 net -0.02 lum 0.87 nut 0.52 eau 1.25 rés 0.66 feuil 0.99
+  pertes {'feui s4 apply_mutations': 0.99, 'feui s2 apply_mutations': 0.94, 'feui s1 apply_mutations': 0.84, 'feui s6 apply_mutations': 0.82, 'feui s0 apply_mutations': 0.73, 'rese s6 maj_bilan': 0.44, 'rese s2 maj_bilan': 0.4, 'rese s4 maj_bilan': 0.34}
+== 7 fraisier (5, 14) mort 31
+  trim 0  allelo 1.00 oidium 0.00 net 1.66 lum 0.61 nut 1.00 eau 1.31 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.48 lum 0.54 nut 0.77 eau 0.63 rés 0.88 feuil 0.99
+  trim 2  allelo 1.00 oidium 0.00 net -0.87 lum 0.66 nut 0.62 eau 0.14 rés 0.21 feuil 0.84
+  pertes {'feui s0 apply_mutations': 2.12, 'feui s1 apply_mutations': 1.03, 'rese s1 maj_bilan': 0.62, 'rese s0 maj_bilan': 0.54, 'rese s0 apply_mutations': 0.24, 'rese s1 apply_mutations': 0.01}
+== 7 thym (10, 13) mort 72
+  trim 0  allelo 0.98 oidium 0.00 net 1.59 lum 1.00 nut 1.00 eau 1.43 rés 1.00 feuil 1.00
+  trim 1  allelo 0.94 oidium 0.00 net 1.03 lum 1.00 nut 0.94 eau 1.03 rés 0.99 feuil 1.00
+  trim 2  allelo 0.83 oidium 0.00 net 0.34 lum 1.00 nut 0.82 eau 0.32 rés 0.96 feuil 1.00
+  trim 3  allelo 0.76 oidium 0.00 net -0.08 lum 1.00 nut 0.66 eau 0.40 rés 0.83 feuil 1.00
+  trim 4  allelo 0.72 oidium 0.00 net -0.13 lum 1.00 nut 0.51 eau 0.46 rés 0.67 feuil 1.00
+  trim 5  allelo 0.68 oidium 0.00 net -0.91 lum 1.00 nut 0.50 eau 0.18 rés 0.31 feuil 0.99
+  pertes {'rese s2 maj_bilan': 0.82, 'feui s2 apply_mutations': 0.61, 'feui s0 apply_mutations': 0.56, 'feui s1 apply_mutations': 0.43, 'rese s1 maj_bilan': 0.33, 'rese s0 maj_bilan': 0.17, 'rese s0 apply_mutations': 0.03, 'rese s2 apply_mutations': 0.01}
+== 7 lavande (10, 9) mort None
+  trim 0  allelo 0.98 oidium 0.00 net 1.64 lum 0.81 nut 1.00 eau 1.94 rés 1.00 feuil 1.00
+  trim 1  allelo 0.93 oidium 0.00 net 1.27 lum 0.64 nut 1.00 eau 1.71 rés 0.99 feuil 1.00
+  trim 2  allelo 0.83 oidium 0.00 net 0.50 lum 0.68 nut 1.00 eau 1.49 rés 0.98 feuil 1.00
+  trim 3  allelo 0.76 oidium 0.00 net -0.04 lum 0.98 nut 1.00 eau 1.54 rés 0.91 feuil 1.00
+  trim 4  allelo 0.71 oidium 0.00 net 0.30 lum 0.72 nut 0.95 eau 1.52 rés 0.88 feuil 1.00
+  trim 5  allelo 0.68 oidium 0.00 net 0.32 lum 0.63 nut 0.85 eau 1.39 rés 1.00 feuil 1.00
+  trim 6  allelo 0.65 oidium 0.00 net -0.00 lum 0.71 nut 0.79 eau 1.35 rés 0.97 feuil 1.00
+  trim 7  allelo 0.63 oidium 0.00 net -0.05 lum 0.98 nut 0.97 eau 1.40 rés 0.85 feuil 0.98
+  trim 8  allelo 0.61 oidium 0.00 net -0.08 lum 0.72 nut 0.82 eau 1.55 rés 0.68 feuil 1.00
+  trim 9  allelo 0.59 oidium 0.00 net 0.33 lum 0.63 nut 0.95 eau 1.57 rés 0.85 feuil 1.00
+  trim 10  allelo 0.58 oidium 0.00 net 0.11 lum 0.69 nut 1.00 eau 1.55 rés 0.97 feuil 1.00
+  trim 11  allelo 0.56 oidium 0.00 net -0.07 lum 0.98 nut 1.00 eau 1.66 rés 0.88 feuil 1.00
+  trim 12  allelo 0.55 oidium 0.00 net -0.13 lum 0.67 nut 0.83 eau 1.70 rés 0.68 feuil 0.99
+  trim 13  allelo 0.54 oidium 0.00 net -0.05 lum 0.58 nut 0.95 eau 1.54 rés 0.50 feuil 1.00
+  trim 14  allelo 0.54 oidium 0.00 net 0.10 lum 0.56 nut 1.00 eau 1.58 rés 0.65 feuil 1.00
+  trim 15  allelo 0.54 oidium 0.00 net -0.05 lum 0.96 nut 1.00 eau 1.99 rés 0.60 feuil 1.00
+  trim 16  allelo 0.54 oidium 0.00 net -0.25 lum 0.36 nut 1.00 eau 2.14 rés 0.48 feuil 1.00
+  pertes {'rese s6 maj_bilan': 0.53, 'feui s6 apply_mutations': 0.3, 'rese s4 maj_bilan': 0.28, 'feui s0 apply_mutations': 0.22, 'rese s8 maj_bilan': 0.22, 'feui s4 apply_mutations': 0.2, 'rese s5 maj_bilan': 0.19, 'rese s3 maj_bilan': 0.19}
+== 2026 violette (6, 1) mort 30
+  trim 0  allelo 1.00 oidium 0.00 net -0.11 lum 0.20 nut 1.00 eau 1.49 rés 0.97 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.02 lum 0.54 nut 0.95 eau 1.31 rés 0.65 feuil 0.89
+  trim 2  allelo 1.00 oidium 0.00 net -0.43 lum 0.31 nut 0.69 eau 1.16 rés 0.12 feuil 0.64
+  pertes {'feui s0 apply_mutations': 2.0, 'rese s0 maj_bilan': 0.6, 'feui s1 apply_mutations': 0.49, 'rese s1 maj_bilan': 0.27, 'rese s0 apply_mutations': 0.27, 'rese s1 apply_mutations': 0.04}
+== 2026 framboisier (1, 13) mort 65
+  trim 0  allelo 1.00 oidium 0.00 net -0.13 lum 0.13 nut 1.00 eau 1.51 rés 0.98 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net -0.25 lum 0.14 nut 1.00 eau 1.36 rés 0.78 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net -0.23 lum 0.15 nut 0.83 eau 1.38 rés 0.43 feuil 1.00
+  trim 3  allelo 1.00 oidium 0.00 net -0.04 lum 0.16 nut 0.85 eau 1.83 rés 0.28 feuil 1.00
+  trim 4  allelo 1.00 oidium 0.00 net -0.26 lum 0.16 nut 0.80 eau 1.83 rés 0.17 feuil 0.92
+  pertes {'feui s2 apply_mutations': 0.51, 'rese s0 maj_bilan': 0.36, 'rese s1 maj_bilan': 0.36, 'feui s0 apply_mutations': 0.32, 'rese s2 maj_bilan': 0.27, 'feui s1 apply_mutations': 0.26, 'rese s0 apply_mutations': 0.01, 'rese s1 apply_mutations': 0.0}
+== 2026 menthe (8, 15) mort 64
+  trim 0  allelo 0.98 oidium 0.00 net 0.23 lum 0.20 nut 1.00 eau 1.47 rés 1.00 feuil 1.00
+  trim 1  allelo 0.93 oidium 0.00 net -0.07 lum 0.21 nut 0.90 eau 1.21 rés 0.93 feuil 1.00
+  trim 2  allelo 0.81 oidium 0.00 net -0.35 lum 0.23 nut 0.45 eau 1.03 rés 0.59 feuil 1.00
+  trim 3  allelo 0.74 oidium 0.00 net -0.04 lum 0.24 nut 0.40 eau 1.60 rés 0.38 feuil 0.92
+  trim 4  allelo 0.69 oidium 0.00 net -0.36 lum 0.24 nut 0.40 eau 1.79 rés 0.20 feuil 0.96
+  pertes {'rese s1 maj_bilan': 0.47, 'feui s1 apply_mutations': 0.44, 'rese s2 maj_bilan': 0.36, 'feui s0 apply_mutations': 0.33, 'rese s0 maj_bilan': 0.14, 'feui s2 apply_mutations': 0.06, 'rese s0 apply_mutations': 0.02, 'rese s1 apply_mutations': 0.0}
+== 2026 armoise (14, 8) mort 73
+  trim 0  allelo 0.99 oidium 0.00 net 0.35 lum 0.21 nut 1.00 eau 1.50 rés 1.00 feuil 1.00
+  trim 1  allelo 0.98 oidium 0.00 net -0.13 lum 0.17 nut 0.96 eau 1.39 rés 0.89 feuil 1.00
+  trim 2  allelo 0.98 oidium 0.00 net -0.13 lum 0.24 nut 0.73 eau 1.43 rés 0.72 feuil 1.00
+  trim 3  allelo 0.98 oidium 0.00 net -0.04 lum 0.57 nut 0.77 eau 1.87 rés 0.59 feuil 0.98
+  trim 4  allelo 0.98 oidium 0.00 net -0.12 lum 0.27 nut 0.69 eau 1.83 rés 0.45 feuil 0.99
+  trim 5  allelo 0.98 oidium 0.00 net -0.57 lum 0.19 nut 0.72 eau 1.62 rés 0.23 feuil 1.00
+  pertes {'rese s2 maj_bilan': 0.58, 'rese s1 maj_bilan': 0.24, 'rese s0 maj_bilan': 0.2, 'feui s2 apply_mutations': 0.15, 'feui s1 apply_mutations': 0.09, 'feui s0 apply_mutations': 0.08, 'rese s0 apply_mutations': 0.0, 'rese s2 apply_mutations': 0.0}
+== 2026 myrtille (7, 0) mort None
+  trim 0  allelo 1.00 oidium 0.00 net 1.51 lum 0.86 nut 1.00 eau 0.98 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.43 lum 0.76 nut 0.72 eau 0.85 rés 0.99 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net 0.16 lum 0.86 nut 0.54 eau 0.85 rés 0.98 feuil 0.99
+  trim 3  allelo 1.00 oidium 0.00 net -0.04 lum 0.98 nut 0.55 eau 1.20 rés 0.94 feuil 0.93
+  trim 4  allelo 1.00 oidium 0.00 net 0.06 lum 0.94 nut 0.52 eau 1.21 rés 0.87 feuil 0.99
+  trim 5  allelo 1.00 oidium 0.00 net -0.13 lum 0.79 nut 0.57 eau 0.95 rés 0.72 feuil 1.00
+  trim 6  allelo 1.00 oidium 0.00 net 0.14 lum 0.77 nut 0.59 eau 1.00 rés 0.55 feuil 1.00
+  trim 7  allelo 1.00 oidium 0.00 net -0.05 lum 0.98 nut 0.61 eau 1.05 rés 0.49 feuil 0.99
+  trim 8  allelo 1.00 oidium 0.00 net 0.12 lum 0.79 nut 0.56 eau 1.02 rés 0.44 feuil 0.96
+  trim 9  allelo 1.00 oidium 0.00 net 0.15 lum 0.66 nut 0.61 eau 0.74 rés 0.45 feuil 1.00
+  trim 10  allelo 1.00 oidium 0.00 net 0.31 lum 0.75 nut 0.64 eau 0.76 rés 0.60 feuil 1.00
+  trim 11  allelo 1.00 oidium 0.00 net -0.04 lum 0.98 nut 0.64 eau 1.00 rés 0.61 feuil 0.99
+  trim 12  allelo 1.00 oidium 0.00 net 0.11 lum 0.74 nut 0.54 eau 1.18 rés 0.57 feuil 0.99
+  trim 13  allelo 1.00 oidium 0.00 net -0.00 lum 0.71 nut 0.50 eau 1.15 rés 0.52 feuil 1.00
+  trim 14  allelo 1.00 oidium 0.00 net 0.19 lum 0.73 nut 0.56 eau 0.98 rés 0.55 feuil 1.00
+  trim 15  allelo 1.00 oidium 0.00 net -0.04 lum 0.98 nut 0.54 eau 1.07 rés 0.54 feuil 0.99
+  trim 16  allelo 1.00 oidium 0.00 net 0.06 lum 0.74 nut 0.52 eau 1.24 rés 0.52 feuil 1.00
+  pertes {'feui s2 apply_mutations': 0.92, 'feui s6 apply_mutations': 0.65, 'feui s4 apply_mutations': 0.61, 'rese s2 maj_bilan': 0.49, 'feui s3 apply_mutations': 0.49, 'feui s0 apply_mutations': 0.38, 'feui s1 apply_mutations': 0.29, 'rese s6 maj_bilan': 0.27}
+== 2026 fraisier (5, 14) mort 69
+  trim 0  allelo 1.00 oidium 0.00 net 1.51 lum 0.55 nut 1.00 eau 1.39 rés 1.00 feuil 1.00
+  trim 1  allelo 1.00 oidium 0.00 net 0.59 lum 0.45 nut 0.77 eau 0.74 rés 0.97 feuil 1.00
+  trim 2  allelo 1.00 oidium 0.00 net -0.20 lum 0.61 nut 0.43 eau 0.46 rés 0.61 feuil 0.97
+  trim 3  allelo 1.00 oidium 0.00 net -0.04 lum 0.55 nut 0.50 eau 1.18 rés 0.29 feuil 0.99
+  trim 4  allelo 1.00 oidium 0.00 net 0.04 lum 0.80 nut 0.59 eau 1.41 rés 0.17 feuil 0.92
+  trim 5  allelo 1.00 oidium 0.00 net -0.04 lum 0.46 nut 0.69 eau 0.98 rés 0.01 feuil 0.70
+  pertes {'feui s2 apply_mutations': 1.52, 'feui s0 apply_mutations': 1.37, 'feui s1 apply_mutations': 1.11, 'rese s1 maj_bilan': 0.69, 'rese s2 maj_bilan': 0.42, 'rese s0 maj_bilan': 0.32, 'rese s0 apply_mutations': 0.13, 'rese s2 apply_mutations': 0.03}
+== 2026 thym (10, 13) mort 107
+  trim 0  allelo 0.98 oidium 0.00 net 1.56 lum 1.00 nut 1.00 eau 1.47 rés 1.00 feuil 1.00
+  trim 1  allelo 0.95 oidium 0.00 net 0.99 lum 1.00 nut 0.94 eau 1.17 rés 0.97 feuil 1.00
+  trim 2  allelo 0.85 oidium 0.00 net 0.16 lum 1.00 nut 0.70 eau 0.84 rés 0.90 feuil 0.98
+  trim 3  allelo 0.77 oidium 0.00 net -0.04 lum 1.00 nut 0.75 eau 1.17 rés 0.81 feuil 0.98
+  trim 4  allelo 0.72 oidium 0.00 net 0.10 lum 1.00 nut 0.74 eau 1.38 rés 0.74 feuil 0.99
+  trim 5  allelo 0.69 oidium 0.00 net -0.12 lum 1.00 nut 0.77 eau 0.99 rés 0.50 feuil 0.96
+  trim 6  allelo 0.65 oidium 0.00 net 0.06 lum 0.90 nut 0.81 eau 0.87 rés 0.15 feuil 0.99
+  trim 7  allelo 0.63 oidium 0.00 net -0.05 lum 0.98 nut 0.77 eau 0.99 rés 0.09 feuil 1.00
+  trim 8  allelo 0.62 oidium 0.00 net -0.27 lum 1.00 nut 0.72 eau 1.13 rés 0.03 feuil 1.00
+  pertes {'feui s2 apply_mutations': 1.9, 'feui s0 apply_mutations': 1.27, 'rese s2 maj_bilan': 0.85, 'feui s1 apply_mutations': 0.72, 'rese s1 maj_bilan': 0.4, 'rese s0 maj_bilan': 0.38, 'rese s3 maj_bilan': 0.23, 'feui s3 apply_mutations': 0.18}
+== 2026 lavande (10, 9) mort None
+  trim 0  allelo 0.98 oidium 0.00 net 1.52 lum 0.96 nut 1.00 eau 1.98 rés 1.00 feuil 1.00
+  trim 1  allelo 0.93 oidium 0.00 net 1.22 lum 0.75 nut 1.00 eau 1.78 rés 0.99 feuil 1.00
+  trim 2  allelo 0.83 oidium 0.00 net 0.47 lum 0.86 nut 0.99 eau 1.69 rés 0.96 feuil 1.00
+  trim 3  allelo 0.76 oidium 0.00 net -0.04 lum 0.98 nut 1.00 eau 1.99 rés 0.87 feuil 0.83
+  trim 4  allelo 0.71 oidium 0.00 net 0.16 lum 0.68 nut 1.00 eau 2.11 rés 0.75 feuil 0.91
+  trim 5  allelo 0.68 oidium 0.00 net 0.41 lum 0.45 nut 1.00 eau 1.90 rés 0.97 feuil 1.00
+  trim 6  allelo 0.65 oidium 0.00 net 0.10 lum 0.72 nut 1.00 eau 1.92 rés 0.98 feuil 1.00
+  trim 7  allelo 0.63 oidium 0.00 net -0.05 lum 1.00 nut 1.00 eau 1.95 rés 0.88 feuil 0.96
+  trim 8  allelo 0.61 oidium 0.00 net -0.05 lum 0.73 nut 1.00 eau 1.90 rés 0.64 feuil 0.76
+  trim 9  allelo 0.59 oidium 0.00 net 0.13 lum 0.36 nut 1.00 eau 1.63 rés 0.57 feuil 1.00
+  trim 10  allelo 0.58 oidium 0.00 net -0.16 lum 0.27 nut 1.00 eau 1.63 rés 0.52 feuil 1.00
+  trim 11  allelo 0.56 oidium 0.00 net -0.04 lum 0.96 nut 1.00 eau 1.85 rés 0.37 feuil 0.91
+  trim 12  allelo 0.55 oidium 0.00 net 0.03 lum 0.53 nut 1.00 eau 2.01 rés 0.24 feuil 0.98
+  trim 13  allelo 0.54 oidium 0.00 net 0.05 lum 0.63 nut 0.87 eau 2.05 rés 0.29 feuil 1.00
+  trim 14  allelo 0.54 oidium 0.00 net -0.03 lum 0.74 nut 0.98 eau 1.93 rés 0.34 feuil 1.00
+  trim 15  allelo 0.54 oidium 0.00 net -0.04 lum 0.98 nut 0.82 eau 2.02 rés 0.22 feuil 1.00
+  trim 16  allelo 0.54 oidium 0.00 net -0.07 lum 0.74 nut 0.88 eau 2.18 rés 0.15 feuil 1.00
+  pertes {'feui s4 apply_mutations': 0.98, 'feui s1 apply_mutations': 0.61, 'rese s4 maj_bilan': 0.53, 'rese s2 maj_bilan': 0.46, 'feui s0 apply_mutations': 0.31, 'rese s5 maj_bilan': 0.3, 'feui s2 apply_mutations': 0.29, 'rese s6 maj_bilan': 0.28}

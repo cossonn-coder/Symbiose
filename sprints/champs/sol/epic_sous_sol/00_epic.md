@@ -59,9 +59,33 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
   code : `tolerance_secheresse`, `tolerance_asphyxie`, `mycorhization`. Aucun gène de profondeur de racines (à créer, DEC-24, avec un coût en sucres) ni d'acidité ; un gène neuf s'ajoute en queue du registre (`plants/caracteres.py`).
 - Préférence de Nico, 2026-12-23 : parler simple. Dire la règle et son effet en jeu, pas le nom d'un prototype ni d'une variable.
 
+## Relève : mesures du 2026-12-23 (matière de `06_releve.md`)
+Base : moteur `7a3bf107` + `sprint_eau_du_sol/mesures/prototype.diff`, monde `full`, automate éteint, serveur chargé. Scripts : `mesures/releve_vraie_vitesse.py`, brouillons
+`mesures/releve/`. Sorties : `mesures/resultats/releve_*.txt`.
+- **Dix ans, touffes à vraie vitesse (une pousse par an, au printemps) + vraies graines + levée sur la couverture au sol** contre référence :
+  bambou 5 / 4 / 3 contre 89 / 71 / 75 ; achillée 344 / 507 / 353 contre 0 ; ortie 319 / 284 / 255 contre 31 / 26 / 28 [graines 42 / 7 / 2026].
+  Naissances d'achillée venues des touffes : 102 à 150 sur 1 373 à 2 649, donc ce sont les GRAINES qui envahissent [n=3 graines].
+  Vivaces posées encore là, sur 36 : 31 / 23 / 25 contre 25 / 22 / 24 [graines 42 / 7 / 2026]. Calcul : +25 à +29 % [CPU, n=3 graines], au-dessus de DEC-3 : il faut un frein.
+  Dans le jeu une touffe est adulte en 2 à 3 semaines et peut aussitôt en faire une autre : c'est ce qui faisait exploser le bambou.
+- **Rossolis** : avec `temp_min_growth` 0 °C, morts entre 166 et 320 semaines ; avec en plus `photo_max` 2,5, les 6 pieds tiennent 315 à 359 semaines [n=3 graines], puis la vieillesse
+  (déclin réglé pour 8 ans). Il lui faut donc ce réglage ET une relève (rosettes filles, graines).
+- **Thym, menthe, fraisier, violette** : morts 18 à 62 semaines après l'ouverture [n=3 graines]. Perdent 1,2 à 2,6 fois leur feuillage au premier printemps et au premier été [n=3 graines] (`apply_mutations`, ravageurs et
+  grêle PAS séparés). `appetence_feuille` sert à la fois au goût du joueur et à l'attrait des ravageurs (thym +0,3, menthe +0,4).
+  **Essai goût −0,5 pour thym, lavande, menthe : ne suffit PAS.** Semaine de mort (l'ouverture est en semaine 10) : thym 139 / 72 / 107 contre 72 / 70 / 30, menthe 72 / 69 / 64 contre 58 / 33 / 56 [graines 42 / 7 / 2026].
+  Autre cause vue, pas isolée : la terre se lasse déjà de ces trois plantes (`autotox`), leur production tombe à 0,72 en un an ; ombre pour menthe et violette (graine 2026).
+- Sources lues par extraits : achillée 7 à 20 cm par an (gardenorganic.org.uk/weeds/yarrow) ; ortie jusqu'à 0,5 m (icl-growingsolutions.com) ; bambou plus de 1 m (RHS, bamboo-control), pousses
+  au printemps (link.springer.com/article/10.1186/s40529-016-0126-x) ; terre qui se lasse, plus forte pour les espèces abondantes (Maron 2016, vtechworks.lib.vt.edu/items/740777c3-a9df-4f7d-87cf-1e6e4648347e),
+  avis contraire (Müller, Constance) ; renouvellement surtout par bourgeons (PMC6612937) ; rosettes filles du rossolis (fermanagh.bsbi.org/drosera-rotundifolia-l) ; violette, fleurs fermées (awkwardbotany.com).
+
 ## §REPRISE
-Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-24 prises. Aucune question n'attend.
-**En cours** : `06_releve.md` (achillée, ortie, bambou à brider ; rossolis qui meurt avant 8 ans ; graines et touffes). Matière :
-`sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md` ; essai de dix ans `mesures/releve_vraie_vitesse.py` (mode d'emploi en tête).
+Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-24 prises. **Aucune question n'attend Nico.**
+**En cours : `06_releve.md`, pas encore écrit.** Dans l'ordre :
+1. Lire les neuf essais lancés à 14 h 05 : `/tmp/claude-1000/s/918624809654/scratchpad/rel_{A60,A15,B15}_{42,7,2026}.txt` (A = terre qui se lasse, B = sans ; 60 ou 15 graines par pied). Perdus ou vides :
+   les relancer (`lasse`, `graines=15`, mode d'emploi en tête du script ; base à refaire = `git archive 7a3bf107` + le diff ci-dessus). Les copier dans `mesures/resultats/`.
+2. Séparer, pour thym, menthe, fraisier, violette : limaces, pucerons, chenilles, grêle ; puis goût + sans `autotox`. Ne pas affirmer que ce sont les limaces avant.
+3. Écrire `06_releve.md` (gabarit `dossiers/01_theme.md`), avec les décisions à prendre pressenties : DEC-25 ce qui empêche une espèce de tout prendre (terre qui se lasse, ou moins de graines) ;
+   DEC-26 une touffe à rhizome ressort-elle de l'autre côté de l'allée ; DEC-27 le goût pour Nico et le goût pour les ravageurs, séparés ou non (touche D139).
+   Dire aussi : une touffe est une copie de sa mère, seules les graines changent la lignée (lien DEC-24).
+4. Page, commit, questions à Nico. Il lit la page sur son téléphone SANS être connecté à claude.ai : lui envoyer `page/index.html` par `SendUserFile` à chaque mise à jour (l'artefact reste privé).
 Ensuite `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).
 Puis : essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
