@@ -1,0 +1,357 @@
+== res/a2_ref_2026.txt
+graine 2026 référence : 2 ans, plantes 223, vivaces posées encore là 29 sur 36, CPU 2.4 min, semaine médiane an 5 0 ms, dernier an 1589 ms
+disparues : armoise, fraisier, framboisier, menthe, myrtille, thym, violette
+== res/a2_ref_42.txt
+graine 42 référence : 2 ans, plantes 394, vivaces posées encore là 33 sur 36, CPU 2.5 min, semaine médiane an 5 0 ms, dernier an 1715 ms
+disparues : menthe, myrtille, violette
+== res/a2_ref_7.txt
+graine 7 référence : 2 ans, plantes 383, vivaces posées encore là 32 sur 36, CPU 2.3 min, semaine médiane an 5 0 ms, dernier an 1548 ms
+disparues : fraisier, menthe, thym, violette
+== res/a2_refsol_2026.txt
+graine 2026 référence : 2 ans, plantes 513, vivaces posées encore là 31 sur 36, CPU 2.7 min, semaine médiane an 5 0 ms, dernier an 1942 ms
+disparues : fraisier, framboisier, menthe, thym, violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 14.1 sec  4.2 | 0.93 / 0.91 / 1.01
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.94 / 1.02 / 1.01
+  NE  sable/sable/roche      gorgé 23.5 sec  3.3 | 1.28 / 1.50 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  0.9 | 0.89 / 0.96 / 0.99
+  E   argile/argile/argile   gorgé 14.5 sec  3.5 | 0.89 / 0.80 / 0.93
+  SO  sable/sable/sable      gorgé  0.0 sec  3.5 | 0.77 / 0.81 / 0.90
+  S   terre/argile/argile    gorgé  8.0 sec  3.6 | 0.85 / 0.86 / 0.99
+  SE  argile/argile/argile   gorgé 14.1 sec  4.0 | 0.88 / 0.86 / 0.94
+mi-juillet, part des plantes : limitées N 0.07 P 0.22 K 0.00, en soif 0.23
+morts de faim ou desséchées, vivaces : 770 {('faim', 'ombre'): 192, ('faim', 'froid'): 493, ('faim', ''): 20, ('faim', 'sec'): 15, ('faim', 'chaud'): 45, ('faim', 'noyé'): 5}
+  dont au sec : {'bambou': 2, 'trefle': 13}
+temps (ms/sem) : {'eau': 14.2, 'bas': 5.9, 'racines': 114.1}
+== res/a2_refsol_42.txt
+graine 42 référence : 2 ans, plantes 542, vivaces posées encore là 35 sur 36, CPU 2.6 min, semaine médiane an 5 0 ms, dernier an 1823 ms
+disparues : lavande
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 10.7 sec 15.7 | 0.71 / 0.66 / 0.79
+  N   terre/terre/argile     gorgé  0.0 sec  0.7 | 0.86 / 0.99 / 1.01
+  NE  sable/sable/roche      gorgé 19.0 sec  8.2 | 1.10 / 1.32 / 0.99
+  O   terre/terre/roche      gorgé 20.4 sec  6.1 | 0.97 / 1.21 / 0.91
+  E   argile/argile/argile   gorgé 11.9 sec  9.6 | 0.79 / 0.63 / 0.75
+  SO  sable/terre/argile     gorgé  0.0 sec  4.9 | 0.78 / 0.79 / 0.88
+  S   terre/terre/argile     gorgé  0.0 sec  5.5 | 0.73 / 0.82 / 0.97
+  SE  argile/argile/sable    gorgé 12.6 sec  6.1 | 0.82 / 0.78 / 0.80
+mi-juillet, part des plantes : limitées N 0.03 P 0.28 K 0.00, en soif 0.11
+morts de faim ou desséchées, vivaces : 700 {('faim', 'ombre'): 111, ('faim', 'sec'): 129, ('faim', 'chaud'): 10, ('faim', ''): 26, ('faim', 'froid'): 398, ('faim', 'noyé'): 26}
+  dont au sec : {'minette': 1, 'trefle': 62, 'bambou': 60, 'plantain': 1, 'dactyle': 3, 'achillee': 2}
+temps (ms/sem) : {'eau': 14.3, 'bas': 5.2, 'racines': 115.9}
+== res/a2_refsol_7.txt
+graine 7 référence : 2 ans, plantes 619, vivaces posées encore là 33 sur 36, CPU 2.6 min, semaine médiane an 5 0 ms, dernier an 1830 ms
+disparues : menthe, thym, violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/roche    gorgé 15.0 sec 10.6 | 0.77 / 1.05 / 1.00
+  N   terre/terre/roche      gorgé 25.7 sec  0.7 | 1.16 / 1.34 / 0.97
+  NE  sable/argile/argile    gorgé  8.8 sec  1.9 | 1.00 / 0.83 / 1.02
+  O   terre/terre/terre      gorgé  0.0 sec  4.0 | 0.75 / 0.74 / 0.88
+  E   argile/argile/argile   gorgé  6.8 sec  5.6 | 0.78 / 0.60 / 0.79
+  SO  sable/sable/sable      gorgé  0.0 sec  6.1 | 0.69 / 0.65 / 0.79
+  S   terre/argile/argile    gorgé  3.0 sec  4.4 | 0.73 / 0.71 / 0.95
+  SE  argile/argile/roche    gorgé 15.4 sec  7.7 | 0.81 / 0.96 / 1.00
+mi-juillet, part des plantes : limitées N 0.32 P 0.07 K 0.00, en soif 0.09
+morts de faim ou desséchées, vivaces : 361 {('faim', 'sec'): 11, ('faim', 'ombre'): 83, ('faim', 'froid'): 211, ('faim', 'noyé'): 46, ('faim', ''): 8, ('faim', 'chaud'): 2}
+  dont au sec : {'minette': 1, 'trefle': 1, 'Chêne': 1, 'bambou': 7, 'plantain': 1}
+temps (ms/sem) : {'eau': 14.4, 'bas': 4.6, 'racines': 115.9}
+== res/a2_sol_2026.txt
+graine 2026 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 2 ans, plantes 275, vivaces posées encore là 33 sur 36, CPU 2.3 min, semaine médiane an 5 0 ms, dernier an 1522 ms
+disparues : bambou, menthe, violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 15.5 sec  3.4 | 0.95 / 0.94 / 1.02
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.94 / 1.03 / 1.02
+  NE  sable/sable/roche      gorgé 23.4 sec  3.3 | 1.28 / 1.50 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  0.9 | 0.89 / 0.96 / 0.99
+  E   argile/argile/argile   gorgé 14.5 sec  3.5 | 0.89 / 0.80 / 0.93
+  SO  sable/sable/sable      gorgé  0.0 sec  3.5 | 0.77 / 0.81 / 0.90
+  S   terre/argile/argile    gorgé  8.1 sec  3.7 | 0.85 / 0.86 / 0.98
+  SE  argile/argile/argile   gorgé 14.1 sec  4.1 | 0.87 / 0.86 / 0.94
+mi-juillet, part des plantes : limitées N 0.03 P 0.30 K 0.00, en soif 0.30
+morts de faim ou desséchées, vivaces : 206 {('faim', 'froid'): 123, ('faim', 'ombre'): 24, ('faim', 'sec'): 6, ('faim', 'chaud'): 41, ('faim', ''): 10, ('faim', 'noyé'): 2}
+  dont au sec : {'trefle': 6}
+temps (ms/sem) : {'eau': 14.6, 'bas': 5.7, 'racines': 99.7}
+== res/a2_sol_42.txt
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 2 ans, plantes 426, vivaces posées encore là 35 sur 36, CPU 2.4 min, semaine médiane an 5 0 ms, dernier an 1629 ms
+disparues : menthe
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 11.3 sec 15.4 | 0.72 / 0.67 / 0.79
+  N   terre/terre/argile     gorgé  0.0 sec  0.6 | 0.87 / 0.99 / 1.01
+  NE  sable/sable/roche      gorgé 19.0 sec  8.2 | 1.10 / 1.32 / 0.99
+  O   terre/terre/roche      gorgé 20.4 sec  6.2 | 0.97 / 1.20 / 0.91
+  E   argile/argile/argile   gorgé 11.9 sec  9.6 | 0.79 / 0.63 / 0.75
+  SO  sable/terre/argile     gorgé  0.0 sec  4.9 | 0.78 / 0.79 / 0.88
+  S   terre/terre/argile     gorgé  0.0 sec  5.2 | 0.73 / 0.83 / 0.97
+  SE  argile/argile/sable    gorgé 12.6 sec  6.1 | 0.82 / 0.78 / 0.80
+mi-juillet, part des plantes : limitées N 0.02 P 0.31 K 0.00, en soif 0.09
+morts de faim ou desséchées, vivaces : 298 {('faim', 'sec'): 73, ('faim', 'froid'): 169, ('faim', 'noyé'): 28, ('faim', ''): 10, ('faim', 'ombre'): 17, ('faim', 'chaud'): 1}
+  dont au sec : {'minette': 2, 'trefle': 64, 'plantain': 1, 'dactyle': 2, 'Cerisier': 1, 'achillee': 1, 'menthe': 1, 'sphaigne': 1}
+temps (ms/sem) : {'eau': 14.8, 'bas': 5.3, 'racines': 108.8}
+== res/a2_sol_7.txt
+graine 7 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 2 ans, plantes 474, vivaces posées encore là 35 sur 36, CPU 2.4 min, semaine médiane an 5 0 ms, dernier an 1696 ms
+disparues : violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/roche    gorgé 16.5 sec 10.3 | 0.79 / 1.05 / 1.00
+  N   terre/terre/roche      gorgé 25.8 sec  0.5 | 1.16 / 1.33 / 0.97
+  NE  sable/argile/argile    gorgé  8.8 sec  1.9 | 1.00 / 0.83 / 1.02
+  O   terre/terre/terre      gorgé  0.0 sec  4.0 | 0.75 / 0.74 / 0.88
+  E   argile/argile/argile   gorgé  6.8 sec  5.6 | 0.78 / 0.60 / 0.79
+  SO  sable/sable/sable      gorgé  0.0 sec  6.1 | 0.69 / 0.65 / 0.79
+  S   terre/argile/argile    gorgé  3.0 sec  4.4 | 0.73 / 0.71 / 0.94
+  SE  argile/argile/roche    gorgé 15.4 sec  7.6 | 0.81 / 0.97 / 1.00
+mi-juillet, part des plantes : limitées N 0.32 P 0.06 K 0.00, en soif 0.10
+morts de faim ou desséchées, vivaces : 103 {('faim', 'sec'): 6, ('faim', 'froid'): 68, ('faim', 'noyé'): 12, ('faim', 'ombre'): 11, ('faim', ''): 5, ('faim', 'chaud'): 1}
+  dont au sec : {'minette': 1, 'Chêne': 2, 'trefle': 1, 'plantain': 1, 'framboisier': 1}
+temps (ms/sem) : {'eau': 14.3, 'bas': 4.8, 'racines': 108.1}
+== res/a2_tout_2026.txt
+graine 2026 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 2 ans, plantes 261, vivaces posées encore là 34 sur 36, CPU 2.4 min, semaine médiane an 5 0 ms, dernier an 1555 ms
+disparues : menthe, violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 15.5 sec  3.5 | 0.95 / 0.94 / 1.02
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.94 / 1.03 / 1.02
+  NE  sable/sable/roche      gorgé 23.4 sec  3.3 | 1.28 / 1.50 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  0.9 | 0.89 / 0.96 / 0.99
+  E   argile/argile/argile   gorgé 14.5 sec  3.5 | 0.89 / 0.80 / 0.93
+  SO  sable/sable/sable      gorgé  0.0 sec  3.5 | 0.77 / 0.81 / 0.90
+  S   terre/argile/argile    gorgé  8.0 sec  3.8 | 0.85 / 0.86 / 0.98
+  SE  argile/argile/argile   gorgé 14.1 sec  4.1 | 0.87 / 0.86 / 0.94
+mi-juillet, part des plantes : limitées N 0.02 P 0.32 K 0.00, en soif 0.30
+morts de faim ou desséchées, vivaces : 206 {('faim', 'froid'): 122, ('faim', 'ombre'): 19, ('faim', ''): 14, ('faim', 'sec'): 10, ('faim', 'chaud'): 39, ('faim', 'noyé'): 2}
+  dont au sec : {'trefle': 10}
+temps (ms/sem) : {'eau': 14.6, 'bas': 6.1, 'reseaux': 26.4, 'racines': 131.7}
+== res/a2_tout_42.txt
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 2 ans, plantes 412, vivaces posées encore là 35 sur 36, CPU 2.4 min, semaine médiane an 5 0 ms, dernier an 1653 ms
+disparues : menthe
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 11.3 sec 15.4 | 0.72 / 0.67 / 0.79
+  N   terre/terre/argile     gorgé  0.0 sec  0.6 | 0.87 / 0.99 / 1.01
+  NE  sable/sable/roche      gorgé 19.0 sec  8.2 | 1.10 / 1.32 / 0.99
+  O   terre/terre/roche      gorgé 20.3 sec  6.2 | 0.97 / 1.20 / 0.91
+  E   argile/argile/argile   gorgé 11.7 sec  9.7 | 0.78 / 0.63 / 0.75
+  SO  sable/terre/argile     gorgé  0.0 sec  4.8 | 0.78 / 0.80 / 0.88
+  S   terre/terre/argile     gorgé  0.0 sec  5.2 | 0.73 / 0.83 / 0.97
+  SE  argile/argile/sable    gorgé 12.6 sec  6.1 | 0.82 / 0.78 / 0.81
+mi-juillet, part des plantes : limitées N 0.02 P 0.31 K 0.00, en soif 0.10
+morts de faim ou desséchées, vivaces : 297 {('faim', 'sec'): 73, ('faim', 'froid'): 172, ('faim', 'noyé'): 26, ('faim', ''): 6, ('faim', 'ombre'): 16, ('faim', 'chaud'): 4}
+  dont au sec : {'trefle': 66, 'plantain': 1, 'minette': 1, 'Cerisier': 1, 'achillee': 1, 'menthe': 1, 'sphaigne': 1, 'dactyle': 1}
+temps (ms/sem) : {'eau': 14.5, 'bas': 5.3, 'reseaux': 26.1, 'racines': 137.0}
+== res/a2_tout_7.txt
+graine 7 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 2 ans, plantes 466, vivaces posées encore là 35 sur 36, CPU 2.4 min, semaine médiane an 5 0 ms, dernier an 1665 ms
+disparues : violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/roche    gorgé 16.5 sec 10.3 | 0.79 / 1.05 / 1.00
+  N   terre/terre/roche      gorgé 25.8 sec  0.5 | 1.16 / 1.33 / 0.97
+  NE  sable/argile/argile    gorgé  8.8 sec  1.9 | 1.00 / 0.84 / 1.02
+  O   terre/terre/terre      gorgé  0.0 sec  4.0 | 0.75 / 0.74 / 0.88
+  E   argile/argile/argile   gorgé  6.8 sec  5.6 | 0.78 / 0.60 / 0.79
+  SO  sable/sable/sable      gorgé  0.0 sec  6.2 | 0.69 / 0.64 / 0.79
+  S   terre/argile/argile    gorgé  3.1 sec  4.4 | 0.73 / 0.71 / 0.94
+  SE  argile/argile/roche    gorgé 15.3 sec  7.6 | 0.81 / 0.97 / 1.00
+mi-juillet, part des plantes : limitées N 0.24 P 0.14 K 0.00, en soif 0.08
+morts de faim ou desséchées, vivaces : 100 {('faim', 'sec'): 5, ('faim', 'froid'): 65, ('faim', 'noyé'): 13, ('faim', 'ombre'): 11, ('faim', ''): 4, ('faim', 'chaud'): 2}
+  dont au sec : {'minette': 1, 'Chêne': 2, 'trefle': 1, 'framboisier': 1}
+temps (ms/sem) : {'eau': 14.3, 'bas': 4.6, 'reseaux': 27.5, 'racines': 137.9}
+== res/r_.6_2026.txt
+  réseaux, semaine 17 racines 0.58, sous les hôtes 0.60, hôtes servis 0.99, parasite 0.000, humus 0.12
+  bêché depuis 13 sem {'N': '0.00 0.00 0.00 0.00  (avant : 0.45, moitié intacte : 0.56)', 'O': '0.00 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.64)'}
+  réseaux, semaine 43 racines 0.48, sous les hôtes 0.47, hôtes servis 0.84, parasite 0.000, humus 0.09
+  bêché depuis 26 sem {'N': '0.00 0.00 0.00 0.00  (avant : 0.45, moitié intacte : 0.52)', 'O': '0.00 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.62)'}
+  bêché depuis 39 sem {'N': '0.08 0.00 0.00 0.00  (avant : 0.45, moitié intacte : 0.63)', 'O': '0.05 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.76)'}
+  réseaux, semaine 69 racines 0.61, sous les hôtes 0.54, hôtes servis 0.85, parasite 0.000, humus 0.08
+  bêché depuis 52 sem {'N': '0.26 0.00 0.00 0.00  (avant : 0.45, moitié intacte : 0.63)', 'O': '0.25 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.81)'}
+graine 2026 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 305, vivaces posées encore là 35 sur 36, CPU 1.1 min, semaine médiane an 5 0 ms, dernier an 942 ms
+disparues : violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 15.3 sec  4.6 | 0.89 / 0.91 / 1.01
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.91 / 1.01 / 1.01
+  NE  sable/sable/roche      gorgé 18.9 sec  4.4 | 1.14 / 1.37 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  1.2 | 0.84 / 0.93 / 0.99
+  E   argile/argile/argile   gorgé 14.5 sec  4.6 | 0.81 / 0.74 / 0.94
+  SO  sable/sable/sable      gorgé  0.0 sec  4.5 | 0.72 / 0.75 / 0.91
+  S   terre/argile/argile    gorgé  8.7 sec  4.9 | 0.77 / 0.81 / 0.99
+  SE  argile/argile/argile   gorgé 14.1 sec  5.4 | 0.80 / 0.80 / 0.95
+mi-juillet, part des plantes : limitées N 0.01 P 0.35 K 0.00, en soif 0.28
+morts de faim ou desséchées, vivaces : 106 {('faim', 'froid'): 38, ('faim', 'ombre'): 11, ('faim', ''): 4, ('faim', 'sec'): 10, ('faim', 'chaud'): 43}
+  dont au sec : {'trefle': 10}
+temps (ms/sem) : {'eau': 9.9, 'bas': 3.6, 'reseaux': 16.6, 'racines': 81.9}
+== res/r_.6_42.txt
+  réseaux, semaine 17 racines 0.52, sous les hôtes 0.48, hôtes servis 0.94, parasite 0.000, humus 0.12
+  bêché depuis 13 sem {'N': '0.00 0.00 0.00 0.00  (avant : 0.53, moitié intacte : 0.56)', 'O': '0.00 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.66)'}
+  réseaux, semaine 43 racines 0.46, sous les hôtes 0.39, hôtes servis 0.84, parasite 0.000, humus 0.08
+  bêché depuis 26 sem {'N': '0.00 0.00 0.00 0.00  (avant : 0.53, moitié intacte : 0.55)', 'O': '0.00 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.65)'}
+  bêché depuis 39 sem {'N': '0.08 0.00 0.00 0.00  (avant : 0.53, moitié intacte : 0.66)', 'O': '0.04 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.75)'}
+  réseaux, semaine 69 racines 0.58, sous les hôtes 0.45, hôtes servis 0.80, parasite 0.000, humus 0.07
+  bêché depuis 52 sem {'N': '0.25 0.01 0.00 0.00  (avant : 0.53, moitié intacte : 0.66)', 'O': '0.10 0.00 0.00 0.00  (avant : 0.51, moitié intacte : 0.79)'}
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 390, vivaces posées encore là 35 sur 36, CPU 1.2 min, semaine médiane an 5 0 ms, dernier an 963 ms
+disparues : menthe
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 10.3 sec 20.6 | 0.58 / 0.54 / 0.82
+  N   terre/terre/argile     gorgé  0.0 sec  0.8 | 0.81 / 0.93 / 1.00
+  NE  sable/sable/roche      gorgé 12.5 sec 11.0 | 0.89 / 1.15 / 0.99
+  O   terre/terre/roche      gorgé 11.1 sec  8.4 | 0.78 / 1.08 / 0.89
+  E   argile/argile/argile   gorgé 10.1 sec 12.9 | 0.66 / 0.54 / 0.80
+  SO  sable/terre/argile     gorgé  0.0 sec  6.4 | 0.68 / 0.72 / 0.90
+  S   terre/terre/argile     gorgé  0.0 sec  6.9 | 0.63 / 0.76 / 0.97
+  SE  argile/argile/sable    gorgé 10.5 sec  8.2 | 0.70 / 0.68 / 0.82
+mi-juillet, part des plantes : limitées N 0.02 P 0.33 K 0.00, en soif 0.10
+morts de faim ou desséchées, vivaces : 172 {('faim', 'sec'): 67, ('faim', 'froid'): 65, ('faim', 'noyé'): 5, ('faim', ''): 8, ('faim', 'ombre'): 19, ('faim', 'chaud'): 8}
+  dont au sec : {'minette': 2, 'trefle': 59, 'plantain': 1, 'Cerisier': 1, 'achillee': 1, 'menthe': 1, 'sphaigne': 1, 'dactyle': 1}
+temps (ms/sem) : {'eau': 9.8, 'bas': 3.1, 'reseaux': 16.8, 'racines': 85.0}
+== res/r_.6_7.txt
+  réseaux, semaine 17 racines 0.52, sous les hôtes 0.54, hôtes servis 0.97, parasite 0.000, humus 0.12
+  bêché depuis 13 sem {'N': '0.00 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.59)', 'O': '0.00 0.00 0.00 0.00  (avant : 0.46, moitié intacte : 0.55)'}
+  réseaux, semaine 43 racines 0.45, sous les hôtes 0.44, hôtes servis 0.78, parasite 0.000, humus 0.08
+  bêché depuis 26 sem {'N': '0.00 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.57)', 'O': '0.01 0.00 0.00 0.00  (avant : 0.46, moitié intacte : 0.59)'}
+  bêché depuis 39 sem {'N': '0.06 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.71)', 'O': '0.05 0.00 0.00 0.00  (avant : 0.46, moitié intacte : 0.73)'}
+  réseaux, semaine 69 racines 0.59, sous les hôtes 0.51, hôtes servis 0.80, parasite 0.000, humus 0.08
+  bêché depuis 52 sem {'N': '0.21 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.72)', 'O': '0.18 0.00 0.00 0.00  (avant : 0.46, moitié intacte : 0.78)'}
+graine 7 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 394, vivaces posées encore là 35 sur 36, CPU 1.1 min, semaine médiane an 5 0 ms, dernier an 917 ms
+disparues : violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/roche    gorgé 10.7 sec 13.6 | 0.66 / 0.97 / 1.00
+  N   terre/terre/roche      gorgé 17.9 sec  0.7 | 1.03 / 1.25 / 0.96
+  NE  sable/argile/argile    gorgé  7.0 sec  2.4 | 0.88 / 0.77 / 1.02
+  O   terre/terre/terre      gorgé  0.0 sec  5.2 | 0.67 / 0.70 / 0.91
+  E   argile/argile/argile   gorgé  5.2 sec  7.4 | 0.69 / 0.54 / 0.82
+  SO  sable/sable/sable      gorgé  0.0 sec  7.8 | 0.61 / 0.58 / 0.82
+  S   terre/argile/argile    gorgé  2.4 sec  5.8 | 0.63 / 0.69 / 0.95
+  SE  argile/argile/roche    gorgé  8.7 sec  9.8 | 0.68 / 0.88 / 0.99
+mi-juillet, part des plantes : limitées N 0.19 P 0.21 K 0.00, en soif 0.10
+morts de faim ou desséchées, vivaces : 52 {('faim', 'sec'): 12, ('faim', 'froid'): 15, ('faim', 'noyé'): 7, ('faim', 'ombre'): 13, ('faim', ''): 4, ('faim', 'chaud'): 1}
+  dont au sec : {'minette': 1, 'Chêne': 2, 'trefle': 8, 'framboisier': 1}
+temps (ms/sem) : {'eau': 9.5, 'bas': 2.9, 'reseaux': 17.2, 'racines': 86.4}
+== res/p_res.08_2026.txt
+  juillet, semaine 8 limitées P 0 sur 145 {}
+  P moyen des tuiles / équilibre {'NO': 1.33, 'N': 1.24, 'NE': 1.47, 'O': 1.23, 'E': 1.32, 'SO': 1.46, 'S': 1.18, 'SE': 1.33}
+  réseaux, semaine 17 racines 0.65, sous les hôtes 0.67, hôtes servis 0.99, parasite 0.000, humus 0.12
+  réseaux, semaine 43 racines 0.58, sous les hôtes 0.57, hôtes servis 0.93, parasite 0.000, humus 0.09
+  bêché en mars, depuis 9 sem {'N': '0.02 0.00 0.00 0.00  (avant : 0.41, moitié intacte : 0.57)', 'O': '0.03 0.00 0.00 0.00  (avant : 0.46, moitié intacte : 0.68)'}
+  juillet, semaine 60 limitées P 157 sur 299 {'achillee': (2, 5, 0.77, 0.78, [(1, 5)]), 'trefle': (155, 200, 0.17, 0.55, [(1, 179), (0, 21)])}
+  P moyen des tuiles / équilibre {'NO': 1.32, 'N': 1.17, 'NE': 1.56, 'O': 1.15, 'E': 1.33, 'SO': 1.42, 'S': 0.66, 'SE': 1.36}
+  bêché en mars, depuis 18 sem {'N': '0.25 0.04 0.02 0.00  (avant : 0.41, moitié intacte : 0.66)', 'O': '0.19 0.02 0.00 0.00  (avant : 0.46, moitié intacte : 0.79)'}
+  réseaux, semaine 69 racines 0.66, sous les hôtes 0.62, hôtes servis 0.89, parasite 0.000, humus 0.09
+  bêché en mars, depuis 27 sem {'N': '0.57 0.28 0.11 0.01  (avant : 0.41, moitié intacte : 0.68)', 'O': '0.48 0.12 0.02 0.00  (avant : 0.46, moitié intacte : 0.83)'}
+  bêché en mars, depuis 36 sem {'N': '0.55 0.32 0.13 0.01  (avant : 0.41, moitié intacte : 0.63)', 'O': '0.61 0.23 0.04 0.00  (avant : 0.46, moitié intacte : 0.82)'}
+graine 2026 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 302, vivaces posées encore là 35 sur 36, CPU 1.1 min, semaine médiane an 5 0 ms, dernier an 830 ms
+disparues : violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 15.0 sec  4.5 | 0.89 / 0.90 / 1.01
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.92 / 1.01 / 1.01
+  NE  sable/sable/roche      gorgé 19.0 sec  4.3 | 1.15 / 1.37 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  1.1 | 0.85 / 0.92 / 0.99
+  E   argile/argile/argile   gorgé 14.2 sec  4.5 | 0.82 / 0.73 / 0.94
+  SO  sable/sable/sable      gorgé  0.0 sec  4.3 | 0.72 / 0.75 / 0.91
+  S   terre/argile/argile    gorgé  8.4 sec  4.8 | 0.77 / 0.80 / 0.99
+  SE  argile/argile/argile   gorgé 13.8 sec  5.3 | 0.81 / 0.79 / 0.94
+mi-juillet, part des plantes : limitées N 0.01 P 0.35 K 0.00, en soif 0.29
+morts de faim ou desséchées, vivaces : 113 {('faim', 'froid'): 44, ('faim', 'ombre'): 11, ('faim', ''): 6, ('faim', 'sec'): 10, ('faim', 'chaud'): 42}
+  dont au sec : {'trefle': 10}
+temps (ms/sem) : {'eau': 9.2, 'bas': 3.3, 'reseaux': 15.6, 'racines': 76.5}
+== res/p_res.08_42.txt
+  juillet, semaine 8 limitées P 0 sur 140 {}
+  P moyen des tuiles / équilibre {'NO': 1.33, 'N': 1.24, 'NE': 1.47, 'O': 1.23, 'E': 1.32, 'SO': 1.47, 'S': 1.18, 'SE': 1.33}
+  réseaux, semaine 17 racines 0.58, sous les hôtes 0.54, hôtes servis 0.94, parasite 0.000, humus 0.12
+  réseaux, semaine 43 racines 0.58, sous les hôtes 0.50, hôtes servis 0.92, parasite 0.000, humus 0.09
+  bêché en mars, depuis 9 sem {'N': '0.04 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.61)', 'O': '0.03 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.74)'}
+  juillet, semaine 60 limitées P 172 sur 378 {'achillee': (2, 5, 0.74, 0.74, [(1, 5)]), 'minette': (1, 20, 0.89, 0.41, [(1, 16), (0, 4)]), 'trefle': (168, 251, 0.27, 0.44, [(1, 215), (0, 36)]), 'carotte': (1, 2, 0.25, 0.95, [(2, 1), (1, 1)])}
+  P moyen des tuiles / équilibre {'NO': 1.34, 'N': 1.17, 'NE': 1.53, 'O': 1.18, 'E': 1.33, 'SO': 1.42, 'S': 0.68, 'SE': 1.36}
+  bêché en mars, depuis 18 sem {'N': '0.27 0.06 0.03 0.00  (avant : 0.47, moitié intacte : 0.69)', 'O': '0.14 0.01 0.00 0.00  (avant : 0.47, moitié intacte : 0.80)'}
+  réseaux, semaine 69 racines 0.65, sous les hôtes 0.53, hôtes servis 0.87, parasite 0.000, humus 0.08
+  bêché en mars, depuis 27 sem {'N': '0.47 0.20 0.10 0.03  (avant : 0.47, moitié intacte : 0.70)', 'O': '0.25 0.03 0.01 0.01  (avant : 0.47, moitié intacte : 0.79)'}
+  bêché en mars, depuis 36 sem {'N': '0.57 0.35 0.16 0.04  (avant : 0.47, moitié intacte : 0.67)', 'O': '0.37 0.06 0.02 0.03  (avant : 0.47, moitié intacte : 0.83)'}
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 391, vivaces posées encore là 35 sur 36, CPU 1.1 min, semaine médiane an 5 0 ms, dernier an 930 ms
+disparues : menthe
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 10.0 sec 20.0 | 0.59 / 0.54 / 0.81
+  N   terre/terre/argile     gorgé  0.0 sec  0.8 | 0.82 / 0.93 / 1.00
+  NE  sable/sable/roche      gorgé 12.7 sec 10.7 | 0.90 / 1.15 / 0.99
+  O   terre/terre/roche      gorgé 11.8 sec  8.2 | 0.79 / 1.09 / 0.89
+  E   argile/argile/argile   gorgé  9.8 sec 12.6 | 0.67 / 0.53 / 0.79
+  SO  sable/terre/argile     gorgé  0.0 sec  6.3 | 0.69 / 0.72 / 0.90
+  S   terre/terre/argile     gorgé  0.0 sec  6.7 | 0.64 / 0.75 / 0.97
+  SE  argile/argile/sable    gorgé 10.3 sec  8.0 | 0.71 / 0.68 / 0.82
+mi-juillet, part des plantes : limitées N 0.02 P 0.33 K 0.00, en soif 0.10
+morts de faim ou desséchées, vivaces : 183 {('faim', 'sec'): 63, ('faim', 'froid'): 79, ('faim', 'noyé'): 5, ('faim', ''): 9, ('faim', 'ombre'): 18, ('faim', 'chaud'): 9}
+  dont au sec : {'minette': 2, 'trefle': 55, 'plantain': 1, 'Cerisier': 1, 'achillee': 1, 'menthe': 1, 'sphaigne': 1, 'dactyle': 1}
+temps (ms/sem) : {'eau': 9.0, 'bas': 2.9, 'reseaux': 15.9, 'racines': 83.8}
+== res/p_res.15_2026.txt
+  juillet, semaine 8 limitées P 0 sur 145 {}
+  P moyen des tuiles / équilibre {'NO': 1.33, 'N': 1.24, 'NE': 1.47, 'O': 1.23, 'E': 1.32, 'SO': 1.46, 'S': 1.18, 'SE': 1.33}
+  réseaux, semaine 17 racines 0.66, sous les hôtes 0.69, hôtes servis 0.99, parasite 0.000, humus 0.12
+  réseaux, semaine 43 racines 0.59, sous les hôtes 0.59, hôtes servis 0.94, parasite 0.000, humus 0.09
+  bêché en mars, depuis 9 sem {'N': '0.03 0.00 0.00 0.00  (avant : 0.41, moitié intacte : 0.58)', 'O': '0.06 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.69)'}
+  juillet, semaine 60 limitées P 152 sur 294 {'achillee': (2, 5, 0.77, 0.79, [(1, 5)]), 'trefle': (150, 195, 0.16, 0.56, [(1, 175), (0, 20)])}
+  P moyen des tuiles / équilibre {'NO': 1.32, 'N': 1.17, 'NE': 1.55, 'O': 1.15, 'E': 1.33, 'SO': 1.42, 'S': 0.65, 'SE': 1.36}
+  bêché en mars, depuis 18 sem {'N': '0.38 0.12 0.05 0.01  (avant : 0.41, moitié intacte : 0.67)', 'O': '0.31 0.06 0.01 0.00  (avant : 0.47, moitié intacte : 0.80)'}
+  réseaux, semaine 69 racines 0.68, sous les hôtes 0.64, hôtes servis 0.91, parasite 0.000, humus 0.10
+  bêché en mars, depuis 27 sem {'N': '0.62 0.46 0.26 0.05  (avant : 0.41, moitié intacte : 0.68)', 'O': '0.60 0.25 0.07 0.01  (avant : 0.47, moitié intacte : 0.84)'}
+  bêché en mars, depuis 36 sem {'N': '0.58 0.47 0.29 0.06  (avant : 0.41, moitié intacte : 0.63)', 'O': '0.69 0.39 0.15 0.03  (avant : 0.47, moitié intacte : 0.83)'}
+graine 2026 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 301, vivaces posées encore là 35 sur 36, CPU 1.1 min, semaine médiane an 5 0 ms, dernier an 875 ms
+disparues : violette
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 15.0 sec  4.5 | 0.89 / 0.90 / 1.01
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.92 / 1.01 / 1.01
+  NE  sable/sable/roche      gorgé 19.0 sec  4.3 | 1.15 / 1.37 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  1.1 | 0.85 / 0.92 / 0.99
+  E   argile/argile/argile   gorgé 14.2 sec  4.5 | 0.82 / 0.73 / 0.94
+  SO  sable/sable/sable      gorgé  0.0 sec  4.4 | 0.72 / 0.75 / 0.91
+  S   terre/argile/argile    gorgé  8.4 sec  4.8 | 0.77 / 0.80 / 0.99
+  SE  argile/argile/argile   gorgé 13.8 sec  5.3 | 0.81 / 0.79 / 0.94
+mi-juillet, part des plantes : limitées N 0.01 P 0.34 K 0.00, en soif 0.30
+morts de faim ou desséchées, vivaces : 113 {('faim', 'froid'): 43, ('faim', 'ombre'): 15, ('faim', ''): 4, ('faim', 'sec'): 8, ('faim', 'chaud'): 43}
+  dont au sec : {'trefle': 8}
+temps (ms/sem) : {'eau': 9.3, 'bas': 3.3, 'reseaux': 15.6, 'racines': 77.0}
+== res/p_res.15_42.txt
+  juillet, semaine 8 limitées P 0 sur 140 {}
+  P moyen des tuiles / équilibre {'NO': 1.33, 'N': 1.24, 'NE': 1.47, 'O': 1.23, 'E': 1.32, 'SO': 1.47, 'S': 1.18, 'SE': 1.33}
+  réseaux, semaine 17 racines 0.60, sous les hôtes 0.56, hôtes servis 0.94, parasite 0.000, humus 0.12
+  réseaux, semaine 43 racines 0.59, sous les hôtes 0.53, hôtes servis 0.95, parasite 0.000, humus 0.09
+  bêché en mars, depuis 9 sem {'N': '0.08 0.01 0.01 0.00  (avant : 0.48, moitié intacte : 0.62)', 'O': '0.06 0.01 0.01 0.00  (avant : 0.48, moitié intacte : 0.75)'}
+  juillet, semaine 60 limitées P 172 sur 378 {'achillee': (2, 5, 0.74, 0.76, [(1, 5)]), 'minette': (1, 20, 0.89, 0.44, [(1, 16), (0, 4)]), 'trefle': (168, 251, 0.26, 0.47, [(1, 215), (0, 36)]), 'carotte': (1, 2, 0.24, 0.95, [(2, 1), (1, 1)])}
+  P moyen des tuiles / équilibre {'NO': 1.34, 'N': 1.17, 'NE': 1.53, 'O': 1.18, 'E': 1.33, 'SO': 1.42, 'S': 0.68, 'SE': 1.36}
+  bêché en mars, depuis 18 sem {'N': '0.40 0.14 0.07 0.02  (avant : 0.48, moitié intacte : 0.70)', 'O': '0.23 0.03 0.01 0.01  (avant : 0.48, moitié intacte : 0.82)'}
+  réseaux, semaine 69 racines 0.68, sous les hôtes 0.56, hôtes servis 0.89, parasite 0.000, humus 0.09
+  bêché en mars, depuis 27 sem {'N': '0.56 0.38 0.23 0.09  (avant : 0.48, moitié intacte : 0.71)', 'O': '0.35 0.08 0.03 0.04  (avant : 0.48, moitié intacte : 0.81)'}
+  bêché en mars, depuis 36 sem {'N': '0.61 0.51 0.35 0.15  (avant : 0.48, moitié intacte : 0.68)', 'O': '0.49 0.14 0.07 0.08  (avant : 0.48, moitié intacte : 0.85)'}
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 392, vivaces posées encore là 35 sur 36, CPU 1.1 min, semaine médiane an 5 0 ms, dernier an 927 ms
+disparues : menthe
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 10.0 sec 20.0 | 0.59 / 0.54 / 0.81
+  N   terre/terre/argile     gorgé  0.0 sec  0.8 | 0.82 / 0.93 / 1.00
+  NE  sable/sable/roche      gorgé 12.7 sec 10.7 | 0.90 / 1.15 / 0.99
+  O   terre/terre/roche      gorgé 11.8 sec  8.2 | 0.79 / 1.09 / 0.89
+  E   argile/argile/argile   gorgé  9.8 sec 12.6 | 0.67 / 0.53 / 0.79
+  SO  sable/terre/argile     gorgé  0.0 sec  6.3 | 0.69 / 0.72 / 0.90
+  S   terre/terre/argile     gorgé  0.0 sec  6.7 | 0.64 / 0.75 / 0.97
+  SE  argile/argile/sable    gorgé 10.3 sec  8.0 | 0.71 / 0.68 / 0.82
+mi-juillet, part des plantes : limitées N 0.02 P 0.33 K 0.00, en soif 0.10
+morts de faim ou desséchées, vivaces : 182 {('faim', 'sec'): 62, ('faim', 'froid'): 77, ('faim', 'noyé'): 5, ('faim', ''): 9, ('faim', 'ombre'): 19, ('faim', 'chaud'): 10}
+  dont au sec : {'minette': 2, 'trefle': 54, 'plantain': 1, 'Cerisier': 1, 'achillee': 1, 'menthe': 1, 'sphaigne': 1, 'dactyle': 1}
+temps (ms/sem) : {'eau': 9.1, 'bas': 2.9, 'reseaux': 16.0, 'racines': 79.2}
+== res/p_sans_42.txt
+  juillet, semaine 8 limitées P 0 sur 143 {}
+  P moyen des tuiles / équilibre {'NO': 1.33, 'N': 1.22, 'NE': 1.43, 'O': 1.22, 'E': 1.31, 'SO': 1.43, 'S': 1.17, 'SE': 1.33}
+  juillet, semaine 60 limitées P 66 sur 274 {'achillee': (1, 4, 0.0, 0.0, [(1, 4)]), 'trefle': (64, 140, 0.0, 0.0, [(1, 118), (0, 22)]), 'pissenlit': (1, 4, 0.0, 0.0, [(1, 3), (0, 1)])}
+  P moyen des tuiles / équilibre {'NO': 1.32, 'N': 1.09, 'NE': 1.23, 'O': 1.04, 'E': 1.32, 'SO': 1.24, 'S': 0.68, 'SE': 1.34}
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 214, vivaces posées encore là 36 sur 36, CPU 0.9 min, semaine médiane an 5 0 ms, dernier an 750 ms
+disparues : 
+== res/p_sol_42.txt
+  juillet, semaine 8 limitées P 0 sur 138 {}
+  P moyen des tuiles / équilibre {'NO': 1.34, 'N': 1.24, 'NE': 1.48, 'O': 1.24, 'E': 1.32, 'SO': 1.47, 'S': 1.21, 'SE': 1.33}
+  juillet, semaine 60 limitées P 150 sur 371 {'achillee': (2, 5, 0.92, 0.03, [(1, 5)]), 'minette': (1, 18, 0.99, 0.03, [(1, 14), (0, 4)]), 'trefle': (147, 247, 0.41, 0.01, [(1, 218), (0, 29)])}
+  P moyen des tuiles / équilibre {'NO': 1.37, 'N': 1.2, 'NE': 1.58, 'O': 1.23, 'E': 1.35, 'SO': 1.47, 'S': 0.88, 'SE': 1.39}
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 1 ans, plantes 389, vivaces posées encore là 35 sur 36, CPU 0.9 min, semaine médiane an 5 0 ms, dernier an 723 ms
+disparues : menthe
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 10.1 sec 21.7 | 0.55 / 0.56 / 0.84
+  N   terre/terre/argile     gorgé  0.0 sec  0.8 | 0.79 / 0.93 / 1.00
+  NE  sable/sable/roche      gorgé 12.4 sec 11.8 | 0.86 / 1.15 / 0.99
+  O   terre/terre/roche      gorgé 10.4 sec  8.9 | 0.75 / 1.05 / 0.89
+  E   argile/argile/argile   gorgé 10.3 sec 13.6 | 0.64 / 0.56 / 0.82
+  SO  sable/terre/argile     gorgé  0.0 sec  7.0 | 0.66 / 0.73 / 0.92
+  S   terre/terre/argile     gorgé  0.0 sec  7.4 | 0.60 / 0.78 / 0.98
+  SE  argile/argile/sable    gorgé 10.0 sec  8.8 | 0.68 / 0.69 / 0.84
+mi-juillet, part des plantes : limitées N 0.02 P 0.31 K 0.00, en soif 0.09
+morts de faim ou desséchées, vivaces : 124 {('faim', 'sec'): 73, ('faim', 'froid'): 21, ('faim', 'noyé'): 4, ('faim', ''): 10, ('faim', 'ombre'): 15, ('faim', 'chaud'): 1}
+  dont au sec : {'minette': 2, 'trefle': 64, 'plantain': 1, 'dactyle': 2, 'Cerisier': 1, 'achillee': 1, 'menthe': 1, 'sphaigne': 1}
+temps (ms/sem) : {'eau': 8.9, 'bas': 2.6, 'racines': 61.0}

@@ -1,4 +1,9 @@
-# Essai complet DANS une copie du moteur — plan (2026-12-23, pas encore codé)
+# Essai complet DANS une copie du moteur — plan (2026-12-23), codé le même jour
+**Codé** : `mesures/proto_sol.py` (terre, eau, partage, minéraux, froid, réseaux) et les options `sol reseaux fiches allee` de `releve_vraie_vitesse.py`.
+Lancer depuis la copie : `python3 -B releve_vraie_vitesse.py <graine> <semaines> riche soleil menu rossolis calme places fiches sol reseaux allee` (référence : `ref`).
+**Écarts au plan** : profondeur de racines héritée (DEC-24) PAS dans l'essai ; relief propre à chaque monde = option `terrain`, pas lancée ; réseau du bois = champ actuel du moteur ;
+sortie des champignons décalée (DEC-30) et arrosoir de 40 mm (DEC-10) PAS dans l'essai ; pluie d'averse infiltrée à 50 % + 50 % × structure [supposé].
+Réglage trouvé pour les réseaux : `AVANCE` 0,25, `BORD` 0,15 ; paie pleine sous 0,6 × l'équilibre en P, un dixième au-dessus de 1,2.
 But : vérifier les 30 décisions ENSEMBLE avant de figer. Dix ans, automate éteint, monde `full`, graines 42 / 7 / 2026, un cœur par essai, tous en parallèle.
 **À mesurer** : morts de soif des vivaces ; vivaces encore là sur 36 (référence 22 à 25, relève seule 29 à 33 [dix ans, n=3 graines]) ; pieds de trèfle, bambou, achillée, ortie ;
 arbres ; semaines gorgées et sèches par nature de sol ; part des plantes limitées en N, P, K ; calcul total contre la référence (DEC-3 : +20 % au plus).

@@ -50,7 +50,11 @@ if 'menu' in sys.argv:
     exec(src.replace(b, b+" * menu(rav.nom, plant)"), H.__dict__); Pe.herbivorie_atteinte = H.herbivorie_atteinte
 if 'rossolis' in sys.argv:
     from plants import physiologie as Ph; P["drosera"].temp_min_growth = 0.0; Ph.SURCHARGES["Drosera"]["photo_max"] = 2.5; VITESSE["drosera"] = 15
+# option `fiches` : âge des premières graines par espèce (semaines), stolons du fraisier, lumière du trèfle [valeurs supposées, sources à écrire dans les fiches]
+AGE = dict(violette=20, menthe=20, armoise=20, plantain=20, pissenlit=30, minette=20, paturin=8) if 'fiches' in sys.argv else {}
+if 'fiches' in sys.argv: VITESSE['fraisier'] = 60; VITESSE['violette'] = 15
 SOLEIL = dict(achillee=(.35,.7), thym=(.4,.8), lavande=(.4,.8), armoise=(.35,.7)) if 'soleil' in sys.argv else {}
+if 'fiches' in sys.argv: SOLEIL['trefle'] = (.35,.7)
 LUM, LN = {}, Counter()        # lumière au sol cumulée, saison en cours et passée
 def clair(k, t, r, c):
     if k not in SOLEIL or not LN[t]: return 1.0
@@ -60,7 +64,7 @@ if not ref:
     NV = dict(violette=("N",6,1),menthe=("N",8,15),consoude=("N",3,3),framboisier=("N",1,13),myrtille=("SO",7,0),thym=("S",10,13))
     if 'places' in sys.argv: NV.update(thym=("S",10,3), lavande=("S",8,1), fraisier=("S",0,3), menthe=("O",15,0), framboisier=("SO",9,3), armoise=("SO",10,10), consoude=("O",11,0), lierre=("N",5,15), ortie=("N",3,1))
     MC.PLACEMENTS = [(x[0],)+NV.get(x[0],tuple(x[1:])) for x in MC.PLACEMENTS]
-    cles = {P[k]: k for k in VITESSE}; cles[P['lavande']] = 'lavande'
+    P_CLE = {v: k for k, v in P.items()}; cles = {P[k]: k for k in VITESSE if k in P}; cles[P['lavande']] = 'lavande'
     for k in VITESSE: P[k].clonal_mode = "none"
     ol = Su._lever_grains_en_attente
     def lever(gs, tile, eco, *a, **k):
@@ -76,7 +80,7 @@ if not ref:
     def rep(self, tile, eco, week, *a, **k):
         for p in list(tile.plants):
             c = p.plant_class
-            if not p.is_alive or not cible(c) or not mur(p) or (an2 and p.age_weeks < 40): continue
+            if not p.is_alive or not cible(c) or not mur(p) or (an2 and p.age_weeks < 40) or (AGE and p.age_weeks < AGE.get(cles.get(c) or P_CLE.get(c), 40)): continue
             fec = max(p.fecondation, .5) if c is P["violette"] else p.fecondation   # fleurs fermées de la violette : sans insecte
             r0,c0 = p.position; n = GRAINES*p.taux_graines()*fec
             n = int(n) + (_hash_noise(seed, week*71, r0, c0) < n-int(n))
@@ -87,7 +91,7 @@ if not ref:
                 r,q = int((p.y_cm+d*math.sin(an))//50), int((p.x_cm+d*math.cos(an))//50)
                 if lasse and _hash_noise(seed, week*101, r0*1009+i, c0) < LASSE.get((tile.tile_id, c, (r,q)), 0.0): continue
                 if riche and c is P['ortie'] and tile.is_valid_plot(r,q) and _hash_noise(seed, week*107, r0*1009+i, c0) >= (eco.p.at_plot(r,q)-.6)/.5: continue
-                if SOLEIL and tile.is_valid_plot(r,q) and _hash_noise(seed, week*113, r0*1009+i, c0) >= clair(cles.get(c,''), tile.tile_id, r, q): continue
+                if SOLEIL and tile.is_valid_plot(r,q) and _hash_noise(seed, week*113, r0*1009+i, c0) >= clair(P_CLE.get(c,''), tile.tile_id, r, q): continue
                 if tile.is_valid_plot(r,q): deposer_grain_sauvage(tile, r, q, grain_sauvage(c, g, x, "chute", week, None, None, F))
         return orig(self, tile, eco, week, *a, **k)
     Mo.MortaliteMixin._reproduction = rep
@@ -96,7 +100,9 @@ if not ref:
         log = er(tile, eco, sd, week)
         s = wiy_de(week)
         if not 1 <= s <= 13: return log                       # printemps seulement
+        T0, E0 = tile, eco
         for m in list(tile.plants):
+            tile, eco = T0, E0
             k = cles.get(m.plant_class)
             if k not in VITESSE or not m.is_alive or m.age_weeks < 40: continue
             r, c = m.position; h = lambda n: _hash_noise(sd, week//52*n, int(m.y_cm), int(m.x_cm))
@@ -104,7 +110,12 @@ if not ref:
             v = VITESSE[k]*m.gene("vigueur_clonale"); pas = max(PAS, v)
             if h(89) >= v/pas or m.feuillage < .3: continue
             an = 2*math.pi*h(97); x, y = m.x_cm+pas*math.cos(an), m.y_cm+pas*math.sin(an)
-            tr, tc = Cl._plot_of(x, y)
+            tr, tc = Cl._plot_of(x, y); hote_t, hote_e = tile, eco
+            if 'allee' in sys.argv and not tile.is_valid_plot(tr, tc) and k in ('bambou','ortie','menthe','framboisier'):
+                for saut in (0, 50, 100):
+                    wx, wy = tile.origin_x_cm+x+saut*math.cos(an), tile.origin_y_cm+y+saut*math.sin(an)
+                    v = next((T for T in g["tiles"] if T is not tile and T.is_valid_plot(*Cl._plot_of(wx-T.origin_x_cm, wy-T.origin_y_cm))), None)
+                    if v: tile, eco = v, g["eco"][v.tile_id]; x, y = wx-v.origin_x_cm, wy-v.origin_y_cm; tr, tc = Cl._plot_of(x, y); PASSE[k] += 1; break
             if not tile.is_valid_plot(tr, tc) or eco.couverture_sol.at_plot(tr, tc) >= Cl.COUVERTURE_SATURATION: continue
             if lasse and h(103) < LASSE.get((tile.tile_id, m.plant_class, (tr,tc)), 0.0): continue
             if SOLEIL and h(127) >= clair(k, tile.tile_id, tr, tc): continue
@@ -115,10 +126,12 @@ if not ref:
             f.genes, f.F, f.form_seed, f.x_cm, f.y_cm = dict(m.genes), m.F, m.form_seed, x, y
             f.expression.update(m.expression); touffes.n[k] += 1
         return log
-    touffes.n = Counter(); Bo.emettre_ramets = touffes
+    PASSE = Counter(); touffes.n = Counter(); Bo.emettre_ramets = touffes
 from tools.simserver.server import SimServer
 from tools.simserver.chronique import _cle
 s = SimServer(); assert s.cmd_init({"config":"full","seed":seed}).get("ok"); g = s.engine.game_state
+if 'sol' in sys.argv:
+    import proto_sol as PS; PS.installer(s.engine, set(sys.argv)); SUIVI = defaultdict(lambda: [0,0,0,0,0,0,0]); LIM = Counter(); NL = 0
 if 'image' not in sys.argv: s._snapshot = lambda *a, **k: {}     # l'image envoyée à Godot, inutile ici (15 % du temps)
 viv = lambda p: getattr(p.plant_class,'life_cycle','perennial') == 'perennial'
 tous = lambda: {id(p):(p,_cle(p),t.tile_id) for t in g["tiles"] for p in t.plants if p.is_alive}
@@ -171,6 +184,23 @@ for w in range(N):
             TU.clear(); TU.update({i: t for i,(p,k,t) in ap.items()})
     for i,(p,k,t) in ap.items():
         if i not in garde: nes[k] += 1; garde[i] = (p,k,t)
+    if 'reseaux' in sys.argv:
+        if w == 43: SV = {x: PS.becher(x) for x in ('N','O')}
+        if w > 43 and w <= 104 and (w-43)%9 == 0: print('  bêché en mars, depuis', w-43, 'sem', {x: v() for x,v in SV.items()})
+        if w%26 == 16: print('  réseaux, semaine', w+1, PS.reseaux(), flush=True)
+    if 'phos' in sys.argv and g["week"]%52 == 18:
+        import sim.nutrition_plante as NP2
+        ec = {id(p): g["eco"][t] for p,k,t in ap.values()}; z = defaultdict(list)
+        for p,k,t_ in ap.values(): z[k].append((NP2.nutrition_plante(p, ec[id(p)])[1], getattr(p,'_x',(0,0,0))[1], getattr(p,'_mg',0), p.current_stage))
+        lim = {k: (sum(x[0]=='P' for x in v), len(v), round(sum(x[1] for x in v)/len(v),2), round(sum(x[2] for x in v)/len(v),2), Counter(x[3] for x in v).most_common(2)) for k,v in z.items()}
+        print('  juillet, semaine', w+1, 'limitées P', sum(v[0] for v in lim.values()), 'sur', len(ap), {k:v for k,v in lim.items() if v[0]})
+        print('  P moyen des tuiles / équilibre', {t: round(sum(map(sum,e.p.data))/(e.rows*e.cols)/(getattr(e,'_eq',None) or __import__('fields.ecofields.nutriments',fromlist=['x']).equilibre_roche(e.soil_type))[1],2) for t,e in g["eco"].items()}, flush=True)
+    if 'sol' in sys.argv:
+        for tid,(pf,ga,se,h0,h1,h2) in PS.etat().items():
+            z = SUIVI[tid]; z[0] += ga; z[1] += se; z[2] += h0; z[3] += h1; z[4] += h2; z[5] = '/'.join(pf); z[6] += 1
+        if g["week"]%52 == 18:
+            for p,k,t_ in ap.values():
+                if hasattr(p,'_x'): LIM[PS.nutrition(p,None)[1]] += 1; NL += 1; LIM['soif'] += p._s < .6
     if w%52 == 51:
         c = Counter(k for _,k,_ in ap.values())
         for k in dep: traj[k].append(c[k])
@@ -181,4 +211,12 @@ print("disparues :", ', '.join(k for k in dep if k not in c)); print("les plus n
 for k in dep: print(f"  {k:12s} nées {nes[k]:4d}  chaque année {traj[k]}")
 for k in ('bambou','ortie','achillee'):
     print(k, 'tuiles', dict(Counter(t for p,q,t in fin.values() if q==k)), 'parcelles couvertes', len({(t,pl) for p,q,t in fin.values() if q==k for pl in p.foliar_plots}))
-if not ref: print("touffes nées", dict(touffes.n))
+if not ref: print("touffes nées", dict(touffes.n), "passées sous l'allée", dict(PASSE))
+
+if 'sol' in sys.argv:
+    print("sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond")
+    for tid,z in SUIVI.items(): print(f"  {tid:3s} {z[5]:22s} gorgé {52*z[0]/z[6]:4.1f} sec {52*z[1]/z[6]:4.1f} | {z[2]/z[6]:.2f} / {z[3]/z[6]:.2f} / {z[4]/z[6]:.2f}")
+    print("mi-juillet, part des plantes : limitées N %.2f P %.2f K %.2f, en soif %.2f" % tuple(LIM[x]/max(1,NL) for x in ('N','P','K','soif')))
+    V = [m for m in PS.MORTS if m[4]=='perennial']; print("morts de faim ou desséchées, vivaces :", len(V), dict(Counter((m[3],m[2]) for m in V)))
+    print("  dont au sec :", dict(Counter(m[0] for m in V if m[2]=='sec' or m[3]=='desséchée')))
+    print("temps (ms/sem) :", {k: round(1000*v/N,1) for k,v in PS.G['t'].items()})

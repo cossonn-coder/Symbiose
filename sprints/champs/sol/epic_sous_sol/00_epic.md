@@ -77,14 +77,26 @@ Base : moteur `7a3bf107` + `sprint_eau_du_sol/mesures/prototype.diff`, monde `fu
   au printemps (link.springer.com/article/10.1186/s40529-016-0126-x) ; terre qui se lasse, plus forte pour les espèces abondantes (Maron 2016, vtechworks.lib.vt.edu/items/740777c3-a9df-4f7d-87cf-1e6e4648347e),
   avis contraire (Müller, Constance) ; renouvellement surtout par bourgeons (PMC6612937) ; rosettes filles du rossolis (fermanagh.bsbi.org/drosera-rotundifolia-l) ; violette, fleurs fermées (awkwardbotany.com).
 
+## Essai dans le moteur : ce qu'on sait le 2026-12-23
+Code `mesures/proto_sol.py`, mode d'emploi et écarts au plan en tête de `mesures/essai_moteur.md`. Deux ans, trois graines : `mesures/resultats/essai_deux_ans.txt`.
+- Vivaces posées encore là, sur 36 : 34 / 35 / 35 avec tout, contre 29 / 33 / 32 en référence [deux ans, graines 2026 / 42 / 7].
+- Vivaces mortes au sec : surtout des trèfles en graine 42 ; ailleurs 5 à 10 morts en deux ans [deux ans, n=3 graines, automate éteint].
+- Haut gorgé, en semaines par an : terre sur roche 20 à 26, argile 7 à 17, sable et terre profonds 0 [deux ans, n=3 graines, hors tuile de la mare] : au-dessus de l'essai en colonne pour l'argile (6 à 9).
+- Un tiers des plantes manque de phosphore en juillet : ce sont les trèfles, 200 à 251 pieds en l'an 2 [semaine 60, graines 42 et 2026], qui vident la tuile sud. Le besoin de lumière ne les freine pas là.
+- Réseau des racines : 0,5 à 0,7 en moyenne ; après une bêche de mars, première parcelle à 0,23-0,40 en 18 semaines, 0,35-0,62 en 27 [`BORD` 0,15, graines 42 et 2026] : vitesse voulue par DEC-23.
+- Le parasite s'éteint (0,000) : aucun arbre affaibli pour le nourrir en deux ans. À revoir sur dix ans ; sinon le garder dans les souches.
+- Temps, essais en parallèle : prélèvement 82 à 86 ms par semaine, réseaux compris (17), eau 10 ms [78 semaines, 6 essais ensemble]. Total contre référence : à lire sur les dix ans.
+
 ## §REPRISE
-Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`). **DEC-1 à DEC-30 toutes prises. Aucune question n'attend Nico.**
-**Prochain geste : coder `proto_sol.py` d'après `mesures/essai_moteur.md`** (plan complet, rien n'est encore codé ; il évite de relire le moteur). Aucun calcul ne tourne.
-Essais de dix ans lus : `mesures/resultats/releve_dix_{ref,besoin,besoin_an2}_*.txt` (`besoin` = options `riche soleil menu rossolis calme places` ; `besoin_an2` = le même + `an2`).
+Étape 2. Carte et sept dossiers écrits. **DEC-1 à DEC-30 toutes prises. Aucune question n'attend Nico.**
+**Prochain geste : lire les essais de dix ans** `mesures/resultats/essai_dix_{tout,ref}_{42,7,2026}.txt` (lancés le 2026-12-23 vers 16 h 10, six ensemble, 10 à 15 min [estimé d'après les
+essais de deux ans]). Un fichier vide ou sans ligne « graine … » = essai coupé : refaire la copie du moteur (`essai_moteur.md`, « Copie de travail »), y mettre les deux scripts de `mesures/`, relancer.
+À y lire : vivaces sur 36 (critère : au moins 30) ; trèfle, bambou, achillée, ortie (pas d'envahissement) ; arbres ; morts au sec ; semaines gorgées ; CPU total contre `ref` (DEC-3 : +20 % au plus) ;
+touffes passées sous l'allée ; parasite. Si le trèfle envahit : essayer un besoin de phosphore à la levée, comme l'ortie, avant de le proposer à Nico.
 Ensuite, dans l'ordre :
-1. Essai DANS une copie du moteur (plan : `mesures/essai_moteur.md`). Y ajouter : lumière comme besoin du trèfle ; stolons du fraisier (oubliés dans `VITESSE`) ; âge des premières graines par espèce ;
-   regarder thym, armoise, rossolis, lavande, menthe, violette, qui manquent encore dans un à trois jardins sur trois ; frêne perdu graine 7, y compris dans la référence.
-2. Critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
+1. Compléter les dossiers avec ces mesures (bornes entre crochets), puis petits essais en parallèle : UC-3 (été sans pluie), UC-6 (moutarde puis plantain) et UC-9 (sable contre argile) avec `proto_sol`.
+2. Critique des conceptions (méthode `/conception` §1 et §2), `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
 Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, connecté à un autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
-À reprendre dans les exigences : feuilles pourpres à deux causes, froid ou manque (DEC-28) ; sortie des champignons décalée d'un coin à l'autre et d'un réseau à l'autre (DEC-30). Au code :
-`fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py` (`sample_carpophores`) sort tout la semaine qui suit une pluie (`pluie_prec`, vrai pour tout le jardin).
+À reprendre dans les exigences : feuilles pourpres à deux causes, froid ou manque (DEC-28) ; sortie des champignons décalée d'un coin à l'autre et d'un réseau à l'autre (DEC-30) ; profondeur de racines
+héritée (DEC-24), pas essayée. Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py` (`sample_carpophores`) sort tout la semaine qui suit une pluie.
+Regarder encore thym, armoise, rossolis, lavande, menthe, violette, fraisier, frêne : ils manquaient dans un à trois jardins sur trois avant l'eau et les racines neuves.
