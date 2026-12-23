@@ -9,6 +9,9 @@ mètre = plein effet, en deux ans) ; graines et pousses y prennent moins, et les
 `riche` : graine ou pousse d'ortie ne prend que si la terre a du phosphore (rien sous 0,6, plein à 1,1).
 `menu` : chaque ravageur a ses plantes préférées (table MENU, valeurs supposées), et le goût pour le joueur ne compte plus pour lui.
 `rossolis` : il pousse dès 0 °C, produit 2,5 au lieu de 2 et fait des rosettes filles à 15 cm par an [supposé].
+`soleil` : graine ou pousse d'une plante de plein soleil ne prend que s'il fait clair (lumière au sol d'avril à octobre, table SOLEIL [seuils supposés]).
+`calme` : la terre lasse ne gêne plus que les jeunes ; une plante installée depuis un an n'en souffre plus.
+`places` : les vivaces posées à l'ombre remises au clair (carte `releve/lumiere_places.py`).
 Brouillon de mesure, pas du code à reprendre tel quel.
 Ce que l'essai change :
  - une graine lève selon la couverture au sol (tapis bas), plus selon les racines voisines ;
@@ -47,11 +50,17 @@ if 'menu' in sys.argv:
     exec(src.replace(b, b+" * menu(rav.nom, plant)"), H.__dict__); Pe.herbivorie_atteinte = H.herbivorie_atteinte
 if 'rossolis' in sys.argv:
     from plants import physiologie as Ph; P["drosera"].temp_min_growth = 0.0; Ph.SURCHARGES["Drosera"]["photo_max"] = 2.5; VITESSE["drosera"] = 15
+SOLEIL = dict(achillee=(.35,.7), thym=(.4,.8), lavande=(.4,.8), armoise=(.35,.7)) if 'soleil' in sys.argv else {}
+LUM, LN = {}, Counter()        # lumière au sol cumulée, saison en cours et passée
+def clair(k, t, r, c):
+    if k not in SOLEIL or not LN[t]: return 1.0
+    a, b = SOLEIL[k]; return max(0.0, min(1.0, (LUM[t][r][c]/LN[t]-a)/(b-a)))
 LASSE = defaultdict(float)      # (tuile, espèce, parcelle) -> lassitude de la terre, de 0 à 1
 if not ref:
     NV = dict(violette=("N",6,1),menthe=("N",8,15),consoude=("N",3,3),framboisier=("N",1,13),myrtille=("SO",7,0),thym=("S",10,13))
+    if 'places' in sys.argv: NV.update(thym=("S",10,3), lavande=("S",8,1), fraisier=("S",0,3), menthe=("O",15,0), framboisier=("SO",9,3), armoise=("SO",10,10), consoude=("O",11,0), lierre=("N",5,15), ortie=("N",3,1))
     MC.PLACEMENTS = [(x[0],)+NV.get(x[0],tuple(x[1:])) for x in MC.PLACEMENTS]
-    cles = {P[k]: k for k in VITESSE}
+    cles = {P[k]: k for k in VITESSE}; cles[P['lavande']] = 'lavande'
     for k in VITESSE: P[k].clonal_mode = "none"
     ol = Su._lever_grains_en_attente
     def lever(gs, tile, eco, *a, **k):
@@ -78,6 +87,7 @@ if not ref:
                 r,q = int((p.y_cm+d*math.sin(an))//50), int((p.x_cm+d*math.cos(an))//50)
                 if lasse and _hash_noise(seed, week*101, r0*1009+i, c0) < LASSE.get((tile.tile_id, c, (r,q)), 0.0): continue
                 if riche and c is P['ortie'] and tile.is_valid_plot(r,q) and _hash_noise(seed, week*107, r0*1009+i, c0) >= (eco.p.at_plot(r,q)-.6)/.5: continue
+                if SOLEIL and tile.is_valid_plot(r,q) and _hash_noise(seed, week*113, r0*1009+i, c0) >= clair(cles.get(c,''), tile.tile_id, r, q): continue
                 if tile.is_valid_plot(r,q): deposer_grain_sauvage(tile, r, q, grain_sauvage(c, g, x, "chute", week, None, None, F))
         return orig(self, tile, eco, week, *a, **k)
     Mo.MortaliteMixin._reproduction = rep
@@ -88,7 +98,7 @@ if not ref:
         if not 1 <= s <= 13: return log                       # printemps seulement
         for m in list(tile.plants):
             k = cles.get(m.plant_class)
-            if k is None or not m.is_alive or m.age_weeks < 40: continue
+            if k not in VITESSE or not m.is_alive or m.age_weeks < 40: continue
             r, c = m.position; h = lambda n: _hash_noise(sd, week//52*n, int(m.y_cm), int(m.x_cm))
             if 1 + int(13*h(83)) != s: continue               # une seule semaine par an, propre à chaque touffe
             v = VITESSE[k]*m.gene("vigueur_clonale"); pas = max(PAS, v)
@@ -97,6 +107,7 @@ if not ref:
             tr, tc = Cl._plot_of(x, y)
             if not tile.is_valid_plot(tr, tc) or eco.couverture_sol.at_plot(tr, tc) >= Cl.COUVERTURE_SATURATION: continue
             if lasse and h(103) < LASSE.get((tile.tile_id, m.plant_class, (tr,tc)), 0.0): continue
+            if SOLEIL and h(127) >= clair(k, tile.tile_id, tr, tc): continue
             if riche and k == 'ortie' and h(109) >= (eco.p.at_plot(tr,tc)-.6)/.5: continue
             if any(q.is_alive and q.plant_class is m.plant_class and math.hypot(q.x_cm-x, q.y_cm-y) < .8*PAS for q in tile.plants): continue
             f = tile.add_plant(m.plant_class, tr, tc)
@@ -120,11 +131,27 @@ if tapis:
         if t is not None: k['f_allelo'] *= 1 - .4*LASSE.get((t, p.plant_class, p.position), 0.0)
         return sb(p, **k)
     Cr.semaine_bilan = bilan
+if 'calme' in sys.argv:
+    import sim.engine.croissance as Cr
+    sb0 = Cr.semaine_bilan
+    def bilan0(p, **k):
+        if p.age_weeks > 52 and p.plant_class in (P['thym'], P['lavande'], P['menthe'], P['armoise']): k['f_allelo'] = 1.0
+        return sb0(p, **k)
+    Cr.semaine_bilan = bilan0
 cur = tous(); garde = dict(cur); dep = sorted({k for p,k,_ in cur.values() if viv(p)}); nes = Counter(); traj = defaultdict(list); ms = []
 t0 = time.process_time()
 for w in range(N):
     a = time.process_time(); s.cmd_step_week({}); ms.append(1000*(time.process_time()-a))
     ap = tous()
+    if SOLEIL and 14 <= g["week"]%52 <= 40:
+        for t in g["tiles"]:
+            e = g["eco"][t.tile_id]; L = LUM.setdefault(t.tile_id, [[0.0]*e.cols for _ in range(e.rows)])
+            if g["week"]%52 == 14 and LN[t.tile_id]:      # nouvelle saison : la passée garde un poids d'un tiers
+                f = 9/LN[t.tile_id]; LN[t.tile_id] = 9
+                for l in L: l[:] = [x*f for x in l]
+            LN[t.tile_id] += 1
+            for r in range(e.rows):
+                for c in range(e.cols): L[r][c] += e.lumiere.at_plot(r, c)
     if lasse:
         for x in list(LASSE):
             LASSE[x] *= .5**(1/104)
@@ -148,7 +175,7 @@ for w in range(N):
         c = Counter(k for _,k,_ in ap.values())
         for k in dep: traj[k].append(c[k])
 fin = tous(); c = Counter(k for _,k,_ in fin.values())
-print(f"graine {seed} {'référence' if ref else f'vraie vitesse, graines {GRAINES:.0f}, terre qui se lasse {lasse}, an2 {an2}, tapis {tapis}, ortie en terre riche {riche}, menu {'menu' in sys.argv}, rossolis {'rossolis' in sys.argv}'} : {N//52} ans, plantes {sum(c.values())}, vivaces posées encore là {sum(k in c for k in dep)} sur {len(dep)}, "
+print(f"graine {seed} {'référence' if ref else f'vraie vitesse, graines {GRAINES:.0f}, terre qui se lasse {lasse}, an2 {an2}, tapis {tapis}, ortie en terre riche {riche}, menu {'menu' in sys.argv}, rossolis {'rossolis' in sys.argv}, options {sorted(set(sys.argv[3:]) & {'soleil','calme','places'})}'} : {N//52} ans, plantes {sum(c.values())}, vivaces posées encore là {sum(k in c for k in dep)} sur {len(dep)}, "
       f"CPU {(time.process_time()-t0)/60:.1f} min, semaine médiane an 5 {sorted(ms[208:260])[26] if N>=260 else 0:.0f} ms, dernier an {sorted(ms[-52:])[len(ms[-52:])//2]:.0f} ms")
 print("disparues :", ', '.join(k for k in dep if k not in c)); print("les plus nombreuses :", c.most_common(8))
 for k in dep: print(f"  {k:12s} nées {nes[k]:4d}  chaque année {traj[k]}")

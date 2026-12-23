@@ -1,0 +1,120 @@
+7 rien fraisier S(5, 14) mort 31 | feuilles perdues limace 1.71, chenille 0.81, puceron 0.49, puceron (sucres) 0.25, grêle 0.13 | densité puceron 0.18 limace 0.14 doryphore 0.00 chenille 0.06
+42 rien fraisier S(5, 14) mort 28 | feuilles perdues limace 1.05, grêle 0.44, chenille 0.38, puceron 0.36, puceron (sucres) 0.29 | densité puceron 0.19 limace 0.13 doryphore 0.00 chenille 0.04
+2026 rien fraisier S(5, 14) mort 69 | feuilles perdues limace 2.13, chenille 1.21, grêle 0.36, puceron 0.30, puceron (sucres) 0.16 | densité puceron 0.06 limace 0.09 doryphore 0.00 chenille 0.07
+7 sans_chenille fraisier S(5, 14) mort 32 | feuilles perdues limace 1.85, puceron 0.50, puceron (sucres) 0.25, grêle 0.13 | densité puceron 0.17 limace 0.14 doryphore 0.00
+42 sans_chenille fraisier S(5, 14) mort 31 | feuilles perdues limace 1.44, grêle 0.44, puceron 0.38, puceron (sucres) 0.27 | densité puceron 0.16 limace 0.13 doryphore 0.00
+2026 sans_chenille fraisier S(5, 14) mort 73 | feuilles perdues limace 2.32, grêle 0.36, puceron 0.34, puceron (sucres) 0.17 | densité puceron 0.06 limace 0.11 doryphore 0.00
+7 sans_grele fraisier S(5, 14) mort 31 | feuilles perdues limace 1.71, chenille 0.83, puceron 0.50, puceron (sucres) 0.25 | densité puceron 0.18 limace 0.14 doryphore 0.00 chenille 0.06
+42 sans_grele fraisier S(5, 14) mort 32 | feuilles perdues limace 1.51, chenille 0.82, puceron 0.40, puceron (sucres) 0.28 | densité puceron 0.16 limace 0.14 doryphore 0.00 chenille 0.06
+2026 sans_grele fraisier S(5, 14) mort 73 | feuilles perdues limace 2.36, chenille 1.47, puceron 0.32, puceron (sucres) 0.16 | densité puceron 0.06 limace 0.10 doryphore 0.00 chenille 0.09
+7 sans_lasse fraisier S(5, 14) mort 31 | feuilles perdues limace 1.71, chenille 0.81, puceron 0.49, puceron (sucres) 0.25, grêle 0.13 | densité puceron 0.18 limace 0.14 doryphore 0.00 chenille 0.06
+42 sans_lasse fraisier S(5, 14) mort 28 | feuilles perdues limace 1.05, grêle 0.44, chenille 0.38, puceron 0.36, puceron (sucres) 0.29 | densité puceron 0.19 limace 0.13 doryphore 0.00 chenille 0.04
+2026 sans_lasse fraisier S(5, 14) mort 69 | feuilles perdues limace 2.13, chenille 1.21, grêle 0.36, puceron 0.30, puceron (sucres) 0.16 | densité puceron 0.06 limace 0.09 doryphore 0.00 chenille 0.07
+7 sans_limace fraisier S(5, 14) mort 33 | feuilles perdues chenille 1.12, puceron 0.50, puceron (sucres) 0.25, grêle 0.13 | densité puceron 0.16 doryphore 0.00 chenille 0.07
+42 sans_limace fraisier S(5, 14) mort 40 | feuilles perdues chenille 1.41, grêle 0.44, puceron 0.40, puceron (sucres) 0.22 | densité puceron 0.11 doryphore 0.00 chenille 0.10
+2026 sans_limace fraisier S(5, 14) mort 73 | feuilles perdues chenille 1.96, grêle 0.36, puceron 0.34, puceron (sucres) 0.17 | densité puceron 0.06 doryphore 0.00 chenille 0.10
+7 sans_puceron fraisier S(5, 14) mort 33 | feuilles perdues limace 1.94, chenille 1.05, grêle 0.13 | densité limace 0.14 doryphore 0.00 chenille 0.07
+42 sans_puceron fraisier S(5, 14) mort 32 | feuilles perdues limace 1.48, chenille 0.78, grêle 0.44 | densité limace 0.14 doryphore 0.00 chenille 0.07
+2026 sans_puceron fraisier S(5, 14) mort 73 | feuilles perdues limace 1.85, chenille 1.53, grêle 0.36 | densité limace 0.10 doryphore 0.00 chenille 0.10
+7 sans_ravageur fraisier S(5, 14) mort 68 | feuilles perdues grêle 0.13 | densité 
+42 sans_ravageur fraisier S(5, 14) mort 73 | feuilles perdues grêle 0.44 | densité 
+2026 sans_ravageur fraisier S(5, 14) mort - | feuilles perdues gel 0.84, grêle 0.36 | densité 
+7 sans_ravageur_ni_lasse fraisier S(5, 14) mort 68 | feuilles perdues grêle 0.13 | densité 
+42 sans_ravageur_ni_lasse fraisier S(5, 14) mort 73 | feuilles perdues grêle 0.44 | densité 
+2026 sans_ravageur_ni_lasse fraisier S(5, 14) mort - | feuilles perdues gel 0.84, grêle 0.36 | densité 
+7 rien lavande SE(10, 9) mort - | feuilles perdues limace 0.81, chenille 0.44, grêle 0.09, puceron 0.06, puceron (sucres) 0.02 | densité puceron 0.06 limace 0.06 doryphore 0.00 chenille 0.10
+42 rien lavande SE(10, 9) mort - | feuilles perdues chenille 2.08, limace 1.70, puceron 0.43, puceron (sucres) 0.14, gel 0.08 | densité puceron 0.07 limace 0.07 doryphore 0.00 chenille 0.09
+2026 rien lavande SE(10, 9) mort - | feuilles perdues limace 1.06, chenille 1.04, gel 0.97, puceron 0.15, puceron (sucres) 0.05 | densité puceron 0.06 limace 0.06 doryphore 0.00 chenille 0.09
+7 sans_chenille lavande SE(10, 9) mort - | feuilles perdues limace 0.81, grêle 0.09, puceron 0.06, puceron (sucres) 0.02 | densité puceron 0.06 limace 0.06 doryphore 0.00
+42 sans_chenille lavande SE(10, 9) mort - | feuilles perdues limace 1.71, puceron 0.43, puceron (sucres) 0.14, gel 0.08 | densité puceron 0.08 limace 0.07 doryphore 0.00
+2026 sans_chenille lavande SE(10, 9) mort - | feuilles perdues limace 1.07, gel 0.97, puceron 0.15, puceron (sucres) 0.05 | densité puceron 0.06 limace 0.06 doryphore 0.00
+7 sans_grele lavande SE(10, 9) mort - | feuilles perdues limace 0.81, chenille 0.44, puceron 0.06, puceron (sucres) 0.02 | densité puceron 0.06 limace 0.06 doryphore 0.00 chenille 0.10
+42 sans_grele lavande SE(10, 9) mort - | feuilles perdues chenille 2.08, limace 1.70, puceron 0.43, puceron (sucres) 0.14, gel 0.08 | densité puceron 0.07 limace 0.07 doryphore 0.00 chenille 0.09
+2026 sans_grele lavande SE(10, 9) mort - | feuilles perdues limace 1.06, chenille 1.04, gel 0.97, puceron 0.15, puceron (sucres) 0.05 | densité puceron 0.06 limace 0.06 doryphore 0.00 chenille 0.09
+7 sans_lasse lavande SE(10, 9) mort - | feuilles perdues limace 0.81, chenille 0.44, grêle 0.09, puceron 0.06, puceron (sucres) 0.02 | densité puceron 0.06 limace 0.06 doryphore 0.00 chenille 0.10
+42 sans_lasse lavande SE(10, 9) mort - | feuilles perdues chenille 2.08, limace 1.70, puceron 0.43, puceron (sucres) 0.14, gel 0.08 | densité puceron 0.07 limace 0.07 doryphore 0.00 chenille 0.09
+2026 sans_lasse lavande SE(10, 9) mort - | feuilles perdues limace 1.07, chenille 1.04, gel 0.97, puceron 0.15, puceron (sucres) 0.05 | densité puceron 0.06 limace 0.06 doryphore 0.00 chenille 0.09
+7 sans_limace lavande SE(10, 9) mort - | feuilles perdues chenille 0.44, grêle 0.09, puceron 0.06, puceron (sucres) 0.02 | densité puceron 0.06 doryphore 0.00 chenille 0.10
+42 sans_limace lavande SE(10, 9) mort - | feuilles perdues chenille 2.23, puceron 0.44, puceron (sucres) 0.15, gel 0.08 | densité puceron 0.08 doryphore 0.00 chenille 0.10
+2026 sans_limace lavande SE(10, 9) mort - | feuilles perdues chenille 1.15, gel 0.97, puceron 0.15, puceron (sucres) 0.05 | densité puceron 0.06 doryphore 0.00 chenille 0.09
+7 sans_puceron lavande SE(10, 9) mort - | feuilles perdues limace 0.81, chenille 0.44, grêle 0.09 | densité limace 0.06 doryphore 0.00 chenille 0.10
+42 sans_puceron lavande SE(10, 9) mort - | feuilles perdues chenille 2.10, limace 1.70, gel 0.08 | densité limace 0.07 doryphore 0.00 chenille 0.10
+2026 sans_puceron lavande SE(10, 9) mort - | feuilles perdues limace 1.07, chenille 1.05, gel 0.97 | densité limace 0.06 doryphore 0.00 chenille 0.09
+7 sans_ravageur lavande SE(10, 9) mort - | feuilles perdues grêle 0.09 | densité 
+42 sans_ravageur lavande SE(10, 9) mort - | feuilles perdues gel 0.08 | densité 
+2026 sans_ravageur lavande SE(10, 9) mort - | feuilles perdues gel 0.97 | densité 
+7 sans_ravageur_ni_lasse lavande SE(10, 9) mort - | feuilles perdues grêle 0.09 | densité 
+42 sans_ravageur_ni_lasse lavande SE(10, 9) mort - | feuilles perdues gel 0.07 | densité 
+2026 sans_ravageur_ni_lasse lavande SE(10, 9) mort - | feuilles perdues gel 0.97 | densité 
+7 rien menthe N(8, 15) mort 33 | feuilles perdues limace 1.37, chenille 1.03, puceron 0.53, puceron (sucres) 0.24, grêle 0.10 | densité puceron 0.18 limace 0.12 doryphore 0.00 chenille 0.09
+42 rien menthe N(8, 15) mort 58 | feuilles perdues chenille 2.42, limace 1.46, puceron 0.53, grêle 0.33, puceron (sucres) 0.21 | densité puceron 0.09 limace 0.06 doryphore 0.00 chenille 0.09
+2026 rien menthe N(8, 15) mort 56 | feuilles perdues chenille 0.95, limace 0.81, puceron 0.31, gel 0.23, puceron (sucres) 0.10 | densité puceron 0.09 limace 0.06 doryphore 0.00 chenille 0.09
+7 sans_chenille menthe N(8, 15) mort 66 | feuilles perdues limace 2.35, puceron 0.66, puceron (sucres) 0.22, grêle 0.10 | densité puceron 0.08 limace 0.07 doryphore 0.00
+42 sans_chenille menthe N(8, 15) mort 74 | feuilles perdues limace 3.26, puceron 1.01, puceron (sucres) 0.35, grêle 0.33 | densité puceron 0.10 limace 0.08 doryphore 0.00
+2026 sans_chenille menthe N(8, 15) mort 62 | feuilles perdues limace 1.03, puceron 0.32, gel 0.23, puceron (sucres) 0.11 | densité puceron 0.08 limace 0.07 doryphore 0.00
+7 sans_grele menthe N(8, 15) mort 34 | feuilles perdues limace 1.43, chenille 1.16, puceron 0.54, puceron (sucres) 0.23 | densité puceron 0.17 limace 0.12 doryphore 0.00 chenille 0.10
+42 sans_grele menthe N(8, 15) mort 70 | feuilles perdues limace 2.59, chenille 2.58, puceron 0.73, puceron (sucres) 0.25 | densité puceron 0.09 limace 0.07 doryphore 0.00 chenille 0.08
+2026 sans_grele menthe N(8, 15) mort 56 | feuilles perdues chenille 0.95, limace 0.81, puceron 0.31, gel 0.23, puceron (sucres) 0.10 | densité puceron 0.09 limace 0.06 doryphore 0.00 chenille 0.09
+7 sans_lasse menthe N(8, 15) mort 34 | feuilles perdues limace 1.42, chenille 1.13, puceron 0.53, puceron (sucres) 0.24, grêle 0.10 | densité puceron 0.17 limace 0.12 doryphore 0.00 chenille 0.10
+42 sans_lasse menthe N(8, 15) mort 73 | feuilles perdues limace 2.80, chenille 2.46, puceron 0.77, grêle 0.33, puceron (sucres) 0.29 | densité puceron 0.08 limace 0.07 doryphore 0.00 chenille 0.07
+2026 sans_lasse menthe N(8, 15) mort 61 | feuilles perdues limace 0.97, chenille 0.95, puceron 0.31, gel 0.23, puceron (sucres) 0.10 | densité puceron 0.08 limace 0.06 doryphore 0.00 chenille 0.08
+7 sans_limace menthe N(8, 15) mort 64 | feuilles perdues chenille 2.14, puceron 0.61, puceron (sucres) 0.21, grêle 0.10 | densité puceron 0.08 doryphore 0.00 chenille 0.07
+42 sans_limace menthe N(8, 15) mort 74 | feuilles perdues chenille 3.48, puceron 0.98, puceron (sucres) 0.34, grêle 0.33 | densité puceron 0.10 doryphore 0.00 chenille 0.09
+2026 sans_limace menthe N(8, 15) mort 62 | feuilles perdues chenille 0.97, puceron 0.32, gel 0.23, puceron (sucres) 0.11 | densité puceron 0.08 doryphore 0.00 chenille 0.08
+7 sans_puceron menthe N(8, 15) mort 56 | feuilles perdues chenille 2.12, limace 1.58, grêle 0.10 | densité limace 0.07 doryphore 0.00 chenille 0.10
+42 sans_puceron menthe N(8, 15) mort 71 | feuilles perdues limace 2.68, chenille 2.67, grêle 0.33 | densité limace 0.07 doryphore 0.00 chenille 0.08
+2026 sans_puceron menthe N(8, 15) mort 62 | feuilles perdues limace 1.03, chenille 0.96, gel 0.23 | densité limace 0.07 doryphore 0.00 chenille 0.08
+7 sans_ravageur menthe N(8, 15) mort 88 | feuilles perdues grêle 0.10 | densité 
+42 sans_ravageur menthe N(8, 15) mort - | feuilles perdues gel 0.40, grêle 0.33 | densité 
+2026 sans_ravageur menthe N(8, 15) mort 73 | feuilles perdues gel 0.23 | densité 
+7 sans_ravageur_ni_lasse menthe N(8, 15) mort - | feuilles perdues grêle 0.10 | densité 
+42 sans_ravageur_ni_lasse menthe N(8, 15) mort - | feuilles perdues gel 0.40, grêle 0.33 | densité 
+2026 sans_ravageur_ni_lasse menthe N(8, 15) mort 109 | feuilles perdues gel 1.23 | densité 
+7 rien thym S(10, 13) mort 70 | feuilles perdues chenille 1.47, limace 1.36, puceron 0.30, puceron (sucres) 0.10, grêle 0.09 | densité puceron 0.06 limace 0.08 doryphore 0.00 chenille 0.10
+42 rien thym S(10, 13) mort 72 | feuilles perdues limace 2.47, chenille 2.42, puceron 0.46, puceron (sucres) 0.15 | densité puceron 0.06 limace 0.08 doryphore 0.00 chenille 0.08
+2026 rien thym S(10, 13) mort 30 | feuilles perdues chenille 1.53, limace 1.20, puceron 0.34, puceron (sucres) 0.18 | densité puceron 0.12 limace 0.11 doryphore 0.00 chenille 0.14
+7 sans_chenille thym S(10, 13) mort 72 | feuilles perdues limace 1.44, puceron 0.30, puceron (sucres) 0.10, grêle 0.09 | densité puceron 0.06 limace 0.08 doryphore 0.00
+42 sans_chenille thym S(10, 13) mort - | feuilles perdues limace 3.84, puceron 0.57, puceron (sucres) 0.19, gel 0.18 | densité puceron 0.04 limace 0.07 doryphore 0.00
+2026 sans_chenille thym S(10, 13) mort 113 | feuilles perdues limace 3.41, gel 0.56, puceron 0.48, puceron (sucres) 0.16 | densité puceron 0.03 limace 0.06 doryphore 0.00
+7 sans_grele thym S(10, 13) mort 69 | feuilles perdues chenille 1.30, limace 1.26, puceron 0.29, puceron (sucres) 0.10 | densité puceron 0.06 limace 0.08 doryphore 0.00 chenille 0.09
+42 sans_grele thym S(10, 13) mort 72 | feuilles perdues limace 2.47, chenille 2.42, puceron 0.46, puceron (sucres) 0.15 | densité puceron 0.06 limace 0.08 doryphore 0.00 chenille 0.08
+2026 sans_grele thym S(10, 13) mort 30 | feuilles perdues chenille 1.53, limace 1.20, puceron 0.34, puceron (sucres) 0.18 | densité puceron 0.12 limace 0.11 doryphore 0.00 chenille 0.14
+7 sans_lasse thym S(10, 13) mort 74 | feuilles perdues chenille 2.12, limace 1.54, puceron 0.31, puceron (sucres) 0.11, grêle 0.09 | densité puceron 0.06 limace 0.08 doryphore 0.00 chenille 0.13
+42 sans_lasse thym S(10, 13) mort 78 | feuilles perdues chenille 3.88, limace 3.08, puceron 0.54, puceron (sucres) 0.19 | densité puceron 0.06 limace 0.09 doryphore 0.00 chenille 0.11
+2026 sans_lasse thym S(10, 13) mort 30 | feuilles perdues chenille 1.58, limace 1.21, puceron 0.34, puceron (sucres) 0.18 | densité puceron 0.12 limace 0.11 doryphore 0.00 chenille 0.15
+7 sans_limace thym S(10, 13) mort 71 | feuilles perdues chenille 1.60, puceron 0.30, puceron (sucres) 0.10, grêle 0.09 | densité puceron 0.06 doryphore 0.00 chenille 0.10
+42 sans_limace thym S(10, 13) mort 81 | feuilles perdues chenille 4.40, puceron 0.55, puceron (sucres) 0.19 | densité puceron 0.06 doryphore 0.00 chenille 0.12
+2026 sans_limace thym S(10, 13) mort 38 | feuilles perdues chenille 2.44, puceron 0.36, puceron (sucres) 0.13 | densité puceron 0.09 doryphore 0.00 chenille 0.15
+7 sans_puceron thym S(10, 13) mort 69 | feuilles perdues chenille 1.31, limace 1.26, grêle 0.09 | densité limace 0.08 doryphore 0.00 chenille 0.09
+42 sans_puceron thym S(10, 13) mort 74 | feuilles perdues chenille 2.73, limace 2.69 | densité limace 0.08 doryphore 0.00 chenille 0.08
+2026 sans_puceron thym S(10, 13) mort 33 | feuilles perdues chenille 2.14, limace 1.40 | densité limace 0.11 doryphore 0.00 chenille 0.17
+7 sans_ravageur thym S(10, 13) mort 74 | feuilles perdues grêle 0.09 | densité 
+42 sans_ravageur thym S(10, 13) mort - | feuilles perdues gel 0.18 | densité 
+2026 sans_ravageur thym S(10, 13) mort - | feuilles perdues gel 0.56 | densité 
+7 sans_ravageur_ni_lasse thym S(10, 13) mort - | feuilles perdues grêle 0.09 | densité 
+42 sans_ravageur_ni_lasse thym S(10, 13) mort - | feuilles perdues gel 0.18 | densité 
+2026 sans_ravageur_ni_lasse thym S(10, 13) mort - | feuilles perdues gel 0.56 | densité 
+7 rien violette N(6, 1) mort 61 | feuilles perdues limace 2.81, chenille 1.87, puceron 0.49, puceron (sucres) 0.26 | densité puceron 0.08 limace 0.11 doryphore 0.00 chenille 0.06
+42 rien violette N(6, 1) mort 56 | feuilles perdues chenille 1.55, limace 1.39, puceron 0.52, puceron (sucres) 0.32 | densité puceron 0.09 limace 0.06 doryphore 0.00 chenille 0.06
+2026 rien violette N(6, 1) mort 30 | feuilles perdues limace 1.26, chenille 0.64, puceron 0.54, puceron (sucres) 0.31 | densité puceron 0.18 limace 0.10 doryphore 0.00 chenille 0.05
+7 sans_chenille violette N(6, 1) mort 68 | feuilles perdues limace 4.42, puceron 0.62, puceron (sucres) 0.32 | densité puceron 0.08 limace 0.13 doryphore 0.00
+42 sans_chenille violette N(6, 1) mort 73 | feuilles perdues limace 3.23, puceron 0.94, puceron (sucres) 0.62 | densité puceron 0.10 limace 0.08 doryphore 0.00
+2026 sans_chenille violette N(6, 1) mort 42 | feuilles perdues limace 1.66, puceron 0.61, puceron (sucres) 0.31 | densité puceron 0.12 limace 0.08 doryphore 0.00
+7 sans_grele violette N(6, 1) mort 61 | feuilles perdues limace 2.81, chenille 1.87, puceron 0.49, puceron (sucres) 0.26 | densité puceron 0.08 limace 0.11 doryphore 0.00 chenille 0.06
+42 sans_grele violette N(6, 1) mort 56 | feuilles perdues chenille 1.55, limace 1.39, puceron 0.52, puceron (sucres) 0.32 | densité puceron 0.09 limace 0.06 doryphore 0.00 chenille 0.06
+2026 sans_grele violette N(6, 1) mort 30 | feuilles perdues limace 1.26, chenille 0.64, puceron 0.54, puceron (sucres) 0.31 | densité puceron 0.18 limace 0.10 doryphore 0.00 chenille 0.05
+7 sans_lasse violette N(6, 1) mort 61 | feuilles perdues limace 2.81, chenille 1.87, puceron 0.49, puceron (sucres) 0.26 | densité puceron 0.08 limace 0.11 doryphore 0.00 chenille 0.06
+42 sans_lasse violette N(6, 1) mort 56 | feuilles perdues chenille 1.55, limace 1.39, puceron 0.52, puceron (sucres) 0.32 | densité puceron 0.09 limace 0.06 doryphore 0.00 chenille 0.06
+2026 sans_lasse violette N(6, 1) mort 30 | feuilles perdues limace 1.26, chenille 0.64, puceron 0.54, puceron (sucres) 0.31 | densité puceron 0.18 limace 0.10 doryphore 0.00 chenille 0.05
+7 sans_limace violette N(6, 1) mort 107 | feuilles perdues chenille 3.83, puceron 0.97, puceron (sucres) 0.49, maladie 0.33 | densité puceron 0.07 doryphore 0.00 chenille 0.06
+42 sans_limace violette N(6, 1) mort 63 | feuilles perdues chenille 2.45, puceron 0.55, puceron (sucres) 0.30 | densité puceron 0.08 doryphore 0.00 chenille 0.08
+2026 sans_limace violette N(6, 1) mort 58 | feuilles perdues chenille 2.46, puceron 0.61, puceron (sucres) 0.31 | densité puceron 0.08 doryphore 0.00 chenille 0.09
+7 sans_puceron violette N(6, 1) mort 61 | feuilles perdues limace 2.80, chenille 1.86 | densité limace 0.11 doryphore 0.00 chenille 0.06
+42 sans_puceron violette N(6, 1) mort 62 | feuilles perdues chenille 2.32, limace 1.72 | densité limace 0.06 doryphore 0.00 chenille 0.08
+2026 sans_puceron violette N(6, 1) mort 56 | feuilles perdues chenille 2.19, limace 1.68 | densité limace 0.06 doryphore 0.00 chenille 0.07
+7 sans_ravageur violette N(6, 1) mort - | feuilles perdues maladie 0.33, grêle 0.19 | densité 
+42 sans_ravageur violette N(6, 1) mort - | feuilles perdues  | densité 
+2026 sans_ravageur violette N(6, 1) mort 73 | feuilles perdues  | densité 
+7 sans_ravageur_ni_lasse violette N(6, 1) mort - | feuilles perdues maladie 0.33, grêle 0.19 | densité 
+42 sans_ravageur_ni_lasse violette N(6, 1) mort - | feuilles perdues  | densité 
+2026 sans_ravageur_ni_lasse violette N(6, 1) mort 73 | feuilles perdues  | densité 
