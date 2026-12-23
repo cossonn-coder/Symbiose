@@ -60,17 +60,24 @@ Un seul skill, `/epic <sujet>`, qui lit l'état et reprend à la bonne étape :
 - Les 20 % de tronçons les plus gros font 52 % du coût [même échantillon] ; en tête, des tronçons « vue Godot ».
 - Règle proposée : viser moins de 100 échanges par tronçon, couper en priorité les tronçons vue.
 
-## Quota (proposition)
-- La barre d'état reçoit l'usage des fenêtres de 5 h et de 7 jours et leur heure de remise à zéro (`rate_limits`, abonnés) [doc officielle]. Le capteur
-  `~/.claude/hooks/context-monitor.sh` peut l'écrire dans un fichier que `/epic` lit avant chaque tronçon.
-- Au-dessus d'un seuil (85 % pressenti, à calibrer) : ne rien lancer, commiter, écrire l'état, dire l'heure de reprise.
-- Claude Code sait attendre la remise à zéro et reprendre seul si la session reste ouverte, trois fois au plus, moins de 24 h [résumé de la doc, à essayer].
-- Sort d'un sous-agent coupé en plein travail : non documenté. À la reprise, regarder `git status` : un nouvel agent finit le tronçon, les tests jugent.
+8. **La vision d'ensemble = une page interactive, pensée pour le téléphone**, à explorer « comme un PowerPoint mais mieux » (Nico). Privée ; la
+   référence reste au dépôt.
+9. **Quota : arrêt propre AVANT la fin, puis reprise automatique.** Crainte de Nico : un contexte incomplet ou encombré à la reprise.
+10. **Recette : taille variable** selon les use cases et l'epic, **pas de barrière dure**. Vaut aussi pour le nombre de sprints : des repères, pas des plafonds.
 
-## Questions ouvertes (posées le 2026-12-23)
-- Q4 : où lire la vision d'ensemble ? Reco : page web privée avec schémas, source au dépôt.
-- Q5 : quota épuisé : reprise automatique ou relance par Nico ? Reco : automatique si la session est ouverte.
-- Q6 : taille de la recette ? Reco : 10 use cases au plus, environ une heure.
+## Quota : mécanismes
+**Constaté dans les archives** (coupures depuis le 25-11) : 31 relevées, sessions et sous-agents comptés à part ; 27 ont une suite dans le même fil.
+Depuis le 09-12, 7 sessions principales coupées [n=7] : 6 reparties seules à la remise à zéro, 1 relancée par Nico (limite hebdomadaire). Les
+sous-agents coupés ont été repris avec leur contexte par l'orchestrateur ; deux fois (21-12, 22-12), rien de leur travail n'était encore sur le disque.
+**Proposé** :
+1. Avant chaque tronçon, lire le quota (`rate_limits` de la barre d'état, écrit dans un fichier par `~/.claude/hooks/context-monitor.sh`). Ne lancer que
+   s'il reste nettement plus que le plus gros tronçon déjà mesuré dans l'epic : marge calculée, pas un pourcentage fixe.
+2. Pendant un tronçon, un avertissement au codeur quand le quota baisse, comme `context-warn.sh` pour le contexte : finir l'étape, écrire l'état, s'arrêter.
+3. Rien d'important ne vit seulement dans une conversation : décisions, exigences, verdicts, état au dépôt, commit après chaque tronçon.
+4. À la reprise : nouvel agent, contexte neuf, qui lit l'état et `git status`. Pas de reprise d'une vieille conversation, sauf coupure brutale trop récente.
+5. Coupure brutale malgré tout : travail resté sur le disque relu, terminé, puis jugé par les tests ; jamais commité sans eux.
+**À essayer à la construction** : la barre d'état se met-elle à jour pendant qu'un sous-agent travaille ? l'avertissement lui parvient-il ? Sinon, marge plus large.
+Touche des fichiers hors dépôt (`~/.claude/hooks/`), à annoncer.
 
 ## Vérification indépendante (proposition, PAS validée)
 Skill `/verifier <epic>`, exécuté par un agent `testeur` au contexte neuf, distinct de celui qui code et du scrummaster.
@@ -98,4 +105,5 @@ Skill `/verifier <epic>`, exécuté par un agent `testeur` au contexte neuf, dis
    deux. À essayer aussi : sous-agents imbriqués, agent sans question possible.
 
 ## §REPRISE
-Lire `CLAUDE.md` et ce carnet. Attente : accord de Nico sur la vérification indépendante et sur le figeage. Ensuite phase B de `/conception`.
+Lire `CLAUDE.md` et ce carnet. Décisions 1 à 10 prises. Attente : le « ok » de Nico pour figer, puis phase B de `/conception` (doc
+`docs/meta/outillage/conception_epic_scrummaster.md`, 4 kickoffs). Ajouter au tronçon 1 ou 3 : capteur de quota ; au tronçon 3 : page interactive.
