@@ -84,7 +84,7 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 ## Le conseil
 - **B**, l'âge étant écrit espèce par espèce dans sa fiche, avec sa source : une règle de la plante, pas une règle du jeu.
 - Au trèfle : sa vraie vitesse, plusieurs stolons par an, et des limaces qui le boudent un peu. Dehors aussi, il dure par ses stolons bien plus que par ses graines.
-- Pour le gel : A. Pour les pieds : A.
+- Pour le gel et pour les pieds, tranché : DEC-31 et DEC-32.
 
 ## Ce qui reste à régler
 - **Le fraisier** disparaît dans tous les essais [n=3 graines] : ses stolons n'étaient pas dans l'essai, il faut les lui donner.
@@ -126,14 +126,10 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **État** : prise le 2026-12-23
 - **Pourquoi** : un seul goût pour tous ne sauvait ni le thym ni la menthe [essai, n=3 graines, quatre ans].
 
-### DEC-31 — Un gel de printemps tue-t-il une vivace, ou brûle-t-il seulement ses feuilles ?
-- **État** : à prendre
-- **Pourquoi** : aujourd'hui un seul gel efface fraisiers, menthes et bambous d'un coup ; dehors, ils repartent de la souche.
-- **Options** : A, les feuilles brûlent et la souche repart ; B, elles meurent comme aujourd'hui
-- **Conseil** : A, c'est ce que fait la nature, et le paillis garde son utilité.
+### DEC-31 — Un gel de printemps brûle les feuilles d'une vivace, et la souche repart
+- **État** : prise le 2026-12-23
+- **Pourquoi** : c'est ce que fait la nature ; seul un froid extrême tue la souche. Le paillis garde son utilité : il sauve les feuilles.
 
-### DEC-32 — Combien de pieds pour les vivaces qui n'en ont qu'un à l'ouverture du jardin ?
-- **État** : à prendre
-- **Pourquoi** : cela se voit dès l'ouverture : quatorze plantes de plus, au clair.
-- **Options** : A, trois pieds pour sept espèces ; B, un seul, comme aujourd'hui
-- **Conseil** : A, si les dix ans le confirment.
+### DEC-32 — Trois pieds à l'ouverture pour les sept vivaces qui n'en ont qu'un : thym, lavande, armoise, menthe, consoude, violette et fraisier
+- **État** : prise le 2026-12-23
+- **Pourquoi** : un accident n'efface plus une espèce, et le jardin est plus rempli dès le premier jour. À cinq ans, un pied ou trois gardent autant d'espèces [n=3 graines].

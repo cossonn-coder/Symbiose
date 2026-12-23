@@ -119,8 +119,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   Manquent : framboisier (graine 7), myrtille (graine 2026, trois pieds). Dix ans : lancés, PAS lus au moment d'écrire ces lignes.
 
 ## §REPRISE
-Étape 2. **Deux questions attendent Nico : DEC-31 (gel de printemps) et DEC-32 (un ou trois pieds), dans `dossiers/06_releve.md`.** Les reposer si pas de réponse ; écrire la réponse aussitôt.
-Ensuite, dans l'ordre :
+Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** L'essai retenu est donc E (`trefle pieds brins souche menu2`).
+Dans l'ordre :
 1. **Lire les dix ans** : `/tmp/claude-1000/s/053119574077/scratchpad/copie/data/code/res/{E,F}_{42,7,2026}.txt` (lignes `AN`, `graine`, `SONDE`), les copier dans `mesures/resultats/`.
    Perdus : refaire la copie (`mesures/essai_moteur.md`), puis `./lance.sh E 520 trefle pieds brins souche menu2` et `./lance.sh F 520 trefle brins souche menu2` (`mesures/lance.sh`, 10 à 15 min les six ensemble).
    Critère : au moins 30 vivaces sur 36 dans chaque graine, trèfle sous 100 pieds. E contre F éclaire DEC-32.
