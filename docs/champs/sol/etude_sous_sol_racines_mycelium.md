@@ -102,7 +102,7 @@ moyenne mondiale (0,966), faute de valeur vérifiée. Donc **les pourcentages so
 | Charme | 75 | 54 % | 41 % | 5 % | LWF Bavière, cas courant (200 en sol perméable) |
 | Sapin | 200 | 50 % | 38 % | 12 % | LWF Bavière |
 | Bouleau | 90 | 52 % | 39 % | 8 % | Sinn 1988, essai en substrat homogène |
-| Consoude | 180 | 68 % | 28 % | 3 % | choix de Nico ; valeur courante, sans mesure trouvée (30 sur un pied déterré [n=1 plante]) |
+| Consoude | 180 | 40 % | 35 % | 25 % | répartition estimée et profondeur : choix de Nico ; valeur courante, sans mesure trouvée (30 sur un pied déterré [n=1 plante]) |
 
 Sources : [FAO 56, table 22](https://www.fao.org/4/x0490e/x0490e0e.htm) (lue en entier, borne haute de la fourchette : sol profond, peu arrosé) ;
 [plantain](https://doi.org/10.3390/agriculture14081352) ; [achillée](https://www.fs.usda.gov/psw/publications/beyers/psw_2010_beyers(montalvo)_NativePlantRecomm.A.millefolium.pdf) ;

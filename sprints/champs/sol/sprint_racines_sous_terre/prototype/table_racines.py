@@ -10,9 +10,12 @@ T=[("Ail","h",50,F),("Carotte","h",100,F),("Poivron","h",100,F),("Tomate","h",15
 ("Plantain lancéolé","h",188,"mesuré en champ, Suisse"),("Achillée millefeuille","h",22,"USDA Forest Service"),("Pissenlit","h",46,"Bugwood, cas courant (jusqu'à 460)"),
 ("Myrtille","b",30,"synthèse, 20 à 30"),("Bambou traçant","h",40,"rhizomes de moso, 4 à 38"),("Noisetier","b",60,"Oregon State, l'essentiel des racines"),
 ("Chêne","a",240,"LWF Bavière [n=1 arbre]"),("Hêtre","a",180,"Köstler 1968 (autre source : 570 à 620)"),("Charme","a",75,"LWF Bavière, cas courant (200 en sol perméable)"),
-("Sapin","a",200,"LWF Bavière"),("Bouleau","a",90,"Sinn 1988, essai en substrat homogène"),("Consoude","h",180,"choix de Nico ; valeur courante, sans mesure trouvée (30 sur un pied déterré [n=1 plante])")]
+("Sapin","a",200,"LWF Bavière"),("Bouleau","a",90,"Sinn 1988, essai en substrat homogène"),("Consoude","h",180,"répartition estimée et profondeur : choix de Nico ; valeur courante, sans mesure trouvée (30 sur un pied déterré [n=1 plante])")]
+PIVOT={"Consoude":(.40,.35,.25)}   # répartition estimée, hors courbe : plante à pivot (décision de Nico, 2026-12-23)
 if __name__=="__main__":
     print("| Espèce | Profondeur max (cm) | 0-20 | 20-60 | 60-200 | Source |\n|---|---|---|---|---|---|")
     for n,t,m,s in T:
         f=lambda d:(1-B[t]**min(d,m))/(1-B[t]**min(m,200))
-        a,b=f(20),f(60); print(f"| {n} | {m} | {100*a:.0f} % | {100*(b-a):.0f} % | {100*(1-b):.0f} % | {s} |")
+        a,b=f(20),f(60)
+        if n in PIVOT: a,b=PIVOT[n][0],PIVOT[n][0]+PIVOT[n][1]
+        print(f"| {n} | {m} | {100*a:.0f} % | {100*(b-a):.0f} % | {100*(1-b):.0f} % | {s} |")

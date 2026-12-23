@@ -14,7 +14,7 @@
    de la rivière, mince sous la falaise).
 7. **Trois profondeurs, 0-20 / 20-60 / 60-200 cm, « oui tant que ce sont des données réalistes »** (Nico, 2026-12-23, réponse D). Donc : la
    répartition des racines de chaque espèce vient d'une source citée dans sa fiche ; sans source, la fiche le dit (« estimé, d'après telle espèce
-   proche »). Les bornes d'étage et les réserves d'eau aussi. Consoude : 180 cm, décision de Nico (2026-12-23) ; les sources se contredisent (étude §2).
+   proche »). Les bornes d'étage et les réserves d'eau aussi. Consoude : 180 cm, 40 / 35 / 25 % par étage [estimé, sans source], plante à pivot qui remonte les minéraux du fond, décision de Nico (2026-12-23) ; les sources se contredisent (étude §2).
 8. **Ne pas oublier le mycélium dans l'espace racinaire** (2026-12-23). La proposition « deux êtres, décomposeur et mycorhizien » est jugée
    **incomplète** par Nico (réponse E) : à reprendre, question E2.
 10. **Un système adaptatif** (Nico, 2026-12-23, réponse F) : ajouter une famille de champignons doit être facile au fil des développements.
