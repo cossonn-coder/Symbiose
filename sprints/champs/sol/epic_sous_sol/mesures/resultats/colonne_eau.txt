@@ -1,0 +1,77 @@
+A. Sans aucune pluie à partir du 1er juillet, terre pleine : semaines avant que chaque étage soit à sec (haut/milieu/fond),
+   puis semaine où la plante ne reçoit plus la moitié de sa demande. Demande de l'air maintenue au niveau de juillet-août.
+   rythme 1.0  terre  herbe    2/   6/ +40   soif : 5
+   rythme 1.0  terre  arbre    2/   5/ +40   soif : 5
+   rythme 1.0  terre  nu       1/ +40/ +40   soif : +40
+   rythme 1.0  argile herbe    2/   5/ +40   soif : 4
+   rythme 1.0  argile arbre    2/   4/  40   soif : 5
+   rythme 1.0  argile nu       1/ +40/ +40   soif : +40
+   rythme 1.0  sable  herbe    1/   4/ +40   soif : 4
+   rythme 1.0  sable  arbre    2/   3/  28   soif : 4
+   rythme 1.0  sable  nu       1/ +40/ +40   soif : +40
+   rythme 0.5  terre  herbe    3/  12/ +40   soif : 8
+   rythme 0.5  terre  arbre    4/  10/ +40   soif : 9
+   rythme 0.5  terre  nu       2/ +40/ +40   soif : +40
+   rythme 0.5  argile herbe    3/  11/ +40   soif : 7
+   rythme 0.5  argile arbre    4/   9/ +40   soif : 8
+   rythme 0.5  argile nu       2/ +40/ +40   soif : +40
+   rythme 0.5  sable  herbe    2/   7/ +40   soif : 6
+   rythme 0.5  sable  arbre    3/   6/ +40   soif : 6
+   rythme 0.5  sable  nu       2/ +40/ +40   soif : +40
+   rythme 0.25 terre  herbe    7/  24/ +40   soif : 14
+   rythme 0.25 terre  arbre    9/  20/ +40   soif : 18
+   rythme 0.25 terre  nu       5/ +40/ +40   soif : +40
+   rythme 0.25 argile herbe    6/  21/ +40   soif : 13
+   rythme 0.25 argile arbre    8/  18/ +40   soif : 16
+   rythme 0.25 argile nu       5/ +40/ +40   soif : +40
+   rythme 0.25 sable  herbe    4/  15/ +40   soif : 10
+   rythme 0.25 sable  arbre    6/  12/ +40   soif : 11
+   rythme 0.25 sable  nu       3/ +40/ +40   soif : +40
+
+B. Météo du jeu, 20 ans, graines 42 / 7 / 2026 : semaines par an où l'étage est à sec (haut/milieu/fond), semaines de soif,
+   semaines par an avec le haut gorgé (plus de la moitié des gros pores), eau perdue au fond par an (mm), remplissage du fond au 20 mars.
+   rythme 1.0  terre  herbe | 17.6/17.4/ 0.0 soif  9.6 gorgé  0.0 fond  203 mm plein 1.00-1.02 | 20.1/21.2/ 0.0 soif 11.4 gorgé  0.0 fond  137 mm plein 1.00-1.01 | 18.4/17.2/ 0.0 soif  9.8 gorgé  0.0 fond  181 mm plein 1.00-1.01
+   rythme 1.0  terre  arbre | 14.6/18.1/ 0.0 soif  4.8 gorgé  0.0 fond  133 mm plein 0.91-1.01 | 16.0/20.9/ 0.0 soif  5.8 gorgé  0.0 fond   64 mm plein 0.66-0.97 | 14.2/18.1/ 0.0 soif  5.1 gorgé  0.0 fond  109 mm plein 0.95-1.01
+   rythme 1.0  argile herbe | 17.7/17.9/ 0.0 soif 10.1 gorgé  8.7 fond  126 mm plein 1.02-1.05 | 20.1/21.6/ 0.0 soif 11.8 gorgé  7.5 fond   83 mm plein 1.02-1.05 | 18.4/17.6/ 0.0 soif 10.4 gorgé  8.5 fond  114 mm plein 1.01-1.05
+   rythme 1.0  argile arbre | 14.6/18.8/ 0.0 soif  5.8 gorgé 10.3 fond   47 mm plein 0.74-0.98 | 16.3/21.6/ 0.0 soif  8.2 gorgé  9.0 fond   13 mm plein 0.42-0.82 | 14.6/18.6/ 0.0 soif  6.3 gorgé 11.3 fond   36 mm plein 0.67-0.97
+   rythme 1.0  sable  herbe | 24.0/14.8/ 0.0 soif 11.5 gorgé  0.0 fond  244 mm plein 1.00-1.00 | 25.6/17.1/ 0.0 soif 13.1 gorgé  0.0 fond  174 mm plein 1.00-1.00 | 25.2/14.5/ 0.0 soif 11.4 gorgé  0.0 fond  220 mm plein 1.00-1.00
+   rythme 1.0  sable  arbre | 18.5/16.4/ 0.0 soif  9.4 gorgé  0.0 fond  178 mm plein 0.99-0.99 | 20.8/18.8/ 0.0 soif 11.8 gorgé  0.0 fond  107 mm plein 0.99-0.99 | 18.8/16.2/ 0.0 soif  9.7 gorgé  0.0 fond  153 mm plein 0.99-0.99
+   rythme 0.5  terre  herbe | 12.8/15.0/ 0.0 soif  5.1 gorgé  0.0 fond   63 mm plein 0.93-1.00 | 13.8/19.2/ 0.0 soif  7.0 gorgé  0.0 fond   30 mm plein 0.85-0.99 | 12.3/14.7/ 0.0 soif  5.3 gorgé  0.0 fond   52 mm plein 0.97-1.01
+   rythme 0.5  terre  arbre |  6.8/15.1/ 0.0 soif  0.7 gorgé  0.0 fond   32 mm plein 0.76-0.95 |  8.6/19.5/ 0.0 soif  1.0 gorgé  0.0 fond    1 mm plein 0.34-0.66 |  7.0/14.7/ 0.0 soif  0.5 gorgé  0.0 fond   21 mm plein 0.63-0.90
+   rythme 0.5  argile herbe | 13.2/15.7/ 0.0 soif  5.8 gorgé  8.3 fond   54 mm plein 0.95-1.03 | 14.9/20.0/ 0.0 soif  7.8 gorgé  6.3 fond   26 mm plein 0.84-1.00 | 13.0/15.9/ 0.0 soif  6.2 gorgé  7.5 fond   46 mm plein 0.99-1.03
+   rythme 0.5  argile arbre |  7.6/15.7/ 0.0 soif  0.8 gorgé  9.2 fond   22 mm plein 0.71-0.94 |  9.5/20.4/ 0.0 soif  1.8 gorgé  7.1 fond    0 mm plein 0.29-0.56 |  7.6/15.3/ 0.0 soif  0.6 gorgé  8.8 fond   15 mm plein 0.47-0.83
+   rythme 0.5  sable  herbe | 16.3/17.4/ 0.0 soif  8.9 gorgé  0.0 fond   94 mm plein 1.00-1.00 | 18.6/22.4/ 0.0 soif 10.8 gorgé  0.0 fond   60 mm plein 1.00-1.00 | 16.9/17.9/ 0.0 soif  9.2 gorgé  0.0 fond   82 mm plein 1.00-1.00
+   rythme 0.5  sable  arbre | 13.1/17.3/ 0.0 soif  3.2 gorgé  0.0 fond   60 mm plein 0.83-0.98 | 13.8/21.6/ 0.0 soif  3.5 gorgé  0.0 fond   25 mm plein 0.57-0.93 | 12.8/17.4/ 0.0 soif  3.0 gorgé  0.0 fond   47 mm plein 0.86-0.99
+   rythme 0.25 terre  herbe |  3.6/ 0.6/ 0.0 soif  0.0 gorgé  0.0 fond    9 mm plein 0.91-0.97 |  6.8/ 7.0/ 0.0 soif  0.5 gorgé  0.0 fond    0 mm plein 0.69-0.79 |  4.2/ 1.9/ 0.0 soif  0.1 gorgé  0.0 fond    5 mm plein 0.72-0.87
+   rythme 0.25 terre  arbre |  0.0/ 0.2/ 0.0 soif  0.0 gorgé  0.0 fond    3 mm plein 0.70-0.87 |  0.8/14.6/14.3 soif  0.7 gorgé  0.0 fond    0 mm plein 0.07-0.26 |  0.2/ 2.9/ 0.0 soif  0.0 gorgé  0.0 fond    1 mm plein 0.13-0.46
+   rythme 0.25 argile herbe |  4.5/ 0.7/ 0.0 soif  0.1 gorgé  3.0 fond   10 mm plein 0.91-0.98 |  7.8/ 7.5/ 0.0 soif  0.7 gorgé  1.9 fond    0 mm plein 0.71-0.81 |  5.2/ 2.4/ 0.0 soif  0.1 gorgé  2.0 fond    6 mm plein 0.73-0.89
+   rythme 0.25 argile arbre |  0.1/ 1.4/ 0.0 soif  0.0 gorgé  3.9 fond    3 mm plein 0.68-0.85 |  1.6/16.2/10.3 soif  1.0 gorgé  2.4 fond    0 mm plein 0.07-0.25 |  0.5/ 4.5/ 0.0 soif  0.0 gorgé  2.9 fond    1 mm plein 0.14-0.45
+   rythme 0.25 sable  herbe | 10.4/11.7/ 0.0 soif  2.2 gorgé  0.0 fond   24 mm plein 0.94-0.99 | 11.9/16.4/ 0.0 soif  3.8 gorgé  0.0 fond    9 mm plein 0.85-0.96 | 10.1/11.4/ 0.0 soif  2.5 gorgé  0.0 fond   18 mm plein 0.90-0.99
+   rythme 0.25 sable  arbre |  3.4/12.7/ 0.0 soif  0.3 gorgé  0.0 fond   10 mm plein 0.72-0.92 |  5.8/18.4/ 0.0 soif  1.1 gorgé  0.0 fond    0 mm plein 0.19-0.43 |  3.7/12.2/ 0.0 soif  0.1 gorgé  0.0 fond    6 mm plein 0.34-0.70
+
+Contrôle : pluie mm/an [772, 677, 746]  demande mm/an 775
+
+C. Un arrosage en plein été sec (haut et milieu à 10 %, fond plein, herbe, aucune pluie) : semaines avant que la soif revienne.
+   Dose réelle : 10 L sur une parcelle de 0,25 m2 = 40 mm. Dose du jeu actuel : 0,5 sur une réserve de 1,8 = 28 % du haut.
+   rythme 1.0  terre  dose actuelle : 1 sem., milieu rempli à 5% après une semaine | 40 mm : 2 sem., milieu rempli à 20% après une semaine | 80 mm : 3 sem., milieu rempli à 73% après une semaine
+   rythme 1.0  argile dose actuelle : 0 sem., milieu rempli à 5% après une semaine | 40 mm : 2 sem., milieu rempli à 17% après une semaine | 80 mm : 2 sem., milieu rempli à 51% après une semaine
+   rythme 1.0  sable  dose actuelle : 0 sem., milieu rempli à 2% après une semaine | 40 mm : 2 sem., milieu rempli à 54% après une semaine | 80 mm : 3 sem., milieu rempli à 81% après une semaine
+   rythme 0.5  terre  dose actuelle : 1 sem., milieu rempli à 8% après une semaine | 40 mm : 3 sem., milieu rempli à 24% après une semaine | 80 mm : 6 sem., milieu rempli à 78% après une semaine
+   rythme 0.5  argile dose actuelle : 1 sem., milieu rempli à 7% après une semaine | 40 mm : 3 sem., milieu rempli à 21% après une semaine | 80 mm : 4 sem., milieu rempli à 58% après une semaine
+   rythme 0.5  sable  dose actuelle : 1 sem., milieu rempli à 6% après une semaine | 40 mm : 3 sem., milieu rempli à 63% après une semaine | 80 mm : 5 sem., milieu rempli à 90% après une semaine
+   rythme 0.25 terre  dose actuelle : 2 sem., milieu rempli à 9% après une semaine | 40 mm : 6 sem., milieu rempli à 25% après une semaine | 80 mm : 13 sem., milieu rempli à 81% après une semaine
+   rythme 0.25 argile dose actuelle : 2 sem., milieu rempli à 9% après une semaine | 40 mm : 6 sem., milieu rempli à 23% après une semaine | 80 mm : 9 sem., milieu rempli à 61% après une semaine
+   rythme 0.25 sable  dose actuelle : 1 sem., milieu rempli à 8% après une semaine | 40 mm : 6 sem., milieu rempli à 68% après une semaine | 80 mm : 9 sem., milieu rempli à 95% après une semaine
+
+D. La pluie d'une année à l'autre (idée de Nico, 2026-12-23). 20 ans x graines 42 / 7 / 2026 = 60 années.
+   tirée : le jeu d'aujourd'hui, converti en mm ; marquée : toute l'année plus sèche ou plus mouillée (facteur 0,72 à 1,28) ;
+   arrosée : même tirage, 23 % de pluie en plus. Semaines de soif et de haut gorgé par an : la moitié des années en dessous du 1er chiffre, puis la pire.
+   tirée    mm/an : 546 à 1008, moyenne 732, 8 années sur 10 entre 616 et 861
+      rythme 1.0 : terre herbe soif 11, pire 16 ; gorgé 0, pire 0 | terre arbre soif 6, pire 12 ; gorgé 0, pire 0 | sable herbe soif 12, pire 19 ; gorgé 0, pire 0 | argile herbe soif 11, pire 16 ; gorgé 9, pire 12
+      rythme 0.5 : terre herbe soif 6, pire 12 ; gorgé 0, pire 0 | terre arbre soif 0, pire 5 ; gorgé 0, pire 0 | sable herbe soif 10, pire 15 ; gorgé 0, pire 0 | argile herbe soif 7, pire 14 ; gorgé 8, pire 12
+   marquée  mm/an : 473 à 1105, moyenne 722, 8 années sur 10 entre 536 et 924
+      rythme 1.0 : terre herbe soif 12, pire 19 ; gorgé 0, pire 1 | terre arbre soif 6, pire 19 ; gorgé 0, pire 1 | sable herbe soif 14, pire 21 ; gorgé 0, pire 0 | argile herbe soif 12, pire 19 ; gorgé 9, pire 13
+      rythme 0.5 : terre herbe soif 7, pire 17 ; gorgé 0, pire 0 | terre arbre soif 0, pire 13 ; gorgé 0, pire 0 | sable herbe soif 12, pire 19 ; gorgé 0, pire 0 | argile herbe soif 8, pire 17 ; gorgé 7, pire 13
+   arrosée  mm/an : 672 à 1240, moyenne 900, 8 années sur 10 entre 758 et 1059
+      rythme 1.0 : terre herbe soif 7, pire 13 ; gorgé 0, pire 2 | terre arbre soif 0, pire 3 ; gorgé 0, pire 3 | sable herbe soif 9, pire 16 ; gorgé 0, pire 0 | argile herbe soif 8, pire 14 ; gorgé 10, pire 13
+      rythme 0.5 : terre herbe soif 1, pire 6 ; gorgé 0, pire 0 | terre arbre soif 0, pire 2 ; gorgé 0, pire 0 | sable herbe soif 6, pire 12 ; gorgé 0, pire 0 | argile herbe soif 1, pire 8 ; gorgé 9, pire 15

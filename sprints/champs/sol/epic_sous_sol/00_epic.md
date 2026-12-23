@@ -46,9 +46,13 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - Réserve utile par étage, 0-20 / 20-60 / 60-200 cm : terre 31 / 56 / 196 mm, argile 28 / 50 / 174, sable 20 / 35 / 123 [calculé depuis la table de l'AFES, sans cailloux].
 - Terrain identique d'une graine à l'autre : `init_eco` (`fields/ecofields/container.py`) ne sème que sur `tile_id`. Mesure : `mesures/resultats/sols_par_tuile.txt`.
 - La recharge rapide des minéraux (`RECHARGE_DEMI_VIE_ANS`) compense l'absence de fond : à revoir quand les racines puiseront plus bas.
+- Eau : `mesures/colonne_eau.py` (essai hors moteur) et `resultats/colonne_eau.txt`. Avant de figer, à mesurer DANS le moteur : mort de soif des vivaces au rythme choisi, coût
+  du prélèvement sur trois étages. Terre nue : l'essai laisse l'air vider 20 cm, la source dit 10 à 15 ; ne pas citer ses lignes « nu ».
+- Idée à présenter au dossier racines : la nuit, un arbre remonte de l'eau du fond, et les voisins en boivent (étude sous-sol §2 ; ampleur faible et bénéfice discuté).
 
 ## §REPRISE
-Étape 2. Carte et deux dossiers écrits (`01_calcul.md`, `02_terre.md`). DEC-1 à DEC-7 prises (5C, 6A, 7A le 2026-12-23).
-Prochain geste : dossier `03_eau.md` (trois profondeurs, réserve, sécheresse, tourbe), puis racines, champignons, relève, ce qu'on voit.
-Reste à trancher : réserve et sécheresse par étage ; plantes de tourbe ; partage entre racines (« place en surface ») ; concurrence des réseaux et
-retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et du bambou ; signes en surface.
+Étape 2. Carte et trois dossiers écrits (`01_calcul.md`, `02_terre.md`, `03_eau.md`). DEC-1 à DEC-7 et DEC-11 prises.
+**Trois questions attendent la réponse de Nico** : DEC-8 (pluie d'une année à l'autre), DEC-9 (rythme de l'eau), DEC-10 (dose de l'arrosoir).
+Après sa réponse : l'écrire dans `03_eau.md`, régénérer la page, puis dossiers suivants : racines, champignons, relève, ce qu'on voit.
+Reste à trancher ensuite : partage entre racines (« place en surface »), eau remontée par les arbres ; concurrence des réseaux et retour par spores ; prix et
+bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et du bambou, relève du rossolis ; signes en surface.

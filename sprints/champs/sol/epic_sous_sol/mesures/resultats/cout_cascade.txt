@@ -1,0 +1,1 @@
+parcelles 1188  cascade : médiane 0.62 ms par semaine, max 0.86 [n=200 passages, VM]
