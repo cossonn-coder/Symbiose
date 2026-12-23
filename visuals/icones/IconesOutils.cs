@@ -22,7 +22,7 @@ namespace Symbiose
 	internal static partial class IconesOutils
 	{
 		// Les LAMES BORNÉES (scie, coupe-branches) vivent dans IconesOutils.Lames.cs (D165 ③).
-		public static readonly Dictionary<string, (string[] Grille, string[] Masque)> Outils = AvecLames(new()
+		public static readonly Dictionary<string, (string[] Grille, string[] Masque)> Outils = AvecTonne(AvecLames(new()
 		{
 			// Sécateur : bec de métal, fil clair sur le tranchant intérieur, poignées rouges.
 			["secateur"] = (new[]
@@ -331,7 +331,7 @@ namespace Symbiose
 				".KMMMK..KKK.....",
 				"..KKK...........",
 			}, Vide),
-		});
+		}));
 
 		// Masque vide : outil sans manche ni lame (métal seul).
 		private static string[] Vide => new[]

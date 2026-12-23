@@ -24,6 +24,7 @@ namespace Symbiose
 			"saisir_outil", "reposer_outil", "ranger_outil", "poser_outil", "affuter",
 			"construire", "commander_objet", "prendre_colis",
 			"remplir",   // EAU DE L'ARROSOIR ② (pont 0.6.48)
+			"poser_tonne", "vider_tonne",   // TONNE À EAU ② (SimBridge.Tonne.cs)
 			"derouiller", "huiler",   // INTÉRIEUR ATELIER ④ (pont 0.6.45)
 			"poser_atelier", "demonter_atelier", "debug_atelier",   // ATELIER BÂTI ③ (SimBridge.Atelier.cs)
 		};

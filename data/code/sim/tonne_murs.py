@@ -21,7 +21,7 @@ PURE, zéro RNG. COUCHES : niveau `sim`, au-dessus de l'Atelier.
 from __future__ import annotations
 
 from constants import PLOT_CM
-from sim import appentis_lieu, puits
+from sim import abri_lieu, appentis_lieu, puits
 from sim import atelier_batiment as AB
 from sim.atelier_milieu import _gouttiere
 from sim.outils_objets import _etendue_monde
@@ -50,6 +50,13 @@ def murs(game_state: dict, player: str) -> dict:
     if house is not None:
         x0, y0, x1, y1 = house.footprint_bounds
         pan = (x1 - x0) * (y1 - y0) / 2.0 * _M2
+        # Le MUR s'arrête où commencent l'appentis et l'abri de jardin (pris sur l'emprise, aux
+        # pignons) : une tonne à l'angle de l'emprise serait loin de toute façade. Le toit reste entier.
+        for lieu in (appentis_lieu.lire(game_state), abri_lieu.lire(game_state)):
+            if lieu is not None and lieu["cote"] == "ouest":
+                x0 = max(x0, lieu["x1_cm"])
+            elif lieu is not None:
+                x1 = min(x1, lieu["x0_cm"])
         xs = _depuis_les_angles(x0, x1, PLACES_MAISON)
         out["maison", "nord"] = (pan, [(x, y0 - RAYON_CM) for x in xs])
         out["maison", "sud"] = (pan, [(x, y1 + RAYON_CM) for x in xs])

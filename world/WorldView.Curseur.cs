@@ -201,6 +201,7 @@ namespace Symbiose
 			SuivreObjetEnMain();     // ce qu'on tient entre deux clics (GESTES LISIBLES ④)
 			SuivreOutilEnMain();     // l'outil qu'on glisse / va poser (OUTILS INCARNÉS ⑦, inventaire ②)
 			SuivrePoseAtelier();     // la pose fantôme de l'Atelier (ATELIER BÂTI ③, WorldView.PoseAtelier.cs)
+			SuivrePoseTonne();       // les murs où poser une tonne (TONNE À EAU ②, WorldView.PoseTonne.cs)
 			if (_plotHover == null)
 			{
 				// Enfant DIRECT du SubViewport : survit à RebuildWorld (rotation),

@@ -68,6 +68,8 @@ namespace Symbiose
 					{ }   // un pincer/tirer en cours lâche d'abord, sans rien envoyer (GESTES DE MAIN ③)
 					else if (AnnulerPoseAtelier())
 					{ }   // la pose fantôme de l'Atelier s'annule (ATELIER BÂTI ③, WorldView.PoseAtelier.cs)
+					else if (AnnulerPoseTonne())
+					{ }   // la pose d'une tonne attendra (TONNE À EAU ②, WorldView.PoseTonne.cs)
 					else if (LacherObjetEnMain())
 					{ }   // un objet en main se repose d'abord (GESTES LISIBLES ④)
 					else if (FermerTiroirSiOuvert())
@@ -207,7 +209,7 @@ namespace Symbiose
 				// Clic droit : repose l'objet en main (GESTES LISIBLES ④), sinon rien.
 				// Inventaire ② : il annule d'abord une pose d'outil en attente (WorldView.Inventaire.cs).
 				// FINITIONS INVENTAIRE ① (D4) : sinon il DÉSARME (main gantée, l'outil reste porté).
-				if (mb.ButtonIndex == MouseButton.Right && (AnnulerMain() || AnnulerPoseAtelier() || AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
+				if (mb.ButtonIndex == MouseButton.Right && (AnnulerMain() || AnnulerPoseAtelier() || AnnulerPoseTonne() || AnnulerPoseOutil() || LacherObjetEnMain() || DesarmerGeste())) return;
 				if (mb.ButtonIndex == MouseButton.Left)
 				{
 					// Tiroir ouvert : un clic AILLEURS (ceux du tiroir n'arrivent pas
@@ -239,8 +241,9 @@ namespace Symbiose
 					// et abri s'ouvrent même outil en main (Nico 2026-12-18, WorldView.ObjetsCliquables.cs).
 					// ATELIER BÂTI ③ : la pose fantôme armée prend le clic ; sinon un clic sur le bâtiment ouvre sa pièce (chantier : l'onglet Atelier).
 					// EAU DE L'ARROSOIR ② : puits et eau de la rivière remplissent l'arrosoir (WorldView.EauArrosoir.cs).
-					if (ClicPoseAtelier() || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas) || ClicSurPuits(canvas)
-						|| ClicSurAppentis(canvas) || ClicSurAbri(canvas) || ClicSurAtelier(canvas) || ClicSurRiviere(canvas))
+					// TONNE À EAU ② : la pose armée prend le clic ; sinon une tonne remplit ou ouvre son menu (WorldView.Tonne.cs).
+					if (ClicPoseAtelier() || ClicPoseTonne(canvas) || ClicPoseOutil(canvas) || ClicSurBoite(canvas) || ClicSurOutil(canvas)
+						|| ClicSurPuits(canvas) || ClicSurTonne(canvas) || ClicSurAppentis(canvas) || ClicSurAbri(canvas) || ClicSurAtelier(canvas) || ClicSurRiviere(canvas))
 						return;
 					if (!PointeUnePlante(canvas) && !PointeUnPot(canvas) && ClicSurMaison(canvas))
 						OuvrirConsultation("Carnet");

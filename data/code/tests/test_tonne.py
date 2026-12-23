@@ -19,6 +19,7 @@ import math
 import sys
 
 from fields.ecofields.constants import BASE_RAIN, DOSE_ARROSAGE, HUM_CAP, PLUIE_APPORT
+from sim import abri_lieu as AL
 from sim import appentis as AP
 from sim import atelier_batiment as AB
 from sim import catalogue as CA
@@ -131,6 +132,9 @@ def test_pose():
         math.dist((a["x_cm"], a["y_cm"]), (b["x_cm"], b["y_cm"])) >= 2 * TM.RAYON_CM
         for a in ps for b in ps if a is not b)
         and not any(TM.plot_proche(gs, p["x_cm"], p["y_cm"])[3] for p in ps))
+    a0, a1 = sorted((gs[k]["x0_cm"], gs[k]["x1_cm"]) for k in ("appentis_lieu", AL.CLE))
+    check("contre le mur, ni devant l'appentis ni devant l'abri",
+          all(a0[1] + TM.RAYON_CM <= p["x_cm"] <= a1[0] - TM.RAYON_CM for p in ps))
     check("plot voisin : la tuile du nord, au ras de la maison",
           all((p["tile"], p["r"]) == ("N", 10) for p in ps))
     check("aucune à poser → refus et aucun mur proposé",

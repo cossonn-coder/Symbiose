@@ -82,7 +82,8 @@ namespace Symbiose
 		private void ToutPosseder()
 		{
 			foreach (var v in _bridge.MagazineObjets())
-				_bridge.CommanderObjet(v.AsGodotDictionary()["objet"].AsString());
+				if (v.AsGodotDictionary()["objet"].AsString() is string objet && objet != "tonne")   // elle armerait sa pose (BancTonne.cs)
+					_bridge.CommanderObjet(objet);
 			var snap = _bridge.StepWeek();
 			if (snap != null) ApplySnapshot(snap, fade: false);
 			ReponseOutilDepuisPanneau(_bridge.PrendreColis());

@@ -25,6 +25,7 @@
 //    pont pose le marqueur et clôt la lettre, la réponse (3 booléens) remonte au
 //    monde par `SurInstruments` (l'instrument paraît aussitôt), puis le panneau se
 //    relit. Le libellé du bouton est celui du pont, verbatim.
+//  - TONNE À EAU ② : une tonne reçue et pas encore posée attend ici, en tête (WorldView.PoseTonne.cs).
 
 using Godot;
 
@@ -35,8 +36,18 @@ namespace Symbiose
 		/// <summary>Réponse de `lettre_action` → monde (WorldView.Instruments.cs).</summary>
 		public System.Action<Godot.Collections.Dictionary> SurInstruments;
 
+		/// <summary>Tonnes reçues à poser (`player.tonnes.a_poser`), et de quoi armer leur pose.</summary>
+		public int TonnesAPoser;
+		public System.Action SurPoserTonne;
+
 		protected override void Remplir()
 		{
+			if (TonnesAPoser > 0)
+			{
+				var b = new Button { Text = "Une tonne à eau attend sa place : la poser contre un mur…", Alignment = HorizontalAlignment.Left };
+				b.Pressed += () => SurPoserTonne?.Invoke();
+				Contenu.AddChild(b);
+			}
 			// `Courrier()` = liste de {id, donneur, texte_lettre, avancement,
 			// accomplie, atteignable}, déjà triée par id côté pont (on ne re-trie pas).
 			var lettres = Bridge.Courrier();

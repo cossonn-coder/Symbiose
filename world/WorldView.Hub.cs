@@ -92,7 +92,8 @@ namespace Symbiose
 				OngletVoix("Encyclopédie", new EncyclopediePanel()),
 				OngletVoix("Magazine",     new MagazinePanel { SurReponse = ReponseOutilDepuisPanneau }),
 				OngletVoix("Pages",        new PagesPanel()),
-				OngletVoix("Courrier",     new CourrierPanel { SurInstruments = InstrumentsDepuisReponse }),
+				OngletVoix("Courrier",     new CourrierPanel { SurInstruments = InstrumentsDepuisReponse,
+														   TonnesAPoser = _tonnesAPoser, SurPoserTonne = ArmerPoseTonne }),
 				// OUTILS INCARNÉS ⑦ : l'Atelier construit et entretient ; l'Appentis montre le stock.
 				AtelierBati ? new ConsultationPanel.Onglet("Atelier", new Control(), MetEnPause: true) :
 				OngletVoix("Atelier",      new AtelierPanel { SurInstruments = InstrumentsDepuisReponse,

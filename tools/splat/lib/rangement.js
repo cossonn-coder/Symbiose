@@ -39,6 +39,8 @@ const FAMILLES = {
   abri: 'structures',
   // EAU DE L'ARROSOIR ② : le puits.
   puits: 'structures',
+  // TONNE À EAU ② : la tonne et sa descente de gouttière.
+  tonne: 'structures',
   // INTÉRIEUR APPENTIS ② (D166) : pièces des intérieurs vus de face (décor en panneaux, outils debout).
   interieur: 'interieur',
 };

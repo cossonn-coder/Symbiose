@@ -3,7 +3,7 @@
 // est SURLIGNÉ (ObjetSurligne, même losange que le plot) — un seul à la fois, et c'est
 // EXACTEMENT la cible du clic gauche : le survol et le clic interrogent les mêmes tests de zone
 // (BoiteSous, OutilJardinSous, AbriSous), dans l'ORDRE du clic (WorldView.Controls.cs :
-// boîte → outil posé → puits → abri → rivière). Geste armé (Q5) : un outil posé ne s'allume pas, le clic va au
+// boîte → outil posé → puits → tonne → abri → rivière). Geste armé (Q5) : un outil posé ne s'allume pas, le clic va au
 // geste ; boîte et abri s'allument et s'ouvrent quand même (Nico 2026-12-18).
 // Tant qu'un objet est surligné, le losange du plot s'efface (une seule cible lisible).
 //
@@ -37,7 +37,7 @@ namespace Symbiose
 		/// (boîte, abri) même outil en main (Nico 2026-12-18) ; outils posés : mains libres seules (R2).</summary>
 		private ObjetVise? ObjetSous(Vector2 canvas)
 		{
-			if (_outilAPoser != null) return null;
+			if (_outilAPoser != null || _poseTonne) return null;
 			bool mainsLibres = _gesteIndex < 0;
 			if (BoiteSous(canvas) is ObjetVise b) return b;
 			if (mainsLibres && OutilJardinSous(canvas) is OutilNode n)
@@ -47,6 +47,7 @@ namespace Symbiose
 					DemiLosange(Mathf.Max(r.Size.X, 2f * OutilPickMinPx), Mathf.Max(r.Size.Y, 2f * OutilPickMinPx)));
 			}
 			if (PuitsSous(canvas) is ObjetVise p) return p;   // EAU DE L'ARROSOIR ② (WorldView.EauArrosoir.cs)
+			if (TonneSous(canvas) is ObjetVise t) return t;   // TONNE À EAU ② (WorldView.Tonne.cs)
 			bool ranges = OutilsRangesDehors && mainsLibres;   // PERSPECTIVE ④ : le bâtiment entier, plus ses outils
 			return AbriSous(canvas, ranges) ?? AbriJardinSous(canvas, ranges) ?? AtelierSous(canvas) ?? RiviereSous(canvas);   // ABRI ② ; ATELIER ④ (D185) ; EAU DE L'ARROSOIR ②
 		}

@@ -113,6 +113,10 @@
 #     --eau  BANC DE L'EAU DE L'ARROSOIR : arroser jusqu'à vide, remplir au puits et à la rivière par de vrais
 #         clics au vrai pont, puis le puits aux 4 vues ×2, ×4, ×8 ; verdicts `[BancEau]` (ÉCHEC → code 1), images
 #         DOSSIER/eau_*.png ; SANS Movie Maker — EAU DE L'ARROSOIR ② (ex. -b full -S 1 --eau : la graine 1 a une rivière)
+#     --tonne  BANC DE LA TONNE À EAU : catalogue, colis, pose à la façade, menu, remplissage par la pluie, arrosoir,
+#         couvercle au vrai pont, puis les états forgés (4 niveaux, couvercle, cerclage sauté, glace) aux 4 vues ;
+#         verdicts `[BancTonne]` (ÉCHEC → code 1), images DOSSIER/tonne_*.png ; SANS Movie Maker — TONNE À EAU ②
+#         (ex. -b full -w 2 --tonne, départ au printemps ; --tonne-forge : les états forgés seuls)
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
@@ -200,10 +204,12 @@ while [ $# -gt 0 ]; do
     --atelier) ATELIERBANC=1; shift ;;
     --brouette) BROUETTEBANC=1; shift ;;
     --eau) EAUBANC=1; shift ;;
+    --tonne) TONNEBANC=1; shift ;;
+    --tonne-forge) TONNEBANC=forge; shift ;;
     --interieur) INTERIEURBANC="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,116p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,121p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -294,6 +300,11 @@ if [ -n "${EAUBANC:-}" ]; then
   ARGS+=(--capture-eau="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
+if [ -n "${TONNEBANC:-}" ]; then
+  ARGS+=(--capture-tonne="$(cd "$SORTIE" && pwd)")
+  [ "$TONNEBANC" = forge ] && ARGS+=(--capture-tonne-forge=1)
+  FILM=()
+fi
 if [ -n "${INTERIEURBANC:-}" ]; then
   case "$INTERIEURBANC" in abri|appentis|atelier) ;; *) echo "--interieur : abri, appentis ou atelier" >&2; exit 2 ;; esac
   ARGS+=(--capture-interieur-lieu="$INTERIEURBANC")
@@ -341,6 +352,10 @@ fi
 if [ -n "${EAUBANC:-}" ]; then
   grep '\[BancEau\]\|ÉCHEC' "$SORTIE/godot.log" || true
   grep -q '\[BancEau\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${TONNEBANC:-}" ]; then
+  grep '\[BancTonne\]\|ÉCHEC' "$SORTIE/godot.log" || true
+  grep -q '\[BancTonne\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${INTERIEURBANC:-}" ]; then
   grep '\[BancPiece\]' "$SORTIE/godot.log" | grep -E 'BILAN|ÉCHEC|FIN' || true

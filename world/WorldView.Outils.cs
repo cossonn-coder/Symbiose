@@ -332,6 +332,7 @@ namespace Symbiose
 			"etau" => "étau",
 			"brosse" => "brosse métallique",
 			"huile_lin" => "huile de lin",
+			"tonne" => "tonne à eau",
 			_ => cle?.Replace('_', ' '),
 		};
 	}

@@ -77,13 +77,13 @@ namespace Symbiose
 		}
 
 		/// <summary>Clic gauche sur le puits ou sur l'eau de la rivière : remplir l'arrosoir.</summary>
-		private bool ClicSurPuits(Vector2 canvas) => PuitsSous(canvas) != null && Remplir("puits");
-		private bool ClicSurRiviere(Vector2 canvas) => RiviereSous(canvas) != null && Remplir("riviere");
+		private bool ClicSurPuits(Vector2 canvas) => PuitsSous(canvas) != null && Remplir(() => _bridge.Remplir("puits"), "puits");
+		private bool ClicSurRiviere(Vector2 canvas) => RiviereSous(canvas) != null && Remplir(() => _bridge.Remplir("riviere"), "riviere");
 
 		// Mains libres : l'arrosoir passe en main (moteur), son geste s'arme à la réponse (ApresPriseOutil).
-		private bool Remplir(string source)
+		private bool Remplir(System.Func<GDict> appel, string source)
 		{
-			if (!CommandeOutil(() => _bridge.Remplir(source), $"remplir ({source})")) return true;   // créneau pris : dit au bandeau
+			if (!CommandeOutil(appel, $"remplir ({source})")) return true;   // créneau pris : dit au bandeau
 			_remplissage = true;
 			if (_gesteIndex < 0) _armerApresPrise = Arrosoir;
 			return true;
