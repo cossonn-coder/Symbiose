@@ -230,5 +230,5 @@ Le bonus de maîtrise (recharge et maximum) vaut × 1,03 à accumulation 1, × 1
 5. Comparer une pomme et une cerise.
 
 ## §REPRISE
-**SPRINT CLOS CÔTÉ CODE le 2026-12-23**, F5 de Nico attendu (§F5). Reste à trancher par Nico : [D195](../../../../DETTE.md), `qi_local` hors tuile,
-avant ou pendant D137. Suite : D137 peut reprendre, `sprints/joueur/gestes/sprint_recolte_gardee/`.
+**SPRINT CLOS CÔTÉ CODE le 2026-12-23**, F5 de Nico attendu (§F5). [D195](../../../../DETTE.md) tranché par Nico le 2026-12-23 : les racines ne sont
+pas limitées à la tuile, ne pas borner `qi_local` ; à concevoir avant D137. Suite : D137 peut reprendre, `sprints/joueur/gestes/sprint_recolte_gardee/`.
