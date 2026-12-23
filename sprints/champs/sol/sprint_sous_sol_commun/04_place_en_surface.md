@@ -7,11 +7,11 @@
 3. **Recrues directes** : `sim/engine/mortalite.py`, `_reproduction`, ensemble `occupied` (256 et 334).
 
 ## À faire
-1. Graines semées : le troisième facteur de `niche_index` devient `min(1, eco.couverture_sol)` de la parcelle. C'est ce qui a été essayé dix ans (24 à 30 levées sur 60 sous un pommier, contre 1 à 4 [n=3 graines]).
-2. Herbes sauvages : ne PAS compter le tapis deux fois. Retirer le frein par les racines, puis MESURER : ce cas n'a pas été essayé. Si le jardin compte plus de 25 % de plantes de plus à cinq ans,
+1. Graines semées : le troisième facteur de `niche_index` devient `min(1, eco.couverture_sol)` de la parcelle (paramètre `root_density` de `fields/seedbank.py`, `niche_index` ; `tests/bancs/test_climatique.py` l'appelle par position). C'est ce qui a été essayé dix ans (24 à 30 levées sur 60 sous un pommier, contre 1 à 4 [n=3 graines]).
+2. Herbes sauvages : ne PAS compter le tapis deux fois. Retirer le frein par les racines (passer 0 à `niche_index`), puis MESURER : ce cas n'a pas été essayé. Le tapis les coupe déjà net à `COUVERTURE_ADVENTICE_SEUIL` (0,5). Si le jardin compte plus de 25 % de plantes de plus à cinq ans,
    recaler `GERM_PRESSION_FERALE` pour revenir à ±10 %, et le dire dans le carnet. Pas de nouveau refus caché.
 3. Recrues directes : une parcelle est prise si une tige y est, ou si `couverture_sol` atteint `COUVERTURE_SATURATION` (0,85, `sim/clonal.py`). Une seule source pour ce seuil.
-4. Renommer ce qui parle de racines et n'en compte plus (`occupied_roots`, `root_density`), avec ses commentaires. Garder l'ancien code en commentaire pour mémoire, comme ailleurs dans ces fichiers.
+4. Renommer ce qui parle de racines et n'en compte plus (`root_density`, `occupied`), avec ses commentaires. `occupied_roots` n'a plus de lecteur : il disparaît, avec son paramètre. Garder l'ancien code en commentaire pour mémoire, comme ailleurs dans ces fichiers.
 La couronne d'un arbre ne compte JAMAIS comme une place prise : elle fait de l'ombre, `lumiere` s'en charge.
 
 ## Golden

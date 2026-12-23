@@ -2,10 +2,12 @@
 **But** : Nico voit que les racines passent l'allée. C'est la seule chose visible de ce sprint, avec les semis au pied des arbres.
 
 ## À faire (C#, namespace `Symbiose`)
-1. **Mode technique F6** (`visuals/FieldOverlay.cs`) : une entrée « racines » dans le cycle. Elle dessine les parcelles de la plante survolée, allées et ceinture comprises, d'autant plus opaques que la racine y est dense
-   ou, à défaut du poids, d'une teinte unie. Un losange par cellule, projeté par `WorldView.WorldToScreen`. Ouvrir le pont avec l'option `sous_sol` quand ce mode est actif, ou dès l'`init` si le poids mesuré du
-   snapshot le permet : noter la mesure.
-2. **Info-bulle** (`world/WorldView.InfoBulle.cs`) : la faim d'une plante se lit sur `nourriture`. Vérifier qu'un arbre au bord n'est plus dit affamé pour cette seule raison. Aucun chiffre à l'écran hors mode technique.
+1. **Mode technique F6** (`visuals/FieldOverlay.cs`) : une entrée « racines » dans le cycle. Ce n'est pas une grille du serveur : le cycle (`CycleField`, `world/WorldView.Hud.cs`) suit la liste `fields` du pont,
+   l'entrée s'ajoute côté vue et lit `parcelles`. Elle dessine les parcelles de la plante survolée, allées et ceinture comprises, d'autant plus opaques que la racine y est dense
+   ou, à défaut du poids, d'une teinte unie. Un losange par cellule, projeté par `WorldView.WorldToScreen`. L'option `sous_sol` se donne à l'`init` (`core/SimBridge.cs`), donc avant que F6 soit ouvert :
+   mesurer le poids ajouté au snapshot du monde `full` et le noter ; s'il est trop lourd, le signaler avant de changer de moyen.
+2. **Info-bulle** (`world/WorldView.InfoBulle.cs`) : la faim n'est PAS calculée ici, elle arrive en mots du serveur (`vision_cmds.py`, `sim/voix_etres.py`) et par le signe de chlorose, déjà
+   passés sur les nouvelles racines au 03. Rien à recalculer en C#. Vérifier qu'un arbre au bord n'est plus dit affamé pour cette seule raison. Aucun chiffre à l'écran hors mode technique.
 3. Rien d'autre : la terre des allées garde son dessin.
 
 ## Preuve
