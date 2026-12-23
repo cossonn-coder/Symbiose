@@ -1,5 +1,8 @@
 # Sprint EAU DU SOL — état partagé (D187, 1er volet)
 
+**⛔ SUSPENDU le 2026-12-23 : NE PAS lancer `/sprint-auto`.** Le sol passe à trois profondeurs (D195) ; conception à rouvrir avec
+`sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`. Les mesures et réglages ci-dessous restent la base.
+
 **Conception** : `docs/champs/eau/conception_eau_du_sol.md` (figée le 2026-12-23). Le diagnostic complet
 et les prototypes de D187 sont dans `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md`.
 
