@@ -55,11 +55,14 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - À écrire en dette à la clôture : plusieurs cœurs (DEC-4), eau remontée la nuit par les arbres (DEC-18).
 - UC-6 vérifié hors moteur : `mesures/uc6_moutarde.py` et `resultats/uc6_moutarde.txt`. L'écart se lit dans le bilan du plantain, peu dans sa taille : prévoir un signe (dossier « ce qu'on voit »).
 - Avantage de la moutarde (reprendre l'azote qui descend) : attendu, pas mesuré ; à lire dans l'essai DANS le moteur.
+- **Génétique** (Nico, 2026-12-23) : tout ce que l'epic change doit se lire dans l'hérédité. Chaque dossier dit quels gènes il touche ; à reprendre dans la relève et les exigences. Lus au
+  code : `tolerance_secheresse`, `tolerance_asphyxie`, `mycorhization`. Aucun gène de profondeur de racines ni d'acidité ; un gène neuf s'ajoute en queue du registre (`plants/caracteres.py`).
 - Préférence de Nico, 2026-12-23 : parler simple. Dire la règle et son effet en jeu, pas le nom d'un prototype ni d'une variable.
 
 ## §REPRISE
 Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-21 prises.
-**Deux questions attendent la réponse de Nico** : DEC-22 (quels champignons se disputent la place), DEC-23 (vitesse du retour après la bêche).
+**Trois questions attendent la réponse de Nico** : DEC-22 (quels champignons se disputent la place), DEC-23 (vitesse du retour après la bêche), DEC-24 (profondeur des racines
+héritée, dans `04_racines.md`).
 Après sa réponse : l'écrire dans `05_champignons.md`, régénérer et mettre à jour la page, commiter, puis dossiers suivants :
 1. `06_releve.md` : achillée, ortie, bambou à brider ; rossolis qui meurt avant 8 ans ; graines et touffes. Matière : `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md`.
 2. `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).

@@ -32,6 +32,11 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 - **Champignons** : leurs réseaux suivent les racines, donc traversent aussi les allées.
 - **Relève** : c'est ici que les vivaces retrouvent le droit de lever.
 
+## Et l'hérédité (question de Nico, 2026-12-23)
+- **Déjà héritées** : la résistance à la soif, à la terre gorgée, et l'entente avec le champignon des racines.
+- **Pas encore** : la profondeur des racines. Une lignée ne peut donc pas s'adapter à une terre mince ou à un fond humide.
+- La sélection a besoin de générations : sans relève par les graines, aucune lignée ne change.
+
 ## Le coût
 - Partager la terre entre plantes : prélèvement environ deux fois moins cher qu'aujourd'hui [prototype, an 5, n=3 graines, à plat].
 - Trois étages, et la place comptée sur le tapis bas : non mesuré, à faire dans le moteur avant de figer.
@@ -75,3 +80,9 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 ### DEC-18 — L'eau que les arbres remontent la nuit : plus tard
 - **État** : prise le 2026-12-23
 - **Pourquoi** : l'effet se verrait peu. À écrire en dette à la clôture de l'epic.
+
+### DEC-24 — La profondeur des racines se transmet-elle aux graines ?
+- **État** : à prendre
+- **Pourquoi** : au fil des générations, une lignée née sur du sable descendrait plus bas, une autre sur roche mince s'étalerait.
+- **Options** : A, oui, un caractère hérité de plus, avec un prix : des racines profondes coûtent des sucres ; B, non, seule la plante s'adapte pendant sa vie
+- **Conseil** : A, c'est ce qui rend chaque jardin unique avec le temps.
