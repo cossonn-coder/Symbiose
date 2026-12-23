@@ -48,8 +48,7 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - La recharge rapide des minéraux (`RECHARGE_DEMI_VIE_ANS`) compense l'absence de fond : à revoir quand les racines puiseront plus bas.
 
 ## §REPRISE
-Étape 2. Carte et deux dossiers écrits (`01_calcul.md`, `02_terre.md`). DEC-1 à DEC-4 prises.
-**Trois questions attendent la réponse de Nico** : DEC-5 (ce qu'il y a sous la surface), DEC-6 (terrain qui change selon la graine), DEC-7 (jusqu'où vont les outils).
-Après sa réponse : l'écrire dans `02_terre.md`, régénérer la page, puis dossiers suivants : eau et profondeurs, racines, champignons, relève, ce qu'on voit.
-Reste à trancher ensuite : réserve et sécheresse par étage ; plantes de tourbe ; partage entre racines (« place en surface ») ; concurrence des réseaux et
+Étape 2. Carte et deux dossiers écrits (`01_calcul.md`, `02_terre.md`). DEC-1 à DEC-7 prises (5C, 6A, 7A le 2026-12-23).
+Prochain geste : dossier `03_eau.md` (trois profondeurs, réserve, sécheresse, tourbe), puis racines, champignons, relève, ce qu'on voit.
+Reste à trancher : réserve et sécheresse par étage ; plantes de tourbe ; partage entre racines (« place en surface ») ; concurrence des réseaux et
 retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et du bambou ; signes en surface.

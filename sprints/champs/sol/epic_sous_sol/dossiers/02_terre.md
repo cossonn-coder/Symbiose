@@ -45,20 +45,14 @@ Le milieu où tout évolue : elle a une nature, une profondeur et une mémoire.
 - Tassement : [fiche NRCS](https://www.nrcs.usda.gov/sites/default/files/2023-01/Soil%20Quality-Indicators-Bulk%20Density.pdf), lue par extraits.
 
 ## Décisions
-### DEC-5 — Que trouve-t-on sous la surface d'une tuile ?
-- **État** : à prendre
+### DEC-5 — Des profils variés sous la surface, une fiche par profil ; la surface actuelle ne change pas
+- **État** : prise le 2026-12-23
 - **Pourquoi** : c'est ce qui rend chaque tuile unique en profondeur.
-- **Options** : A, la même terre de haut en bas ; B, un profil fixe par nature ; C, des profils variés selon la tuile
-- **Conseil** : C, sans changer la surface actuelle.
 
-### DEC-6 — Le terrain change-t-il d'une partie à l'autre ?
-- **État** : à prendre
-- **Pourquoi** : aujourd'hui, deux graines de monde donnent le même terrain, contre ta règle « deux joueurs n'ont jamais le même terrain ».
-- **Options** : A, relief, richesse et profondeurs tirés de la graine du monde ; B, seulement les profondeurs ; C, rien ne change
-- **Conseil** : A ; la nature de surface reste en place.
+### DEC-6 — Relief, richesse et profondeurs dépendent de la graine du monde ; la nature de surface reste en place
+- **État** : prise le 2026-12-23
+- **Pourquoi** : deux graines de monde donnaient le même terrain, contre la règle « deux joueurs n'ont jamais le même terrain ».
 
-### DEC-7 — Jusqu'où le jardinier peut-il changer la terre ?
-- **État** : à prendre
+### DEC-7 — Les outils du jardinier ne touchent que le dessus (0-20 cm) ; la vie travaille le fond, en années
+- **État** : prise le 2026-12-23
 - **Pourquoi** : c'est le sens des outils, et de la patience.
-- **Options** : A, ses outils ne touchent que le dessus, le reste vient des racines, des vers et des champignons, en années ; B, creuser et ameublir atteignent aussi le milieu
-- **Conseil** : A, le jardinier agit en haut et la vie travaille le fond.
