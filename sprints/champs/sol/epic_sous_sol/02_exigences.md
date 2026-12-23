@@ -94,7 +94,7 @@
 
 ### EX-8 — Au pied de l'arbre, la jeune plante vit moins bien qu'en terre libre
 - **Sert** : UC-2
-- **Sprint** : `sprint_trois_profondeurs`
+- **Sprint** : `sprint_nourriture_racines`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : part des levées encore vivantes en octobre, sous l'arbre et en terre libre

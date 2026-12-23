@@ -20,6 +20,12 @@ Le milieu où tout évolue : elle a une nature, une profondeur et une mémoire.
 - **B. Un profil par nature** : humus en haut, minéraux au fond, la même recette pour toutes les tuiles d'argile.
 - **C. Des profils variés** : terre sur argile, sable sur roche, argile profonde. Une fiche par profil, facile à compléter.
 
+## Les options : à quelle vitesse la terre se refait
+Aujourd'hui, une terre vidée se remplit presque seule en une saison. Avec trois étages, cette aide n'est plus nécessaire.
+- **A. Deux fois moins vite** : ce qu'on prend à la terre se sent. En juillet, un tiers à la moitié des plantes manquent un peu d'azote [cinq ans, n=3 graines]. Compost, trèfle, feuilles mortes et moutarde comptent vraiment.
+- **B. Comme aujourd'hui** : une plante sur cinq environ manque d'azote en juillet, 12 à 23 % [cinq ans, n=3 graines]. Le jardin pousse plus dru, et le compost change peu de choses.
+- Dans les deux cas, les vivaces tiennent : 34 à 36 sur 36 avec A, 35 ou 36 avec B [cinq ans, n=3 graines].
+
 ## Effets sur les autres thèmes
 - **Eau** : la réserve se compte étage par étage. À corriger : la conception de l'eau donnait plus d'eau utile à l'argile qu'à la terre ; c'est l'inverse.
 - **Racines** : un fond dur ou mince les arrête ; un fond profond récompense chêne et consoude.
@@ -35,7 +41,7 @@ Le milieu où tout évolue : elle a une nature, une profondeur et une mémoire.
 
 ## Choix techniques pris
 - L'acidité reste la même sur toute la profondeur ; la structure (terre aérée ou tassée) ne concerne que le dessus, chaque fiche disant si le fond est dur.
-- Les minéraux du haut reviennent aujourd'hui très vite, pour compenser l'absence de fond. Le milieu et le fond prennent le relais : ce retour ralentit [réglage à lire dans l'essai H].
+- Les minéraux du haut reviennent aujourd'hui très vite, pour compenser l'absence de fond. Le milieu et le fond prennent le relais : ce retour peut ralentir, voir DEC-33.
 - L'humus reste une couche qui s'ajoute par-dessus le premier étage.
 - La nature (sable, argile…) ne change jamais ; l'humus, la structure, les minéraux et l'acidité, oui.
 
@@ -57,3 +63,9 @@ Le milieu où tout évolue : elle a une nature, une profondeur et une mémoire.
 ### DEC-7 — Les outils du jardinier ne touchent que le dessus (0-20 cm) ; la vie travaille le fond, en années
 - **État** : prise le 2026-12-23
 - **Pourquoi** : c'est le sens des outils, et de la patience.
+
+### DEC-33 — La terre vidée par les plantes doit-elle se refaire moins vite qu'aujourd'hui ?
+- **État** : à prendre
+- **Pourquoi** : c'est ce qui donne leur prix au compost, au trèfle et aux feuilles mortes.
+- **Options** : A, deux fois moins vite ; B, comme aujourd'hui
+- **Conseil** : A, la terre au centre veut dire qu'elle peut s'épuiser, et se soigner.

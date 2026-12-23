@@ -136,6 +136,22 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   Trop de violettes, 135 / 140 / 64, et de menthes, 38 / 174 / 89 [essai E, mêmes graines] : des graines dès la première année (`AGE` 20 semaines, contraire à DEC-25). Bambou 38 / 41 / 71, il monte encore.
   Trèfle 4 / 1 / 2 : il s'efface, proche de la disparition. Fétuque, framboisier, myrtille et armoise manquent dans une ou deux graines.
 
+## Critique des conceptions (2026-12-23, vérifiée au code) : à reprendre dans les kickoffs
+- **Ordre du tick** : `sim/engine/boucle.py` fait tout pour une tuile puis passe à la suivante. Les tuiles ne se lisent pas entre elles pendant la boucle (merle, caches, mulot viennent après) : la couper en
+  deux autour de l'étape 8 (`_apply_uptake`) ne change donc pas l'état. Mais le golden hache aussi le JOURNAL ligne à ligne (`tests/test_golden.py`) : un tampon de journal par tuile, recollé à la fin, et le
+  golden doit rester INCHANGÉ. C'est le premier tronçon de `sprint_sous_sol_commun`, sa preuve est là.
+- **Hors tuile, tout suit les mêmes racines** : prélèvement, exsudats, allélopathie, terre lassée, campagnol, structure par les pivots, parasite. Lecteurs de `root_plots` à passer sur les cellules du monde :
+  `sim/engine/croissance.py` (252, 310, 510), `racines.py` 99, `effects/resolution.py` 97, `nutrition_plante.py` 59, `voix_etres.py` 54 et 64, `semiologie.py` 99, `vigueur_plante.py` 73, `champignon_role.py` 36 et 53,
+  `fields/population/resources.py` 364, `ecofields/structure.py` 49, `autotoxicite.py` 57 et 73, `sol.py` 190. Sous l'allée et la ceinture : eau, N, P, K, puis réseaux ; le reste de ce qu'une racine y dépose est perdu.
+- **Refus « une racine est là »** à lever : `mortalite.py` 256, 334, 384 ; `succession.py` 494, 534 ; `seedbank.niche_index`. Pots inchangés (`world/container.py` 296).
+- **Taille** : `boucle.py` 337, `succession.py` 306, `container.py` 320 lignes de code. Le sous-sol va dans un paquet neuf `fields/sous_sol/` (cellules, profils, eau, minéraux, réseaux : un fichier chacun).
+- **Couches** : `fields/sous_sol/` ne lit jamais `sim`. La demande des plantes se calcule dans `sim/engine/`, le service au prorata dans `fields/`.
+- **Sauvegarde** : aucune au code, rien à migrer ; l'état neuf tient en listes simples, prêtes pour le JSON.
+- **Automate** : `tools/jardinier_auto/diagnostic.py` arrose sous `HUMIDITE_BASSE` ; l'échelle du haut ne change pas, à relire au sprint de l'eau avec la dose de 40 mm.
+- **Philosophie** : aucun bonus direct, aucun tirage au hasard, chiffres dans le pont seulement (l'écran montre couleur, port, pourpre, fils blancs). Règle 7 renforcée : terrain propre à chaque graine.
+- **EX-8** (au pied de l'arbre) passe dans `sprint_nourriture_racines` : elle dépend de l'eau ET de la nourriture.
+- **Faune** : `tick_populations` prend 22 % du tick [VM, an 4, n=3 graines] ; à profiler AVANT d'écrire le kickoff qui l'accélère, à comportement identique (golden inchangé sur ce tronçon).
+
 ## §REPRISE
 Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** Essai retenu : G (point 1).
 Dans l'ordre :
@@ -148,12 +164,13 @@ Dans l'ordre :
    seule ; l'essai G ne tient pas encore la seconde (+24 % en moyenne [médianes de la dernière année, n=3 graines]) : `sprint_releve_vivaces` finit par accélérer la faune.
    Mission 1 du scrummaster FAITE le 2026-12-23, « à reprendre », neuf points, tous corrigés dans les dossiers et les exigences (44, conforme). Choix techniques pris : réseau des racines dans l'étage du haut seul ;
    rosé des prés et clitocybe (`fields/fongique.py`) passent au réseau de l'humus ; l'écran de la soif (`sim/semiologie.py`, signe `secheresse`) lira l'eau reçue ; froid et phosphore dans l'étage du haut seul ;
-   DEC-17 et le ralentissement de `RECHARGE_DEMI_VIE_ANS` vont dans `sprint_trois_profondeurs`.
-   EN COURS : essai H (G + `recharge` : retour des minéraux deux fois plus lent, cinq ans), à comparer à G an 5 et à écrire dans `dossiers/02_terre.md`.
+   DEC-17 et le ralentissement de `RECHARGE_DEMI_VIE_ANS` vont dans `sprint_nourriture_racines`.
+   FAIT : essai H (G + `recharge` : retour des minéraux deux fois plus lent), `resultats/releve_cinq_H_*.txt`. À cinq ans : vivaces 36 / 35 / 34 sur 36, contre 36 / 35 / 35 sans ; plantes qui manquent
+   d'azote en juillet 38 / 50 / 33 % contre 14 / 23 / 12 % ; de phosphore 14 / 12 / 11 % contre 26 / 25 / 15 % [cinq ans, graines 42 / 7 / 2026].
+   EN COURS : essai I, le même sur dix ans, avec le parasite suivi par parcelle (EX-32) ; sorties `res/I_*.txt` de la copie, à ranger en `resultats/releve_dix_I_*.txt`.
 6. FAIT : mission 2 (ordre), six sprints, tableau ci-dessus. La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les cinq premiers, à annoncer.
    Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
-7. Critique (méthode `/conception` §2). Points déjà vus : la boucle `sim/engine/boucle.py` traite une tuile après l'autre, or le partage des racines veut l'eau de TOUTES les tuiles d'abord : couper la
-   boucle en deux avant `_apply_uptake` (l'essai ne le fait pas). Hors tuile, les racines doivent aussi porter allélopathie, exsudats, campagnol, structure (`grep root_plots`) ; pots inchangés ; fichiers sous 400 lignes.
+7. FAIT : critique (méthode `/conception` §2), section « Critique » ci-dessus ; aucun drapeau rouge, une question visible en jeu : DEC-33.
 8. Récit d'une année, puis la question d'accord.
 Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
 À reprendre dans les exigences : feuilles pourpres à deux causes (DEC-28), sortie des champignons décalée (DEC-30). Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py`

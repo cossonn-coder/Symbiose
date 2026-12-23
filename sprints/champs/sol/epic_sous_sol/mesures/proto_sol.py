@@ -394,7 +394,8 @@ def etat():
 def reseaux():
     """Réseau des racines : moyenne du jardin, sous les hôtes, part des hôtes au-dessus de 0,2 ; parasite et humus en moyenne."""
     M = G["myc"]; n = G["nt"]; z = [p._mg for t, e in TILES for p in t.plants if p.is_alive and hasattr(p, "_mg") and p.plant_class.family not in NONHOTES] or [0]
-    return "racines %.2f, sous les hôtes %.2f, hôtes servis %.2f, parasite %.3f, humus %.2f" % (sum(M[0].get(i, 0) for i in range(n))/n, sum(z)/len(z), sum(x > .2 for x in z)/len(z), sum(M[1].get(i, 0) for i in range(n))/n, sum(M[2].get(i, 0) for i in range(n))/n)
+    pa = [x for i, x in M[1].items() if i < n]
+    return "parasite au plus %.2f, sur %d parcelles à plus de 0,05 | " % (max(pa or [0]), sum(x > .05 for x in pa)) + "racines %.2f, sous les hôtes %.2f, hôtes servis %.2f, parasite %.3f, humus %.2f" % (sum(M[0].get(i, 0) for i in range(n))/n, sum(z)/len(z), sum(x > .2 for x in z)/len(z), sum(M[1].get(i, 0) for i in range(n))/n, sum(M[2].get(i, 0) for i in range(n))/n)
 def becher(tid):
     """Moitié gauche de la tuile bêchée ; rend de quoi suivre le retour, colonne par colonne depuis le bord intact."""
     t, e = next(x for x in TILES if x[0].tile_id == tid); k = e.cols//2
