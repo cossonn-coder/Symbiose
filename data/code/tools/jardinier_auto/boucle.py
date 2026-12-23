@@ -169,6 +169,7 @@ class JardinierAutomate:
         player = gs["current_player"]
         semaine = engine.week
         cultivees = zones_cultivees(gs, player)
+        effort_joueur = CPT.effort_note(gs, player)   # rendu en fin de passage (D192)
 
         # Comptabilité ③ — références AVANT gestes (pour diff des conséquences).
         vivantes_avant = CPT.snapshot_vivantes(engine)
@@ -285,3 +286,4 @@ class JardinierAutomate:
         conseq += CPT.consequences_morts(vivantes_avant, CPT.snapshot_vivantes(engine))
         for type_, detail in conseq:
             consigner(gs, entree_consequence(semaine, type_, detail))
+        CPT.rendre_effort(gs, player, effort_joueur)

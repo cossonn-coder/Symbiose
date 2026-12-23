@@ -5,7 +5,7 @@ Doc qui fait foi : `docs/joueur/vigueur/conception_economie_vigueur.md`. Golden 
 
 | Tronçon | Kickoff | État |
 |---|---|---|
-| ① le corps (effort, forme, repos, recharge) | `01_corps.md` | à faire |
+| ① le corps (effort, forme, repos, recharge) | `01_corps.md` | FAIT (moteur) |
 | ② la faim et les fiches | `02_faim.md` | à faire |
 | ③ banc de calibrage | `03_banc_calibrage.md` | à faire |
 | ④ pont + vue + recette F5 | `04_pont_vue.md` | à faire |
@@ -99,5 +99,24 @@ maîtrise (D85 b) : regardés au banc ③, changés seulement si la mesure le de
 ## Coût perf estimé
 ~0 : comptes du joueur, hors boucle des plantes. Golden `bce813af…` intact visé (il n'a pas de joueur).
 
+## Tronçon ① — le corps : FAIT
+- `sim/corps.py` (neuf) : constantes et fonctions pures (`nouveau`, `noter_effort`, `avancer_semaine`). `sim/vigueur.py` : `ensure_corps`
+  (opt-in, appelé par `cmd_init`), effort noté dans `spend`, recharge et plein font avancer le corps. `boucle.py` du moteur non touché.
+- `spend(..., travail=False)` : `commander`, `acheter_au_magazine`, `acquerir_outil`, `acquerir_materiau`, champignon, organe toxique.
+  Liste du kickoff revérifiée au grep : complète.
+- Automate : l'effort du joueur est lu au début de `jouer_tick` et rendu à la fin (`comptabilite.py`), profils libre et payé.
+- La faim revient chaque semaine mais ne sert encore à rien (tronçon ②).
+- `regen_rate` reste le plancher (10 × maîtrise) ; seuls des tests la lisent.
+- Tests : `tests/test_corps.py` 35/35. `tests/simserver/*` : aucune attente à changer (elles demandaient « au moins +10 »).
+- **Précision au doc §3** : sous le record, le pas rapide bute sur le record, mais on ne fait jamais moins que le pas normal.
+  Sinon, une forme au ras du record perdrait une semaine d'entraînement (contraire à la décision 7). Au plus un pas normal au-delà du record.
+- **À savoir pour le ③** : en automate LIBRE, le premier `gain` du tick (récolte…) ramène le solde sentinelle (1e9) au maximum du joueur
+  (`min(cap, …)`), donc la suite du tick peut manquer de Vigueur. Comportement d'avant, non corrigé ; ne pas mesurer une dépense par
+  différence de solde, compter les débits.
+
+- **Vérifié** : golden `bce813af…` et `vigueur_hash.txt` inchangés. 171 suites lancées (toutes sauf `test_epaisseur_500ans`), 168 vertes ;
+  `test_infobulle_vivant`, `test_peripherie`, `test_population` rouges, avec la même erreur sur une copie de HEAD (`3e1a54f5`).
+
 ## §REPRISE
+Prochain tronçon : ② `02_faim.md`.
 Lire `CLAUDE.md`, ce fichier, le doc de conception, puis le premier kickoff « à faire ». Après le sprint : `/conception D137`.

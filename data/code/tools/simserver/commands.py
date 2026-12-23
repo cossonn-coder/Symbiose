@@ -266,6 +266,7 @@ class CommandsMixin:
         # régen hebdo + le plein au passage de saison — rien d'autre à câbler.
         # Le golden écolo reste intact : il n'init jamais via ce serveur.
         V.ensure_player(game_state, game_state["current_player"])
+        V.ensure_corps(game_state, game_state["current_player"])   # D192 : forme, repos, faim
         # OUTILS INCARNÉS ① (D149) : dans les mondes de JEU, aucun outil au départ —
         # arrosoir, sécateur et bêche traînent au jardin près de la maison (hash du
         # seed). Même périmètre que la ceinture : smoke (golden) et bancs n'ont pas

@@ -136,7 +136,7 @@ def manger_carpophore(game_state: dict, player: str, tile, r: int, c: int,
     frac = PERTE_MORTEL if MORTEL in tags else PERTE_VENENEUX if VENENEUX in tags else 0.0
     if frac:
         perte = frac * vigueur_max(game_state, player)
-        spend(game_state, player, perte)
+        spend(game_state, player, perte, travail=False)   # un malaise, pas un effort
         txt = ("des crampes te jettent à terre, tu mets longtemps à te relever"
                if MORTEL in tags else "le ventre se noue, la tête tourne")
         ressentis.append(f"{txt} (−{perte:.0f} Vigueur)")

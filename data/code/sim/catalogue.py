@@ -115,7 +115,7 @@ def commander(game_state: dict, player: str, objet: str) -> tuple[bool, str]:
                    None)
     if article is None:
         return False, f"{objet} : pas au catalogue (ou déjà commandé)"
-    if vigueur.spend(game_state, player, article["cout_vigueur"]) < 1.0:
+    if vigueur.spend(game_state, player, article["cout_vigueur"], travail=False) < 1.0:
         return False, f"{objet} : trop las pour passer commande"
     etat(game_state, player)["en_route"].append(
         {"objet": objet, "type": article["type"]})

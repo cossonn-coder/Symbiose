@@ -116,7 +116,7 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> fl
     if valeur >= 0.0:
         gain(game_state, player, valeur)    # coût NUL → pas de spend
     else:
-        spend(game_state, player, -valeur)  # l'ORGANE coûte, pas le geste
+        spend(game_state, player, -valeur, travail=False)  # l'ORGANE coûte, pas le geste
     _noter_gout(game_state, player, plant, gout.cause(organe, appetence))
     return valeur
 

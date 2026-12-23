@@ -44,6 +44,19 @@ def assurer_solde_libre(game_state: dict, player: str) -> None:
         st["courante"] = SOLDE_LIBRE
 
 
+def effort_note(game_state: dict, player: str) -> float | None:
+    """Effort noté par le corps du JOUEUR (D192), None s'il n'a pas de corps."""
+    corps = game_state.get("vigueur", {}).get(player, {}).get("corps")
+    return corps["effort"] if corps else None
+
+
+def rendre_effort(game_state: dict, player: str, effort: float | None) -> None:
+    """Remet l'effort d'avant les gestes de l'automate : il puise dans la Vigueur du
+    joueur, mais ce n'est pas le joueur qui travaille → son corps ne s'entraîne pas."""
+    if effort is not None:
+        game_state["vigueur"][player]["corps"]["effort"] = effort
+
+
 def separer_verrouilles(game_state: dict, player: str, plans: list):
     """Mode `paie_vigueur=True` : sépare les plans jouables des plans dont le VERBE
     n'est pas dans `gestes_debloques` (geste GATED non acquis). Renvoie

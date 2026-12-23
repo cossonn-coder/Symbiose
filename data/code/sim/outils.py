@@ -429,7 +429,7 @@ def acquerir_outil(game_state: dict, player: str, outil: str) -> bool:
     if _possede(game_state, player, marqueur):
         return False                          # déjà possédé → pas de nouvelle dépense
     cost = OUTILS[outil]["cout_vigueur"]
-    if vigueur.spend(game_state, player, cost) < 1.0:
+    if vigueur.spend(game_state, player, cost, travail=False) < 1.0:
         return False                          # fonds insuffisants → acquisition annulée
     marquer_action(game_state, player, marqueur)
     # OUTILS INCARNÉS ① : l'outil acheté devient un OBJET rangé à l'abri (l'appentis
@@ -499,7 +499,7 @@ def acquerir_materiau(game_state: dict, player: str, materiau: str) -> bool:
     if materiau not in offre_materiaux(game_state, player):
         return False                          # gate : hors offre, aucun effet
     spec = MATERIAUX[materiau]
-    if vigueur.spend(game_state, player, spec["cout_vigueur"]) < 1.0:
+    if vigueur.spend(game_state, player, spec["cout_vigueur"], travail=False) < 1.0:
         return False                          # fonds insuffisants → acquisition annulée
     mulch_stock(game_state)[spec["nature"]] += spec["dose"]
     return True

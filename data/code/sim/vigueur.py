@@ -27,6 +27,7 @@ module-level → déterminisme préservé). Sens de dépendance : Vigueur → Ma
 """
 from __future__ import annotations
 
+from sim import corps as C
 from sim import maitrise
 
 # Modèle de base (chiffres CLAUDE.md / spec §2, *à calibrer post-test*).
@@ -51,6 +52,13 @@ def ensure_player(game_state: dict, player: str) -> dict:
     return vig.setdefault(player, {"courante": MAX_BASE, "max_base": MAX_BASE})
 
 
+def ensure_corps(game_state: dict, player: str) -> dict:
+    """Donne un CORPS au joueur (D192 : effort, forme, faim — `sim/corps.py`) et le
+    renvoie. OPT-IN séparé d'`ensure_player`, appelé par le serveur de jeu : sans
+    corps, la recharge reste celle d'avant (REGEN_BASE seule), au bit près."""
+    return ensure_player(game_state, player).setdefault("corps", C.nouveau())
+
+
 def vigueur_max(game_state: dict, player: str) -> float:
     """Plafond courant = max_base du joueur × bonus de maîtrise (spec §2.3)."""
     st = ensure_player(game_state, player)
@@ -59,12 +67,14 @@ def vigueur_max(game_state: dict, player: str) -> float:
 
 def regen_rate(game_state: dict, player: str) -> float:
     """Vitesse de régen passive = base × bonus de maîtrise (spec §2.3) — la
-    compréhension écologique fait se ressourcer plus vite (CLAUDE.md)."""
+    compréhension écologique fait se ressourcer plus vite (CLAUDE.md). C'est le
+    PLANCHER de la recharge : forme et repos s'y ajoutent si le joueur a un corps."""
     return REGEN_BASE * palier_bonus(game_state, player)
 
 
 # --- Primitives de transaction (D11, sous-sprint 2) ------------------------
-def spend(game_state: dict, player: str, cost: float) -> float:
+def spend(game_state: dict, player: str, cost: float, *,
+          travail: bool = True) -> float:
     """Débite la Vigueur du joueur et renvoie le RATIO d'effort réalisé : 1.0 si
     le coût est entièrement payé, sinon `courante / cost` ∈ [0, 1[. Draine
     `min(cost, courante)` — plancher 0, jamais de dette (spec §2/§3 : on dépense
@@ -76,7 +86,11 @@ def spend(game_state: dict, player: str, cost: float) -> float:
     2026-10-22) : flag OPTIONNEL `game_state["options"][player]["vigueur_infinie"]`
     → tout geste est payé en entier SANS débit (ratio 1.0, courante intacte). C'est
     le SEUL point de débit de la Vigueur joueur : un seul garde suffit. Absent →
-    comportement normal (golden : aucun joueur, aucune option)."""
+    comportement normal (golden : aucun joueur, aucune option).
+
+    `travail=False` : débit qui n'est PAS un geste (achat, malaise après un poison) →
+    il n'entraîne pas le corps. Sinon l'effort noté est la Vigueur RÉELLEMENT débitée,
+    même sur un geste qui échoue faute de Vigueur (on s'y est usé pour rien)."""
     if cost <= 0:
         return 1.0
     if game_state.get("options", {}).get(player, {}).get("vigueur_infinie", False):
@@ -85,6 +99,8 @@ def spend(game_state: dict, player: str, cost: float) -> float:
     courante = st["courante"]
     ratio = 1.0 if courante >= cost else courante / cost
     st["courante"] = max(0.0, courante - cost)
+    if travail and "corps" in st:
+        C.noter_effort(st["corps"], min(cost, courante))
     return ratio
 
 
@@ -101,20 +117,25 @@ def gain(game_state: dict, player: str, amount: float) -> None:
 # --- Cycle (appelé par le tick, GARDÉ côté engine) -------------------------
 def tick_player_vigueur(game_state: dict) -> None:
     """Régen passive hebdomadaire, plafonnée (spec §2.1). No-op si aucune couche
-    joueur. Modifie `game_state["vigueur"]` en place ; ne touche à rien d'écolo."""
+    joueur. Modifie `game_state["vigueur"]` en place ; ne touche à rien d'écolo.
+    Un joueur qui a un corps y ajoute sa forme et son repos (D192)."""
     vig = game_state.get("vigueur")
     if not vig:
         return
     for player, st in vig.items():
         cap = st["max_base"] * palier_bonus(game_state, player)
-        st["courante"] = min(cap, st["courante"] + REGEN_BASE * palier_bonus(game_state, player))
+        base = REGEN_BASE + (C.avancer_semaine(st["corps"]) if "corps" in st else 0.0)
+        st["courante"] = min(cap, st["courante"] + base * palier_bonus(game_state, player))
 
 
 def refill_saison(game_state: dict) -> None:
     """Plein au passage de saison (spec §2.1) : `courante = vigueur_max`. No-op
-    si aucune couche joueur."""
+    si aucune couche joueur. Le plein REMPLACE la recharge de cette semaine-là ; le
+    corps, lui, vit sa semaine comme les autres (forme, faim, effort remis à zéro)."""
     vig = game_state.get("vigueur")
     if not vig:
         return
     for player, st in vig.items():
+        if "corps" in st:
+            C.avancer_semaine(st["corps"])
         st["courante"] = st["max_base"] * palier_bonus(game_state, player)

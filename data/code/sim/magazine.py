@@ -152,7 +152,7 @@ def acheter_au_magazine(game_state: dict, player: str, espece: str,
     banque = _banque(game_state)
     if banque is None:
         return False                          # pas de destination → on ne débite pas
-    if vigueur.spend(game_state, player, COUT_MAGAZINE) < 1.0:
+    if vigueur.spend(game_state, player, COUT_MAGAZINE, travail=False) < 1.0:
         return False                          # fonds insuffisants → achat annulé
     banque.add(Seed(species=espece))
     return True
