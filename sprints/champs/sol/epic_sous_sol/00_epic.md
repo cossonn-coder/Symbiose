@@ -79,10 +79,10 @@ Base : moteur `7a3bf107` + `sprint_eau_du_sol/mesures/prototype.diff`, monde `fu
 
 ## §REPRISE
 Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`). **DEC-1 à DEC-30 toutes prises. Aucune question n'attend Nico.**
-En cours : l'essai DANS une copie du moteur (point 1).
+**Prochain geste : coder `proto_sol.py` d'après `mesures/essai_moteur.md`** (plan complet, rien n'est encore codé ; il évite de relire le moteur). Aucun calcul ne tourne.
 Essais de dix ans lus : `mesures/resultats/releve_dix_{ref,besoin,besoin_an2}_*.txt` (`besoin` = options `riche soleil menu rossolis calme places` ; `besoin_an2` = le même + `an2`).
 Ensuite, dans l'ordre :
-1. Essai DANS une copie du moteur (voir Notes). Y ajouter : lumière comme besoin du trèfle ; stolons du fraisier (oubliés dans `VITESSE`) ; âge des premières graines par espèce ;
+1. Essai DANS une copie du moteur (plan : `mesures/essai_moteur.md`). Y ajouter : lumière comme besoin du trèfle ; stolons du fraisier (oubliés dans `VITESSE`) ; âge des premières graines par espèce ;
    regarder thym, armoise, rossolis, lavande, menthe, violette, qui manquent encore dans un à trois jardins sur trois ; frêne perdu graine 7, y compris dans la référence.
 2. Critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
 Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, connecté à un autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
