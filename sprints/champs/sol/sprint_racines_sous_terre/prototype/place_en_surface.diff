@@ -1,0 +1,42 @@
+diff -ru -x __pycache__ a/sim/engine/mortalite.py b/sim/engine/mortalite.py
+--- a/sim/engine/mortalite.py	2026-11-19 15:39:56.647961430 +0100
++++ b/sim/engine/mortalite.py	2026-12-23 11:16:02.851191290 +0100
+@@ -253,7 +253,7 @@
+         occupied: set[tuple] = set()
+         for p in tile.plants:
+             if p.is_alive:
+-                occupied.update(p.root_plots)
++                occupied.update(p.foliar_plots)
+                 occupied.add(p.position)
+         radius_plots = int(RESEED_RADIUS_CM // 50) + 1
+ 
+@@ -331,7 +331,7 @@
+                     child.F = f_child
+                     child.expression.update(e_child)   # priming direct (mère vivante, ④)
+                     occupied.add(best)
+-                    occupied.update(child.root_plots)
++                    occupied.update(child.foliar_plots)
+                     # Autofécondé ⇔ F > 0 (D139 ② : le choix se fait dans
+                     # `heredite`, même quand un père est à portée).
+                     tag = "auto" if father is None or f_child > 0.0 else (
+diff -ru -x __pycache__ a/sim/succession.py b/sim/succession.py
+--- a/sim/succession.py	2026-11-18 17:50:20.360517029 +0100
++++ b/sim/succession.py	2026-12-23 11:16:02.859191433 +0100
+@@ -491,7 +491,7 @@
+                 plant_class, seed, week, r, c, new_plant.x_cm, new_plant.y_cm)
+         if grain.expression:                   # priming hérité (④) : la graine naît pré-armée
+             new_plant.expression.update(grain.expression)
+-        occupied_roots.update(new_plant.root_plots)
++        occupied_roots.update(new_plant.foliar_plots)
+         occupied_roots.add(new_plant.position)
+         if grain.cultive:
+             marquer_replante(game_state, grain.player, tile.tile_id, r, c)
+@@ -531,7 +531,7 @@
+     occupied_roots: set[tuple] = set()
+     for p in tile.plants:
+         if p.is_alive:
+-            occupied_roots.update(p.root_plots)
++            occupied_roots.update(p.foliar_plots)
+             occupied_roots.add(p.position)
+ 
+     # Backstop PUR-perf (sprint PERF ③) : si la tuile a atteint le cap dur, on gèle

@@ -108,7 +108,10 @@ Trois cas : jeu actuel ; partage seul (racines hors tuile, denses au pied, servi
 | dont prélèvement (ms) [idem] | 132 / 109 / 92 | 57 / 54 / 53 | 74 / 68 / 68 |
 - Le partage tient : prélèvement environ deux fois moins cher, espèces et arbres du même ordre.
 - Lever le refus sans rien mettre à la place dépasse le budget (+41 / +42 / +73 % de tick en an 5) : le refus par les racines servait de frein à la densité.
-- Variante en cours : la place EN SURFACE (`foliar_plots`) remplace les racines dans les deux refus, conforme à la décision 3 et au modèle proposé.
+- **Quatrième cas, la place EN SURFACE** (`foliar_plots` remplace les racines dans les deux refus ; `prototype/place_en_surface.diff`), conforme à la décision 3 :
+  plantes an 10 : 376 / 254 / 250 ; espèces 21 / 22 / 20 ; arbres 14 / 12 / 13 [10 ans, n=3 seeds].
+  Tick de l'an 5 contre jeu actuel à charge égale : 1076 / 1016, 973 / 1002, 1020 / 993 ms, soit +6 / −3 / +3 % [n=3 seeds, 6 calculs en parallèle].
+  **Retenu comme base proposée du sprint 1, PAS validé par Nico** : tient le budget. Ne règle pas la perte d'espèces (D187) ; arbres 12-14 contre 13-16.
 - Limites : la plante ne boit encore qu'à son pied (`eau_percue`), sprint 3 ; exsudats, allélopathie et campagnol encore coupés au bord ; mycélium actuel.
 
 ## Découpage pressenti : trois sprints en série (à figer un par un)
@@ -124,5 +127,5 @@ Non mesuré. Le calcul des partages remplace le prélèvement actuel ; le vrai c
 
 ## §REPRISE
 Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2, G et H aussi ; les deux réglages sont validés et essayés. Profondeurs de racines : table faite (étude §6, 31 espèces avec
-source ou espèce proche, 22 à estimer). Prototype du sprint 1 écrit (`prototype/essai_partage.py`), 10 ans x 3 graines lancés le 2026-12-23 : lire ou relancer. Ensuite : prototype hors
-dépôt du sprint 1 (coût du tick, survie des plantes sur 10 ans, seeds 42, 7, 2026), résultats à Nico, puis figeage. D137 vient après.
+source ou espèce proche, 22 à estimer). Prototype du sprint 1 fait et mesuré (10 ans x 3 graines, quatre cas) : la variante « place en surface » tient. Rien n'est figé.
+**En attente de D196** (epic + scrummaster, priorité n° 1) : D195 est proposée comme premier epic, avec l'eau du sol et D187. D137 vient après.
