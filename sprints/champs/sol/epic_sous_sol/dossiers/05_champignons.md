@@ -57,9 +57,10 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - Se battre pour la même nourriture seulement, et revenir à la vitesse réelle : bêcher se paie, et laisser un bord intact sert à quelque chose.
 
 ## Choix techniques pris
-- Le parasite vit aussi du bois mort, que les champignons du bois lui disputent : sans cela il s'éteint quand aucun arbre n'est affaibli [dix ans, n=3 graines]. Dehors, il tient
+- Le parasite vit aussi du bois mort, que les champignons du bois lui disputent : il tient ainsi dix ans dans deux jardins sur trois, contre aucun avant [n=3 graines]. Dehors, il tient
   jusqu'à 35 ans dans les grosses souches.
-- Un réseau vit dans un seul étage, celui de sa fiche : le haut pour le bois et l'humus, le haut et le milieu réunis pour les racines.
+- Un réseau vit dans un seul étage, celui de sa fiche : le haut, 0-20 cm, là où sont les racines fines et où la bêche passe (DEC-7).
+- Le rosé des prés et le clitocybe montrent le réseau de l'humus, pas celui des racines : le réseau des racines des herbes ne se voit jamais.
 - Chaque fiche de réseau dit la chaleur, l'eau et les réserves qu'il lui faut pour sortir, et son délai après la pluie ; deux coins du même réseau ne sortent pas la même semaine.
 - Loin de tout réseau vivant, les spores le ramènent en un an ou plus [durée supposée, aucune mesure trouvée].
 
@@ -85,7 +86,7 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 
 ### DEC-21 — La moutarde et sa famille ne nourrissent pas le réseau et n'en reçoivent rien
 - **État** : prise le 2026-12-23
-- **Pourquoi** : accordé « si cela marche dans le moteur » ; l'essai le confirme, la mesure dans le moteur reste à faire.
+- **Pourquoi** : accordé « si cela marche dans le moteur » ; confirmé dans le moteur [n=3 graines].
 
 ### DEC-22 — Seuls les champignons qui mangent la même chose se disputent la place
 - **État** : prise le 2026-12-23

@@ -71,12 +71,12 @@
 - **Sprint** : `sprint_sous_sol_commun`
 - **Genre** : non-régression
 - **Preuve** : machine
-- **Observer** : plantes en pot et plantes le long du mur : nourriture reçue quand la terre voisine du pot est enrichie
-- **Où** : `plants[].nourriture` ; banc `allee`
+- **Observer** : plantes en pot et plantes le long du mur : nourriture reçue quand la terre voisine du pot est enrichie ; parcelles où puisent les plantes le long du mur
+- **Où** : `plants[].nourriture` ; `plants[].parcelles` (parcelles du monde où la plante puise), à ajouter au pont par `sprint_sous_sol_commun` ; banc `allee`
 - **Monde** : banc `allee`
 - **Graines** : 42, 7
 - **Durée** : 10 semaines
-- **Seuil** : aucune différence pour la plante en pot (écart < 0,001)
+- **Seuil** : aucune différence pour la plante en pot (écart < 0,001) ; aucune parcelle sous la maison
 - **État** : à tester
 
 ### EX-7 — Une graine lève au pied d'un arbre
@@ -94,7 +94,7 @@
 
 ### EX-8 — Au pied de l'arbre, la jeune plante vit moins bien qu'en terre libre
 - **Sert** : UC-2
-- **Sprint** : `sprint_sous_sol_commun`
+- **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : part des levées encore vivantes en octobre, sous l'arbre et en terre libre
@@ -124,7 +124,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : première semaine où la moitié du groupe est flétrie : achillée, fraisier, pissenlit, violette, menthe, thym d'un côté, arbres et consoude de l'autre
-- **Où** : `plants[].eau_recue` (0 à 1) et `plants[].fletrie`, à ajouter au pont par `sprint_trois_profondeurs` ; même temps imposé
+- **Où** : `plants[].leaf_symptoms`, signe `secheresse` (celui que l'écran dessine), et `plants[].eau_recue` (0 à 1), à ajouter au pont par `sprint_trois_profondeurs` ; même temps imposé
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 16 semaines
@@ -136,8 +136,8 @@
 - **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : `fletrie` des plantes herbacées assoiffées, avant et après une semaine de pluie imposée
-- **Où** : `plants[].fletrie` ; même temps imposé, puis pluie
+- **Observer** : signe `secheresse` des plantes herbacées assoiffées, avant et après une semaine de pluie imposée
+- **Où** : `plants[].leaf_symptoms`, signe `secheresse` ; même temps imposé, puis pluie
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 2 semaines après la fin du sec
@@ -261,7 +261,59 @@
 - **Seuil** : terre riche : pourpre avant la semaine 8, plus aucun en semaine 20 ; terre pauvre : pourpre encore en semaine 20
 - **État** : à tester
 
-### EX-21 — La bêche efface le réseau, qui revient depuis le bord intact
+### EX-21 — Bêcher ne touche que le dessus
+- **Sert** : UC-5
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau et azote du milieu et du fond de la parcelle bêchée, avant et juste après le geste
+- **Où** : `fields` → `eau_milieu`, `eau_fond`, `n_milieu`, `n_fond` ; geste `becher`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 0 semaine
+- **Seuil** : écart < 0,001
+- **État** : à tester
+
+### EX-22 — Arrosée peu souvent mais beaucoup, une plante descend ses racines
+- **Sert** : UC-3
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : part des racines au milieu et au fond, pour deux carrés de plantain qui reçoivent la même eau : un gros arrosage toutes les quatre semaines, ou un petit chaque semaine
+- **Où** : `plants[].racines_etages` (trois parts), à ajouter au pont par `sprint_trois_profondeurs` ; banc `arrosages`, à ajouter par `sprint_trois_profondeurs`
+- **Monde** : banc `arrosages`
+- **Graines** : 42, 7, 2026
+- **Durée** : 20 semaines, à partir de mai, sans pluie
+- **Seuil** : part du milieu et du fond au moins 5 % plus grande avec le gros arrosage rare
+- **État** : à tester
+
+### EX-23 — Après la bêche, plus de champignons visibles sur la partie bêchée
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : champignons sortis sur la moitié bêchée et sur la moitié intacte d'une même tuile, le premier automne
+- **Où** : snapshot → `carpophores`, avec le réseau de chacun
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 40 semaines, geste en mars
+- **Seuil** : aucun champignon de l'humus sur la moitié bêchée ; au moins un sur la moitié intacte
+- **État** : à tester
+
+### EX-24 — Là où vivent les champignons du bois, le parasite prend moins de place
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : réseau du parasite sur deux souches égales, l'une déjà occupée par les champignons du bois
+- **Où** : `fields` → `reseau_parasite` et `reseau_bois` ; banc `souches`, à ajouter au pont par `sprint_reseaux_fongiques`
+- **Monde** : banc `souches`
+- **Graines** : 42, 7, 2026
+- **Durée** : 104 semaines
+- **Seuil** : sur la souche occupée, au plus la moitié de ce qu'il prend sur l'autre
+- **État** : à tester
+
+### EX-25 — La bêche efface le réseau, qui revient depuis le bord intact
 - **Sert** : UC-5
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -274,7 +326,7 @@
 - **Seuil** : moins de 0,1 juste après ; le rang du bord revient à la moitié du côté intact entre 12 et 36 semaines, et avant le troisième rang
 - **État** : à tester
 
-### EX-22 — Bêcher montre des fils blancs, un instant
+### EX-26 — Bêcher montre des fils blancs, un instant
 - **Sert** : UC-5
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -287,7 +339,7 @@
 - **Seuil** : Nico voit les fils blancs sans qu'on les lui montre, et n'en voit pas en terre déjà bêchée
 - **État** : à jouer par Nico
 
-### EX-23 — La grelinette laisse le réseau en place
+### EX-27 — La grelinette laisse le réseau en place
 - **Sert** : UC-5
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : non-régression
@@ -300,7 +352,7 @@
 - **Seuil** : baisse < 5 %
 - **État** : à tester
 
-### EX-24 — Après un an de moutarde, le réseau est bien plus faible qu'après le blé
+### EX-28 — Après un an de moutarde, le réseau est bien plus faible qu'après le blé
 - **Sert** : UC-6
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -313,7 +365,7 @@
 - **Seuil** : après moutarde ≤ la moitié d'après blé
 - **État** : à tester
 
-### EX-25 — Le plantain démarre moins bien après la moutarde
+### EX-29 — Le plantain démarre moins bien après la moutarde
 - **Sert** : UC-6
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -326,7 +378,7 @@
 - **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
 - **État** : à tester
 
-### EX-26 — La moutarde semée en septembre garde l'azote de l'hiver
+### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -339,7 +391,7 @@
 - **Seuil** : au moins 20 % d'azote en moins au milieu sous la moutarde
 - **État** : à tester
 
-### EX-27 — Les champignons ne sortent pas tous la même semaine
+### EX-31 — Les champignons ne sortent pas tous la même semaine
 - **Sert** : UC-5
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -352,7 +404,7 @@
 - **Seuil** : sur les semaines d'automne où il en sort : au plus la moitié des tuiles sortent la même semaine, et deux réseaux n'ont pas le même calendrier
 - **État** : à tester
 
-### EX-28 — Le parasite reste au jardin sans tuer un arbre sain
+### EX-32 — Le parasite reste au jardin sans tuer un arbre sain
 - **Sert** : UC-7
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
@@ -365,7 +417,7 @@
 - **Seuil** : présent quelque part après dix ans ; aucun arbre jugé sain le mois d'avant ne meurt du parasite
 - **État** : à tester
 
-### EX-29 — Les vivaces posées à l'ouverture sont encore là dix ans après, sans jardinier
+### EX-33 — Les vivaces posées à l'ouverture sont encore là dix ans après, sans jardinier
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -378,7 +430,7 @@
 - **Seuil** : au moins 30 espèces sur 36 pour chaque graine ; aujourd'hui 22 à 25
 - **État** : à tester
 
-### EX-30 — Des jeunes poussent parmi les vieilles
+### EX-34 — Des jeunes poussent parmi les vieilles
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -391,7 +443,7 @@
 - **Seuil** : au moins la moitié de ces espèces ont un pied de moins de 3 ans
 - **État** : à tester
 
-### EX-31 — Aucune espèce ne prend tout
+### EX-35 — Aucune espèce ne prend tout
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -404,7 +456,7 @@
 - **Seuil** : au plus 100 pieds par espèce, et au plus le tiers des plantes du jardin, pour chaque graine
 - **État** : à tester
 
-### EX-32 — Une touffe qui court ressort de l'autre côté de l'allée, sauf si la bêche l'a coupée
+### EX-36 — Une touffe qui court ressort de l'autre côté de l'allée, sauf si la bêche l'a coupée
 - **Sert** : UC-1
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -417,7 +469,7 @@
 - **Seuil** : au moins une traversée sans bêche ; aucune quand le bord est bêché chaque printemps
 - **État** : à tester
 
-### EX-33 — La chenille va à l'ortie, la limace laisse le thym
+### EX-37 — La chenille va à l'ortie, la limace laisse le thym
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -430,7 +482,7 @@
 - **Seuil** : la chenille prend au moins 4 fois plus à l'ortie qu'au thym ; la limace au moins 3 fois plus à la laitue ou au basilic qu'au thym
 - **État** : à tester
 
-### EX-34 — Après un gel de printemps, les vivaces repartent de leur souche
+### EX-38 — Après un gel de printemps, les vivaces repartent de leur souche
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -443,7 +495,7 @@
 - **Seuil** : feuillage perdu d'au moins la moitié juste après ; au moins 90 % des pieds vivants huit semaines après
 - **État** : à tester
 
-### EX-35 — Un pied de fraisier paillé garde plus de feuilles qu'un pied nu après le même gel
+### EX-39 — Un pied de fraisier paillé garde plus de feuilles qu'un pied nu après le même gel
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -456,7 +508,7 @@
 - **Seuil** : le pied paillé garde au moins 10 points de feuillage de plus
 - **État** : à tester
 
-### EX-36 — Thym, lavande, armoise, menthe, consoude, violette et fraisier ont trois pieds à l'ouverture
+### EX-40 — Thym, lavande, armoise, menthe, consoude, violette et fraisier ont trois pieds à l'ouverture
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -469,7 +521,7 @@
 - **Seuil** : au moins trois pieds de chacune, pour chaque graine
 - **État** : à tester
 
-### EX-37 — Le carnet note la première soif, le premier pourpre, le premier réseau cassé, puis les explique une fois compris
+### EX-41 — Le carnet note la première soif, le premier pourpre, le premier réseau cassé, puis les explique une fois compris
 - **Sert** : UC-3, UC-5, UC-6
 - **Sprint** : `sprint_lire_sous_terre`
 - **Genre** : nouveauté
@@ -482,7 +534,7 @@
 - **Seuil** : une entrée descriptive par événement ; au palier, l'entrée dit la cause
 - **État** : à tester
 
-### EX-38 — L'encyclopédie raconte les réseaux, les profondeurs et les racines de chaque plante
+### EX-42 — L'encyclopédie raconte les réseaux, les profondeurs et les racines de chaque plante
 - **Sert** : UC-8
 - **Sprint** : `sprint_lire_sous_terre`
 - **Genre** : nouveauté
@@ -495,7 +547,7 @@
 - **Seuil** : quatre fiches de réseau ; une phrase sur les racines pour chaque espèce du catalogue
 - **État** : à tester
 
-### EX-39 — Le trou creusé montre la terre, ses étages, l'eau, les racines et les fils, sans chiffre
+### EX-43 — Le trou creusé montre la terre, ses étages, l'eau, les racines et les fils, sans chiffre
 - **Sert** : UC-8
 - **Sprint** : `sprint_lire_sous_terre`
 - **Genre** : nouveauté
@@ -508,7 +560,7 @@
 - **Seuil** : Nico dit sans aide laquelle est sèche, laquelle a un fond de roche, et où sont les racines
 - **État** : à jouer par Nico
 
-### EX-40 — La soif et le sol se lisent à l'œil pendant un été sec
+### EX-44 — La soif et le sol se lisent à l'œil pendant un été sec
 - **Sert** : UC-3, UC-4, UC-9
 - **Sprint** : `sprint_lire_sous_terre`
 - **Genre** : nouveauté

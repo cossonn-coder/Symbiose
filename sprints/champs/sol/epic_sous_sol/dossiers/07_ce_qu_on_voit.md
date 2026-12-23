@@ -44,7 +44,7 @@ La vie sous la terre se lit d'abord en surface.
 
 ## Choix techniques pris
 - Un seul seuil par étage de sécheresse, avec une marge, pour que la terre ne clignote pas d'une semaine à l'autre.
-- La prise du phosphore ralentit quand la terre est sous 13 °C environ, étage par étage ; le signe se calcule sur ce que la plante a vraiment reçu, il a donc deux causes.
+- La prise du phosphore ralentit quand la terre est sous 13 °C environ, dans l'étage du haut, le seul dont le jeu connaît la température ; le signe se calcule sur ce que la plante a vraiment reçu, il a donc deux causes.
 - Première lecture, tout le monde voit « feuilles pourpres » ; une fois le signe appris, l'info-bulle dit laquelle : terre froide, ou terre pauvre et réseau faible.
 
 ## Sources

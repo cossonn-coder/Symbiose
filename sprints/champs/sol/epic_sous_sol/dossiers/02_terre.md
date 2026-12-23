@@ -35,6 +35,7 @@ Le milieu où tout évolue : elle a une nature, une profondeur et une mémoire.
 
 ## Choix techniques pris
 - L'acidité reste la même sur toute la profondeur ; la structure (terre aérée ou tassée) ne concerne que le dessus, chaque fiche disant si le fond est dur.
+- Les minéraux du haut reviennent aujourd'hui très vite, pour compenser l'absence de fond. Le milieu et le fond prennent le relais : ce retour ralentit [réglage à lire dans l'essai H].
 - L'humus reste une couche qui s'ajoute par-dessus le premier étage.
 - La nature (sable, argile…) ne change jamais ; l'humus, la structure, les minéraux et l'acidité, oui.
 

@@ -127,7 +127,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   Trèfle 4 / 1 / 2 : il s'efface, proche de la disparition. Fétuque, framboisier, myrtille et armoise manquent dans une ou deux graines.
 
 ## §REPRISE
-Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** L'essai retenu est donc E (`trefle pieds brins souche menu2`).
+Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** Essai retenu : G (point 1).
 Dans l'ordre :
 1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
    Vivaces 36 / 33 / 33 sur 36 contre 25 / 22 / 24 ; plus nombreuse : violette 68, fraisier 82, bambou 75 ; calcul total −5 / +5 / −8 % [dix ans, graines 42 / 7 / 2026, lancés ensemble].
@@ -136,7 +136,10 @@ Dans l'ordre :
 4. Compléter `dossiers/06_releve.md` (section des dix ans) et `05_champignons.md` avec ces chiffres.
 5. FAIT : `02_exigences.md` écrit (40, contrôle conforme) par `mesures/brouillon_exigences.py`, à relancer depuis le dossier de l'epic si on y touche. EX du budget : +20 % sur dix ans ET sur la dixième année
    seule ; l'essai G ne tient pas encore la seconde (+24 % en moyenne [médianes de la dernière année, n=3 graines]) : `sprint_releve_vivaces` finit par accélérer la faune.
-   EN COURS : scrummaster mission 1, puis mission 2. Écrire ici ses constats et ce qu'on en fait.
+   Mission 1 du scrummaster FAITE le 2026-12-23, « à reprendre », neuf points, tous corrigés dans les dossiers et les exigences (44, conforme). Choix techniques pris : réseau des racines dans l'étage du haut seul ;
+   rosé des prés et clitocybe (`fields/fongique.py`) passent au réseau de l'humus ; l'écran de la soif (`sim/semiologie.py`, signe `secheresse`) lira l'eau reçue ; froid et phosphore dans l'étage du haut seul ;
+   DEC-17 et le ralentissement de `RECHARGE_DEMI_VIE_ANS` vont dans `sprint_trois_profondeurs`.
+   EN COURS : essai H (G + `recharge` : retour des minéraux deux fois plus lent, cinq ans), `copie/.../res/H_*.txt`, à comparer à G an 5 et à écrire dans `dossiers/02_terre.md`. Puis mission 2 (ordre).
 6. Sprints pressentis, à faire juger par le scrummaster (missions 1 et 2) : `sprint_sous_sol_commun` (cellules du monde, partage, levée en surface, terrain par graine) ; `sprint_trois_profondeurs`
    (eau, minéraux, froid, profondeur héritée, couleur de la terre, flétrissement, pourpre) ; `sprint_reseaux_fongiques` ; `sprint_releve_vivaces` ; `sprint_lire_sous_terre` (carnet, encyclopédie, trou).
    La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les quatre premiers, à annoncer. Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.

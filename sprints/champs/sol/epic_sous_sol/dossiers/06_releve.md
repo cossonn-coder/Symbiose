@@ -95,8 +95,7 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - Pour le gel et pour les pieds, tranché : DEC-31 et DEC-32.
 
 ## Ce qui reste à régler
-- **Le fraisier** disparaît dans tous les essais [n=3 graines] : ses stolons n'étaient pas dans l'essai, il faut les lui donner.
-- **Thym, armoise, rossolis, lavande, menthe et violette** manquent encore dans un à trois jardins sur trois, selon l'essai [n=3 graines]. À reprendre dans le moteur, avec l'eau et les racines neuves.
+- **Armoise et fétuque** disparaissent dans deux jardins sur trois, framboisier et myrtille dans un sur trois [dix ans, n=3 graines]. Le fraisier tient, avec ses stolons.
 
 ## Choix techniques pris
 - Une touffe s'étend une fois par an, au printemps, et une pousse de moins d'un an n'en fait pas d'autre.

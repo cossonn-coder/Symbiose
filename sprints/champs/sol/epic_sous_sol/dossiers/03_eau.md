@@ -19,7 +19,7 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - Une colonne de terre à trois étages, hors du jeu, avec la météo du jeu et de vrais mm.
 - **Sans pluie en juillet, rythme réel** : le haut est sec en 2 semaines, l'herbe a soif au bout de 5 [terre, essai].
 - **Deux fois plus lent** : 3 semaines, puis 8 [terre, essai].
-- **L'argile reste gorgée** 6 à 9 semaines par an, le sable jamais [herbe, essai, rythmes réel et moitié].
+- **L'argile reste gorgée** 10 à 14 semaines par an, le sable profond jamais [dans le moteur, dix ans, n=3 graines].
 - L'essai ne dit pas si les plantes meurent : seul le moteur le dira, avant de figer.
 
 ## L'essai dans le moteur
@@ -38,8 +38,7 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - Chaque étage a sa nature ; l'eau en trop passe à la vitesse du plus lent, s'il reste de la place dessous. Sinon elle remonte.
 - **Terre partout** : le haut n'est jamais gorgé [essai, 60 années simulées].
 - **Terre sur argile** : le haut est gorgé 4 semaines par an, 11 au pire [idem, argile dès 20 cm].
-- **Sable sur roche** : 9 semaines gorgé et 3 de soif, 19 et 16 au pire [idem, herbe] : trempé l'hiver, brûlé l'été.
-- **Terre mince sur roche** : 16 semaines gorgé et 13 de soif [idem, herbe] : un coin pour les plantes de rocaille.
+- **Terre profonde sur roche fendue** : 1 à 2 semaines gorgée par an [dans le moteur, dix ans, graines 42 et 7]. Avec une roche fermée, écartée, c'était 25 à 35 semaines [mêmes conditions].
 
 ## Effets sur les autres thèmes
 - **Racines** : un étage sec n'offre rien ; les racines profondes prennent enfin leur sens.

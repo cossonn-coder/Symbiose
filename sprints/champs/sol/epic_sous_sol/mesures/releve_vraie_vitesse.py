@@ -65,6 +65,9 @@ if 'fiches' in sys.argv: SOLEIL['trefle'] = (.35,.7)
 if 'age2' in sys.argv:      # violette et menthe grainent la deuxième année, comme le veut DEC-25 ; violette un peu plus mangée ; quatre stolons au trèfle
     AGE.update(violette=52, menthe=52); BRINS['trefle'] = 4
     for x in ('limace','chenille'): MENU[x][1]['violette'] = .3
+if 'recharge' in sys.argv:      # minéraux du haut rendus deux fois moins vite : le milieu et le fond prennent le relais
+    from fields.ecofields import constants as KC
+    for x in KC.RECHARGE: KC.RECHARGE[x] /= 2
 LUM, LN = {}, Counter()        # lumière au sol cumulée, saison en cours et passée
 def clair(k, t, r, c):
     if k not in SOLEIL or not LN[t]: return 1.0
