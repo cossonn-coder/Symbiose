@@ -25,7 +25,7 @@ Conventions communes à toutes les exigences :
 - **Graines** : 42, 7
 - **Durée** : 8 semaines
 - **Seuil** : écart ≥ 6 pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-2 — Sept semaines de travail régulier donnent de l'endurance : la recharge augmente
 - **Sert** : UC-1
@@ -38,7 +38,7 @@ Conventions communes à toutes les exigences :
 - **Graines** : 42, 7
 - **Durée** : 8 semaines
 - **Seuil** : recharge ≥ 23 pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-3 — L'endurance se perd lentement : une semaine d'arrêt de plus n'en retire qu'une petite part
 - **Sert** : UC-1
@@ -52,7 +52,7 @@ Conventions communes à toutes les exigences :
 - **Graines** : 42, 7
 - **Durée** : 9 semaines
 - **Seuil** : rapport ≥ 0,85 pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-4 — On se rassasie : un long repas finit par ne presque plus rien rendre
 - **Sert** : UC-2
@@ -65,7 +65,7 @@ Conventions communes à toutes les exigences :
 - **Graines** : 42, 7
 - **Durée** : 6 passages de semaine
 - **Seuil** : total entre 15 et 20,5 ; dernière bouchée ≤ 10 % de la première, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-5 — La faim revient d'une semaine à l'autre : le même repas rend autant la semaine suivante
 - **Sert** : UC-2
@@ -78,7 +78,7 @@ Conventions communes à toutes les exigences :
 - **Graines** : 42, 7
 - **Durée** : 7 passages de semaine
 - **Seuil** : rapport ≥ 0,9 pour chaque graine
-- **État** : à tester
+- **État** : échoue
 
 ### EX-6 — Le début de l'été rend toute la Vigueur, même en plein travail
 - **Sert** : UC-1
@@ -92,4 +92,4 @@ Conventions communes à toutes les exigences :
 - **Graines** : 42, 7
 - **Durée** : 14 semaines
 - **Seuil** : avant ≤ 0,8 ; après ≥ 0,99, pour chaque graine
-- **État** : à tester
+- **État** : passe

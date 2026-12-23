@@ -26,6 +26,7 @@ Toutes les commandes partent de la racine, en `python3 -B`.
 2. Vérification seulement : `tools/verif/controle.py inchange <epic> <commit>`, avec le commit de départ
    du sprint (tableau de `00_epic.md`). Une faute → arrêt : quelqu'un d'autre que le testeur a touché aux
    tests. Montrer le diff ; ne pas restaurer soi-même.
+   Sortie 2 parce que `verif/` n'a encore jamais été commité (epic sans ligne de base) : rien à comparer, continuer en le disant.
    Ce contrôle passe AVANT le testeur, qui, lui, a le droit de modifier `verif/`.
 
 ## 2. Lancer l'agent `testeur`
