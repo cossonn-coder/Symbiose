@@ -404,7 +404,7 @@
 - **Seuil** : sur les semaines d'automne où il en sort : au plus la moitié des tuiles sortent la même semaine, et deux réseaux n'ont pas le même calendrier
 - **État** : à tester
 
-### EX-32 — Le parasite reste au jardin sans tuer un arbre sain
+### EX-32 — Le parasite tient là où la forêt borde le jardin, sans tuer un arbre sain
 - **Sert** : UC-7
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
@@ -414,7 +414,7 @@
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
-- **Seuil** : présent quelque part après dix ans ; aucun arbre jugé sain le mois d'avant ne meurt du parasite
+- **Seuil** : graines 7 et 2026, bordées de forêt : plus de 0,05 sur au moins une parcelle après dix ans ; graine 42, sans forêt : il peut disparaître ; dans les trois, aucun arbre jugé sain le mois d'avant ne meurt du parasite
 - **État** : à tester
 
 ### EX-33 — Les vivaces posées à l'ouverture sont encore là dix ans après, sans jardinier

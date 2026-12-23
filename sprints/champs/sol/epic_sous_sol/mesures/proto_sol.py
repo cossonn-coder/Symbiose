@@ -337,6 +337,8 @@ def pousser_reseaux(nour):
             if m == 0.0 and s < .02: continue
             m += AVANCE*s*hum[i]*tem[i]*(1-m)*(m + BORD*bord + SPORE) - DECLIN*m*(1-s)*(.3+.7*tem[i])
             if m > .001: new[i] = min(1.0, m)
+        if k == 1 and 'foret' in OPT:          # la forêt de la ceinture garde toujours le parasite
+            for i in G['foret']: new[i] = .3
         M[k] = new
     G["t"]["reseaux"] += time.process_time()-a0
 _part = B.part_racinaire
@@ -364,6 +366,9 @@ def installer(engine, options=()):
     NP.nutrition_plante = nutrition; Cr.facteur_nutrition = lambda p, e, roots=None: nutrition(p, e, roots)[0]
     if 'reseaux' in OPT:
         BONUS_P = 1.5; n = G["nt"]; G["pos"] = [None]*n; inv = {i: q for q, i in CELL.items() if i >= 0}; G["pos"] = [inv[i] for i in range(n)]
+        if 'foret' in OPT:
+            r0, r1, c0, c1 = G["R"]; bord = {0: [(r0-1, c) for c in range(c0, c1+1)], 2: [(r1+1, c) for c in range(c0, c1+1)], 1: [(r, c1+1) for r in range(r0, r1+1)], 3: [(r, c0-1) for r in range(r0, r1+1)]}
+            G["foret"] = [cellule(q) for co, l in bord.items() if G["cote"].get(co) == "foret" for q in l]; print("ceinture", G["cote"], "cellules de forêt", len(G["foret"]))
         G["vois"] = [[CELL[v] for v in voisins(q) if CELL.get(v, -1) >= 0] for q in G["pos"]]
         G["myc"] = [{i: .3 for i in range(n)}, {i: .02 for i in range(0, n, 37)}, {i: .2 for i in range(n)}]; G["hote"] = [0.0]*(n+4000)
         B.part_racinaire = part_racinaire; Cr.pression_parasite = pression_parasite

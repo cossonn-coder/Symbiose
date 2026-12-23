@@ -55,6 +55,12 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Manquent encore**, dans un ou deux jardins sur trois : armoise, fétuque, framboisier et myrtille.
 - **Le calcul** : 8 % de moins à 5 % de plus sur dix ans, mais 5 à 41 % de plus la dernière année, car le jardin est plus plein [serveur, n=3 graines, lancés ensemble].
 
+## Dix ans, avec une terre plus lente à se refaire
+- **Les vivaces restent** : 32 à 36 sur 36 [dix ans, n=3 graines].
+- **Aucune ne prend tout** : bambou 69 pieds au plus, menthe 59, achillée 42 [dix ans, n=3 graines].
+- **Le trèfle tient mieux** : 15 à 34 pieds, contre 2 à 7 [dix ans, n=3 graines]. Il fabrique son azote, donc une terre moins riche l'avantage.
+- **Le calcul** : la dernière année, de 20 % de moins à 27 % de plus qu'aujourd'hui [serveur, n=3 graines, PAS lancés ensemble].
+
 ## Les options : le gel de printemps
 - **A. Le gel brûle les feuilles, la souche repart** : fraisier, menthe, ortie, bambou, consoude, violette. Seul un froid extrême les tue. Le paillis garde son utilité : il sauve les feuilles.
 - **B. Comme aujourd'hui** : quatre degrés sous leur limite, elles meurent.

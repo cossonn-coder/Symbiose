@@ -22,9 +22,10 @@ Le milieu où tout évolue : elle a une nature, une profondeur et une mémoire.
 
 ## Les options : à quelle vitesse la terre se refait
 Aujourd'hui, une terre vidée se remplit presque seule en une saison. Avec trois étages, cette aide n'est plus nécessaire.
-- **A. Deux fois moins vite** : ce qu'on prend à la terre se sent. En juillet, un tiers à la moitié des plantes manquent un peu d'azote [cinq ans, n=3 graines]. Compost, trèfle, feuilles mortes et moutarde comptent vraiment.
-- **B. Comme aujourd'hui** : une plante sur cinq environ manque d'azote en juillet, 12 à 23 % [cinq ans, n=3 graines]. Le jardin pousse plus dru, et le compost change peu de choses.
-- Dans les deux cas, les vivaces tiennent : 34 à 36 sur 36 avec A, 35 ou 36 avec B [cinq ans, n=3 graines].
+- **A. Deux fois moins vite** : ce qu'on prend à la terre se sent. En juillet, 34 à 48 % des plantes manquent un peu d'azote [dix ans, n=3 graines]. Compost, trèfle, feuilles mortes et moutarde comptent vraiment.
+- **B. Comme aujourd'hui** : 12 à 23 % en manquent [dix ans, n=3 graines]. Le jardin pousse plus dru, et le compost change peu de choses.
+- **Les vivaces tiennent dans les deux cas** : 32 à 36 sur 36 avec A, 33 à 36 avec B [dix ans, n=3 graines].
+- **Le jardin est moins serré avec A** : 301 à 436 plantes contre 346 à 500 [dix ans, n=3 graines], donc plus rapide à calculer.
 
 ## Effets sur les autres thèmes
 - **Eau** : la réserve se compte étage par étage. À corriger : la conception de l'eau donnait plus d'eau utile à l'argile qu'à la terre ; c'est l'inverse.

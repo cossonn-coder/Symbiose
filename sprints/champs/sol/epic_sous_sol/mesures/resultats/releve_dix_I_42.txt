@@ -1,0 +1,120 @@
+  réseaux, semaine 17 parasite au plus 0.03, sur 0 parcelles à plus de 0,05 | racines 0.61, sous les hôtes 0.65, hôtes servis 1.00, parasite 0.000, humus 0.12
+  réseaux, semaine 43 parasite au plus 0.03, sur 0 parcelles à plus de 0,05 | racines 0.59, sous les hôtes 0.63, hôtes servis 0.94, parasite 0.000, humus 0.09
+  AN 1 plantes 150 vivaces 36 manquent [] {'trefle': 7, 'achillee': 5, 'ortie': 3, 'bambou': 2, 'lierre': 2, 'menthe': 5, 'violette': 4, 'fraisier': 6, 'framboisier': 1, 'thym': 4, 'lavande': 3, 'armoise': 4, 'consoude': 3}
+  bêché en mars, depuis 9 sem {'N': '0.08 0.01 0.01 0.00  (avant : 0.49, moitié intacte : 0.62)', 'O': '0.08 0.01 0.00 0.00  (avant : 0.53, moitié intacte : 0.77)'}
+  bêché en mars, depuis 18 sem {'N': '0.40 0.14 0.07 0.02  (avant : 0.49, moitié intacte : 0.69)', 'O': '0.27 0.03 0.01 0.01  (avant : 0.53, moitié intacte : 0.85)'}
+  réseaux, semaine 69 parasite au plus 0.03, sur 0 parcelles à plus de 0,05 | racines 0.67, sous les hôtes 0.63, hôtes servis 0.85, parasite 0.000, humus 0.09
+  bêché en mars, depuis 27 sem {'N': '0.56 0.38 0.23 0.09  (avant : 0.49, moitié intacte : 0.70)', 'O': '0.43 0.10 0.03 0.03  (avant : 0.53, moitié intacte : 0.88)'}
+  bêché en mars, depuis 36 sem {'N': '0.61 0.51 0.35 0.15  (avant : 0.49, moitié intacte : 0.68)', 'O': '0.59 0.19 0.08 0.07  (avant : 0.53, moitié intacte : 0.89)'}
+  bêché en mars, depuis 45 sem {'N': '0.56 0.47 0.32 0.14  (avant : 0.49, moitié intacte : 0.62)', 'O': '0.53 0.18 0.07 0.07  (avant : 0.53, moitié intacte : 0.81)'}
+  réseaux, semaine 95 parasite au plus 0.02, sur 0 parcelles à plus de 0,05 | racines 0.60, sous les hôtes 0.59, hôtes servis 0.89, parasite 0.000, humus 0.09
+  bêché en mars, depuis 54 sem {'N': '0.52 0.43 0.29 0.13  (avant : 0.49, moitié intacte : 0.57)', 'O': '0.48 0.16 0.06 0.06  (avant : 0.53, moitié intacte : 0.73)'}
+  AN 2 plantes 201 vivaces 36 manquent [] {'trefle': 17, 'achillee': 7, 'ortie': 4, 'bambou': 2, 'lierre': 2, 'menthe': 6, 'violette': 7, 'fraisier': 14, 'framboisier': 3, 'thym': 5, 'lavande': 3, 'armoise': 4, 'consoude': 3}
+  réseaux, semaine 121 parasite au plus 0.02, sur 0 parcelles à plus de 0,05 | racines 0.78, sous les hôtes 0.74, hôtes servis 0.92, parasite 0.000, humus 0.11
+  réseaux, semaine 147 parasite au plus 0.01, sur 0 parcelles à plus de 0,05 | racines 0.67, sous les hôtes 0.66, hôtes servis 0.93, parasite 0.000, humus 0.12
+  AN 3 plantes 264 vivaces 36 manquent [] {'trefle': 36, 'achillee': 12, 'ortie': 4, 'bambou': 4, 'lierre': 4, 'menthe': 10, 'violette': 11, 'fraisier': 21, 'framboisier': 6, 'thym': 6, 'lavande': 4, 'armoise': 5, 'consoude': 3}
+  réseaux, semaine 173 parasite au plus 0.01, sur 0 parcelles à plus de 0,05 | racines 0.83, sous les hôtes 0.78, hôtes servis 0.97, parasite 0.000, humus 0.15
+  réseaux, semaine 199 parasite au plus 0.01, sur 0 parcelles à plus de 0,05 | racines 0.70, sous les hôtes 0.70, hôtes servis 0.98, parasite 0.000, humus 0.16
+  AN 4 plantes 267 vivaces 36 manquent [] {'trefle': 33, 'achillee': 15, 'ortie': 5, 'bambou': 6, 'lierre': 7, 'menthe': 13, 'violette': 9, 'fraisier': 14, 'framboisier': 9, 'thym': 7, 'lavande': 5, 'armoise': 4, 'consoude': 3}
+  réseaux, semaine 225 parasite au plus 0.01, sur 0 parcelles à plus de 0,05 | racines 0.87, sous les hôtes 0.80, hôtes servis 0.97, parasite 0.000, humus 0.18
+  réseaux, semaine 251 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.75, sous les hôtes 0.71, hôtes servis 0.99, parasite 0.000, humus 0.19
+  AN 5 plantes 278 vivaces 36 manquent [] {'trefle': 32, 'achillee': 15, 'ortie': 5, 'bambou': 9, 'lierre': 9, 'menthe': 14, 'violette': 13, 'fraisier': 16, 'framboisier': 11, 'thym': 10, 'lavande': 5, 'armoise': 4, 'consoude': 3}
+  réseaux, semaine 277 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.87, sous les hôtes 0.82, hôtes servis 0.98, parasite 0.000, humus 0.21
+  réseaux, semaine 303 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.76, sous les hôtes 0.73, hôtes servis 1.00, parasite 0.000, humus 0.21
+  AN 6 plantes 329 vivaces 36 manquent [] {'trefle': 40, 'achillee': 15, 'ortie': 6, 'bambou': 13, 'lierre': 14, 'menthe': 18, 'violette': 14, 'fraisier': 24, 'framboisier': 15, 'thym': 9, 'lavande': 6, 'armoise': 5, 'consoude': 3}
+  réseaux, semaine 329 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.91, sous les hôtes 0.84, hôtes servis 1.00, parasite 0.000, humus 0.24
+  réseaux, semaine 355 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.77, sous les hôtes 0.73, hôtes servis 1.00, parasite 0.000, humus 0.24
+  AN 7 plantes 355 vivaces 36 manquent [] {'trefle': 38, 'achillee': 15, 'ortie': 9, 'bambou': 20, 'lierre': 20, 'menthe': 28, 'violette': 22, 'fraisier': 27, 'framboisier': 17, 'thym': 8, 'lavande': 6, 'armoise': 5, 'consoude': 3}
+  réseaux, semaine 381 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.88, sous les hôtes 0.85, hôtes servis 1.00, parasite 0.000, humus 0.26
+  réseaux, semaine 407 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.73, sous les hôtes 0.74, hôtes servis 1.00, parasite 0.000, humus 0.26
+  AN 8 plantes 322 vivaces 36 manquent [] {'trefle': 30, 'achillee': 12, 'ortie': 8, 'bambou': 26, 'lierre': 22, 'menthe': 19, 'violette': 22, 'fraisier': 26, 'framboisier': 16, 'thym': 8, 'lavande': 6, 'armoise': 4, 'consoude': 3}
+  réseaux, semaine 433 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.87, sous les hôtes 0.84, hôtes servis 1.00, parasite 0.000, humus 0.27
+  réseaux, semaine 459 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.75, sous les hôtes 0.75, hôtes servis 1.00, parasite 0.000, humus 0.28
+  AN 9 plantes 349 vivaces 36 manquent [] {'trefle': 27, 'achillee': 12, 'ortie': 9, 'bambou': 31, 'lierre': 28, 'menthe': 27, 'violette': 20, 'fraisier': 25, 'framboisier': 17, 'thym': 8, 'lavande': 6, 'armoise': 3, 'consoude': 1}
+  réseaux, semaine 485 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.88, sous les hôtes 0.84, hôtes servis 1.00, parasite 0.000, humus 0.28
+  réseaux, semaine 511 parasite au plus 0.00, sur 0 parcelles à plus de 0,05 | racines 0.76, sous les hôtes 0.74, hôtes servis 0.99, parasite 0.000, humus 0.28
+  AN 10 plantes 379 vivaces 36 manquent [] {'trefle': 31, 'achillee': 10, 'ortie': 9, 'bambou': 39, 'lierre': 38, 'menthe': 29, 'violette': 31, 'fraisier': 24, 'framboisier': 17, 'thym': 7, 'lavande': 3, 'armoise': 2, 'consoude': 1}
+graine 42 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 10 ans, plantes 379, vivaces posées encore là 36 sur 36, CPU 7.8 min, semaine médiane an 5 913 ms, dernier an 1116 ms
+disparues : 
+les plus nombreuses : [('bambou', 39), ('lierre', 38), ('violette', 31), ('trefle', 31), ('menthe', 29), ('pissenlit', 25), ('fraisier', 24), ('sphaigne', 24)]
+  achillee     nées   28  chaque année [5, 7, 12, 15, 15, 15, 15, 12, 12, 10]
+  armoise      nées    3  chaque année [4, 4, 5, 4, 4, 5, 5, 4, 3, 2]
+  aulne        nées    0  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  bambou       nées   61  chaque année [2, 2, 4, 6, 9, 13, 20, 26, 31, 39]
+  bouleau      nées    1  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  cerisier     nées    5  chaque année [4, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  charme       nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  chene        nées    4  chaque année [1, 1, 1, 1, 2, 1, 3, 1, 1, 2]
+  consoude     nées    1  chaque année [3, 3, 3, 3, 3, 3, 3, 3, 1, 1]
+  dactyle      nées   28  chaque année [8, 9, 10, 10, 11, 13, 6, 5, 7, 7]
+  drosera      nées   11  chaque année [2, 2, 3, 3, 5, 6, 6, 6, 6, 10]
+  fetuque      nées   22  chaque année [4, 5, 7, 11, 11, 9, 9, 7, 7, 8]
+  figuier      nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  fraisier     nées  128  chaque année [6, 14, 21, 14, 16, 24, 27, 26, 25, 24]
+  framboisier  nées   26  chaque année [1, 3, 6, 9, 11, 15, 17, 16, 17, 17]
+  frene        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  hetre        nées    4  chaque année [1, 2, 2, 2, 3, 3, 4, 3, 4, 4]
+  jasmin       nées    8  chaque année [1, 1, 2, 2, 3, 3, 6, 4, 5, 6]
+  lavande      nées    3  chaque année [3, 3, 4, 5, 5, 6, 6, 6, 6, 3]
+  lierre       nées   42  chaque année [2, 2, 4, 7, 9, 14, 20, 22, 28, 38]
+  menthe       nées   73  chaque année [5, 6, 10, 13, 14, 18, 28, 19, 27, 29]
+  minette      nées  125  chaque année [16, 34, 30, 27, 20, 19, 12, 10, 11, 11]
+  myrtille     nées    6  chaque année [1, 2, 1, 1, 1, 1, 1, 1, 3, 2]
+  noisetier    nées    9  chaque année [1, 2, 2, 2, 2, 3, 2, 2, 4, 3]
+  noyer        nées   12  chaque année [1, 1, 4, 4, 2, 4, 3, 3, 4, 3]
+  ortie        nées   14  chaque année [3, 4, 4, 5, 5, 6, 9, 8, 9, 9]
+  paturin      nées   70  chaque année [11, 17, 27, 29, 19, 16, 11, 6, 7, 5]
+  pissenlit    nées   42  chaque année [5, 6, 8, 11, 15, 20, 23, 27, 27, 25]
+  plantain     nées   39  chaque année [4, 6, 8, 11, 15, 17, 16, 14, 14, 10]
+  pommier      nées    5  chaque année [2, 3, 3, 4, 4, 5, 4, 4, 5, 5]
+  sapin        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  saule        nées    1  chaque année [1, 1, 1, 1, 1, 2, 2, 2, 2, 2]
+  sphaigne     nées   27  chaque année [3, 4, 5, 5, 5, 10, 12, 15, 17, 24]
+  thym         nées   10  chaque année [4, 5, 6, 7, 10, 9, 8, 8, 8, 7]
+  trefle       nées  177  chaque année [7, 17, 36, 33, 32, 40, 38, 30, 27, 31]
+  violette     nées   72  chaque année [4, 7, 11, 9, 13, 14, 22, 22, 20, 31]
+bambou tuiles {'NO': 23, 'N': 16} parcelles couvertes 48
+ortie tuiles {'NO': 8, 'O': 1} parcelles couvertes 10
+achillee tuiles {'S': 10} parcelles couvertes 10
+touffes nées {'fraisier': 126, 'trefle': 96, 'menthe': 49, 'ortie': 8, 'violette': 29, 'bambou': 60, 'lierre': 23, 'drosera': 9, 'thym': 2, 'sphaigne': 14, 'framboisier': 25, 'myrtille': 5, 'armoise': 2, 'achillee': 4} passées sous l'allée {'bambou': 14, 'ortie': 8, 'menthe': 12}
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/argile/argile   gorgé 12.3 sec 16.4 | 0.71 / 0.74 / 0.71
+  N   terre/terre/argile     gorgé  0.0 sec  1.2 | 0.88 / 1.01 / 1.00
+  NE  sable/sable/roche      gorgé  7.3 sec  8.5 | 0.87 / 1.06 / 1.45
+  O   terre/terre/roche      gorgé  1.5 sec  9.5 | 0.74 / 0.79 / 1.17
+  E   argile/argile/argile   gorgé 11.7 sec 12.3 | 0.74 / 0.64 / 0.58
+  SO  sable/terre/argile     gorgé  0.0 sec  4.8 | 0.80 / 0.86 / 0.86
+  S   terre/terre/argile     gorgé  0.2 sec  3.7 | 0.78 / 0.91 / 0.94
+  SE  argile/argile/sable    gorgé 13.8 sec  7.2 | 0.82 / 0.82 / 0.78
+mi-juillet, part des plantes : limitées N 0.36 P 0.22 K 0.02, en soif 0.06
+morts de faim ou desséchées, vivaces : 652 {('faim', 'sec'): 68, ('faim', 'froid'): 307, ('faim', ''): 116, ('faim', 'ombre'): 135, ('faim', 'noyé'): 6, ('faim', 'chaud'): 20}
+  dont au sec : {'trefle': 2, 'Cerisier': 2, 'minette': 3, 'achillee': 3, 'sphaigne': 6, 'plantain': 2, 'dactyle': 1, 'fraisier': 9, 'fetuque': 1, 'menthe': 31, 'pissenlit': 2, 'ortie': 1, 'framboisier': 5}
+temps (ms/sem) : {'eau': 9.8, 'bas': 4.1, 'reseaux': 17.9, 'racines': 96.1}
+SONDE naissances par voie {('haricot', 'graine'): 2, ('carotte', 'graine'): 2, ('courgette', 'graine'): 1, ('phacelie', 'graine'): 1, ('armoise', 'graine'): 1, (None, 'graine'): 39, ('trefle', 'graine'): 81, ('thym', 'graine'): 8, ('achillee', 'graine'): 24, ('violette', 'graine'): 43, ('sphaigne', 'graine'): 13, ('lierre', 'graine'): 19, ('myrtille', 'graine'): 1, ('menthe', 'graine'): 24, ('jasmin', 'graine'): 8, ('drosera', 'graine'): 3, ('lavande', 'graine'): 3, ('fraisier', 'graine'): 2, ('ortie', 'graine'): 3, ('bambou', 'graine'): 2, ('consoude', 'graine'): 1, ('framboisier', 'graine'): 1}
+SONDE achillee     emises 434 posees 58 | lum 0.54 nu 0.65 derange 0.50 jeune 0.91 ph 1.00 temp 0.83 allelo 1.00
+SONDE armoise      emises 86 posees 3 | lum 0.20 nu 1.00 derange 0.45 jeune 0.95 ph 0.87 temp 0.61 allelo 0.97
+SONDE bambou       emises 51 posees 36 | lum 0.15 nu 0.88 derange 0.52 jeune 0.91 ph 1.00 temp 0.60 allelo 1.00
+SONDE carotte      emises 0 posees 0 | lum 0.69 nu 1.00 derange 0.23 jeune 1.00 ph 1.00 temp 0.62 allelo 0.96
+SONDE cerisier     emises 0 posees 0 | lum 0.18 nu 0.97 derange 0.51 jeune 0.96 ph 0.97 temp 0.77 allelo 0.99
+SONDE chene        emises 0 posees 0 | lum 0.25 nu 0.88 derange 0.50 jeune 0.90 ph 0.99 temp 0.77 allelo 0.98
+SONDE consoude     emises 33 posees 20 | lum 0.25 nu 0.88 derange 0.51 jeune 0.91 ph 1.00 temp 0.64 allelo 1.00
+SONDE courgette    emises 0 posees 0 | lum 1.00 nu 1.00 derange 0.17 jeune 1.00 ph 1.00 temp 0.73 allelo 1.00
+SONDE drosera      emises 36 posees 30 | lum 0.33 nu 0.75 derange 0.48 jeune 0.91 ph 0.30 temp 0.84 allelo 0.99
+SONDE fraisier     emises 0 posees 0 | lum 0.49 nu 0.83 derange 0.48 jeune 0.94 ph 1.00 temp 0.42 allelo 1.00
+SONDE framboisier  emises 0 posees 0 | lum 0.14 nu 1.00 derange 0.50 jeune 0.86 ph 0.85 temp 0.74 allelo 1.00
+SONDE haricot      emises 0 posees 0 | lum 0.87 nu 1.00 derange 0.13 jeune 1.00 ph 1.00 temp 0.74 allelo 1.00
+SONDE hetre        emises 0 posees 0 | lum 0.69 nu 0.79 derange 0.50 jeune 0.91 ph 1.00 temp 0.70 allelo 0.96
+SONDE jasmin       emises 54 posees 44 | lum 0.30 nu 0.61 derange 0.52 jeune 0.87 ph 1.00 temp 0.51 allelo 1.00
+SONDE lavande      emises 105 posees 16 | lum 0.72 nu 0.61 derange 0.47 jeune 0.89 ph 0.62 temp 0.56 allelo 0.70
+SONDE lierre       emises 141 posees 89 | lum 0.22 nu 0.94 derange 0.51 jeune 0.90 ph 1.00 temp 0.72 allelo 1.00
+SONDE menthe       emises 225 posees 133 | lum 0.33 nu 0.77 derange 0.52 jeune 0.89 ph 0.94 temp 0.68 allelo 0.80
+SONDE myrtille     emises 15 posees 14 | lum 0.32 nu 0.92 derange 0.50 jeune 0.92 ph 0.31 temp 0.77 allelo 0.90
+SONDE noisetier    emises 0 posees 0 | lum 0.34 nu 0.90 derange 0.53 jeune 0.94 ph 0.98 temp 0.78 allelo 1.00
+SONDE noyer        emises 0 posees 0 | lum 0.45 nu 0.81 derange 0.50 jeune 0.93 ph 0.98 temp 0.77 allelo 1.00
+SONDE ortie        emises 139 posees 7 | lum 0.20 nu 0.93 derange 0.51 jeune 0.94 ph 0.98 temp 0.88 allelo 1.00
+SONDE phacelie     emises 0 posees 0 | lum 1.00 nu 1.00 derange 0.42 jeune 1.00 ph 1.00 temp 0.44 allelo 1.00
+SONDE pommier      emises 0 posees 0 | lum 0.24 nu 0.85 derange 0.52 jeune 0.90 ph 1.00 temp 0.72 allelo 1.00
+SONDE sphaigne     emises 158 posees 115 | lum 0.38 nu 0.90 derange 0.48 jeune 0.91 ph 0.48 temp 0.82 allelo 0.99
+SONDE thym         emises 145 posees 28 | lum 0.64 nu 0.57 derange 0.50 jeune 0.90 ph 0.63 temp 0.46 allelo 0.95
+SONDE trefle       emises 1106 posees 251 | lum 0.59 nu 0.60 derange 0.50 jeune 0.89 ph 1.00 temp 0.66 allelo 0.98
+SONDE violette     emises 186 posees 159 | lum 0.25 nu 0.84 derange 0.50 jeune 0.92 ph 1.00 temp 0.82 allelo 1.00
