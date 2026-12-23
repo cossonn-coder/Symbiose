@@ -1,0 +1,5 @@
+Copie du moteur, monde full, graine 42, 40 semaines, `parasite_morsure.py` ; 5 arbres hôtes. « affaiblis » : réserves divisées par 10 en semaine 14.
+parasite 0,0 laissés   : vivants 5, vitalité 1,000, réserves 0,981
+parasite 0,6 laissés   : vivants 5, vitalité 1,000, réserves 0,981
+parasite 0,0 affaiblis : vivants 5, vitalité 0,625, réserves 0,331
+parasite 0,6 affaiblis : vivants 5, vitalité 0,556, réserves 0,292

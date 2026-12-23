@@ -52,7 +52,7 @@ de garder ses vivaces et ses arbres dix ans, sans jardinier.
 - **Situation** : une terre jamais travaillée, avec un réseau bien installé.
 - **Nico fait** : il en bêche une partie et laisse le reste.
 - **Nico voit** : les champignons disparaissent de la partie bêchée, puis reviennent peu à peu depuis le bord resté intact.
-- **Exigences** : EX-21, EX-23, EX-24, EX-25, EX-26, EX-27, EX-31, EX-41
+- **Exigences** : EX-21, EX-23, EX-24, EX-25, EX-26, EX-27, EX-31, EX-41, EX-45
 
 ### UC-6 — La moutarde, puis le plantain
 - **Situation** : deux carrés de terre pauvre en phosphore ; un an de moutarde sur l'un, de blé sur l'autre.

@@ -59,6 +59,8 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 ## Choix techniques pris
 - Le parasite vit aussi du bois mort, que les champignons du bois lui disputent. Dehors, il tient jusqu'à 35 ans dans les grosses souches.
 - La forêt de la ceinture le garde toujours, et il en sort de proche en proche. Un jardin bordé de prairie et de friche, comme la graine 42, peut s'en débarrasser : il s'y éteint en cinq ans [un jardin, sans arbre affaibli].
+- Dans l'essai, là où la forêt borde le jardin, il occupe 50 à 98 parcelles au bout de cinq ans [graines 2026 et 7]. Il n'a gêné aucun arbre, car aucun n'a faibli.
+- Il mord pourtant : un arbre affaibli finit avec 12 % de réserves en moins quand il est là, un arbre sain ne perd rien [26 semaines, cinq arbres, graine 42].
 - Un réseau vit dans un seul étage, celui de sa fiche : le haut, 0-20 cm, là où sont les racines fines et où la bêche passe (DEC-7).
 - Le rosé des prés et le clitocybe montrent le réseau de l'humus, pas celui des racines : le réseau des racines des herbes ne se voit jamais.
 - Chaque fiche de réseau dit la chaleur, l'eau et les réserves qu'il lui faut pour sortir, et son délai après la pluie ; deux coins du même réseau ne sortent pas la même semaine.

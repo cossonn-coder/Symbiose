@@ -572,3 +572,16 @@
 - **Durée** : 12 semaines d'été sec
 - **Seuil** : Nico dit sans info-bulle quelle plante a soif et quelle terre garde l'eau
 - **État** : à jouer par Nico
+
+### EX-45 — Le parasite gêne un arbre affaibli, et laisse un arbre sain tranquille
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : réserves de quatre pommiers du même âge : sain ou affaibli, avec ou sans parasite sous les racines
+- **Où** : `plants[].reserves` ; `fields` → `reseau_parasite` ; banc `souches`, variante arbres, à ajouter au pont par `sprint_reseaux_fongiques`
+- **Monde** : banc `souches`
+- **Graines** : 42, 7, 2026
+- **Durée** : 26 semaines
+- **Seuil** : affaibli : au moins 5 % de réserves en moins avec le parasite ; sain : écart < 0,001
+- **État** : à tester

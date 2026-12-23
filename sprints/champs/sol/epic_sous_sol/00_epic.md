@@ -175,7 +175,9 @@ Dans l'ordre :
    36 / 48 / 34 % ; trèfle 31 / 34 / 15 ; plus nombreuse : bambou 69 ; semaine médiane de la dernière année 1116 / 1146 / 847 ms contre 880 / 997 / 1060 en référence, soit +27 / +15 / −20 %
    [dix ans, graines 42 / 7 / 2026, PAS lancés avec la référence].
    Parasite : dans l'essai I il tient en graines 7 et 2026 (jusqu'à 0,57 et 0,63 sur 17 et 9 parcelles à dix ans) et s'éteint en graine 42 avant cinq ans, un jardin SANS forêt (prairie et friche). Choix technique
-   pris : la forêt de la ceinture le garde toujours. EX-32 réécrite en ce sens. Essai J (I + `foret`, cinq ans) pour le confirmer.
+   pris : la forêt de la ceinture le garde toujours. EX-32 réécrite en ce sens.
+   Essai J (I + `foret`, cinq ans, `resultats/releve_cinq_J_*.txt`) : confirmé, 98 et 50 parcelles occupées à cinq ans en graines 7 et 2026, rien en graine 42. Plantes strictement identiques à l'essai I : aucun arbre n'a
+   faibli, donc le parasite n'a rien fait. Il mord bien un arbre affaibli (`parasite_morsure.txt` : réserves 0,292 contre 0,331 [26 semaines, 5 arbres, graine 42]) et jamais un sain : EX-45 ajoutée.
 6. FAIT : mission 2 (ordre), six sprints, tableau ci-dessus. La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les cinq premiers, à annoncer.
    Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
 7. FAIT : critique (méthode `/conception` §2), section « Critique » ci-dessus ; aucun drapeau rouge, une question visible en jeu : DEC-33.

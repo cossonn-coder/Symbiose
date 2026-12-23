@@ -54,6 +54,8 @@ E = [
 ("L'encyclopédie raconte les réseaux, les profondeurs et les racines de chaque plante","UC-8",S6,N,"machine","les fiches des quatre réseaux et la phrase « racines » des fiches de plantes","`encyclopedie`","full","42","0 semaine","quatre fiches de réseau ; une phrase sur les racines pour chaque espèce du catalogue"),
 ("Le trou creusé montre la terre, ses étages, l'eau, les racines et les fils, sans chiffre","UC-8",S6,N,"Nico","la vue dans le trou, sur une tuile de sable, une d'argile et une terre mince sur roche","écran de jeu, palier ×16","full","sans objet","le temps du geste","Nico dit sans aide laquelle est sèche, laquelle a un fond de roche, et où sont les racines"),
 ("La soif et le sol se lisent à l'œil pendant un été sec","UC-3, UC-4, UC-9",S6,N,"Nico","la couleur de la terre et le port des plantes, semaine après semaine","écran de jeu, palier ×8","full","sans objet","12 semaines d'été sec","Nico dit sans info-bulle quelle plante a soif et quelle terre garde l'eau"),
+# ---- ajoutée après l'essai J : un parasite inerte aurait passé toutes les autres
+("Le parasite gêne un arbre affaibli, et laisse un arbre sain tranquille","UC-5",S4,N,"machine","réserves de quatre pommiers du même âge : sain ou affaibli, avec ou sans parasite sous les racines","`plants[].reserves` ; `fields` → `reseau_parasite` ; banc `souches`, variante arbres, à ajouter au pont par `%s`"%S4,"banc `souches`",G3,"26 semaines","affaibli : au moins 5 % de réserves en moins avec le parasite ; sain : écart < 0,001"),
 ]
 def ecrire(subs):
     out = ["# Exigences — epic Sous-sol", "Écrites le 2026-12-23, proposées. Format lu par `tools/verif/controle.py exigences`. Les bancs et données « à ajouter au pont » le sont par le sprint nommé.", ""]
