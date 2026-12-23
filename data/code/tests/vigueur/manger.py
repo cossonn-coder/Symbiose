@@ -10,6 +10,7 @@ from fields import init_eco
 from sim import vigueur as V
 from sim import vigueur_plante as VP
 from sim import actions as ACT
+from sim import nourriture as N
 
 from .harness import check, _minimal_state, _mature
 
@@ -22,15 +23,15 @@ def _gout_neutre(plant):
 
 
 def test_manger_gain_organe():
-    print("\n[D1] manger : gain = HARVEST_GAIN_FULL × vigueur_plante, coût NUL")
+    print("\n[D1] manger : gain = FEUILLE × vigueur_plante, coût NUL")
     gs = _minimal_state()
     eco = gs["eco"]["T0"]
     plant = _gout_neutre(_mature(gs["tiles"][0].plants[0])); plant.vitalite = 1.0
     st = V.ensure_player(gs, "joueur_1"); st["max_base"] = 1000.0; st["courante"] = 100.0
     vp = VP.vigueur_plante(plant, eco)
     gagne = ACT.manger(gs, "joueur_1", plant, eco)
-    check("gain renvoyé = HARVEST_GAIN_FULL × vigueur_plante",
-          abs(gagne - ACT.HARVEST_GAIN_FULL * vp) < 1e-9, f"gagne={gagne} vp={vp}")
+    check("gain renvoyé = FEUILLE × vigueur_plante (joueur sans corps : pas de faim)",
+          abs(gagne - N.FEUILLE * vp) < 1e-9, f"gagne={gagne} vp={vp}")
     check("coût NUL : courante = 100 + gain (aucune dépense)",
           abs(st["courante"] - (100.0 + gagne)) < 1e-9, f"courante={st['courante']}")
     check("organe mûr vivant → gain strictement positif", gagne > 0.0, f"gagne={gagne}")

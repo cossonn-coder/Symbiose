@@ -45,6 +45,7 @@ from sim.engine import Engine
 from sim.engine.decompo import frac_nouaison
 from sim import actions as ACT
 from sim import vigueur as V
+from sim.nourriture import FEUILLE
 from sim.vigueur_plante import vigueur_plante
 
 # Le pommier a sa propre durée de maturation (sprint HOUPPIER ③) ; `FRUIT_DMAT` reste le
@@ -276,7 +277,7 @@ def test_manger_generique():
     print("\n[9] manger générique : sans index (ou hors-borne) → façade plante entière")
     gs, tile, eco, apple, eng = _monde(age_years=6.0, n_apex=1)
     apple.fruits = [Fruit(0, 0.5, FRUIT_MASSE)]
-    attendu = ACT.HARVEST_GAIN_FULL * vigueur_plante(apple, eco)
+    attendu = FEUILLE * vigueur_plante(apple, eco)
     g_none = ACT.manger(gs, "joueur_1", apple, eco)              # pas d'index
     check("sans index : gain = façade plante entière", abs(g_none - attendu) < 1e-9)
     check("sans index : fruits INTACTS", len(apple.fruits) == 1)

@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from sim import actions as A      # façades structures/compostage/ruche (foi métier)
 
-from .mots import quantite_en_mots, vigueur_en_mots   # mots, pas chiffres (0.6.14)
+from .mots import quantite_en_mots, repas_en_mots   # mots, pas chiffres (0.6.14)
 
 VERBES = ("poser_bac", "poser_pile", "composter", "empiler_bois",
           "retourner", "epandre", "poser_ruche", "recolter_miel")
@@ -86,7 +86,7 @@ def route_structure(gs: dict, player: str, verb: str,
         g = A.recolter_miel(gs, player, struct, eco)   # eco → alarme §J si nu
         equipe = A.equipe(gs, player)
         return bilan(g > 0.0, cost, g,
-                     f"miel récolté : {vigueur_en_mots(g)}"
+                     f"miel récolté : {repas_en_mots(gs, player, g)}"
                      f"{'' if equipe else ' (récolte partielle, sans équipement)'}"
                      if g > 0.0
                      else "rien récolté (réserve vide ou Vigueur insuffisante)")

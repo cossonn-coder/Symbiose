@@ -14,6 +14,8 @@ PAS `sim.vigueur` — c'est `vigueur` qui l'appelle (sinon cycle d'imports).
 """
 from __future__ import annotations
 
+import math
+
 # Tous ces nombres sont des PLACEHOLDERS, réglés au banc de calibrage (tronçon ③).
 EFFORT_PLEIN   = 30.0      # effort hebdo qui entraîne au maximum (charge = 1)
 EFFORT_REPOS   = 15.0      # effort hebdo à partir duquel la semaine n'est plus calme
@@ -23,6 +25,7 @@ PAS_RETOUR     = 1 / 4     # remontée vers un niveau déjà atteint : 2× plus 
 RECHARGE_FORME = 10.0      # recharge hebdo ajoutée à pleine forme
 RECHARGE_REPOS = 10.0      # recharge hebdo ajoutée par une semaine sans effort
 FAIM_SEMAINE   = 0.6       # faim qui revient en une semaine
+RENDU_VENTRE   = 20.0      # Vigueur qu'un ventre vide peut tirer d'un repas, au plus
 
 
 def nouveau() -> dict:
@@ -33,6 +36,17 @@ def nouveau() -> dict:
 def noter_effort(corps: dict, vigueur_debitee: float) -> None:
     """Ajoute un travail à l'effort de la semaine en cours."""
     corps["effort"] += vigueur_debitee
+
+
+def manger(corps: dict, nourrit: float) -> float:
+    """Avale un aliment qui `nourrit` (≥ 0) ; renvoie la Vigueur RENDUE, faim comprise.
+
+    La faim décroît en exponentielle et le rendu est la faim perdue : manger dix cerises
+    une par une ou d'un coup rend donc exactement pareil. Ventre vide, une petite bouchée
+    rend presque toute sa valeur ; rassasié, presque rien."""
+    perdue = corps["faim"] * -math.expm1(-nourrit / RENDU_VENTRE)
+    corps["faim"] -= perdue
+    return RENDU_VENTRE * perdue
 
 
 def _forme_suivante(forme: float, record: float, charge: float) -> float:

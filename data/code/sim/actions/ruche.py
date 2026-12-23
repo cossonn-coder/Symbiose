@@ -20,7 +20,7 @@ ne fait qu'orchestrer la pose et la récolte côté joueur.
 """
 from __future__ import annotations
 
-from sim.vigueur import spend, gain
+from sim.vigueur import spend, nourrir
 from sim import maitrise as M               # gate équipement = palier de maîtrise (D12)
 from fields.ecofields import Structure       # structure posable (⑤) — kind="ruche" (⑥)
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
@@ -36,7 +36,7 @@ SEUIL_EQUIPEMENT  = 3
 # Conversion miel → Vigueur + pénalité sans équipement (placeholders, calibrage
 # post-test). Sans équipement la récolte est PARTIELLE (on n'ose pas tout prendre,
 # les abeilles défendent — l'alarme/piqûre §J viendra au ⑦).
-MIEL_VIGUEUR_RATIO = 6.0    # Vigueur rendue par unité de miel récoltée (GESTES LISIBLES ① : 3 → 6, à l'excès)
+MIEL_VIGUEUR_RATIO = 6.0    # Vigueur rendue par unité de miel récoltée, ventre vide (GESTES LISIBLES ① : 3 → 6, à l'excès)
 RECOLTE_SANS_EQUIP = 0.30   # fraction récoltable sans équipement apicole
 
 
@@ -82,8 +82,7 @@ def recolter_miel(game_state: dict, player: str, struct: Structure, eco=None) ->
     frac = 1.0 if equipped else RECOLTE_SANS_EQUIP
     recolte = struct.miel * frac * ratio
     struct.miel -= recolte
-    gain_v = recolte * MIEL_VIGUEUR_RATIO
-    gain(game_state, player, gain_v)
+    gain_v = nourrir(game_state, player, recolte * MIEL_VIGUEUR_RATIO)   # la faim compte (D192)
     if not equipped and eco is not None:
         declencher_alarme(eco, struct.plot[0], struct.plot[1], ALARME_DEPOT)
     return gain_v

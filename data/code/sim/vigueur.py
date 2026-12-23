@@ -114,6 +114,16 @@ def gain(game_state: dict, player: str, amount: float) -> None:
     st["courante"] = min(cap, st["courante"] + amount)
 
 
+def nourrir(game_state: dict, player: str, nourrit: float) -> float:
+    """Le joueur avale un aliment qui `nourrit` (≥ 0) : crédite et renvoie la Vigueur
+    rendue, réduite par la faim (`sim/corps.py`) et AVANT plafonnement. On se rassasie même
+    quand la Vigueur est pleine : le ventre, lui, s'est rempli. Sans corps, pas de faim."""
+    st = ensure_player(game_state, player)
+    rendu = C.manger(st["corps"], nourrit) if "corps" in st else nourrit
+    gain(game_state, player, rendu)
+    return rendu
+
+
 # --- Cycle (appelé par le tick, GARDÉ côté engine) -------------------------
 def tick_player_vigueur(game_state: dict) -> None:
     """Régen passive hebdomadaire, plafonnée (spec §2.1). No-op si aucune couche

@@ -14,6 +14,8 @@ from __future__ import annotations
 from sim.champignon_manger import manger_carpophore, carpophores_tuile
 from sim.champignon_role import role_carpophore
 
+from .mots import repas_en_mots   # la façade dit le goût, le pont dit la force et le ventre
+
 
 def carpophores_compacts(gs: dict, tile, pluie_prec: bool | None = None) -> list:
     """Bloc `carpophores` d'une tuile au format COMPACT du snapshot :
@@ -37,7 +39,10 @@ def route_carpophore(gs: dict, player: str, target: dict, bilan) -> dict:
             or not all(isinstance(v, int) and not isinstance(v, bool) for v in k)):
         return bilan(False, 0.0, 0.0, f"carpophore mal désigné : {k!r} (attendu [r, c, slot])")
     res = manger_carpophore(gs, player, tile, *k)
-    b = bilan(res["applied"], res["perte"], res["gain"], res["message"])
+    message = res["message"]
+    if res["gain"] > 0.0:
+        message += f" — {repas_en_mots(gs, player, res['gain'])}"
+    b = bilan(res["applied"], res["perte"], res["gain"], message)
     b["vision"] = res["vision"]
     b["espece_nommee"] = res["espece_nommee"]
     return b

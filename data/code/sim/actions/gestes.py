@@ -17,11 +17,12 @@ Vigueur et n'accomplit rien (philo #1/#6, sans sermon).
 """
 from __future__ import annotations
 
-from sim.vigueur import spend, gain
+from sim.vigueur import spend, gain, nourrir
 from sim.vigueur_plante import maturite, vigueur_plante, sante, qi_local   # facteurs partagés (mutualisés, pas dupliqués)
 from sim.growth import (atteindre_segment,   # seam de perturbation §F (sim→sim, pas de cycle : growth n'importe pas actions)
                         f_lignification, INTENSITE_PIED, SEUIL_DEGAT, COUPE_NETTE)  # calibrage écrasement (volet 2)
 from sim.lignee import ligne_semis   # voix « lignée » : ressemis d'une graine récoltée (D139 ④)
+from sim import nourriture   # ce que nourrit un fruit, une feuille (D192)
 from sim import gout   # goût de l'organe mangé : valeur signée + note du carnet (D139 caractères ②)
 from sim.souche import noter_perte_couronne   # taille sévère = recépage émergent (rejets ③)
 from sim.effects import deposer_mort   # mort → squelette persistant (②B), point d'entrée unique
@@ -38,7 +39,7 @@ from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu =
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
 from fields.seedbank import GrainEnAttente          # dépôt de `planter` (germination différée, distinct de la banque-sol)
 from sim.quatre_feuilles import cueillir   # trèfle à quatre feuilles : bonus de la récolte
-from .couts import cout_action, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
+from .couts import cout_action, _cle_espece, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
 from .paillage import stock_disponible, prelever_stock   # matériau du mulch (④) : stock par nature
 from .autopaillage import auto_pailler   # couplage planter+pailler par maîtrise (⑦, D12)
 from .taille_herbacee import deposer_rabattu   # coupe d'une espèce sans squelette (formes ⑤)
@@ -97,7 +98,12 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> fl
     geste, lui, reste gratuit. Un fruit nourrit aussi selon sa taille (gène
     `taille_fruit`). Une bouchée amère ou toxique laisse une note au carnet.
 
-    Renvoie la valeur SIGNÉE de l'organe consommé (gain nominal avant plafonnement ;
+    FAIM (D192, `sim/corps.py`) : la valeur d'un organe est celle d'un ventre vide ; un
+    jardinier rassasié n'en tire presque rien. Chaque espèce fruitière a sa fiche
+    (`sim/nourriture.py`) : une cerise ne nourrit pas comme une pomme. Un organe toxique
+    coûte pareil, faim ou pas, et ne rassasie pas (sa perte reste sur `HARVEST_GAIN_FULL`).
+
+    Renvoie la valeur SIGNÉE de la bouchée (gain après la faim, avant plafonnement ;
     négative = Vigueur perdue)."""
     if fruit_index is not None and 0 <= fruit_index < len(plant.fruits):
         # Cohorte (VERGER VIVANT ③) : on mange UN fruit ; la cohorte disparaît avec
@@ -106,15 +112,15 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> fl
         fruit.nombre -= 1
         if fruit.nombre <= 0:
             plant.fruits.pop(fruit_index)
-        base = (HARVEST_GAIN_FULL * sante(plant) * fruit.maturite
+        base = (nourriture.fiche(_cle_espece(plant)).nourrit * sante(plant) * fruit.maturite
                 * qi_local(plant, eco) * plant.gene("vigueur") * plant.gene("taille_fruit"))
         organe, appetence = gout.FRUIT, plant.gene("appetence_fruit")
     else:
-        base = HARVEST_GAIN_FULL * vigueur_plante(plant, eco)
+        base = nourriture.FEUILLE * vigueur_plante(plant, eco)
         organe, appetence = gout.FEUILLE, plant.gene("appetence_feuille")
     valeur = gout.valeur_bouchee(base, appetence, HARVEST_GAIN_FULL)
     if valeur >= 0.0:
-        gain(game_state, player, valeur)    # coût NUL → pas de spend
+        valeur = nourrir(game_state, player, valeur)   # coût NUL → pas de spend
     else:
         spend(game_state, player, -valeur, travail=False)  # l'ORGANE coûte, pas le geste
     _noter_gout(game_state, player, plant, gout.cause(organe, appetence))

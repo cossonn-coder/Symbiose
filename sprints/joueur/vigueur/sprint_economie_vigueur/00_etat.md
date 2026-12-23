@@ -6,7 +6,7 @@ Doc qui fait foi : `docs/joueur/vigueur/conception_economie_vigueur.md`. Golden 
 | Tronçon | Kickoff | État |
 |---|---|---|
 | ① le corps (effort, forme, repos, recharge) | `01_corps.md` | FAIT (moteur) |
-| ② la faim et les fiches | `02_faim.md` | à faire |
+| ② la faim et les fiches | `02_faim.md` | FAIT (moteur + phrases du pont) |
 | ③ banc de calibrage | `03_banc_calibrage.md` | à faire |
 | ④ pont + vue + recette F5 | `04_pont_vue.md` | à faire |
 
@@ -117,6 +117,25 @@ maîtrise (D85 b) : regardés au banc ③, changés seulement si la mesure le de
 - **Vérifié** : golden `bce813af…` et `vigueur_hash.txt` inchangés. 171 suites lancées (toutes sauf `test_epaisseur_500ans`), 168 vertes ;
   `test_infobulle_vivant`, `test_peripherie`, `test_population` rouges, avec la même erreur sur une copie de HEAD (`3e1a54f5`).
 
+## Tronçon ② — la faim et les fiches : FAIT
+- `sim/nourriture.py` (neuf) : fiches `(effort, nourrit)` par clé de catalogue, `FEUILLE`, `CHAMPIGNON`. `effort` n'est branché nulle part (D137).
+- `sim/corps.py` `manger` (formule de la faim), `sim/vigueur.py` `nourrir` (crédite, renvoie le rendu avant plafonnement ; sans corps : pas de faim).
+  Fruit, feuille, champignon comestible et miel passent par `nourrir` ; poisons inchangés, ils ne rassasient pas.
+- Vigueur déjà pleine : on se rassasie quand même (le ventre s'est rempli).
+- Phrases : `tools/simserver/mots.py` `repas_en_mots` (force + « le ventre est plein » sous une faim de 0,3 [placeholder]), pour les trois routes.
+  Paliers de force abaissés à 0,1 / 1 / 3 [placeholders]. Message du champignon : chiffre du gain ET de la perte retirés (philo #5 ; le kickoff ne citait que le gain).
+- **Écart** : une espèce sans fiche nourrit comme une cerise (`SANS_FICHE`). Seuls des tests posent des fruits au poivron et au lierre, non `fruitier`.
+- **Attentes de test changées par conception** (base 15 remplacée par `FEUILLE` = 1,5) : `tests/vigueur/manger.py` D1, `tests/test_fruits.py` [9].
+  `test_caracteres_fruits.py` et `test_vision.py`, cités au kickoff, restent justes sans modification.
+- **À savoir pour le ③** : valeur médiane d'un fruit bien mûr mangé ventre vide, seeds 42 / 7 [monde `full`, 1 an, n=2 seeds, 2 à 9 relevés par espèce, maturité ≥ 0,8] :
+  figue 0,47 / 0,57, noix 0,37 / 0,47, pomme 0,21 / 0,19, framboise 0,08 / 0,07, cerise 0,05 / 0,05, gland 0,02 / 0,08.
+  La pomme ne rend donc qu'environ un dixième de sa fiche [mêmes relevés] et passe sous la figue et la noix : santé, Qi local et gènes la réduisent
+  (part de chacun non mesurée). Elle dit « un peu de force revient ». Si la fiche ou les facteurs changent, revoir les paliers de `mots.py`.
+- À ces valeurs, le ventre plein demande environ 24 de nourriture [calcul : 20 × ln(1/0,3)] : presque jamais atteint avec des fruits.
+- **Vérifié** : golden `bce813af…` et `vigueur_hash.txt` inchangés ; `test_nourriture` 29/29. 184 suites lancées (`tests/` et `tests/bancs/`, sans
+  `test_epaisseur_500ans`), 173 vertes. Les 11 rouges ont les mêmes échecs sur une copie de HEAD (`042c103c`) : `test_infobulle_vivant`, `test_peripherie`,
+  `test_population`, et 8 de `tests/bancs/` (climatique, biotique, edaphique, acces_gestes, bancs_grimpe, liane_relais, nucleation, verger_mur).
+
 ## §REPRISE
-Prochain tronçon : ② `02_faim.md`.
+Prochain tronçon : ③ `03_banc_calibrage.md`. Lire d'abord « À savoir pour le ③ » des tronçons ① et ②.
 Lire `CLAUDE.md`, ce fichier, le doc de conception, puis le premier kickoff « à faire ». Après le sprint : `/conception D137`.

@@ -30,7 +30,7 @@ from sim import quetes as Q       # hook de comptage des quêtes joueur (D79 ①
 from .champignon_route import route_carpophore   # `manger` un carpophore (sol qui respire ⑥)
 from .lames_pont import route_couper   # `couper` borné et nommé (LAMES BORNÉES ②)
 from .main_pont import route_tirer, route_pincer   # la MAIN (GESTES DE MAIN ②, 0.6.40)
-from .mots import vigueur_en_mots   # gain dit en ressenti, pas en chiffre (0.6.14)
+from .mots import repas_en_mots   # gain dit en ressenti, pas en chiffre (0.6.14)
 
 VERBES = ("manger", "recolter", "deraciner", "tailler", "couper",
           "pincer", "arracher", "tirer")
@@ -93,7 +93,7 @@ def route_plante(gs: dict, player: str, verb: str,
         # Gain DANS le message (retour F5 Nico : « rien ne se passe » = organe
         # immature, gain ≈ 0 — qu'on le LISE), dit en mots depuis 0.6.14.
         cible = "un fruit" if fidx is not None else plant.name
-        return bilan(True, 0.0, g, f"mangé : {cible} — {vigueur_en_mots(g)}")
+        return bilan(True, 0.0, g, f"mangé : {cible} — {repas_en_mots(gs, player, g)}")
     if verb == "recolter":
         deja = plant.quatre_feuilles_cueilli
         ratio = A.recolter(gs, player, plant, eco)

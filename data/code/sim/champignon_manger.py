@@ -6,7 +6,7 @@ carpophores VISIBLES d'une tuile (source unique du snapshot et du geste).
 📖 Pédagogie — manger est un PARI tant qu'on ne sait pas (philo #6). L'effet suit
 la comestibilité du registre ③ (`fields/fongique.REGISTRE_FONGIQUE`, tags cumulables) :
   - comestible    → Vigueur, ∝ la « maturité » du carpophore (densité du réseau qui
-                    le porte), comme un fruit (`HARVEST_GAIN_FULL`) ;
+                    le porte) et la faim, comme un fruit ;
   - vénéneux      → Vigueur effondrée (une fraction de la Vigueur max) ;
   - mortel        → effondrée PLUS fort — mais JAMAIS de mort (pas de game over :
                     la Vigueur a un plancher 0, le jardinier se relève) ;
@@ -39,9 +39,8 @@ from fields.fongique import (REGISTRE_FONGIQUE, COMESTIBLE, VENENEUX, MORTEL,
                              PSYCHEDELIQUE, IMMANGEABLE)
 from sim.champignon_role import racines_par_plot, pluie_semaine_precedente
 from sim.champignon_voix import champignons_nommes
-from sim.vigueur import spend, gain, vigueur_max
-from sim.actions.gestes import HARVEST_GAIN_FULL   # même échelle qu'un fruit (DRY)
-from sim import vision
+from sim.vigueur import spend, nourrir, vigueur_max
+from sim import nourriture, vision
 
 # Fractions de la Vigueur MAX retirées (calibrage à l'usage) : vénéneux = une bonne
 # indigestion, mortel = le jardinier est à terre (mais vivant).
@@ -130,16 +129,16 @@ def manger_carpophore(game_state: dict, player: str, tile, r: int, c: int,
     ressentis = []
     g = perte = 0.0
     if COMESTIBLE in tags:
-        g = HARVEST_GAIN_FULL * min(1.0, k.densite / CARPO_DENS_REF)
-        gain(game_state, player, g)
-        ressentis.append(f"une chair ferme au goût de sous-bois (+{g:.1f} Vigueur)")
+        g = nourrir(game_state, player,
+                    nourriture.CHAMPIGNON * min(1.0, k.densite / CARPO_DENS_REF))
+        ressentis.append("une chair ferme au goût de sous-bois")
     frac = PERTE_MORTEL if MORTEL in tags else PERTE_VENENEUX if VENENEUX in tags else 0.0
     if frac:
         perte = frac * vigueur_max(game_state, player)
         spend(game_state, player, perte, travail=False)   # un malaise, pas un effort
         txt = ("des crampes te jettent à terre, tu mets longtemps à te relever"
                if MORTEL in tags else "le ventre se noue, la tête tourne")
-        ressentis.append(f"{txt} (−{perte:.0f} Vigueur)")
+        ressentis.append(txt)
     v = vision.commencer(game_state, player) if PSYCHEDELIQUE in tags else None
     if v == "vision":
         ressentis.append("les couleurs se mettent à vibrer, le jardin te parle")
