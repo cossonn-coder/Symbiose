@@ -28,14 +28,10 @@ Enrichir le sous-sol sans ralentir le jeu.
 ### DEC-2 — Le sous-sol se voit surtout par ses signes en surface ; la vue dans le trou creusé vient en dernier
 - **État** : prise le 2026-12-23
 
-### DEC-3 — Quel ralentissement au plus pour tout l'epic ?
-- **État** : à prendre
-- **Pourquoi** : la relève ajoute des plantes, et chaque plante coûte.
-- **Options** : A, +20 % en ayant le droit d'accélérer l'existant ; B, +20 % sans y toucher ; C, +30 %
-- **Conseil** : A, mesuré sur un seul cœur ; le gain des cœurs viendrait en plus.
+### DEC-3 — Au plus +20 % pour tout l'epic, avec le droit d'accélérer l'existant
+- **État** : prise le 2026-12-23
+- **Pourquoi** : mesuré sur un seul cœur ; la faune, première dépense, est la première à accélérer, sans changer son comportement.
 
-### DEC-4 — Quand passer le moteur sur plusieurs cœurs ?
-- **État** : à prendre
-- **Pourquoi** : cela touche tout le moteur, bien au-delà du sous-sol.
-- **Options** : A, l'epic écrit son neuf prêt pour plusieurs cœurs, le reste dans un chantier après ; B, ce chantier d'abord ; C, jamais
-- **Conseil** : A.
+### DEC-4 — Le neuf est écrit prêt pour plusieurs cœurs ; le reste du moteur dans un chantier après l'epic
+- **État** : prise le 2026-12-23
+- **Pourquoi** : le PC de jeu a 2 cœurs, et Godot en occupe déjà une part.

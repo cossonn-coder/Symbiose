@@ -39,7 +39,17 @@ Pressentis, à fixer à l'étape 2 : sous-sol commun ; réseaux fongiques ; troi
 
 Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/coeurs_*.txt`, résumé dans `dossiers/01_calcul.md`.
 
+## Notes pour la suite (constats à reprendre dans les dossiers)
+- PC de jeu de Nico : i5-4200H, 2 cœurs, confirmé le 2026-12-23. Chantier « plusieurs cœurs » : à écrire en dette à la clôture de l'epic (DEC-4).
+- `docs/champs/eau/conception_eau_du_sol.md` §3 donne à l'argile (2,2) plus de réserve qu'à la terre (1,9), avec un flétrissement unique : l'eau UTILE y est donc
+  à l'envers de la source (limon 1,40, argile 1,24, sable 0,88 mm par cm). À corriger au dossier eau.
+- Réserve utile par étage, 0-20 / 20-60 / 60-200 cm : terre 31 / 56 / 196 mm, argile 28 / 50 / 174, sable 20 / 35 / 123 [calculé depuis la table de l'AFES, sans cailloux].
+- Terrain identique d'une graine à l'autre : `init_eco` (`fields/ecofields/container.py`) ne sème que sur `tile_id`. Mesure : `mesures/resultats/sols_par_tuile.txt`.
+- La recharge rapide des minéraux (`RECHARGE_DEMI_VIE_ANS`) compense l'absence de fond : à revoir quand les racines puiseront plus bas.
+
 ## §REPRISE
-Étape 2. Carte écrite (`dossiers/carte.md`). **Trois questions attendent la réponse de Nico** : DEC-3 (budget), DEC-4 (plusieurs cœurs), et : quel PC sert
-aujourd'hui au jeu, l'i5-4200H à 2 cœurs ou un nouveau (combien de cœurs) ?
-Ensuite : dossiers de thème, la terre d'abord, puis eau et profondeurs, racines, champignons, relève, ce qu'on voit.
+Étape 2. Carte et deux dossiers écrits (`01_calcul.md`, `02_terre.md`). DEC-1 à DEC-4 prises.
+**Trois questions attendent la réponse de Nico** : DEC-5 (ce qu'il y a sous la surface), DEC-6 (terrain qui change selon la graine), DEC-7 (jusqu'où vont les outils).
+Après sa réponse : l'écrire dans `02_terre.md`, régénérer la page, puis dossiers suivants : eau et profondeurs, racines, champignons, relève, ce qu'on voit.
+Reste à trancher ensuite : réserve et sécheresse par étage ; plantes de tourbe ; partage entre racines (« place en surface ») ; concurrence des réseaux et
+retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et du bambou ; signes en surface.

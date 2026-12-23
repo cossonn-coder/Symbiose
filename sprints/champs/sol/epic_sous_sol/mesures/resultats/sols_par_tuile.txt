@@ -1,0 +1,36 @@
+graine 42 semaine 0
+  NO  argile  11x11 hum 2.00 pH 6.99 N 1.20 P 1.21 K 1.20 hum.act 0.00 hum.stab 0.15 struct 0.45 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  N   terre   11x16 hum 1.50 pH 6.80 N 1.00 P 1.00 K 1.00 hum.act 0.00 hum.stab 0.15 struct 0.70 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  NE  sable   11x11 hum 1.33 pH 5.59 N 0.59 P 0.59 K 0.59 hum.act 0.00 hum.stab 0.15 struct 0.60 épais 0.3 cm (max 0.4) micro 0.20 myc 0.00
+  O   terre   16x11 hum 1.50 pH 6.81 N 1.01 P 1.01 K 1.01 hum.act 0.00 hum.stab 0.15 struct 0.70 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  E   argile  16x11 hum 2.00 pH 6.99 N 1.19 P 1.19 K 1.19 hum.act 0.00 hum.stab 0.15 struct 0.45 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  SO  sable   11x11 hum 1.00 pH 5.80 N 0.59 P 0.59 K 0.59 hum.act 0.00 hum.stab 0.15 struct 0.60 épais 0.3 cm (max 0.4) micro 0.20 myc 0.00
+  S   terre   11x16 hum 1.50 pH 6.82 N 1.00 P 1.00 K 1.00 hum.act 0.00 hum.stab 0.15 struct 0.70 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  SE  argile  11x11 hum 2.00 pH 7.00 N 1.20 P 1.20 K 1.20 hum.act 0.00 hum.stab 0.15 struct 0.45 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+graine 42 semaine 78
+  NO  argile  11x11 hum 0.66 pH 6.87 N 1.07 P 1.07 K 1.24 hum.act 1.26 hum.stab 0.21 struct 0.53 épais 13.9 cm (max 60.0) micro 0.30 myc 0.03
+  N   terre   11x16 hum 1.78 pH 6.70 N 0.51 P 0.79 K 0.64 hum.act 0.14 hum.stab 0.17 struct 0.76 épais 1.4 cm (max 16.6) micro 0.44 myc 0.03
+  NE  sable   11x11 hum 1.73 pH 5.59 N 0.13 P 0.47 K 0.19 hum.act 0.23 hum.stab 0.18 struct 0.67 épais 1.8 cm (max 14.5) micro 0.26 myc 0.09
+  O   terre   16x11 hum 1.75 pH 6.69 N 0.52 P 0.79 K 0.65 hum.act 0.20 hum.stab 0.17 struct 0.77 épais 1.8 cm (max 17.2) micro 0.30 myc 0.03
+  E   argile  16x11 hum 2.00 pH 6.87 N 0.80 P 1.18 K 1.05 hum.act 0.15 hum.stab 0.17 struct 0.51 épais 1.3 cm (max 16.2) micro 0.29 myc 0.04
+  SO  sable   11x11 hum 1.06 pH 5.71 N 0.17 P 0.47 K 0.22 hum.act 0.16 hum.stab 0.17 struct 0.66 épais 1.6 cm (max 16.8) micro 0.29 myc 0.03
+  S   terre   11x16 hum 0.80 pH 6.70 N 0.65 P 0.43 K 0.62 hum.act 0.70 hum.stab 0.23 struct 0.82 épais 7.1 cm (max 21.5) micro 0.57 myc 0.03
+  SE  argile  11x11 hum 1.88 pH 6.88 N 0.81 P 1.18 K 1.06 hum.act 0.25 hum.stab 0.19 struct 0.53 épais 2.5 cm (max 16.2) micro 0.48 myc 0.05
+graine 7 semaine 0
+  NO  argile  11x11 hum 2.00 pH 6.99 N 1.20 P 1.21 K 1.20 hum.act 0.00 hum.stab 0.15 struct 0.45 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  N   terre   11x16 hum 1.50 pH 6.80 N 1.00 P 1.00 K 1.00 hum.act 0.00 hum.stab 0.15 struct 0.70 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  NE  sable   11x11 hum 1.33 pH 5.59 N 0.59 P 0.59 K 0.59 hum.act 0.00 hum.stab 0.15 struct 0.60 épais 0.3 cm (max 0.4) micro 0.20 myc 0.00
+  O   terre   16x11 hum 1.50 pH 6.81 N 1.01 P 1.01 K 1.01 hum.act 0.00 hum.stab 0.15 struct 0.70 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  E   argile  16x11 hum 2.00 pH 6.99 N 1.19 P 1.19 K 1.19 hum.act 0.00 hum.stab 0.15 struct 0.45 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  SO  sable   11x11 hum 1.00 pH 5.80 N 0.59 P 0.59 K 0.59 hum.act 0.00 hum.stab 0.15 struct 0.60 épais 0.3 cm (max 0.4) micro 0.20 myc 0.00
+  S   terre   11x16 hum 1.50 pH 6.82 N 1.00 P 1.00 K 1.00 hum.act 0.00 hum.stab 0.15 struct 0.70 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+  SE  argile  11x11 hum 2.00 pH 7.00 N 1.20 P 1.20 K 1.20 hum.act 0.00 hum.stab 0.15 struct 0.45 épais 0.3 cm (max 0.4) micro 0.30 myc 0.00
+graine 7 semaine 78
+  NO  argile  11x11 hum 0.21 pH 6.92 N 0.63 P 1.04 K 1.12 hum.act 0.42 hum.stab 0.18 struct 0.56 épais 6.2 cm (max 58.9) micro 0.29 myc 0.01
+  N   terre   11x16 hum 1.24 pH 6.70 N 0.48 P 0.81 K 0.70 hum.act 0.16 hum.stab 0.17 struct 0.82 épais 2.0 cm (max 17.4) micro 0.32 myc 0.04
+  NE  sable   11x11 hum 1.43 pH 5.58 N 0.14 P 0.49 K 0.21 hum.act 0.27 hum.stab 0.18 struct 0.71 épais 2.4 cm (max 14.0) micro 0.28 myc 0.10
+  O   terre   16x11 hum 0.71 pH 6.74 N 0.59 P 0.87 K 0.80 hum.act 0.16 hum.stab 0.17 struct 0.82 épais 1.5 cm (max 11.2) micro 0.28 myc 0.02
+  E   argile  16x11 hum 1.60 pH 6.87 N 0.60 P 1.18 K 1.06 hum.act 0.16 hum.stab 0.17 struct 0.57 épais 1.5 cm (max 13.9) micro 0.28 myc 0.07
+  SO  sable   11x11 hum 0.24 pH 5.75 N 0.22 P 0.54 K 0.40 hum.act 0.11 hum.stab 0.16 struct 0.71 épais 1.2 cm (max 40.5) micro 0.23 myc 0.01
+  S   terre   11x16 hum 0.35 pH 6.74 N 0.64 P 0.67 K 0.80 hum.act 0.48 hum.stab 0.21 struct 0.87 épais 4.4 cm (max 18.1) micro 0.60 myc 0.02
+  SE  argile  11x11 hum 0.74 pH 6.91 N 0.66 P 1.22 K 1.16 hum.act 0.26 hum.stab 0.18 struct 0.58 épais 2.7 cm (max 16.3) micro 0.35 myc 0.03
