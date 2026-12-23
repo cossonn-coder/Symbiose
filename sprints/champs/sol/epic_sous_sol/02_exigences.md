@@ -1,0 +1,522 @@
+# Exigences — epic Sous-sol
+Écrites le 2026-12-23, proposées. Format lu par `tools/verif/controle.py exigences`. Les bancs et données « à ajouter au pont » le sont par le sprint nommé.
+
+### EX-1 — La même graine de monde donne deux fois le même jardin
+- **Sert** : règle : golden
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : le snapshot complet de deux parties identiques
+- **Où** : `step_week` → `snapshot`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 30 semaines
+- **Seuil** : aucune différence
+- **État** : à tester
+
+### EX-2 — Une semaine du jeu ne coûte pas plus de 20 % de plus qu'avant l'epic
+- **Sert** : règle : budget de tick
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : temps processeur du serveur pour dix ans, rapporté à la même partie jouée sur le commit de départ de l'epic, les deux lancées ensemble
+- **Où** : temps processeur du sous-processus du pont, automate éteint
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 520 semaines
+- **Seuil** : moyenne des trois rapports ≤ 1,20 sur les dix ans, et ≤ 1,20 sur la seule dixième année
+- **État** : à tester
+
+### EX-3 — Deux graines de monde donnent deux terrains
+- **Sert** : UC-9
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : relief, humus et profondeurs de chaque tuile, à l'ouverture
+- **Où** : `fields` → `altitude` et `om_active` ; `world.tiles[].profil` (surface, milieu, fond), à ajouter au pont par `sprint_sous_sol_commun`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 0 semaine
+- **Seuil** : `altitude` diffère sur au moins 6 tuiles sur 8 entre deux graines ; au moins 5 profils différents en tout
+- **État** : à tester
+
+### EX-4 — La nature du dessus de chaque tuile ne change pas
+- **Sert** : UC-9
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : le type de sol des huit tuiles
+- **Où** : `world.tiles[].soil`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 0 semaine
+- **Seuil** : le même que sur le commit de départ, pour les huit tuiles
+- **État** : à tester
+
+### EX-5 — Le pommier planté au bord profite de la terre soignée de l'autre côté de l'allée
+- **Sert** : UC-1
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : nourriture reçue par un pommier adulte à moins de 50 cm du bord, terre pauvre chez lui, avec et sans apport sur la tuile d'en face
+- **Où** : `plants[].nourriture` (part reçue, N, P, K), à ajouter au pont par `sprint_sous_sol_commun` ; banc `allee`, à ajouter par `sprint_sous_sol_commun`
+- **Monde** : banc `allee`
+- **Graines** : 42, 7, 2026
+- **Durée** : 30 semaines
+- **Seuil** : part reçue du nutriment qui manque : au moins 5 % de plus avec l'apport ; aujourd'hui l'apport ne change rien
+- **État** : à tester
+
+### EX-6 — Personne ne puise sous la maison, et un pot garde ses racines
+- **Sert** : UC-1
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : plantes en pot et plantes le long du mur : nourriture reçue quand la terre voisine du pot est enrichie
+- **Où** : `plants[].nourriture` ; banc `allee`
+- **Monde** : banc `allee`
+- **Graines** : 42, 7
+- **Durée** : 10 semaines
+- **Seuil** : aucune différence pour la plante en pot (écart < 0,001)
+- **État** : à tester
+
+### EX-7 — Une graine lève au pied d'un arbre
+- **Sert** : UC-2
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : plantains levés sur 60 graines semées à moins de 1,5 m d'un pommier adulte, comparés à 60 graines en terre libre
+- **Où** : `plants[]` nommées Plantain ; banc `pied_arbre`, à ajouter au pont par `sprint_sous_sol_commun`
+- **Monde** : banc `pied_arbre`
+- **Graines** : 42, 7, 2026
+- **Durée** : 30 semaines
+- **Seuil** : levées sous l'arbre ≥ 60 % des levées en terre libre ; aujourd'hui moins de 15 %
+- **État** : à tester
+
+### EX-8 — Au pied de l'arbre, la jeune plante vit moins bien qu'en terre libre
+- **Sert** : UC-2
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : part des levées encore vivantes en octobre, sous l'arbre et en terre libre
+- **Où** : même banc que la précédente
+- **Monde** : banc `pied_arbre`
+- **Graines** : 42, 7, 2026
+- **Durée** : 30 semaines
+- **Seuil** : survie sous l'arbre < survie en terre libre, et ≥ 25 %, pour chaque graine
+- **État** : à tester
+
+### EX-9 — Sans pluie, le dessus sèche d'abord, puis le milieu, puis le fond
+- **Sert** : UC-3
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : part de la réserve d'eau à chaque étage, moyenne des tuiles hors mare
+- **Où** : `fields` → `eau_haut`, `eau_milieu`, `eau_fond` (1 = réserve pleine), à ajouter au pont par `sprint_trois_profondeurs` ; temps imposé : option `temps_impose` de `init`, à ajouter au pont par `sprint_trois_profondeurs`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 16 semaines, sans pluie des semaines 12 à 24 de l'année
+- **Seuil** : haut sous 0,3 avant que le milieu passe sous 0,6 ; fond > 0,7 à la fin
+- **État** : à tester
+
+### EX-10 — Les plantes à racines courtes flétrissent avant celles qui vont au fond
+- **Sert** : UC-3
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : première semaine où la moitié du groupe est flétrie : achillée, fraisier, pissenlit, violette, menthe, thym d'un côté, arbres et consoude de l'autre
+- **Où** : `plants[].eau_recue` (0 à 1) et `plants[].fletrie`, à ajouter au pont par `sprint_trois_profondeurs` ; même temps imposé
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 16 semaines
+- **Seuil** : les racines courtes au moins 2 semaines avant les arbres ; la consoude jamais avant les arbres
+- **État** : à tester
+
+### EX-11 — Une plante flétrie se redresse la semaine qui suit une vraie pluie ou un arrosoir
+- **Sert** : UC-3
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : `fletrie` des plantes herbacées assoiffées, avant et après une semaine de pluie imposée
+- **Où** : `plants[].fletrie` ; même temps imposé, puis pluie
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 2 semaines après la fin du sec
+- **Seuil** : au moins 80 % des herbacées flétries et vivantes ne le sont plus
+- **État** : à tester
+
+### EX-12 — Un arrosoir remplit le dessus, et le reste descend
+- **Sert** : UC-3
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau du haut et du milieu de la parcelle visée, avec et sans arrosage, sur terre sèche
+- **Où** : `fields` → `eau_haut`, `eau_milieu` ; geste `arroser`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 0 semaine puis 1 semaine
+- **Seuil** : haut ≥ 0,9 juste après ; milieu plus haut qu'avec la même terre non arrosée une semaine après
+- **État** : à tester
+
+### EX-13 — Une tuile ordinaire ne reste pas gorgée
+- **Sert** : UC-4
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : part des parcelles dont le haut est gorgé en juin, juillet et août, tuile de la mare exclue
+- **Où** : `fields` → `eau_haut` > 1,2
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 156 semaines, étés 2 et 3
+- **Seuil** : ≤ 10 % des parcelles hors profils sur roche
+- **État** : à tester
+
+### EX-14 — Le sable s'éclaircit d'abord, l'argile en dernier
+- **Sert** : UC-4
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : nombre de semaines pour que le haut repasse sous sa réserve pleine, après quatre semaines de pluie imposée
+- **Où** : banc `deux_terres` (sable, terre, argile sur toute la profondeur), à ajouter au pont par `sprint_trois_profondeurs` ; `eau_haut`
+- **Monde** : banc `deux_terres`
+- **Graines** : 42, 7, 2026
+- **Durée** : 12 semaines
+- **Seuil** : sable ≤ terre ≤ argile, et argile au moins 1 semaine après le sable
+- **État** : à tester
+
+### EX-15 — La terre mouillée se voit plus sombre, et s'éclaircit en séchant
+- **Sert** : UC-4
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : image
+- **Observer** : luminosité moyenne du sol nu, même lieu, juste après la pluie puis trois semaines sèches après
+- **Où** : `tools/capture_vm.sh`, tuile de terre, palier ×8
+- **Monde** : full
+- **Graines** : 42
+- **Durée** : 4 semaines
+- **Seuil** : sol mouillé au moins 10 % plus sombre
+- **État** : à tester
+
+### EX-16 — Les rives ne sont plus à sec
+- **Sert** : UC-4
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau du haut des deux rangs de parcelles côté rivière, comparée au reste de la même tuile
+- **Où** : `fields` → `eau_haut`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 104 semaines, moyenne de l'an 2
+- **Seuil** : rive ≥ 90 % du reste de la tuile
+- **État** : à tester
+
+### EX-17 — La mare, la sphaigne et le rossolis restent
+- **Sert** : UC-4
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : présence de la mare, de la sphaigne et du rossolis
+- **Où** : snapshot : cartes d'eau de surface ; `plants[]` nommées Sphaigne et Rossolis
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 104 semaines
+- **Seuil** : mare présente ; au moins une sphaigne et un rossolis vivants, pour chaque graine
+- **État** : à tester
+
+### EX-18 — La même plante gagne sur le sable quand il pleut, sur l'argile quand il fait sec
+- **Sert** : UC-9
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : croissance et réserves de neuf plantains sur sable et neuf sur argile, printemps très pluvieux puis été sans pluie
+- **Où** : `plants[].bilan` (sucres gagnés dans la semaine), à ajouter au pont par `sprint_trois_profondeurs` ; temps imposé : option `temps_impose` de `init`, à ajouter au pont par `sprint_trois_profondeurs`
+- **Monde** : banc `deux_terres`
+- **Graines** : 42, 7, 2026
+- **Durée** : 26 semaines
+- **Seuil** : somme du printemps : sable ≥ 1,1 × argile ; somme de l'été : argile ≥ 1,1 × sable
+- **État** : à tester
+
+### EX-19 — Une lignée à racines profondes tient mieux le sable sec, et pousse moins en terre arrosée
+- **Sert** : UC-9
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : survie et sucres gagnés de deux lignées de plantain, profondeur de racines basse et haute
+- **Où** : gène `profondeur_racines` dans `plants[].genes` ; banc `lignees_racines`, à ajouter au pont par `sprint_trois_profondeurs`
+- **Monde** : banc `lignees_racines`
+- **Graines** : 42, 7, 2026
+- **Durée** : 26 semaines
+- **Seuil** : été sec sur sable : la profonde a au moins autant de survivantes et plus de sucres ; été arrosé : la courte gagne au moins 5 % de plus
+- **État** : à tester
+
+### EX-20 — Au printemps froid, les feuilles sont pourpres puis reverdissent ; en terre pauvre, elles le restent
+- **Sert** : UC-6
+- **Sprint** : `sprint_trois_profondeurs`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le signe « feuilles pourpres » de plantains en terre riche et en terre pauvre en phosphore
+- **Où** : `plants[].leaf_symptoms`, signe `pourpre` à ajouter par `sprint_trois_profondeurs` ; banc `phosphore`, à ajouter par `sprint_trois_profondeurs`
+- **Monde** : banc `phosphore`
+- **Graines** : 42, 7, 2026
+- **Durée** : de la semaine 1 à la semaine 20
+- **Seuil** : terre riche : pourpre avant la semaine 8, plus aucun en semaine 20 ; terre pauvre : pourpre encore en semaine 20
+- **État** : à tester
+
+### EX-21 — La bêche efface le réseau, qui revient depuis le bord intact
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : réseau des racines sur la moitié bêchée, rang par rang depuis le bord intact
+- **Où** : `fields` → `reseau_racines`, à ajouter au pont par `sprint_reseaux_fongiques` ; geste `becher` en mars
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 40 semaines
+- **Seuil** : moins de 0,1 juste après ; le rang du bord revient à la moitié du côté intact entre 12 et 36 semaines, et avant le troisième rang
+- **État** : à tester
+
+### EX-22 — Bêcher montre des fils blancs, un instant
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : la motte retournée, là où le réseau vivait et là où il manque
+- **Où** : écran de jeu, palier ×8
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : le temps du geste
+- **Seuil** : Nico voit les fils blancs sans qu'on les lui montre, et n'en voit pas en terre déjà bêchée
+- **État** : à jouer par Nico
+
+### EX-23 — La grelinette laisse le réseau en place
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : réseau des racines avant et après le geste
+- **Où** : `fields` → `reseau_racines` ; geste `grelinette`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 0 semaine
+- **Seuil** : baisse < 5 %
+- **État** : à tester
+
+### EX-24 — Après un an de moutarde, le réseau est bien plus faible qu'après le blé
+- **Sert** : UC-6
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : réseau des racines au premier printemps, sous l'ancien carré de moutarde et sous l'ancien carré de blé
+- **Où** : `fields` → `reseau_racines` ; banc `moutarde_ble`, à ajouter au pont par `sprint_reseaux_fongiques`
+- **Monde** : banc `moutarde_ble`
+- **Graines** : 42, 7, 2026
+- **Durée** : 56 semaines
+- **Seuil** : après moutarde ≤ la moitié d'après blé
+- **État** : à tester
+
+### EX-25 — Le plantain démarre moins bien après la moutarde
+- **Sert** : UC-6
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : sucres gagnés et signe pourpre des plantains, semaines 4 à 26 de l'an 2
+- **Où** : `plants[].bilan`, `plants[].leaf_symptoms` ; même banc
+- **Monde** : banc `moutarde_ble`
+- **Graines** : 42, 7, 2026
+- **Durée** : 78 semaines
+- **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
+- **État** : à tester
+
+### EX-26 — La moutarde semée en septembre garde l'azote de l'hiver
+- **Sert** : UC-6
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : azote descendu au milieu et au fond à la fin de l'hiver, sous moutarde et sous terre nue
+- **Où** : `fields` → `n_milieu`, `n_fond`, à ajouter au pont par `sprint_trois_profondeurs` ; même banc, variante couvert
+- **Monde** : banc `moutarde_ble`
+- **Graines** : 42, 7, 2026
+- **Durée** : de la semaine 24 à la semaine 52
+- **Seuil** : au moins 20 % d'azote en moins au milieu sous la moutarde
+- **État** : à tester
+
+### EX-27 — Les champignons ne sortent pas tous la même semaine
+- **Sert** : UC-5
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : semaines de sortie des champignons visibles, par réseau et par tuile
+- **Où** : snapshot → `carpophores`, avec le réseau de chacun, à ajouter au pont par `sprint_reseaux_fongiques`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 104 semaines
+- **Seuil** : sur les semaines d'automne où il en sort : au plus la moitié des tuiles sortent la même semaine, et deux réseaux n'ont pas le même calendrier
+- **État** : à tester
+
+### EX-28 — Le parasite reste au jardin sans tuer un arbre sain
+- **Sert** : UC-7
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : réseau du parasite et arbres morts
+- **Où** : `fields` → `reseau_parasite`, à ajouter au pont par `sprint_reseaux_fongiques` ; `plants[].cause_bilan`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 520 semaines
+- **Seuil** : présent quelque part après dix ans ; aucun arbre jugé sain le mois d'avant ne meurt du parasite
+- **État** : à tester
+
+### EX-29 — Les vivaces posées à l'ouverture sont encore là dix ans après, sans jardinier
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : espèces vivaces posées à l'ouverture encore présentes, les plantes au bilan positif en plein été de l'an 1 étant dites bien placées
+- **Où** : `plants[]`, automate éteint
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 520 semaines
+- **Seuil** : au moins 30 espèces sur 36 pour chaque graine ; aujourd'hui 22 à 25
+- **État** : à tester
+
+### EX-30 — Des jeunes poussent parmi les vieilles
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : âge des pieds de chaque vivace herbacée encore présente
+- **Où** : `plants[].age_years`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 520 semaines
+- **Seuil** : au moins la moitié de ces espèces ont un pied de moins de 3 ans
+- **État** : à tester
+
+### EX-31 — Aucune espèce ne prend tout
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : nombre de pieds de chaque espèce
+- **Où** : `plants[]`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 520 semaines
+- **Seuil** : au plus 100 pieds par espèce, et au plus le tiers des plantes du jardin, pour chaque graine
+- **État** : à tester
+
+### EX-32 — Une touffe qui court ressort de l'autre côté de l'allée, sauf si la bêche l'a coupée
+- **Sert** : UC-1
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : pieds de bambou, ortie, menthe ou framboisier sur la tuile voisine de leur mère
+- **Où** : banc `touffes_allee`, à ajouter au pont par `sprint_releve_vivaces` ; geste `becher` au bord
+- **Monde** : banc `touffes_allee`
+- **Graines** : 42, 7, 2026
+- **Durée** : 260 semaines
+- **Seuil** : au moins une traversée sans bêche ; aucune quand le bord est bêché chaque printemps
+- **État** : à tester
+
+### EX-33 — La chenille va à l'ortie, la limace laisse le thym
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : feuillage perdu par l'ortie, le thym et la lavande, avec les mêmes ravageurs
+- **Où** : `plants[].feuillage_bilan` ; banc `menu_ravageurs`, à ajouter au pont par `sprint_releve_vivaces`
+- **Monde** : banc `menu_ravageurs`
+- **Graines** : 42, 7, 2026
+- **Durée** : 26 semaines
+- **Seuil** : la chenille prend au moins 4 fois plus à l'ortie qu'au thym ; la limace au moins 3 fois plus à la laitue ou au basilic qu'au thym
+- **État** : à tester
+
+### EX-34 — Après un gel de printemps, les vivaces repartent de leur souche
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : fraisiers, menthes et bambous vivants avant une semaine de gel tardif imposée en début de printemps, puis huit semaines après ; feuillage juste après le gel
+- **Où** : `plants[]`, `plants[].feuillage_bilan` ; temps imposé : option `temps_impose` de `init`, à ajouter au pont par `sprint_trois_profondeurs`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 8 semaines après le gel
+- **Seuil** : feuillage perdu d'au moins la moitié juste après ; au moins 90 % des pieds vivants huit semaines après
+- **État** : à tester
+
+### EX-35 — Un pied de fraisier paillé garde plus de feuilles qu'un pied nu après le même gel
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : feuillage de deux fraisiers voisins, l'un paillé, la semaine du gel
+- **Où** : `plants[].feuillage_bilan` ; geste `pailler` ; même temps imposé
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 1 semaine
+- **Seuil** : le pied paillé garde au moins 10 points de feuillage de plus
+- **État** : à tester
+
+### EX-36 — Thym, lavande, armoise, menthe, consoude, violette et fraisier ont trois pieds à l'ouverture
+- **Sert** : UC-7
+- **Sprint** : `sprint_releve_vivaces`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : nombre de pieds vivants de ces sept espèces au premier affichage
+- **Où** : `plants[]`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 0 semaine
+- **Seuil** : au moins trois pieds de chacune, pour chaque graine
+- **État** : à tester
+
+### EX-37 — Le carnet note la première soif, le premier pourpre, le premier réseau cassé, puis les explique une fois compris
+- **Sert** : UC-3, UC-5, UC-6
+- **Sprint** : `sprint_lire_sous_terre`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les entrées du carnet après chacun de ces événements, avant et après le palier de maîtrise
+- **Où** : `carnet`
+- **Monde** : full
+- **Graines** : 42
+- **Durée** : 40 semaines
+- **Seuil** : une entrée descriptive par événement ; au palier, l'entrée dit la cause
+- **État** : à tester
+
+### EX-38 — L'encyclopédie raconte les réseaux, les profondeurs et les racines de chaque plante
+- **Sert** : UC-8
+- **Sprint** : `sprint_lire_sous_terre`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les fiches des quatre réseaux et la phrase « racines » des fiches de plantes
+- **Où** : `encyclopedie`
+- **Monde** : full
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : quatre fiches de réseau ; une phrase sur les racines pour chaque espèce du catalogue
+- **État** : à tester
+
+### EX-39 — Le trou creusé montre la terre, ses étages, l'eau, les racines et les fils, sans chiffre
+- **Sert** : UC-8
+- **Sprint** : `sprint_lire_sous_terre`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : la vue dans le trou, sur une tuile de sable, une d'argile et une terre mince sur roche
+- **Où** : écran de jeu, palier ×16
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : le temps du geste
+- **Seuil** : Nico dit sans aide laquelle est sèche, laquelle a un fond de roche, et où sont les racines
+- **État** : à jouer par Nico
+
+### EX-40 — La soif et le sol se lisent à l'œil pendant un été sec
+- **Sert** : UC-3, UC-4, UC-9
+- **Sprint** : `sprint_lire_sous_terre`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : la couleur de la terre et le port des plantes, semaine après semaine
+- **Où** : écran de jeu, palier ×8
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : 12 semaines d'été sec
+- **Seuil** : Nico dit sans info-bulle quelle plante a soif et quelle terre garde l'eau
+- **État** : à jouer par Nico

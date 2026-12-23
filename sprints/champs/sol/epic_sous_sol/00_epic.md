@@ -12,10 +12,15 @@
 - **Réseau fongique qui ne reçoit pas les sucres payés par la plante** : D142 (a).
 
 ## Sprints, dans l'ordre
-Pressentis, à fixer à l'étape 2 : sous-sol commun ; réseaux fongiques ; trois profondeurs et eau ; relève des vivaces ; ce qu'on en voit.
+Ordre proposé, à faire juger par le scrummaster (mission 2).
 
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
+| `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | à faire | |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à faire | |
+| `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
+| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
+| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -124,15 +129,14 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 ## §REPRISE
 Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** L'essai retenu est donc E (`trefle pieds brins souche menu2`).
 Dans l'ordre :
-1. **Lire l'essai G** (E + `age2` : violette et menthe grainent la deuxième année, DEC-25) et la référence lancée AVEC lui, dix ans, trois graines :
-   `/tmp/claude-1000/s/053119574077/scratchpad/copie/data/code/res/{G,ref}_{42,7,2026}.txt` (lignes `AN`, `graine`), à copier dans `mesures/resultats/releve_dix_*`.
-   Perdus : refaire la copie (`mesures/essai_moteur.md`), puis `./lance.sh G 520 trefle pieds brins souche menu2 age2` et, en même temps, `python3 -B releve_vraie_vitesse.py <graine> 520 ref`.
-   Critère : au moins 30 vivaces sur 36 par graine, aucune espèce au-dessus de 100 pieds, calcul total sous +20 % (DEC-3) : le comparer entre G et `ref`, lancés ensemble.
-2. S'il reste une espèce au-dessus de 100 : la freiner par SON besoin (DEC-25), jamais par une règle générale. S'il faut un effet visible en jeu, le demander à Nico.
+1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
+   Vivaces 36 / 33 / 33 sur 36 contre 25 / 22 / 24 ; plus nombreuse : violette 68, fraisier 82, bambou 75 ; calcul total −5 / +5 / −8 % [dix ans, graines 42 / 7 / 2026, lancés ensemble].
+   **À DIRE à Nico** : la dernière année seule, la semaine médiane coûte +41 / +27 / +5 % [mêmes essais], donc au-dessus de DEC-3 en fin de partie ; la faune, première dépense, est à accélérer (DEC-3 le prévoit).
 3. Parasite : réglé en graines 7 et 2026 (0,003 à dix ans), encore 0,000 en graine 42 [essai E]. À reprendre dans la fiche du réseau, une exigence le vérifie.
 4. Compléter `dossiers/06_releve.md` (section des dix ans) et `05_champignons.md` avec ces chiffres.
-5. `02_exigences.md` : brouillon complet dans `mesures/brouillon_exigences.py` (40 exigences, dont trois pour DEC-31 et DEC-32, à relire). Il écrit le fichier et remplit les renvois du cahier : `ecrire({...})` avec `@VIVACES`, `@S_VIVACES`,
-   `@S_ENVAHIR` à fixer d'après les dix ans. Le lancer depuis le dossier de l'epic, puis `controle.py exigences`. Il lui faut le tableau des sprints ci-dessus rempli.
+5. FAIT : `02_exigences.md` écrit (40, contrôle conforme) par `mesures/brouillon_exigences.py`, à relancer depuis le dossier de l'epic si on y touche. EX du budget : +20 % sur dix ans ET sur la dixième année
+   seule ; l'essai G ne tient pas encore la seconde (+24 % en moyenne [médianes de la dernière année, n=3 graines]) : `sprint_releve_vivaces` finit par accélérer la faune.
+   EN COURS : scrummaster mission 1, puis mission 2. Écrire ici ses constats et ce qu'on en fait.
 6. Sprints pressentis, à faire juger par le scrummaster (missions 1 et 2) : `sprint_sous_sol_commun` (cellules du monde, partage, levée en surface, terrain par graine) ; `sprint_trois_profondeurs`
    (eau, minéraux, froid, profondeur héritée, couleur de la terre, flétrissement, pourpre) ; `sprint_reseaux_fongiques` ; `sprint_releve_vivaces` ; `sprint_lire_sous_terre` (carnet, encyclopédie, trou).
    La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les quatre premiers, à annoncer. Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.

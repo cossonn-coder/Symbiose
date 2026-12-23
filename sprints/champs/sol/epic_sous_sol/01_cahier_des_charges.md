@@ -27,53 +27,53 @@ de garder ses vivaces et ses arbres dix ans, sans jardinier.
 - **Situation** : monde complet, un pommier planté près du bord de sa tuile.
 - **Nico fait** : il regarde l'état du pommier, puis enrichit et arrose la terre de l'autre côté de l'allée.
 - **Nico voit** : le pommier n'est plus dit affamé du seul fait qu'il est au bord ; il profite de la terre soignée en face.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-5, EX-6, EX-32
 
 ### UC-2 — Je sème au pied d'un arbre
 - **Situation** : une terre pleine de racines, mais claire en surface.
 - **Nico fait** : il y sème, ou y laisse venir les graines du jardin.
 - **Nico voit** : la graine lève ; la jeune plante pousse moins bien qu'en pleine terre si l'eau ou la nourriture manquent, pas parce que la place est « prise ».
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-7, EX-8
 
 ### UC-3 — Un été sans pluie
 - **Situation** : plusieurs semaines sèches, sans arrosage.
 - **Nico fait** : il regarde la terre et les plantes, semaine après semaine.
 - **Nico voit** : le dessus sèche d'abord ; les plantes à racines courtes flétrissent avant celles qui vont au fond.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-9, EX-10, EX-11, EX-12, EX-37, EX-40
 
 ### UC-4 — Après les grosses pluies
 - **Situation** : un printemps ou un automne très arrosé, sur des tuiles de sable, de terre et d'argile.
 - **Nico fait** : il regarde la terre sécher, loin de la mare et près de la rivière.
 - **Nico voit** : la terre sombre s'éclaircit, le sable d'abord, l'argile en dernier ; plus de plantes noyées sur une tuile ordinaire ; les rives ne sont
   plus à sec ; la mare et ses plantes de tourbe restent.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-13, EX-14, EX-15, EX-16, EX-17, EX-40
 
 ### UC-5 — Je bêche là où vivent les champignons
 - **Situation** : une terre jamais travaillée, avec un réseau bien installé.
 - **Nico fait** : il en bêche une partie et laisse le reste.
 - **Nico voit** : les champignons disparaissent de la partie bêchée, puis reviennent peu à peu depuis le bord resté intact.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-21, EX-22, EX-23, EX-27, EX-37
 
 ### UC-6 — La moutarde, puis le plantain
 - **Situation** : deux carrés de terre pauvre en phosphore ; un an de moutarde sur l'un, de blé sur l'autre.
 - **Nico fait** : il y met ensuite du plantain.
 - **Nico voit** : le réseau est plus faible après la moutarde, et le plantain y démarre moins bien.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-20, EX-24, EX-25, EX-26, EX-37
 
 ### UC-7 — Dix ans sans jardinier
 - **Situation** : monde complet, trois graines de monde différentes, automate éteint.
 - **Nico fait** : il laisse passer dix ans, puis lit la chronique (Maj+C).
 - **Nico voit** : chaque vivace bien placée est encore là, avec des plantes jeunes parmi les vieilles ; ni l'achillée, ni l'ortie, ni le bambou n'ont tout pris.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-28, EX-29, EX-30, EX-31, EX-33, EX-34, EX-35, EX-36
 
 ### UC-8 — Je creuse, et je vois sous la terre (en dernier, pas une priorité)
 - **Situation** : n'importe quel endroit du jardin, bêche ou autre outil à creuser en main.
 - **Nico fait** : il creuse.
 - **Nico voit** : le trou laisse voir la terre de cette tuile, ses profondeurs, son humidité, les racines et les champignons ; aucun chiffre.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-38, EX-39
 
 ### UC-9 — La même plante dans deux terres
 - **Situation** : une tuile de sable et une tuile d'argile, la même espèce plantée dans les deux, même temps qu'il fait.
 - **Nico fait** : il laisse passer une saison pluvieuse, puis une saison sèche, sans intervenir.
 - **Nico voit** : deux histoires différentes : le sable pardonne la pluie et punit la sécheresse, l'argile fait l'inverse.
-- **Exigences** : à écrire à l'étape 2
+- **Exigences** : EX-3, EX-4, EX-18, EX-19, EX-40

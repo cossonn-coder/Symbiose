@@ -49,8 +49,11 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 
 ## Dix ans, avec toutes ces corrections
 - **Les vivaces restent** : 33 à 36 sur 36, contre 22 à 25 aujourd'hui [dix ans, n=3 graines].
-- **Violette et menthe montaient trop** : 64 à 140 et 38 à 174 pieds [dix ans, n=3 graines]. L'essai les laissait grainer dès la première année, contre DEC-25 : à refaire avec la deuxième.
-- **Le trèfle s'efface** : 1 à 4 pieds [dix ans, n=3 graines]. Personne ne fauche, l'herbe et les touffes lui font de l'ombre.
+- **Aucune espèce ne prend tout** : fraisier 82 pieds au plus, bambou 75, menthe 72, violette 68 [dix ans, n=3 graines]. Le bambou monte encore, d'environ 10 pieds par an [n=3 graines].
+- **La première année sans graines compte** : quand violette et menthe grainaient tout de suite, elles montaient à 140 et 174 pieds [dix ans, n=3 graines].
+- **Le trèfle recule** : 2 à 7 pieds [dix ans, n=3 graines]. Personne ne fauche, l'herbe et les touffes lui font de l'ombre.
+- **Manquent encore**, dans un ou deux jardins sur trois : armoise, fétuque, framboisier et myrtille.
+- **Le calcul** : 8 % de moins à 5 % de plus sur dix ans, mais 5 à 41 % de plus la dernière année, car le jardin est plus plein [serveur, n=3 graines, lancés ensemble].
 
 ## Les options : le gel de printemps
 - **A. Le gel brûle les feuilles, la souche repart** : fraisier, menthe, ortie, bambou, consoude, violette. Seul un froid extrême les tue. Le paillis garde son utilité : il sauve les feuilles.

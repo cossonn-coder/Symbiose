@@ -1,0 +1,52 @@
+  AN 1 plantes 270 vivaces 35 manquent ['violette'] {'trefle': 107, 'achillee': 5, 'ortie': 2, 'bambou': 46, 'lierre': 1, 'menthe': 4, 'violette': 0, 'fraisier': 4, 'framboisier': 1, 'thym': 1, 'lavande': 1, 'armoise': 1, 'consoude': 1}
+  AN 2 plantes 394 vivaces 33 manquent ['menthe', 'myrtille', 'violette'] {'trefle': 119, 'achillee': 3, 'ortie': 6, 'bambou': 125, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 4, 'framboisier': 1, 'thym': 1, 'lavande': 1, 'armoise': 1, 'consoude': 1}
+  AN 3 plantes 436 vivaces 30 manquent ['fraisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 162, 'achillee': 2, 'ortie': 8, 'bambou': 125, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 1, 'thym': 0, 'lavande': 0, 'armoise': 1, 'consoude': 1}
+  AN 4 plantes 392 vivaces 30 manquent ['fraisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 79, 'achillee': 2, 'ortie': 13, 'bambou': 126, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 1, 'thym': 0, 'lavande': 0, 'armoise': 1, 'consoude': 1}
+  AN 5 plantes 448 vivaces 29 manquent ['fraisier', 'framboisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 122, 'achillee': 2, 'ortie': 18, 'bambou': 121, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 0, 'thym': 0, 'lavande': 0, 'armoise': 1, 'consoude': 1}
+  AN 6 plantes 364 vivaces 27 manquent ['achillee', 'drosera', 'fraisier', 'framboisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 89, 'achillee': 0, 'ortie': 19, 'bambou': 80, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 0, 'thym': 0, 'lavande': 0, 'armoise': 1, 'consoude': 1}
+  AN 7 plantes 340 vivaces 27 manquent ['achillee', 'drosera', 'fraisier', 'framboisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 74, 'achillee': 0, 'ortie': 29, 'bambou': 77, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 0, 'thym': 0, 'lavande': 0, 'armoise': 1, 'consoude': 1}
+  AN 8 plantes 373 vivaces 25 manquent ['achillee', 'armoise', 'consoude', 'drosera', 'fraisier', 'framboisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 99, 'achillee': 0, 'ortie': 31, 'bambou': 83, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 0, 'thym': 0, 'lavande': 0, 'armoise': 0, 'consoude': 0}
+  AN 9 plantes 343 vivaces 25 manquent ['achillee', 'armoise', 'consoude', 'drosera', 'fraisier', 'framboisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 100, 'achillee': 0, 'ortie': 31, 'bambou': 68, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 0, 'thym': 0, 'lavande': 0, 'armoise': 0, 'consoude': 0}
+  AN 10 plantes 360 vivaces 25 manquent ['achillee', 'armoise', 'consoude', 'drosera', 'fraisier', 'framboisier', 'lavande', 'menthe', 'myrtille', 'thym', 'violette'] {'trefle': 86, 'achillee': 0, 'ortie': 31, 'bambou': 89, 'lierre': 1, 'menthe': 0, 'violette': 0, 'fraisier': 0, 'framboisier': 0, 'thym': 0, 'lavande': 0, 'armoise': 0, 'consoude': 0}
+graine 42 référence : 10 ans, plantes 360, vivaces posées encore là 25 sur 36, CPU 9.3 min, semaine médiane an 5 1128 ms, dernier an 880 ms
+disparues : achillee, armoise, consoude, drosera, fraisier, framboisier, lavande, menthe, myrtille, thym, violette
+les plus nombreuses : [('bambou', 89), ('trefle', 86), ('minette', 44), ('ortie', 31), ('paturin', 27), ('dactyle', 18), ('pissenlit', 16), ('plantain', 15)]
+  achillee     nées    0  chaque année [5, 3, 2, 2, 2, 0, 0, 0, 0, 0]
+  armoise      nées    1  chaque année [1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+  aulne        nées    0  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  bambou       nées 3880  chaque année [46, 125, 125, 126, 121, 80, 77, 83, 68, 89]
+  bouleau      nées    1  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  cerisier     nées    2  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  charme       nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  chene        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  consoude     nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+  dactyle      nées   68  chaque année [11, 14, 13, 18, 18, 19, 10, 13, 13, 18]
+  drosera      nées    0  chaque année [2, 2, 2, 1, 1, 0, 0, 0, 0, 0]
+  fetuque      nées   67  chaque année [3, 2, 5, 9, 11, 9, 17, 18, 8, 9]
+  figuier      nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  fraisier     nées   13  chaque année [4, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+  framboisier  nées    2  chaque année [1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+  frene        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  hetre        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  jasmin       nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  lavande      nées    0  chaque année [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+  lierre       nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  menthe       nées   23  chaque année [4, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  minette      nées  292  chaque année [13, 33, 40, 57, 60, 48, 44, 49, 38, 44]
+  myrtille     nées    0  chaque année [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  noisetier    nées    2  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  noyer        nées    4  chaque année [1, 1, 1, 1, 2, 3, 1, 1, 1, 1]
+  ortie        nées   43  chaque année [2, 6, 8, 13, 18, 19, 29, 31, 31, 31]
+  paturin      nées  190  chaque année [11, 24, 25, 33, 34, 30, 22, 14, 21, 27]
+  pissenlit    nées  101  chaque année [6, 9, 10, 10, 13, 21, 20, 21, 20, 16]
+  plantain     nées  103  chaque année [3, 10, 8, 11, 16, 13, 20, 17, 14, 15]
+  pommier      nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  sapin        nées    1  chaque année [1, 1, 1, 1, 1, 1, 2, 2, 2, 2]
+  saule        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  sphaigne     nées    0  chaque année [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  thym         nées    0  chaque année [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+  trefle       nées 1233  chaque année [107, 119, 162, 79, 122, 89, 74, 99, 100, 86]
+  violette     nées    0  chaque année [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+bambou tuiles {'NO': 89} parcelles couvertes 71
+ortie tuiles {'N': 4, 'O': 4, 'E': 2, 'S': 20, 'SE': 1} parcelles couvertes 31
+achillee tuiles {} parcelles couvertes 0

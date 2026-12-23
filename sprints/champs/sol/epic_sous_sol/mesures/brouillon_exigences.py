@@ -6,7 +6,7 @@ METEO = "temps imposé : option `temps_impose` de `init`, à ajouter au pont par
 E = [
 # ---- règles
 ("La même graine de monde donne deux fois le même jardin","règle : golden",S1,R,"machine","le snapshot complet de deux parties identiques","`step_week` → `snapshot`","full","42, 7","30 semaines","aucune différence"),
-("Une semaine du jeu ne coûte pas plus de 20 % de plus qu'avant l'epic","règle : budget de tick",S4,R,"machine","temps processeur du serveur pour dix ans, rapporté à la même partie jouée sur le commit de départ de l'epic, les deux lancées ensemble","temps processeur du sous-processus du pont, automate éteint","full",G3,"520 semaines","moyenne des trois rapports ≤ 1,20"),
+("Une semaine du jeu ne coûte pas plus de 20 % de plus qu'avant l'epic","règle : budget de tick",S4,R,"machine","temps processeur du serveur pour dix ans, rapporté à la même partie jouée sur le commit de départ de l'epic, les deux lancées ensemble","temps processeur du sous-processus du pont, automate éteint","full",G3,"520 semaines","moyenne des trois rapports ≤ 1,20 sur les dix ans, et ≤ 1,20 sur la seule dixième année"),
 # ---- S1 sous-sol commun
 ("Deux graines de monde donnent deux terrains","UC-9",S1,N,"machine","relief, humus et profondeurs de chaque tuile, à l'ouverture","`fields` → `altitude` et `om_active` ; `world.tiles[].profil` (surface, milieu, fond), à ajouter au pont par `%s`"%S1,"full",G3,"0 semaine","`altitude` diffère sur au moins 6 tuiles sur 8 entre deux graines ; au moins 5 profils différents en tout"),
 ("La nature du dessus de chaque tuile ne change pas","UC-9",S1,R,"machine","le type de sol des huit tuiles","`world.tiles[].soil`","full",G3,"0 semaine","le même que sur le commit de départ, pour les huit tuiles"),
@@ -65,3 +65,8 @@ def ecrire(subs):
         m = re.match(r"UC-\d+", b)
         if m: c[k] = re.sub(r"- \*\*Exigences\*\* : .*", "- **Exigences** : " + ", ".join(servi.get(m[0], [])), b)
     open("01_cahier_des_charges.md", "w").write("### ".join(c))
+
+if __name__ == "__main__":      # à lancer depuis le dossier de l'epic
+    ecrire({"@VIVACES": "Les vivaces posées à l'ouverture sont encore là dix ans après, sans jardinier",
+            "@S_VIVACES": "au moins 30 espèces sur 36 pour chaque graine ; aujourd'hui 22 à 25",
+            "@S_ENVAHIR": "au plus 100 pieds par espèce, et au plus le tiers des plantes du jardin, pour chaque graine"})
