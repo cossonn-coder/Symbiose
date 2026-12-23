@@ -2,15 +2,18 @@
 **Statut : PROPOSÉ le 2026-12-23, pas encore accordé par Nico.** Exigences : écrites à l'étape 2.
 
 ## But
-Sous la terre, tout se touche : racines, eau et champignons se partagent un seul sous-sol, sans bord de tuile. Le jardin y gagne de garder ses vivaces
-et ses arbres dix ans, sans jardinier.
+La terre est le milieu où tout le reste évolue. Racines, eau et champignons y vivent mêlés, dans un seul sous-sol, sans bord de tuile. Le jardin y gagne
+de garder ses vivaces et ses arbres dix ans, sans jardinier.
 
 ## Dedans
+- **La terre d'abord** (Nico, 2026-12-23) : c'est le milieu, pas un décor. Sable, terre, argile ou roche, humus, structure, acidité, épaisseur : la terre de
+  chaque tuile décide de l'eau gardée, des minéraux offerts, de la profondeur où vont les racines et des champignons qui s'y plaisent. En retour, eux la changent.
 - **Un sous-sol commun** : les racines passent sous les allées, dans la tuile voisine et dans la ceinture ; plusieurs plantes se partagent la même terre.
 - **Les champignons du sol** : plusieurs réseaux décrits par des fiches ; ceux des racines sont nourris par la plante et lui rendent du phosphore.
 - **Trois profondeurs et l'eau** : 0-20, 20-60 et 60-200 cm ; une terre qui garde l'eau sans se noyer, une rivière qui ne vide plus ses rives.
 - **La relève** : des graines qui lèvent, des touffes qui s'étendent, sans qu'une espèce envahisse tout ; les plantes mal placées remises à leur place.
-- **Ce qu'on en voit et ce qu'on en apprend** : terre, plantes, champignons, coupe du terrain, info-bulle, carnet et encyclopédie.
+- **Ce qu'on en voit et ce qu'on en apprend** (Nico, 2026-12-23) : surtout par les signes en surface, l'info-bulle, le carnet et l'encyclopédie. Voir dans le trou
+  qu'on creuse vient en dernier : ce n'est pas une priorité.
 
 ## Dehors
 - les racines qui abîment la maison ; les pots et les bacs, qui gardent leurs parois ;
@@ -63,8 +66,14 @@ et ses arbres dix ans, sans jardinier.
 - **Nico voit** : chaque vivace bien placée est encore là, avec des plantes jeunes parmi les vieilles ; ni l'achillée, ni l'ortie, ni le bambou n'ont tout pris.
 - **Exigences** : à écrire à l'étape 2
 
-### UC-8 — Je regarde sous la terre
-- **Situation** : n'importe quel endroit du jardin.
-- **Nico fait** : il demande la coupe du terrain à cet endroit.
-- **Nico voit** : un dessin des trois profondeurs, avec la terre humide ou sèche, les racines mêlées et les réseaux de champignons ; aucun chiffre.
+### UC-8 — Je creuse, et je vois sous la terre (en dernier, pas une priorité)
+- **Situation** : n'importe quel endroit du jardin, bêche ou autre outil à creuser en main.
+- **Nico fait** : il creuse.
+- **Nico voit** : le trou laisse voir la terre de cette tuile, ses profondeurs, son humidité, les racines et les champignons ; aucun chiffre.
+- **Exigences** : à écrire à l'étape 2
+
+### UC-9 — La même plante dans deux terres
+- **Situation** : une tuile de sable et une tuile d'argile, la même espèce plantée dans les deux, même temps qu'il fait.
+- **Nico fait** : il laisse passer une saison pluvieuse, puis une saison sèche, sans intervenir.
+- **Nico voit** : deux histoires différentes : le sable pardonne la pluie et punit la sécheresse, l'argile fait l'inverse.
 - **Exigences** : à écrire à l'étape 2

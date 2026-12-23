@@ -1,0 +1,5 @@
+g2026 an 1 tick 639 ms, 188 plantes, couvert 97%
+g2026 an 2 tick 770 ms, 218 plantes, couvert 97%
+g2026 an 3 tick 775 ms, 152 plantes, couvert 96%
+g2026 an 4 tick 855 ms, 194 plantes, couvert 96%
+grille en plus, ms par semaine : {'reseau_fongique': 7.4, 'eau': 6.6, 'diffusion_actuelle': 27.5}

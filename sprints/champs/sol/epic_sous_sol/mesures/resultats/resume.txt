@@ -1,0 +1,21 @@
+dernier an, moyenne et étendue sur 3 graines ; pente = ms par semaine et par plante sur 12 années-graines
+TICK                            843 ms   827- 855  part 100.0 %  pente  1.63  corr  0.77  an 1  616
+tick_populations                183 ms   177- 187  part 21.7 %  pente  0.18  corr  0.56  an 1  143
+tick_light                       87 ms    82-  91  part 10.3 %  pente  0.23  corr  0.87  an 1   68
+_apply_uptake                    75 ms    70-  80  part  8.9 %  pente  0.19  corr  0.80  an 1   50
+tick_decomposition               45 ms    43-  48  part  5.4 %  pente  0.04  corr  0.39  an 1   34
+_update_physiology               43 ms    38-  50  part  5.1 %  pente  0.19  corr  0.93  an 1   26
+succession                       43 ms    36-  51  part  5.1 %  pente -0.02  corr -0.24  an 1   39
+tick_seed_bank                   41 ms    40-  42  part  4.8 %  pente  0.02  corr  0.45  an 1   35
+apply_disturbances               39 ms    33-  44  part  4.6 %  pente  0.17  corr  0.90  an 1   22
+tick_diffusion                   31 ms    30-  32  part  3.7 %  pente  0.01  corr  0.42  an 1   27
+_resoudre_conflits               21 ms    17-  24  part  2.5 %  pente  0.08  corr  0.89  an 1   13
+resolve_plant_turn               19 ms    17-  21  part  2.3 %  pente  0.08  corr  0.90  an 1   13
+_tick_butineurs                  19 ms    17-  21  part  2.2 %  pente  0.06  corr  0.67  an 1    9
+grow_plant                       14 ms    13-  15  part  1.7 %  pente  0.03  corr  0.82  an 1   12
+tick_lifecycle_bridges           13 ms    13-  13  part  1.5 %  pente  0.01  corr  0.60  an 1   10
+summary                          12 ms    12-  13  part  1.5 %  pente  0.01  corr  0.43  an 1    9
+tick_abri                        12 ms    10-  13  part  1.4 %  pente -0.00  corr -0.05  an 1   10
+tick_hydrology                    9 ms     8-   9  part  1.0 %  pente  0.01  corr  0.48  an 1    7
+tick_mycelium                     9 ms     8-   9  part  1.0 %  pente  0.01  corr  0.38  an 1    7
+parcelles racinées [1887, 2069, 1671]
