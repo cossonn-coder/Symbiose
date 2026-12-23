@@ -64,3 +64,54 @@ L'enchevêtrement des racines devient celui des réseaux. Une Brassicacée ne l'
 - Trois étages : jusqu'à 3 fois les lectures du prélèvement [estimation, à mesurer sur prototype avant de figer].
 - Le chêne et l'aulne puiseront mieux et grossiront ; les petites plantes au pied des arbres auront plus soif. À mesurer sur 10 ans, 3 seeds.
 - Golden re-figé, annoncé tronçon par tronçon.
+
+## 6. Racines par étage, espèce par espèce (2026-12-23, proposition)
+Calcul : `prototype/table_racines.py` du sprint. La profondeur maximale vient de la source de la ligne ; la répartition suit la courbe de
+[Jackson 1996](https://doi.org/10.1007/BF00333714), Y = 1 - b^d. b des herbes et des arbustes est déduit de sa part dans les 10 premiers cm ; b des arbres est la
+moyenne mondiale (0,966), faute de valeur vérifiée. Donc **les pourcentages sont calculés, pas mesurés**. « Proche » = valeur d'une espèce voisine.
+
+| Espèce | Profondeur max (cm) | 0-20 | 20-60 | 60-200 | Source |
+|---|---|---|---|---|---|
+| Ail | 50 | 72 % | 28 % | 0 % | FAO 56, table 22 |
+| Carotte | 100 | 69 % | 29 % | 3 % | FAO 56, table 22 |
+| Poivron | 100 | 69 % | 29 % | 3 % | FAO 56, table 22 |
+| Tomate | 150 | 68 % | 28 % | 3 % | FAO 56, table 22 |
+| Courgette | 100 | 69 % | 29 % | 3 % | FAO 56, table 22 |
+| Haricot | 70 | 70 % | 29 % | 1 % | FAO 56, table 22 |
+| Fraisier | 30 | 83 % | 17 % | 0 % | FAO 56, table 22 |
+| Menthe | 80 | 69 % | 29 % | 2 % | FAO 56, table 22 |
+| Tournesol | 150 | 68 % | 28 % | 3 % | FAO 56, table 22 |
+| Blé | 180 | 68 % | 28 % | 3 % | FAO 56, table 22 (blé d'hiver) |
+| Framboisier | 120 | 40 % | 41 % | 20 % | FAO 56, table 22 (petits fruits) |
+| Pommier | 200 | 50 % | 38 % | 12 % | FAO 56, table 22 |
+| Cerisier | 200 | 50 % | 38 % | 12 % | FAO 56, table 22 |
+| Seigle | 180 | 68 % | 28 % | 3 % | proche : blé d'hiver, FAO |
+| Moutarde | 150 | 68 % | 28 % | 3 % | proche : colza, FAO |
+| Trèfle | 90 | 69 % | 29 % | 3 % | proche : trèfle d'Alexandrie, FAO |
+| Minette | 90 | 69 % | 29 % | 3 % | proche : trèfle d'Alexandrie, FAO |
+| Dactyle | 100 | 69 % | 29 % | 3 % | proche : ray-grass, FAO |
+| Fétuque rouge | 100 | 69 % | 29 % | 3 % | proche : gazon de saison fraîche, FAO |
+| Plantain lancéolé | 188 | 68 % | 28 % | 3 % | mesuré en champ, Suisse |
+| Achillée millefeuille | 22 | 95 % | 5 % | 0 % | USDA Forest Service |
+| Pissenlit | 46 | 74 % | 26 % | 0 % | Bugwood, cas courant (jusqu'à 460) |
+| Myrtille | 30 | 74 % | 26 % | 0 % | synthèse, 20 à 30 |
+| Bambou traçant | 40 | 76 % | 24 % | 0 % | rhizomes de moso, 4 à 38 |
+| Noisetier | 60 | 49 % | 51 % | 0 % | Oregon State, l'essentiel des racines |
+| Chêne | 240 | 50 % | 38 % | 12 % | LWF Bavière [n=1 arbre] |
+| Hêtre | 180 | 50 % | 38 % | 12 % | Köstler 1968 (autre source : 570 à 620) |
+| Charme | 75 | 54 % | 41 % | 5 % | LWF Bavière, cas courant (200 en sol perméable) |
+| Sapin | 200 | 50 % | 38 % | 12 % | LWF Bavière |
+| Bouleau | 90 | 52 % | 39 % | 8 % | Sinn 1988, essai en substrat homogène |
+| Consoude | 30 | 83 % | 17 % | 0 % | contesté : 30 [n=1 plante] à 180 |
+
+Sources : [FAO 56, table 22](https://www.fao.org/4/x0490e/x0490e0e.htm) (lue en entier, borne haute de la fourchette : sol profond, peu arrosé) ;
+[plantain](https://doi.org/10.3390/agriculture14081352) ; [achillée](https://www.fs.usda.gov/psw/publications/beyers/psw_2010_beyers(montalvo)_NativePlantRecomm.A.millefolium.pdf) ;
+[pissenlit](https://wiki.bugwood.org/Taraxacum_officinale) ; [myrtille](https://bsapubs.onlinelibrary.wiley.com/doi/10.3732/ajb.0800092) ;
+[bambou](https://www.sciencedirect.com/science/article/abs/pii/S0378112721006460) ; [noisetier](https://ir.library.oregonstate.edu/downloads/b8515n876) ;
+[chêne](https://www.lwf.bayern.de/boden-klima/baumartenwahl/172816/) ; [hêtre](https://www.nw-fva.de/fileadmin/nwfva/publikationen/pdf/evers_2015_bodenchemie_und7.pdf) ;
+[charme](https://www.lwf.bayern.de/mam/cms04/boden-klima/dateien/w12_das_wurzelwerk_der_hainbuche.pdf) ;
+[sapin](https://lwf.bayern.de/mam/cms04/boden-klima/dateien/w45_das_wurzelwerk_der_weisstanne.pdf) ;
+[bouleau](http://www.baumstatik.de/wp-content/uploads/53_Zur-Ausbildung-des-Wurzelwerkes-bei-Baeumen-1988.pdf). Hors FAO : lues par extraits de recherche.
+
+**Sans chiffre trouvé, à dire « estimé » dans la fiche** : frêne, aulne (système décrit comme très profond, sans mesure), saule, noyer, figuier, armoise, basilic, bourrache,
+phacélie, bourse-à-pasteur, pâturin annuel, mâche, chanvre, lavande, thym, ortie (pas de pivot), violette, jasmin, lierre, molène, rossolis. La sphaigne est une mousse : pas de racines.

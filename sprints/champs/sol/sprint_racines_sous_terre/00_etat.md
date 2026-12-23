@@ -109,6 +109,6 @@ Référence au PC de Nico (rapport C du 2026-12-23, `full` seed 42, automate bra
 Non mesuré. Le calcul des partages remplace le prélèvement actuel ; le vrai coût vient des plots d'allée ajoutés. Budget : +10 % de tick au plus par tronçon.
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2, G et H aussi ; les deux réglages sont validés et essayés. Profondeurs de racines : premières recherches maigres
-(étude §2), lire en texte intégral FAO 56 table 22 et chercher espèce par espèce. Ensuite : prototype hors
+Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2, G et H aussi ; les deux réglages sont validés et essayés. Profondeurs de racines : table faite (étude §6, 31 espèces avec
+source ou espèce proche, 22 à estimer). Prototype du sprint 1 écrit (`prototype/essai_partage.py`), 10 ans x 3 graines lancés le 2026-12-23 : lire ou relancer. Ensuite : prototype hors
 dépôt du sprint 1 (coût du tick, survie des plantes sur 10 ans, seeds 42, 7, 2026), résultats à Nico, puis figeage. D137 vient après.
