@@ -78,8 +78,18 @@ Vérifié au code le 2026-12-23 (reprise) :
 Manques repérés par Claude, soumis à Nico (PAS validés) : concurrence entre réseaux sur un même plot, retour par spores (vent, faune), succession
 (réseaux de sol jeune puis de sol vieux), geste d'inoculation, bactéries des nodosités (hors registre : ce ne sont pas des champignons).
 
-**Ouvert après E2** (proposé, PAS validé) : (G) plantes sans réseau (Brassicacées) : ne paient que leurs exsudats, ne reçoivent rien, et le réseau
-s'affaiblit sous elles faute d'hôte, sans poison codé (preuves partagées, étude §2) ; (H) la plante réduit sa paie quand le sol est riche en phosphore.
+**G et H acceptées sous condition** (Nico, 2026-12-23 : « si c'est une réalité biologique qui fonctionne dans le moteur, à tester »). (G) plantes sans
+réseau : ne paient que leurs exsudats, ne reçoivent rien, réseau affaibli faute d'hôte. (H) la plante réduit sa paie en sol riche en phosphore.
+- **Biologie** : G et H confirmées, sources et exception (manioc) dans l'étude §2.
+- **Moteur** (`prototype/`, constantes provisoires, une tuile de 6 x 6 plots par cas, N, K et P épinglés sauf mention, seeds 42 / 7 / 2026) :
+  - G marche. Réseau après 2 ans, départ 0,3 : sol nu 0,01, moutarde 0,01, blé 0,25 à 0,37, trèfle 0,10 à 0,18, moutarde + trèfle 0,08 à 0,16 [n=3 seeds, N, P et K libres].
+  - H marche. Plantain, phosphore à 2 fois l'équilibre : paie 0,017 à 0,018 contre 0,133 à 0,139 à l'équilibre, réseau 0,05 contre 0,16 à 0,17 [n=3 seeds].
+  - **L'échange actuel ne rapporte rien** (`MYCO_P_BONUS` 0,4) : plantain en sol pauvre (0,2 fois l'équilibre) -0,1 à +0,3 % de bilan net [n=3 seeds]. À 1,5 : +14 à
+    +15 % [n=3 seeds]. À 3,0 : rien de plus. À l'équilibre, quelle que soit la force, la plante perd 5 % [n=3 seeds] : elle paie pour un phosphore qui ne lui manque pas.
+  - Le haricot n'y gagne pas : -4 à -2 % en sol pauvre à 1,5 [n=3 seeds]. Rotation blé puis haricot contre moutarde puis haricot : pas d'avantage net [n=3 seeds].
+  - Le phosphore manque vraiment dans le monde `full` : il limite 93 plantes sur 260, 37 sur 171, 67 sur 130 à la semaine 104 [seeds 42 / 7 / 2026, moteur actuel].
+- **Proposé, à valider par Nico** : `MYCO_P_BONUS` vers 1,5 ; paie réduite dès que le phosphore ne limite plus (0,6 fois l'équilibre), et non au-delà de l'équilibre.
+- Au code : `EXSUD` et paie sont un seul flux X ; le prototype en fait deux moitiés [part supposée]. L'eau rendue par le réseau n'est pas testée (sprint 3).
 
 ## Découpage pressenti : trois sprints en série (à figer un par un)
 1. Sous-sol commun : sol des allées et de la ceinture, racines denses au pied, partage simultané, plus de refus « racine déjà là ».
@@ -90,5 +100,6 @@ s'affaiblit sous elles faute d'hôte, sans poison codé (preuves partagées, ét
 Non mesuré. Le calcul des partages remplace le prélèvement actuel ; le vrai coût vient des plots d'allée ajoutés. Budget : +10 % de tick au plus par tronçon.
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2 aussi (11, 12) ; reprendre à G et H. Ensuite : prototype hors
+Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2, G et H aussi ; faire valider les deux réglages proposés sous E2. Profondeurs de racines : premières recherches maigres
+(étude §2), lire en texte intégral FAO 56 table 22 et chercher espèce par espèce. Ensuite : prototype hors
 dépôt du sprint 1 (coût du tick, survie des plantes sur 10 ans, seeds 42, 7, 2026), résultats à Nico, puis figeage. D137 vient après.

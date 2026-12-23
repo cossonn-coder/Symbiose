@@ -31,6 +31,12 @@
   [Anthony 2020](https://esajournals.onlinelibrary.wiley.com/doi/10.1002/ecs2.3100)). Elle n'est pas sans champignon : *Colletotrichum tofieldiae* vit dans les
   racines de l'arabette, même famille, et lui apporte du phosphore en sol pauvre ([Hiruma 2016](https://www.cell.com/fulltext/S0092-8674(16)30130-1)).
   Une fiche possible plus tard.
+- **Sans hôte, le réseau décline** : après des Brassicacées, la culture suivante est moins colonisée ; mêlées à des légumineuses ou des graminées, l'effet
+  est compensé ([couverts végétaux](https://pmc.ncbi.nlm.nih.gov/articles/PMC13841686)). Lin après colza : 2 à 3 fois moins colonisé qu'après blé, sur deux sites
+  ([Manitoba](https://cdnsciencepub.com/doi/10.4141/CJPS10136)).
+- **Sol riche en phosphore : la plante freine l'association**, sans doute pour garder ses sucres ([Breuillin 2010](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1365-313X.2010.04385.x)).
+  Pas universel : le manioc ne le fait pas toujours ([étude 2021](https://frontiersin.org/articles/10.3389/fpls.2021.693037/full)).
+- **L'échange peut porter la plus grande part du phosphore** de la plante ([synthèse 2013](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2013.00533/pdf)).
 - **« Les arbres se nourrissent par le réseau » n'est pas établi** : preuves faibles en forêt, effets sur les jeunes plants le plus souvent neutres
   ([Karst 2023](https://www.ualberta.ca/en/folio/2023/02/do-trees-really-talk-to-each-other-through-underground-fungal-networks.html)).
   Ne pas coder de transfert de sucres d'arbre à arbre.
