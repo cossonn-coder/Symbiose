@@ -477,6 +477,7 @@ namespace Symbiose
 				var pl = snap["player"].AsGodotDictionary();
 				_vigueur = pl["vigueur"].AsDouble();
 				_vigueurMax = pl["vigueur_max"].AsDouble();
+				LireCorps(pl);    // faim, forme, repos en mots (Corps.cs)
 				LireAppris(pl);   // signes / bêtes appris → info-bulle (⑦)
 				LireVision(pl);   // vision psychédélique (sol qui respire ⑧, Vision.cs)
 				// Fenêtre météo, girouette, anémomètre (0.6.28) : masqués tant que faux.

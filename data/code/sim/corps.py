@@ -3,8 +3,10 @@ SYMBIOSE — sim/corps.py
 Le CORPS du jardinier (D192, `docs/joueur/vigueur/conception_economie_vigueur.md` §3) :
 il s'entraîne en travaillant, récupère en se reposant, a faim avec le temps.
 
-Quatre nombres, rangés dans la tranche Vigueur du joueur (`st["corps"]`) :
+Cinq nombres, rangés dans la tranche Vigueur du joueur (`st["corps"]`) :
   - `effort`       : Vigueur débitée par ses gestes depuis le dernier passage de semaine ;
+  - `effort_avant` : celui de la semaine écoulée. Le pont y lit la fatigue (l'effort en
+                     cours vient d'être remis à zéro) ; aucun calcul ne s'en sert ;
   - `forme`        : endurance [0, 1], qui suit LENTEMENT l'effort hebdomadaire ;
   - `forme_record` : meilleure forme jamais atteinte (la mémoire du corps) ;
   - `faim`         : [0, 1], 1 = ventre vide.
@@ -31,7 +33,7 @@ RENDU_VENTRE   = 20.0      # Vigueur qu'un ventre vide peut tirer d'un repas, au
 
 def nouveau() -> dict:
     """Corps de départ : ni entraîné ni fatigué, le ventre vide."""
-    return {"effort": 0.0, "forme": 0.0, "forme_record": 0.0, "faim": 1.0}
+    return {"effort": 0.0, "effort_avant": 0.0, "forme": 0.0, "forme_record": 0.0, "faim": 1.0}
 
 
 def noter_effort(corps: dict, vigueur_debitee: float) -> None:
@@ -78,5 +80,5 @@ def avancer_semaine(corps: dict) -> float:
     corps["forme"] = _forme_suivante(corps["forme"], corps["forme_record"], charge)
     corps["forme_record"] = max(corps["forme_record"], corps["forme"])
     corps["faim"] = min(1.0, corps["faim"] + FAIM_SEMAINE)
-    corps["effort"] = 0.0
+    corps["effort_avant"], corps["effort"] = corps["effort"], 0.0
     return RECHARGE_FORME * corps["forme"] + RECHARGE_REPOS * repos

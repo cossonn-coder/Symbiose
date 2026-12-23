@@ -95,7 +95,14 @@ namespace Symbiose
 			// du serveur. Chiffres au HUD = assumé PROVISOIRE (philo #5 : le HUD
 			// final passera par des indices visuels, ceci est l'instrument de
 			// validation de la tranche).
-			_actionLabel = new Label { Position = new Vector2(16f, 52f) };
+			// Ligne bornée à l'écran : avec les mots du corps (D192 ④), la phrase la plus longue
+			// (une greffe qui prend) passe à la ligne au lieu de sortir par la droite.
+			_actionLabel = new Label
+			{
+				Position = new Vector2(16f, 52f),
+				CustomMinimumSize = new Vector2(1888f, 0f),
+				AutowrapMode = TextServer.AutowrapMode.WordSmart,
+			};
 			_actionLabel.AddThemeFontSizeOverride("font_size", 20);
 			_actionLabel.AddThemeColorOverride("font_color", Colors.White);
 			_actionLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
@@ -270,7 +277,7 @@ namespace Symbiose
 		{
 			if (_actionLabel == null) return;
 			string vig = _vigueur < 0 ? "Vigueur —"
-				: $"Vigueur {_vigueur:F0}/{_vigueurMax:F0}";
+				: $"Vigueur {_vigueur:F0}/{_vigueurMax:F0}{_corpsMots}";
 			string geste;
 			if (_gesteIndex < 0)
 				geste = "aucun (Tab, 1..9 ou Q)";

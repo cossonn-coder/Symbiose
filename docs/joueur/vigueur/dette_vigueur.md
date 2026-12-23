@@ -7,5 +7,6 @@
 
 | Dette | Libellé court |
 |---|---|
-| [D85](../../../DETTE.md) | Vigueur : régénération trop lente, maximum qui ne monte pas |
-| [D192](../../../DETTE.md) | Économie de la Vigueur du joueur (conçue, à implémenter) |
+| [D85](../../../DETTE.md) | Vigueur : bonus de maîtrise faible sur le maximum et la recharge (la recharge trop lente est traitée par D192) |
+| [D192](../../../DETTE.md) | Économie de la Vigueur du joueur (close côté code, F5 attendu) |
+| [D195](../../../DETTE.md) | `qi_local` compte les racines hors tuile comme un sol à zéro (pommier de bord sous-nourri) |

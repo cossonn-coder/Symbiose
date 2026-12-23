@@ -66,8 +66,8 @@ def test_opt_in():
     check("sans corps : rien n'est créé, recharge = REGEN_BASE",
           "corps" not in st and st["courante"] == 60.0 + V.REGEN_BASE)
     c = V.ensure_corps(gs, J)
-    check("départ 0, 0, 0, ventre vide",
-          c == {"effort": 0.0, "forme": 0.0, "forme_record": 0.0, "faim": 1.0})
+    check("départ sans effort ni forme, ventre vide",
+          c == {"effort": 0.0, "effort_avant": 0.0, "forme": 0.0, "forme_record": 0.0, "faim": 1.0})
     c["forme"] = 0.4
     check("ensure_corps rend le corps existant", V.ensure_corps(gs, J)["forme"] == 0.4)
     for config in ("smoke", "full"):

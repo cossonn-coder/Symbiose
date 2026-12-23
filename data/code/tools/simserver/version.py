@@ -1134,7 +1134,11 @@ from __future__ import annotations
 #       remplissage partiel possible) ; `construire` prend `couvercle` et `cerclage` avec
 #       `tonne?` ; `player.appentis.bois_couvercle` / `bois_cerclage` (booléens). Catalogue :
 #       objet `tonne`, type NEUF `a_poser` (aussi dans `player.boite.colis`). Golden neutre.
-ENGINE_VERSION = "0.6.49"
+# 0.6.50 (ÉCONOMIE DE LA VIGUEUR ④, D192 §4) : `player.corps` = {faim, forme, repos}, trois
+#       MOTS choisis ici (`corps_pont.py`), aucun nombre ; None si le joueur n'a pas de
+#       corps. faim `rassasié` | `un creux` | `affamé` ; forme `rouillé` | `en forme` |
+#       `endurci` ; repos `reposé` | `au travail` | `fourbu`. Golden neutre.
+ENGINE_VERSION = "0.6.50"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

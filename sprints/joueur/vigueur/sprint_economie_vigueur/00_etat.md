@@ -8,7 +8,7 @@ Doc qui fait foi : `docs/joueur/vigueur/conception_economie_vigueur.md`. Golden 
 | ① le corps (effort, forme, repos, recharge) | `01_corps.md` | FAIT (moteur) |
 | ② la faim et les fiches | `02_faim.md` | FAIT (moteur + phrases du pont) |
 | ③ banc de calibrage | `03_banc_calibrage.md` | FAIT (aucune constante changée ; un critère non tenu en jeu, décision à prendre) |
-| ④ pont + vue + recette F5 | `04_pont_vue.md` | à faire |
+| ④ pont + vue + recette F5 | `04_pont_vue.md` | FAIT (F5 attendu) |
 
 ## Sujet
 D'où vient la Vigueur du joueur, ce que coûtent les gestes, ce que rend une récolte. Débloque D137
@@ -194,7 +194,41 @@ Le bonus de maîtrise (recharge et maximum) vaut × 1,03 à accumulation 1, × 1
 - **Vérifié** : golden `bce813af…` et `vigueur_hash.txt` inchangés ; `test_golden`, `test_vigueur`, `test_corps` (44/44), `test_nourriture` (29/29), `test_fruits`,
   `test_automate_banc`, `test_sim_server` verts. Dans `sim/`, seuls des commentaires ont changé. Pas de C#.
 
+## Tronçon ④ — pont et vue : FAIT
+- **Contrat de pont 0.6.50** : `player.corps` = `{faim, forme, repos}`, trois mots, aucun nombre ; `null` si le joueur n'a pas de corps.
+  Choisis dans `tools/simserver/corps_pont.py` (neuf) ; la vue recopie (`world/WorldView.Corps.cs`, neuf).
+
+| | bas | milieu | haut | bornes |
+|---|---|---|---|---|
+| faim | rassasié | un creux | affamé | 0,3 (celle de « le ventre est plein ») et 0,9 [placeholders] |
+| forme | rouillé | en forme | endurci | 0,3 et 0,7 [placeholders] |
+| repos | reposé | au travail | fourbu | effort de 15 et de 30 par semaine, les bornes du moteur [placeholders] |
+
+- Travail régulier de 25 par semaine : « en forme » à la 4e semaine, « endurci » à la 14e [calcul, corps neuf, effort constant].
+- **Écart 1, le mot du repos** : le passage de semaine remet l'effort à zéro juste avant l'envoi du snapshot. Lu seul, le mot aurait dit
+  « reposé » après la pire semaine. Le corps garde donc `effort_avant` (`sim/corps.py`), lu par le pont seul, et le mot suit le plus fort
+  des deux efforts : il faut une semaine calme ENTIÈRE pour être « reposé », celle qui vient de recharger davantage.
+- **Écart 2, le bandeau** : avec les mots, la phrase la plus longue trouvée (une greffe qui prend) demande 1 903 px [police de la VM] pour 1 888
+  disponibles. La ligne passe maintenant à la ligne au bord de l'écran. La 2e ligne recouvre alors la légende de la heatmap F6, si elle est ouverte.
+- **Reliquat, le carnet (point 3 du kickoff)** : NON fait. Il faudrait la mémoire des paliers déjà vus, une ligne et son lecteur, un concept neuf
+  et quatre textes ; sans eux, la note dirait « Quelque chose s'est passé du côté de le couvert ». Noté dans D192.
+- **À savoir** : sous « Vigueur infinie », rien n'est débité, donc les mots restent « rouillé, reposé ». En jeu, un fruit rend peu
+  (tronçon ②), donc « affamé » reste affiché longtemps : à juger au F5.
+- Snapshot avant / après (monde `full`, seed 42, 6 semaines, bêche prise puis 18 bêchages) : identique, hors `player.corps`, version du pont et mesures de `perf`.
+- **Vérifié** : golden `bce813af…` et `vigueur_hash.txt` inchangés ; `test_golden`, `test_vigueur`, `test_corps` (44/44), `test_nourriture` (29/29),
+  `test_sim_server` (section 31 neuve : `tests/simserver/corps.py`) verts. 184 suites lancées
+  (`tests/` et `tests/bancs/`, sans `test_epaisseur_500ans`), 173 vertes. Les 11 rouges (`test_infobulle_vivant`, `test_peripherie`, `test_population`
+  et 8 bancs, la liste du ②) ont les mêmes échecs sur une copie de HEAD (`aeef1a24`).
+  Build C# vert, 0 avertissement. Captures regardées : ligne normale, puis mots les plus longs avec deux phrases longues (texte forcé le temps de la capture).
+
+## §F5 — recette pour Nico
+1. **Dans les Paramètres, couper « Vigueur infinie (test) »** avant de lancer. Sinon rien de ce sprint ne se sent.
+2. Travailler beaucoup quelques semaines : le mot de la forme change, la Vigueur revient plus vite.
+3. Ne rien faire une semaine : elle revient plus vite encore.
+4. Manger plusieurs fruits de suite : le dernier rend beaucoup moins, le ventre est plein ; la semaine suivante, l'appétit revient.
+   *(Avec les fruits d'aujourd'hui, il en faut beaucoup pour remplir le ventre : voir le tronçon ②.)*
+5. Comparer une pomme et une cerise.
+
 ## §REPRISE
-Prochain tronçon : ④ `04_pont_vue.md`. Décision en attente, non bloquante pour le ④ mais à prendre avant D137 : corriger ou non
-`qi_local` (tronçon ③, « Cause de la pomme pauvre »).
-Lire `CLAUDE.md`, ce fichier, le doc de conception, puis le premier kickoff « à faire ». Après le sprint : `/conception D137`.
+**SPRINT CLOS CÔTÉ CODE le 2026-12-23**, F5 de Nico attendu (§F5). Reste à trancher par Nico : [D195](../../../../DETTE.md), `qi_local` hors tuile,
+avant ou pendant D137. Suite : D137 peut reprendre, `sprints/joueur/gestes/sprint_recolte_gardee/`.

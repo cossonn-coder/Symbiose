@@ -41,6 +41,7 @@ from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.3
 from .etabli_pont import bloc_etabli, bloc_mains   # intérieur atelier ① (0.6.45), mini-jeux ① (0.6.46)
 from .atelier_pont import bloc_atelier             # atelier bâti ① (0.6.41)
 from .tonne_pont import bloc_tonnes                # tonne à eau ① (0.6.49)
+from .corps_pont import bloc_corps                 # économie de la Vigueur ④ (0.6.50)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
 from sim.appentis_lieu import lire as appentis_lieu  # appentis visible ① (0.6.37)
 from sim.abri_lieu import lire as abri_lieu          # abri de jardin ① (0.6.44)
@@ -595,6 +596,7 @@ class SerializeMixin:
                 "year": (week - 1) // 52 + 1, "season": saison,
                 "player": {"vigueur": st["courante"],
                            "vigueur_max": V.vigueur_max(gs, player),
+                           "corps": bloc_corps(gs, player),   # en mots (0.6.50)
                            "seeds": seeds,
                            # LAMES BORNÉES ② (0.6.39) : verbes INTERNES (`tailler`)
                            # retirés des 4 listes joueur — il n'a plus que `couper`.
