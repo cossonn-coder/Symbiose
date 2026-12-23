@@ -42,7 +42,7 @@
 - « Remonter les nutriments » devient vrai : pris au fond, rendu en surface par les feuilles mortes. Le don d'azote créé de rien disparaît.
 - Sol mince (falaise, roche) : le fond n'existe pas. Mare et rivière : le fond est noyé, peu de racines y descendent.
 
-## 4. Mycélium (proposé)
+## 4. Mycélium (première proposition, jugée incomplète par Nico le 2026-12-23 : voir la question E2 du carnet)
 Deux êtres distincts au lieu d'un champ :
 - **le décomposeur** : celui d'aujourd'hui, en surface, sur le bois et l'humus ;
 - **le mycorhizien** : il vit sur les racines, nourri par les sucres que la plante paie, dans les étages surface et milieu. Il explore un peu
