@@ -88,7 +88,7 @@ dans la carte : leur nom est déductible du dossier.
 
 | Thème | Documents |
 |---|---|
-| `sol/` | `conception_decomposition_compost.md`, `conception_epaisseur_sol.md`, `conception_sol_nutriments_npk.md`, `conception_sol_ph.md`, `conception_sol_structure.md`, `etude_sol_vivant.md`, `etude_physicochimie_sol.md` |
+| `sol/` | `conception_decomposition_compost.md`, `conception_epaisseur_sol.md`, `conception_sol_nutriments_npk.md`, `conception_sol_ph.md`, `conception_sol_structure.md`, `etude_sol_vivant.md`, `etude_physicochimie_sol.md`, `etude_sous_sol_racines_mycelium.md` ; epic Sous-sol : `conception_sous_sol_commun.md`, `conception_trois_profondeurs.md`, `conception_nourriture_racines.md`, `conception_reseaux_fongiques.md`, `conception_lire_sous_terre.md` |
 | `lumiere/` | `conception_eclairement.md` *(extrait au ④ — cf. §5.3)*, `conception_maison_ombre.md` |
 | `eau/` | `conception_hydrologie_marecage.md`, `conception_eau_du_sol.md` |
 | `climat/` | `conception_calendrier_unique.md`, `conception_meteo.md`, `conception_meteo_champs.md`, `conception_thermique_microclimat.md`, `conception_vent_evapotranspiration.md` |
@@ -101,7 +101,7 @@ dans la carte : leur nom est déductible du dossier.
 |---|---|
 | `croissance/` | `conception_croissance.md`, `conception_hormones.md` |
 | `genetique/` | `conception_diversite_fondatrice.md`, `conception_plasticite_expression.md`, `etude_genetique_realiste.md`, `conception_genetique_infinitesimale.md`, `conception_niche_thermique.md`, `conception_caracteres_vivants.md` |
-| `sante/` | `conception_sante_resilience.md`, `conception_usure_letalite.md` |
+| `sante/` | `conception_sante_resilience.md`, `conception_usure_letalite.md`, `conception_releve_vivaces.md` |
 | `floraison/` | `conception_desync_phenologie.md`, `conception_floraison_fructification.md`, `conception_germination_thermique.md` |
 | `allelopathie/` | `conception_allelopathie.md` |
 | `grimpantes/` | `conception_grimpantes.md`, `conception_luxuriance_stratification.md` |

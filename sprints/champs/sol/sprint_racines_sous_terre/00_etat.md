@@ -1,4 +1,5 @@
 # Sprint RACINES SOUS TERRE (D195) — carnet de conception
+> **Remplacé le 2026-12-23** par l'epic `sprints/champs/sol/epic_sous_sol/`, `sprint_sous_sol_commun` et `sprint_reseaux_fongiques`. Gardé pour ses mesures et ses prototypes : ne pas l'exécuter.
 
 **Phase A : en conversation, RIEN n'est figé.** Ouvert le 2026-12-23.
 

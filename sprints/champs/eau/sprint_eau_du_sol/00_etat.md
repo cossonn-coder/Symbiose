@@ -1,4 +1,5 @@
 # Sprint EAU DU SOL — état partagé (D187, 1er volet)
+> **Remplacé le 2026-12-23** par l'epic `sprints/champs/sol/epic_sous_sol/`, `sprint_trois_profondeurs`. Gardé pour ses mesures et ses prototypes : ne pas l'exécuter.
 
 **⛔ SUSPENDU le 2026-12-23 : NE PAS lancer `/sprint-auto`.** Le sol passe à trois profondeurs (D195) ; conception à rouvrir avec
 `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`. Les mesures et réglages ci-dessous restent la base.

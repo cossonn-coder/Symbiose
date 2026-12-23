@@ -1,4 +1,5 @@
 # Sprint JARDIN PÉRENNE (D187) — carnet de conception
+> **Remplacé le 2026-12-23** par l'epic `sprints/champs/sol/epic_sous_sol/`, `sprint_releve_vivaces`. Gardé pour ses mesures et ses prototypes : ne pas l'exécuter.
 
 **Phase A : diagnostic puis arbitrages. RIEN N'EST FIGÉ, aucun kickoff.** Ouvert le 2026-12-22 (`/conception D187`).
 

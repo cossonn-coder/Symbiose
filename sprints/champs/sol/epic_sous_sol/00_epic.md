@@ -1,5 +1,5 @@
 # EPIC Sous-sol — état
-**Étape** : 2. Concevoir (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
+**Étape** : 3. Dérouler (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
 **Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception le 2026-12-23 (« 1.a 2.oui », à « d'accord pour tout figer ? ») ; recette : en attente.
 **Page** : slug `c0b439c5-bc24-4748-bd20-ae4f95c10f51`, https://claude.ai/artifact/QoAT318oqEfXparRSWNTR2 (privée)
 
@@ -155,9 +155,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-Étape 2, « Figer ». DEC-1 à DEC-33 prises, accord sur la conception donné le 2026-12-23. **Aucune question n'attend Nico.** Essai retenu : I (point 5), avec la forêt qui garde le parasite (essai J).
-**Prochain geste** : pour chaque sprint du tableau, dans l'ordre, `/conception <sujet>, dans l'epic sprints/champs/sol/epic_sous_sol` : doc de conception, `00_etat.md`, kickoffs `0N_*.md`, commit.
-Figés : `sprint_sous_sol_commun` (6 tronçons), `sprint_trois_profondeurs` (6), `sprint_nourriture_racines` (5), `sprint_reseaux_fongiques` (5), `sprint_releve_vivaces` (6), `sprint_lire_sous_terre` (4) : **les six le sont**. Reste la dette et le backlog, puis étape 3, ligne de base.
+Étape 3. Les six sprints sont figés et commités le 2026-12-23 (32 tronçons : 6, 6, 5, 5, 6, 4), dette et backlog à jour. **Aucune question n'attend Nico.**
+**Prochain geste** : ligne de base, `/verifier sprints/champs/sol/epic_sous_sol` (sans sprint). Conforme → commit, puis premier sprint `à faire` du tableau.
 Historique de la conception :
 1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
    Vivaces 36 / 33 / 33 sur 36 contre 25 / 22 / 24 ; plus nombreuse : violette 68, fraisier 82, bambou 75 ; calcul total −5 / +5 / −8 % [dix ans, graines 42 / 7 / 2026, lancés ensemble].
