@@ -44,6 +44,7 @@ Ce que porte chacun :
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
 |---|---|---|---|---|
 | commun 01 | 12 % | 16 % | 16 % | 17 % |
+| commun 02 | 16 % | 27 % | 17 % | 18 % |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
