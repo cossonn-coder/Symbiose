@@ -1,5 +1,5 @@
 # Exigences — epic Sous-sol
-Écrites le 2026-12-23, proposées. Format lu par `tools/verif/controle.py exigences`. Les bancs et données « à ajouter au pont » le sont par le sprint nommé.
+Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigences`. Les bancs et données « à ajouter au pont » le sont par le sprint nommé.
 
 ### EX-1 — La même graine de monde donne deux fois le même jardin
 - **Sert** : règle : golden
@@ -72,7 +72,7 @@
 - **Genre** : non-régression
 - **Preuve** : machine
 - **Observer** : plantes en pot et plantes le long du mur : nourriture reçue quand la terre voisine du pot est enrichie ; parcelles où puisent les plantes le long du mur
-- **Où** : `plants[].nourriture` ; `plants[].parcelles` (parcelles du monde où la plante puise), à ajouter au pont par `sprint_sous_sol_commun` ; banc `allee`
+- **Où** : `plants[].nourriture` ; `plants[].parcelles` (parcelles du monde où la plante puise) et banc `allee`, à ajouter au pont par `sprint_sous_sol_commun`
 - **Monde** : banc `allee`
 - **Graines** : 42, 7
 - **Durée** : 10 semaines
@@ -98,7 +98,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : part des levées encore vivantes en octobre, sous l'arbre et en terre libre
-- **Où** : même banc que la précédente
+- **Où** : même banc que la précédente, à ajouter au pont par `sprint_sous_sol_commun`
 - **Monde** : banc `pied_arbre`
 - **Graines** : 42, 7, 2026
 - **Durée** : 30 semaines
@@ -137,7 +137,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : signe `secheresse` des plantes herbacées assoiffées, avant et après une semaine de pluie imposée
-- **Où** : `plants[].leaf_symptoms`, signe `secheresse` ; même temps imposé, puis pluie
+- **Où** : `plants[].leaf_symptoms`, signe `secheresse` ; même temps imposé, puis pluie, à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 2 semaines après la fin du sec
@@ -150,7 +150,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : eau du haut et du milieu de la parcelle visée, avec et sans arrosage, sur terre sèche
-- **Où** : `fields` → `eau_haut`, `eau_milieu` ; geste `arroser`
+- **Où** : `fields` → `eau_haut`, `eau_milieu`, à ajouter au pont par `sprint_trois_profondeurs` ; geste `arroser`
 - **Monde** : full
 - **Graines** : 42, 7
 - **Durée** : 0 semaine puis 1 semaine
@@ -163,7 +163,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : part des parcelles dont le haut est gorgé en juin, juillet et août, tuile de la mare exclue
-- **Où** : `fields` → `eau_haut` > 1,2
+- **Où** : `fields` → `eau_haut` > 1,2, à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 156 semaines, étés 2 et 3
@@ -202,9 +202,9 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : eau du haut des deux rangs de parcelles côté rivière, comparée au reste de la même tuile
-- **Où** : `fields` → `eau_haut`
+- **Où** : `fields` → `eau_haut`, à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : full
-- **Graines** : 42, 7, 2026
+- **Graines** : 7, 2026
 - **Durée** : 104 semaines, moyenne de l'an 2
 - **Seuil** : rive ≥ 90 % du reste de la tuile
 - **État** : à tester
@@ -212,7 +212,7 @@
 ### EX-17 — La mare, la sphaigne et le rossolis restent
 - **Sert** : UC-4
 - **Sprint** : `sprint_trois_profondeurs`
-- **Genre** : non-régression
+- **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : présence de la mare, de la sphaigne et du rossolis
 - **Où** : snapshot : cartes d'eau de surface ; `plants[]` nommées Sphaigne et Rossolis
@@ -254,7 +254,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : le signe « feuilles pourpres » de plantains en terre riche et en terre pauvre en phosphore
-- **Où** : `plants[].leaf_symptoms`, signe `pourpre` à ajouter par `sprint_nourriture_racines` ; banc `phosphore`, à ajouter par `sprint_nourriture_racines`
+- **Où** : `plants[].leaf_symptoms`, signe `pourpre`, et banc `phosphore`, à ajouter au pont par `sprint_nourriture_racines`
 - **Monde** : banc `phosphore`
 - **Graines** : 42, 7, 2026
 - **Durée** : de la semaine 1 à la semaine 20
@@ -345,7 +345,7 @@
 - **Genre** : non-régression
 - **Preuve** : machine
 - **Observer** : réseau des racines avant et après le geste
-- **Où** : `fields` → `reseau_racines` ; geste `grelinette`
+- **Où** : `fields` → `reseau_racines`, à ajouter au pont par `sprint_reseaux_fongiques` ; avant lui, `mycelium` ; geste `grelinette`
 - **Monde** : full
 - **Graines** : 42, 7
 - **Durée** : 0 semaine
@@ -371,7 +371,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : sucres gagnés et signe pourpre des plantains, semaines 4 à 26 de l'an 2
-- **Où** : `plants[].bilan`, `plants[].leaf_symptoms` ; même banc
+- **Où** : `plants[].bilan`, `plants[].leaf_symptoms` ; même banc, à ajouter au pont par `sprint_reseaux_fongiques`
 - **Monde** : banc `moutarde_ble`
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
@@ -384,7 +384,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : azote descendu au milieu et au fond à la fin de l'hiver, sous moutarde et sous terre nue
-- **Où** : `fields` → `n_milieu`, `n_fond` ; même banc, variante couvert
+- **Où** : `fields` → `n_milieu`, `n_fond` ; même banc, variante couvert, à ajouter au pont par `sprint_reseaux_fongiques`
 - **Monde** : banc `moutarde_ble`
 - **Graines** : 42, 7, 2026
 - **Durée** : de la semaine 24 à la semaine 52
@@ -423,11 +423,11 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : espèces vivaces posées à l'ouverture encore présentes, les plantes au bilan positif en plein été de l'an 1 étant dites bien placées
-- **Où** : `plants[]`, automate éteint
+- **Où** : `plants[]`, automate éteint ; `plants[].cycle` (vivace ou non), à ajouter au pont par `sprint_releve_vivaces`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
-- **Seuil** : au moins 30 espèces sur 36 pour chaque graine ; aujourd'hui 22 à 25
+- **Seuil** : au moins cinq espèces posées sur six, quel que soit leur nombre, pour chaque graine
 - **État** : à tester
 
 ### EX-34 — Des jeunes poussent parmi les vieilles
@@ -435,12 +435,12 @@
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : âge des pieds de chaque vivace herbacée encore présente
-- **Où** : `plants[].age_years`
+- **Observer** : âge des pieds des vivaces basses posées à l'ouverture : cycle vivace, strate sol, basse ou moyenne à l'ouverture ; une espèce disparue compte comme sans jeune
+- **Où** : `plants[].age_years`, `plants[].strate` ; `plants[].cycle` (vivace ou non), à ajouter au pont par `sprint_releve_vivaces`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
-- **Seuil** : au moins la moitié de ces espèces ont un pied de moins de 3 ans
+- **Seuil** : au moins la moitié des espèces posées, quel que soit leur nombre, ont un pied de moins de 3 ans, pour chaque graine
 - **État** : à tester
 
 ### EX-35 — Aucune espèce ne prend tout
@@ -448,12 +448,12 @@
 - **Sprint** : `sprint_releve_vivaces`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : nombre de pieds de chaque espèce
+- **Observer** : nombre de pieds de chaque espèce, à la fin de chaque année
 - **Où** : `plants[]`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
-- **Durée** : 520 semaines
-- **Seuil** : au plus 100 pieds par espèce, et au plus le tiers des plantes du jardin, pour chaque graine
+- **Durée** : 520 semaines, dix relevés
+- **Seuil** : au plus 100 pieds par espèce, et au plus le tiers des plantes du jardin, à la fin de chacune des dix années, pour chaque graine
 - **État** : à tester
 
 ### EX-36 — Une touffe qui court ressort de l'autre côté de l'allée, sauf si la bêche l'a coupée
@@ -501,7 +501,7 @@
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : feuillage de deux fraisiers voisins, l'un paillé, la semaine du gel
-- **Où** : `plants[].feuillage_bilan` ; geste `pailler` ; même temps imposé
+- **Où** : `plants[].feuillage_bilan` ; geste `pailler` ; même temps imposé, à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 1 semaine

@@ -147,14 +147,12 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **État** : prise le 2026-12-23
 - **Pourquoi** : un accident n'efface plus une espèce, et le jardin est plus rempli dès le premier jour. À cinq ans, un pied ou trois gardent autant d'espèces [n=3 graines].
 
-### DEC-34 — Une espèce peut-elle envahir le jardin quelques années, si elle recule ensuite ?
-- **État** : à prendre
-- **Pourquoi** : aujourd'hui, le trèfle monte à 57 % des plantes en cours de route, puis retombe [n=3 graines] ; l'exigence EX-35 ne regarde que la fin.
-- **Options** : A, on ne juge qu'au bout de dix ans ; B, on juge à la fin de chaque année.
-- **Conseil** : B. Le jeu actuel y échoue sur les trois graines (trèfle à 49 %, 39 % et 34 % la première ou la troisième année [fins d'année, n=3 graines]) ; l'essai retenu la tient : 69 pieds et 23 % au plus [fins d'année, 13 espèces suivies, n=3 graines].
+### DEC-34 — Aucune espèce n'envahit le jardin, même quelques années
+- **État** : prise le 2026-12-23
+- **Pourquoi** : on juge à la fin de chaque année, pas seulement au bout de dix ans : au plus 100 pieds et un tiers des plantes. Aujourd'hui, le trèfle y monte à 49 %, 39 % et 34 % [fins d'année, n=3 graines] ;
+  l'essai retenu reste à 69 pieds et 23 % au plus [13 espèces suivies, n=3 graines].
 
-### DEC-35 — Les jeunes se comptent-ils sur toutes les vivaces basses posées au départ, et pas seulement sur celles qui ont survécu ?
-- **État** : à prendre
-- **Pourquoi** : comptée sur les survivantes, l'exigence EX-34 est déjà tenue sans rien changer. Sur les 18 posées, 8, 7 et 8 ont un jeune pied aujourd'hui [dix ans, graines 42 / 7 / 2026, liste du moteur].
-- **Options** : A, compter sur les survivantes ; B, compter sur les 18, il en faut 9 avec un pied de moins de trois ans ; C, pareil, il en faut 12.
-- **Conseil** : B. Le seuil est juste au-dessus d'aujourd'hui, mais l'essai n'a pas mesuré l'âge des pieds : rien ne dit que 12 est atteignable.
+### DEC-35 — Des jeunes poussent chez la moitié des vivaces basses posées au départ, quel que soit leur nombre
+- **État** : prise le 2026-12-23
+- **Pourquoi** : Nico : « ça dépend du nombre de vivaces au départ, ici 18, demain peut-être 39 ». Le seuil est une part, et la liste se lit dans le jeu : cycle vivace, strate sol, basse ou moyenne à l'ouverture. Elle en compte 19 aujourd'hui
+  (la myrtille s'ajoute aux 18 annoncées) : il en faut 10, le jeu actuel en a 8, 7 et 8 [dix ans, graines 42 / 7 / 2026]. Même règle pour les vivaces encore là : cinq sur six, soit 30 sur 36 aujourd'hui.

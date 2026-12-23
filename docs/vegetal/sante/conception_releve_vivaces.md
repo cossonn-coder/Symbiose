@@ -20,7 +20,7 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 9. **À l'ouverture** : trois pieds de thym, lavande, armoise, menthe, consoude, violette et fraisier ; ces vivaces posées au clair, pas à l'ombre.
 
 ## Ce que l'essai a donné
-Vivaces 36, 35 et 32 sur 36 ; 379, 436 et 301 plantes ; bambou 69 pieds au plus [dix ans, graines 42, 7 et 2026]. Sans rien : 25, 22 et 24. Armoise, myrtille, violette, framboisier ou fraisier manquent encore dans certains jardins.
+Vivaces 36, 35 et 32 sur 36 ; 379, 436 et 301 plantes ; bambou 69 pieds au plus [dix ans, graines 42, 7 et 2026]. Sans rien : 25, 22 et 24 [même copie, eau déjà corrigée] ; le jeu au départ de l'epic : 21, 18 et 19 [mêmes graines]. Armoise, myrtille, violette, framboisier ou fraisier manquent encore dans certains jardins.
 
 ## Coût
 Semaine de la dixième année : +27, +15 et −20 % [médiane, n=3 graines, pas lancés en même temps que la référence]. La faune prend 200 ms sur 852, dont 27 % pour des espèces endormies [VM, graine 42, an 4] : c'est la réserve.
