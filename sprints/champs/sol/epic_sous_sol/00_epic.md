@@ -157,6 +157,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 ## §REPRISE
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées). **Aucune question n'attend Nico.**
+**Pause quota** : reprise à 18:42 le 2026-12-23 (5 h à 65 %, remise à zéro à 18:40).
 **Prochain geste** : `/verifier` de nouveau en ligne de base, sur EX-16, 17, 27, 33, 34, 35 (test à reprendre) ; puis premier sprint `à faire`. Restera une alerte connue : EX-6, non-régression que le jeu actuel ne permet pas de mesurer.
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :
