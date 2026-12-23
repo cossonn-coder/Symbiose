@@ -7,7 +7,7 @@
 ## Sprints, dans l'ordre
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
-| `sprint_economie_vigueur` | `sprints/joueur/vigueur/sprint_economie_vigueur/` | à vérifier | |
+| `sprint_economie_vigueur` | `sprints/joueur/vigueur/sprint_economie_vigueur/` | correction 1 | `8d6ef73d` |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -22,6 +22,4 @@
 |---|---|---|---|---|
 
 ## §REPRISE
-Le code de `sprint_economie_vigueur` est écrit et commité. Aucun test dans `verif/`, aucun verdict. Suite :
-`/verifier epic_essai_a_blanc sprint_economie_vigueur`. Pas de ligne de base (code antérieur à l'epic), donc pas de commit de départ :
-`controle.py inchange` ne s'applique qu'après le premier commit de `verif/`.
+Verdict rendu et commité (`8d6ef73d`) : EX-5 échoue, le reste passe. Session coupée juste après, aucun codeur lancé.
