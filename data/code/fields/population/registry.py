@@ -27,6 +27,7 @@ from fields.population.resources import (
     _eau_stagnante_grid, _mare_habitat_grid,
 )
 from fields.population.nichoirs import avec_nichoirs   # Atelier bâti ②
+from fields.population.gites import avec_tonnes        # tonne à eau ①
 from fields.population.disperseurs import (
     _geai_food_grid, _geai_habitat_grid, _ecureuil_food_grid, _ecureuil_habitat_grid,
 )
@@ -302,7 +303,7 @@ def build_population_specs() -> list[TrophicSpec]:
         # (chaleur : le moustique éclot quand l'eau tiédit).
         TrophicSpec(
             name="moustique", category="aquatique", salt=_SALT_MOUSTIQUE, vole=True,
-            resource_fn=_eau_stagnante_grid, habitat_fn=_mare_habitat_grid,
+            resource_fn=avec_tonnes(_eau_stagnante_grid), habitat_fn=_mare_habitat_grid,
             predators=("libellule",),
             daylen_min=11.0, daylen_full=13.5,   # fenêtre estivale (eau tiède)
             **encyclo_meta("moustique"),

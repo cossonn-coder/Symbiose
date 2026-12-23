@@ -113,7 +113,7 @@ def test_remplir():
         check(nom, not fait and mot in msg and _vig(gs) == v and _eau(gs) == e, msg)
 
     refus("déjà plein", gs, "puits", "déjà plein")
-    refus("tonne : pas encore", _monde(eau=0), "tonne", "pas de tonne")
+    refus("aucune tonne posée", _monde(eau=0), "tonne", "pas de tonne")
     refus("source inconnue", _monde(eau=0), "mer", "mer")
     refus("trop las : aucune Vigueur drainée", _monde(eau=0, vig=2.0), "puits", "trop las")
     gs = _monde(eau=0)

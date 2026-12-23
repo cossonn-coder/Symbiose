@@ -40,6 +40,7 @@ from sim.outils_objets import possedes_sans_objet     # intérieur appentis ① 
 from .appentis_pont import bloc_appentis           # outils incarnés ③ (0.6.32)
 from .etabli_pont import bloc_etabli, bloc_mains   # intérieur atelier ① (0.6.45), mini-jeux ① (0.6.46)
 from .atelier_pont import bloc_atelier             # atelier bâti ① (0.6.41)
+from .tonne_pont import bloc_tonnes                # tonne à eau ① (0.6.49)
 from sim import boite_aux_lettres as BAL             # outils incarnés ④ (0.6.33)
 from sim.appentis_lieu import lire as appentis_lieu  # appentis visible ① (0.6.37)
 from sim.abri_lieu import lire as abri_lieu          # abri de jardin ① (0.6.44)
@@ -642,6 +643,7 @@ class SerializeMixin:
                            "atelier": bloc_atelier(gs, player),     # atelier bâti ① (0.6.41)
                            "etabli": bloc_etabli(gs, player),       # intérieur atelier ① (0.6.45)
                            "mains": bloc_mains(gs, player),         # mini-jeux ① (0.6.46)
+                           "tonnes": bloc_tonnes(gs, player),       # tonne à eau ① (0.6.49)
                            "boite": BAL.bloc_boite(gs, player),     # ④ (0.6.33)
                            **bloc_instruments(gs, player)},
                 "perf": perf,

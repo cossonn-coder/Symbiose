@@ -25,6 +25,7 @@ from .appentis_pont import AppentisCmdMixin
 from .etabli_pont import EtabliCmdMixin
 from .atelier_pont import AtelierCmdMixin
 from .catalogue_pont import CatalogueCmdMixin
+from .tonne_pont import TonneCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
 from .perf import EmissionStep
@@ -33,7 +34,8 @@ from .perf import EmissionStep
 class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMixin,
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
                 VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin,
-                CatalogueCmdMixin, AtelierCmdMixin, EtabliCmdMixin):
+                CatalogueCmdMixin, AtelierCmdMixin, EtabliCmdMixin,
+                TonneCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -88,6 +90,9 @@ def main() -> int:
                 "poser_outil": server.cmd_poser_outil,
                 # Eau de l'arrosoir ① (0.6.48) : le remplir au puits ou à la rivière.
                 "remplir": server.cmd_remplir,
+                # Tonne à eau ① (0.6.49) : la poser au pied d'un mur, la vider.
+                "poser_tonne": server.cmd_poser_tonne,
+                "vider_tonne": server.cmd_vider_tonne,
                 # Outils incarnés ② (0.6.31) : affûter la lame d'un outil rangé.
                 "affuter": server.cmd_affuter,
                 # Intérieur atelier ① (0.6.45) : brosse et huile de lin, à l'Atelier.

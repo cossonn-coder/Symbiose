@@ -37,7 +37,8 @@ qu'elle est chargée. Le broyeur ne se saisit qu'avec elle ; sans elle, `broyer`
 portée de la machine, sinon refus `outil_trop_lourd`.
 
 EAU DE L'ARROSOIR ① (D153 §6, 0.6.48) : `remplir {source}` ; `arroser` à vide → refus
-`arrosoir_vide`, sans Vigueur (`sim/eau_arrosoir.py`).
+`arrosoir_vide`, sans Vigueur (`sim/eau_arrosoir.py`). TONNE À EAU ① (0.6.49) : `remplir
+{source: tonne, tonne?}`, coût 1, parfois partiel.
 
 Le pont n'invente aucune règle : tout vit dans `sim/outils_objets.py`. Ici on ne fait
 que traduire la désignation (tuile + point local → point MONDE) et le JSON.
@@ -54,6 +55,7 @@ from sim import outils_usure as OU
 
 from .etabli_pont import lire_geste
 from .pont_delta import mode_delta
+from .tonne_pont import lire_tonne
 
 
 def point_monde(gs: dict, target: dict):
@@ -178,14 +180,17 @@ class OutilsCmdMixin:
         return self._reponse_outil(msg, fait, message)
 
     def cmd_remplir(self, msg: dict) -> dict:
-        """EAU DE L'ARROSOIR ① (0.6.48) : `remplir {source: puits|riviere|tonne}`."""
+        """EAU DE L'ARROSOIR ① (0.6.48) : `remplir {source: puits|riviere|tonne, tonne?}`."""
         if self.engine is None:
             return {"ok": False, "error": "remplir avant init"}
         source = msg.get("source")
         if not isinstance(source, str):
             return {"ok": False, "error": f"source non fournie : {source!r}"}
+        tonne, erreur = lire_tonne(msg)
+        if erreur is not None:
+            return {"ok": False, "error": erreur}
         gs = self.engine.game_state
-        fait, message = EA.remplir(gs, gs["current_player"], source)
+        fait, message = EA.remplir(gs, gs["current_player"], source, tonne)
         return self._reponse_outil(msg, fait, message)
 
     def cmd_affuter(self, msg: dict) -> dict:

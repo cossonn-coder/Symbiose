@@ -22,6 +22,9 @@ par panier tressé, dans l'ordre) et `tuteurs_qualite` disent le soin mis, sans 
 BROUETTE ① (D153 §5, 0.6.47) : recette `brouette` (`lot` = le fagot des brancards) ;
 `recettes` d'un fagot peut contenir `brouette` ; `bois_brouette` = le bois y est-il en tout.
 
+TONNE À EAU ① (D153 §7, 0.6.49) : recettes `couvercle` et `cerclage` (`tonne` = l'id de la
+tonne) ; `bois_couvercle` / `bois_cerclage` = le bois y est-il.
+
 Lecture pure pour le snapshot (aucune clé créée). Opt-in joueur, hors tick → golden
 neutre.
 """
@@ -33,6 +36,7 @@ from sim import atelier_construire as AC
 
 from .etabli_pont import lire_geste
 from .mots import quantite_en_mots
+from .tonne_pont import lire_tonne
 
 _GROSSEUR = ((1.5, "fin comme un brin"), (2.5, "gros comme le doigt"),
              (4.5, "gros comme un manche à balai"), (8.0, "gros comme le poignet"))
@@ -104,6 +108,8 @@ def bloc_appentis(gs: dict, player: str) -> dict | None:
     feuilles = (gs.get("mulch_stock") or {}).get("feuilles", 0.0)
     return {"fagots": fagots, "bois_mele": mele,
             "bois_brouette": AC.bois_brouette(gs, player) is not None,   # 0.6.47
+            "bois_couvercle": AC.bois_tonne(gs, player, "couvercle") is not None,   # 0.6.49
+            "bois_cerclage": AC.bois_tonne(gs, player, "cerclage") is not None,
             "osier": AP.masse_osier(gs, player) >= AC.MASSE_PANIER,
             "feuilles": quantite_en_mots(feuilles) if feuilles > 0.0 else None,
             "paniers": ap["paniers"], "tas": tas_en_mots(ap),
@@ -124,10 +130,13 @@ class AppentisCmdMixin:
         lot = msg.get("lot")
         if lot is not None and (not isinstance(lot, int) or isinstance(lot, bool)):
             return {"ok": False, "error": f"lot non entier : {lot!r}"}
+        tonne, erreur = lire_tonne(msg)
+        if erreur is not None:
+            return {"ok": False, "error": erreur}
         q, sur, erreur = lire_geste(msg)
         if erreur is not None:
             return {"ok": False, "error": erreur}
         gs = self.engine.game_state
         fait, message = AC.construire(gs, gs["current_player"], recette, lot,
-                                      msg.get("outil"), q, sur)
+                                      msg.get("outil"), q, sur, tonne)
         return self._reponse_outil(msg, fait, message)

@@ -247,6 +247,8 @@ def demonter_atelier(game_state: dict, player: str) -> tuple[bool, str]:
         if obj["lieu"] == ATELIER:   # ABRI DE JARDIN ① : à l'abri s'il existe (hache : appentis)
             lieu = lieu_abri(game_state, outil)
             obj.update(lieu=lieu, retour=lieu)
+    from sim import tonne                # TONNE À EAU ① : paresseux (elle nous importe)
+    tonne.reprendre(game_state, player, "atelier")
     del game_state[CLE][player]
     _log(game_state, f"  🪵 Atelier démonté ({at['tile']})")
     return True, "l'atelier est démonté, le bois rangé à l'appentis"

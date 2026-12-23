@@ -4,7 +4,7 @@ L'ATELIER CONSTRUIT (sprint OUTILS INCARNÉS ③, D149) — à partir du bois de
 l'appentis (`sim/appentis.py`), contre Vigueur.
 Spec : `docs/joueur/outils/conception_outils_incarnes.md` §4.3.
 
-Quatre recettes :
+Les recettes :
   - `manche`  : un fagot DROIT, gros comme un manche (2,5-4 cm), long d'au moins
                 80 cm, remplace le manche d'un outil RANGÉ à l'Atelier. Le manche
                 neuf prend les qualités du bois du fagot (`sim/bois_qualites.py`) ;
@@ -31,6 +31,10 @@ d'avant). Manche → état neuf `effet_q(q)` ; dans un monde de jeu il faut en p
 l'Atelier. Panier et tuteurs : `q` est GARDÉE dans l'appentis (`paniers_q`, `tuteurs_q`)
 et dite en mots par le pont, sans effet mécanique (dette D188).
 
+TONNE À EAU ① (D153 §7) : deux recettes pour une tonne POSÉE (`tonne` = son id), sans
+mini-jeu : `couvercle` (planches de tout fagot sauf l'osier) et `cerclage` (des brins droits
+et fins, fendus en cercles de bois) quand le gel l'a fait sauter.
+
 Portes « refuser sans rien coûter » : pas d'atelier, recette inconnue, outil absent/pas rangé,
 matière insuffisante, savoir manquant → aucun débit. Puis la Vigueur, payée en
 entier ou rien n'est construit (patron `affuter`). Zéro RNG ; hors tick.
@@ -39,7 +43,7 @@ from __future__ import annotations
 
 from sim import appentis as AP
 from sim.appentis_lieu import refus_construire, lire as lire_lieu
-from sim import mains, maitrise, vigueur
+from sim import mains, maitrise, tonne as TN, vigueur
 from sim.bois_qualites import qualites
 from sim.brouette import BROUETTE
 from sim.outils import OUTILS
@@ -49,13 +53,14 @@ from sim.outils_usure import (RANGES, ATELIER, atelier_bati, borner_q, effet_q, 
 from sim.actions.deblocage import (marquer_action, evaluer_deblocages,
                                    _a_evenement, condition_remplie)
 
-RECETTES = ("manche", "panier", "tuteurs", "brouette")
+RECETTES = ("manche", "panier", "tuteurs", "brouette", "couvercle", "cerclage")
 ETAU = "etau"
 MAIN_DE = {"manche": "emmancher", "panier": "panier", "tuteurs": "tuteurs"}   # → `sim/mains.py`
 FAGOT_AU_CHOIX = ("manche", "tuteurs", "brouette")   # recettes où l'on désigne un `lot`
 
 # --- Placeholders de calibrage F5 (coût MODÉRÉ, sous `couts.MODERE` = 15) --------
-COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0, "brouette": 15.0}
+COUT = {"manche": 8.0, "panier": 10.0, "tuteurs": 6.0, "brouette": 15.0,
+        "couvercle": 5.0, "cerclage": 6.0}
 MANCHE_DIAM_CM = (2.5, 4.0)
 MANCHE_LONG_MIN_CM = 80.0
 MASSE_MANCHE = 1.0          # ~ 30 cm de brin au barème `BOIS_PAR_CM`
@@ -66,6 +71,8 @@ MASSE_PANIER = 3.0
 MASSE_BROUETTE = 4.0        # tout compris
 BRANCARD_DIAM_MIN_CM = 3.0
 MASSE_BRANCARDS = 1.0       # part minimale du fagot droit (la longueur : celle d'un manche)
+MASSE_COUVERCLE = 2.0
+MASSE_CERCLAGE = 1.0        # brins droits, fins et longs comme des tuteurs
 VERT_MALUS = 0.5            # bois tout vert : chocs et tenue dehors × 0,5
 
 
@@ -203,13 +210,59 @@ def _brouette(game_state: dict, player: str, lot) -> tuple[bool, str]:
     return True, "une brouette, roue de bois et brancards neufs"
 
 
+def bois_tonne(game_state: dict, player: str, recette: str) -> list[dict] | None:
+    """Les fagots d'un `couvercle` ou d'un `cerclage`, ou None si le bois manque. Lecture
+    pure (lue aussi par le pont)."""
+    ap = AP.lire(game_state, player)
+    fagots = ap["fagots"] if ap else []
+    if recette == "couvercle":
+        bois, masse = [f for f in fagots if not AP.est_osier(f)], MASSE_COUVERCLE
+    else:
+        bois, masse = [f for f in fagots if f["droit"] and f["diam_cm"] <= TUTEURS_DIAM_MAX_CM
+                       and f["longueur_cm"] >= TUTEURS_LONG_MIN_CM], MASSE_CERCLAGE
+    return bois if sum(f["masse"] for f in bois) >= masse else None
+
+
+def _pour_tonne(game_state: dict, player: str, recette: str, tonne) -> tuple[bool, str]:
+    couvercle = recette == "couvercle"
+    t = TN.trouver(game_state, player, tonne,
+                   lambda t: not t["couvercle"] if couvercle else not t["cerclage_ok"])
+    if t is None:
+        return False, "pas de tonne"
+    if t["couvercle"] if couvercle else t["cerclage_ok"]:
+        return False, ("la tonne a déjà son couvercle" if couvercle
+                       else "le cerclage de la tonne tient bon")
+    bois = bois_tonne(game_state, player, recette)
+    if bois is None:
+        return False, ("pas assez de bois à l'appentis" if couvercle
+                       else "pas de brins droits et fins à l'appentis")
+    if not _payer(game_state, player, recette):
+        return False, ("trop las pour faire un couvercle" if couvercle
+                       else "trop las pour cercler la tonne")
+    _prelever(game_state, player, bois, MASSE_COUVERCLE if couvercle else MASSE_CERCLAGE)
+    t["couvercle" if couvercle else "cerclage_ok"] = True
+    TN.maj_gites(game_state)
+    return True, ("la tonne a son couvercle" if couvercle
+                  else "la tonne est cerclée de neuf")
+
+
+def _prelever(game_state: dict, player: str, bois: list[dict], reste: float) -> None:
+    """Retire `reste` de masse aux fagots, dans l'ordre."""
+    for f in bois:
+        pris = min(reste, f["masse"])
+        AP.retirer(game_state, player, f, pris)
+        reste -= pris
+        if reste <= 1e-9:
+            break
+
+
 def construire(game_state: dict, player: str, recette: str, lot=None,
                outil: str | None = None, q: float = 1.0,
-               sur: bool = False) -> tuple[bool, str]:
+               sur: bool = False, tonne=None) -> tuple[bool, str]:
     """Construit `recette` à l'Atelier. `lot` = id d'un fagot (sinon le premier qui
     convient) ; `outil` = l'outil à emmancher (recette `manche`) ; `q` = qualité du
     geste ; `sur` = geste sûr (q = 1), refusé tant qu'il n'est pas acquis
-    (`sim/mains.py`). → (fait, message)."""
+    (`sim/mains.py`) ; `tonne` = la tonne visée (couvercle, cerclage). → (fait, message)."""
     refus = refus_construire(game_state, player)
     if refus is not None:
         return False, refus
@@ -219,6 +272,8 @@ def construire(game_state: dict, player: str, recette: str, lot=None,
         return False, f"outil inconnu : {outil!r}"
     if recette == "brouette":
         return _brouette(game_state, player, lot)
+    if recette in ("couvercle", "cerclage"):
+        return _pour_tonne(game_state, player, recette, tonne)
     action = MAIN_DE[recette]
     q = mains.qualite(game_state, player, action, q, sur)
     if q is None:

@@ -844,6 +844,11 @@ class Engine(CroissanceMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
         if "atelier" in self.game_state:
             from sim.atelier_batiment import tick_chantier
             tick_chantier(self.game_state)
+        # TONNE À EAU ① : la pluie de la semaine descend des toits (même pas hebdo joueur,
+        # GARDÉ par la clé `tonnes` → no-op golden ; import paresseux idem).
+        if "tonnes" in self.game_state:
+            from sim.tonne import tick_tonnes
+            tick_tonnes(self.game_state)
 
         self.game_state["week"] += 1
         for line in log: self._log(line)

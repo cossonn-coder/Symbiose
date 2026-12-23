@@ -229,6 +229,9 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # [(famille, floraison, [(r, c, poids)])] ou None (aucune ceinture, hors saison).
     # Écrit par `maj_fleurs_bord`, lu par la ressource des butineurs.
     fleurs_bord:      list = field(default=None)
+    # Eau stagnante des TONNES ouvertes (TONNE À EAU ①, D153 §7) : {(r, c): lame} ou None.
+    # Hors sol. Écrit par `sim/tonne.maj_gites`, lu par la ressource du moustique.
+    eau_tonnes:       dict = field(default=None)
     # Épaisseur de sol visible (D57, sprint épaisseur de sol ①a) — cm de sol
     # foisonnant au-dessus de la roche-mère, PAR PLOT. Champ STOCKÉ (persisté) qui
     # RELAXE vers une cible bulk-density dérivée des `om_*` (litière fraîche

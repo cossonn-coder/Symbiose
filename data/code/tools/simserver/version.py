@@ -1128,7 +1128,13 @@ from __future__ import annotations
 #       sans dépense). `action arroser` consomme une dose ; à vide `result.refus =
 #       "arrosoir_vide"`, sans dépense. `poser_atelier` / `sonder_atelier` refusent
 #       l'emprise du puits. Golden neutre.
-ENGINE_VERSION = "0.6.48"
+# 0.6.49 (TONNE À EAU ①, D153 §7) : `player.tonnes` = {a_poser, posees, murs} (None hors
+#       jeu, détail dans `tonne_pont.py`). Commandes NEUVES `poser_tonne {batiment, facade}`
+#       et `vider_tonne {tonne?}` ; `remplir {source: "tonne", tonne?}` marche (coût 1,
+#       remplissage partiel possible) ; `construire` prend `couvercle` et `cerclage` avec
+#       `tonne?` ; `player.appentis.bois_couvercle` / `bois_cerclage` (booléens). Catalogue :
+#       objet `tonne`, type NEUF `a_poser` (aussi dans `player.boite.colis`). Golden neutre.
+ENGINE_VERSION = "0.6.49"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les
