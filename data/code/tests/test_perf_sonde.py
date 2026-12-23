@@ -10,8 +10,9 @@ import gc
 import json
 import time
 
+from sim.engine import Engine
 from tools.simserver.perf import rss_mo
-from tools.simserver.perf_tick import SondeTick
+from tools.simserver.perf_tick import MERES, SondeTick
 from tools.simserver.server import SimServer
 
 
@@ -40,6 +41,25 @@ def test_calcul_et_phase():
     check("échantillons relevés", m["echantillons"] >= 3, m["echantillons"])
     check("phase = la fonction appelée par tick_semaine",
           m["phases"][0][0].endswith("._calcule_longtemps"), m["phases"])
+
+
+def test_phase_a_travers_les_passes():
+    """Le tick délègue ses étapes par tuile à deux méthodes de passe : la phase est
+    l'étape appelée par la passe, pas la passe elle-même."""
+    def _passe_vivant():   # même nom que la méthode du moteur
+        _calcule_longtemps()
+
+    def tick_semaine():
+        _passe_vivant()
+
+    sonde = SondeTick()
+    sonde.debut()
+    tick_semaine()
+    m = sonde.fin()
+    check("la sonde traverse la passe",
+          m["phases"][0][0].endswith("._calcule_longtemps"), m["phases"])
+    check("les passes cherchées existent dans le moteur",
+          all(hasattr(Engine, nom) for nom in MERES), MERES)
 
 
 def test_attente_sans_calcul():
@@ -87,6 +107,7 @@ def test_rss():
 
 if __name__ == "__main__":
     test_calcul_et_phase()
+    test_phase_a_travers_les_passes()
     test_attente_sans_calcul()
     test_ramasse_miettes()
     test_rapport_serveur()

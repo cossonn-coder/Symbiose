@@ -7,7 +7,9 @@
 # 📖 Pédagogie : cProfile garde, pour chaque fonction f, un dictionnaire de ses
 # appelants → (ncalls, primcalls, tottime, cumtime). Prendre l'entrée dont
 # l'appelant est `tick_semaine` donne le coût cumulé de f QUAND le tick l'appelle,
-# sans compter les appels venant d'ailleurs. Lecture seule : le moteur n'est pas
+# sans compter les appels venant d'ailleurs. Les deux méthodes de passe du tick
+# (`MERES`) comptent comme lui : on les traverse, elles ne sont pas des phases.
+# Lecture seule : le moteur n'est pas
 # instrumenté, le golden ne peut pas bouger.
 #
 # Usage (depuis data/code/) :
@@ -19,6 +21,7 @@ import cProfile
 import pstats
 
 from tools.profile_monde import _build_engine_full, _grandir, _compo_monde
+from tools.simserver.perf_tick import MERES, PASSES
 
 
 def phases(stats: pstats.Stats) -> tuple[float, list[tuple[str, float, int]]]:
@@ -29,9 +32,10 @@ def phases(stats: pstats.Stats) -> tuple[float, list[tuple[str, float, int]]]:
     for f, (_cc, _nc, _tt, ct, appelants) in stats.stats.items():
         if f[2] == "tick_semaine":
             total += ct
-        for appelant, val in appelants.items():
-            if appelant[2] == "tick_semaine":
-                lignes.append((f"{f[2]} ({f[0].rsplit('/', 1)[-1]}:{f[1]})", val[3], val[0]))
+        vals = [val for appelant, val in appelants.items() if appelant[2] in MERES]
+        if vals and f[2] not in PASSES:
+            lignes.append((f"{f[2]} ({f[0].rsplit('/', 1)[-1]}:{f[1]})",
+                           sum(v[3] for v in vals), sum(v[0] for v in vals)))
     lignes.sort(key=lambda l: -l[1])
     return total, lignes
 

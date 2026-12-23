@@ -13,6 +13,8 @@ Orientation :
   - `croissance.py` — CroissanceMixin : échanges sol↔plante hebdo
   - `mortalite.py`  — MortaliteMixin : mort, reproduction, conflits, hiver
   - `decompo.py`    — DecompoMixin : litière (squelettes, abscission, fruits)
+  - `passe_milieu.py` — PasseMilieuMixin : étapes 2 → 7 d'une tuile
+  - `passe_vivant.py` — PasseVivantMixin : étapes 8b → 17 d'une tuile
   - `boucle.py`     — Engine : l'orchestrateur tick_semaine + runners
 
 Tick order : voir la docstring de `boucle.py`.

@@ -119,10 +119,11 @@ def test_cable_evapotranspiration():
     # « câblé » (le golden re-fige LARGE, annoncé). On vérifie que la boucle lit
     # bien la force de masse d'air et l'injecte dans l'hydrologie.
     import sim.engine.boucle as boucle
+    import sim.engine.passe_milieu as passe_milieu   # y vit l'étape 3 (hydrologie)
     src_b = open(boucle.__file__).read()
     check("boucle.py câble wind_at (masse d'air)", "wind_at" in src_b)
-    check("boucle.py passe vent_masse_air à tick_hydrology",
-          "vent_masse_air=" in src_b)
+    check("passe_milieu.py passe vent_masse_air à tick_hydrology",
+          "vent_masse_air=vent_force" in open(passe_milieu.__file__).read())
 
 
 # --- F. Champ d'abri spatial (tronçon ③) -----------------------------------

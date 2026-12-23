@@ -13,7 +13,9 @@ ci-dessous répond à une hypothèse précise :
     Linux ce sont les défauts majeurs, sous Windows tous les défauts : ne comparer
     qu'à machine égale.
   - `phases`, `feuilles` : un fil annexe relève la pile du moteur toutes les 50 ms.
-    `phases` = la fonction appelée par `tick_semaine`, `feuilles` = celle qui tournait.
+    `phases` = la fonction appelée par le tick, `feuilles` = celle qui tournait. Le
+    tick délègue ses étapes par tuile à deux méthodes de passe : la sonde les traverse
+    (`MERES`), sinon tout le temps tomberait dans deux cases.
     On échantillonne plutôt qu'on instrumente : aucune ligne du moteur ne change, et
     le coût ne dépend pas du nombre d'appels, contrairement à cProfile.
   - `echantillons` / `attendus` : très en dessous → le processus entier était gelé.
@@ -44,6 +46,9 @@ from .perf import defauts_de_page
 
 PERIODE_S = 0.05
 TOP_N = 5   # lignes gardées par classement : le rapport reste lisible
+# Le corps du tick : une phase est ce que l'une de ces fonctions appelle directement.
+PASSES = ("_passe_milieu", "_passe_vivant")
+MERES = ("tick_semaine", *PASSES)
 
 
 def _nom(code) -> str:
@@ -130,7 +135,7 @@ class SondeTick:
         feuille = _nom(cadre.f_code)
         phase, fils = "hors tick", None
         while cadre is not None:
-            if cadre.f_code.co_name == "tick_semaine":
+            if cadre.f_code.co_name in MERES:
                 phase = _nom(fils or cadre.f_code)
                 break
             fils, cadre = cadre.f_code, cadre.f_back
