@@ -91,16 +91,38 @@ Code `mesures/proto_sol.py`, mode d'emploi et écarts au plan en tête de `mesur
 Scripts `mesures/uc_dans_moteur.py` (UC-3, UC-6, UC-9, couvert de moutarde) et `uc_dans_moteur_2.py` (UC-1, UC-2, DEC-24) ; sorties `resultats/uc_dans_moteur*.txt` ; chiffres dans les dossiers 03, 04, 05.
 Tous vont dans le sens voulu. Choix technique pris : le flétrissement lira l'eau reçue dans la semaine (`drought_memory` arrive 4 à 7 semaines trop tard [n=3 graines]).
 
+## Dix ans, tout ensemble dans la copie du moteur (2026-12-23)
+Sorties `mesures/resultats/essai_dix_{tout,ref}_{42,7,2026}.txt`. Ordre des chiffres : graines 42 / 7 / 2026.
+- **Calcul : +4 / +5 / +3 %** contre le jeu actuel [CPU total, six essais ensemble, n=3 graines] : DEC-3 tenue, réseaux et trois étages compris.
+- **Vivaces posées encore là, sur 36 : 30 / 29 / 30** contre 25 / 22 / 24 [dix ans, n=3 graines]. Critère (au moins 30) manqué de peu en graine 7.
+- **Arbres** : tous encore là, frêne compris (il mourait dans la référence en graine 7).
+- **Trèfle, trop : 238 / 124 / 182** contre 86 / 42 / 65 [dix ans, n=3 graines]. La moitié des plantes manque de phosphore en juillet, surtout lui [n=3 graines].
+- **Ortie 38 / 58 / 54, bambou 49 / 7 / 0, lierre 42 / 1 / 23** : ils montent encore à dix ans, à surveiller [n=3 graines]. Sous l'allée : bambou 17 / 7 / 0, ortie 10 / 12 / 12 passages.
+- **Disparues** : fraisier et thym partout ; achillée, lavande, menthe, violette, armoise dans une ou deux graines sur trois ; consoude 42, bambou et fétuque 2026.
+- **Pourquoi, d'après `suivi_vivaces.txt` [deux ans, n=3 graines]** : elles sont posées UNE seule fois (achillée : cinq) et ne font presque aucun jeune (achillée, thym, lavande, armoise : 0 à 5 naissances en dix ans). La mère
+  se porte bien, puis meurt de vieillesse. Suspect, PAS vérifié : le tapis de trèfle prend la place où leurs graines lèveraient (`couverture_sol`) ; sinon les filtres `SOLEIL` et `AGE`.
+  Violette (6,1) tuile N : noyée au printemps en graine 7 (profil terre sur roche), affamée d'ombre en 2026. Fraisier : passe à l'ombre dès l'an 2 (lumière 0,2 à 0,3) en graines 42 et 7.
+- **Terre sur roche** : haut gorgé 20 à 35 semaines par an [dix ans, n=3 graines] ; trop pour une tuile où vivent violette et consoude. Le tirage du profil peut éviter la roche sous la tuile N.
+- **Parasite : 0,000 à dix ans** [n=3 graines]. À corriger : la souche d'un arbre mort doit le nourrir des années.
+
 ## §REPRISE
-Étape 2. Carte et sept dossiers écrits. **DEC-1 à DEC-30 toutes prises. Aucune question n'attend Nico.**
-**Prochain geste : lire les essais de dix ans** `mesures/resultats/essai_dix_{tout,ref}_{42,7,2026}.txt` (lancés le 2026-12-23 vers 16 h 10, six ensemble, 10 à 15 min [estimé d'après les
-essais de deux ans]). Un fichier vide ou sans ligne « graine … » = essai coupé : refaire la copie du moteur (`essai_moteur.md`, « Copie de travail »), y mettre les deux scripts de `mesures/`, relancer.
-À y lire : vivaces sur 36 (critère : au moins 30) ; trèfle, bambou, achillée, ortie (pas d'envahissement) ; arbres ; morts au sec ; semaines gorgées ; CPU total contre `ref` (DEC-3 : +20 % au plus) ;
-touffes passées sous l'allée ; parasite. Si le trèfle envahit : essayer un besoin de phosphore à la levée, comme l'ortie, avant de le proposer à Nico.
-Ensuite, dans l'ordre :
-1. Compléter les dossiers avec ces mesures (bornes entre crochets), puis petits essais en parallèle : UC-3 (été sans pluie), UC-6 (moutarde puis plantain) et UC-9 (sable contre argile) avec `proto_sol`.
-2. Critique des conceptions (méthode `/conception` §1 et §2), `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
-Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, connecté à un autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
-À reprendre dans les exigences : feuilles pourpres à deux causes, froid ou manque (DEC-28) ; sortie des champignons décalée d'un coin à l'autre et d'un réseau à l'autre (DEC-30) ; profondeur de racines
-héritée (DEC-24), pas essayée. Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py` (`sample_carpophores`) sort tout la semaine qui suit une pluie.
-Regarder encore thym, armoise, rossolis, lavande, menthe, violette, fraisier, frêne : ils manquaient dans un à trois jardins sur trois avant l'eau et les racines neuves.
+Étape 2. Carte et sept dossiers écrits, DEC-1 à DEC-30 prises, essais lus. **Aucune question n'attend Nico.** Contexte de la session du 2026-12-23 presque plein : reprise à froid prévue ici.
+**Prochain geste : régler la relève dans la copie du moteur, puis relancer dix ans x 3 graines.** Dans l'ordre :
+1. Trèfle : besoin de phosphore à la levée, comme l'ortie (`riche`), graines ET pousses ; chercher une source (le trèfle blanc est dit exigeant en phosphore, à vérifier). Lire si thym, achillée, lavande lèvent alors.
+2. Poser deux ou trois pieds au lieu d'un pour les vivaces à pied unique (thym, lavande, armoise, menthe, violette, fraisier, consoude), à des places claires et non noyées : visible en jeu, à DIRE à Nico.
+3. Parasite nourri par les souches. Profil : pas de roche sous la tuile N, ou violette et consoude ailleurs.
+   Essais courts d'abord (100 semaines, option `suivi=espèce,…`), trois graines en parallèle ; dix ans seulement quand ils sont bons (11 min par essai [CPU, six ensemble]).
+   Critère : au moins 30 vivaces sur 36 dans chaque graine, trèfle sous 100 pieds, calcul sous +20 %.
+Copie de travail (perdable) : `/tmp/claude-1000/s/861442314012/scratchpad/copie/data/code` ; sinon la refaire d'après `mesures/essai_moteur.md`.
+Ensuite :
+4. Compléter `dossiers/06_releve.md` et `05_champignons.md` avec ces chiffres (pas encore fait) ; les dossiers 03, 04, 05 ont déjà les essais des use cases.
+5. `02_exigences.md` : brouillon complet dans `mesures/brouillon_exigences.py` (37 exigences, à relire). Il écrit le fichier et remplit les renvois du cahier : `ecrire({...})` avec `@VIVACES`, `@S_VIVACES`,
+   `@S_ENVAHIR` à fixer d'après les dix ans. Le lancer depuis le dossier de l'epic, puis `controle.py exigences`. Il lui faut le tableau des sprints ci-dessus rempli.
+6. Sprints pressentis, à faire juger par le scrummaster (missions 1 et 2) : `sprint_sous_sol_commun` (cellules du monde, partage, levée en surface, terrain par graine) ; `sprint_trois_profondeurs`
+   (eau, minéraux, froid, profondeur héritée, couleur de la terre, flétrissement, pourpre) ; `sprint_reseaux_fongiques` ; `sprint_releve_vivaces` ; `sprint_lire_sous_terre` (carnet, encyclopédie, trou).
+   La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les quatre premiers, à annoncer. Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
+7. Critique (méthode `/conception` §2). Points déjà vus : hors tuile, les racines doivent aussi porter allélopathie, exsudats, campagnol, structure (`grep root_plots`) ; pots inchangés ; fichiers sous 400 lignes.
+8. Récit d'une année, puis la question d'accord.
+Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
+À reprendre dans les exigences : feuilles pourpres à deux causes (DEC-28), sortie des champignons décalée (DEC-30). Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py`
+(`sample_carpophores`) sort tout la semaine qui suit une pluie.

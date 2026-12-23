@@ -1,4 +1,5 @@
 # Essai complet DANS une copie du moteur — plan (2026-12-23), codé le même jour
+**Lu le 2026-12-23 : voir `00_epic.md`, « Dix ans, tout ensemble ».** Option `suivi=espèce,…` : journal par plante, par trimestre.
 **Codé** : `mesures/proto_sol.py` (terre, eau, partage, minéraux, froid, réseaux) et les options `sol reseaux fiches allee` de `releve_vraie_vitesse.py`.
 Lancer depuis la copie : `python3 -B releve_vraie_vitesse.py <graine> <semaines> riche soleil menu rossolis calme places fiches sol reseaux allee` (référence : `ref`).
 **Écarts au plan** : profondeur de racines héritée (DEC-24) PAS dans l'essai ; relief propre à chaque monde = option `terrain`, pas lancée ; réseau du bois = champ actuel du moteur ;

@@ -151,6 +151,16 @@ if 'calme' in sys.argv:
         if p.age_weeks > 52 and p.plant_class in (P['thym'], P['lavande'], P['menthe'], P['armoise']): k['f_allelo'] = 1.0
         return sb0(p, **k)
     Cr.semaine_bilan = bilan0
+SUI = next((x[6:].split(',') for x in sys.argv if x.startswith('suivi=')), None)
+if SUI:
+    import sim.engine.croissance as Cr
+    sbS = Cr.semaine_bilan; JO = {}
+    def bilanS(p, **k):
+        n = sbS(p, **k); c = P_CLE.get(p.plant_class) if not ref else None
+        if c in SUI:
+            j = JO.setdefault(id(p), dict(p=p, k=c, w0=g['week'], h=[])); j['h'].append((g['week'], p.bilan_net, k['light_eff'], k['hum_percue'], k['f_nut'], k['f_allelo'], p.feuillage, p.reserves, p.limitant, p.shade_memory))
+        return n
+    Cr.semaine_bilan = bilanS
 cur = tous(); garde = dict(cur); dep = sorted({k for p,k,_ in cur.values() if viv(p)}); nes = Counter(); traj = defaultdict(list); ms = []
 t0 = time.process_time()
 for w in range(N):
@@ -220,3 +230,10 @@ if 'sol' in sys.argv:
     V = [m for m in PS.MORTS if m[4]=='perennial']; print("morts de faim ou desséchées, vivaces :", len(V), dict(Counter((m[3],m[2]) for m in V)))
     print("  dont au sec :", dict(Counter(m[0] for m in V if m[2]=='sec' or m[3]=='desséchée')))
     print("temps (ms/sem) :", {k: round(1000*v/N,1) for k,v in PS.G['t'].items()})
+
+if SUI:
+    mo = lambda v: sum(v)/len(v) if v else 0
+    for j in sorted(JO.values(), key=lambda j: (j['k'], j['w0'])):
+        p, h = j['p'], j['h']; print(f"SUIVI {j['k']} en {tuple(p.position)} née sem {j['w0']}, {'vivante' if p.is_alive else 'morte'} sem {h[-1][0]}, âge {p.age_weeks}")
+        for a in range(0, len(h), 13):
+            q = h[a:a+13]; print(f"    sem {q[0][0]:3d} (an {q[0][0]%52:2d}) bilan {sum(x[1] for x in q):+6.2f} lumière {mo([x[2] for x in q]):.2f} eau {mo([x[3] for x in q]):.2f} nut {mo([x[4] for x in q]):.2f} terre lasse {mo([x[5] for x in q]):.2f} feuillage {q[-1][6]:.2f} réserves {q[-1][7]:.2f} limite {Counter(x[8] for x in q).most_common(2)}")

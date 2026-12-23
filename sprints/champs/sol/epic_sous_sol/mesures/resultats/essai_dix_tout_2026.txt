@@ -1,0 +1,82 @@
+  réseaux, semaine 17 racines 0.66, sous les hôtes 0.69, hôtes servis 0.99, parasite 0.000, humus 0.12
+  réseaux, semaine 43 racines 0.59, sous les hôtes 0.59, hôtes servis 0.94, parasite 0.000, humus 0.09
+  bêché en mars, depuis 9 sem {'N': '0.03 0.00 0.00 0.00  (avant : 0.41, moitié intacte : 0.58)', 'O': '0.06 0.00 0.00 0.00  (avant : 0.47, moitié intacte : 0.69)'}
+  bêché en mars, depuis 18 sem {'N': '0.38 0.12 0.05 0.01  (avant : 0.41, moitié intacte : 0.67)', 'O': '0.31 0.06 0.01 0.00  (avant : 0.47, moitié intacte : 0.80)'}
+  réseaux, semaine 69 racines 0.68, sous les hôtes 0.64, hôtes servis 0.91, parasite 0.000, humus 0.10
+  bêché en mars, depuis 27 sem {'N': '0.62 0.46 0.26 0.05  (avant : 0.41, moitié intacte : 0.68)', 'O': '0.60 0.25 0.07 0.01  (avant : 0.47, moitié intacte : 0.84)'}
+  bêché en mars, depuis 36 sem {'N': '0.58 0.47 0.29 0.06  (avant : 0.41, moitié intacte : 0.63)', 'O': '0.69 0.39 0.15 0.03  (avant : 0.47, moitié intacte : 0.83)'}
+  bêché en mars, depuis 45 sem {'N': '0.53 0.44 0.26 0.06  (avant : 0.41, moitié intacte : 0.58)', 'O': '0.63 0.36 0.13 0.03  (avant : 0.47, moitié intacte : 0.76)'}
+  réseaux, semaine 95 racines 0.60, sous les hôtes 0.59, hôtes servis 0.94, parasite 0.000, humus 0.10
+  bêché en mars, depuis 54 sem {'N': '0.49 0.40 0.24 0.05  (avant : 0.41, moitié intacte : 0.53)', 'O': '0.57 0.33 0.12 0.03  (avant : 0.47, moitié intacte : 0.69)'}
+  réseaux, semaine 121 racines 0.73, sous les hôtes 0.62, hôtes servis 0.90, parasite 0.000, humus 0.14
+  réseaux, semaine 147 racines 0.63, sous les hôtes 0.59, hôtes servis 0.93, parasite 0.000, humus 0.15
+  réseaux, semaine 173 racines 0.74, sous les hôtes 0.72, hôtes servis 0.96, parasite 0.000, humus 0.20
+  réseaux, semaine 199 racines 0.62, sous les hôtes 0.64, hôtes servis 0.95, parasite 0.000, humus 0.20
+  réseaux, semaine 225 racines 0.75, sous les hôtes 0.71, hôtes servis 0.94, parasite 0.000, humus 0.22
+  réseaux, semaine 251 racines 0.64, sous les hôtes 0.65, hôtes servis 0.97, parasite 0.000, humus 0.23
+  réseaux, semaine 277 racines 0.77, sous les hôtes 0.72, hôtes servis 0.95, parasite 0.000, humus 0.25
+  réseaux, semaine 303 racines 0.66, sous les hôtes 0.66, hôtes servis 0.97, parasite 0.000, humus 0.25
+  réseaux, semaine 329 racines 0.83, sous les hôtes 0.76, hôtes servis 0.97, parasite 0.000, humus 0.29
+  réseaux, semaine 355 racines 0.70, sous les hôtes 0.67, hôtes servis 0.99, parasite 0.000, humus 0.28
+  réseaux, semaine 381 racines 0.85, sous les hôtes 0.78, hôtes servis 0.99, parasite 0.000, humus 0.30
+  réseaux, semaine 407 racines 0.73, sous les hôtes 0.69, hôtes servis 0.99, parasite 0.000, humus 0.30
+  réseaux, semaine 433 racines 0.87, sous les hôtes 0.78, hôtes servis 0.99, parasite 0.000, humus 0.33
+  réseaux, semaine 459 racines 0.73, sous les hôtes 0.69, hôtes servis 0.99, parasite 0.000, humus 0.32
+  réseaux, semaine 485 racines 0.89, sous les hôtes 0.79, hôtes servis 1.00, parasite 0.000, humus 0.35
+  réseaux, semaine 511 racines 0.76, sous les hôtes 0.71, hôtes servis 1.00, parasite 0.000, humus 0.34
+graine 2026 vraie vitesse, graines 60, terre qui se lasse False, an2 False, tapis False, ortie en terre riche True, menu True, rossolis True, options ['calme', 'places', 'soleil'] : 10 ans, plantes 417, vivaces posées encore là 30 sur 36, CPU 10.9 min, semaine médiane an 5 1322 ms, dernier an 1314 ms
+disparues : armoise, bambou, fetuque, fraisier, thym, violette
+les plus nombreuses : [('trefle', 182), ('ortie', 54), ('sphaigne', 28), ('menthe', 27), ('lierre', 23), ('pissenlit', 14), ('dactyle', 14), ('plantain', 11)]
+  achillee     nées    5  chaque année [5, 4, 6, 6, 5, 2, 4, 4, 2, 3]
+  armoise      nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+  aulne        nées    0  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  bambou       nées    1  chaque année [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  bouleau      nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  cerisier     nées    3  chaque année [1, 1, 1, 2, 1, 1, 1, 1, 1, 2]
+  charme       nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  chene        nées   17  chaque année [3, 5, 5, 6, 6, 10, 11, 10, 9, 9]
+  consoude     nées    1  chaque année [1, 1, 1, 1, 1, 1, 2, 2, 1, 1]
+  dactyle      nées   75  chaque année [7, 9, 18, 23, 22, 26, 16, 15, 17, 14]
+  drosera      nées    2  chaque année [3, 3, 3, 3, 3, 3, 2, 1, 1, 1]
+  fetuque      nées    2  chaque année [1, 1, 0, 0, 0, 2, 2, 2, 2, 0]
+  figuier      nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  fraisier     nées    1  chaque année [2, 2, 1, 1, 0, 0, 0, 0, 0, 0]
+  framboisier  nées   13  chaque année [1, 1, 1, 2, 2, 3, 4, 5, 6, 6]
+  frene        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  hetre        nées    5  chaque année [5, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  jasmin       nées    2  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 2]
+  lavande      nées    2  chaque année [1, 2, 2, 2, 2, 2, 3, 3, 3, 2]
+  lierre       nées   27  chaque année [2, 1, 2, 4, 5, 8, 10, 14, 19, 23]
+  menthe       nées   43  chaque année [2, 0, 2, 3, 1, 3, 10, 9, 16, 27]
+  minette      nées  177  chaque année [8, 7, 30, 32, 20, 20, 21, 17, 18, 9]
+  myrtille     nées    3  chaque année [1, 1, 1, 1, 2, 3, 3, 3, 3, 4]
+  noisetier    nées    2  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  noyer        nées    4  chaque année [1, 2, 3, 2, 2, 2, 2, 2, 2, 3]
+  ortie        nées   71  chaque année [1, 2, 3, 7, 12, 19, 25, 30, 41, 54]
+  paturin      nées   93  chaque année [4, 5, 18, 19, 6, 10, 8, 8, 17, 8]
+  pissenlit    nées   63  chaque année [9, 10, 18, 20, 22, 25, 26, 22, 19, 14]
+  plantain     nées   42  chaque année [2, 2, 6, 6, 10, 11, 11, 13, 11, 11]
+  pommier      nées    1  chaque année [1, 1, 1, 1, 1, 1, 2, 1, 1, 1]
+  sapin        nées    0  chaque année [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  saule        nées    1  chaque année [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  sphaigne     nées   25  chaque année [3, 3, 6, 8, 8, 14, 15, 19, 22, 28]
+  thym         nées    1  chaque année [1, 2, 2, 2, 2, 2, 1, 1, 1, 0]
+  trefle       nées 1918  chaque année [149, 142, 194, 200, 154, 190, 189, 194, 197, 182]
+  violette     nées    0  chaque année [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+bambou tuiles {} parcelles couvertes 0
+ortie tuiles {'NO': 4, 'N': 4, 'NE': 10, 'O': 3, 'E': 8, 'S': 4, 'SE': 21} parcelles couvertes 56
+achillee tuiles {'S': 3} parcelles couvertes 2
+touffes nées {'fraisier': 1, 'lierre': 17, 'drosera': 2, 'menthe': 18, 'ortie': 38, 'bambou': 1, 'thym': 1, 'sphaigne': 12, 'framboisier': 13, 'achillee': 1, 'myrtille': 3} passées sous l'allée {'ortie': 12}
+sol : tuile, profil, semaines/an (part de parcelles) haut gorgé, haut sec ; remplissage moyen haut / milieu / fond
+  NO  argile/terre/terre     gorgé 13.2 sec  3.9 | 0.92 / 0.93 / 0.97
+  N   terre/terre/terre      gorgé  0.0 sec  0.0 | 0.94 / 1.01 / 1.01
+  NE  sable/sable/roche      gorgé 28.3 sec  1.4 | 1.42 / 1.76 / 1.00
+  O   terre/terre/argile     gorgé  0.0 sec  1.9 | 0.86 / 0.95 / 0.93
+  E   argile/argile/argile   gorgé 12.6 sec  6.4 | 0.85 / 0.79 / 0.76
+  SO  sable/sable/sable      gorgé  0.0 sec  5.4 | 0.76 / 0.79 / 0.79
+  S   terre/argile/argile    gorgé  6.9 sec  4.8 | 0.85 / 0.83 / 0.93
+  SE  argile/argile/argile   gorgé 12.6 sec  5.5 | 0.85 / 0.84 / 0.83
+mi-juillet, part des plantes : limitées N 0.02 P 0.53 K 0.01, en soif 0.07
+morts de faim ou desséchées, vivaces : 1954 {('faim', 'froid'): 840, ('faim', 'ombre'): 358, ('faim', ''): 200, ('faim', 'sec'): 155, ('faim', 'chaud'): 329, ('faim', 'noyé'): 72}
+  dont au sec : {'trefle': 144, 'framboisier': 3, 'fraisier': 1, 'dactyle': 1, 'pissenlit': 1, 'ortie': 1, 'menthe': 3, 'plantain': 1}
+temps (ms/sem) : {'eau': 11.9, 'bas': 5.2, 'reseaux': 20.3, 'racines': 118.9}
