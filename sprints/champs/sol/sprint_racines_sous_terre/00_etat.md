@@ -88,7 +88,13 @@ réseau : ne paient que leurs exsudats, ne reçoivent rien, réseau affaibli fau
     +15 % [n=3 seeds]. À 3,0 : rien de plus. À l'équilibre, quelle que soit la force, la plante perd 5 % [n=3 seeds] : elle paie pour un phosphore qui ne lui manque pas.
   - Le haricot n'y gagne pas : -4 à -2 % en sol pauvre à 1,5 [n=3 seeds]. Rotation blé puis haricot contre moutarde puis haricot : pas d'avantage net [n=3 seeds].
   - Le phosphore manque vraiment dans le monde `full` : il limite 93 plantes sur 260, 37 sur 171, 67 sur 130 à la semaine 104 [seeds 42 / 7 / 2026, moteur actuel].
-- **Proposé, à valider par Nico** : `MYCO_P_BONUS` vers 1,5 ; paie réduite dès que le phosphore ne limite plus (0,6 fois l'équilibre), et non au-delà de l'équilibre.
+- **Validé par Nico le 2026-12-23** : (13) échange renforcé, `MYCO_P_BONUS` vers 1,5 (« on renforce ») ; (14) paie selon le besoin (« on essaie »).
+- **Essai de (13) + (14)** (`essai_paie_selon_besoin.py`, paie pleine sous 0,3 fois l'équilibre, 10 % au-dessus de 0,6 [seuils provisoires], n=3 seeds partout) :
+  - À l'équilibre, la perte tombe de 5 à 0,8 % pour le plantain et le haricot, de 18-23 à 2-3 % pour le trèfle. Le gain du plantain en sol pauvre reste (+14 à +15 %).
+  - Zone creuse à 0,45 fois l'équilibre : plantain -4 %, haricot -3 à -4 %, trèfle +15 à +19 %. Seuils à affiner. Haricot à 0,2 : -2 à -4 %.
+  - Jardin `full`, semaine 78, sans la règle (14) : réseau saturé (0,65 à 0,72) et phosphore limitant pour 23 à 58 % des plantes, contre 6 à 38 % aujourd'hui :
+    le réseau renforcé viderait le sol. Avec (14) : réseau 0,09 à 0,20, phosphore limitant 8 à 30 %, nombre de plantes et vitalité comme aujourd'hui.
+    Les deux règles vont ensemble. Non vu au-delà de 78 semaines.
 - Au code : `EXSUD` et paie sont un seul flux X ; le prototype en fait deux moitiés [part supposée]. L'eau rendue par le réseau n'est pas testée (sprint 3).
 
 ## Découpage pressenti : trois sprints en série (à figer un par un)
@@ -97,9 +103,12 @@ réseau : ne paient que leurs exsudats, ne reçoivent rien, réseau affaibli fau
 3. Trois étages ET eau du sol : reprend `sprint_eau_du_sol` (réserve, drainage, flétrissement), dont la conception est à rouvrir.
 
 ## Coût perf
+Référence au PC de Nico (rapport C du 2026-12-23, `full` seed 42, automate branché, pont 0.6.50) : tick moteur médian 1186 ms sur la 4e année
+[n=1 run], 371 plantes à la fin de l'an 4 [n=1 run]. Le budget de +10 % vaut donc 119 ms [n=1 run]. Même run : le bambou perd 236 à 339 pieds de sécheresse par an
+(ans 2 à 4) pour 307 à 442 levées [n=1 run] : à relire après le sprint 1, cause non établie.
 Non mesuré. Le calcul des partages remplace le prélèvement actuel ; le vrai coût vient des plots d'allée ajoutés. Budget : +10 % de tick au plus par tronçon.
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2, G et H aussi ; faire valider les deux réglages proposés sous E2. Profondeurs de racines : premières recherches maigres
+Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2, G et H aussi ; les deux réglages sont validés et essayés. Profondeurs de racines : premières recherches maigres
 (étude §2), lire en texte intégral FAO 56 table 22 et chercher espèce par espèce. Ensuite : prototype hors
 dépôt du sprint 1 (coût du tick, survie des plantes sur 10 ans, seeds 42, 7, 2026), résultats à Nico, puis figeage. D137 vient après.
