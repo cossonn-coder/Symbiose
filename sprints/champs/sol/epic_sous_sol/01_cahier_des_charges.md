@@ -1,5 +1,5 @@
 # Cahier des charges — epic Sous-sol
-**Statut : PROPOSÉ le 2026-12-23, pas encore accordé par Nico.** Exigences : écrites à l'étape 2.
+**Statut : ACCORDÉ par Nico le 2026-12-23.** Exigences : écrites à l'étape 2.
 
 ## But
 La terre est le milieu où tout le reste évolue. Racines, eau et champignons y vivent mêlés, dans un seul sous-sol, sans bord de tuile. Le jardin y gagne

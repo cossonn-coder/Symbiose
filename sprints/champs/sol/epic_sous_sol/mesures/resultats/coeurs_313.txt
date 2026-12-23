@@ -1,0 +1,5 @@
+Python 3.13.5, verrou global oui, graine 42, semaine 10, 569 ms/tick en moyenne
+par tuile, ms : [54, 72, 67, 82, 71, 51, 126, 58] | commun avant la boucle 2 | total 584
+borne idéale, sans aucun surcoût : {2: '309 ms (x1.9)', 3: '202 ms (x2.9)', 4: '180 ms (x3.3)', 8: '129 ms (x4.5)'}
+  1 monde(s) en 1 fil(s) : 554 ms par semaine, débit x1.00
+  2 monde(s) en 2 fil(s) : 1289 ms par semaine, débit x0.86

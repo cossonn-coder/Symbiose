@@ -1,0 +1,4 @@
+Python 3.14.2, verrou global oui, graine 42, semaine 30, 582 ms/tick en moyenne
+par tuile, ms : [55, 76, 51, 75, 65, 53, 150, 49] | commun avant la boucle 3 | total 579
+borne idéale, sans aucun surcoût : {2: '312 ms (x1.9)', 3: '202 ms (x2.9)', 4: '173 ms (x3.3)', 8: '153 ms (x3.8)'}
+emballage impossible : PicklingError Can't pickle local object <function _avec_abri_paillage.<locals>._grid at 0x7fed5fdfa980>

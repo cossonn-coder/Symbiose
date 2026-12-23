@@ -1,7 +1,7 @@
 # EPIC Sous-sol — état
-**Étape** : 1. Cadrer (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
-**Accords de Nico** : cadre : en attente ; conception : en attente ; recette : en attente.
-**Page** : pas encore publiée
+**Étape** : 2. Concevoir (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
+**Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception : en attente ; recette : en attente.
+**Page** : slug `c0b439c5-bc24-4748-bd20-ae4f95c10f51`, https://claude.ai/artifact/QoAT318oqEfXparRSWNTR2 (privée)
 
 ## Matière déjà là : elle entre dans l'epic, elle ne se refait pas
 - **Racines et champignons (D195)** : `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md` (14 décisions de Nico, prototypes mesurés),
@@ -37,12 +37,9 @@ Pressentis, à fixer à l'étape 2 : sous-sol commun ; réseaux fongiques ; troi
 - Estimations par volet, PAS mesurées sauf la première : sous-sol commun −3 à +6 % [prototype, an 5, n=3 graines] ; trois profondeurs +5 à +18 % [estimé] ; quatre réseaux
   +3 à +6 % [estimé] ; relève : dépend du nombre de plantes, +13 % [prototype bridé avec eau, 1 graine, 10 ans] à +42 % [prototype non bridé, 1 graine, 10 ans].
 
+Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/coeurs_*.txt`, résumé dans `dossiers/01_calcul.md`.
+
 ## §REPRISE
-Réponses de Nico le 2026-12-23 : (1) ne pas oublier la terre de la tuile, milieu où tout évolue → ajoutée au cahier, avec UC-9 ; ce n'est PAS un accord explicite.
-(2) Voir le sous-sol : surtout par les signes en surface et l'info-bulle ; la vue dans le trou creusé vient en dernier → UC-8 réécrit. (3) Il a demandé de quoi juger
-ce qui ralentit → mesures ci-dessus.
-**Deux questions attendent sa réponse** :
-1. **D'accord pour ce cadre ?** (accord n° 1, un « oui » explicite)
-2. **Budget** : +20 % au plus au total, avec le droit d'accélérer l'existant (la faune d'abord) pour payer le neuf (conseil) ; ou +20 % sans toucher à l'existant,
-   en simplifiant ; ou +30 %.
-Après l'accord : le dater en tête, puis étape 2, à commencer par `dossiers/carte.md` (vérifiée au code), la terre en acteur central.
+Étape 2. Carte écrite (`dossiers/carte.md`). **Trois questions attendent la réponse de Nico** : DEC-3 (budget), DEC-4 (plusieurs cœurs), et : quel PC sert
+aujourd'hui au jeu, l'i5-4200H à 2 cœurs ou un nouveau (combien de cœurs) ?
+Ensuite : dossiers de thème, la terre d'abord, puis eau et profondeurs, racines, champignons, relève, ce qu'on voit.

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sous-sol</title>
+<meta name="claude:search" content="Page de suivi d'un epic du jeu de jardin Symbiose, faite pour le téléphone. On y touche une coupe du terrain pour voir ce que chaque acteur donne et reçoit, on fait glisser les thèmes comme des diapositives, on lit les décisions prises et à prendre, et on suit cas d'usage, exigences et verdicts. Aussi appelée carte du système ou tableau d'epic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+/* Couleurs du sujet : ciel, herbe, humus, argile ; accent = laccaire améthyste, un champignon du sol. */
+:root{color-scheme:light dark;
+--fond:light-dark(#fff,#1c110b);--encre:light-dark(#26170f,#f6ece4);--doux:light-dark(#6a5347,#c9b3a4);
+--pan:light-dark(#f1ebe8,#2d1d14);--trait:light-dark(#dccfc8,#4a3426);
+--accent:light-dark(#6d3a9c,#d3aef5);--sur-accent:light-dark(#fff,#26123a);
+--humus:light-dark(#4a2d1d,#33200f);--argile:light-dark(#8c4425,#6b321a);--nuit:light-dark(#2e1c14,#120a06);
+--mousse:light-dark(#3d6128,#2f4c1f);--violet:light-dark(#5b2f86,#482569);
+--ciel:light-dark(#bfe0e6,#16303a);--sur-ciel:light-dark(#10292f,#e4f3f5);--herbe:light-dark(#6d9b3c,#4a6f2a);
+--bon:light-dark(#2f6b2a,#9bd483);--mal:light-dark(#b3261e,#ff9a8b);--bas:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+main{padding-bottom:var(--bas)}
+h1,h2,h3{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:25px}h3{font-size:18px;line-height:1.25}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+code{font:max(13px,.86em) ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.lim{font-size:.86em;opacity:.85}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.petit{font-size:14px;color:var(--doux)}
+.bande{padding:26px max(18px,calc(50vw - 380px))}
+.vide{padding:40px 0;color:var(--doux)}
+
+/* Onglets, en bas : à portée du pouce. */
+#onglets{position:fixed;inset:auto 0 0;z-index:5;height:var(--bas);display:grid;grid-template-columns:repeat(4,1fr);background:var(--nuit);color:#e9dacf}
+#onglets a{display:grid;place-content:center;justify-items:center;gap:2px;color:inherit;text-decoration:none;font-size:14px}
+#onglets a[aria-current]{background:var(--accent);color:var(--sur-accent);font-weight:700}
+#onglets svg,.tourne svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#onglets :focus-visible{outline-color:#fff;outline-offset:-5px}
+
+/* Carte */
+#v-carte .scene{background:var(--nuit)}.scene header,#dessin{background:var(--ciel)}.scene{color:var(--sur-ciel)}
+.scene header{padding:18px 18px 0}
+.scene header p{margin-top:4px}
+#dessin{display:block;width:100%;user-select:none;-webkit-user-select:none}
+#dessin text{font:700 14px/1 "Atkinson Hyperlegible",Verdana,sans-serif;text-anchor:middle;fill:#fff6ee;stroke:#2e1c14;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+#dessin text.air{fill:var(--sur-ciel);stroke:var(--ciel)}
+.acteur{cursor:pointer;outline:none}
+.acteur .halo{fill:#fff;fill-opacity:0;stroke:none}
+.acteur:focus-visible .halo{stroke:#fff;stroke-width:3}
+.acteur[aria-pressed=true] .halo{fill-opacity:.17;stroke:#e9ccff;stroke-width:3}
+.loin{opacity:.6}
+.fil{fill:none;stroke:#f3e3d3;stroke-width:2;stroke-linecap:round;opacity:.3}
+.fil.vif{opacity:1;stroke-width:3}.fil.donne{stroke:#e2bdff}.fil.recoit{stroke:#ffe08a}
+.fil.moitie{stroke-dasharray:9 7}.fil.manque{stroke-dasharray:1 8}
+#fiche{padding:20px max(18px,calc(50vw - 380px)) 30px;display:grid;gap:20px}
+#fiche h2+p{margin-top:6px}
+#fiche h3{margin-bottom:4px}
+.flux button{width:100%;min-height:48px;padding:8px 0;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:start;border-bottom:1px solid var(--trait);line-height:1.35}
+.flux b{color:var(--accent)}
+.flux svg{width:30px;height:12px}.flux path{fill:none;stroke:var(--encre);stroke-width:3;stroke-linecap:round}
+.flux .moitie{stroke-dasharray:8 6}.flux .manque{stroke-dasharray:.1 7}
+.constat{display:grid;gap:1px;background:var(--trait)}
+.constat div{background:var(--pan);padding:14px 16px}
+
+/* Thèmes */
+#v-themes{height:calc(100dvh - var(--bas));min-height:440px;display:grid;grid-template-rows:auto 1fr auto;background:var(--nuit);color:#fff6ee}
+.defile{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.defile button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;font-size:16px}
+.defile button[aria-current]{background:#fff6ee;color:#2e1c14;font-weight:700}
+#v-themes :focus-visible{outline-color:#fff;outline-offset:-3px}
+#diapos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.diapo{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;padding:26px max(20px,calc(50vw - 340px)) 40px;font-size:18px}
+.diapo .theme{font-size:15px;margin-bottom:6px;opacity:.9}
+.diapo h2{font-size:30px;margin-bottom:18px}
+.diapo.une{display:grid;align-content:center}.diapo.une h2{font-size:44px;line-height:1.02}
+.diapo p+p,.diapo li+li,.diapo ul+p,.diapo p+ul{margin-top:14px}
+.diapo li{padding-inline-start:22px;position:relative}
+.diapo li::before{content:"";position:absolute;inset:.55em auto auto 2px;width:9px;height:9px;border-radius:50% 50% 50% 0;background:#e9ccff}
+.diapo a{color:inherit}
+.t0{background:var(--humus)}.t1{background:var(--violet)}.t2{background:var(--mousse)}.t3{background:var(--argile)}
+.tourne{display:flex;align-items:center;justify-content:space-between;padding:4px 12px}
+.tourne button{width:64px;height:48px}.tourne button:disabled{opacity:.3}
+
+/* Décisions */
+.attente{background:var(--violet);color:#fff}
+.attente .petit{color:#ecdcfa}
+.attente h1{margin-bottom:6px}
+.question{padding:22px 0;border-top:1px solid #ffffff4d}
+.question:first-of-type{margin-top:18px}
+.question p{margin-top:10px}
+.prise{padding:16px 0;border-bottom:1px solid var(--trait)}
+.prise p{margin-top:4px}
+
+/* Suivi */
+.avance{background:var(--humus);color:#fff6ee}
+.avance .petit{color:#ecd9cb}
+.chemin{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 0 20px;font-size:14px}
+.chemin li{border-top:5px solid #ffffff40;padding-top:6px}
+.chemin .fait{border-color:#e2bdff}.chemin [aria-current]{border-color:#e2bdff;font-weight:700}
+.jauge{display:flex;gap:2px;height:16px;margin:10px 0 8px}
+.jauge i{background:#ffffff38}.jauge .passe{background:#a5dc8c}.jauge .echoue{background:#ff9a8b}
+.cas{padding:22px 0 6px}.cas:first-child{padding-top:0}.cas+.cas{border-top:6px solid var(--pan)}
+.cas dl{margin:10px 0 14px;display:grid;gap:8px}.cas dt{font-weight:700}.cas dd{margin:0}
+details{border-top:1px solid var(--trait)}
+summary{min-height:48px;padding:12px 0;display:grid;grid-template-columns:24px 1fr;gap:10px;cursor:pointer;list-style:none;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;color:var(--doux)}
+summary .etat{display:block;font-size:15px;font-weight:700;color:var(--doux)}
+summary .passe,summary svg.passe{color:var(--bon)}summary .echoue,summary svg.echoue{color:var(--mal)}
+.detail{padding:0 0 16px 34px;font-size:16px;display:grid;gap:8px}
+.sprints li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--trait)}
+.suite{display:grid;gap:10px;margin-top:10px}
+
+@media(min-width:900px){
+#v-carte{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100dvh - var(--bas))}
+.scene{position:sticky;top:0;height:calc(100dvh - var(--bas));overflow-y:auto}
+#fiche{padding:34px;align-content:start}
+}
+@media(prefers-reduced-motion:no-preference){#diapos{scroll-behavior:smooth}.fil,.acteur{transition:opacity .2s}}
+
+</style>
+</head>
+<body>
+<main>
+<section id="v-carte" aria-label="Carte du système">
+  <div class="scene">
+    <header><h1>Sous-sol</h1><p>Touche un acteur pour voir ce qu'il échange.</p></header>
+    <svg id="dessin" role="group" aria-label="Coupe du terrain, avec les acteurs et leurs échanges"></svg>
+  </div>
+  <div id="fiche" aria-live="polite"></div>
+</section>
+
+<section id="v-themes" aria-label="Thèmes" hidden>
+  <h1 class="cache">Thèmes</h1>
+  <nav id="sommaire" class="defile" aria-label="Choisir un thème"></nav>
+  <div id="diapos" tabindex="0" aria-label="Diapositives, à faire glisser"></div>
+  <div class="tourne">
+    <button id="avant" type="button" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="rang" aria-live="polite"></span>
+    <button id="apres" type="button" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section id="v-decisions" aria-label="Décisions" hidden></section>
+<section id="v-suivi" aria-label="Suivi" hidden></section>
+</main>
+
+<nav id="onglets" aria-label="Vues">
+  <a href="#carte"><svg viewBox="0 0 24 24"><path d="M3 9h18M12 9V3M12 9v5l-5 6M12 14l5 6M12 14v7"/></svg>Carte</a>
+  <a href="#themes"><svg viewBox="0 0 24 24"><path d="M7 5h10v14H7zM3 8v8M21 8v8"/></svg>Thèmes</a>
+  <a href="#decisions"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13L5 6M12 13l7-7M5 11V6h5M14 6h5v5"/></svg>Décisions</a>
+  <a href="#suivi"><svg viewBox="0 0 24 24"><path d="M3 6l2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/></svg>Suivi</a>
+</nav>
+
+<script type="application/json" id="donnees">{"titre": "Sous-sol", "etape": 2, "accords": "cadre le 2026-12-23 (« ok la terre au centre ») ; conception : en attente ; recette : en attente.", "note": "", "sprints": [], "reprise": [{"puce": false, "texte": "Étape 2. Carte écrite (`dossiers/carte.md`). **Trois questions attendent la réponse du joueur** : DEC-3 (budget), DEC-4 (plusieurs cœurs), et : quel PC sert aujourd'hui au jeu, l'i5-4200H à 2 cœurs ou un nouveau (combien de cœurs) ? Ensuite : dossiers de thème, la terre d'abord, puis eau et profondeurs, racines, champignons, relève, ce qu'on voit."}], "carte": {"acteurs": [{"id": "AC-1", "nom": "Terre", "Étage": "sol", "Dessin": "terre", "Nature": "le milieu où tout évolue ; sable, terre, argile ou roche, plus ou moins riche, aérée, acide et profonde.", "Existe": "un type par tuile (`world/tile.py`), puis par parcelle acidité, N, P, K, humus, structure, épaisseur (`fields/ecofields/container.py`).", "Manque": "les trois profondeurs ; un sol sous les allées et dans la ceinture."}, {"id": "AC-2", "nom": "Eau du sol", "Étage": "fond", "Dessin": "eau", "Nature": "la pluie entre dans la terre, y reste un temps, puis descend.", "Existe": "une humidité par parcelle, un drainage par type de sol, la rive et les sources (`fields/ecofields/hydrologie.py`, `bordure.py`, `source.py`).", "Manque": "une vraie réserve, l'excès qui descend d'un étage à l'autre, une dernière eau que les plantes ne peuvent pas prendre."}, {"id": "AC-3", "nom": "Racines", "Étage": "sol", "Dessin": "racines", "Nature": "elles s'enchevêtrent sous la terre, denses au pied, rares au loin, plus ou moins profondes selon l'espèce.", "Existe": "un disque à plat qui puise partout autant (`sim/engine/croissance.py`).", "Manque": "le passage sous les allées et chez la voisine, la densité, la profondeur, le partage entre plantes."}, {"id": "AC-4", "nom": "Plante", "Étage": "surface", "Dessin": "plante", "Nature": "elle vit d'un bilan de sucres ; elle en donne une part à la terre par ses racines.", "Existe": "le bilan et la part donnée aux racines (`sim/bilan.py`), la faim et la soif (`sim/voix_etres.py`).", "Manque": "une paie versée au champignon selon le besoin de phosphore ; des espèces sans champignon, comme la moutarde."}, {"id": "AC-5", "nom": "Réseau des racines", "Étage": "sol", "Dessin": "champignon", "Nature": "un champignon qui vit sur les racines, nourri de sucres, et rend du phosphore.", "Existe": "un champ unique, `mycelium`, qui aide à prendre le phosphore (`fields/ecofields/mycelium.py`, `uptake.py`).", "Manque": "son existence propre ; aujourd'hui il pousse sur le bois mort et ne reçoit rien de la plante."}, {"id": "AC-6", "nom": "Décomposeurs", "Étage": "sol", "Dessin": "bois", "Nature": "les champignons du bois et de l'humus, et le parasite des arbres affaiblis.", "Existe": "le même champ `mycelium` accélère la décomposition et lie la terre ; un parasite le lit (`sim/engine/racines.py`).", "Manque": "une fiche par réseau, leur concurrence, l'extension de proche en proche, le retour par les spores."}, {"id": "AC-7", "nom": "Graines et touffes", "Étage": "surface", "Dessin": "plante", "Nature": "la relève ; une graine lève ou attend, une touffe s'étend.", "Existe": "les graines au sol et leur levée (`fields/seedbank.py`, `sim/succession.py`), l'extension de quelques espèces (`sim/clonal.py`).", "Manque": "les vraies graines des vivaces ; une levée que les racines voisines ne bloquent plus."}, {"id": "AC-8", "nom": "Allées et ceinture", "Étage": "surface", "Dessin": "terre", "Nature": "la terre autour des tuiles : pauvre et sèche sous l'allée, riche côté forêt, humide côté rivière.", "Existe": "quatre côtés décrits en gros (`fields/peripherie.py`), sans chimie du sol ; rien sous l'allée.", "Manque": "un sol où les racines puissent puiser."}, {"id": "AC-9", "nom": "Jardinier", "Étage": "surface", "Dessin": "objet", "Nature": "il agit sur la terre, et regarde ce qu'elle répond.", "Existe": "bêcher, ameublir, creuser, drainer, pailler, arroser (`sim/actions/gestes.py`).", "Manque": "l'effet de ces gestes selon la profondeur ; la vue dans le trou creusé, en dernier."}], "flux": [{"de": "Terre", "vers": "Eau du sol", "quoi": "la place où l'eau se garde, selon le type de sol et l'humus", "etat": "à moitié"}, {"de": "Eau du sol", "vers": "Terre", "quoi": "l'azote et le potassium emportés vers le fond", "etat": "à moitié"}, {"de": "Terre", "vers": "Racines", "quoi": "azote, phosphore, potassium", "etat": "à moitié"}, {"de": "Eau du sol", "vers": "Racines", "quoi": "de l'eau, étage par étage", "etat": "à moitié"}, {"de": "Racines", "vers": "Terre", "quoi": "des sucres, qui nourrissent la vie du sol", "etat": "existe"}, {"de": "Racines", "vers": "Plante", "quoi": "l'eau et la nourriture puisées", "etat": "existe"}, {"de": "Plante", "vers": "Réseau des racines", "quoi": "des sucres, selon son besoin", "etat": "manque"}, {"de": "Réseau des racines", "vers": "Plante", "quoi": "du phosphore", "etat": "à moitié"}, {"de": "Plante", "vers": "Terre", "quoi": "des feuilles mortes, qui font l'humus", "etat": "existe"}, {"de": "Plante", "vers": "Décomposeurs", "quoi": "du bois mort", "etat": "existe"}, {"de": "Décomposeurs", "vers": "Terre", "quoi": "de l'humus et une terre mieux liée", "etat": "existe"}, {"de": "Terre", "vers": "Réseau des racines", "quoi": "un milieu favorable ou non : humidité, acidité, phosphore", "etat": "à moitié"}, {"de": "Plante", "vers": "Graines et touffes", "quoi": "des graines, des touffes voisines", "etat": "à moitié"}, {"de": "Terre", "vers": "Graines et touffes", "quoi": "de quoi lever : eau, chaleur, place en surface", "etat": "à moitié"}, {"de": "Allées et ceinture", "vers": "Racines", "quoi": "un peu d'eau et de nourriture hors des tuiles", "etat": "manque"}, {"de": "Jardinier", "vers": "Terre", "quoi": "le travail du sol, l'humus, le paillis", "etat": "existe"}, {"de": "Jardinier", "vers": "Eau du sol", "quoi": "l'arrosage et le drainage", "etat": "existe"}, {"de": "Jardinier", "vers": "Décomposeurs", "quoi": "la bêche, qui casse le réseau", "etat": "existe"}]}, "themes": [{"nom": "Le temps de calcul", "vues": [{"titre": "Le jeu aujourd'hui", "corps": [{"puce": true, "texte": "Une semaine : 843 ms de calcul la 4e année [serveur, n=3 graines]."}, {"puce": true, "texte": "La faune prend 22 % du temps [même mesure], l'eau et les champignons 1 % chacun [même mesure]."}, {"puce": true, "texte": "Tout tourne sur un seul cœur."}]}, {"titre": "Plusieurs cœurs : ce que dit la mesure", "corps": [{"puce": true, "texte": "Le découpage par tuile est bien réparti : deux cœurs feraient au mieux ×1,8 à ×1,9 [borne idéale, graines 42 et 7]."}, {"puce": true, "texte": "Le Python actuel l'interdit : deux fils ensemble font ×0,86 [serveur, n=1 essai], donc plus lent."}, {"puce": true, "texte": "Le Python 3.14 « sans verrou » y arrive : ×1,36 avec 2 fils, ×1,77 avec 4, contre le jeu d'aujourd'hui [mondes indépendants, borne haute, graine 42]."}, {"puce": true, "texte": "Cet essai ne mesure pas les tuiles qui se parlent, ni un PC à 2 cœurs dont Godot occupe déjà une part."}]}, {"titre": "Effets sur les autres thèmes", "corps": [{"puce": true, "texte": "Les racines passent d'une tuile à l'autre : les tuiles ne sont plus indépendantes."}, {"puce": true, "texte": "Remède : chaque tuile calcule ses demandes sur un sol figé, puis tout est servi ensemble, dans un ordre fixe."}, {"puce": true, "texte": "C'est déjà la méthode retenue pour le partage entre racines ; elle convient aussi à plusieurs cœurs."}]}, {"titre": "Le conseil", "corps": [{"puce": true, "texte": "Écrire tout le neuf de cet epic ainsi, prêt pour plusieurs cœurs."}, {"puce": true, "texte": "Passer le reste du moteur sur plusieurs cœurs dans un chantier à part, après l'epic."}]}], "bref": [{"puce": false, "texte": "Enrichir le sous-sol sans ralentir le jeu."}]}], "decisions": [{"id": "DEC-1", "phrase": "La terre de la tuile est au centre, comme milieu de tout le reste", "theme": "Le temps de calcul", "État": "prise le 2026-12-23"}, {"id": "DEC-2", "phrase": "Le sous-sol se voit surtout par ses signes en surface ; la vue dans le trou creusé vient en dernier", "theme": "Le temps de calcul", "État": "prise le 2026-12-23"}, {"id": "DEC-3", "phrase": "Quel ralentissement au plus pour tout l'epic ?", "theme": "Le temps de calcul", "État": "à prendre", "Pourquoi": "la relève ajoute des plantes, et chaque plante coûte.", "Options": "A, +20 % en ayant le droit d'accélérer l'existant ; B, +20 % sans y toucher ; C, +30 %", "Conseil": "A, mesuré sur un seul cœur ; le gain des cœurs viendrait en plus."}, {"id": "DEC-4", "phrase": "Quand passer le moteur sur plusieurs cœurs ?", "theme": "Le temps de calcul", "État": "à prendre", "Pourquoi": "cela touche tout le moteur, bien au-delà du sous-sol.", "Options": "A, l'epic écrit son neuf prêt pour plusieurs cœurs, le reste dans un chantier après ; B, ce chantier d'abord ; C, jamais", "Conseil": "A."}], "cas": [{"id": "UC-1", "phrase": "Mon pommier mange de l'autre côté de l'allée", "champs": {"Situation": "monde complet, un pommier planté près du bord de sa tuile.", "Le joueur fait": "il regarde l'état du pommier, puis enrichit et arrose la terre de l'autre côté de l'allée.", "Le joueur voit": "le pommier n'est plus dit affamé du seul fait qu'il est au bord ; il profite de la terre soignée en face.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-2", "phrase": "Je sème au pied d'un arbre", "champs": {"Situation": "une terre pleine de racines, mais claire en surface.", "Le joueur fait": "il y sème, ou y laisse venir les graines du jardin.", "Le joueur voit": "la graine lève ; la jeune plante pousse moins bien qu'en pleine terre si l'eau ou la nourriture manquent, pas parce que la place est « prise ».", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-3", "phrase": "Un été sans pluie", "champs": {"Situation": "plusieurs semaines sèches, sans arrosage.", "Le joueur fait": "il regarde la terre et les plantes, semaine après semaine.", "Le joueur voit": "le dessus sèche d'abord ; les plantes à racines courtes flétrissent avant celles qui vont au fond.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-4", "phrase": "Après les grosses pluies", "champs": {"Situation": "un printemps ou un automne très arrosé, sur des tuiles de sable, de terre et d'argile.", "Le joueur fait": "il regarde la terre sécher, loin de la mare et près de la rivière.", "Le joueur voit": "la terre sombre s'éclaircit, le sable d'abord, l'argile en dernier ; plus de plantes noyées sur une tuile ordinaire ; les rives ne sont plus à sec ; la mare et ses plantes de tourbe restent.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-5", "phrase": "Je bêche là où vivent les champignons", "champs": {"Situation": "une terre jamais travaillée, avec un réseau bien installé.", "Le joueur fait": "il en bêche une partie et laisse le reste.", "Le joueur voit": "les champignons disparaissent de la partie bêchée, puis reviennent peu à peu depuis le bord resté intact.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-6", "phrase": "La moutarde, puis le plantain", "champs": {"Situation": "deux carrés de terre pauvre en phosphore ; un an de moutarde sur l'un, de blé sur l'autre.", "Le joueur fait": "il y met ensuite du plantain.", "Le joueur voit": "le réseau est plus faible après la moutarde, et le plantain y démarre moins bien.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-7", "phrase": "Dix ans sans jardinier", "champs": {"Situation": "monde complet, trois graines de monde différentes, automate éteint.", "Le joueur fait": "il laisse passer dix ans, puis lit la chronique (Maj+C).", "Le joueur voit": "chaque vivace bien placée est encore là, avec des plantes jeunes parmi les vieilles ; ni l'achillée, ni l'ortie, ni le bambou n'ont tout pris.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-8", "phrase": "Je creuse, et je vois sous la terre (en dernier, pas une priorité)", "champs": {"Situation": "n'importe quel endroit du jardin, bêche ou autre outil à creuser en main.", "Le joueur fait": "il creuse.", "Le joueur voit": "le trou laisse voir la terre de cette tuile, ses profondeurs, son humidité, les racines et les champignons ; aucun chiffre.", "Exigences": "à écrire à l'étape 2"}}, {"id": "UC-9", "phrase": "La même plante dans deux terres", "champs": {"Situation": "une tuile de sable et une tuile d'argile, la même espèce plantée dans les deux, même temps qu'il fait.", "Le joueur fait": "il laisse passer une saison pluvieuse, puis une saison sèche, sans intervenir.", "Le joueur voit": "deux histoires différentes : le sable pardonne la pluie et punit la sécheresse, l'argile fait l'inverse.", "Exigences": "à écrire à l'étape 2"}}], "exigences": []}</script>
+<script>
+{
+// ── Outils communs ──────────────────────────────────────────────────────
+const D = JSON.parse(document.getElementById('donnees').textContent);
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// Texte des fichiers : échappé d'abord, puis gras, code, liens https et limites entre crochets.
+const riche = t => esc(t)
+  .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\[[^\]<>]+\]/g, '<span class="lim">$&</span>');
+const phrase = t => riche(t && t[0].toUpperCase() + t.slice(1));   // un champ commence en minuscule, une ligne en majuscule
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CLASSE = {'existe': 'existe', 'à moitié': 'moitie', 'manque': 'manque'};
+
+// ── Dessins des acteurs, dans une boîte de 64 centrée sur 0 ─────────────
+const DESSIN = {
+  plante: `<path d="M-3 30Q0 8-1-6L4-6Q4 10 6 30z" fill="#7a4a2a"/><path d="M-26-4C-34-18-18-32-8-26C0-38 20-32 20-20C32-14 26 4 12 2C4 10-20 8-26-4z" fill="#4f8a35"/><path d="M-20-10C-22-20-12-26-6-21C0-29 10-27 13-20C2-22-10-18-20-10z" fill="#83b857"/><g fill="#d8472f"><circle cx="-12" cy="-4" r="3.6"/><circle cx="8" cy="-8" r="3.6"/><circle cx="16" cy="-3" r="3.6"/></g>`,
+  racines: `<g fill="none" stroke="#e7b98c" stroke-linecap="round"><path stroke-width="7" d="M0-30Q2-14-1 0"/><path stroke-width="4.5" d="M-1-4Q-10 8-8 28M-1-4Q10 6 14 26M0-16Q-16-10-24 8M1-18Q18-14 26 2"/><path stroke-width="2.2" d="M-16-7Q-26-8-30-2M-24 8L-28 20M-8 12L-18 24M12 14L24 20M20-9Q28-12 31-8M6 6L4 28"/></g>`,
+  champignon: `<path d="M-6-2Q-3 14-7 27Q0 31 8 27Q4 12 6-2z" fill="#e8d3f2"/><path d="M-28 0C-26-22-10-30 0-30S26-22 28 0Q14 7 0 6T-28 0z" fill="#a565d6"/><path d="M-21-6C-18-19-8-25 0-25C-8-20-13-14-14-5z" fill="#d3a5f2"/><path d="M-7 27Q-18 27-26 32M0 29V33M8 27Q18 28 27 33" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  terre: `<path d="M-30 14Q-28-4-12-6Q-4-24 12-18Q28-14 27 2Q34 18 18 24Q-6 32-24 25Q-31 22-30 14z" fill="#b5683c"/><path d="M-12-6Q-4-24 12-18Q4-12 3-2Q-8 2-12-6z" fill="#dc9560"/><g fill="#ffe08a"><circle cx="-14" cy="12" r="3.5"/><circle cx="4" cy="16" r="3"/><circle cx="17" cy="4" r="3.5"/></g><circle cx="-3" cy="5" r="3" fill="#fff"/>`,
+  eau: `<path d="M0-30C10-14 22-3 22 10A22 21 0 0 1-22 10C-22-3-10-14 0-30z" fill="#4fa9cf"/><path d="M-13 10A13 13 0 0 0-1 23" stroke="#d9f3fb" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  bois: `<path d="M-26-4L18-15Q29-12 28 0Q28 10 21 13L-22 23z" fill="#8a5a36"/><path d="M-12-2L14-8M-10 12L16 5" stroke="#5f3a20" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="-24" cy="9.500" rx="8" ry="14" fill="#e3b98a"/><ellipse cx="-24" cy="9.500" rx="4" ry="7" fill="none" stroke="#9c6a40" stroke-width="2"/><path d="M4-12Q5-24 16-22Q24-18 18-15z" fill="#d98b3a"/>`,
+  animal: `<path d="M20 14Q34 14 32 2" fill="none" stroke="#d9a98f" stroke-width="3" stroke-linecap="round"/><path d="M-31 12Q-24-6-8-9Q18-16 24 8Q24 21 12 21H-20Q-30 20-31 12z" fill="#a97b58"/><circle cx="-11" cy="-8" r="6.5" fill="#d9a98f"/><circle cx="-20" cy="5" r="2.500" fill="#1c110b"/><circle cx="-31" cy="12" r="2.500" fill="#f0b8ac"/><path d="M-14 21v4M10 21v4" stroke="#d9a98f" stroke-width="4" stroke-linecap="round"/>`,
+  objet: `<path d="M-26 20L-22-8Q-10-24 8-20Q26-14 27 8L22 22z" fill="#a39a92"/><path d="M-22-8Q-10-24 8-20L0-4z" fill="#d0c8c0"/>`,
+};
+
+// ── La carte : une coupe du terrain, redessinée à la largeur réelle ─────
+const ETAGES = ['air', 'surface', 'sol', 'fond'];
+const TEINTE = {air: '--ciel', surface: '--ciel', sol: '--argile', fond: '--nuit'};
+const {acteurs, flux} = D.carte;
+let choisi = (acteurs.find(a => a.nom === 'Racines') || acteurs[0])?.nom;
+
+const enDeux = nom => {               // une étiquette longue passe sur deux lignes
+  if (nom.length < 14 || !nom.includes(' ')) return [nom];
+  const coupes = [...nom.matchAll(/ /g)].map(m => m.index);
+  const c = coupes.reduce((a, b) => Math.abs(b - nom.length / 2) < Math.abs(a - nom.length / 2) ? b : a);
+  return [nom.slice(0, c), nom.slice(c + 1)];
+};
+
+function placer(W) {
+  const H = 126, rangs = [], lieu = {};
+  for (const e of ETAGES) {
+    const ici = acteurs.filter(a => a['Étage'] === e);
+    const parRang = Math.max(1, Math.min(Math.floor(W / 112), 5));
+    for (let i = 0; i < ici.length; i += parRang) rangs.push([e, ici.slice(i, i + parRang)]);
+  }
+  rangs.forEach(([, ici], r) => ici.forEach((a, i) => {
+    lieu[a.nom] = {x: W * (i + .5) / ici.length, y: r * H + 46 + (ici.length > 1 && i % 2 ? 12 : 0), e: a['Étage']};
+  }));
+  return {H, rangs, lieu};
+}
+
+function dessiner() {
+  const svg = $('dessin'), W = svg.clientWidth;
+  if (!W || !acteurs.length) return;
+  const {H, rangs, lieu} = placer(W), haut = rangs.length * H + 8;
+  svg.setAttribute('viewBox', `0 0 ${W} ${haut}`);
+  svg.style.height = haut + 'px';
+  const vague = (y, a) => `M0 ${y}Q${W * .25} ${y - a} ${W * .5} ${y}T${W} ${y}V${haut}H0z`;
+  let fond = '';
+  rangs.forEach(([e], r) => {
+    if (r && rangs[r - 1][0] === e) return;
+    if (e === 'surface') fond += `<path d="${vague(r * H + 66, 7)}" fill="var(--herbe)"/><path d="${vague(r * H + 75, 7)}" fill="var(--humus)"/>`;
+    else if (e !== 'air') fond += `<path d="${vague(r * H + 2, 9)}" fill="var(${TEINTE[e]})"/>`;
+  });
+  // Cailloux et filaments : places fixes, pour que deux versions de la page se ressemblent.
+  for (let i = 0; i < 26; i++) {
+    const x = (i * 137.5) % W, y = 112 + (i * 71) % Math.max(1, haut - 120);
+    if (rangs[Math.min(rangs.length - 1, Math.floor(y / H))][0] !== 'air')
+      fond += `<ellipse cx="${x}" cy="${y}" rx="${3 + i % 4}" ry="${2 + i % 3}" fill="#fff" opacity=".1"/>`;
+  }
+  const lies = new Set([choisi]);
+  const fils = flux.map((f, i) => {
+    const a = lieu[f.de], b = lieu[f.vers], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+    const bosse = 16 + l * .1, vif = f.de === choisi || f.vers === choisi, k = 33 / l;
+    if (vif) lies.add(f.de).add(f.vers);
+    const cx = (a.x + b.x) / 2 - dy / l * bosse, cy = (a.y + b.y) / 2 + dx / l * bosse;
+    const d = `M${a.x + dx * k} ${a.y + dy * k}Q${cx} ${cy} ${b.x - dx * k} ${b.y - dy * k}`;
+    const sens = f.de === choisi ? 'donne' : 'recoit';
+    // Une goutte suit le fil : elle montre le sens de l'échange.
+    const goutte = !vif ? '' : calme
+      ? `<circle cx="${b.x - dx * k}" cy="${b.y - dy * k}" r="5" fill="#fff"/>`
+      : `<circle r="5" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite" path="${d}"/></circle>`;
+    return [vif, `<path class="fil ${CLASSE[f.etat]} ${vif ? 'vif ' + sens : ''}" d="${d}"/>${goutte}`];
+  }).sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  const noeuds = acteurs.map(a => {
+    const p = lieu[a.nom], mots = enDeux(a.nom);
+    return `<g class="acteur ${lies.has(a.nom) ? '' : 'loin'}" role="button" tabindex="0" data-nom="${esc(a.nom)}"
+      aria-label="${esc(a.nom)}" aria-pressed="${a.nom === choisi}" transform="translate(${p.x} ${p.y})">
+      <rect x="-50" y="-40" width="100" height="112" fill="transparent"/><circle class="halo" r="38"/>
+      ${DESSIN[a.Dessin]}${mots.map((m, i) => `<text class="${p.e}" y="${52 + i * 15}">${esc(m)}</text>`).join('')}</g>`;
+  }).join('');
+  svg.innerHTML = fond + fils + noeuds;
+}
+
+function ficher() {
+  const a = acteurs.find(x => x.nom === choisi);
+  if (!a) { $('fiche').innerHTML = '<p class="vide">La carte n\'est pas encore dessinée.</p>'; return; }
+  const liste = (titre, fx, autre) => `<div><h3>${titre}</h3>${fx.length ? `<ul class="flux">${fx.map(f =>
+    `<li><button type="button" data-nom="${esc(f[autre])}"><svg viewBox="0 0 30 12" aria-hidden="true"><path class="${CLASSE[f.etat]}" d="M2 6H28"/></svg>
+    <span><b>${esc(f[autre])}</b><br>${riche(f.quoi)}${f.etat === 'existe' ? '' : `<br><span class="petit">${f.etat === 'manque' ? 'manque dans le jeu' : 'à moitié fait'}</span>`}</span></button></li>`).join('')}</ul>`
+    : '<p class="petit">Rien sur cette carte.</p>'}</div>`;
+  $('fiche').innerHTML = `<div><h2>${esc(a.nom)}</h2><p>${phrase(a.Nature)}</p></div>
+    ${liste('Donne à', flux.filter(f => f.de === choisi), 'vers')}
+    ${liste('Reçoit de', flux.filter(f => f.vers === choisi), 'de')}
+    <div class="constat"><div><h3>Existe dans le jeu</h3><p>${phrase(a.Existe)}</p></div>
+    <div><h3>Manque</h3><p>${phrase(a.Manque)}</p></div></div>
+    ${D.note ? `<p class="petit">${riche(D.note)}</p>` : ''}`;
+}
+
+function choisir(nom, clavier) {
+  choisi = nom; dessiner(); ficher();
+  if (clavier) document.querySelector(`.acteur[aria-pressed=true]`)?.focus();
+}
+$('dessin').addEventListener('click', e => { const g = e.target.closest('.acteur'); if (g) choisir(g.dataset.nom); });
+$('dessin').addEventListener('keydown', e => {
+  const g = e.target.closest('.acteur');
+  if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choisir(g.dataset.nom, true); }
+});
+$('fiche').addEventListener('click', e => {
+  const b = e.target.closest('button[data-nom]');
+  if (b) { choisir(b.dataset.nom); scrollTo({top: 0, behavior: calme ? 'auto' : 'smooth'}); }
+});
+ficher();
+const veille = new ResizeObserver(dessiner);
+veille.observe(document.querySelector('.scene'));
+
+// ── Thèmes, en diapositives ─────────────────────────────────────────────
+const corps = ps => ps.map((p, i) => {
+  if (!p.puce) return `<p>${riche(p.texte)}</p>`;
+  return `${ps[i - 1]?.puce ? '' : '<ul>'}<li>${riche(p.texte)}</li>${ps[i + 1]?.puce ? '' : '</ul>'}`;
+}).join('');
+const diapos = D.themes.flatMap((t, n) => [
+  {n, html: `<h2>${esc(t.nom)}</h2>${corps(t.bref)}`, une: true},
+  ...t.vues.map(v => ({n, html: `<p class="theme">${esc(t.nom)}</p><h2>${esc(v.titre)}</h2>${corps(v.corps)}`})),
+]);
+const piste = $('diapos');
+piste.innerHTML = diapos.map(d => `<article class="diapo t${d.n % 4} ${d.une ? 'une' : ''}">${d.html}</article>`).join('')
+  || '<p class="bande">Aucun thème écrit pour l\'instant.</p>';
+$('sommaire').innerHTML = D.themes.map((t, n) => `<button type="button" data-n="${n}">${esc(t.nom)}</button>`).join('');
+let rang = 0;
+const situer = () => {
+  if (!diapos.length || !piste.clientWidth) return;
+  rang = Math.round(piste.scrollLeft / piste.clientWidth);
+  $('rang').textContent = `${rang + 1} sur ${diapos.length}`;
+  $('avant').disabled = rang === 0;
+  $('apres').disabled = rang === diapos.length - 1;
+  for (const b of $('sommaire').children) {
+    const ici = +b.dataset.n === diapos[rang].n;
+    if (ici && !b.hasAttribute('aria-current')) $('sommaire').scrollLeft = b.offsetLeft - 60;
+    b.toggleAttribute('aria-current', ici);
+  }
+};
+const aller = r => piste.scrollTo({left: Math.max(0, Math.min(diapos.length - 1, r)) * piste.clientWidth});
+piste.addEventListener('scroll', situer, {passive: true});
+$('avant').addEventListener('click', () => aller(rang - 1));
+$('apres').addEventListener('click', () => aller(rang + 1));
+$('sommaire').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) aller(diapos.findIndex(d => d.n === +b.dataset.n));
+});
+addEventListener('keydown', e => {
+  if ($('v-themes').hidden || !/^Arrow(Left|Right)$/.test(e.key)) return;
+  e.preventDefault();
+  aller(rang + (e.key === 'ArrowRight' ? 1 : -1));
+});
+
+// ── Décisions ───────────────────────────────────────────────────────────
+const jour = d => { const [a, m, j] = d.split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}); };
+const dates = t => esc(t).replace(/\d{4}-\d\d-\d\d/g, jour);
+const aPrendre = D.decisions.filter(d => d['État'] === 'à prendre'), prises = D.decisions.filter(d => d['État'] !== 'à prendre');
+$('v-decisions').innerHTML = `<div class="bande attente"><h1>${aPrendre.length ? `${aPrendre.length} à prendre` : 'Rien à trancher'}</h1>
+  <p class="petit">${aPrendre.length ? 'Réponds dans la conversation, avec le numéro.' : 'Toutes les questions posées ont leur réponse.'}</p>
+  ${aPrendre.map(d => `<article class="question"><p class="petit">${esc(d.id)}, ${esc(d.theme)}</p><h2>${riche(d.phrase)}</h2>
+    ${['Pourquoi', 'Options', 'Conseil'].filter(c => d[c]).map(c => `<p><b>${c}</b> : ${riche(d[c])}</p>`).join('')}</article>`).join('')}</div>
+  <div class="bande"><h2>${prises.length} prise${prises.length > 1 ? 's' : ''}</h2>
+  ${prises.map(d => `<article class="prise"><h3>${riche(d.phrase)}</h3>${d.Pourquoi ? `<p>${phrase(d.Pourquoi)}</p>` : ''}
+    <p class="petit">${esc(d.id)}, ${esc(d.theme)}, ${dates(d['État'])}</p></article>`).join('')}</div>`;
+
+// ── Suivi : cas d'usage → exigences → verdicts ──────────────────────────
+const SIGNE = {'passe': 'M4 12l5 6L20 6', 'échoue': 'M6 6l12 12M18 6L6 18', 'à jouer par le joueur': 'M8 5l11 7-11 7z',
+  'non observable': 'M4 12h16', 'à tester': 'M12 4a8 8 0 1 0 .1 0z'};
+const MOT = {'passe': 'Tenue', 'échoue': 'Pas tenue', 'à jouer par le joueur': 'À toi de jouer', 'non observable': 'Pas mesurable pour l\'instant', 'à tester': 'À tester'};
+const ton = e => ({'passe': 'passe', 'échoue': 'echoue'})[e] || '';
+const mesurer = m => !m ? '' : `<p><b>${m.base ? 'Avant le code' : 'Dernière mesure'}</b>, le ${dates(m.date)} : ${riche(m.verdict)}${m.mesure ? `, ${riche(m.mesure)}` : ''}${m.graines ? ` <span class="petit">graines ${esc(m.graines)}</span>` : ''}</p>`;
+const exiger = e => { const etat = e.champs['État']; return `<details><summary><svg viewBox="0 0 24 24" class="${ton(etat)}" aria-hidden="true"><path d="${SIGNE[etat] || SIGNE['à tester']}"/></svg>
+  <span><span class="etat ${ton(etat)}">${esc(MOT[etat] || etat)}</span>${riche(e.phrase)}</span></summary>
+  <div class="detail">${mesurer(e.mesure)}<p><b>Il faut</b> : ${riche(e.champs.Seuil)}</p><p><b>On regarde</b> : ${riche(e.champs.Observer)}</p>
+  <p class="petit">${esc(e.id)}, ${esc(e.champs.Genre)}, ${riche(e.champs.Sprint)}</p></div></details>`; };
+const ETAPES = ['Cadrer', 'Concevoir', 'Dérouler', 'Recette'];
+const tenues = D.exigences.filter(e => e.champs['État'] === 'passe').length, regles = D.exigences.filter(e => !e.sert.length);
+$('v-suivi').innerHTML = `<div class="bande avance"><h1>${D.exigences.length ? `${tenues} sur ${D.exigences.length} exigences tenues` : 'Exigences à écrire'}</h1>
+  ${D.exigences.length ? `<div class="jauge" aria-hidden="true">${[...D.exigences].sort((a, b) => (ton(b.champs['État']) > ton(a.champs['État'])) - (ton(b.champs['État']) < ton(a.champs['État']))).map(e => `<i style="flex:1" class="${ton(e.champs['État'])}"></i>`).join('')}</div>` : ''}
+  <ol class="chemin" style="list-style:none;padding:0">${ETAPES.map((n, i) => `<li ${i + 1 === D.etape ? 'aria-current="step"' : i + 1 < D.etape ? 'class="fait"' : ''}>${n}</li>`).join('')}</ol>
+  <h3>Où on en est</h3><div class="suite">${corps(D.reprise) || '<p>Rien de noté.</p>'}</div>
+  ${D.accords ? `<p class="petit" style="margin-top:12px">Accords : ${dates(D.accords)}</p>` : ''}</div>
+  <div class="bande">${D.cas.map(c => `<article class="cas"><h2>${riche(c.phrase)}</h2><dl>
+    ${['Situation', 'Le joueur fait', 'Le joueur voit'].map(k => `<div><dt>${k}</dt><dd>${phrase(c.champs[k])}</dd></div>`).join('')}</dl>
+    ${D.exigences.filter(e => e.sert.includes(c.id)).map(exiger).join('')}</article>`).join('') || '<p class="vide">Les cas d\'usage ne sont pas encore écrits.</p>'}
+  ${regles.length ? `<article class="cas"><h2 style="margin-bottom:12px">Règles du projet</h2>${regles.map(exiger).join('')}</article>` : ''}
+  ${D.sprints.length ? `<article class="cas"><h2>Sprints, dans l'ordre</h2><ul class="sprints">${D.sprints.map(s => `<li><code>${esc(s.nom)}</code><b>${esc(s.etat)}</b></li>`).join('')}</ul></article>` : ''}
+  ${D.note ? `<p class="petit" style="margin-top:18px">${riche(D.note)}</p>` : ''}</div>`;
+
+// ── Passer d'une vue à l'autre ──────────────────────────────────────────
+const VUES = ['carte', 'themes', 'decisions', 'suivi'];
+const montrer = () => {
+  const vue = VUES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'carte';
+  for (const v of VUES) $('v-' + v).hidden = v !== vue;
+  for (const a of $('onglets').children) a.hash === '#' + vue ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  scrollTo(0, 0);
+  if (vue === 'themes') situer();
+};
+addEventListener('hashchange', montrer);
+addEventListener('resize', () => { if (!$('v-themes').hidden) situer(); });
+montrer();
+
+}
+</script>
+</body>
+</html>
