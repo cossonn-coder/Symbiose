@@ -78,8 +78,8 @@ Base : moteur `7a3bf107` + `sprint_eau_du_sol/mesures/prototype.diff`, monde `fu
   avis contraire (Müller, Constance) ; renouvellement surtout par bourgeons (PMC6612937) ; rosettes filles du rossolis (fermanagh.bsbi.org/drosera-rotundifolia-l) ; violette, fleurs fermées (awkwardbotany.com).
 
 ## §REPRISE
-Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`). DEC-1 à DEC-24 et DEC-26 à DEC-30 prises.
-**Question posée à Nico le 2026-12-23, réponse attendue : DEC-25 (ce qui empêche une espèce de tout prendre).** Dernière question des dossiers.
+Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`). **DEC-1 à DEC-30 toutes prises. Aucune question n'attend Nico.**
+En cours : l'essai DANS une copie du moteur (point 1).
 Essais de dix ans lus : `mesures/resultats/releve_dix_{ref,besoin,besoin_an2}_*.txt` (`besoin` = options `riche soleil menu rossolis calme places` ; `besoin_an2` = le même + `an2`).
 Ensuite, dans l'ordre :
 1. Essai DANS une copie du moteur (voir Notes). Y ajouter : lumière comme besoin du trèfle ; stolons du fraisier (oubliés dans `VITESSE`) ; âge des premières graines par espèce ;

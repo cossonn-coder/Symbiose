@@ -92,11 +92,9 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - Terre fatiguée : [RHS](https://www.rhs.org.uk/prevention-protection/replant-disease), lue par extrait ; la lavande n'est pas dans sa liste.
 
 ## Décisions
-### DEC-25 — Qu'est-ce qui empêche une espèce de tout prendre ?
-- **État** : à prendre
-- **Pourquoi** : avec de vraies graines et sans frein, l'achillée monte à 344 à 507 pieds en dix ans [n=3 graines].
-- **Options** : A, chaque graine a son besoin ; B, le besoin, et chaque espèce ne sème qu'à son âge vrai ; C, moins de graines pour toutes
-- **Conseil** : B, le trèfle se calme et le calcul baisse.
+### DEC-25 — Le terrain et l'âge tiennent chaque espèce : chaque graine a son besoin, et chaque plante ne sème qu'à l'âge où elle fleurit vraiment
+- **État** : prise le 2026-12-23
+- **Pourquoi** : achillée, ortie et bambou n'envahissent plus, et le calcul baisse [essai de dix ans, n=3 graines]. L'âge est un trait de chaque fiche, avec sa source.
 
 ### DEC-26 — Les touffes qui courent traversent l'allée et ressortent en face ; la bêche les coupe au bord
 - **État** : prise le 2026-12-23
