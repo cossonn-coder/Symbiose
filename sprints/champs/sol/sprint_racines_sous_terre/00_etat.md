@@ -63,6 +63,14 @@ Déjà au moteur, à raccorder et ne pas doubler : `REGISTRE_FONGIQUE` (`fields/
 (maladies), microbiome, liant (`LIANT_K`), faune fongivore, bêchage (`BECHAGE_MYCELIUM_MALUS`), gène `mycorhization`, carpophores et leur rôle.
 À trancher ensuite : que perd la plante à nourrir son réseau, une plante sans réseau (Brassicacées) y gagne-t-elle, et coût de N grilles × étages.
 
+Vérifié au code le 2026-12-23 (reprise) :
+- Aucune espèce ne fixe le gène `mycorhization` : la moutarde et la bourse-à-pasteur profitent du réseau comme le pommier.
+- Le mycélium pousse sans plante (bois et humus seuls) : un tas de bois « mycorhize » un semis, une prairie vivante sans bois n'a presque rien.
+- Le parasite lit ce même champ : du bois mort sain au pied d'un pommier affaibli compte comme de l'armillaire.
+- `REGISTRE_FONGIQUE` se raccorde par un seul champ de plus par champignon visible : le réseau qui le porte.
+Manques repérés par Claude, soumis à Nico (PAS validés) : concurrence entre réseaux sur un même plot, retour par spores (vent, faune), succession
+(réseaux de sol jeune puis de sol vieux), geste d'inoculation, bactéries des nodosités (hors registre : ce ne sont pas des champignons).
+
 ## Découpage pressenti : trois sprints en série (à figer un par un)
 1. Sous-sol commun : sol des allées et de la ceinture, racines denses au pied, partage simultané, plus de refus « racine déjà là ».
 2. Réseaux fongiques en registre, dans l'espace racinaire (question E2).
