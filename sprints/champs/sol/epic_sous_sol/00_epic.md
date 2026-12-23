@@ -47,7 +47,8 @@ Ce que porte chacun :
 | commun 01 | 12 % | 16 % | 16 % | 17 % |
 | commun 02 | 16 % | 27 % | 17 % | 18 % |
 | commun 03, reprise après coupure | 42 % | 49 % | 20 % | 21 % |
-| commun 04 | 49 % | | 21 % | |
+| commun 04, coupé à 23:18 | 49 % | remise | 21 % | 22 % |
+| commun 04, reprise après coupure | 0 % | | 22 % | |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
