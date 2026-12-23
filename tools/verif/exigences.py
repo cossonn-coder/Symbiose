@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """exigences — lire le cahier et la table des exigences d'un epic.
 
-Seul lecteur de ces deux fichiers : le contrôle, `/verifier` et la page s'en servent.
+Seul lecteur de ce format : le contrôle, `/verifier` et la page s'en servent.
 Format (gabarits : `.claude/skills/epic/gabarits/`) : un titre `### EX-1 — phrase` ou
-`### UC-1 — phrase`, puis une ligne `- **Champ** : valeur` par champ. Une valeur longue
-continue sur les lignes suivantes, indentées.
+`### UC-1 — phrase` (pour la page, aussi AC, acteur, et DEC, décision), puis une ligne
+`- **Champ** : valeur` par champ. Une valeur longue continue sur les lignes suivantes, indentées.
 
     python3 tools/verif/exigences.py <dossier-epic> [--sprint sprint_x]   → JSON
 
@@ -15,7 +15,7 @@ import json
 import re
 from pathlib import Path
 
-TITRE = re.compile(r"^### ((?:EX|UC)-\d+) — (.+)$")
+TITRE = re.compile(r"^### ((?:EX|UC|AC|DEC)-\d+) — (.+)$")
 CHAMP = re.compile(r"^- \*\*(.+?)\*\* : ?(.*)$")
 
 

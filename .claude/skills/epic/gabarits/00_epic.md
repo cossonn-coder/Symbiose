@@ -2,6 +2,9 @@
 <!-- Gabarit. Seul fichier d'état de l'epic. Exemple rempli : à remplacer. -->
 **Étape** : 3. Dérouler (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
 **Accords de Nico** : cadre le 2026-01-05 ; conception figée le 2026-01-07 ; recette : en attente.
+**Page** : pas encore publiée
+<!-- Après la première publication : `slug` et adresse. Page privée, faite par `tools/verif/page_epic.py` (voir /epic, « La page »).
+     Ligne facultative, affichée en petit sur la page : « **Note de page** : … ». -->
 
 ## Sprints, dans l'ordre
 <!-- Lu par script : première cellule = nom du dossier de sprint, entre accents graves.

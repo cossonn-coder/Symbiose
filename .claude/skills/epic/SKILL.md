@@ -43,11 +43,12 @@ chaque pas, §REPRISE dit toujours le prochain geste. Il remplace `HANDOFF.md`, 
 Dans cet ordre, tout écrit au fil de l'eau dans `dossiers/` :
 1. **Carte du système** (`dossiers/carte.md`), avant toute question de détail : acteurs, flux entre eux, ce qui existe au code
    (vérifié, avec le fichier), ce qui manque.
+   Formats de la carte et des dossiers : gabarits `dossiers/`, lus par script pour la page.
 2. **Un dossier par thème** : la nature (sources citées), le jeu aujourd'hui, les options, leurs conséquences sur les autres
    thèmes, le coût, le conseil. Un chiffre douteux se prototype hors dépôt avant d'être figé.
 3. **Questions à Nico, 3 au plus par message, sans limite de tours**, thème par thème, chaque fois avec la liste de ce qui reste à
    trancher. Choix visible en jeu : le demander, jamais combler un trou en silence. Choix purement technique : le prendre et le dire.
-   Chaque réponse va aussitôt dans le dossier, avec sa date.
+   Chaque question est une `DEC-n` « à prendre » du dossier avant d'être posée ; la réponse y va aussitôt, avec sa date. Puis « La page ».
 4. Critique de chaque conception : méthode de `/conception` §1 et §2. Puis `02_exigences.md` et le tableau des sprints.
    `python3 -B tools/verif/controle.py exigences <epic>` doit être conforme.
 5. Agent `scrummaster`, mission 1 (cohérence), puis mission 2 (ordre). « À reprendre » → retour au point concerné.
@@ -59,6 +60,18 @@ question qui surgit ici se pose à Nico : la conception n'était pas finie. Tout
 
 **Les deux accords** (cadre, conception) sont des « oui » explicites à ces deux questions. Une réponse à une question de détail, un
 silence, un « intéressant » n'en sont pas. Date notée sur la ligne « Accords de Nico ». Sans les deux, jamais d'étape 3.
+
+## La page
+Vue d'ensemble pour le téléphone de Nico : carte, thèmes, décisions, suivi. Il la lit là, il répond dans la conversation.
+**Quand** : dès que la carte est écrite, puis après chaque tour de questions (questions écrites, avant de les poser ; réponses reçues), après
+chaque verdict, à chaque arrêt, et à la recette.
+1. `python3 -B tools/verif/page_epic.py <epic>` écrit `<epic>/page/index.html`. Sortie 1 : corriger les fichiers qu'il nomme, jamais le HTML.
+2. Publier ce fichier depuis la session principale, avec `mcp__claude-artifacts__publish_files` (`as` : `index.html`, `path` : chemin absolu).
+   - **Première fois** : sans `slug`, avec `title` et `icon` (`map`). La page naît **privée** : ne jamais la partager. Noter slug et adresse sur la ligne
+     « Page » de `00_epic.md`, donner l'adresse à Nico.
+   - **Ensuite** : même `slug`, avec `base_version` = la version donnée par `mcp__claude-artifacts__get_artifact`. L'adresse ne change pas.
+     Jamais de nouvelle page parce qu'une mise à jour a échoué : relire la version, réessayer une fois.
+3. Commiter la page avec les fichiers dont elle vient. Outil absent ou en panne : le dire en une ligne et continuer, la page n'arrête jamais l'epic.
 
 ## 3. Dérouler, sans Nico
 **Ligne de base**, une fois : `/verifier <epic>` (sans sprint). Conforme → commit. Test à reprendre → relancer. Exigence en cause → arrêt
@@ -82,7 +95,7 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
   Noter l'usage avant et après chaque codeur (tronçon de `/sprint-auto`, correction) dans « Quota mesuré » de `00_epic.md` : c'est ce qui
   règle la marge. Remise à zéro entre les deux : écrire `remise` à la place du chiffre d'après.
   Le relevé ne bouge pas pendant qu'un sous-agent travaille : c'est la marge prise avant qui protège, pas l'avertissement en route.
-- **d. Conclusion de `/verifier`** (il commite lui-même ses verdicts). Une exigence d'un sprint précédent qui retombe se corrige dans le sprint en cours :
+- **d. Conclusion de `/verifier`** (il commite lui-même ses verdicts ; mettre ensuite « La page » à jour). Une exigence d'un sprint précédent qui retombe se corrige dans le sprint en cours :
   - *conforme* → `à trier` ;
   - *à corriger* → `correction 1`, ou `correction 2` après `à vérifier, 1`. Après `à vérifier, 2` → arrêt.
     À chaque passage en `correction`, **remplacer « Commit de départ » par le commit des verdicts** : le testeur a pu corriger ses tests,
@@ -98,6 +111,7 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
   attribution donnée par la session. Entre deux lignes, tu ne rends pas la main à Nico.
 
 ### Arrêts
+À chaque arrêt, mettre « La page » à jour avant de rendre la main.
 1. Décision figée contredite, ou exigence en cause.  2. Deux corrections sans succès.  3. Échec bloquant de `/sprint-auto` (son §4) ou `verif/` touché.
    → état `bloqué (<état d'avant>)`, question dans §REPRISE, commit et push du sain, puis à Nico : **ce qui bloque, les options, le conseil**.
    Sa réponse s'écrit d'abord (décision datée, exigence ou kickoff mis à jour), puis la boucle reprend à l'état d'avant.

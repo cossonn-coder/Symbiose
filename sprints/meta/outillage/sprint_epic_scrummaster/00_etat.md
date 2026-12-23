@@ -8,12 +8,11 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
 | ① gabarits, agent testeur, `/verifier` | `01_verification.md` | fait le 2026-12-23 |
 | ② agent scrummaster, `/epic`, raccords | `02_epic.md` | fait le 2026-12-23 |
 | ③ capteur de quota, arrêt propre, reprise | `03_quota.md` | fait le 2026-12-23 |
-| ④ page interactive pour téléphone | `04_page.md` | à faire |
+| ④ page interactive pour téléphone | `04_page.md` | fait le 2026-12-23 |
 | ⑤ essai à blanc, défauts glissés exprès | `05_essai_a_blanc.md` | à faire |
 
 ## À prouver en route (pas acquis)
-- Quota (③) : le vrai relevé `/tmp/cc-quota.json`, jamais vu encore : la barre d'état n'a pas tourné pendant ③. À regarder dès le retour à la session principale.
-  Réveil par `sleep` en arrière-plan après un arrêt voulu : non mesuré.
+- Réveil par `sleep` en arrière-plan après un arrêt voulu : non mesuré (③).
 - Agents imbriqués (⑤) : doc lue en résumé seulement.
 
 ## Prouvé
@@ -26,6 +25,8 @@ Golden `bce813af…` INCHANGÉ à chaque tronçon : outillage seul, rien dans `d
 - **Hook dans un sous-agent (③) : OUI**, avec le `session_id` de la session PRINCIPALE, plus un `agent_id` et un `agent_type` propres. Avertissement de
   `quota-warn.sh` reçu en vrai par le sous-agent de ③, sur un relevé simulé, une fois et pas à l'appel suivant.
 - Conséquence : l'avertissement en route ne part que si une autre session rafraîchit le relevé. La protection est la marge prise avant de lancer.
+
+- **Vrai relevé vu dans la session principale (③)**, écrit dès qu'elle a repris la main : 41 % sur 5 h, 2 % sur 7 j [relevé du 2026-12-23 à 12:09] ; `quota.sh` dit `CONTINUER`.
 
 ## Ordre
 Séquentiel. Viser moins de 100 échanges par tronçon (conception §7).
@@ -66,8 +67,19 @@ Tout se lance de la racine, en `python3 -B`. Sortie 0 = conforme, 1 = fautes, 2 
 - Possible, à décider par Nico : `refreshInterval` sur la barre d'état la ferait tourner pendant l'attente. Non essayé (hors autorisation) ; rien ne dit que
   l'usage du sous-agent y serait compté, et un vieux chiffre prendrait une date fraîche.
 
+## Livré par ④, à savoir pour la suite
+- `python3 -B tools/verif/page_epic.py <epic> [--sortie F]` écrit `<epic>/page/index.html`. Sortie 0 = écrite, 1 = fautes nommées et rien d'écrit
+  (acteur inconnu, état invalide, chemin du poste ou e-mail), 2 = pas d'epic. Fichier de l'epic pas encore écrit : vue vide, pas d'erreur.
+- Habillage dans `tools/verif/page/` (gabarit, style, carte, vues), assemblé en un seul fichier. « Nico » devient « le joueur » dans la page.
+- Formats fixés, gabarits `dossiers/carte.md` (acteurs `AC-n`, tableau des flux) et `dossiers/01_theme.md` (une diapositive par « ## », décisions
+  `DEC-n` « à prendre » ou « prise le … »). `exigences.py` lit aussi `AC` et `DEC`.
+- État d'une exigence = son champ « État » ; mesure = dernier `verif/verdicts_<date>_<étape>[_n].md` qui la cite.
+- `/epic`, « La page » : quand et comment publier. Ligne « Page » dans `00_epic.md`. **Publication : à faire par la session principale** ; pas essayée en ④.
+- Exemple D195 : `exemple_page/` (de ce dossier). Pas un epic : ses exigences sont des propositions, ses verdicts des mesures du carnet mises en forme.
+- Pour ⑤ : après `/verifier`, vérifier que la page change d'état et garde la même adresse.
+
 ## §REPRISE
-①, ② et ③ faits, golden `bce813af…` inchangé. ③ : `quota.sh` juste sur relevés simulés faible, haut, absent, périmé, illisible ; sans quota, les scripts
-d'avant donnent la même sortie que leurs sauvegardes. **D'abord** : `cat /tmp/cc-quota.json` puis `tools/verif/quota.sh` dans la session principale, pour voir le vrai relevé.
-Pas encore joué en vrai : `/epic`, le scrummaster, `/verifier` de bout en bout (⑤). Suite : ④. Après ⑤ : `/epic sous-sol`, premier epic
-(D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.
+① à ④ faits, golden `bce813af…` inchangé. ④ : page vue en captures (390 px, clair et sombre), contrôlée par script à 360, 390, 720 et 1280 px :
+ni débordement ni erreur JS ; toucher et glisser marchent [Chromium simulant un téléphone, pas un vrai appareil].
+Pas encore joué en vrai : `/epic`, le scrummaster, `/verifier` de bout en bout, la mise à jour d'une page publiée (⑤). Suite : ⑤. Après ⑤ : `/epic sous-sol`, premier
+epic (D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.

@@ -1,0 +1,73 @@
+# Exigences — exemple tiré de D195, propositions non validées
+### EX-1 — Aucune racine n'est perdue parce qu'elle passe le bord d'une tuile
+- **Sert** : UC-1
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : part de l'empreinte des racines qui tombe hors de la tuile sans rien y puiser
+- **Où** : à ajouter au pont par `sprint_sous_sol_commun`
+- **Monde** : full
+- **Graines** : 42, 7, 1, 99
+- **Durée** : 52 semaines
+- **Seuil** : 0 % hors maison et murs d'un pot
+- **État** : à tester
+### EX-2 — Le pommier de bord lit la vraie acidité de sa terre
+- **Sert** : UC-1
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le pH moyen lu par les racines du pommier
+- **Où** : à ajouter au pont par `sprint_sous_sol_commun`
+- **Monde** : full
+- **Graines** : 42, 7, 1, 99
+- **Durée** : 52 semaines
+- **Seuil** : jamais tiré vers le bas par des plots comptés à zéro
+- **État** : à tester
+### EX-3 — On voit que l'arbre de bord va mieux
+- **Sert** : UC-1
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : le feuillage du pommier, en jouant UC-1
+- **Où** : écran de jeu
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : 52 semaines
+- **Seuil** : Nico ne voit plus de signe de sol trop pauvre sur l'arbre
+- **État** : à jouer par Nico
+### EX-4 — En terre pauvre, le plantain gagne à nourrir ses champignons
+- **Sert** : UC-2
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : bilan net du plantain, avec et sans réseau
+- **Où** : à ajouter au pont par `sprint_reseaux_fongiques`
+- **Monde** : une tuile d'essai, phosphore à 0,2 fois l'équilibre
+- **Graines** : 42, 7, 2026
+- **Durée** : 104 semaines
+- **Seuil** : gain ≥ 10 % [seuil d'exemple]
+- **État** : à tester
+### EX-5 — La moutarde n'entretient aucun réseau
+- **Sert** : UC-2
+- **Sprint** : `sprint_reseaux_fongiques`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : la force du réseau sous une planche de moutarde seule
+- **Où** : `fields` → `mycelium`
+- **Monde** : une tuile d'essai
+- **Graines** : 42, 7, 2026
+- **Durée** : 104 semaines
+- **Seuil** : comme un sol nu, à 0,02 près [seuil d'exemple]
+- **État** : à tester
+### EX-6 — Le jeu ne ralentit pas de plus de 10 % par tronçon
+- **Sert** : règle : budget de tick
+- **Sprint** : `sprint_sous_sol_commun`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : durée d'une semaine simulée
+- **Où** : mesure de temps du pont
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 5 ans
+- **Seuil** : +10 % au plus
+- **État** : à tester

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>/*TITRE*/</title>
+<meta name="claude:search" content="Page de suivi d'un epic du jeu de jardin Symbiose, faite pour le téléphone. On y touche une coupe du terrain pour voir ce que chaque acteur donne et reçoit, on fait glisser les thèmes comme des diapositives, on lit les décisions prises et à prendre, et on suit cas d'usage, exigences et verdicts. Aussi appelée carte du système ou tableau d'epic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<main>
+<section id="v-carte" aria-label="Carte du système">
+  <div class="scene">
+    <header><h1>/*TITRE*/</h1><p>Touche un acteur pour voir ce qu'il échange.</p></header>
+    <svg id="dessin" role="group" aria-label="Coupe du terrain, avec les acteurs et leurs échanges"></svg>
+  </div>
+  <div id="fiche" aria-live="polite"></div>
+</section>
+
+<section id="v-themes" aria-label="Thèmes" hidden>
+  <h1 class="cache">Thèmes</h1>
+  <nav id="sommaire" class="defile" aria-label="Choisir un thème"></nav>
+  <div id="diapos" tabindex="0" aria-label="Diapositives, à faire glisser"></div>
+  <div class="tourne">
+    <button id="avant" type="button" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="rang" aria-live="polite"></span>
+    <button id="apres" type="button" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section id="v-decisions" aria-label="Décisions" hidden></section>
+<section id="v-suivi" aria-label="Suivi" hidden></section>
+</main>
+
+<nav id="onglets" aria-label="Vues">
+  <a href="#carte"><svg viewBox="0 0 24 24"><path d="M3 9h18M12 9V3M12 9v5l-5 6M12 14l5 6M12 14v7"/></svg>Carte</a>
+  <a href="#themes"><svg viewBox="0 0 24 24"><path d="M7 5h10v14H7zM3 8v8M21 8v8"/></svg>Thèmes</a>
+  <a href="#decisions"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 13L5 6M12 13l7-7M5 11V6h5M14 6h5v5"/></svg>Décisions</a>
+  <a href="#suivi"><svg viewBox="0 0 24 24"><path d="M3 6l2 2 3-4M3 16l2 2 3-4M12 6h9M12 16h9"/></svg>Suivi</a>
+</nav>
+
+<script type="application/json" id="donnees">/*DONNEES*/</script>
+<script>
+{
+/*CARTE*/
+/*VUES*/
+}
+</script>
+</body>
+</html>
