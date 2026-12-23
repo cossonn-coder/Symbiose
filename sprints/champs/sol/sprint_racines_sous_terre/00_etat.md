@@ -22,6 +22,13 @@
 9. **« Bien fixer et être bien informé de ce qu'on essaie de changer »** (2026-12-23) : étude d'abord
    (`docs/champs/sol/etude_sous_sol_racines_mycelium.md`), prototype mesuré ensuite, figeage après son accord seulement.
 
+11. **E2 validée** (Nico, 2026-12-23, « très bien ») : registre de réseaux, quatre fiches de départ (bois, humus, mycorhizien, parasite), extension
+   de proche en proche, chaque champignon visible indique son réseau porteur. **Dès ce sprint** : concurrence entre réseaux, retour par spores (vent,
+   faune). **Plus tard** : inoculation, succession des réseaux. **À part** : bactéries des nodosités.
+12. **Échange réel** (Nico, 2026-12-23) : le champignon reçoit sa paie en sucres et rend en échange. Une plante plus ou moins vigoureuse nourrit
+   plus ou moins le réseau. Au code, le flux est `part_racinaire` (bilan) ; `vigueur_plante` est une façade en lecture seule, elle ne pilote rien.
+   Part exsudats (microbiome) et part réseau à séparer, sans payer deux fois.
+
 ## Mesures (monde `full`, automate éteint, semaine 52, seeds 42 / 7 / 1 / 99 [1 an, n=4 seeds])
 - Part de l'empreinte racinaire qui tombe hors de la tuile, donc perdue : 27 / 29 / 29 / 30 % [1 an, n=4 seeds].
 - Où elle tombe, en plots : tuile voisine 184 / 220 / 197 / 191, allée 155 / 152 / 136 / 133, ceinture 141 / 96 / 110 / 66,
@@ -71,6 +78,9 @@ Vérifié au code le 2026-12-23 (reprise) :
 Manques repérés par Claude, soumis à Nico (PAS validés) : concurrence entre réseaux sur un même plot, retour par spores (vent, faune), succession
 (réseaux de sol jeune puis de sol vieux), geste d'inoculation, bactéries des nodosités (hors registre : ce ne sont pas des champignons).
 
+**Ouvert après E2** (proposé, PAS validé) : (G) plantes sans réseau (Brassicacées) : ne paient que leurs exsudats, ne reçoivent rien, et le réseau
+s'affaiblit sous elles faute d'hôte, sans poison codé (preuves partagées, étude §2) ; (H) la plante réduit sa paie quand le sol est riche en phosphore.
+
 ## Découpage pressenti : trois sprints en série (à figer un par un)
 1. Sous-sol commun : sol des allées et de la ceinture, racines denses au pied, partage simultané, plus de refus « racine déjà là ».
 2. Réseaux fongiques en registre, dans l'espace racinaire (question E2).
@@ -80,5 +90,5 @@ Manques repérés par Claude, soumis à Nico (PAS validés) : concurrence entre 
 Non mesuré. Le calcul des partages remplace le prélèvement actuel ; le vrai coût vient des plots d'allée ajoutés. Budget : +10 % de tick au plus par tronçon.
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; reprendre à la question E2. Ensuite : prototype hors
+Lire `CLAUDE.md`, ce carnet, puis l'étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md`. D et F sont tranchées ; E2 aussi (11, 12) ; reprendre à G et H. Ensuite : prototype hors
 dépôt du sprint 1 (coût du tick, survie des plantes sur 10 ans, seeds 42, 7, 2026), résultats à Nico, puis figeage. D137 vient après.

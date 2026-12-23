@@ -26,6 +26,11 @@
 - **Deux familles de mycorhizes.** Beaucoup d'arbres portent les deux, avec une préférence ([mélanges d'arbres](https://pmc.ncbi.nlm.nih.gov/articles/PMC8131788/)).
   À vérifier par espèce : plutôt « forestière » (ecto) chez chêne, hêtre, bouleau, sapin, noisetier ; plutôt « de jardin » (arbusculaire) chez les
   fruitiers et la plupart des herbes ; aucune chez les Brassicacées (moutarde, chou).
+- **Pourquoi la moutarde n'a pas de mycorhize** : cause non tranchée. Deux pistes : des gènes de la symbiose perdus par la famille, et les composés
+  soufrés (glucosinolates) des racines ; les preuves se contredisent ([Sharma 2023](https://enviromicro-journals.onlinelibrary.wiley.com/doi/10.1111/1462-2920.16339),
+  [Anthony 2020](https://esajournals.onlinelibrary.wiley.com/doi/10.1002/ecs2.3100)). Elle n'est pas sans champignon : *Colletotrichum tofieldiae* vit dans les
+  racines de l'arabette, même famille, et lui apporte du phosphore en sol pauvre ([Hiruma 2016](https://www.cell.com/fulltext/S0092-8674(16)30130-1)).
+  Une fiche possible plus tard.
 - **« Les arbres se nourrissent par le réseau » n'est pas établi** : preuves faibles en forêt, effets sur les jeunes plants le plus souvent neutres
   ([Karst 2023](https://www.ualberta.ca/en/folio/2023/02/do-trees-really-talk-to-each-other-through-underground-fungal-networks.html)).
   Ne pas coder de transfert de sucres d'arbre à arbre.
