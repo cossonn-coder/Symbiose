@@ -87,6 +87,10 @@ Code `mesures/proto_sol.py`, mode d'emploi et écarts au plan en tête de `mesur
 - Le parasite s'éteint (0,000) : aucun arbre affaibli pour le nourrir en deux ans. À revoir sur dix ans ; sinon le garder dans les souches.
 - Temps, essais en parallèle : prélèvement 82 à 86 ms par semaine, réseaux compris (17), eau 10 ms [78 semaines, 6 essais ensemble]. Total contre référence : à lire sur les dix ans.
 
+## Use cases joués dans la copie du moteur (2026-12-23)
+Scripts `mesures/uc_dans_moteur.py` (UC-3, UC-6, UC-9, couvert de moutarde) et `uc_dans_moteur_2.py` (UC-1, UC-2, DEC-24) ; sorties `resultats/uc_dans_moteur*.txt` ; chiffres dans les dossiers 03, 04, 05.
+Tous vont dans le sens voulu. Choix technique pris : le flétrissement lira l'eau reçue dans la semaine (`drought_memory` arrive 4 à 7 semaines trop tard [n=3 graines]).
+
 ## §REPRISE
 Étape 2. Carte et sept dossiers écrits. **DEC-1 à DEC-30 toutes prises. Aucune question n'attend Nico.**
 **Prochain geste : lire les essais de dix ans** `mesures/resultats/essai_dix_{tout,ref}_{42,7,2026}.txt` (lancés le 2026-12-23 vers 16 h 10, six ensemble, 10 à 15 min [estimé d'après les

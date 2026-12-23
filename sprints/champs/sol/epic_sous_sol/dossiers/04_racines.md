@@ -37,6 +37,13 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 - **Pas encore** : la profondeur des racines. Une lignée ne peut donc pas s'adapter à une terre mince ou à un fond humide.
 - La sélection a besoin de générations : sans relève par les graines, aucune lignée ne change.
 
+## L'essai dans le moteur
+- **Sous un pommier**, 24 à 30 graines de plantain sur 60 lèvent, contre 1 à 4 aujourd'hui [n=3 graines]. Il en reste 13 à 19 en octobre, contre 29 à 33 en terre libre : la place est
+  libre, la vie y est plus dure.
+- **De l'autre côté de l'allée** : nourrir et arroser la terre d'en face donne 1 à 2 % de sucres en plus au pommier, et plus d'eau [n=3 graines, bonne terre]. Aujourd'hui, rien.
+- **Lignées profondes ou courtes** : sur sable en été sec, 9 pieds sur 9 restent avec des racines profondes, 3 à 8 avec des courtes. En terre arrosée, les courtes gagnent 13 à 16 % de sucres de plus
+  [n=3 graines, coût de 10 % supposé]. Aucune des deux ne gagne partout : le terrain trie.
+
 ## Le coût
 - Partager la terre entre plantes : prélèvement environ deux fois moins cher qu'aujourd'hui [prototype, an 5, n=3 graines, à plat].
 - Trois étages, et la place comptée sur le tapis bas : non mesuré, à faire dans le moteur avant de figer.

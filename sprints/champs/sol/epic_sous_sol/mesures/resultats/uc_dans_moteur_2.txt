@@ -1,0 +1,40 @@
+# UC-1, UC-2 et DEC-24 DANS la copie du moteur, 2026-12-23. Script : mesures/uc_dans_moteur_2.py. Bancs de deux à six tuiles, une seule saison (UC-1 : 18 mois).
+== allee_2026
+graine 2026 jeu actuel    en face laissé tel quel : pommier vivant, bilan net moyen de mai à octobre +1.045, nourriture reçue 1.00, eau reçue 1.00
+graine 2026 jeu actuel    en face nourri, arrosé : pommier vivant, bilan net moyen de mai à octobre +1.045, nourriture reçue 1.00, eau reçue 1.00
+graine 2026 sous-sol neuf en face laissé tel quel : pommier vivant, bilan net moyen de mai à octobre +1.086, nourriture reçue 1.00, eau reçue 0.95
+graine 2026 sous-sol neuf en face nourri, arrosé : pommier vivant, bilan net moyen de mai à octobre +1.100, nourriture reçue 1.00, eau reçue 0.97
+== allee_42
+graine 42 jeu actuel    en face laissé tel quel : pommier vivant, bilan net moyen de mai à octobre +1.011, nourriture reçue 1.00, eau reçue 1.00
+graine 42 jeu actuel    en face nourri, arrosé : pommier vivant, bilan net moyen de mai à octobre +1.011, nourriture reçue 1.00, eau reçue 1.00
+graine 42 sous-sol neuf en face laissé tel quel : pommier vivant, bilan net moyen de mai à octobre +1.069, nourriture reçue 1.00, eau reçue 0.92
+graine 42 sous-sol neuf en face nourri, arrosé : pommier vivant, bilan net moyen de mai à octobre +1.089, nourriture reçue 1.00, eau reçue 0.97
+== allee_7
+graine 7 jeu actuel    en face laissé tel quel : pommier vivant, bilan net moyen de mai à octobre +1.114, nourriture reçue 1.00, eau reçue 1.00
+graine 7 jeu actuel    en face nourri, arrosé : pommier vivant, bilan net moyen de mai à octobre +1.114, nourriture reçue 1.00, eau reçue 1.00
+graine 7 sous-sol neuf en face laissé tel quel : pommier vivant, bilan net moyen de mai à octobre +1.148, nourriture reçue 1.00, eau reçue 0.92
+graine 7 sous-sol neuf en face nourri, arrosé : pommier vivant, bilan net moyen de mai à octobre +1.162, nourriture reçue 1.00, eau reçue 0.97
+== pied_2026
+graine 2026 jeu actuel    sous l'arbre  :  1 levées sur 60 graines, 1 vivantes en octobre, taille 0.98, stade 1.0, eau reçue 1.00, lumière 0.40, limitant [('froid', 1)]
+graine 2026 jeu actuel    terre libre   : 28 levées sur 60 graines, 26 vivantes en octobre, taille 0.77, stade 1.0, eau reçue 1.00, lumière 0.46, limitant [('sec', 17), ('froid', 9)]
+graine 2026 sous-sol neuf sous l'arbre  : 26 levées sur 60 graines, 15 vivantes en octobre, taille 0.82, stade 1.0, eau reçue 0.71, lumière 0.30, limitant [('froid', 8), ('sec', 5)]
+graine 2026 sous-sol neuf terre libre   : 29 levées sur 60 graines, 29 vivantes en octobre, taille 0.90, stade 1.0, eau reçue 0.96, lumière 0.41, limitant [('froid', 24), ('', 5)]
+== pied_42
+graine 42 jeu actuel    sous l'arbre  :  4 levées sur 60 graines, 4 vivantes en octobre, taille 0.90, stade 0.8, eau reçue 1.00, lumière 0.38, limitant [('froid', 4)]
+graine 42 jeu actuel    terre libre   : 32 levées sur 60 graines, 32 vivantes en octobre, taille 0.78, stade 1.0, eau reçue 1.00, lumière 0.41, limitant [('froid', 21), ('', 8)]
+graine 42 sous-sol neuf sous l'arbre  : 24 levées sur 60 graines, 19 vivantes en octobre, taille 0.90, stade 1.0, eau reçue 0.99, lumière 0.25, limitant [('froid', 18), ('ombre', 1)]
+graine 42 sous-sol neuf terre libre   : 32 levées sur 60 graines, 32 vivantes en octobre, taille 0.91, stade 1.0, eau reçue 1.00, lumière 0.35, limitant [('froid', 31), ('', 1)]
+== pied_7
+graine 7 jeu actuel    sous l'arbre  :  4 levées sur 60 graines, 3 vivantes en octobre, taille 0.99, stade 0.7, eau reçue 1.00, lumière 0.40, limitant [('', 2), ('froid', 1)]
+graine 7 jeu actuel    terre libre   : 30 levées sur 60 graines, 27 vivantes en octobre, taille 0.75, stade 1.0, eau reçue 1.00, lumière 0.44, limitant [('sec', 27)]
+graine 7 sous-sol neuf sous l'arbre  : 30 levées sur 60 graines, 13 vivantes en octobre, taille 0.83, stade 0.9, eau reçue 0.89, lumière 0.33, limitant [('froid', 10), ('ombre', 2)]
+graine 7 sous-sol neuf terre libre   : 33 levées sur 60 graines, 33 vivantes en octobre, taille 0.96, stade 1.0, eau reçue 0.93, lumière 0.32, limitant [('froid', 26), ('', 7)]
+== profondeur_2026
+graine 2026 Pluie prolongée  sable x0.7 : bilan +23.3, vivantes 9, eau 1.00 | sable x1.0 : bilan +21.9, vivantes 9, eau 1.00 | sable x1.3 : bilan +20.6, vivantes 9, eau 1.00 | terre x0.7 : bilan +21.8, vivantes 9, eau 1.00 | terre x1.0 : bilan +20.5, vivantes 9, eau 1.00 | terre x1.3 : bilan +19.0, vivantes 9, eau 1.00
+graine 2026 Sécheresse       sable x0.7 : bilan +3.0, vivantes 8, eau 0.19 | sable x1.0 : bilan +3.9, vivantes 9, eau 0.23 | sable x1.3 : bilan +4.6, vivantes 9, eau 0.28 | terre x0.7 : bilan +19.0, vivantes 9, eau 0.45 | terre x1.0 : bilan +18.6, vivantes 9, eau 0.47 | terre x1.3 : bilan +17.8, vivantes 9, eau 0.51
+== profondeur_42
+graine 42 Pluie prolongée  sable x0.7 : bilan +21.8, vivantes 9, eau 1.00 | sable x1.0 : bilan +20.4, vivantes 9, eau 1.00 | sable x1.3 : bilan +19.2, vivantes 9, eau 1.00 | terre x0.7 : bilan +20.3, vivantes 9, eau 1.00 | terre x1.0 : bilan +19.0, vivantes 9, eau 1.00 | terre x1.3 : bilan +17.5, vivantes 9, eau 1.00
+graine 42 Sécheresse       sable x0.7 : bilan +2.0, vivantes 3, eau 0.21 | sable x1.0 : bilan +2.5, vivantes 6, eau 0.24 | sable x1.3 : bilan +2.9, vivantes 9, eau 0.28 | terre x0.7 : bilan +16.7, vivantes 9, eau 0.44 | terre x1.0 : bilan +16.4, vivantes 9, eau 0.46 | terre x1.3 : bilan +15.8, vivantes 9, eau 0.50
+== profondeur_7
+graine 7 Pluie prolongée  sable x0.7 : bilan +23.0, vivantes 9, eau 1.00 | sable x1.0 : bilan +21.6, vivantes 9, eau 1.00 | sable x1.3 : bilan +20.4, vivantes 9, eau 1.00 | terre x0.7 : bilan +21.6, vivantes 9, eau 1.00 | terre x1.0 : bilan +20.2, vivantes 9, eau 1.00 | terre x1.3 : bilan +18.7, vivantes 9, eau 1.00
+graine 7 Sécheresse       sable x0.7 : bilan +2.5, vivantes 6, eau 0.20 | sable x1.0 : bilan +3.5, vivantes 9, eau 0.23 | sable x1.3 : bilan +4.3, vivantes 9, eau 0.28 | terre x0.7 : bilan +18.5, vivantes 9, eau 0.44 | terre x1.0 : bilan +18.1, vivantes 9, eau 0.47 | terre x1.3 : bilan +17.6, vivantes 9, eau 0.51

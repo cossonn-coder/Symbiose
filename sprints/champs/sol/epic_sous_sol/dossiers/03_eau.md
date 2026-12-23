@@ -22,6 +22,13 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - **L'argile reste gorgée** 6 à 9 semaines par an, le sable jamais [herbe, essai, rythmes réel et moitié].
 - L'essai ne dit pas si les plantes meurent : seul le moteur le dira, avant de figer.
 
+## L'essai dans le moteur
+- **Un été sans une goutte**, de mi-juin à début septembre : le haut tombe au quart en 4 à 5 semaines, le milieu à moitié en 8 à 14, le fond presque pas [n=3 graines].
+- **Dans le bon ordre** : la moitié des herbes à racines courtes a soif après 5 à 7 semaines, des autres herbes après 6 à 9, des arbres après 8 à 13 ; la consoude après 10, ou jamais [n=3 graines].
+- **Aujourd'hui, le même été ne donne soif à personne** [graine 42].
+- **Sable et argile font deux histoires** : pendant un printemps noyé, le plantain gagne 1,3 à 1,7 fois plus sur sable ; pendant l'été sec, 1,2 à 1,3 fois plus sur argile [n=3 graines].
+- **Le signe de soif arrive trop tard** : 4 à 7 semaines après la soif, et il reste après la pluie [n=3 graines]. Il lit une mémoire lente.
+
 ## Les options : le rythme
 - **A. Réel** : l'herbe a soif 11 semaines par an, l'arbre 6 [année médiane, terre, essai].
 - **B. Moitié** : 6 semaines et 0 [idem] ; le jardinier a plus de temps. Revers : sous les arbres, le fond ne se remplit pas toujours l'hiver [essai, graine 7].
@@ -56,6 +63,8 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - La mare reste pleine sur toute la profondeur, nourrie par sa source.
 - Pots et bacs gardent leur calcul actuel.
 - La roche laisse passer très peu d'eau [5 % de l'excès par semaine, valeur supposée].
+
+- Le flétrissement se lit sur l'eau reçue dans la semaine : il vient avec la soif et part avec la pluie. La mémoire lente reste, pour l'adaptation de la plante.
 
 ## Sources
 - Pluie : [Infoclimat](https://www.infoclimat.fr/climatologie/normales-records/1991-2020/caen-carpiquet/valeurs/07027.html), confirmée par

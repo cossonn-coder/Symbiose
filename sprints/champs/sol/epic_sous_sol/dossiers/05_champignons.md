@@ -29,6 +29,12 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - En taille, l'écart se voit moins : de 22 % plus petit à 3 % plus grand au printemps [n=3 graines]. Le signe devra venir d'ailleurs.
 - **Son avantage** : elle pousse vite et peut reprendre l'azote que la pluie emporte vers le fond. À vérifier dans le moteur.
 
+## Le même essai dans le moteur
+- **Le réseau au printemps** : 0,07 à 0,08 après la moutarde, 0,22 à 0,25 après le blé [n=3 graines ; 1 = réseau plein].
+- **Le plantain** : 15 à 51 % de sucres en moins au printemps, 30 à 38 % l'été, en terre très pauvre [n=3 graines]. En terre un peu moins pauvre, de +7 à −27 %, puis −8 à −31 %.
+- **L'avantage de la moutarde est réel** : semée en septembre après le blé, elle garde l'azote. L'étage du milieu en a reçu 0,46 à 0,63 à la fin de l'hiver, contre 0,84 à 1,03 sous
+  une terre nue [n=3 graines ; 1 = niveau normal du haut].
+
 ## Les options : qui se bat contre qui
 - **A. Ceux qui mangent la même chose** : les champignons du bois et le parasite se disputent les souches. Le réseau des racines vit à côté.
 - **B. Tous contre tous** : une seule place par parcelle, le plus fort chasse les autres.
