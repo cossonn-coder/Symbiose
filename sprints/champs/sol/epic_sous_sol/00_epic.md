@@ -53,9 +53,14 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - **Essai DANS le moteur à faire avant de figer** (copie hors dépôt, 10 ans, 3 graines, en parallèle) : trois étages, eau au rythme moitié, partage, levée sur `couverture_sol` ;
   mesurer morts de soif, vivaces restantes, coût du tick.
 - À écrire en dette à la clôture : plusieurs cœurs (DEC-4), eau remontée la nuit par les arbres (DEC-18).
+- UC-6 vérifié hors moteur : `mesures/uc6_moutarde.py` et `resultats/uc6_moutarde.txt`. L'écart se lit dans le bilan du plantain, peu dans sa taille : prévoir un signe (dossier « ce qu'on voit »).
+- Avantage de la moutarde (reprendre l'azote qui descend) : attendu, pas mesuré ; à lire dans l'essai DANS le moteur.
+- Préférence de Nico, 2026-12-23 : parler simple. Dire la règle et son effet en jeu, pas le nom d'un prototype ni d'une variable.
 
 ## §REPRISE
-Étape 2. Carte et quatre dossiers écrits (`01_calcul.md` à `04_racines.md`). DEC-1 à DEC-18 prises.
-Prochain geste : dossier `05_champignons.md`, puis relève, puis ce qu'on voit.
-Reste à trancher : concurrence des réseaux et retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et
-du bambou, relève du rossolis ; signes en surface.
+Étape 2. Carte et cinq dossiers écrits (`01_calcul.md` à `05_champignons.md`). DEC-1 à DEC-21 prises.
+**Deux questions attendent la réponse de Nico** : DEC-22 (quels champignons se disputent la place), DEC-23 (vitesse du retour après la bêche).
+Après sa réponse : l'écrire dans `05_champignons.md`, régénérer et mettre à jour la page, commiter, puis dossiers suivants :
+1. `06_releve.md` : achillée, ortie, bambou à brider ; rossolis qui meurt avant 8 ans ; graines et touffes. Matière : `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md`.
+2. `07_ce_qu_on_voit.md` : terre sombre qui s'éclaircit, soif, réseau faible, champignons, info-bulle, carnet ; la vue dans le trou en dernier (DEC-2).
+Puis : essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.

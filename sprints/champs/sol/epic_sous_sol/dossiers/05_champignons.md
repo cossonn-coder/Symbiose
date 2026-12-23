@@ -1,0 +1,86 @@
+# Les champignons du sol
+Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en est que le fruit.
+
+## La nature
+- **Sur les racines** : la plante donne des sucres, le réseau rend du phosphore. En terre riche, la plante donne moins.
+- **Sans plante hôte, ce réseau décline.** La moutarde et sa famille ne le nourrissent pas ; après elles, la culture suivante en a 2 à 3 fois moins [lin après colza ou blé, deux sites].
+- **Il avance de 2 à 3 cm par semaine** [deux essais sous serre, même équipe]. La bêche le casse ; le vent ramène des spores.
+- **Les champignons du bois se battent pour leur territoire** : l'un gagne, ou la ligne se fige.
+- **Entre réseau des racines et décomposeurs, la concurrence est faible** : de 0 à 10 % d'effet selon les études, parfois dans l'autre sens.
+
+## Le jeu aujourd'hui
+- **Un seul réseau pour tout faire** : il mange le bois, aide les racines et sert aussi de parasite.
+- Un tas de bois mort « nourrit » donc un semis, et du bois sain au pied d'un pommier fatigué compte comme une attaque.
+- La plante paie des sucres que le réseau ne reçoit pas.
+- Il ne s'étend pas vers la parcelle voisine : après un coup de bêche, il ne revient que si le bois est là.
+
+## Ce qui change
+- **Quatre réseaux de départ**, une fiche chacun : le bois, l'humus, les racines, le parasite des arbres affaiblis. En ajouter un cinquième sera facile.
+- Chacun s'étend de proche en proche, sous les allées aussi.
+- Chaque champignon visible indique quel réseau vit dessous.
+- **Le parasite a son propre réseau** : il suit les racines et les souches d'un arbre affaibli à l'autre, et ne tue toujours pas un arbre sain.
+
+## L'essai de la moutarde
+- Un an de moutarde ou de blé, puis du plantain, en terre pauvre en phosphore, hors du jeu.
+- **Le réseau au printemps** : 0,06 après la moutarde, 0,33 après le blé [n=3 graines ; 1 = réseau plein].
+- **Le plantain gagne moins** : 3 à 31 % de moins au printemps, 17 à 40 % de moins l'été [n=3 graines].
+- En taille, l'écart se voit moins : de 22 % plus petit à 3 % plus grand au printemps [n=3 graines]. Le signe devra venir d'ailleurs.
+- **Son avantage** : elle pousse vite et peut reprendre l'azote que la pluie emporte vers le fond. À vérifier dans le moteur.
+
+## Les options : qui se bat contre qui
+- **A. Ceux qui mangent la même chose** : les champignons du bois et le parasite se disputent les souches. Le réseau des racines vit à côté.
+- **B. Tous contre tous** : une seule place par parcelle, le plus fort chasse les autres.
+
+## Les options : la vitesse du retour
+- **A. Réelle** : 4 à 7 mois pour regagner une parcelle de 50 cm depuis le bord intact [d'après ces deux essais].
+- **B. Plus vite que dehors** : environ 2 mois, on le voit dans la même saison.
+
+## Effets sur les autres thèmes
+- **Racines** : le réseau suit les racines, et s'arrête là où elles s'arrêtent.
+- **Eau** : un haut sec l'endort, chaque été.
+- **Relève** : une graine tombée dans un réseau vivant démarre mieux en terre pauvre.
+- **Jardinier** : la bêche coûte plus cher à la terre que la grelinette, qui laisse le réseau en place.
+
+## Le coût
+- Un réseau : 1 % du temps de calcul aujourd'hui [serveur, n=3 graines].
+- Quatre réseaux qui s'étendent : 3 à 6 % de plus [estimé], à mesurer dans le moteur avant de figer.
+
+## Le conseil
+- Se battre pour la même nourriture seulement, et revenir à la vitesse réelle : bêcher se paie, et laisser un bord intact sert à quelque chose.
+
+## Choix techniques pris
+- Un réseau vit dans un seul étage, celui de sa fiche : le haut pour le bois et l'humus, le haut et le milieu réunis pour les racines.
+- Loin de tout réseau vivant, les spores le ramènent en un an ou plus [durée supposée, aucune mesure trouvée].
+
+## Sources
+- Vitesse : [Schütz 2022](https://orgprints.org/id/eprint/44831), 4,1 mm par jour, et [Tropentag 2015](https://www.tropentag.de/2015/abstracts/links/Schuumltz_kqoHhMHk.pdf),
+  35 cm en 20 semaines, lus par extraits.
+- Concurrence : [revue de 2016](https://experts.umn.edu/en/publications/revisiting-the-gadgil-effect-do-interguild-fungal-interactions-co/) et
+  [synthèse de 43 études](https://par.nsf.gov/biblio/10610868-mycorrhizal-fungi-modify-decomposition-metaanalysis), lues par extraits.
+- Bois : [Boddy et Hiscox 2017](https://orca.cardiff.ac.uk/100235/1/Boddy_Hiscox_2017_chapter.pdf), lu par extrait.
+- Moutarde, sucres et phosphore : étude du sous-sol, §2.
+- Spores : [prairies restaurées, 2022](https://www.frontiersin.org/articles/10.3389/fmicb.2022.827293/full), parcouru : le vent en porte, mais la vitesse du retour est mal connue.
+
+## Décisions
+### DEC-19 — Quatre réseaux de départ, décrits par des fiches faciles à compléter ; ils s'étendent de proche en proche et chaque champignon visible indique le sien
+- **État** : prise le 2026-12-23
+
+### DEC-20 — L'échange est réel : la plante paie selon son besoin de phosphore, et le réseau lui en rend assez pour que cela compte
+- **État** : prise le 2026-12-23
+- **Pourquoi** : aujourd'hui, l'échange ne rapporte presque rien à la plante [essai, n=3 graines].
+
+### DEC-21 — La moutarde et sa famille ne nourrissent pas le réseau et n'en reçoivent rien
+- **État** : prise le 2026-12-23
+- **Pourquoi** : accordé « si cela marche dans le moteur » ; l'essai le confirme, la mesure dans le moteur reste à faire.
+
+### DEC-22 — Quels champignons se disputent la place ?
+- **État** : à prendre
+- **Pourquoi** : c'est ce qui décide si laisser du bois mort protège un verger du parasite, ou l'expose.
+- **Options** : A, seulement ceux qui mangent la même chose ; B, tous contre tous
+- **Conseil** : A, c'est ce que disent les études.
+
+### DEC-23 — À quelle vitesse le réseau revient-il là où l'on a bêché ?
+- **État** : à prendre
+- **Pourquoi** : c'est le vrai prix d'un coup de bêche.
+- **Options** : A, vitesse réelle, 4 à 7 mois par parcelle [d'après deux essais sous serre] ; B, plus vite, environ 2 mois
+- **Conseil** : A.

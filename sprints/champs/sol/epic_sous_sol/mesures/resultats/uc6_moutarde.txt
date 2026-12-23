@@ -1,0 +1,6 @@
+graine 7 P 0.2 | réseau au 1er printemps : blé 0.33, moutarde 0.06 | fin d'an 2 : 0.19 / 0.07 | plantain, bilan net semaines 4-13 : écart -26 %, semaines 14-26 : -40 % | taille en semaine 13 : -9 %
+graine 2026 P 0.2 | réseau au 1er printemps : blé 0.33, moutarde 0.06 | fin d'an 2 : 0.20 / 0.10 | plantain, bilan net semaines 4-13 : écart -3 %, semaines 14-26 : -17 % | taille en semaine 13 : +3 %
+graine 42 P 0.2 | réseau au 1er printemps : blé 0.33, moutarde 0.06 | fin d'an 2 : 0.20 / 0.08 | plantain, bilan net semaines 4-13 : écart -31 %, semaines 14-26 : -37 % | taille en semaine 13 : -22 %
+graine 7 P 0.45 | réseau au 1er printemps : blé 0.28, moutarde 0.06 | fin d'an 2 : 0.17 / 0.07 | plantain, bilan net semaines 4-13 : écart +5 %, semaines 14-26 : -20 % | taille en semaine 13 : +4 %
+graine 2026 P 0.45 | réseau au 1er printemps : blé 0.28, moutarde 0.06 | fin d'an 2 : 0.19 / 0.09 | plantain, bilan net semaines 4-13 : écart +10 %, semaines 14-26 : -9 % | taille en semaine 13 : +11 %
+graine 42 P 0.45 | réseau au 1er printemps : blé 0.28, moutarde 0.06 | fin d'an 2 : 0.18 / 0.08 | plantain, bilan net semaines 4-13 : écart -7 %, semaines 14-26 : -23 % | taille en semaine 13 : -12 %
