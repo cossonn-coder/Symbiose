@@ -71,8 +71,10 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - Terre fatiguée : [RHS](https://www.rhs.org.uk/prevention-protection/replant-disease), lue par extrait ; la lavande n'est pas dans sa liste.
 
 ## Décisions
-### DEC-26 — Une touffe qui court ressort-elle de l'autre côté de l'allée ?
-- **État** : à prendre
-- **Pourquoi** : les racines passent déjà sous l'allée (DEC-13) ; bambou, ortie, menthe et framboisier courent par les leurs.
-- **Options** : A, oui, et la bêche les coupe au bord ; B, non, chaque tuile garde ses touffes
-- **Conseil** : A, c'est la même terre pour tous, et surveiller un bambou est un vrai geste de jardinier.
+### DEC-26 — Les touffes qui courent traversent l'allée et ressortent en face ; la bêche les coupe au bord
+- **État** : prise le 2026-12-23
+- **Pourquoi** : bambou, ortie, menthe et framboisier courent par leurs racines, qui passent déjà sous l'allée (DEC-13).
+
+### DEC-27 — Chaque ravageur a ses plantes préférées ; le goût d'une plante pour Nico reste à part
+- **État** : prise le 2026-12-23
+- **Pourquoi** : un seul goût pour tous ne sauvait ni le thym ni la menthe [essai, n=3 graines, quatre ans].

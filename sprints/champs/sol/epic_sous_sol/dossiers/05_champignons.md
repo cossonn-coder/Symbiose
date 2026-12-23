@@ -12,12 +12,14 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - **Un seul réseau pour tout faire** : il mange le bois, aide les racines et sert aussi de parasite.
 - Un tas de bois mort « nourrit » donc un semis, et du bois sain au pied d'un pommier fatigué compte comme une attaque.
 - La plante paie des sucres que le réseau ne reçoit pas.
+- **Tous les champignons sortent la même semaine**, celle qui suit une pluie, dans tout le jardin.
 - Il ne s'étend pas vers la parcelle voisine : après un coup de bêche, il ne revient que si le bois est là.
 
 ## Ce qui change
 - **Quatre réseaux de départ**, une fiche chacun : le bois, l'humus, les racines, le parasite des arbres affaiblis. En ajouter un cinquième sera facile.
 - Chacun s'étend de proche en proche, sous les allées aussi.
 - Chaque champignon visible indique quel réseau vit dessous.
+- **Chacun sort à son heure** : selon ses réserves, la chaleur et l'eau de sa terre. Un réseau qui vient de fructifier se repose.
 - **Le parasite a son propre réseau** : il suit les racines et les souches d'un arbre affaibli à l'autre, et ne tue toujours pas un arbre sain.
 
 ## L'essai de la moutarde
@@ -50,6 +52,7 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 
 ## Choix techniques pris
 - Un réseau vit dans un seul étage, celui de sa fiche : le haut pour le bois et l'humus, le haut et le milieu réunis pour les racines.
+- Chaque fiche de réseau dit la chaleur, l'eau et les réserves qu'il lui faut pour sortir, et son délai après la pluie ; deux coins du même réseau ne sortent pas la même semaine.
 - Loin de tout réseau vivant, les spores le ramènent en un an ou plus [durée supposée, aucune mesure trouvée].
 
 ## Sources
@@ -59,6 +62,8 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
   [synthèse de 43 études](https://par.nsf.gov/biblio/10610868-mycorrhizal-fungi-modify-decomposition-metaanalysis), lues par extraits.
 - Bois : [Boddy et Hiscox 2017](https://orca.cardiff.ac.uk/100235/1/Boddy_Hiscox_2017_chapter.pdf), lu par extrait.
 - Moutarde, sucres et phosphore : étude du sous-sol, §2.
+- Moment de sortie : [forêt boréale, 2010](https://uqar.ca/app/uploads/2024/06/pinna_et_al_2010.pdf), chaque espèce répond à sa façon à la même terre ;
+  [trente ans au Japon](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3507881/), les champignons des arbres et ceux du bois n'ont pas le même calendrier. Lus par extraits.
 - Spores : [prairies restaurées, 2022](https://www.frontiersin.org/articles/10.3389/fmicb.2022.827293/full), parcouru : le vent en porte, mais la vitesse du retour est mal connue.
 
 ## Décisions
@@ -80,3 +85,7 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 ### DEC-23 — Après la bêche, le réseau revient à la vitesse réelle, depuis le bord intact
 - **État** : prise le 2026-12-23
 - **Pourquoi** : 4 à 7 mois par parcelle de 50 cm [d'après deux essais sous serre] ; bêcher a un vrai prix.
+
+### DEC-30 — Les réseaux ne fructifient pas tous ensemble : chacun son moment, chaque coin aussi
+- **État** : prise le 2026-12-23
+- **Pourquoi** : demandé par Nico ; aujourd'hui, tout sort la même semaine.

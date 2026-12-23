@@ -4,13 +4,14 @@ La vie sous la terre se lit d'abord en surface.
 ## La nature
 - **Une terre mouillée est plus sombre.** Elle s'éclaircit en séchant.
 - **La surface ment** : l'air assèche 10 à 15 cm de terre nue, pas le fond. Le jardinier gratte, ou regarde ses plantes.
-- **Le manque de phosphore rougit les feuilles** : vert sombre et reflets pourpres, d'abord sur les vieilles. Une terre froide donne la même couleur.
+- **Le manque de phosphore rougit les feuilles** : vert sombre et reflets pourpres, d'abord sur les vieilles. Une terre froide, sous 13 °C environ, donne la même couleur : les racines poussent à peine et n'en trouvent plus.
 - **Le réseau des racines des herbes ne se voit jamais** : il ne fait pas de champignon. Celui des arbres en fait, comme le cèpe.
 
 ## Le jeu aujourd'hui
 - La terre très sèche se craquelle ; la flaque et le marais se voient. Entre les deux, rien ne change de couleur.
 - L'info-bulle dit la soif et la faim d'une plante, en deux niveaux selon la maîtrise.
 - Aucun signe sur la plante ne dit le manque de phosphore. Les feuilles jaunes disent une terre trop calcaire.
+- Une terre froide ne gêne en rien la prise du phosphore.
 - Creuser fait un creux, sans rien montrer dessous.
 
 ## Ce qui change, déjà accordé
@@ -31,6 +32,7 @@ La vie sous la terre se lit d'abord en surface.
 ## Effets sur les autres thèmes
 - **Champignons** : l'essai de la moutarde demande un signe ; la taille seule du plantain ne suffit pas.
 - **Eau** : la couleur de la terre dit quand arroser, et quand attendre.
+- **Terre** : l'argile humide et l'ombre se réchauffent plus tard ; leurs plantes restent pourpres plus longtemps au printemps.
 - **Relève** : une touffe qui s'étend se voit seule, aucun signe à ajouter.
 
 ## Le coût
@@ -42,23 +44,22 @@ La vie sous la terre se lit d'abord en surface.
 
 ## Choix techniques pris
 - Un seul seuil par étage de sécheresse, avec une marge, pour que la terre ne clignote pas d'une semaine à l'autre.
-- Le froid ne rougit pas les feuilles dans le jeu : un signe, une cause.
+- La prise du phosphore ralentit quand la terre est sous 13 °C environ, étage par étage ; le signe se calcule sur ce que la plante a vraiment reçu, il a donc deux causes.
+- Première lecture, tout le monde voit « feuilles pourpres » ; une fois le signe appris, l'info-bulle dit laquelle : terre froide, ou terre pauvre et réseau faible.
 
 ## Sources
 - Terre mouillée : [Scientific American](https://www.scientificamerican.com/article/soil-science-how-moist-is-that-mud/), lu par extrait. Séchage de la surface : dossier de l'eau.
 - Phosphore : [université de Californie](https://ipm.ucanr.edu/home-and-landscape/phosphorus-deficiency/), [université du Maryland](https://extension.umd.edu/node/1179)
   et [université du Montana](https://www.montana.edu/extension/lila_extn/lila_summer_21/PlantNutrientDeficiencySymptoms.html), lues par extraits.
+- Froid et phosphore : [université du Michigan](https://www.canr.msu.edu/news/are_phosphorus_applications_under_plastic_mulch_really_necessary), seuil de 13 °C pour les jeunes plants ;
+  [maïs, 1984](https://agris.fao.org/search/es/records/65e0069f0f3e94b9e5de9ac4) et [pin, 1970](https://publish.csiro.au/sr/SR9700031), c'est la racine qui ne pousse plus. Lus par extraits.
 - Réseau sans champignon visible : [cours de botanique de Geneseo](https://milnepublishing.geneseo.edu/botany/chapter/glomeromycota/), lu par extrait.
 
 ## Décisions
-### DEC-28 — Comment voit-on qu'une plante manque de phosphore ?
-- **État** : à prendre
-- **Pourquoi** : c'est le seul effet visible d'un réseau affaibli.
-- **Options** : A, des feuilles pourpres, d'abord les vieilles ; B, l'info-bulle seulement
-- **Conseil** : A, le signe est vrai et se lit sans rien ouvrir.
+### DEC-28 — Des feuilles pourpres disent que la plante n'a pas son phosphore, parce que la terre en manque ou parce qu'elle est froide
+- **État** : prise le 2026-12-23
+- **Pourquoi** : le froid est ajouté par Nico, et confirmé par les sources. Au printemps, le pourpre qui s'en va tout seul dit le froid ; celui qui reste dit la faim.
 
-### DEC-29 — Le réseau des herbes, invisible, se montre-t-il quand on bêche ?
-- **État** : à prendre
-- **Pourquoi** : la bêche le casse, et rien ne le dit aujourd'hui.
-- **Options** : A, non, on le devine à la santé des plantes ; B, oui, des fils blancs dans la motte retournée, un instant
-- **Conseil** : B, on apprend ce qu'on casse au moment où on le casse.
+### DEC-29 — Quand on bêche, des fils blancs se montrent un instant dans la motte retournée
+- **État** : prise le 2026-12-23
+- **Pourquoi** : on apprend ce qu'on casse au moment où on le casse.

@@ -78,12 +78,14 @@ Base : moteur `7a3bf107` + `sprint_eau_du_sol/mesures/prototype.diff`, monde `fu
   avis contraire (Müller, Constance) ; renouvellement surtout par bourgeons (PMC6612937) ; rosettes filles du rossolis (fermanagh.bsbi.org/drosera-rotundifolia-l) ; violette, fleurs fermées (awkwardbotany.com).
 
 ## §REPRISE
-Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`) ; `06_releve.md` attend encore les essais de dix ans. DEC-1 à DEC-24 prises.
-**Questions posées à Nico le 2026-12-23, réponses attendues : DEC-26 (l'allée), DEC-28 (feuilles pourpres), DEC-29 (fils blancs sous la bêche).**
+Étape 2. Carte et sept dossiers écrits (`01_calcul.md` à `07_ce_qu_on_voit.md`) ; `06_releve.md` attend encore les essais de dix ans. DEC-1 à DEC-24 et DEC-26 à DEC-30 prises.
+**Aucune question n'attend Nico.** Reste DEC-25, à poser dès les essais lus.
 Ensuite, dans l'ordre :
 1. Neuf essais de dix ans relancés le 2026-12-23 à 14 h 53 : `ref`, `besoin` (= options `riche soleil menu rossolis calme places`), `besoin_an2` (le même + `an2`), graines 42 / 7 / 2026.
    Sorties : `/tmp/claude-1000/s/461717925990/scratchpad/dix/` ; moteur : `7a3bf107` + `prototype.diff` posé par `patch -p0`. Perdus : les relancer, avec `setsid nohup` (les premiers sont morts au `/clear`).
 2. D'après eux, dans `06_releve.md` : remplacer « L'essai en cours » et « Le coût », puis poser DEC-25 (ce qui empêche une espèce de tout prendre ; pressenti : chaque graine a
-   son besoin) et DEC-27 (le menu des ravageurs, séparé du goût de Nico ; touche D139). Les options sont déjà écrites dans le dossier.
+   son besoin). Les options sont déjà écrites dans le dossier.
 3. Essai DANS une copie du moteur (voir Notes), critique des conceptions, `02_exigences.md`, tableau des sprints, scrummaster missions 1 et 2, récit, accord.
-Page : Nico la lit sur son téléphone SANS être connecté à claude.ai ; `SendUserFile` si l'outil existe, sinon tout dire dans le message (absent de la session du 2026-12-23 à 14 h 52).
+Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, connecté à un autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
+À reprendre dans les exigences : feuilles pourpres à deux causes, froid ou manque (DEC-28) ; sortie des champignons décalée d'un coin à l'autre et d'un réseau à l'autre (DEC-30). Au code :
+`fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py` (`sample_carpophores`) sort tout la semaine qui suit une pluie (`pluie_prec`, vrai pour tout le jardin).
