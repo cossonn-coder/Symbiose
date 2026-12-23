@@ -157,7 +157,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 ## §REPRISE
 Étape 2, « Figer ». DEC-1 à DEC-33 prises, accord sur la conception donné le 2026-12-23. **Aucune question n'attend Nico.** Essai retenu : I (point 5), avec la forêt qui garde le parasite (essai J).
 **Prochain geste** : pour chaque sprint du tableau, dans l'ordre, `/conception <sujet>, dans l'epic sprints/champs/sol/epic_sous_sol` : doc de conception, `00_etat.md`, kickoffs `0N_*.md`, commit.
-Figés : `sprint_sous_sol_commun` (6 tronçons), `sprint_trois_profondeurs` (6), `sprint_nourriture_racines` (5), `sprint_reseaux_fongiques` (5). **Suivant : `sprint_releve_vivaces`**. Quand les six le sont : étape 3, ligne de base.
+Figés : `sprint_sous_sol_commun` (6 tronçons), `sprint_trois_profondeurs` (6), `sprint_nourriture_racines` (5), `sprint_reseaux_fongiques` (5), `sprint_releve_vivaces` (6). **Suivant : `sprint_lire_sous_terre`**. Quand les six le sont : étape 3, ligne de base.
 Historique de la conception :
 1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
    Vivaces 36 / 33 / 33 sur 36 contre 25 / 22 / 24 ; plus nombreuse : violette 68, fraisier 82, bambou 75 ; calcul total −5 / +5 / −8 % [dix ans, graines 42 / 7 / 2026, lancés ensemble].

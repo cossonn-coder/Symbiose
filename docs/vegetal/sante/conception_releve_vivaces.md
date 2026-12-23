@@ -1,0 +1,26 @@
+# Conception — la relève des vivaces
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/vegetal/sante/sprint_releve_vivaces/`. Remplace `sprint_jardin_perenne`.
+Décisions : DEC-25, DEC-26, DEC-27, DEC-31, DEC-32 (`epic_sous_sol/dossiers/06_releve.md`, sources comprises), DEC-4 (`01_calcul.md`). Exigences : EX-2, EX-32 à EX-40.
+
+## Ce que ça change
+Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi les vieilles. Le terrain et l'âge tiennent chaque espèce à sa place : aucune règle ne plafonne une espèce.
+
+## Le modèle (essayé dix ans : `epic_sous_sol/mesures/releve_vraie_vitesse.py`)
+1. **De vraies graines** : une vivace herbacée sans archétype sème chaque année un paquet de graines qui attendent en terre et lèvent par le chemin des graines semées ; plus de recrue directe. Réglage d'essai : 60 par pied et par an, avant
+   le taux de l'espèce et la fécondation ; tombées à 1,5 m au plus. La violette fait des graines sans insecte (fleurs fermées) : au moins la moitié.
+2. **L'âge** : chaque fiche dit à quel âge l'espèce sème pour la première fois, avec sa source.
+3. **Le besoin de la graine**, pour une graine comme pour une pousse : achillée, armoise, thym, lavande et trèfle veulent du clair au sol, lu sur la belle saison ; l'ortie veut une terre riche en phosphore (rien sous 0,6 de la
+   réserve, plein à 1,1) [seuils supposés].
+4. **Les touffes** avancent par leur bord, une fois par an, au printemps, à leur vraie vitesse : table `VITESSE` (15 à 100 cm par an) ; une pousse de moins d'un an n'en fait pas ; aucune là où la même espèce est déjà.
+   Fraisier et trèfle font trois et quatre stolons. Bambou, ortie, menthe et framboisier passent sous l'allée ; la bêche au bord les coupe.
+5. **Le rossolis** fait des rosettes filles, 15 cm par an [supposé].
+6. **Le menu** : chaque ravageur a ses plantes préférées (table `MENU` [parts supposées]). Le goût d'une plante pour Nico ne compte plus pour eux ; le parfum et les feuilles coriaces, si.
+7. **Le gel de printemps** brûle les feuilles d'une vivace basse ; la souche ne meurt que 12 °C sous la limite de ses feuilles [d'après le fraisier des bois, −15 à −20 °C].
+8. **Terre lasse** : une plante en place depuis un an ne souffre plus de sa propre espèce (thym, lavande, menthe, armoise).
+9. **À l'ouverture** : trois pieds de thym, lavande, armoise, menthe, consoude, violette et fraisier ; ces vivaces posées au clair, pas à l'ombre.
+
+## Ce que l'essai a donné
+Vivaces 36, 35 et 32 sur 36 ; 379, 436 et 301 plantes ; bambou 69 pieds au plus [dix ans, graines 42, 7 et 2026]. Sans rien : 25, 22 et 24. Armoise, myrtille, violette, framboisier ou fraisier manquent encore dans certains jardins.
+
+## Coût
+Semaine de la dixième année : +27, +15 et −20 % [médiane, n=3 graines, pas lancés en même temps que la référence]. La faune prend 200 ms sur 852, dont 27 % pour des espèces endormies [VM, graine 42, an 4] : c'est la réserve.

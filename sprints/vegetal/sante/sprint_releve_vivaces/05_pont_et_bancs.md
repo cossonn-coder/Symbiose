@@ -1,0 +1,10 @@
+# 05 — Le pont et les bancs (golden INCHANGÉ)
+**But** : tout ce qu'observent EX-2 et EX-32 à EX-40 existe dans le pont.
+## À faire (version du pont incrémentée)
+- Vérifier que `plants[]` porte `age_years` et `cause_bilan` pour toutes les plantes ; les ajouter sinon.
+- Banc **`touffes_allee`** : deux tuiles, une allée ; bambou, ortie, menthe et framboisier d'un côté, assez loin les uns des autres ; terre riche et claire en face, vide ; sans herbes sauvages. Le geste `becher` s'y joue au bord.
+- Banc **`menu_ravageurs`** : ortie, thym, lavande, et basilic, du même âge, avec la même quantité de chenilles et de limaces sur chaque plante (`force_faune`), et sans prédateurs. Le catalogue n'a pas de laitue
+  (vérifié le 2026-12-23) : le basilic suffit, EX-37 le permet.
+- EX-38 et EX-39 se jouent sur `full` avec `temps_impose` et la tranche `gel` : vérifier que la semaine imposée gèle vraiment les feuilles, sur les trois graines.
+## Preuve
+Golden inchangé, `test_sim_server` vert, un test par banc. Jouer EX-36 à EX-40 par le pont, chiffres dans `00_etat.md`. Rejouer les exigences des sprints précédents que la relève peut déplacer : EX-7, EX-10, EX-17, EX-18.
