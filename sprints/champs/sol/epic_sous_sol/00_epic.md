@@ -150,7 +150,9 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 - **Automate** : `tools/jardinier_auto/diagnostic.py` arrose sous `HUMIDITE_BASSE` ; l'échelle du haut ne change pas, à relire au sprint de l'eau avec la dose de 40 mm.
 - **Philosophie** : aucun bonus direct, aucun tirage au hasard, chiffres dans le pont seulement (l'écran montre couleur, port, pourpre, fils blancs). Règle 7 renforcée : terrain propre à chaque graine.
 - **EX-8** (au pied de l'arbre) passe dans `sprint_nourriture_racines` : elle dépend de l'eau ET de la nourriture.
-- **Faune** : `tick_populations` prend 22 % du tick [VM, an 4, n=3 graines] ; à profiler AVANT d'écrire le kickoff qui l'accélère, à comportement identique (golden inchangé sur ce tronçon).
+- **Faune** : `tick_populations` prend 22 % du tick [VM, an 4, n=3 graines] ; mesuré avec `mesures/part_faune.py` : 200 ms sur 852 en an 4, dont 27 % pour des guildes
+  endormies (lumière du jour sous leur seuil, donc cible nulle) et 43 % dans la lecture des ressources et de l'habitat [VM, graine 42, an 4]. Sauter les endormies (la population ne fait que décroître) rend jusqu'à 54 ms
+  [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
 Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **Aucune question n'attend Nico.** Essai retenu : G (point 1).
