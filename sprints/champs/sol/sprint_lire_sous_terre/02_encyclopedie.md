@@ -1,0 +1,12 @@
+# 02 — L'encyclopédie raconte la terre (golden INCHANGÉ)
+**But** : EX-42. Conception, points 2 et 3.
+## À faire
+1. Quatre fiches de réseau en trois niveaux. Elles rejoignent un des sept onglets : « champignon » ; pas de huitième onglet. Leurs clés viennent du registre des réseaux (`fields/sous_sol/fiches_reseaux.py`), pas d'une liste recopiée.
+   Se découvrent avec le premier champignon visible du réseau ; celui des racines, au premier réseau cassé ou au premier cèpe.
+2. Une fiche de concept « les profondeurs de la terre ».
+3. Une phrase « racines » par espèce, dans la fiche de chaque plante, au niveau 2. Fabriquée depuis les trois parts, le trait des touffes qui courent et la famille : quelques tournures, pas une par espèce ; une espèce remarquable peut avoir la
+   sienne. Une phrase que le calcul contredit doit faire échouer un test.
+4. Sources : celles des dossiers 04 et 05 de l'epic ; ne rien affirmer de plus.
+5. EX-42 se lit dès l'ouverture : vérifier par quelle commande du pont le testeur voit toutes les fiches sans jouer (raccourci de débogage ou réglage « encyclopédie fournie ») et l'écrire dans `00_etat.md`.
+## Preuve
+Golden inchangé. Toutes les espèces du catalogue ont leur phrase ; quatre fiches de réseau. `test_encyclopedie`, `test_champignon_voix`, `test_catalogue_objets` verts. Relire à voix haute dix phrases prises au hasard.
