@@ -9,8 +9,8 @@ import os
 from collections import Counter
 
 from client_pont import Pont, _empreinte
-from commun import (ANNUELLES, ARBRES, GRAINES, LIGNEUSES, SEMAINES_AN, Absent, garder, juger,
-                    moyenne, par_graine, verdict, vivantes)
+from commun import (ANNUELLES, ARBRES, GRAINES, SEMAINES_AN, Absent, garder, juger, moyenne,
+                    par_graine, verdict, vivantes)
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from verdict import moteur_vise, rendre
@@ -29,7 +29,7 @@ def cpu(pont):
 def resume(p):
     return {c: p.get(c) for c in ("name", "tile", "x_cm", "y_cm", "stage_name", "dead", "etat",
                                   "age_years", "cause_bilan", "vitalite", "reserves",
-                                  "feuillage_bilan", "bilan")}
+                                  "feuillage_bilan", "bilan", "strate", "cycle")}
 
 
 def jouer(moteur, graine, temoin):
@@ -86,8 +86,27 @@ def paire(graine):
 # ── Lecture ────────────────────────────────────────────────────────────────
 # Le nom gardé porte la présence du témoin : le fournir après coup relance la mesure.
 parties = par_graine(lambda g: garder(moteur, f"dix_ans_{bool(depart)}", paire, g))
-VIVACES = {p["name"] for p in parties[42]["releves"]["0"]} - ANNUELLES
+CYCLES = {p["cycle"] for g in GRAINES for p in parties[g]["releves"]["0"]} - {None}
+BASSES = ("sol", "basse", "moyenne")
 fin = {g: [p for p in parties[g]["releves"][str(SEMAINES)] if not p["dead"]] for g in GRAINES}
+
+
+def posees(graine, strates=None):
+    """Vivaces posées à l'ouverture (dans ces strates, s'il y en a). La valeur « vivace » de
+    `cycle` est SUPPOSÉE, l'exigence ne donne que son nom ; tant qu'il manque, la liste vient de
+    l'encyclopédie, à titre indicatif."""
+    if CYCLES and "vivace" not in CYCLES:
+        raise Absent(f"`cycle` ne dit jamais « vivace » : {sorted(map(str, CYCLES))}")
+    return {p["name"] for p in parties[graine]["releves"]["0"]
+            if (p["cycle"] == "vivace" if CYCLES else p["name"] not in ANNUELLES)
+            and (strates is None or p["strate"] in strates)}
+
+
+def conclure(ex, tenu, mesure):
+    if not CYCLES:
+        raise Absent("clé absente de plants[] : cycle ; aujourd'hui, vivaces d'après "
+                     f"l'encyclopédie : {mesure}")
+    rendre(ex, verdict(tenu), mesure, GRAINES)
 
 
 def ex2():
@@ -129,42 +148,53 @@ def ex32():
 
 
 def ex33():
-    restent = {g: VIVACES & {p["name"] for p in fin[g]} for g in GRAINES}
-    disparues = Counter(e for g in GRAINES for e in VIVACES - restent[g])
-    rendre("EX-33", verdict(min(map(len, restent.values())) >= 30),
-           ", ".join(f"{g} → {len(r)}" for g, r in restent.items())
-           + f" sur {len(VIVACES)} ; disparues partout : "
-           + ", ".join(sorted(e for e, n in disparues.items() if n == 3)), GRAINES)
+    depart = {g: posees(g) for g in GRAINES}
+    restent = {g: depart[g] & {p["name"] for p in fin[g]} for g in GRAINES}
+    disparues = Counter(e for g in GRAINES for e in depart[g] - restent[g])
+    conclure("EX-33", all(6 * len(restent[g]) >= 5 * len(depart[g]) for g in GRAINES),
+             ", ".join(f"{g} → {len(restent[g])} espèces sur {len(depart[g])}" for g in GRAINES)
+             + " ; disparues partout : "
+             + (", ".join(sorted(e for e, n in disparues.items() if n == 3)) or "aucune"))
 
 
 def ex34():
-    parts, vieilles = {}, Counter()
+    tenu, mesures = True, []
     for g in GRAINES:
-        jeune = {}
-        for p in fin[g]:
-            if p["name"] in VIVACES - LIGNEUSES:
-                jeune[p["name"]] = jeune.get(p["name"], False) or p["age_years"] < 3
-        parts[g] = (sum(jeune.values()), len(jeune))
-        vieilles.update(e for e, j in jeune.items() if not j)
-    rendre("EX-34", verdict(all(n and j / n >= 0.5 for j, n in parts.values())),
-           "espèces herbacées avec un pied de moins de 3 ans : "
-           + ", ".join(f"{g} → {j} sur {n}" for g, (j, n) in parts.items())
-           + (f" ; sans jeune : {', '.join(sorted(vieilles))}" if vieilles else ""), GRAINES)
+        basses = posees(g, BASSES)
+        jeunes = basses & {p["name"] for p in fin[g] if p["age_years"] < 3}
+        vieilles = (basses & {p["name"] for p in fin[g]}) - jeunes
+        tenu &= 2 * len(jeunes) >= len(basses)
+        mesures.append(f"{g} → {len(jeunes)} sur {len(basses)}, dont "
+                       f"{len(basses - jeunes - vieilles)} disparues et {len(vieilles)} sans jeune")
+    conclure("EX-34", tenu, "vivaces basses posées qui ont un pied de moins de 3 ans : "
+             + " ; ".join(mesures))
 
 
 def ex35():
-    """Jugée au bout des dix ans, comme UC-7 (« il laisse passer dix ans, puis lit »). Le texte
-    ne dit pas si la borne vaut aussi en route : les pics sont donnés dans la mesure, sans
-    entrer dans le verdict."""
+    """Fin d'année = toutes les 52 semaines depuis l'ouverture (« 520 semaines, dix relevés »).
+    Le jardin s'ouvrant en semaine 10, la fin d'année du calendrier (semaine 52) donne aussi dix
+    relevés : elle est citée dans la mesure, hors du verdict."""
+    def annees(graine, premiere):
+        """[(année, espèce la plus nombreuse, ses pieds, sa part du jardin)]"""
+        fins = parties[graine]["comptes"][premiere - 1::SEMAINES_AN]
+        return [(an, *max(c.items(), key=lambda x: x[1]), max(c.values()) / sum(c.values()))
+                for an, c in enumerate(fins, 1)]
+
+    def fautes(releves):
+        return [r for r in releves if r[2] > 100 or r[3] > 1 / 3]
+
     mesures, tenu = [], True
     for g in GRAINES:
-        espece, n = Counter(p["name"] for p in fin[g]).most_common(1)[0]
-        tenu &= n <= 100 and n <= len(fin[g]) / 3
-        pic, qui = max((k, e) for c in parties[g]["comptes"] for e, k in c.items())
-        part, de = max((k / sum(c.values()), e) for c in parties[g]["comptes"]
-                       for e, k in c.items())
-        mesures.append(f"{g} → {espece} {n} pieds sur {len(fin[g])} ({n / len(fin[g]):.0%}) ; "
-                       f"en route, pics de {pic} pieds ({qui}) et de {part:.0%} ({de})")
+        releves, calendrier = annees(g, SEMAINES_AN), annees(g, SEMAINES_AN - 10)
+        assert len(releves) == len(calendrier) == 10
+        tenu &= not fautes(releves)
+        haut, part = max(releves, key=lambda r: r[2]), max(releves, key=lambda r: r[3])
+        mesures.append(
+            f"{g} → au plus {haut[2]} pieds ({haut[1]}, an {haut[0]}) et {part[3]:.0%} du jardin "
+            f"({part[1]}, an {part[0]}), années hors seuil : "
+            f"{', '.join(str(r[0]) for r in fautes(releves)) or 'aucune'} "
+            f"(fin d'année du calendrier : "
+            f"{', '.join(str(r[0]) for r in fautes(calendrier)) or 'aucune'})")
     rendre("EX-35", verdict(tenu), " ; ".join(mesures), GRAINES)
 
 

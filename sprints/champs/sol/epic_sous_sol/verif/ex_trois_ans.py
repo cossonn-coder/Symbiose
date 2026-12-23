@@ -11,6 +11,7 @@ from commun import (AUTOMNE, GRAINES, JUIN_AOUT, Absent, garder, juger, moyenne,
 from verdict import moteur_vise, rendre
 
 SEMAINES, DEUX_ANS = 156, 104
+AVEC_RIVIERE = (7, 2026)        # EX-16 : aucune rivière ne borde le jardin de la graine 42
 GORGE = 1.2
 moteur = moteur_vise()
 
@@ -51,7 +52,7 @@ def jouer(graine):
             semaines.append({
                 "an": snap["year"], "semaine": snap["week_in_year"], "rives": rives,
                 "gorgees": {t: (sum(x > GORGE for x in v), len(v)) for t, v in eau.items()},
-                "flaques": sum(map(len, snap["eau_surface"].values())),
+                "flaques": {t: len(f) for t, f in snap["eau_surface"].items()},
                 "champignons": {t: c for t, c in snap["carpophores"].items() if c},
                 "tourbe": {n: len(vivantes(snap, n)) for n in ("Sphaigne", "Rossolis")}})
         return {"champ": champ, "mares": mares, "semaines": semaines,
@@ -85,23 +86,26 @@ def ex13():
 
 def ex16():
     rapports = {}
-    for g, partie in parties.items():
-        an2 = [s["rives"] for s in partie["semaines"] if s["an"] == 2]
+    for g in AVEC_RIVIERE:
+        an2 = [s["rives"] for s in parties[g]["semaines"] if s["an"] == 2]
+        if not an2[0]:
+            raise Absent(f"graine {g} : aucune rivière au bord du jardin")
         for t in an2[0]:
             rapports[g, t] = moyenne(s[t][0] for s in an2) / moyenne(s[t][1] for s in an2)
-    graines = sorted({g for g, _ in rapports}, key=GRAINES.index)
     conclure("EX-16", min(rapports.values()) >= 0.9, "rive / reste de la tuile : " + ", ".join(
-        f"{g} {t} → {r:.0%}" for (g, t), r in sorted(rapports.items(), key=lambda x: x[1]))
-        + " ; sans rivière : " + (", ".join(str(g) for g in GRAINES if g not in graines) or "aucune"),
-        graines)
+        f"{g} {t} → {r:.0%}" for (g, t), r in sorted(rapports.items(), key=lambda x: x[1])),
+        AVEC_RIVIERE)
 
 
 def ex17():
+    """La mare = l'eau de surface des tuiles qui en portent à l'ouverture ; une flaque de pluie
+    ailleurs dans le jardin ne compte pas."""
     mesures, tenu = [], True
     for g, partie in parties.items():
         s = partie["semaines"][DEUX_ANS - 1]
-        tenu &= s["flaques"] > 0 and min(s["tourbe"].values()) > 0
-        mesures.append(f"{g} → {s['flaques']} parcelles d'eau, " + ", ".join(
+        mare = sum(s["flaques"].get(t, 0) for t in partie["mares"])
+        tenu &= mare > 0 and min(s["tourbe"].values()) > 0
+        mesures.append(f"{g} → mare de {mare} parcelles, " + ", ".join(
             f"{e} {n}" + ("" if n else " (disparue après %d semaines)" % (1 + max(
                 (i for i, x in enumerate(partie["semaines"]) if x["tourbe"][e]), default=-1)))
             for e, n in s["tourbe"].items()))
@@ -134,5 +138,6 @@ def ex31():
     rendre("EX-31", verdict(tenu), " ; ".join(mesures), GRAINES)
 
 
-for ex, juge in (("EX-13", ex13), ("EX-16", ex16), ("EX-17", ex17), ("EX-31", ex31)):
-    juger((ex,), GRAINES, juge)
+for ex, juge, graines in (("EX-13", ex13, GRAINES), ("EX-16", ex16, AVEC_RIVIERE),
+                          ("EX-17", ex17, GRAINES), ("EX-31", ex31, GRAINES)):
+    juger((ex,), graines, juge)

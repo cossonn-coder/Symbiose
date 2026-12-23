@@ -145,13 +145,12 @@ def ex25():
 
 
 def ex27():
+    """L'exigence nomme elle-même le champ à lire tant que `reseau_racines` manque : `mycelium`."""
     baisses = {g: 1 - parties[g]["beche"]["grelinette"][1] / parties[g]["beche"]["grelinette"][0]
                for g in (42, 7)}
-    mesure = "baisse : " + ", ".join(
-        f"{g} → {b:.1%} (de {parties[g]['beche']['grelinette'][0]:.2f})" for g, b in baisses.items())
-    if aujourdhui:
-        raise Absent(aujourdhui + mesure)
-    rendre("EX-27", verdict(max(baisses.values()) < 0.05), mesure, (42, 7))
+    rendre("EX-27", verdict(max(baisses.values()) < 0.05), f"baisse de `{champ}` : " + ", ".join(
+        f"{g} → {b:.1%} (de {parties[g]['beche']['grelinette'][0]:.2f})"
+        for g, b in baisses.items()), (42, 7))
 
 
 juger(("EX-23",), GRAINES, ex23)
