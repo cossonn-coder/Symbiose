@@ -146,3 +146,15 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 ### DEC-32 — Trois pieds à l'ouverture pour les sept vivaces qui n'en ont qu'un : thym, lavande, armoise, menthe, consoude, violette et fraisier
 - **État** : prise le 2026-12-23
 - **Pourquoi** : un accident n'efface plus une espèce, et le jardin est plus rempli dès le premier jour. À cinq ans, un pied ou trois gardent autant d'espèces [n=3 graines].
+
+### DEC-34 — Une espèce peut-elle envahir le jardin quelques années, si elle recule ensuite ?
+- **État** : à prendre
+- **Pourquoi** : aujourd'hui, le trèfle monte à 57 % des plantes en cours de route, puis retombe [n=3 graines] ; l'exigence EX-35 ne regarde que la fin.
+- **Options** : A, on ne juge qu'au bout de dix ans ; B, on juge à la fin de chaque année.
+- **Conseil** : B. L'essai retenu la tient : 69 pieds et 23 % au plus [fins d'année, 13 espèces suivies, n=3 graines].
+
+### DEC-35 — Les jeunes se comptent-ils sur toutes les vivaces basses posées au départ, et pas seulement sur celles qui ont survécu ?
+- **État** : à prendre
+- **Pourquoi** : aujourd'hui, 5 à 6 espèces sur 18 survivent, et l'exigence EX-34 est déjà tenue sans rien changer [n=3 graines].
+- **Options** : A, compter sur les survivantes ; B, compter sur les 18 : il en faut 9 avec un pied de moins de trois ans.
+- **Conseil** : B, plus exigeant. L'essai n'a pas mesuré l'âge des pieds.
