@@ -97,6 +97,20 @@ réseau : ne paient que leurs exsudats, ne reçoivent rien, réseau affaibli fau
     Les deux règles vont ensemble. Non vu au-delà de 78 semaines.
 - Au code : `EXSUD` et paie sont un seul flux X ; le prototype en fait deux moitiés [part supposée]. L'eau rendue par le réseau n'est pas testée (sprint 3).
 
+## Prototype du sprint 1 : 10 ans, seeds 42 / 7 / 2026 [n=3 seeds, automate éteint, sol hors tuile provisoire]
+Trois cas : jeu actuel ; partage seul (racines hors tuile, denses au pied, servies ensemble) ; partage + plus aucun refus (`occupied`, `occupied_roots` sans `root_plots`).
+| | jeu actuel | partage seul | partage sans refus |
+|---|---|---|---|
+| plantes, an 10 | 317 / 182 / 157 | 391 / 179 / 271 | 512 / 485 / 375 |
+| espèces, an 10 | 22 / 19 / 20 | 21 / 21 / 20 | 20 / 20 / 19 |
+| arbres, an 10 | 13 / 14 / 16 | 13 / 14 / 12 | 12 / 14 / 14 |
+| tick, an 5 (ms) [9 calculs en parallèle] | 1168 / 1093 / 922 | 1077 / 1011 / 1064 | 1651 / 1548 / 1596 |
+| dont prélèvement (ms) [idem] | 132 / 109 / 92 | 57 / 54 / 53 | 74 / 68 / 68 |
+- Le partage tient : prélèvement environ deux fois moins cher, espèces et arbres du même ordre.
+- Lever le refus sans rien mettre à la place dépasse le budget (+41 / +42 / +73 % de tick en an 5) : le refus par les racines servait de frein à la densité.
+- Variante en cours : la place EN SURFACE (`foliar_plots`) remplace les racines dans les deux refus, conforme à la décision 3 et au modèle proposé.
+- Limites : la plante ne boit encore qu'à son pied (`eau_percue`), sprint 3 ; exsudats, allélopathie et campagnol encore coupés au bord ; mycélium actuel.
+
 ## Découpage pressenti : trois sprints en série (à figer un par un)
 1. Sous-sol commun : sol des allées et de la ceinture, racines denses au pied, partage simultané, plus de refus « racine déjà là ».
 2. Réseaux fongiques en registre, dans l'espace racinaire (question E2).
