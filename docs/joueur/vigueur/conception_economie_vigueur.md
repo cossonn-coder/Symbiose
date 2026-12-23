@@ -17,7 +17,11 @@ en se reposant, et se nourrit de ce que le jardin donne. Un fruit est de la Vigu
 7. Un panier troqué vaut autant de travail que ce qu'il aurait rendu mangé avec faim. *(utilisé par D137)*
 8. « Vigueur infinie » reste ON par défaut, réglable dans les Paramètres.
 
-## 3. Modèle — tous les nombres sont des placeholders réglés au banc (tronçon ③)
+## 3. Modèle
+> Nombres passés au banc le 2026-12-23 (`tools/banc_vigueur.py`, tronçon ③) : **aucun changé**, le corps et la faim tiennent leurs
+> critères, gardés par `tests/test_corps.py`. La fiche des fruits reste un placeholder : elle tient sur le papier, pas toujours en jeu
+> (mesures et cause : `00_etat.md` du sprint). Le ressenti reste à juger au F5.
+
 État du joueur, à côté de `courante` et `max_base` : `corps = {effort, forme, forme_record, faim}`, valeurs de départ `0, 0, 0, 1`.
 
 **Effort** : Vigueur réellement débitée par les GESTES du joueur depuis le dernier passage de semaine. Ne comptent pas : les

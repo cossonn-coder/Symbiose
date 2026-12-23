@@ -24,7 +24,8 @@ class Fiche(NamedTuple):
 
 
 # Par clé de catalogue. Toute espèce `fruitier = True` doit y être (`tests/test_nourriture.py`).
-# Nombres PLACEHOLDERS, réglés au banc de calibrage (tronçon ③).
+# Nombres PLACEHOLDERS : au banc ③, chaque fruit nourrit plus que son effort selon sa fiche,
+# mais pas toujours en jeu (`qi_local` d'un arbre de bord ; `00_etat.md` du sprint D192).
 FICHES: dict[str, Fiche] = {
     "pommier":     Fiche(0.20, 2.0),
     "courgette":   Fiche(0.20, 1.2),

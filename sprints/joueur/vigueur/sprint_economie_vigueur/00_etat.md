@@ -7,7 +7,7 @@ Doc qui fait foi : `docs/joueur/vigueur/conception_economie_vigueur.md`. Golden 
 |---|---|---|
 | ① le corps (effort, forme, repos, recharge) | `01_corps.md` | FAIT (moteur) |
 | ② la faim et les fiches | `02_faim.md` | FAIT (moteur + phrases du pont) |
-| ③ banc de calibrage | `03_banc_calibrage.md` | à faire |
+| ③ banc de calibrage | `03_banc_calibrage.md` | FAIT (aucune constante changée ; un critère non tenu en jeu, décision à prendre) |
 | ④ pont + vue + recette F5 | `04_pont_vue.md` | à faire |
 
 ## Sujet
@@ -136,6 +136,65 @@ maîtrise (D85 b) : regardés au banc ③, changés seulement si la mesure le de
   `test_epaisseur_500ans`), 173 vertes. Les 11 rouges ont les mêmes échecs sur une copie de HEAD (`042c103c`) : `test_infobulle_vivant`, `test_peripherie`,
   `test_population`, et 8 de `tests/bancs/` (climatique, biotique, edaphique, acces_gestes, bancs_grimpe, liane_relais, nucleation, verger_mur).
 
+## Tronçon ③ — banc de calibrage : FAIT
+- `tools/banc_vigueur.py` (neuf) : 5 jardiniers × 3 ans, sans manger et à sa faim, par les vraies fonctions. `tests/test_corps.py` [6] garde les critères tenus.
+- **Aucune constante changée.** Hypothèses du banc : régulier = 25 de Vigueur par semaine ; « à sa faim » = jusqu'au ventre plein, provisions sans limite.
+
+| Profil (dépense par an, ans 1 / 2 / 3) [banc sans monde, sans maîtrise] | sans manger | à sa faim | recharge par semaine, sans / à sa faim | forme max |
+|---|---|---|---|---|
+| calme | 0 | 0 | 20,0 / 20,0 | 0 / 0 |
+| régulier | 1 202 / 1 278 / 1 278 | 1 300 / 1 300 / 1 300 | 17,8 / 17,9 | 0,83 / 0,83 |
+| acharné | 1 115 / 1 161 / 1 163 | 1 859 / 1 936 / 1 936 | 15,5 / 19,4 | 0,62 / 1,00 |
+| alterné | 1 209 / 1 272 / 1 300 | 1 853 / 1 937 / 1 937 | 18,8 / 20,9 | 0,77 / 0,93 |
+| saisonnier | 884 / 939 / 941 | 975 / 975 / 975 | 19,2 / 19,4 | 0,83 / 0,83 |
+
+| Critère | Mesure [banc sans monde, sauf mention] | Verdict |
+|---|---|---|
+| acharné et alterné dépensent plus que 880 | 1 115 et 1 209 au pire des trois ans | tenu |
+| alterné ≥ 90 % d'acharné | 110 % sans manger, 100 % à sa faim | tenu |
+| semaine de repos < 10 % de forme perdue ; hiver > 50 % | 8 % ; 65 % | tenu |
+| forme regagnée en moitié moins de temps, à ± 25 % (rapport 0,375 à 0,625) | 7 semaines contre 17, rapport 0,41 [saisonnier nourri, niveau 90 %] | tenu |
+| manger à sa faim = un quart à la moitié de la dépense d'un régulier | 48 % [provisions sans limite] | tenu, de peu |
+| cueillir un arbre coûte moins que ce qu'il nourrit, selon la fiche | un fruit nourrit 5 à 12 fois son effort [calcul] | tenu |
+| idem avec le rendement réel | tableau suivant [monde `full`, 1 an, n=4 seeds] | **non tenu** |
+
+- La forme se regagne plus vite que visé si le saisonnier ne mange pas : rapport 0,30 [banc sans monde, niveau 90 %]. Sa bourse à sec ralentit surtout la première montée.
+- Le vrai jardin ne nourrit pas « à sa faim » : ses fruits d'un an valent 171 à 345 [n=4 seeds, rendement réel], soit 158 à 294 de Vigueur rendue
+  [mêmes fruits, étalés sur l'année donc avec la réserve de D137] : 12 à 23 % de la dépense d'un régulier [même calcul], sous le quart visé.
+
+**Rendement réel** : ce que nourrit la récolte ÷ ce que coûterait sa cueillette, seeds 42 / 7 / 1 / 99 [monde `full`, 1 an, 1 pied par espèce, fruits à maturité 1, ventre vide].
+Sous 1, cueillir coûte plus que manger ne rend. « Borné » = `qi_local` ne lisant que les plots de la tuile, simulé dans la mesure, PAS dans le code.
+
+| Espèce | Fruits [1 an] | Rapport actuel [1 an] | Rapport borné [simulé, 1 an] |
+|---|---|---|---|
+| pommier | 107 / 115 / 107 / 115 | **1,08 / 0,94 / 0,63 / 0,81** | 4,3 / 4,2 / 2,5 / 3,6 |
+| chêne | 31 / 67 / 31 / 63 | **0,62** / 3,1 / 2,1 / 4,9 | 4,7 / 4,8 / 3,2 / 7,7 |
+| noisetier | 46 / 27 / 86 / 231 | **0,95** / 2,2 / 1,1 / 1,4 | 1,3 / 3,1 / 1,6 / 2,0 |
+| figuier | 357 / 298 / 531 / 428 | 6,0 / 7,2 / 2,5 / 3,6 | 8,2 / 9,9 / 4,4 / 4,9 |
+| noyer | 119 / 29 / 127 / 128 | 7,9 / 9,5 / 4,7 / 8,8 | 9,7 / 13,1 / 5,0 / 10,9 |
+| cerisier | 1 864 / 961 / 334 / 319 | 2,7 / 2,9 / 2,2 / 2,4 | 2,9 / 3,2 / 2,4 / 2,7 |
+| hêtre | 94 / 25 / 63 / 184 | 1,8 / 3,0 / 2,3 / 1,7 | 3,0 / 5,1 / 3,7 / 2,7 |
+
+Framboisier : 1 à 2 fruits par an, rapport 1,3 à 3,9 [n=4 seeds]. Fraisier : un seul fruit, 0,04 [n=1 fruit], son plot n'a plus d'azote. Tomate et courgette : aucun fruit mûr [automate éteint, 1 an, n=4 seeds].
+
+**Cause de la pomme pauvre : `qi_local`, pas la santé (1,0), ni la maturité (1,07), ni les gènes et le goût (ensemble × 1,48)** [pommier, n=4 seeds].
+Le Qi vaut 0,04 à 0,07 [pommier, n=4 seeds]. `sim/vigueur_plante.qi_local` fait la moyenne sur TOUS les `root_plots`, y compris ceux hors de la tuile,
+où `GridField.at_plot` renvoie 0 : nutriments dilués, et pH moyenné avec des zéros. Le pommier est en ligne 0 de la tuile S, 15 à 19 de ses 37 à 45 plots
+sont dehors [n=4 seeds] : pH lu 3,9 à 4,0 au lieu de 6,7 [n=4 seeds], donc fenêtre pH à 0,4. Les racines qui puisent vraiment
+(`sim/engine/croissance.py`, `sim/nutrition_plante.py`) se bornent, elles, à la tuile. C'est un défaut antérieur au sprint.
+- **Non corrigé, volontairement** : `vigueur_plante` est aussi lue DANS le tick (`sim/clonal.py`, seuil de clonage), par la bouture et par l'automate.
+  Borner peut donc changer le monde, voire le golden : à décider avec Nico, dans un tronçon à part.
+- **Pas compensé par la fiche** : gonfler la pomme pour un arbre de bord surpaierait les pommiers bien placés. Fiches gardées en placeholders.
+- `sim/semiologie.py` (signe de chlorose) lit aussi `root_plots` : même vérification à faire lors de la correction.
+
+**D85 (b), mesuré, rien changé** : pour l'automate libre, `tailler` pèse 43 419 / 35 427 sur 58 058 / 49 250 débités, soit 75 / 72 % [1 an, n=2 seeds, maximum
+relevé pour que le solde ne manque jamais ; débits comptés] ; à budget réel (automate payé), il ne taille jamais (geste verrouillé tant qu'il n'a pas de lame) et `recolter` et `pailler` dominent [1 an, n=2 seeds].
+Le bonus de maîtrise (recharge et maximum) vaut × 1,03 à accumulation 1, × 1,12 à 10, × 1,20 à 50, × 1,23 à 100, × 1,27 à 200 [calcul] : faible, comme D85 le disait.
+
+- **Vérifié** : golden `bce813af…` et `vigueur_hash.txt` inchangés ; `test_golden`, `test_vigueur`, `test_corps` (44/44), `test_nourriture` (29/29), `test_fruits`,
+  `test_automate_banc`, `test_sim_server` verts. Dans `sim/`, seuls des commentaires ont changé. Pas de C#.
+
 ## §REPRISE
-Prochain tronçon : ③ `03_banc_calibrage.md`. Lire d'abord « À savoir pour le ③ » des tronçons ① et ②.
+Prochain tronçon : ④ `04_pont_vue.md`. Décision en attente, non bloquante pour le ④ mais à prendre avant D137 : corriger ou non
+`qi_local` (tronçon ③, « Cause de la pomme pauvre »).
 Lire `CLAUDE.md`, ce fichier, le doc de conception, puis le premier kickoff « à faire ». Après le sprint : `/conception D137`.

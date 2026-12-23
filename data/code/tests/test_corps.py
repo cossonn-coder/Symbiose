@@ -8,6 +8,7 @@ Test ciblé du CORPS du jardinier (sprint ÉCONOMIE DE LA VIGUEUR ①, D192 §3)
   4. Effort : la Vigueur réellement débitée par un travail — ni achat, ni poison, ni
      automate, ni « Vigueur infinie ».
   5. Début de saison : le plein remplace la recharge, le corps avance quand même.
+  6. Calibrage : les critères du banc (`tools/banc_vigueur.py`, tronçon ③) restent tenus.
 
 Lancement (depuis data/code) :  python3 -m tests.test_corps
 """
@@ -17,9 +18,10 @@ import sys
 from fields.fongique import REGISTRE_FONGIQUE, COMESTIBLE, VENENEUX, MORTEL
 from sim import actions as A
 from sim import catalogue, champignon_manger as CM, corps as C, magazine, maitrise, outils
-from sim import vigueur as V
+from sim import nourriture as N, vigueur as V
 from sim.engine.calendrier import est_debut_saison
 from sim.seeds import PlayerSeedBank
+from tools import banc_vigueur as B
 from tools.jardinier_auto import BRIDE, LIBRE, JardinierAutomate, marquer_jardin_cultive
 from tools.simserver.server import SimServer
 
@@ -243,6 +245,32 @@ def test_debut_saison():
           f"{len(ok[True])} début(s), {len(ok[False])} semaine(s) ordinaires")
 
 
+def test_calibrage():
+    print("\n[6] calibrage (banc ③)")
+    seul = {nom: B.simuler(profil) for nom, profil in B.PROFILS.items()}
+    nourri = {nom: B.simuler(profil, B.TOUT) for nom, profil in B.PROFILS.items()}
+    for nom in ("acharné", "alterné"):
+        check(f"{nom}, sans manger : dépense plus qu'avant le sprint, chaque année",
+              min(seul[nom].depense) > B.DEPENSE_AVANT,
+              f"{min(seul[nom].depense):.0f} > {B.DEPENSE_AVANT:.0f}")
+    for repas, bilans in (("sans manger", seul), ("à sa faim", nourri)):
+        rapport = sum(bilans["alterné"].depense) / sum(bilans["acharné"].depense)
+        check(f"souffler ne coûte presque rien ({repas})", rapport >= 0.9, f"{rapport:.2f}")
+    semaine, hiver = B.perte_de_forme(1), B.perte_de_forme(13)
+    check("une semaine de repos : moins de 10 % de la forme", semaine < 0.10, f"{semaine:.3f}")
+    check("un hiver calme : plus de la moitié", hiver > 0.50, f"{hiver:.2f}")
+    premiere, retour = B.montees(nourri["saisonnier"].formes)
+    check("la forme se regagne en moitié moins de temps, à ± 25 %",
+          0.375 <= retour / premiere <= 0.625, f"{retour} semaines contre {premiere}")
+    part = sum(nourri["régulier"].mange) / sum(nourri["régulier"].depense)
+    check("manger à sa faim : entre le quart et la moitié de la dépense d'un régulier",
+          0.25 <= part <= 0.50, f"{part:.2f}")
+    # Le nombre de fruits se simplifie : l'arbre entier suit le fruit. Valeur de FICHE
+    # (plante éclatante) ; le rendement en jeu est plus bas (`00_etat.md`, tronçon ③).
+    check("fiche : cueillir un fruit coûte moins que ce qu'il nourrit",
+          all(f.effort < f.nourrit for f in N.FICHES.values()))
+
+
 def main() -> int:
     print("=== test_corps ===")
     test_opt_in()
@@ -251,6 +279,7 @@ def main() -> int:
     test_effort()
     test_automate()
     test_debut_saison()
+    test_calibrage()
     rates = [n for n, ok in _results if not ok]
     print(f"\n{len(_results) - len(rates)}/{len(_results)} ok")
     return 1 if rates else 0

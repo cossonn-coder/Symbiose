@@ -16,7 +16,8 @@ from __future__ import annotations
 
 import math
 
-# Tous ces nombres sont des PLACEHOLDERS, réglés au banc de calibrage (tronçon ③).
+# Valeurs passées au banc de calibrage (`tools/banc_vigueur.py`) ; ses critères sont gardés
+# par `tests/test_corps.py`. Le ressenti reste à juger en jeu (F5).
 EFFORT_PLEIN   = 30.0      # effort hebdo qui entraîne au maximum (charge = 1)
 EFFORT_REPOS   = 15.0      # effort hebdo à partir duquel la semaine n'est plus calme
 PAS_PERTE      = 1 / 13    # l'endurance se perd lentement (constante ~ une saison)
