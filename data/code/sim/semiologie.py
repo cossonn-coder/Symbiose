@@ -41,6 +41,7 @@ import math
 #   chlorose plein : PH_MAX — plafond physique du champ pH (rampe 7.6 → 8.5)
 from fields.ecofields import (CHLOROSE_PH, SEUIL_ACIDOPHILE, PH_MAX,
                              ASPHYXIE_HEALTH_SEUIL)
+from fields.sous_sol import PH_HORS, moyenne_racines
 # Début PROPRE du déclin sénescent : MÊME conversion que le moteur (D139 ③).
 from sim.tempo import onset_senescence
 # Mêmes seuils que la mécanique de DÉGÂT correspondante (sim, même couche) :
@@ -87,18 +88,21 @@ def _ramp(mesure: float, apparition: float, plein: float) -> float:
 # `saison` n'est lu par aucun détecteur chronique aujourd'hui mais fait partie du
 # contrat (le ② / la distinction sénescence vs couleur d'automne pourront s'en servir).
 
+def ph_racines(plant, eco) -> float:
+    """pH que la plante rencontre sous ses racines (hors tuile : une terre ordinaire)."""
+    return moyenne_racines(plant, eco, lambda chez, r, c: chez.ph.data[r][c], hors=PH_HORS)
+
+
 def chlorose(plant, eco, saison) -> float:
     """Chlorose ferrique : une espèce ACIDOPHILE (`ph_opt` sous SEUIL_ACIDOPHILE)
     sur sol trop ALCALIN voit le fer se bloquer → le limbe jaunit entre les
-    nervures. MÊME prédicat que `qi_local` (pH local = moyenne sous l'empreinte
-    racinaire, repli plot-foyer), passé de bool à RAMPE sur [CHLOROSE_PH, PH_MAX].
+    nervures. MÊME prédicat que `qi_local` (pH local = moyenne sous les racines, denses
+    au pied, tuiles voisines comprises), passé de bool à RAMPE sur [CHLOROSE_PH, PH_MAX].
     Espèce neutre (`ph_opt` ≥ 5.5) ⇒ 0 → aucun signe au smoke (golden NEUTRE)."""
     cls = plant.plant_class
     if cls.ph_opt >= SEUIL_ACIDOPHILE:
         return 0.0
-    plots = plant.root_plots or [plant.plot_foyer]
-    ph_loc = sum(eco.ph.at_plot(r, c) for (r, c) in plots) / len(plots)
-    return _ramp(ph_loc, CHLOROSE_PH, PH_MAX)
+    return _ramp(ph_racines(plant, eco), CHLOROSE_PH, PH_MAX)
 
 
 def secheresse(plant, eco, saison) -> float:

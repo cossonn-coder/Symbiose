@@ -1,13 +1,14 @@
 """
 SYMBIOSE — sim/engine/passe_milieu.py
-Première passe du tick, tuile par tuile : étapes 2 (lumière) à 7 (effets hebdo).
+Première passe du tick, tuile par tuile : étapes 2 (lumière) à 6 (stades).
 
 📖 Pédagogie — pourquoi le tick est coupé en deux passes. Les racines ne s'arrêtent
 pas au bord d'une tuile : pour partager l'eau et les nutriments entre TOUTES les
 plantes qui explorent une même terre, le prélèvement (étape 8) doit voir toutes les
 tuiles à la fois, avec un milieu déjà à jour partout. `tick_semaine` (boucle.py)
-enchaîne donc : cette passe sur chaque tuile, puis le prélèvement de toutes les
-tuiles, puis `_passe_vivant` (passe_vivant.py) sur chaque tuile.
+enchaîne donc : cette passe sur chaque tuile, puis ce que les racines de toutes les
+tuiles donnent et prennent (`apports.py`, `prelevement.py`), puis `_passe_vivant`
+(passe_vivant.py) sur chaque tuile.
 
 `PasseMilieuMixin` est hérité par l'`Engine` (boucle.py). L'ORDRE des étapes est la
 clé du déterminisme (golden) : ne pas le changer.
@@ -15,14 +16,13 @@ clé du déterminisme (golden) : ne pas le changer.
 
 from __future__ import annotations
 from fields import PRECIP_NORM
-from sim.effects import resolve_plant_turn
 
 
 class PasseMilieuMixin:
     def _passe_milieu(self, tile, log: list, *, saison, week_in_year, seed, event,
                       temp_now, nebul, vent_dir, vent_force, pluie_event, hr_air,
                       batis_lum, batis_vent):
-        """Étapes 2 à 7 d'UNE tuile. `log` = le tampon de la tuile (complété sur
+        """Étapes 2 à 6 d'UNE tuile. `log` = le tampon de la tuile (complété sur
         place) ; les autres valeurs sont celles du tick, communes à toutes les tuiles
         et calculées une seule fois par `tick_semaine`."""
         eco = self._eco(tile)
@@ -228,9 +228,3 @@ class PasseMilieuMixin:
 
         # 6. Avancement stades (conditionné lumière + humidité)
         log += self._avancer_stades(tile, eco, nebul)   # + T_feuille du tick (D139 ③)
-
-        # 7. Effets weekly des plantes (flux écologiques + discrets probabilistes)
-        for plant in list(tile.plants):
-            if not plant.is_alive: continue
-            _, elog = resolve_plant_turn(plant, tile, self.game_state, "weekly")
-            log += [l for l in elog if l.strip()]

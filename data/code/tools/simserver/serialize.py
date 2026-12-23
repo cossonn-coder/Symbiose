@@ -28,7 +28,7 @@ from sim import maitrise as M
 # densité → entités (fields/population.py §3). L'échantillonnage se fait CÔTÉ
 # SERVEUR — la vue n'a pas besoin de _hash_noise (kickoff t6 §4).
 from fields.population import peindre_presence
-from sim.champignon_role import pluie_semaine_precedente   # D111 ③
+from sim.champignon_role import pluie_semaine_precedente, racines_du_jardin   # D111 ③
 from .champignon_route import carpophores_compacts   # format compact (D112 ② : partagé avec le debug)
 from .vision_cmds import bloc_vision, bloc_voix   # vision du jardinier (sol qui respire ⑥)
 from .fenetre_meteo_pont import bloc_instruments   # fenêtre météo ③ (0.6.28)
@@ -407,6 +407,7 @@ class SerializeMixin:
         sprites = {}
         carpophores = {}
         pluie_prec = pluie_semaine_precedente(gs)
+        racines = racines_du_jardin(gs) if pluie_prec else None   # une fois par snapshot
         foragers = {}
         structures = {}
         supports = {}
@@ -430,15 +431,15 @@ class SerializeMixin:
             # SOL QUI RESPIRE ③ (0.5.52) : fructification la semaine qui SUIT une
             # semaine de pluie (`pluie_prec`, calculé une fois hors boucle) et ESPÈCE
             # déduite de la niche (bois / humus / racines d'hôte) → 7ᵉ champ = clé
-            # d'espèce (`fields/fongique.REGISTRE_FONGIQUE`). Racines indexées une
-            # fois par tuile, seulement les semaines qui suivent une pluie.
+            # d'espèce (`fields/fongique.REGISTRE_FONGIQUE`). Racines relevées une fois
+            # pour tout le jardin, seulement les semaines qui suivent une pluie.
             # SOL QUI RESPIRE ⑥ : échantillonnage factorisé (`sim/champignon_manger`,
             # même source que le geste `manger`) — moins les carpophores MANGÉS cette
             # semaine (mémoire de perception, jamais lue par le tick).
             # SOL QUI RESPIRE ⑧ (0.5.56) : 8ᵉ champ = SLOT (rang du quantum dans le
             # plot, `Carpophore.slot`) — clé `target.carpophore [r, c, slot]` du geste
             # `manger` ; le rang dans la liste ne le donne plus dès qu'un est mangé.
-            carpophores[tile.tile_id] = carpophores_compacts(gs, tile, pluie_prec)
+            carpophores[tile.tile_id] = carpophores_compacts(gs, tile, pluie_prec, racines)
             # Butineurs déterministes (arc pollinisation §F, 0.3.9) : agents
             # échantillonnés/marchés par engine._tick_butineurs (eco.foragers, déjà
             # rempli par le tick). Format COMPACT (cf. `sprites`) par tuile :

@@ -217,6 +217,9 @@ class PlantInstance:
     # (`sim/engine/prelevement.py`), lue plus tard dans le tick par la croissance. None =
     # jamais prélevé (plante née ce tick, plante en pot). Hors `_PLANT_ATTRS`.
     nutrition_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    # Le reste de ce que les racines RESSENTENT, mesuré au même moment (sous-sol commun ③) :
+    # (allélopathie effective, pression parasite). Mêmes lecteur, None et statut.
+    terre_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # État post-mortem (décompo·compost ②, phase B). Defaults → plante vivante
     # strictement inchangée (golden de structure intact). À la mort, le sujet n'est
     # plus retiré : `sim.effects.deposer_mort` le marque squelette, puis

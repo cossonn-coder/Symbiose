@@ -19,14 +19,20 @@ L'ORDRE de cette boucle est la clé du déterminisme (golden) — il n'a pas cha
 au refactor en paquet. Les implémentations de chaque phase vivent dans les
 mixins frères (croissance.py / mortalite.py / decompo.py).
 
-Depuis le sprint SOUS-SOL COMMUN ①, la partie « par tuile » se fait en deux passes,
-de part et d'autre du prélèvement racinaire (étape 8), qui voit ainsi toutes les
-tuiles d'un coup : `passe_milieu.py` (étapes 2 → 7) puis `passe_vivant.py` (8b → 17).
+Depuis le sprint SOUS-SOL COMMUN, la partie « par tuile » se fait en deux passes :
+`passe_milieu.py` (étapes 2 → 6) puis `passe_vivant.py` (9 → 17). Entre les deux, les
+racines de TOUTES les tuiles donnent et prennent ensemble : effets hebdo (7) et exsudats
+(8b) dans `apports.py`, prélèvement (8) dans `prelevement.py`.
 """
 
 from __future__ import annotations
 from dataclasses import dataclass
 from fields import _hash_noise, PLUIE_APPORT
+from fields.ecofields.autotoxicite import espece_emettrice
+from fields.ecofields.sol import signature_microbiome
+from fields.ecofields.structure import racine_pivot
+from fields.population.resources import appetence_racinaire
+from fields.sous_sol import figer, sous_sol_du_monde   # racines de tout le jardin
 from fields.peripherie import tick_repousse, tick_ouvrages  # ceinture : repousse (④) + ouvrages d'eau (⑤)
 from sim.weather import weather_state, K_PEST, TEMP_DRIVEN, patch_local, humidite_air
 from .transpiration import demande_climatique   # transpiration foliaire (D111 ①)
@@ -35,11 +41,12 @@ from sim.vigueur import tick_player_vigueur, refill_saison
 from sim.zoochorie import merle_seme   # le merle sème (zoochorie ④)
 from sim.caches import caches_sement   # caches oubliées du geai et de l'écureuil (⑤)
 from sim.mulot import mulot_mange   # le mulot mange les grains sauvages, en cache (⑥)
-from .calendrier import saison_de, est_debut_saison
+from .calendrier import saison_de, est_debut_saison, est_fin_saison
 from .aleas import (appliquer_alea, ALEAS_RAVAGEURS, WEATHER_ALEA, ORAGE_VENT,
                     HAIL_SEVERITY_REF)
 from .croissance import CroissanceMixin
 from .prelevement import PrelevementMixin   # étape 8, tout le jardin ensemble
+from .apports import ApportsMixin   # étapes 7 et 8b, tout le jardin ensemble
 from .mortalite import MortaliteMixin
 from .decompo import DecompoMixin
 from .floraison import FloraisonMixin
@@ -48,12 +55,13 @@ from .reponse_grele import grele_tissus   # grêle sur tous les stades (stress a
 from .butineurs import ButineurMixin
 from .anemophilie import AnemophilieMixin
 from .carnivore import CarnivoreMixin
-from .passe_milieu import PasseMilieuMixin   # étapes 2 → 7, une tuile
-from .passe_vivant import PasseVivantMixin   # étapes 8b → 17, une tuile
+from .passe_milieu import PasseMilieuMixin   # étapes 2 → 6, une tuile
+from .passe_vivant import PasseVivantMixin   # étapes 9 → 17, une tuile
 
 
 @dataclass
-class Engine(CroissanceMixin, PrelevementMixin, MortaliteMixin, DecompoMixin, FloraisonMixin,
+class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
+             DecompoMixin, FloraisonMixin,
              ButineurMixin, AnemophilieMixin, CarnivoreMixin, ReponseThermiqueMixin,
              PasseMilieuMixin, PasseVivantMixin):
     game_state: dict
@@ -65,6 +73,10 @@ class Engine(CroissanceMixin, PrelevementMixin, MortaliteMixin, DecompoMixin, Fl
         self.game_state.setdefault("log", [])
         self.game_state.setdefault("eco", {})
         self.game_state.setdefault("seed", 0x5AB1057E)  # seed global déterministe
+        # Index du sous-sol dès l'ouverture : une bouchée ou une voix d'avant la première
+        # semaine suit déjà les racines hors de leur tuile.
+        if self.game_state.get("tiles") and self.game_state["eco"]:
+            sous_sol_du_monde(self.game_state)
 
     @property
     def week(self): return self.game_state["week"]
@@ -72,6 +84,8 @@ class Engine(CroissanceMixin, PrelevementMixin, MortaliteMixin, DecompoMixin, Fl
     def tiles(self): return self.game_state["tiles"]
     def _eco(self, tile): return self.game_state["eco"][tile.tile_id]
     def _log(self, l): self.game_state["log"].append(l)
+    def _figer_racines(self, *lectures):
+        if self.tiles: figer(self.game_state, *lectures)
 
     def tick_semaine(self):
         week         = self.week
@@ -217,28 +231,43 @@ class Engine(CroissanceMixin, PrelevementMixin, MortaliteMixin, DecompoMixin, Fl
             batis_lum = atelier_milieu.occulteurs(self.game_state)
             batis_vent = atelier_milieu.obstacles_abri(self.game_state)
         # LA BOUCLE EN DEUX TEMPS (sous-sol commun ①) : milieu de toutes les tuiles,
-        # PUIS prélèvement des racines de toutes les tuiles, PUIS le vivant de toutes
-        # les tuiles. L'étape 8 voit ainsi le monde entier d'un coup. Chaque tuile écrit
+        # PUIS les racines de toutes les tuiles, PUIS le vivant de toutes les tuiles.
+        # Les étapes 7 à 8b voient ainsi le monde entier d'un coup. Chaque tuile écrit
         # dans SON tampon ; ils sont recollés tuile après tuile → le journal garde
         # l'ordre d'une boucle unique (le golden hache chaque ligne).
+        # Une tuile lit aussi les racines de ses VOISINES (③) : chaque passe les relève
+        # une fois, sur l'état de son début → l'ordre des tuiles ne décide rien.
         journaux = [[] for _ in self.tiles]
-        # Étapes 2 → 7 : lumière, abri, eau, décompo, champs, stades, effets.
+        self._figer_racines(racine_pivot)
+        # Étapes 2 → 6 : lumière, abri, eau, décompo, champs, stades.
         for tile, tampon in zip(self.tiles, journaux):
             self._passe_milieu(tile, tampon, saison=saison, week_in_year=week_in_year,
                                seed=seed, event=event, temp_now=temp_now, nebul=nebul,
                                vent_dir=vent_dir, vent_force=vent_force,
                                pluie_event=pluie_event, hr_air=hr_air,
                                batis_lum=batis_lum, batis_vent=batis_vent)
+        # 7. Effets weekly des plantes (azote des fixatrices, allélopathie, rondelles…).
+        self._effets_hebdo(journaux)
         # 8. Uptake racinaire (après effets, avant physiologie) : toutes les plantes du
         #    jardin demandent, puis chaque cellule du sous-sol sert une seule fois.
         self._prelever(journaux, saison, week_in_year, demande_eau)
-        # Étapes 8b → 17 : exsudats, physiologie, croissance, mort, reproduction…
+        # 8b. Exsudats racinaires — boucle rhizosphère (chantier A)
+        self._exsuder(journaux)
+        # Racines vues par le campagnol (13b) et, en fin de saison, par la mémoire du sol
+        # (17) et la terre lassée (17a).
+        self._figer_racines(appetence_racinaire,
+                            *((signature_microbiome, espece_emettrice)
+                              if est_fin_saison(week_in_year) else ()))
+        # Étapes 9 → 17 : physiologie, croissance, mort, reproduction…
+        apports = []
         for tile, tampon in zip(self.tiles, journaux):
             self._passe_vivant(tile, tampon, week=week, week_in_year=week_in_year,
                                saison=saison, seed=seed, nebul=nebul,
                                pluie_event=pluie_event, vent_dir=vent_dir,
                                vent_force=vent_force, gust_peak=gust_peak,
-                               is_neige=is_neige)
+                               is_neige=is_neige, apports=apports)
+        self._ecrire_apports(apports, journaux)   # effets des étapes 10 et 11
+        self._figer_racines()                     # hors du tick, plus rien de figé
         for tampon in journaux:
             log += tampon
 

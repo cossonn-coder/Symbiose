@@ -13,8 +13,8 @@ déterminisme philo #3.
 
 MODÈLE (cadence SAISONNIÈRE, appelée en fin de saison depuis la boucle) :
 
-    E = espèce ÉMETTRICE (`allelopathie_emission > 0`) qui occupe le plot ce tick
-        (position + empreinte racinaire). Aucune / non émettrice → E = None.
+    E = espèce ÉMETTRICE (`allelopathie_emission > 0`) qui a le plus de racines dans
+        le plot ce tick, tuiles voisines comprises. Aucune / non émettrice → E = None.
 
     si E is not None et E == autotox_espece[r][c] :        (même espèce récurrente)
         autotox[r,c] += AUTOTOX_MONTEE                      (la monoculture s'empoisonne)
@@ -28,7 +28,7 @@ MODÈLE (cadence SAISONNIÈRE, appelée en fin de saison depuis la boucle) :
 fatigue ne frappe QUE l'espèce fatigante (spécificité, rotation = échappatoire).
 
 INVARIANT GOLDEN : tant qu'aucune espèce n'a `allelopathie_emission > 0` (avant
-le tronçon ⑤), `emetteur_du_plot` renvoie toujours None → aucune montée, et un
+le tronçon ⑤), `emetteurs_par_plot` ne rend rien → aucune montée, et un
 `autotox` déjà nul reste nul (branche `sinon` sur 0 = no-op) → `allelo_effectif
 == allelopathie` partout → germination ET croissance STRICTEMENT identiques au
 pré-④. La seule dérive golden POSSIBLE est attribuable au traceur — nulle ici.
@@ -36,11 +36,17 @@ pré-④. La seule dérive golden POSSIBLE est attribuable au traceur — nulle 
 
 from __future__ import annotations
 
+from math import fsum
+
+from fields.sous_sol import releve_de
 from .constants import AUTOTOX_MONTEE, AUTOTOX_REPOS, AUTOTOX_MICROBE
 
 
 def emetteur_du_plot(plants: list, r: int, c: int):
-    """Classe de l'espèce ÉMETTRICE (`allelopathie_emission > 0`) qui occupe le
+    """SUPPLANTÉ par `emetteurs_par_plot` (qui voit les racines des tuiles voisines et
+    retient la plus dense, pas la première) — conservé pour mémoire, appelé par personne.
+
+    Classe de l'espèce ÉMETTRICE (`allelopathie_emission > 0`) qui occupe le
     plot `(r, c)` — par sa position OU son empreinte racinaire (l'émetteur exsude
     par ses racines, donc il fatigue tout son territoire souterrain). Renvoie la
     `plant_class` (clé stable, hashable) ou None si aucun émetteur vivant n'y est.
@@ -59,19 +65,24 @@ def emetteur_du_plot(plants: list, r: int, c: int):
     return None
 
 
-def emetteurs_par_plot(plants: list) -> dict:
-    """`emetteur_du_plot` pour TOUS les plots d'un coup : plot → `plant_class` de
-    la PREMIÈRE plante émettrice vivante (ordre de `plants`) qui l'occupe par sa
-    position ou son empreinte racinaire. Plot absent → None (aucun émetteur)."""
+def espece_emettrice(plante):
+    """Lecture du relevé des racines : l'espèce d'une plante émettrice, sinon None."""
+    cls = plante.plant_class
+    return cls if getattr(cls, "allelopathie_emission", 0.0) > 0.0 else None
+
+
+def emetteurs_par_plot(eco, plants: list) -> dict:
+    """Plot → espèce émettrice qui y a le plus de racines vivantes, d'où qu'elles viennent
+    (tuile voisine comprise). Plot absent → aucun émetteur. À densité égale, le nom
+    départage : « la première de la liste » dépendrait de l'ordre des tuiles."""
+    releve = releve_de(eco, plants, espece_emettrice)
     out: dict = {}
-    for p in plants:
-        if not p.is_alive:
-            continue
-        if getattr(p.plant_class, "allelopathie_emission", 0.0) <= 0.0:
-            continue
-        out.setdefault(p.position, p.plant_class)
-        for plot in p.root_plots:
-            out.setdefault(plot, p.plant_class)
+    for plot, numero in eco.sous_sol.parcelles():
+        if numero in releve:
+            densites: dict = {}
+            for cls, densite in releve[numero]:
+                densites.setdefault(cls, []).append(densite)
+            out[plot] = max(densites, key=lambda cls: (fsum(densites[cls]), cls.name))
     return out
 
 
@@ -87,8 +98,8 @@ def tick_autotoxicite(eco, plants: list) -> None:
     micro    = eco.microbiome
     # Émetteur de chaque plot préparé en UNE passe sur les plantes (FLUIDITÉ AN 2
     # ②) au lieu d'appeler `emetteur_du_plot` (qui reparcourt toutes les plantes)
-    # pour chacun des plots. Même règle, même tie-break (1re plante de la liste).
-    emetteurs = emetteurs_par_plot(plants)
+    # pour chacun des plots.
+    emetteurs = emetteurs_par_plot(eco, plants)
     for r in range(eco.rows):
         row = tracer[r]
         for c in range(eco.cols):

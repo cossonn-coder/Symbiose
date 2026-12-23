@@ -22,8 +22,10 @@ LECTURE PURE (n'écrit rien), hors tick → golden NEUTRE.
 from __future__ import annotations
 
 from fields.noise import _hash_noise, stable_str_hash
+from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import ALLELO_GERM_K
 from fields.population import build_pollinator_registry, est_peinte
+from fields.sous_sol import racines_de, relever
 from sim import semiologie as S
 from sim.effects.perturbations import seuil_ombre
 from sim.nutrition_plante import nutrition_plante, NUTRITION_PLANCHER
@@ -46,24 +48,18 @@ _GOUTS = {ps.name: ps.attractivite for ps in build_pollinator_registry()}
 
 
 # ─────────────────────────────── plantes ──────────────────────────────────────
-def _moyenne(eco, champ, plots) -> float:
-    return sum(champ.at_plot(r, c) for r, c in plots) / len(plots)
+def racines_voisines(jardin) -> dict:
+    """Cellule du sous-sol → [(plante, densité)] dont les racines y vont. `jardin` =
+    `fields.sous_sol.jardin_du_monde(…)`, ou une seule tuile `[(eco, plantes)]`."""
+    return relever(jardin, lambda plante: plante)
 
 
-def _racines(plant, eco) -> list:
-    return [(r, c) for r, c in (plant.root_plots or [plant.plot_foyer])
-            if 0 <= r < eco.rows and 0 <= c < eco.cols] or [plant.plot_foyer]
-
-
-def contexte_tuile(tile) -> dict:
+def contexte_tuile(tile, par_cellule: dict | None = None) -> dict:
     """Voisinage d'une tuile calculé UNE fois (mémoïsation, jamais de recalcul par
-    plante) : vivantes + hauteurs, et index plot → plantes dont les racines y vont."""
-    vivantes = [p for p in tile.plants if p.is_alive]
-    par_plot: dict = {}
-    for p in vivantes:
-        for plot in p.root_plots:
-            par_plot.setdefault(plot, []).append(p)
-    return {"hauteurs": [(p, p.current_height) for p in vivantes], "par_plot": par_plot}
+    plante) : vivantes + hauteurs, et `racines_voisines` du jardin entier, partagées
+    entre tuiles par l'appelant (None → la tuile seule, au premier besoin)."""
+    return {"hauteurs": [(p, p.current_height) for p in tile.plants if p.is_alive],
+            "par_cellule": par_cellule}
 
 
 def _ombreur(plant, ctx) -> str | None:
@@ -76,11 +72,12 @@ def _ombreur(plant, ctx) -> str | None:
     return best.name if best else None
 
 
-def _concurrents(plant, ctx, plots) -> list:
-    """Plantes vivantes (distinctes, ordre stable) dont les racines partagent un plot."""
+def _concurrents(plant, eco, par_cellule) -> list:
+    """Plantes vivantes (distinctes, ordre stable) dont les racines partagent une cellule,
+    de l'autre côté de l'allée comprises."""
     vus, out = {id(plant)}, []
-    for plot in plots:
-        for o in ctx["par_plot"].get(plot, ()):
+    for cellule, _ in racines_de(plant, eco):
+        for o, _ in par_cellule.get(cellule, ()):
             if id(o) not in vus:
                 vus.add(id(o))
                 out.append(o)
@@ -91,8 +88,9 @@ def besoins_plante(plant, tile, eco, saison, ctx: dict | None = None) -> list[tu
     """[(intensité, thème, champs)] des besoins d'une plante vivante (non triés).
     `ctx` = `contexte_tuile(tile)` partagé par un balayage (overdose) ; None → calculé."""
     ctx = ctx or contexte_tuile(tile)
+    if ctx["par_cellule"] is None:
+        ctx["par_cellule"] = racines_voisines([(eco, tile.plants)])
     cls = plant.plant_class
-    plots = _racines(plant, eco)
     out = [(_ramp(plant.drought_memory, 0.2, 0.8), "soif", {}),
            (_ramp(plant.asphyxie_memory, 0.2, 0.8), "noyade", {}),
            (S.ravageurs(plant, eco, saison), "ravageurs", {})]
@@ -113,14 +111,14 @@ def besoins_plante(plant, tile, eco, saison, ctx: dict | None = None) -> list[tu
     if limitant is not None:
         out.append((_ramp(1.0 - facteur, 0.0, FAIM_PLEINE), "faim",
                     {"nutriment": NUTRIMENTS[limitant.lower()]}))
-    ph = _moyenne(eco, eco.ph, plots)
+    ph = S.ph_racines(plant, eco)
     ecart = _ramp(abs(ph - cls.ph_opt) / cls.ph_tol, 0.6, 1.0)
     out.append((max(ecart, S.chlorose(plant, eco, saison)), "ph",
                 {"sens": "acide" if ph < cls.ph_opt else "calcaire"}))
-    allelo = sum(eco.allelo_effectif(r, c, cls) for r, c in plots) / len(plots)
+    allelo = allelopathie_sentie(plant, eco)
     sens = cls.allelopathie_sensibilite * allelo / (allelo + ALLELO_GERM_K) if allelo > 0 else 0.0
     out.append((_ramp(sens, 0.15, 0.6), "allelopathie", {}))
-    rivaux = _concurrents(plant, ctx, plots)
+    rivaux = _concurrents(plant, eco, ctx["par_cellule"])
     if rivaux:
         fort = max(rivaux, key=lambda o: (o.root_radius, o.name))
         out.append((_ramp(len(rivaux), 2, 6), "concurrence", {"voisin": fort.name}))

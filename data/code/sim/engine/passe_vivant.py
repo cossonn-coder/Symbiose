@@ -1,12 +1,12 @@
 """
 SYMBIOSE — sim/engine/passe_vivant.py
-Seconde passe du tick, tuile par tuile : étapes 8b (exsudats) à 17 (soil memory),
+Seconde passe du tick, tuile par tuile : étapes 9 (physiologie) à 17 (soil memory),
 puis la ligne de résumé de la tuile.
 
-Elle commence quand TOUTES les tuiles ont fini leur prélèvement racinaire (étape 8,
-`tick_semaine`) : physiologie, croissance, mort, reproduction et succession lisent ce
-que les racines ont réellement obtenu. Le pourquoi de la coupe en deux passes est dans
-`passe_milieu.py`.
+Elle commence quand les racines de TOUTES les tuiles ont fini de prendre et de donner
+(étapes 8 et 8b, `tick_semaine`) : physiologie, croissance, mort, reproduction et
+succession lisent ce que les racines ont réellement obtenu. Le pourquoi de la
+coupe en deux passes est dans `passe_milieu.py`.
 
 `PasseVivantMixin` est hérité par l'`Engine` (boucle.py). L'ORDRE des étapes est la
 clé du déterminisme (golden) : ne pas le changer.
@@ -45,14 +45,14 @@ _SPECIES_KEY = {cls: key for key, cls in PLANT_CATALOGUE.items()}
 
 class PasseVivantMixin:
     def _passe_vivant(self, tile, log: list, *, week, week_in_year, saison, seed,
-                      nebul, pluie_event, vent_dir, vent_force, gust_peak, is_neige):
-        """Étapes 8b à 17 d'UNE tuile. `log` = le tampon de la tuile (complété sur
-        place) ; les autres valeurs sont celles du tick, communes à toutes les tuiles
-        et calculées une seule fois par `tick_semaine`."""
+                      nebul, pluie_event, vent_dir, vent_force, gust_peak, is_neige,
+                      apports: list):
+        """Étapes 9 à 17 d'UNE tuile. `log` = le tampon de la tuile (complété sur
+        place) ; `apports` = ceux des effets de floraison et de récolte, complétés ici,
+        écrits quand toutes les tuiles ont fini (`apports.py`) ; les autres valeurs sont
+        celles du tick, communes à toutes les tuiles et calculées une seule fois par
+        `tick_semaine`."""
         eco = self._eco(tile)
-
-        # 8b. Exsudats racinaires — boucle rhizosphère (chantier A)
-        log += self._apply_exudates(tile, eco)
 
         # 9. Mise à jour mémoire physiologique. `nebul`/`pluie_event` (météo du
         #    tick, étape 1 de `tick_semaine`) alimentent l'humectation foliaire (①).
@@ -145,7 +145,9 @@ class PasseVivantMixin:
             log.append("  🌸 Floraison :")
             for plant in list(tile.plants):
                 if plant.is_alive:
-                    _, fl = resolve_plant_turn(plant, tile, self.game_state, "floraison")
+                    donnes, fl = resolve_plant_turn(plant, tile, self.game_state,
+                                                    "floraison")
+                    apports += donnes
                     log += fl
 
         # 11. Récolte
@@ -154,7 +156,9 @@ class PasseVivantMixin:
             player_bank = self.game_state.get("player_seed_bank")
             for plant in list(tile.plants):
                 if plant.is_alive:
-                    _, rl = resolve_plant_turn(plant, tile, self.game_state, "recolte")
+                    donnes, rl = resolve_plant_turn(plant, tile, self.game_state,
+                                                    "recolte")
+                    apports += donnes
                     log += rl
                     # Fraction de biomasse retourne au sol (résidus de récolte)
                     biomass = (plant.current_stage + 1.0) * 0.4

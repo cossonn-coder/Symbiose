@@ -72,8 +72,10 @@ class AddScore:
 
 @dataclass
 class InjectField:
-    """Injection directe dans un champ continu."""
-    tile_id: str; variable: str; amount: float
+    """Injection directe dans un champ continu. `tile_id` = la tuile qui REÇOIT : une
+    racine dépose aussi chez la voisine. None = terre hors tuile, `(row, col)` étant alors
+    la cellule du MONDE."""
+    tile_id: str | None; variable: str; amount: float
     row: int | None = None; col: int | None = None
     source: str = ""
     def __repr__(self):

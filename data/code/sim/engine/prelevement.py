@@ -7,8 +7,8 @@ SYMBIOSE — sim/engine/prelevement.py
      cellule où elle a des racines (`_apply_uptake`, tuile par tuile) ;
   2. on additionne les demandes par cellule et chaque cellule sert UNE fois
      (`fields/sous_sol/service.py`) : s'il en manque, au prorata des demandes ;
-  3. sur le sol ainsi servi, on mesure la nourriture que chaque plante RESSENT, et on
-     la garde sur elle pour la croissance.
+  3. sur le sol ainsi servi, on mesure ce que chaque plante RESSENT sous ses racines
+     (nourriture, allélopathie, parasite), et on le garde sur elle pour la croissance.
 Personne ne passe avant personne : ni l'ordre des plantes, ni celui des tuiles ne
 change ce que chacune reçoit. Les sommes sont EXACTES (`math.fsum`) : additionner les
 mêmes nombres dans un autre ordre changerait sinon le dernier chiffre, et une graine
@@ -24,11 +24,13 @@ plante sont ceux de `EcoFields.plant_uptake`, qui reste le calcul des pots.
 from __future__ import annotations
 from math import fsum
 
+from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import BESOIN, MYCO_P_BONUS, UPTAKE
 from fields.ecofields.uptake import (facteur_racinaire, frein_ombre, frein_secheresse,
                                      myco_effectif)
 from fields.sous_sol import RESSOURCES, racines_de, servir, sous_sol_du_monde
 from sim.nutrition_plante import nutrition_plante
+from .racines import pression_parasite
 from .transpiration import facteur_transpiration
 
 
@@ -89,7 +91,6 @@ class PrelevementMixin:
         if not self.tiles:
             return
         sous_sol = sous_sol_du_monde(self.game_state)
-        sous_sol.avancer_semaine(self.game_state.get("ceinture"))
         partage = Partage(sous_sol)
         puisages = [self._apply_uptake(tile, self._eco(tile), saison, week_in_year,
                                        demande, partage) for tile in self.tiles]
@@ -99,6 +100,8 @@ class PrelevementMixin:
             eco = self._eco(tile)
             for plant, demandes in puisage:
                 plant.nutrition_sentie = nutrition_plante(plant, eco, releve)
+                plant.terre_sentie = (allelopathie_sentie(plant, eco),
+                                      pression_parasite(plant, eco))
                 ligne = _ligne(plant, racines_de(plant, eco), demandes, manques)
                 if ligne:
                     tampon.append(ligne)

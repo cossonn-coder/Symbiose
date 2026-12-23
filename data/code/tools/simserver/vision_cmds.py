@@ -20,8 +20,9 @@ from __future__ import annotations
 from sim import vision
 from sim import voix_etres as VE
 from sim.engine import saison_de
-from sim.champignon_role import plots_racines, role_carpophore
+from sim.champignon_role import racines_du_jardin, role_carpophore
 from fields.fongique import REGISTRE_FONGIQUE
+from fields.sous_sol import jardin_du_monde
 from .maitrise_pont import _CLE_DE_NOM
 
 
@@ -51,14 +52,16 @@ class VisionCmdsMixin:
             if plant is None:
                 return {"ok": False, "error": "aucune plante vivante à cette position"}
             vision.noter_survol(gs, player, _CLE_DE_NOM.get(plant.plant_class.__name__, ""))
+            ctx = VE.contexte_tuile(tile, VE.racines_voisines(jardin_du_monde(gs)))
             return {"ok": True, "vision": True,
-                    "phrases": VE.phrases_plante(plant, tile, eco, saison, gs["seed"], week)}
+                    "phrases": VE.phrases_plante(plant, tile, eco, saison, gs["seed"], week,
+                                                 ctx)}
         r, c = msg.get("r"), msg.get("c")
         if not (isinstance(r, int) and isinstance(c, int)
                 and 0 <= r < eco.rows and 0 <= c < eco.cols):
             return {"ok": False, "error": f"plot invalide : ({r!r}, {c!r})"}
         if espece in REGISTRE_FONGIQUE:
-            role = role_carpophore(eco, plots_racines(tile.plants), r, c)
+            role = role_carpophore(eco, racines_du_jardin(gs)[tile.tile_id], r, c)
             phrases = VE.phrases_champignon(role, tile, r, c, gs["seed"], week)
         elif espece in (eco.populations or {}):
             phrases = VE.phrases_bete(espece, tile, eco, r, c, gs["seed"], week)
@@ -84,11 +87,12 @@ def bloc_voix(gs: dict, player: str, sprites: dict, foragers: dict,
     week, saison = _semaine(gs)
     seed = gs["seed"]
     cache: dict = {}
+    par_cellule = VE.racines_voisines(jardin_du_monde(gs))   # tout le jardin, une fois
     out = {}
     for tile in gs["tiles"]:
         tid = tile.tile_id
         eco = gs["eco"][tid]
-        ctx = VE.contexte_tuile(tile)   # voisinage indexé une fois par tuile
+        ctx = VE.contexte_tuile(tile, par_cellule)
         plantes = [[p.x_cm, p.y_cm, VE.phrases_plante(p, tile, eco, saison, seed, week, ctx)]
                    for p in tile.plants if p.is_alive]
         vus = sorted({(esp, s[0], s[1]) for esp, lst in sprites.get(tid, {}).items()

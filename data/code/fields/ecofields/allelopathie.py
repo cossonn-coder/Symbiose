@@ -6,7 +6,8 @@ Allélopathie racinaire : calcul PUR de la DÉCROISSANCE du champ de sol
 Acteur du sprint ALLÉLOPATHIE (CONCEPTION_ALLELOPATHIE §A). Isolé de `container.py`
 (le fichier le plus dense du dépôt) sur le modèle de `mycelium.py`/`ph.py` : le
 conteneur n'expose qu'une fine méthode `tick_allelopathie` qui délègue ici.
-Fonction pure, zéro RNG, zéro log — déterminisme philo #3.
+Fonction pure, zéro RNG, zéro log — déterminisme philo #3. S'y ajoute la lecture
+qu'en fait une plante sous ses racines (`allelopathie_sentie`).
 
 Le champ est ALIMENTÉ ailleurs (par `inject_field variable="allelopathie"`, routé
 générique via `get_field` — même chemin que l'azote de l'ortie) : ce module ne fait
@@ -27,6 +28,7 @@ BIT-IDENTIQUE.
 
 from __future__ import annotations
 
+from fields.sous_sol import moyenne_racines
 from .constants import (ALLELO_DECAY_BASE, ALLELO_DECAY_MICROBE, ALLELO_FLOOR,
                         MICROBE_RHYTHM_REF)
 
@@ -44,3 +46,11 @@ def tick_allelopathie(eco) -> None:
             detox = ALLELO_DECAY_MICROBE * min(1.0, eco.microbiome.at_plot(r, c) / MICROBE_RHYTHM_REF)
             a *= max(0.0, 1.0 - ALLELO_DECAY_BASE - detox)
             allelo.set(r, c, 0.0 if a < ALLELO_FLOOR else a)
+
+
+def allelopathie_sentie(plante, eco) -> float:
+    """Allélopathie EFFECTIVE (ambiante + fatigue du sol si l'espèce est l'émettrice
+    récurrente) que `plante` rencontre sous ses racines, denses au pied, tuiles voisines
+    comprises. Rien sous une allée. Lue par la croissance et par la voix."""
+    espece = plante.plant_class
+    return moyenne_racines(plante, eco, lambda chez, r, c: chez.allelo_effectif(r, c, espece))

@@ -163,7 +163,7 @@ def part_racinaire(plant, p: float) -> float:
     mycorhiziens, ∝ production × gène `mycorhization` (une plante très mycorhizée
     paie plus, et reçoit plus de phosphore/azote : `nutrition_plante`, uptake).
     Depuis le ④, c'est cette part qui NOURRIT le dépôt d'exsudats du sol
-    (`croissance._apply_exudates`) : ce que la plante perd, le sol le reçoit. PUR."""
+    (`apports._apply_exudates`) : ce que la plante perd, le sol le reçoit. PUR."""
     return K_EXSUD * p * plant.gene("mycorhization")
 
 

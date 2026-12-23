@@ -147,7 +147,7 @@ def _depot(part, myco=None):
     else:
         p.part_racinaire = part
     avant = sum(map(sum, eco.microbiome.data))
-    eng._apply_exudates(tile, eco)
+    eng._exsuder([[]])
     return sum(map(sum, eco.microbiome.data)) - avant, p.part_racinaire
 
 

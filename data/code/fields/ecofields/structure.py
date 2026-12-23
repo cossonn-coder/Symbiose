@@ -21,9 +21,11 @@ forces qui agissent à chaque tick.
 
 `lombric_norm` = densité du détritivore lombric DIRECTE (`populations["lombric"]`,
 max POP_MAX=1.0 → déjà [0,1] ; PAS de /3, qui ne vaut que pour le microbiome de
-`decomp_speed` dont l'échelle est [0,3]). `presence_pivot` = 1 si une plante VIVANTE
-à racine pivot décompactante (`plant_class.decompactante`) occupe le plot (foyer ou
-plot racinaire), 0 sinon. `couvert` = litière protectrice (`om_fresh_at` normalisée
+`decomp_speed` dont l'échelle est [0,3]). `presence_pivot` = densité des racines pivots
+VIVANTES (`plant_class.decompactante`) dans le plot, 1 en moyenne sous une plante, plus au
+pied, moins au loin ; d'où qu'elles viennent, tuile voisine comprise. Plusieurs pivots au
+même endroit ne s'ajoutent pas : le plus dense compte.
+`couvert` = litière protectrice (`om_fresh_at` normalisée
 par LITIERE_REF) qui amortit la battance : un sol paillé ne bat pas. `pluie_norm`
 ∈[0,1] = violence d'impact de l'événement météo du tick (PRECIP_NORM, calculé dans
 la boucle ; 0 hors pluie frappante → terme battance nul).
@@ -31,7 +33,13 @@ la boucle ; 0 hors pluie frappante → terme battance nul).
 
 from __future__ import annotations
 
+from fields.sous_sol import releve_de
 from .constants import (BIOTURB, RACINE_PIVOT, BATTANCE, STRUCT_INERTIA, LITIERE_REF)
+
+
+def racine_pivot(plante):
+    """Lecture du relevé des racines : seules les plantes décompactantes comptent."""
+    return True if getattr(plante.plant_class, "decompactante", False) else None
 
 
 def tick_structure(eco, plants, pluie_norm: float = 0.0) -> None:
@@ -39,21 +47,16 @@ def tick_structure(eco, plants, pluie_norm: float = 0.0) -> None:
     la présence de racines pivots décompactantes et la battance de la pluie sur sol
     nu. Pure : n'écrit QUE `structure_sol`. `pluie_norm` ∈[0,1] = PRECIP_NORM de
     l'événement météo du tick (0 hors pluie battante)."""
-    # Plots occupés par une racine pivot décompactante VIVANTE (foyer + plots racinaires).
-    pivot_plots = set()
-    for p in plants:
-        if not p.is_alive:
-            continue
-        if getattr(p.plant_class, "decompactante", False):
-            pivot_plots.add(p.position)
-            pivot_plots.update(p.root_plots)
+    releve = releve_de(eco, plants, racine_pivot)
+    pivots = {plot: max(densite for _, densite in releve[numero])
+              for plot, numero in eco.sous_sol.parcelles() if numero in releve}
 
     lombric = eco.populations.get("lombric") if eco.populations else None
     struct = eco.structure_sol
     for r in range(eco.rows):
         for c in range(eco.cols):
             lombric_norm = lombric.at_plot(r, c) if lombric else 0.0
-            pivot   = 1.0 if (r, c) in pivot_plots else 0.0
+            pivot   = pivots.get((r, c), 0.0)
             couvert = min(1.0, eco.om_fresh_at(r, c) / LITIERE_REF)
             d = (BIOTURB * lombric_norm
                  + RACINE_PIVOT * pivot

@@ -1,8 +1,8 @@
 """
 SYMBIOSE — sim/engine/croissance.py
 Échanges sol ↔ plante hebdomadaires : avancement de stade (conditionné par le
-milieu), exsudats (boucle rhizosphère) et mise à jour des mémoires physiologiques.
-Le prélèvement des racines, commun à tout le jardin, est dans `prelevement.py`.
+milieu) et mise à jour des mémoires physiologiques. Ce que les racines prennent et ce
+qu'elles donnent, communs à tout le jardin, sont dans `prelevement.py` et `apports.py`.
 
 Regroupés en `CroissanceMixin` — un thème (« la plante puise, dépose et
 mémorise son milieu chaque semaine »). L'`Engine` (boucle.py) hérite ce mixin ;
@@ -11,8 +11,8 @@ résolues sur l'instance Engine. Comportement identique à l'ancien `engine.py`.
 """
 
 from __future__ import annotations
-from fields import (EXUDATE_BASE, EXUDATE_OM_SHARE, HUM_EXCES,
-                    ASPHYXIE_MEMORY_LERP)
+from fields import HUM_EXCES, ASPHYXIE_MEMORY_LERP
+from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import (T_PLANTE_ALPHA, ROSEE_SURFACE_REF,
                                         ROSEE_FOLIAIRE_MAX, ROOT_HERBIVORY_MEMORY_LERP,
                                         ALLELO_GERM_K, ALLELO_GROWTH_ESC_MAX,
@@ -27,19 +27,10 @@ from .racines import eau_percue, pression_parasite, maj_pourriture, pression_asp
 from .feuille import t_feuille_de
 from fields.ecofields.thermique import t_max_jour
 from sim.nutrition_plante import facteur_nutrition
-from sim.bilan import semaine_bilan, K_EXSUD
-from plants.physiologie import parametres_bilan
+from sim.bilan import semaine_bilan
 from sim.embolie import maj_embolie
 from .fin_de_cycle import fin_de_cycle
 from sim.tempo import declin_senescent
-
-# Exsudats au bilan (stress au bilan ④) : régime de production de RÉFÉRENCE, en part
-# de `photo_max`, auquel l'exsudat vaut EXUDATE_BASE. La vraie production d'une saison
-# (froid de printemps, sec, ombre, nuits) tourne en moyenne à ~65 % du plein régime :
-# mesuré `full` seed 42 [n=1], Σ exsudats s10→s114 = 0,64 × l'ancien proxy à
-# référence 1,0. 0,65 garde l'échelle du sol calibrée (microbiome, D77) — seule la
-# RÉPARTITION change (qui produit vraiment, quand), pas la quantité moyenne.
-EXSUD_REGIME_REF = 0.65
 
 # Croissance au SURPLUS (D140 G ②) : cible du `growth_factor` = G_BASE à surplus nul,
 # 1 à SURPLUS_PLEIN semaine d'entretien de surplus et au-delà. G_BASE 0,6 = le plancher
@@ -230,59 +221,6 @@ class CroissanceMixin:
             return f"    ⏸  {nom}@{pos} stagne (sec hum={hum:.2f})"
         return f"    ⏸  {nom}@{pos} stagne (bilan {plant.bilan_net:+.2f})"
 
-    def _apply_exudates(self, tile, eco):
-        """
-        Boucle rhizosphère (chantier A) — exsudats racinaires.
-
-        Chaque plante vivante « paie » le sol en carbone : elle dépose des
-        exsudats proportionnels à sa photosynthèse sur son empreinte racinaire.
-        L'essentiel nourrit le microbiome local, une fraction l'om_fresh.
-        Depuis le stress au bilan ④, la quantité est la VRAIE part carbone du
-        bilan (`plant.part_racinaire` = X, payée la semaine d'avant, exsudats +
-        paiement mycorhizien) : ramenée à la production pleine de l'espèce
-        (X / (K_EXSUD × EXSUD_REGIME_REF × photo_max), gène `mycorhization`
-        neutre), × surface foliaire. Une plante nue, gelée, à l'ombre ou très
-        mycorhizée donne ce qu'elle a réellement payé.
-
-        Borne (anti-emballement, piège n°1) : le dépôt de microbiome décroît à
-        mesure que le microbiome local sature (×(1 − micro_norm)). La boucle
-        exsudats → microbiome → santé/uptake → exsudats converge, n'explose pas.
-        """
-        log = []
-        deposited_total = 0.0
-        for plant in tile.plants:
-            if not plant.is_alive:
-                continue
-            # SUPPLANTÉ (stress au bilan ④) — conservé pour mémoire : photosynthèse
-            # approchée par lumière reçue × surface × santé.
-            # light = eco.lumiere.light_received(plant)
-            # health_factor = plant.vitalite
-            # photo = light * leaf_factor * health_factor
-            leaf_factor = min(1.0, len(plant.foliar_plots) / 5.0)
-            photo = (leaf_factor * plant.part_racinaire
-                     / (K_EXSUD * EXSUD_REGIME_REF
-                        * parametres_bilan(plant.plant_class)["photo_max"]))
-            if photo <= 0.0:
-                continue
-
-            exudate = EXUDATE_BASE * photo
-            roots = [(r, c) for (r, c) in plant.root_plots
-                     if 0 <= r < eco.rows and 0 <= c < eco.cols]
-            if not roots:
-                roots = [plant.position]
-            micro_share = exudate * (1.0 - EXUDATE_OM_SHARE) / len(roots)
-            om_share    = exudate * EXUDATE_OM_SHARE / len(roots)
-            for r, c in roots:
-                micro_norm = min(1.0, eco.microbiome.at_plot(r, c) / 3.0)
-                eco.microbiome.add(r, c, micro_share * (1.0 - micro_norm))
-                eco.deposer_litiere(r, c, "diffus", om_share)
-                deposited_total += micro_share * (1.0 - micro_norm) + om_share
-
-        if deposited_total > 0.001:
-            log.append(f"    🦠 Exsudats → microbiome/om +{deposited_total:.3f} "
-                       f"(boucle rhizosphère)")
-        return log
-
     def _update_physiology(self, tile, eco, nebulosite=1.0, pluie_event=0.0):
         """
         Mise à jour des mémoires physiologiques des plantes.
@@ -434,7 +372,12 @@ class CroissanceMixin:
             # `maj_pourriture`) → un hôte affaibli attaqué durablement peut mourir.
             # + ASPHYXIE (stress au bilan ③) : l'excès d'eau soutenu fait mourir les
             # radicelles (même pourriture du chevelu) au lieu de crans de vitalité.
-            pression = pression_parasite(plant, eco)
+            # Parasite et allélopathie (plus bas) sont RESSENTIS au même moment que la
+            # nourriture, juste après le prélèvement (sous-sol commun ③) : la terre
+            # lassée d'une voisine déjà passée aurait bougé. Repli : physiologie seule.
+            allelo_rac, pression = (plant.terre_sentie
+                                    or (allelopathie_sentie(plant, eco),
+                                        pression_parasite(plant, eco)))
             maj_pourriture(plant, pression, pression_asphyxie(plant, exces_stress > 0.0))
             rong = min(1.0, eco.category_density("herbivore_vertebre", r, c)
                        + pression)
@@ -465,15 +408,11 @@ class CroissanceMixin:
             # son GAIN de croissance escompté (jamais sa santé décrémentée — philo #2).
             # On lit la concentration MOYENNE de l'allélopathie EFFECTIVE de CETTE espèce
             # (`allelo_effectif` = ambiant + AUTOTOXICITÉ si la plante EST l'émetteur
-            # récurrent du plot — la monoculture fatigue SA propre croissance) sur
-            # l'empreinte RACINAIRE déjà dérivée (`plant.root_plots`, dans la tuile) ;
+            # récurrent du plot — la monoculture fatigue SA propre croissance) sous
+            # ses racines, chez la voisine comprise (`allelo_rac`, lue ci-dessus) ;
             # f_croissance ∈ [1−ESC_MAX, 1]
             # rabote la PRODUCTION du bilan (② : plus la cible du growth_factor
             # directement — elle suit le surplus, qui en hérite). Champ nul → 1.0.
-            roots = [(rr, cc) for (rr, cc) in plant.root_plots
-                     if 0 <= rr < eco.rows and 0 <= cc < eco.cols] or [(r, c)]
-            allelo_rac = sum(eco.allelo_effectif(rr, cc, plant.plant_class)
-                             for (rr, cc) in roots) / len(roots)
             f_allelo = _f_croissance_allelo(allelo_rac,
                                             plant.plant_class.allelopathie_sensibilite)
             # Escompte de NUTRITION (D120 ②) : une racine qui explore un sol vidé SOUS

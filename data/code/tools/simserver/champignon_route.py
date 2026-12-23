@@ -17,11 +17,13 @@ from sim.champignon_role import role_carpophore
 from .mots import repas_en_mots   # la façade dit le goût, le pont dit la force et le ventre
 
 
-def carpophores_compacts(gs: dict, tile, pluie_prec: bool | None = None) -> list:
+def carpophores_compacts(gs: dict, tile, pluie_prec: bool | None = None,
+                         racines: dict | None = None) -> list:
     """Bloc `carpophores` d'une tuile au format COMPACT du snapshot :
     `[r, c, x_frac, y_frac, densite, rôle, espèce, slot]` (cf. serialize.py). Source
-    unique : le snapshot ET la réponse du geste debug `carpophore` (D112 ②)."""
-    carpos, racines = carpophores_tuile(gs, tile, pluie_prec)
+    unique : le snapshot ET la réponse du geste debug `carpophore` (D112 ②).
+    `racines` : cf. `carpophores_tuile`."""
+    carpos, racines = carpophores_tuile(gs, tile, pluie_prec, racines)
     eco = gs["eco"][tile.tile_id]
     return [[k.row, k.col, round(k.x_frac, 3), round(k.y_frac, 3),
              round(k.densite, 3), role_carpophore(eco, racines, k.row, k.col),

@@ -12,6 +12,7 @@ déjà dense). Aucun état propre : opère sur `self`. Comportement bit-identiqu
 from __future__ import annotations
 import math
 
+from fields.sous_sol import releve_de
 from fields.seedbank import SEED_OM_FACILITATION_REF
 from .constants import *          # SOIL_SIGNATURE, SOIL_*_RATE, VIT_W_*…
 
@@ -76,11 +77,10 @@ class SolMixin:
 
         Le sol ne peut pas être réinitialisé instantanément.
         """
-        # Contributions de signature par plot, préparées en UNE passe sur les
-        # plantes (FLUIDITÉ AN 2 ②) : avant, chaque plot reparcourait toutes les
-        # plantes (plots × plantes, ~150 × 650 par tuile). Les contributions d'un
-        # plot sont rangées dans l'ORDRE des plantes → même somme flottante.
-        contribs = _signatures_par_plot(plants)
+        # Signature par plot, préparée en UNE passe sur les plantes (FLUIDITÉ AN 2
+        # ②) : avant, chaque plot reparcourait toutes les plantes (plots × plantes,
+        # ~150 × 650 par tuile).
+        signatures = _signatures_par_plot(self, plants)
         for r in range(self.rows):
             for c in range(self.cols):
                 micro = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_RHYTHM_REF)
@@ -90,10 +90,7 @@ class SolMixin:
                                   self.om_stable.at_plot(r, c)) / 5.0)
 
                 # Signature des plantes sur ce plot
-                sig = 0.0
-                for v in contribs.get((r, c), ()):
-                    sig += v
-                sig = max(-0.2, min(0.2, sig))
+                sig = max(-0.2, min(0.2, signatures.get((r, c), 0.0)))
 
                 # Cible écologique
                 target = (micro * 0.4 + fert * 0.2
@@ -176,19 +173,16 @@ class SolMixin:
         return total / n
 
 
-def _signatures_par_plot(plants: list) -> dict[tuple, list[float]]:
-    """Plot → contributions « microbiome » des plantes VIVANTES qui l'occupent
-    (par leur plot-foyer OU leur empreinte racinaire), dans l'ordre de `plants`.
-    Une plante contribue au plus une fois par plot (le test d'origine était un
-    OU) — d'où l'ensemble `{position} ∪ root_plots`."""
-    contribs: dict[tuple, list[float]] = {}
-    for p in plants:
-        if not p.is_alive:
-            continue
-        family_sig = SOIL_SIGNATURE.get(p.plant_class.family, {})
-        v = family_sig.get("microbiome", 0.0) * 0.5
-        plots = set(p.root_plots)
-        plots.add(p.position)
-        for plot in plots:
-            contribs.setdefault(plot, []).append(v)
-    return contribs
+def signature_microbiome(plante):
+    """Lecture du relevé des racines : ce qu'une plante imprime au microbiome d'un plot
+    (signature de sa famille), None si elle n'imprime rien."""
+    v = SOIL_SIGNATURE.get(plante.plant_class.family, {}).get("microbiome", 0.0) * 0.5
+    return v or None
+
+
+def _signatures_par_plot(eco, plants: list) -> dict[tuple, float]:
+    """Plot → somme des signatures des racines vivantes qui y vont, tuiles voisines
+    comprises, chacune à la mesure de sa densité."""
+    releve = releve_de(eco, plants, signature_microbiome)
+    return {plot: math.fsum(v * densite for v, densite in releve[numero])
+            for plot, numero in eco.sous_sol.parcelles() if numero in releve}

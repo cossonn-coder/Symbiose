@@ -5,6 +5,10 @@ les callbacks complexes enregistrés (`basil_companion_check`), `apply_mutations
 (mutations → effet réel sur tuiles/champs + log) et `resolve_plant_turn` (tous
 les effets d'une plante pour un trigger).
 
+Les apports à la terre (`InjectField`) d'un tour de plante ne sont PAS écrits ici :
+`resolve_plant_turn` les rend, et le tick les écrit quand toutes les tuiles ont calculé
+les leurs (`sim/engine/apports.py`), car une racine dépose aussi chez la voisine.
+
 Philosophie : jamais bonus/malus directs sur les plantes — flux → contrainte
 écologique → réponse émergente. Déterminisme (philo #3) : les tirages discrets
 passent par `_hash_noise(seed, week·K, r, c)`, jamais de RNG live (canaux
@@ -16,6 +20,7 @@ from __future__ import annotations
 from plants import PlantInstance, EFFECT_REGISTRY, register_effect
 from world import Tile
 from fields import _hash_noise, VITALITE_STEP
+from fields.sous_sol import racines_de, recoit, teneur
 from .mutations import (AddRondelle, RemoveRondelle, ReduceHealth, PerteTissus, Oidium, AddScore,
                         InjectField, PropagateDisease, Notification, Mutation)
 
@@ -91,26 +96,29 @@ def resolve(effect: dict, plant: PlantInstance, tile: Tile,
         if gene is not None:
             amount *= plant.gene(gene)
         if cible == "local" and eco:
-            # Enrichissement spatial (chantier B) : réparti sur l'empreinte
-            # racinaire, pas sur le seul plot central. On répartit (share),
-            # sans dupliquer la quantité totale.
-            plots = [(rr, cc) for (rr, cc) in plant.root_plots
-                     if 0 <= rr < eco.rows and 0 <= cc < eco.cols]
-            if not plots:
-                plots = [(r, c)]
-            share = amount / len(plots)
+            # Enrichissement spatial (chantier B) : réparti sur les racines, pas sur
+            # le seul plot central, plus dense au pied (sous-sol commun ③). Les poids
+            # font 1 : la quantité totale n'est pas dupliquée. Une racine sous l'allée
+            # ou chez la voisine y dépose sa part ; sans champ pour la recevoir (vie du
+            # sol, allélopathie, pH sous une allée), cette part est perdue.
             # Clé optionnelle `sature_a` (D126 ①) : le flux décroît linéairement avec
             # le champ qu'il nourrit, plein à 0, nul à `sature_a`. C'est le frein de
             # nodulation d'une légumineuse sur sol déjà riche. Sans la clé, flux constant.
             sature_a = effect.get("sature_a")
-            champ = eco.get_field(variable) if sature_a is not None else None
-            for rr, cc in plots:
-                part = share
-                if champ is not None:
-                    part *= max(0.0, 1.0 - champ.at_plot(rr, cc) / sature_a)
+            racines = racines_de(plant, eco)
+            sol = eco.sous_sol.sous_sol
+            for cellule, poids in racines:
+                if not recoit(sol, cellule, variable):
+                    continue
+                part = amount * poids
+                if sature_a is not None:
+                    part *= max(0.0, 1.0 - teneur(sol, cellule, variable) / sature_a)
                     if part <= 0.0:
                         continue
-                mutations.append(InjectField(tile.tile_id, variable, part, rr, cc,
+                chez, rr, cc = sol.adresse(cellule)
+                nom = (tile.tile_id if chez is eco
+                       else None if chez is None else chez.tile_id)
+                mutations.append(InjectField(nom, variable, part, rr, cc,
                                              source=f"{plant.name}"))
         elif cible == "global" and eco:
             mutations.append(InjectField(tile.tile_id, variable, amount,
@@ -365,9 +373,14 @@ def apply_mutations(mutations: list, game_state: dict) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def resolve_plant_turn(plant, tile, game_state, trigger):
+    """Tous les effets d'une plante pour un déclencheur. Rend `(apports, log)`. Les
+    `apports` (`InjectField`) restent À ÉCRIRE par l'appelant, une fois que toutes les
+    plantes du jardin ont calculé les leurs sur le même sol ; le reste est appliqué."""
     all_effects = plant.plant_class.get_all_effects(plant.plant_class, plant.current_stage)
     all_mutations = []
     for effect in all_effects:
         all_mutations.extend(resolve(effect, plant, tile, game_state, trigger))
-    log = apply_mutations(all_mutations, game_state)
-    return all_mutations, log
+    apports = [m for m in all_mutations if isinstance(m, InjectField)]
+    log = apply_mutations([m for m in all_mutations if not isinstance(m, InjectField)],
+                          game_state)
+    return apports, log

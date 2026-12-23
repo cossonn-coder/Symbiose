@@ -34,6 +34,7 @@ from fields.ecofields import (UPTAKE_MICRO_BONUS, MYCO_P_BONUS, bell,
                              CHLOROSE_PH, SEUIL_ACIDOPHILE, CHLOROSE_MALUS,
                              MICROBE_EFFECT_REF)
 from fields.ecofields.uptake import myco_effectif
+from fields.sous_sol import racines_de
 
 FIELD_NORM = 3.0   # normalisation canonique des champs fertilite/microbiome (cf. EcoFields)
 
@@ -57,10 +58,11 @@ def maturite(plant) -> float:
 def qi_local(plant, eco) -> float:
     """Qi territorial sous l'empreinte racinaire ∈ [0, 1] (spec §4) — « puiser ».
     Lit la nutrition (loi de Liebig : le MINIMUM de N/P/K, ③) et `microbiome` sur
-    chaque plot de `plant.root_plots` via l'EcoField, en MIROIR de `plant_uptake`
+    chaque cellule où vont les racines, en MIROIR du prélèvement
     (microbiome riche → meilleure assimilation, bonus borné `UPTAKE_MICRO_BONUS`).
-    Moyenne sur l'empreinte, clampée [0, 1]. Empreinte vide ⇒ repli sur le
-    plot-foyer. Read-only : aucun `add`, donc aucun prélèvement réel — c'est une
+    Moyenne pondérée par les racines, denses au pied, clampée [0, 1] : tuile voisine et
+    terre hors tuile comprises (`fields/sous_sol`, D195).
+    Read-only : aucun `add`, donc aucun prélèvement réel — c'est une
     lecture, pas l'uptake.
 
     Modulé par la FENÊTRE pH d'espèce (tronçon ⑤) : la cloche `bell(ph_local,
@@ -70,9 +72,8 @@ def qi_local(plant, eco) -> float:
     CHLOROSE_MALUS). Défauts NEUTRES (`ph_tol` large) ⇒ `bell ≈ 1.0`, aucun
     acidophile ⇒ pas de chlorose : façade inchangée pour les espèces non
     spécifiées (et le golden ne lit JAMAIS cette façade — cf. en-tête module)."""
-    plots = plant.root_plots or [plant.plot_foyer]
     total = 0.0
-    ph_sum = 0.0
+    ph_local = 0.0
     # FAIM D'AZOTE NEUTRALISÉE pour la carnivore (hydrologie & marécages ⑥) : son
     # azote vient des PROIES (le puits `_tick_carnivore` sur `moustique`), pas du sol
     # → le N édaphique ne la LIMITE plus. On retire donc N de la loi de Liebig pour
@@ -83,25 +84,25 @@ def qi_local(plant, eco) -> float:
     # défaut `carnivore=False` → minimum N/P/K inchangé (aucune carnivore au smoke).
     carnivore = getattr(plant.plant_class, "carnivore", False)
     gm = plant.gene("mycorhization")
-    for (r, c) in plots:
+    racines = racines_de(plant, eco)
+    sol = eco.sous_sol.sous_sol
+    for cellule, poids in racines:
+        n, p, k, vie, reseau, ph = sol.chimie(cellule)
         # ③ MYCORHIZE (miroir de `plant_uptake`) : là où le réseau touche la racine,
         # le P EFFECTIVEMENT prélevable est amplifié (P SEULEMENT). La façade doit
         # suivre l'uptake réel sinon la vigueur perçue ment — mais c'est une LECTURE,
         # aucune mutation de champ (read-only, cf. en-tête module).
-        p_eff = eco.p.at_plot(r, c) * (1.0 + MYCO_P_BONUS * myco_effectif(
-            eco.mycelium.at_plot(r, c), gm))           # × gène mycorhization (D139 ④)
-        nutri = (min(p_eff, eco.k.at_plot(r, c)) if carnivore
-                 else min(eco.n.at_plot(r, c), p_eff, eco.k.at_plot(r, c)))
+        p_eff = p * (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm))   # × gène
+        nutri = min(p_eff, k) if carnivore else min(n, p_eff, k)  # mycorhization (D139 ④)
         fert = min(1.0, nutri / FIELD_NORM)
-        micro = min(1.0, eco.microbiome.at_plot(r, c) / MICROBE_EFFECT_REF)
-        total += fert * (1.0 + micro * UPTAKE_MICRO_BONUS)
-        ph_sum += eco.ph.at_plot(r, c)
-    ph_local = ph_sum / len(plots)
+        micro = min(1.0, vie / MICROBE_EFFECT_REF)
+        total += poids * fert * (1.0 + micro * UPTAKE_MICRO_BONUS)
+        ph_local += poids * ph
     fenetre = bell(ph_local, plant.plant_class.ph_opt, plant.plant_class.ph_tol)
     chlorose = (CHLOROSE_MALUS
                 if plant.plant_class.ph_opt < SEUIL_ACIDOPHILE and ph_local > CHLOROSE_PH
                 else 1.0)
-    return max(0.0, min(1.0, total / len(plots))) * fenetre * chlorose
+    return max(0.0, min(1.0, total)) * fenetre * chlorose
 
 
 def vigueur_plante(plant, eco) -> float:

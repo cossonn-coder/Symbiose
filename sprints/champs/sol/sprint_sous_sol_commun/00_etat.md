@@ -7,7 +7,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 |---|---|---|---|
 | 01 | `01_boucle_en_deux_temps.md` | INCHANGÉ (`bce813af…`) | fait le 2026-12-23 |
 | 02 | `02_cellules_et_partage.md` | re-figé (`9ad34c6c…`), annoncé | fait le 2026-12-23 |
-| 03 | `03_tout_suit_les_racines.md` | re-figé, annoncé | à faire |
+| 03 | `03_tout_suit_les_racines.md` | re-figé (`a2ffc92d…`), annoncé | fait le 2026-12-23 |
 | 04 | `04_place_en_surface.md` | re-figé, annoncé | à faire |
 | 05 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
@@ -40,6 +40,28 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
   oublié par le prototype, gardé ; sommes en `math.fsum`, sinon l'ordre changeait le dernier chiffre.
 - `plants/base/instance.py` passe à 302 lignes de code, `container.py` à 321 (deux champs, un champ) : bande de vigilance, une seule responsabilité chacun.
 
+## Fait au 03 (2026-12-23, en deux fois : premier agent coupé à 20:49, relu et terminé par un second)
+- **Donner** : `sim/engine/apports.py` (effets hebdo, étape 7 ; exsudats, 8b), écrits par `fields/sous_sol/depots.py`, une écriture par cellule et par champ. `resolve_plant_turn` n'écrit plus les `InjectField`, il les REND ;
+  `InjectField.tile_id` = la tuile qui reçoit, `None` = terre hors tuile. Ceux des étapes 10 et 11 attendent la fin de la seconde passe.
+- **Voir ses voisines** : `fields/sous_sol/presence.py`. `figer(game_state, lecture…)` relève tout le jardin une fois par passe, `releve_de(eco, plantes, lecture)` le relit ; hors du tick ou en pot, il relève les seules plantes données.
+  Lecteurs : pivots, campagnol, signature du microbiome, terre lassée. Densité = poids × nombre de cellules, 1 en moyenne.
+- **Ressentir** : `moyenne_racines(plante, eco, lire, hors)`. `plant.terre_sentie` = (allélopathie, parasite), posée avec `nutrition_sentie`. `qi_local`, chlorose, voix et champignons lisent les mêmes cellules.
+- **L'index existe dès l'ouverture du moteur** (`Engine.__post_init__`), pour une bouchée ou une voix d'avant la première semaine. Six bancs posent leur ceinture APRÈS : `sous_sol_du_monde` la relit donc à chaque accès (défaut du premier jet, corrigé).
+- Hors de la liste du kickoff, et pourquoi : `effects/mutations.py` (tuile qui reçoit), `bilan.py` (un commentaire citait l'ancien fichier), `serialize.py`, `champignon_route.py`, `debug_pont.py` (un seul relevé pour tout le jardin au lieu d'un par tuile),
+  `test_vieillesse_cycle.py` (appelle `_exsuder`, `_apply_exudates` ne s'appelle plus seule ; mêmes vérifications).
+- **Golden** `9ad34c6c…` → `a2ffc92d…`. Premier écart en semaine 2, dans la vie du sol : ce sont les exsudats, denses au pied et perdus sous l'allée. Après deux ans : 65 plantes, mêmes espèces ; vie du sol −1,3 %, structure −0,7 %,
+  eau −0,7 %, N +0,4 %, P −0,2 % [n=1 monde]. L'ordre des lignes du journal change aussi (les apports viennent après les effets immédiats).
+- **Population** re-figée `768e2eab…`. Sa référence `84cba4d0…` était périmée AVANT le sprint ; l'écart se compte depuis `b20a517c…` (`de86739c…` après le 02) : 13 guildes sur 20 bougent, de 0,0002 au plus en moyenne [semaine 60, n=1 monde] ;
+  le campagnol change de place dans la tuile, jusqu'à 0,09 d'écart sur une parcelle [même mesure]. Vigueur inchangée.
+- Preuves : `tests/test_racines_donnent.py`, 30 vérifications, dont une année tuiles à l'envers au bit près. 174 suites lancées (sans `test_epaisseur_500ans`), rouges = `test_peripherie` et `test_infobulle_vivant`, mêmes erreurs qu'avant.
+  Les 49 bancs tournent [2 semaines, graine 42]. Pont : mêmes plantes, mêmes champs avec ou sans snapshot [30 semaines, graines 42 et 7].
+- La seconde passe n'écrit que `soil_memory` et `autotox` parmi les 11 champs de sol suivis [`full`, 104 semaines, graine 42] : `clonal.py`, qui y lit `qi_local`, donc la terre d'en face, ne dépend pas de l'ordre des tuiles.
+- **Cinq ans, `full`, avec et sans lancés ensemble** (graines 42 / 7 / 2026, an 5 [n=1 partie par graine]) : plantes 281 → 297, 240 → 212, 183 → 150 ; arbres (`PerennialWoody`, sans les arbustes comptés au 02) 18 → 17, 14 → 13, 18 → 18 ;
+  tick 1294 → 1338, 1125 → 1061, 1136 → 1063 ms [VM, six parties à la fois : ne comparer que par paire] ; prélèvement 118 → 124, 94 → 89, 92 → 90 ms ; relevés des racines 3 à 6 ms.
+- Le bambou s'éteint à la graine 2026 (20 → 0) : rien ne désigne le tronçon. Il s'éteint aussi à la graine 3, avec et sans, et passe tantôt au-dessus, tantôt au-dessous [8 graines, 3 ou 5 ans].
+- **Pommier de bord** : Qi 0,061 → 0,209, 0,065 → 0,219, 0,047 → 0,167, 0,058 → 0,199 [graines 42, 7, 1, 99 ; semaine 52, 1 pied]. Ce que D195 attendait ; une pomme mangée rend donc davantage de Vigueur.
+- Tailles : `resources.py` 378 (379 avant), `instance.py` 303 : bande de vigilance, une seule responsabilité chacun.
+
 ## Vérifié au code le 2026-12-23
 - `sim/engine/boucle.py` (AVANT le 01) : une tuile après l'autre ; les tuiles ne se lisent pas entre elles pendant la boucle (merle, caches, mulot passent après). Étape 8 = `_apply_uptake`.
 - Le golden hache le JOURNAL ligne à ligne et l'état final (`tests/test_golden.py`). Autres empreintes : `tests/population_hash.txt`, `tests/vigueur_hash.txt`.
@@ -63,9 +85,14 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 - `population_hash.txt` périmé (ci-dessus). `autotoxicite.emetteur_du_plot` n'est appelée par personne. D195 (`DETTE.md`) : `qi_local` et `chlorose` lisent 0 hors de la tuile, le 03 le répare.
 - Deux suites déjà rouges avant le 01, échec identique après : `test_peripherie` (70/71, « toutes les autres guildes restent à 0.0 ») et `test_infobulle_vivant` (`KeyError: 'seed'`, le test ne pose pas de graine).
 - Outils à mettre à jour, non touchés au 01 : le skill `/curator` (`~/.claude/skills/curator/scripts/`, `profile_cost.py` et `ablate.py`) ne connaît que `tick_semaine` et `boucle`, il ne verrait que deux grosses phases ; `epic_sous_sol/mesures/chrono_tick.py` (mêmes étapes lues dans `tick_semaine`) et `releve_vraie_vitesse.py` (remplace `Bo.emettre_ramets`).
+- **Trouvé au 03** : la terre lassée monte un peu, +3 à +18 % sur les huit graines [n=1 partie par graine, 3 ou 5 ans]. Cause probable, non mesurée : l'émettrice retenue est la plus dense, voisines comprises, et non plus la première de la liste.
+- **Trouvé au 03** : la vie du sol baisse de 2 à 8 % sur sept graines, monte de 15 % sur la huitième [n=1 partie par graine, 3 ou 5 ans]. Cause probable, non mesurée : sucres perdus sous l'allée, dépôt du pied freiné par la saturation.
+- `test_infobulle_vivant` passe en entier (31/31) si l'on pose une graine dans son faux monde [essai hors dépôt] : une ligne de test à corriger, pas un défaut du jeu.
+- Lire le jardin (voix, champignons) peut créer une cellule hors tuile, à l'équilibre : 208 cellules contre 205 [30 semaines, graine 42]. Ni les plantes ni les champs n'en changent.
+- `docs/meta/architecture.md` décrit encore les racines bornées à la tuile (parts égales) : à reprendre à la clôture.
 
 ## Mesurer
 Monde `full`, automate éteint, graines 42, 7, 2026, lancées ENSEMBLE et en arrière-plan ; charge de la machine par `uptime` seul. Jamais `test_epaisseur_500ans`.
 
 ## §REPRISE
-02 fait, golden re-figé `9ad34c6c…`. Prochain geste : tronçon 03 (`03_tout_suit_les_racines.md`), qui re-fige aussi la population (compter l'écart depuis `b20a517c…`, `de86739c…` après le 02).
+03 fait, golden re-figé `a2ffc92d…`, population `768e2eab…`. Prochain geste : tronçon 04 (`04_place_en_surface.md`), qui re-fige le golden (levées).

@@ -6,6 +6,7 @@ Inclut les constantes de calibrage propres à ces fonctions (fruit, fongivore,
 rosée, scission ravageur/auxiliaire, ruche). Extrait de `population.py`
 (scission /refactor 2026-06-30).
 """
+from math import fsum
 from typing import Callable
 
 from fields.population.constants import (
@@ -19,8 +20,8 @@ from fields.population.constants import (
 # L'herbivore vertébré (campagnol) ne broute PAS le feuillage : il ronge les
 # ORGANES SOUTERRAINS (racines, bulbes, tubercules) et la jeune écorce ligneuse au
 # collet. Sa ressource se lit donc sur l'empreinte RACINAIRE des plantes
-# (`p.root_plots`, mémoïsée) — pas foliaire —, pondérée par la PALATABILITÉ de
-# l'organe selon la famille : les bulbes (Amaryllidaceae) et les racines charnues
+# (`fields.sous_sol`, tuiles voisines comprises) — pas foliaire —, pondérée par la
+# PALATABILITÉ de l'organe selon la famille : les bulbes (Amaryllidaceae) et les racines charnues
 # sont les mets de choix, le jeune ligneux (écorce tendre) est rongé au collet, le
 # reste (herbe, feuillage) compte peu en souterrain. Placeholders, calibrage
 # post-test (comme les autres guildes, §5.6). Normalisé par ROOT_REF.
@@ -348,25 +349,28 @@ def _root_palatability(plant) -> float:
     return pref
 
 
+def appetence_racinaire(plant) -> float | None:
+    """Lecture du relevé des racines : ce qu'elles valent pour le campagnol, santé ×
+    palatabilité de l'organe. None : rien à ronger (semis, plante sans attrait)."""
+    if plant.current_stage < 1:
+        return None
+    w = plant.vitalite * _root_palatability(plant)
+    return w if w > 0.0 else None
+
+
 def _racine_grid(eco, tile, plants) -> list[list[float]]:
     """Ressource du campagnol (herbivore vertébré, ①) = biomasse racinaire perçue
-    sous l'empreinte SOUTERRAINE (`p.root_plots`, mémoïsée) des plantes vivantes,
-    pondérée santé × palatabilité de l'organe (`_root_palatability`), normalisée par
+    sous l'empreinte SOUTERRAINE des plantes vivantes, celles des tuiles voisines
+    comprises, plus dense au pied (`appetence_racinaire` × densité), normalisée par
     ROOT_REF. Distincte du feuillage (`_foliage_grid`) : le rongeur creuse là où il y
     a des racines charnues/bulbes/écorce, pas là où il y a des feuilles."""
+    # Import paresseux : `fields.sous_sol` lit `fields.ecofields`, qui importe ce paquet.
+    from fields.sous_sol import releve_de
+    releve = releve_de(eco, plants, appetence_racinaire)
     g = _zero_grid(eco.rows, eco.cols)
-    for p in plants:
-        if not p.is_alive or p.current_stage < 1:
-            continue
-        w = p.vitalite * _root_palatability(p)
-        if w <= 0.0:
-            continue
-        for (r, c) in p.root_plots:
-            if 0 <= r < eco.rows and 0 <= c < eco.cols:
-                g[r][c] += w
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = min(1.0, g[r][c] / ROOT_REF)
+    for (r, c), numero in eco.sous_sol.parcelles():
+        if numero in releve:
+            g[r][c] = min(1.0, fsum(w * d for w, d in releve[numero]) / ROOT_REF)
     return g
 
 

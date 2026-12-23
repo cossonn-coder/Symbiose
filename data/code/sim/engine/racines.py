@@ -10,6 +10,7 @@ Deux lectures PURES, appelées par le tick (aucun état neuf, rien à sauver) :
    les DONNÉES du registre fongique (`fields/fongique.py`, `parasite=True`, `hotes`
    = familles ou noms d'espèce) : jamais « armillaire » ni « cerisier » en dur.
        pression = PARASITE_K × mycélium moyen sous les racines × faiblesse
+   Moyenne pondérée, dense au pied, tuiles voisines comprises (sous-sol commun ③).
    faiblesse ∈ [0,1] : 0 tant que la plante est SAINE (vitalité > SEUIL_SAIN — même
    porte que la niche de fructification ③, labels `"!"`), 1 au seuil « malade ».
    Un hôte vigoureux n'est JAMAIS attaqué. Elle s'AJOUTE à la pression du campagnol
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 from fields.ecofields.uptake import facteur_racinaire, myco_effectif
 from fields.fongique import REGISTRE_FONGIQUE
+from fields.sous_sol import moyenne_racines
 from plants.base.instance import SEUIL_SAIN, SEUIL_AFFAIBLI
 from fields import ASPHYXIE_HEALTH_SEUIL
 
@@ -96,9 +98,7 @@ def pression_parasite(plant, eco) -> float:
     f = faiblesse(plant)
     if f <= 0.0:
         return 0.0
-    plots = [(r, c) for (r, c) in plant.root_plots
-             if 0 <= r < eco.rows and 0 <= c < eco.cols] or [plant.position]
-    myc = sum(eco.mycelium.at_plot(r, c) for (r, c) in plots) / len(plots)
+    myc = moyenne_racines(plant, eco, lambda chez, r, c: chez.mycelium.data[r][c])
     return min(1.0, PARASITE_K * myc * f)
 
 

@@ -4,8 +4,8 @@ RÔLE LOCAL d'un carpophore (INFO-BULLE DU VIVANT ①, D110 b).
 Spec : `docs/narration/semiologie/conception_infobulle_vivant.md` §2 décision 4.
 
 Le réseau mycélien a 3 rôles au moteur (sprint mycélium) : saprophyte du bois mort,
-mycorhize des racines (boost P de `fields/ecofields/uptake.py`, lu sur les
-`root_plots` des plantes vivantes), liant de l'humus stable. Un carpophore ne dit
+mycorhize des racines (boost P de `fields/ecofields/uptake.py`, lu sous les racines
+des plantes vivantes), liant de l'humus stable. Un carpophore ne dit
 QUE ce qui se passe SOUS LUI, dans cet ordre de priorité :
   1. bois frais au plot (`eco.bois_fresh_at > 0`)        → `b` « décompose le bois mort » ;
   2. sinon racines vivantes exploitant le plot          → `r` « relie les racines » ;
@@ -13,13 +13,14 @@ QUE ce qui se passe SOUS LUI, dans cet ordre de priorité :
 Codes courts = clés de `signes_corpus.CHAMPIGNON_ROLE` (texte côté corpus).
 
 LECTURE PURE, hors tick (appelé par le snapshot) → golden NEUTRE. Les plots racinés
-se construisent UNE fois par tuile et par snapshot (`plots_racines`), jamais par
-carpophore. `eco` et les plantes sont lus par duck-typing ; la météo (pure) sert
+se construisent UNE fois par snapshot pour tout le jardin (`racines_du_jardin`), jamais
+par carpophore. `eco` et les plantes sont lus par duck-typing ; la météo (pure) sert
 au gate « après la pluie » de la fructification (D111 ③).
 """
 from __future__ import annotations
 
 from fields.ecofields.constants import PLUIE_APPORT
+from fields.sous_sol import jardin_du_monde, relever, sous_sol_du_monde
 from sim.weather import weather_state
 
 ROLE_BOIS = "b"
@@ -29,7 +30,7 @@ ROLE_HUMUS = "h"
 
 def plots_racines(plants) -> set:
     """Ensemble des plots `(r, c)` exploités par les racines d'au moins une plante
-    VIVANTE — la même empreinte (`root_plots`) que l'uptake mycorhizien."""
+    VIVANTE, pour des plantes SANS jardin autour (essai). En jeu : `racines_du_jardin`."""
     plots: set = set()
     for p in plants:
         if p.is_alive:
@@ -37,27 +38,42 @@ def plots_racines(plants) -> set:
     return plots
 
 
+def _labels(p) -> list:
+    """Labels d'une plante pour la niche des champignons (D111 ③) : sa FAMILLE et son NOM
+    d'espèce (les hôtes du registre fongique s'écrivent dans l'un ou l'autre) ; une plante
+    affaiblie ajoute aussi ces labels préfixés `"!"` (niche des parasites,
+    `fields/fongique.py`)."""
+    cls = p.plant_class
+    labels = [lab for lab in (getattr(cls, "family", None), cls.name) if lab]
+    if p.etat != "sain":
+        labels += ["!" + lab for lab in labels]
+    return labels
+
+
 def racines_par_plot(plants) -> dict:
-    """Plot `(r, c)` → labels des racines VIVANTES qui l'exploitent (D111 ③) : la
-    FAMILLE et le NOM d'espèce de chaque plante (les hôtes du registre fongique
-    s'écrivent dans l'un ou l'autre) ; une plante affaiblie ajoute aussi ces labels
-    préfixés `"!"` (niche des parasites, `fields/fongique.py`). Une fois par tuile."""
+    """Plot `(r, c)` → labels des racines VIVANTES qui l'exploitent, pour des plantes SANS
+    jardin autour (essai, plantes factices). En jeu : `racines_du_jardin`."""
     out: dict = {}
     for p in plants:
-        if not p.is_alive:
-            continue
-        cls = p.plant_class
-        labels = [lab for lab in (getattr(cls, "family", None), cls.name) if lab]
-        if p.etat != "sain":
-            labels += ["!" + lab for lab in labels]
-        for plot in p.root_plots:
-            out.setdefault(plot, set()).update(labels)
+        if p.is_alive:
+            for plot in p.root_plots:
+                out.setdefault(plot, set()).update(_labels(p))
     return out
+
+
+def racines_du_jardin(game_state: dict) -> dict:
+    """Tuile → {plot → labels des racines vivantes qui l'exploitent}, celles des tuiles
+    voisines comprises. Un seul relevé pour tout le jardin : à partager entre tuiles."""
+    releve = relever(jardin_du_monde(game_state), _labels)
+    fenetres = sous_sol_du_monde(game_state).fenetres
+    return {tile.tile_id: {plot: {lab for labels, _ in releve[numero] for lab in labels}
+                           for plot, numero in fen.parcelles() if numero in releve}
+            for tile, fen in zip(game_state["tiles"], fenetres)}
 
 
 def role_carpophore(eco, racines: set, r: int, c: int) -> str:
     """Code du rôle local du réseau au plot `(r, c)` (priorité bois > racines >
-    humus). `racines` = `plots_racines(…)` ou `racines_par_plot(…)` (lu par `in`)."""
+    humus). `racines` = les plots racinés de la tuile (lu par `in`)."""
     if eco.bois_fresh_at(r, c) > 0:
         return ROLE_BOIS
     if (r, c) in racines:

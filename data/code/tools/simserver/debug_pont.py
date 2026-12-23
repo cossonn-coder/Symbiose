@@ -22,6 +22,7 @@ from sim.signes_corpus import SIGNES
 from fields.faune_encyclo import FAUNE_ENCYCLO
 from fields.fongique import REGISTRE_FONGIQUE
 from sim.champignon_manger import pousser_debug
+from sim.champignon_role import racines_du_jardin
 from sim.outils_objets import dispenser   # outils d'office au forçage (outils incarnés ①)
 
 from .champignon_route import carpophores_compacts
@@ -111,6 +112,7 @@ def pousser_carpophore(game_state: dict, tile_id, r, c, espece: str = "psilocybe
             or not (0 <= r < eco.rows and 0 <= c < eco.cols)):
         return {"ok": False, "error": f"plot hors tuile : {(r, c)!r}"}
     pousser_debug(game_state, tile_id, r, c, espece)
+    racines = racines_du_jardin(game_state)
     return {"ok": True, "espece": espece,
-            "carpophores": {t.tile_id: carpophores_compacts(game_state, t)
+            "carpophores": {t.tile_id: carpophores_compacts(game_state, t, racines=racines)
                             for t in game_state["tiles"]}}

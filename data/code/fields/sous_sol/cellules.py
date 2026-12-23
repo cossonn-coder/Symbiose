@@ -66,6 +66,11 @@ class Fenetre:
             return self.base + r * self.eco.cols + c
         return None
 
+    def parcelles(self):
+        """((r, c), numéro) de chaque parcelle de cette tuile."""
+        plots = ((r, c) for r in range(self.eco.rows) for c in range(self.eco.cols))
+        return zip(plots, count(self.base))
+
 
 def _se_chevauchent(a, b) -> bool:
     """Deux tuiles `(eco, ox, oy)` partagent-elles du terrain ?"""
@@ -97,6 +102,7 @@ class SousSol:
         self.lieux: list[tuple] = []      # numéro → (eco, r, c), parcelles des tuiles
         self.monde: list[tuple] = []      # numéro → (ligne, colonne) dans le monde
         self.fenetres: list[Fenetre] = []
+        self.releves: dict = {}           # racines de tout le jardin, figées par le tick
         self._numeros: dict = {}          # (ligne, colonne) → numéro, None sous la maison
         for (eco, ox, oy), isolee in zip(tuiles, [True] if seule else _isolees(tuiles)):
             fen = eco.sous_sol = Fenetre(self, eco, ox, oy, len(self.lieux), isolee)
@@ -175,8 +181,13 @@ class SousSol:
         return numero
 
     # --- terre hors tuile --------------------------------------------------------
-    def _suivre(self, ceinture) -> None:
+    def border(self, ceinture) -> None:
+        """Retient ce qui borde le jardin. Relu à chaque accès à l'index : un banc pose sa
+        ceinture APRÈS le moteur, et une cellule naît avec la terre de son côté."""
         self._types = {s["cote"]: s["type"] for s in ceinture or ()}
+
+    def _suivre(self, ceinture) -> None:
+        self.border(ceinture)
         eaux = [v for f in self.fenetres if not f.isolee
                 for ligne in f.eco.humidite.data for v in ligne]
         self._eau = fsum(eaux) / len(eaux) if eaux else 0.0
@@ -198,6 +209,21 @@ class SousSol:
                 h[nut] = recharge(h[nut], eq * part_min, RECHARGE_HORS)
 
     # --- lectures par cellule ----------------------------------------------------
+    def adresse(self, cellule: int) -> tuple:
+        """(eco, r, c) d'une parcelle ; (None, ligne, colonne) du monde hors tuile."""
+        if cellule < len(self.lieux):
+            return self.lieux[cellule]
+        return (None, *self.monde[cellule])
+
+    def chimie(self, cellule: int) -> tuple:
+        """(N, P, K, microbiome, mycélium, pH) bruts. Hors tuile : ni vie ni réseau."""
+        eco, r, c = self.adresse(cellule)
+        if eco is not None:
+            return (eco.n.data[r][c], eco.p.data[r][c], eco.k.data[r][c],
+                    eco.microbiome.data[r][c], eco.mycelium.data[r][c], eco.ph.data[r][c])
+        h = self.hors[cellule - len(self.lieux)]
+        return h["n"], h["p"], h["k"], 0.0, 0.0, PH_HORS
+
     def facteurs(self, cellule: int) -> FacteursSol:
         """Ce que la terre de la cellule laisse prendre (cf. `EcoFields.facteurs_sol`).
         Hors tuile : une terre ordinaire, à ciel ouvert, sans vie ni réseau comptés."""
@@ -221,7 +247,8 @@ class SousSol:
         return h["n"] / (n * part), h["p"] / (p * part), h["k"] / (k * part), 0.0
 
 
-_DISPO_HORS = tuple(dispo(PH_PAR_SOL["terre"], nut) for nut in ("N", "P", "K"))
+PH_HORS = PH_PAR_SOL["terre"]      # une terre ordinaire
+_DISPO_HORS = tuple(dispo(PH_HORS, nut) for nut in ("N", "P", "K"))
 
 
 def _signature(tuiles, maison) -> tuple:
@@ -243,8 +270,16 @@ def sous_sol_du_monde(game_state: dict) -> SousSol:
             and fen.sous_sol.signature == _signature(tuiles, maison)
             and all(f.eco is eco and eco.sous_sol is f
                     for f, (eco, _, _) in zip(fen.sous_sol.fenetres, tuiles))):
+        fen.sous_sol.border(game_state.get("ceinture"))
         return fen.sous_sol
     return SousSol(tuiles, maison, game_state.get("ceinture"), etat)
+
+
+def fenetre_de(eco) -> Fenetre:
+    """La fenêtre d'un eco. Hors de tout monde (pot, test) : ses seules parcelles."""
+    if eco.sous_sol is None:
+        SousSol([(eco, 0.0, 0.0)], seule=True)
+    return eco.sous_sol
 
 
 def racines_de(plante, eco) -> list[tuple[int, float]]:
@@ -253,9 +288,7 @@ def racines_de(plante, eco) -> list[tuple[int, float]]:
     (sans l'index, un plant repiqué au même endroit d'une AUTRE tuile garderait
     l'ancienne terre). À lire seulement. `eco` hors de tout monde (pot, test) : ses
     seules parcelles."""
-    if eco.sous_sol is None:
-        SousSol([(eco, 0.0, 0.0)], seule=True)
-    fen = eco.sous_sol
+    fen = fenetre_de(eco)
     rayon = plante.plant_class.root_radius_at(plante)
     cle = (plante.x_cm, plante.y_cm, rayon, fen.jeton)
     if plante._racines is None or plante._racines[0] != cle:
@@ -286,3 +319,16 @@ def _explorer(plante, fen: Fenetre, rayon: float) -> list[tuple[int, float]]:
                                   min(max(c, 0), fen.eco.cols - 1)), 1.0)]
     total = fsum(p for _, p in trouvees)
     return [(cellule, p / total) for cellule, p in trouvees]
+
+
+def moyenne_racines(plante, eco, lire, hors: float = 0.0) -> float:
+    """Ce qu'une plante rencontre sous ses racines : moyenne de `lire(eco, r, c)` sur ses
+    cellules, pondérée par leurs poids. `hors` = la valeur lue hors des tuiles (une allée
+    n'a ni réseau fongique, ni allélopathie)."""
+    racines = racines_de(plante, eco)
+    sol = eco.sous_sol.sous_sol
+    total = 0.0
+    for cellule, poids in racines:
+        chez, r, c = sol.adresse(cellule)
+        total += poids * (hors if chez is None else lire(chez, r, c))
+    return total
