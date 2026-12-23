@@ -75,3 +75,16 @@ D. La pluie d'une année à l'autre (idée de Nico, 2026-12-23). 20 ans x graine
    arrosée  mm/an : 672 à 1240, moyenne 900, 8 années sur 10 entre 758 et 1059
       rythme 1.0 : terre herbe soif 7, pire 13 ; gorgé 0, pire 2 | terre arbre soif 0, pire 3 ; gorgé 0, pire 3 | sable herbe soif 9, pire 16 ; gorgé 0, pire 0 | argile herbe soif 8, pire 14 ; gorgé 10, pire 13
       rythme 0.5 : terre herbe soif 1, pire 6 ; gorgé 0, pire 0 | terre arbre soif 0, pire 2 ; gorgé 0, pire 0 | sable herbe soif 6, pire 12 ; gorgé 0, pire 0 | argile herbe soif 1, pire 8 ; gorgé 9, pire 15
+
+E. Le fond draine (DEC-12) : chaque étage a sa nature. L'eau en trop passe à la vitesse du plus lent des deux étages, et seulement
+   s'il reste de la place dessous ; sinon elle remonte. Rythme 0,5 (DEC-9), herbe, 20 ans x 3 graines. Part évacuée par une roche : 0,05 (supposé).
+   terre / terre / terre    soif herbe  6 (pire 12), arbre  0 (pire  5) | haut gorgé  0 (pire  0) | milieu gorgé  0 (pire  6) | sort par le fond  42 mm/an, déborde   0 mm/an | fond en fin d'hiver, au pire 86%
+   argile / argile / argile soif herbe  7 (pire 13), arbre  0 (pire  8) | haut gorgé  8 (pire 13) | milieu gorgé  5 (pire 14) | sort par le fond  37 mm/an, déborde  13 mm/an | fond en fin d'hiver, au pire 84%
+   sable / sable / sable    soif herbe 10 (pire 15), arbre  3 (pire 10) | haut gorgé  0 (pire  0) | milieu gorgé  0 (pire  0) | sort par le fond  69 mm/an, déborde   0 mm/an | fond en fin d'hiver, au pire 100%
+   terre / terre / argile   soif herbe  6 (pire 12), arbre  0 (pire  6) | haut gorgé  0 (pire  0) | milieu gorgé  2 (pire  8) | sort par le fond  47 mm/an, déborde   0 mm/an | fond en fin d'hiver, au pire 84%
+   terre / argile / argile  soif herbe  7 (pire 14), arbre  0 (pire  6) | haut gorgé  4 (pire 11) | milieu gorgé  6 (pire 16) | sort par le fond  45 mm/an, déborde   0 mm/an | fond en fin d'hiver, au pire 84%
+   terre / terre / sable    soif herbe  6 (pire 12), arbre  0 (pire  7) | haut gorgé  0 (pire  0) | milieu gorgé  0 (pire  6) | sort par le fond  40 mm/an, déborde   0 mm/an | fond en fin d'hiver, au pire 77%
+   argile / argile / sable  soif herbe  7 (pire 13), arbre  1 (pire 10) | haut gorgé  8 (pire 13) | milieu gorgé  5 (pire 14) | sort par le fond  37 mm/an, déborde  13 mm/an | fond en fin d'hiver, au pire 77%
+   sable / argile / argile  soif herbe  7 (pire 13), arbre  0 (pire  6) | haut gorgé  4 (pire 11) | milieu gorgé  8 (pire 17) | sort par le fond  52 mm/an, déborde   0 mm/an | fond en fin d'hiver, au pire 92%
+   sable / sable / roche    soif herbe  3 (pire 16), arbre  6 (pire 18) | haut gorgé  9 (pire 19) | milieu gorgé 22 (pire 34) | sort par le fond   0 mm/an, déborde  36 mm/an | fond en fin d'hiver, au pire 100%
+   terre / roche / roche    soif herbe 13 (pire 20), arbre 13 (pire 21) | haut gorgé 16 (pire 24) | milieu gorgé  0 (pire  0) | sort par le fond   0 mm/an, déborde  98 mm/an | fond en fin d'hiver, au pire 100%

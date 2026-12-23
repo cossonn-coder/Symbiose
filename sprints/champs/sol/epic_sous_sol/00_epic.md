@@ -48,11 +48,14 @@ Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/c
 - La recharge rapide des minéraux (`RECHARGE_DEMI_VIE_ANS`) compense l'absence de fond : à revoir quand les racines puiseront plus bas.
 - Eau : `mesures/colonne_eau.py` (essai hors moteur) et `resultats/colonne_eau.txt`. Avant de figer, à mesurer DANS le moteur : mort de soif des vivaces au rythme choisi, coût
   du prélèvement sur trois étages. Terre nue : l'essai laisse l'air vider 20 cm, la source dit 10 à 15 ; ne pas citer ses lignes « nu ».
-- Idée à présenter au dossier racines : la nuit, un arbre remonte de l'eau du fond, et les voisins en boivent (étude sous-sol §2 ; ampleur faible et bénéfice discuté).
+- **Prototype racines à ne pas reprendre tel quel** : `place_en_surface.diff` lit `foliar_plots` (toute la couronne), donc refuse une graine sous un arbre, contre UC-2.
+  Lire `couverture_sol` (tapis bas seul). Ses mesures (plantes, tick +6 / -3 / +3 % [an 5, n=3 graines]) valent pour l'ancienne lecture seulement.
+- **Essai DANS le moteur à faire avant de figer** (copie hors dépôt, 10 ans, 3 graines, en parallèle) : trois étages, eau au rythme moitié, partage, levée sur `couverture_sol` ;
+  mesurer morts de soif, vivaces restantes, coût du tick.
 
 ## §REPRISE
-Étape 2. Carte et trois dossiers écrits (`01_calcul.md`, `02_terre.md`, `03_eau.md`). DEC-1 à DEC-7 et DEC-11 prises.
-**Trois questions attendent la réponse de Nico** : DEC-8 (pluie d'une année à l'autre), DEC-9 (rythme de l'eau), DEC-10 (dose de l'arrosoir).
-Après sa réponse : l'écrire dans `03_eau.md`, régénérer la page, puis dossiers suivants : racines, champignons, relève, ce qu'on voit.
-Reste à trancher ensuite : partage entre racines (« place en surface »), eau remontée par les arbres ; concurrence des réseaux et retour par spores ; prix et
-bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et du bambou, relève du rossolis ; signes en surface.
+Étape 2. Carte et quatre dossiers écrits (`01_calcul.md` à `04_racines.md`). DEC-1 à DEC-15 prises.
+**Trois questions attendent la réponse de Nico** : DEC-16 (qui se sert quand ça manque), DEC-17 (racines qui s'adaptent), DEC-18 (eau remontée par les arbres).
+Après sa réponse : l'écrire dans `04_racines.md`, régénérer la page, puis dossiers suivants : champignons, relève, ce qu'on voit.
+Reste à trancher ensuite : concurrence des réseaux et retour par spores ; prix et bénéfice de la moutarde (UC-6 à vérifier) ; bride de l'achillée, de l'ortie et
+du bambou, relève du rossolis ; signes en surface.

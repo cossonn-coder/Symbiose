@@ -126,3 +126,42 @@ for cas in ("tirée", "marquée", "arrosée"):
             soifs.sort(); gorges.sort()
             o.append(f"{sol} {cv} soif {soifs[30]}, pire {soifs[-1]} ; gorgé {gorges[30]}, pire {gorges[-1]}")
         print(f"      rythme {ry} : " + " | ".join(o))
+
+print("\nE. Le fond draine (DEC-12) : chaque étage a sa nature. L'eau en trop passe à la vitesse du plus lent des deux étages, et seulement")
+print("   s'il reste de la place dessous ; sinon elle remonte. Rythme 0,5 (DEC-9), herbe, 20 ans x 3 graines. Part évacuée par une roche : 0,05 (supposé).")
+CM = (20, 40, 140)
+PAR_CM = {"terre": 1.40, "argile": 1.24, "sable": 0.88, "roche": 0.10}
+PART = dict(PART_DRAINEE, roche=0.05); TROUS = dict(PORES, roche=0.0)
+def annees(profil, couvert, ry=0.5):
+    cap = [PAR_CM[n] * c for n, c in zip(profil, CM)]; plafond = [k * (1 + TROUS[n]) for k, n in zip(cap, profil)]
+    soifs, gorges, noyes, fonds, sorties, ruis = [], [], [], [], [], []
+    for seed in (42, 7, 2026):
+        eau = list(cap)
+        for y in range(20):
+            a = b = m = 0; dehors = r = 0.0
+            for w in range(1, 53):
+                eau[0] += pluie(seed, y * 52 + w) * ry
+                q = max(0.0, eau[2] - cap[2]) * PART[profil[2]]; eau[2] -= q; dehors += q      # le fond d'abord : il fait la place
+                for i in (1, 0):
+                    q = min(max(0.0, eau[i] - cap[i]) * min(PART[profil[i]], PART[profil[i + 1]] if TROUS[profil[i + 1]] else 1.0),
+                            max(0.0, plafond[i + 1] - eau[i + 1]))
+                    eau[i] -= q; eau[i + 1] += q
+                q = max(0.0, eau[0] - plafond[0]); eau[0] -= q; r += q
+                d = etp(w) * ry; f = RACINES[couvert]
+                s = [f[i] * min(1.0, eau[i] / (0.5 * cap[i])) if profil[i] != "roche" else 0.0 for i in range(3)]; tot = sum(s)
+                e = min(eau[0], d * 0.15 * min(1.0, eau[0] / (0.5 * cap[0]))); eau[0] -= e
+                servi = d * 0.85 * min(1.0, tot / 0.5); bu = 0.0
+                for i in range(3):
+                    if tot: g = min(eau[i], servi * s[i] / tot); eau[i] -= g; bu += g
+                a += bu < 0.5 * d * 0.85
+                b += eau[0] > (cap[0] + plafond[0]) / 2
+                m += eau[1] > (cap[1] + plafond[1]) / 2 and TROUS[profil[1]] > 0
+                if w == 52: fonds.append(eau[2] / cap[2])
+            soifs.append(a); gorges.append(b); noyes.append(m); sorties.append(dehors); ruis.append(r)
+    med = lambda l: sorted(l)[30]
+    return med(soifs), max(soifs), med(gorges), max(gorges), med(noyes), max(noyes), med(sorties), med(ruis), min(fonds)
+for profil in (("terre",) * 3, ("argile",) * 3, ("sable",) * 3, ("terre", "terre", "argile"), ("terre", "argile", "argile"), ("terre", "terre", "sable"),
+               ("argile", "argile", "sable"), ("sable", "argile", "argile"), ("sable", "sable", "roche"), ("terre", "roche", "roche")):
+    x = annees(profil, "herbe"); z = annees(profil, "arbre")
+    print(f"   {' / '.join(profil):24} soif herbe {x[0]:2} (pire {x[1]:2}), arbre {z[0]:2} (pire {z[1]:2}) | haut gorgé {x[2]:2} (pire {x[3]:2}) | milieu gorgé {x[4]:2} (pire {x[5]:2})"
+          f" | sort par le fond {x[6]:3.0f} mm/an, déborde {x[7]:3.0f} mm/an | fond en fin d'hiver, au pire {x[8]:.0%}")

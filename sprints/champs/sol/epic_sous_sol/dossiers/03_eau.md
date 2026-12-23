@@ -27,6 +27,13 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - **B. Moitié** : 6 semaines et 0 [idem] ; le jardinier a plus de temps. Revers : sous les arbres, le fond ne se remplit pas toujours l'hiver [essai, graine 7].
 - **C. Quart** : l'été ne se sent presque plus, et le fond reste presque vide sous les arbres [essai, graine 7].
 
+## Le fond draine
+- Chaque étage a sa nature ; l'eau en trop passe à la vitesse du plus lent, s'il reste de la place dessous. Sinon elle remonte.
+- **Terre partout** : le haut n'est jamais gorgé [essai, 60 années simulées].
+- **Terre sur argile** : le haut est gorgé 4 semaines par an, 11 au pire [idem, argile dès 20 cm].
+- **Sable sur roche** : 9 semaines gorgé et 3 de soif, 19 et 16 au pire [idem, herbe] : trempé l'hiver, brûlé l'été.
+- **Terre mince sur roche** : 16 semaines gorgé et 13 de soif [idem, herbe] : un coin pour les plantes de rocaille.
+
 ## Effets sur les autres thèmes
 - **Racines** : un étage sec n'offre rien ; les racines profondes prennent enfin leur sens.
 - **Champignons** : ils ralentissent quand le haut sèche, donc chaque été.
@@ -39,7 +46,7 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - Le prélèvement des racines sur trois étages sera la plus grosse part : non mesuré, à faire dans le moteur avant de figer.
 
 ## Le conseil
-- Garder la pluie du jeu : elle vaut celle de Caen et change déjà d'une année à l'autre.
+- Garder la pluie du jeu et réparer le drainage, par le fond.
 - Le rythme moitié : l'été se sent, l'arbre tient, et le jardinier a le temps d'agir. La pire année, l'herbe a soif 12 semaines et l'arbre 5 [60 années simulées, terre].
 - Une vraie dose d'arrosoir.
 
@@ -48,6 +55,7 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - L'argile a un peu moins d'eau utile que la terre, à l'inverse de la première conception.
 - La mare reste pleine sur toute la profondeur, nourrie par sa source.
 - Pots et bacs gardent leur calcul actuel.
+- La roche laisse passer très peu d'eau [5 % de l'excès par semaine, valeur supposée].
 
 ## Sources
 - Pluie : [Infoclimat](https://www.infoclimat.fr/climatologie/normales-records/1991-2020/caen-carpiquet/valeurs/07027.html), confirmée par
@@ -58,24 +66,22 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - Arbres et herbes : étude du sous-sol §2, d'après [Canadell 1996](https://doi.org/10.1007/BF00329030), lu par extrait.
 
 ## Décisions
-### DEC-8 — La pluie change-t-elle assez d'une année à l'autre ?
-- **État** : à prendre
-- **Pourquoi** : Nico veut une pluie variable. Elle l'est déjà : 546 à 1008 mm selon l'année, 732 en moyenne [60 années simulées, converties en mm].
-- **Options** : A, garder cette pluie ; B, des années plus marquées, 473 à 1105 mm [idem], toute l'année sèche ou mouillée
-- **Conseil** : A ; elle varie déjà plus que la vraie pluie de Caen [7 années, 2001 à 2007], et B rend les pires années très dures.
+### DEC-8 — La pluie du jeu ne change pas
+- **État** : prise le 2026-12-23
+- **Pourquoi** : elle varie déjà d'une année à l'autre, 546 à 1008 mm [60 années simulées, converties en mm]. Pour Nico, c'est le drainage qui ne marche pas.
 
-### DEC-9 — À quel rythme la terre sèche-t-elle et se remplit-elle ?
-- **État** : à prendre
-- **Pourquoi** : c'est ce qui fait sentir l'été, et ce qui presse ou non le jardinier.
-- **Options** : A, réel ; B, deux fois plus lent ; C, quatre fois plus lent
-- **Conseil** : B ; un seul réglage, facile à changer après la recette.
+### DEC-9 — L'eau bouge deux fois moins vite que dehors, à l'essai
+- **État** : prise le 2026-12-23
+- **Pourquoi** : « essayons ». L'été se sent et le jardinier a le temps d'agir ; un seul réglage, à revoir à la recette.
 
-### DEC-10 — Que fait un arrosoir de 10 litres sur une parcelle ?
-- **État** : à prendre
-- **Pourquoi** : 10 litres sur un quart de mètre carré font 40 mm ; le jeu n'en compte qu'environ 9 [converti, terre].
-- **Options** : A, la vraie dose : elle remplit le haut, le reste descend, 3 semaines sans soif [plein été sec, rythme moitié, essai] ; B, la dose actuelle, 1 semaine [idem]
-- **Conseil** : A, pour que « peu souvent mais beaucoup » soit payant.
+### DEC-10 — Un arrosoir de 10 litres donne sa vraie dose, 40 mm : le haut se remplit, le reste descend
+- **État** : prise le 2026-12-23
+- **Pourquoi** : arroser peu souvent mais beaucoup devient payant.
 
 ### DEC-11 — La rivière ne prend que l'eau en trop, les plantes ne vident plus le sol, la sphaigne et le rossolis sont réglés pour vivre à la mare
 - **État** : prise le 2026-12-22
 - **Pourquoi** : accordé lors de la première conception de l'eau, repris ici.
+
+### DEC-12 — Ce sont les couches profondes qui drainent : l'eau en trop descend d'étage en étage et sort par le fond
+- **État** : prise le 2026-12-23
+- **Pourquoi** : demandé par Nico. Le fond de chaque profil décide donc si une tuile s'égoutte ou se gorge.
