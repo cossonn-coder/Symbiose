@@ -42,7 +42,7 @@ Aujourd'hui, une terre vidée se remplit presque seule en une saison. Avec trois
 
 ## Choix techniques pris
 - L'acidité reste la même sur toute la profondeur ; la structure (terre aérée ou tassée) ne concerne que le dessus, chaque fiche disant si le fond est dur.
-- Les minéraux du haut reviennent aujourd'hui très vite, pour compenser l'absence de fond. Le milieu et le fond prennent le relais : ce retour peut ralentir, voir DEC-33.
+- Les minéraux du haut reviennent aujourd'hui très vite, pour compenser l'absence de fond. Le milieu et le fond prennent le relais : ce retour est deux fois plus lent (DEC-33).
 - L'humus reste une couche qui s'ajoute par-dessus le premier étage.
 - La nature (sable, argile…) ne change jamais ; l'humus, la structure, les minéraux et l'acidité, oui.
 
@@ -65,8 +65,6 @@ Aujourd'hui, une terre vidée se remplit presque seule en une saison. Avec trois
 - **État** : prise le 2026-12-23
 - **Pourquoi** : c'est le sens des outils, et de la patience.
 
-### DEC-33 — La terre vidée par les plantes doit-elle se refaire moins vite qu'aujourd'hui ?
-- **État** : à prendre
+### DEC-33 — Une terre vidée par les plantes se refait deux fois moins vite qu'aujourd'hui
+- **État** : prise le 2026-12-23
 - **Pourquoi** : c'est ce qui donne leur prix au compost, au trèfle et aux feuilles mortes.
-- **Options** : A, deux fois moins vite ; B, comme aujourd'hui
-- **Conseil** : A, la terre au centre veut dire qu'elle peut s'épuiser, et se soigner.

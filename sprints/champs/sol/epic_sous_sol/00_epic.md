@@ -1,6 +1,6 @@
 # EPIC Sous-sol — état
 **Étape** : 2. Concevoir (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
-**Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception : en attente ; recette : en attente.
+**Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception le 2026-12-23 (« 1.a 2.oui », à « d'accord pour tout figer ? ») ; recette : en attente.
 **Page** : slug `c0b439c5-bc24-4748-bd20-ae4f95c10f51`, https://claude.ai/artifact/QoAT318oqEfXparRSWNTR2 (privée)
 
 ## Matière déjà là : elle entre dans l'epic, elle ne se refait pas
@@ -155,10 +155,10 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-Étape 2. DEC-1 à DEC-32 prises (DEC-31 et DEC-32 : « 1.a 2.a », 2026-12-23). **DEUX QUESTIONS ATTENDENT NICO** (posées avec le récit d'une année, le 2026-12-23) :
-(1) DEC-33, la terre vidée doit-elle se refaire moins vite (A, conseillé) ou comme aujourd'hui (B) ; (2) « d'accord pour tout figer ? Ensuite je déroule sans toi jusqu'à la recette. »
-La réponse à (1) n'est PAS l'accord (2). Les deux obtenues : dater DEC-33 et « Accords de Nico », puis « Figer » (étape 2 du skill), sprint par sprint.
-Dans l'ordre :
+Étape 2, « Figer ». DEC-1 à DEC-33 prises, accord sur la conception donné le 2026-12-23. **Aucune question n'attend Nico.** Essai retenu : I (point 5), avec la forêt qui garde le parasite (essai J).
+**Prochain geste** : pour chaque sprint du tableau, dans l'ordre, `/conception <sujet>, dans l'epic sprints/champs/sol/epic_sous_sol` : doc de conception, `00_etat.md`, kickoffs `0N_*.md`, commit.
+Figés : aucun. Quand les six le sont : étape 3, ligne de base.
+Historique de la conception :
 1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
    Vivaces 36 / 33 / 33 sur 36 contre 25 / 22 / 24 ; plus nombreuse : violette 68, fraisier 82, bambou 75 ; calcul total −5 / +5 / −8 % [dix ans, graines 42 / 7 / 2026, lancés ensemble].
    **À DIRE à Nico** : la dernière année seule, la semaine médiane coûte +41 / +27 / +5 % [mêmes essais], donc au-dessus de DEC-3 en fin de partie ; la faune, première dépense, est à accélérer (DEC-3 le prévoit).
@@ -171,7 +171,7 @@ Dans l'ordre :
    DEC-17 et le ralentissement de `RECHARGE_DEMI_VIE_ANS` vont dans `sprint_nourriture_racines`.
    FAIT : essai H (G + `recharge` : retour des minéraux deux fois plus lent), `resultats/releve_cinq_H_*.txt`. À cinq ans : vivaces 36 / 35 / 34 sur 36, contre 36 / 35 / 35 sans ; plantes qui manquent
    d'azote en juillet 38 / 50 / 33 % contre 14 / 23 / 12 % ; de phosphore 14 / 12 / 11 % contre 26 / 25 / 15 % [cinq ans, graines 42 / 7 / 2026].
-   FAIT : essai I, le même sur dix ans, `resultats/releve_dix_I_*.txt` : c'est désormais l'essai RETENU si DEC-33 = A (sinon G). Vivaces 36 / 35 / 32 sur 36 ; plantes 379 / 436 / 301 ; azote manquant en juillet
+   FAIT : essai I, le même sur dix ans, `resultats/releve_dix_I_*.txt` : c'est l'essai RETENU (DEC-33 = A). Vivaces 36 / 35 / 32 sur 36 ; plantes 379 / 436 / 301 ; azote manquant en juillet
    36 / 48 / 34 % ; trèfle 31 / 34 / 15 ; plus nombreuse : bambou 69 ; semaine médiane de la dernière année 1116 / 1146 / 847 ms contre 880 / 997 / 1060 en référence, soit +27 / +15 / −20 %
    [dix ans, graines 42 / 7 / 2026, PAS lancés avec la référence].
    Parasite : dans l'essai I il tient en graines 7 et 2026 (jusqu'à 0,57 et 0,63 sur 17 et 9 parcelles à dix ans) et s'éteint en graine 42 avant cinq ans, un jardin SANS forêt (prairie et friche). Choix technique
@@ -181,7 +181,7 @@ Dans l'ordre :
 6. FAIT : mission 2 (ordre), six sprints, tableau ci-dessus. La vue Godot est le dernier tronçon de CHAQUE sprint. Golden re-figé dans les cinq premiers, à annoncer.
    Les carnets `sprint_eau_du_sol`, `sprint_racines_sous_terre`, `sprint_jardin_perenne` sont remplacés.
 7. FAIT : critique (méthode `/conception` §2), section « Critique » ci-dessus ; aucun drapeau rouge, une question visible en jeu : DEC-33.
-8. Récit d'une année, puis la question d'accord.
+8. FAIT : récit d'une année, accord donné.
 Page : Nico ne peut PAS l'ouvrir (téléphone en SSH, autre compte Claude, dit le 2026-12-23). La fabriquer pour le contrôle des formats, ne plus lui en donner le lien : tout dire dans le message.
 À reprendre dans les exigences : feuilles pourpres à deux causes (DEC-28), sortie des champignons décalée (DEC-30). Au code : `fields/ecofields/uptake.py` ne lit aucune température ; `fields/population/perception.py`
 (`sample_carpophores`) sort tout la semaine qui suit une pluie.
