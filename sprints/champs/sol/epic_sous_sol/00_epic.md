@@ -40,6 +40,8 @@ Ce que porte chacun :
 | Use case | À regarder | Vient de |
 |---|---|---|
 | hors use case | Une pomme cueillie sur un pommier de bord de tuile rend plus de Vigueur qu'avant : est-ce trop ? (Qi du pommier environ ×3 [semaine 52, 4 graines, 1 pied]) | commun 03 |
+| hors use case | Une terre nue verdit plus lentement : 12 herbes sauvages contre 30 au bout d'un an, 42 contre 54 au bout de trois, sur 36 m² [n=3 graines]. Est-ce trop vide au début ? | commun 04 |
+| hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -49,7 +51,8 @@ Ce que porte chacun :
 | commun 03, reprise après coupure | 42 % | 49 % | 20 % | 21 % |
 | commun 04, coupé à 23:18 | 49 % | remise | 21 % | 22 % |
 | commun 04, reprise, coupée à 00:15 (session passée en arrière-plan) | 0 % | 5 % | 22 % | 22 % |
-| commun 04, seconde reprise | 5 % | | 22 % | |
+| commun 04, seconde reprise | 5 % | 17 % | 22 % | 24 % |
+| commun 05 | 17 % | | 24 % | |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
