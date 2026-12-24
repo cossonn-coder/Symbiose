@@ -38,7 +38,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 0 semaine
 - **Seuil** : `altitude` diffère sur au moins 6 tuiles sur 8 entre deux graines ; au moins 5 profils différents en tout
-- **État** : à tester
+- **État** : passe
 
 ### EX-4 — La nature du dessus de chaque tuile ne change pas
 - **Sert** : UC-9
@@ -116,7 +116,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 16 semaines, sans pluie des semaines 12 à 24 de l'année
 - **Seuil** : haut sous 0,3 avant que le milieu passe sous 0,6 ; fond > 0,7 à la fin
-- **État** : à tester
+- **État** : passe
 
 ### EX-10 — Les plantes à racines courtes flétrissent avant celles qui vont au fond
 - **Sert** : UC-3
@@ -129,7 +129,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 16 semaines
 - **Seuil** : les racines courtes au moins 2 semaines avant les arbres ; la consoude jamais avant les arbres
-- **État** : à tester
+- **État** : passe
 
 ### EX-11 — Une plante flétrie se redresse la semaine qui suit une vraie pluie ou un arrosoir
 - **Sert** : UC-3
@@ -142,7 +142,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 2 semaines après la fin du sec
 - **Seuil** : au moins 80 % des herbacées flétries et vivantes ne le sont plus
-- **État** : à tester
+- **État** : échoue
 
 ### EX-12 — Un arrosoir remplit le dessus, et le reste descend
 - **Sert** : UC-3
@@ -155,7 +155,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7
 - **Durée** : 0 semaine puis 1 semaine
 - **Seuil** : haut ≥ 0,9 juste après ; milieu plus haut qu'avec la même terre non arrosée une semaine après
-- **État** : à tester
+- **État** : passe
 
 ### EX-13 — Une tuile ordinaire ne reste pas gorgée
 - **Sert** : UC-4
@@ -168,7 +168,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 156 semaines, étés 2 et 3
 - **Seuil** : ≤ 10 % des parcelles hors profils sur roche
-- **État** : à tester
+- **État** : passe
 
 ### EX-14 — Le sable s'éclaircit d'abord, l'argile en dernier
 - **Sert** : UC-4
@@ -194,7 +194,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42
 - **Durée** : 4 semaines
 - **Seuil** : sol mouillé au moins 10 % plus sombre
-- **État** : à tester
+- **État** : passe
 
 ### EX-16 — Les rives ne sont plus à sec
 - **Sert** : UC-4
@@ -220,7 +220,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 104 semaines
 - **Seuil** : mare présente ; au moins une sphaigne et un rossolis vivants, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-18 — La même plante gagne sur le sable quand il pleut, sur l'argile quand il fait sec
 - **Sert** : UC-9
@@ -233,7 +233,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 26 semaines
 - **Seuil** : somme du printemps : sable ≥ 1,1 × argile ; somme de l'été : argile ≥ 1,1 × sable
-- **État** : à tester
+- **État** : passe
 
 ### EX-19 — Une lignée à racines profondes tient mieux le sable sec, et pousse moins en terre arrosée
 - **Sert** : UC-9

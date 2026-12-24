@@ -34,7 +34,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à vérifier | `518874b7` |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | bloqué (à vérifier) | `518874b7` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -117,6 +117,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 6 | 24/12 02:11 | 08:02 | 5 h 51 | verdict du sprint commun | question DEC-36 : EX-5 ne disait pas où poser le compost ; Nico dormait | réponse de Nico |
 | 7 | 24/12 10:56 | 11:01 | 5 min | profondeurs, entre 04 et 05 | alerte « contexte bas » : la règle demande de s'arrêter et d'attendre `/compact` | Nico : `/compact` puis `/epic` |
 | 8 | 24/12 11:36 | 13:02 | 1 h 26 | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique, sans Nico |
+| 9 | 24/12 13:58 | à compléter | à compléter | verdict du sprint profondeurs | questions DEC-37 et DEC-38 : deux exigences qui mesurent au mauvais endroit, vues seulement une fois le jeu codé | réponse de Nico |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -237,12 +238,17 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 
 ## §REPRISE
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
-DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées). **Aucune question n'attend Nico.**
+DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
-DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
-`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Les six tronçons sont faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route, aucune question n'attend Nico.
-Pause de quota finie à 13:02. **Prochain geste** : `/verifier epic_sous_sol sprint_trois_profondeurs` (testeur neuf), page à jour, puis selon sa conclusion.
+DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
+`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Les six tronçons sont faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route.
+**QUESTIONS À NICO, elles attendent sa réponse : DEC-37 et DEC-38** (`dossiers/03_eau.md`), plus une règle. Verdicts du 2026-12-24 : 13 exigences sur 16 tenues ; EX-11 à corriger ; EX-16 et EX-14 en cause (`verif/verdicts_2026-12-24_sprint_trois_profondeurs.md`).
+1. DEC-37, les rives : A, comparer la rive à elle-même sans la rivière, 90 % (conseil) ; B, garder le reste de la tuile, seuil vers 55 % ; C, garder tout et ajouter de l'eau.
+2. DEC-38, le sable : A, compter jusqu'à l'éclaircie à l'écran, 0,7 de la réserve (conseil) ; B, garder la réserve pleine, lue en moyenne.
+3. Règle pour la suite de l'epic : quand c'est la mesure d'une exigence qui est mal posée, et pas le jeu, prendre le conseil, l'écrire « à confirmer à la recette » et continuer sans attendre. Ce qui change le jeu à l'écran, ou baisse un seuil, s'arrête toujours.
+**Après sa réponse** : écrire DEC-37 et DEC-38 prises, préciser EX-16 et EX-14 (`controle.py exigences`), et si 3 est oui, le skill `/epic` §3 et D203 (a). Puis, comme EX-11 échoue de toute façon : `correction 1`, « Commit de départ » = le commit des verdicts, un codeur neuf pour EX-11 ; si DEC-37 = A, il donne aussi au pont de quoi ouvrir un jardin sans l'effet de la rivière, pour le testeur.
+Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
 Pour relire vite un tronçon : rejouer en parallèle (`xargs -P 6`) golden, population, vigueur et les suites nommées dans le carnet. `test_automate_determinisme` dépasse deux minutes : lancer ses sept fonctions séparément. Consigne des codeurs : celle de `/sprint-auto` §2a et §1bis, plus « tu es seul à coder,

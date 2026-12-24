@@ -94,3 +94,15 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 ### DEC-12 — Ce sont les couches profondes qui drainent : l'eau en trop descend d'étage en étage et sort par le fond
 - **État** : prise le 2026-12-23
 - **Pourquoi** : demandé par Nico. Le fond de chaque profil décide donc si une tuile s'égoutte ou se gorge.
+
+### DEC-37 — Les rives : à quoi les comparer pour dire que la rivière ne les vide plus ?
+- **État** : à prendre
+- **Pourquoi** : EX-16 veut une rive à 90 % au moins du reste de sa tuile. Deux bords sur huit n'y sont pas, 60 et 84 %. Mais même en coupant la rivière ils n'y seraient pas, 62 et 88 % : l'un a la mare dans le reste de sa tuile, l'autre a des plantes qui boivent au bord. La rivière ne prend presque plus rien, chaque rive garde 95 à 100 % de l'eau qu'elle aurait sans elle [an 2, graines 7 et 2026, une partie chacune].
+- **Options** : A, on compare la rive à elle-même sans la rivière, avec le même seuil de 90 % ; B, on garde la comparaison au reste de la tuile et on baisse le seuil vers 55 % ; C, on garde tout, et il faut ajouter de l'eau sur les bords
+- **Conseil** : A. C'est la question de départ, « la rivière ne vide plus ses rives ». B laisserait passer une rive à moitié vidée ; C serait une béquille.
+
+### DEC-38 — Le sable s'éclaircit d'abord : à partir de quand dit-on qu'une terre a séché ?
+- **État** : à prendre
+- **Pourquoi** : EX-14 compte les semaines pour repasser sous la réserve pleine. Le sable y est déjà juste dessous quand la pluie s'arrête (0,99) : selon la façon de lire, il gagne d'une semaine ou finit à égalité. À l'écran, la terre s'éclaircit à 0,7 de la réserve : le sable en 1 semaine, la terre et l'argile en 2 [banc deux_terres, graines 42, 7, 2026].
+- **Options** : A, on compte jusqu'au moment où la terre s'éclaircit à l'écran, 0,7 de la réserve ; B, on garde la réserve pleine, lue en moyenne sur la tuile, comme le premier test
+- **Conseil** : A. C'est ce que Nico voit, et les deux façons de lire donnent alors le même résultat. Proposé après avoir vu les chiffres.
