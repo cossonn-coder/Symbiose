@@ -22,6 +22,8 @@ jour. Un **epic** pense plusieurs conceptions **ensemble**, les fige toutes, pui
 | E10 | Un epic commence par lire les dettes liées au sujet, avant toute question ; chacune est classée dans, en partie ou dehors (2026-12-24). |
 | E11 | Pendant le déroulé : une exigence qui mesure au mauvais endroit, sans que le jeu soit en cause, suit le conseil et se confirme à la recette (2026-12-24). |
 | E12 | Pendant le déroulé : sans réponse de Nico au bout de 30 minutes, le conseil est suivi. Pas pour les accords de cadre et de conception, ni pour la recette (2026-12-24). |
+| E13 | Le travail d'un epic est audité à sa fin, avant la recette, par des agents qui n'y ont pas pris part : propreté, efficacité, pertinence, choses perdues, preuves, franchise. Skill `/audit-epic` (2026-12-24). |
+| E14 | Rien ne disparaît du jeu sans que Nico le sache : contrôlé par script après chaque sprint (2026-12-24, après la perte du vent et de la chaleur). |
 
 ## 3. Les étapes
 Une commande, `/epic <nom ou sujet>` : elle lit l'état et reprend à la bonne étape.

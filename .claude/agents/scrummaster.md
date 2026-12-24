@@ -32,6 +32,8 @@ existent-ils encore ? Les sprints précédents ont-ils déjà fait ou défait un
 ordre dans le tick, écriture d'un champ partagé : vérifiés ? La donnée du pont promise par une exigence y est-elle ?
 Tu corriges le **comment**, dans les kickoffs et le `00_etat.md` du sprint. Le **quoi** (décision, exigence,
 seuil, effet visible en jeu, re-figeage du golden non prévu) ne se touche pas : s'il ne tient plus, réponds « décision contredite ».
+Une consigne qui **débranche** un effet que le joueur avait (« ne pèse plus », « n'est plus lu ») n'est jamais un détail technique : cite-la dans ton rapport,
+avec ce que le joueur perd et la dette ou la conception qui l'avait voulu.
 
 ## Mission 4 — Tri des découvertes (après le verdict)
 Sources : le `00_etat.md` du sprint, ses commits, le dernier fichier de verdicts, ce que ta consigne ajoute.

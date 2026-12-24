@@ -2,6 +2,7 @@
 **Étape** : 3. Dérouler (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
 **Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception le 2026-12-23 (« 1.a 2.oui », à « d'accord pour tout figer ? ») ; recette : en attente.
 **Page** : slug `c0b439c5-bc24-4748-bd20-ae4f95c10f51`, https://claude.ai/artifact/QoAT318oqEfXparRSWNTR2 (privée)
+**Départ** : `23e635f8` (le jeu d'avant l'epic)
 
 ## Matière déjà là : elle entre dans l'epic, elle ne se refait pas
 - **Racines et champignons (D195)** : `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md` (14 décisions de Nico, prototypes mesurés),

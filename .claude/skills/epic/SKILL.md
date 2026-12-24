@@ -28,7 +28,8 @@ Nom en minuscules, sans accent, `_` pour les séparateurs (« sous-sol » → `e
 | conception accordée, docs ou kickoffs manquants | étape 2, « Figer » |
 | tout écrit, aucun `verif/verdicts_*_base*.md` commité | étape 3, ligne de base |
 | un sprint pas `conforme` | étape 3, premier sprint non conforme, à la ligne de son état |
-| tous `conforme`, pas d'accord sur la recette | étape 4 |
+| tous `conforme`, pas d'`audit/audit_*.md` commité après le dernier sprint | étape 4, audit |
+| audit fait, pas d'accord sur la recette | étape 4, recette |
 
 Les fichiers font foi, pas le souvenir de la conversation ; la ligne « Étape » se corrige d'après ce tableau. **`00_epic.md` est le seul état** : mis à jour et commité à
 chaque pas, §REPRISE dit toujours le prochain geste. Il remplace `HANDOFF.md`, comme dans `/conception` §0bis.
@@ -89,7 +90,7 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
 | `en cours` | a. quota ; c. `/sprint-auto <sprint>, dans l'epic <dossier>` | `à vérifier` |
 | `à vérifier` | d. `/verifier <epic> <sprint>` | selon sa conclusion, ci-dessous |
 | `correction n` | a. quota ; e. un codeur neuf | `à vérifier, n` (n corrections faites) |
-| `à trier` | f. scrummaster mission 4 ; commit, `git push origin main` | `conforme`, puis sprint suivant |
+| `à trier` | f. scrummaster mission 4 ; g. rien ne disparaît en silence ; commit, `git push origin main` | `conforme`, puis sprint suivant |
 
 - **a. Quota** : `tools/verif/quota.sh <epic>`, la 1ʳᵉ ligne et la sortie font foi :
   - `CONTINUER` (0) → on lance ;
@@ -110,6 +111,9 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
   échec, sans conseil de code. Ajouter : « N'écris rien dans `verif/`. Si le test te semble contredire le texte de l'exigence, ou l'exigence contredire la conception, dis-le au lieu de coder. »
   Vérifier comme `/sprint-auto` §2b et §2c, puis commiter. S'il conteste : mettre son code inachevé de côté (`git stash push -u -- <ses fichiers>`), revenir à l'état
   d'avant (`correction 1` → `à vérifier`, `correction 2` → `à vérifier, 1`), puis *test à reprendre*.
+- **g. Rien ne disparaît en silence** (Nico, 2026-12-24, après la perte du vent et de la chaleur) : `python3 -B tools/verif/releve_epic.py <epic>`, sections 2 et 3. Pour chaque
+  chose débranchée ou perte avouée depuis le sprint d'avant : qu'est-ce que le joueur n'a plus ? Rien → passer. Quelque chose → le dire à Nico tout de suite, en clair, et chercher s'il l'avait
+  voulu (`DETTE.md`, conceptions). Il l'avait voulu → décision contredite : arrêt 1. Un conseil « plus tard » dit aussi ce que coûtera le retard aux sprints suivants.
 - Le compte des corrections est dans l'état du sprint, pas dans ta mémoire. **Au moins un commit par ligne du tableau**, fichiers nommés un par un,
   attribution donnée par la session. Entre deux lignes, tu ne rends pas la main à Nico.
 
@@ -151,7 +155,9 @@ Pendant la ligne de base : un testeur neuf complète `verif/`.
 Tout `git stash` est noté dans §REPRISE et signalé à la recette, jamais supprimé. Tout autre arbre sale (fichier que ni le kickoff ni le verdict
 n'expliquent, code modifié pendant `à vérifier`) : ne pas y toucher, demander à Nico. `verif/` modifié pendant `en cours` ou `correction n` → arrêt 3.
 
-## 4. Recette
+## 4. Audit, puis recette
+0. **`/audit-epic <epic>`**, une fois tous les sprints conformes (demande de Nico, 2026-12-24). Ses rouges se règlent avant la recette, comme il le dit en son §5.
+   Nico reçoit la synthèse avant la liste des points à jouer.
 1. Pousser. Donner à Nico les use cases de `01_cahier_des_charges.md` à jouer (noter dans §REPRISE que c'est fait) : situation, ce qu'il fait, ce qu'il doit voir, et le tableau « À regarder à la recette ».
    Dire aussi ce que la machine a déjà vérifié. Pas de nombre maximal de points.
 2. Chaque retour : une exigence n'est pas tenue → écrire ce qu'il a vu dans `verif/verdicts_<date>_recette.md`, commit : c'est le

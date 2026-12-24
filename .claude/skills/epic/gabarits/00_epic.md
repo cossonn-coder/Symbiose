@@ -3,6 +3,8 @@
 **Étape** : 3. Dérouler (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
 **Accords de Nico** : cadre le 2026-01-05 ; conception figée le 2026-01-07 ; recette : en attente.
 **Page** : pas encore publiée
+**Départ** : pas encore codé
+<!-- Au premier codeur : `commit` du jeu d'avant l'epic, lu par `tools/verif/releve_epic.py`. Ne change plus ensuite. -->
 <!-- Après la première publication : `slug` et adresse. Page privée, faite par `tools/verif/page_epic.py` (voir /epic, « La page »).
      Ligne facultative, affichée en petit sur la page : « **Note de page** : … ». -->
 

@@ -72,7 +72,9 @@ change pas :
   t'attend, commence par `git status` et `git diff`, relis-le, termine-le ».
   Modifications étrangères au sprint : stop, comme d'habitude.
 - **Consigne de chaque sous-agent** (§2a), à ajouter : « N'écris rien dans le
-  dossier `verif/` de l'epic. Note tes découvertes dans `00_etat.md`. » Au §2b,
+  dossier `verif/` de l'epic. Note tes découvertes dans `00_etat.md`. Dis dans ton rapport
+  ce que le JOUEUR perd : tout effet qui existait en jeu et que tu débranches, même si la
+  consigne le demande ; « rien » si rien. » Une perte se dit à Nico (`/epic` §3 g). Au §2b,
   vérifie que `verif/` n'a pas bougé ; sinon c'est un échec bloquant.
 - **Quota** : avant chaque tronçon, `tools/verif/quota.sh <epic>`, puis usage avant et après
   dans « Quota mesuré » du `00_epic.md` (règle du skill `/epic`, §3 a). Il dit de s'arrêter, ou
