@@ -11,7 +11,8 @@ son mécanisme, et que le carnet le DIT (cause amont d'une famine, ⑤) :
   racines      — le pommier noyé meurt de faim, carnet : asphyxie ;
   fin de cycle — la phacélie ; vieillesse — la consoude « meurt de sénescence » ;
   famine       — le poivron à l'ombre, carnet : ombre (et non « famine »).
-Mesuré [seed 42, n=1] : morts en s12, s14, s14, s15, s15, s19.
+Mesuré [seed 42, n=1] : morts en s12, s14, s14, s15, s17, s19 (le chêne sur un
+sable sec aux trois étages, sprint trois profondeurs ③).
 
 Lancement (depuis data/code/) : python3 -m tests.test_banc_stress_au_bilan
 """

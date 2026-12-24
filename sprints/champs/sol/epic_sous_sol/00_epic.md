@@ -60,6 +60,7 @@ Ce que porte chacun :
 | UC-2 | Banc `[sous_sol] pied_arbre`, laisser passer le printemps : ça lève autour du pommier presque comme en terre libre. | commun 05, 06 |
 | UC-9 | Ouvrir deux jardins avec deux graines de monde : le relief et les flaques ne sont plus aux mêmes endroits. | profondeurs 01 |
 | UC-4 | L'argile se gorge l'hiver et des flaques y apparaissent, même loin de la mare : est-ce lisible, est-ce trop ? | profondeurs 02 |
+| UC-3 | L'été, l'herbe se fane avant les arbres et se redresse après la pluie. Trop de plantes fanées ? 1 à 29 % à la mi-juillet selon l'année [cinq ans, n=3 graines], surtout bambou et trèfle, que `sprint_releve_vivaces` doit freiner. | profondeurs 03 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
@@ -75,6 +76,7 @@ Ce que porte chacun :
 | commun 06 | 27 % | 31 % | 25 % | 26 % |
 | profondeurs 01 | 19 % | 23 % | 29 % | 29 % |
 | profondeurs 02 | 24 % | 38 % | 30 % | 31 % |
+| profondeurs 03 | 38 % | 53 % | 31 % | 33 % |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
@@ -83,6 +85,9 @@ Ce que porte chacun :
 - Une plante de plus va avec environ 1,6 ms de plus [corrélation 0,77, 12 années-graines, âge du jardin mêlé].
 - Estimations par volet, PAS mesurées sauf la première : sous-sol commun −3 à +6 % [prototype, an 5, n=3 graines] ; trois profondeurs +5 à +18 % [estimé] ; quatre réseaux
   +3 à +6 % [estimé] ; relève : dépend du nombre de plantes, +13 % [prototype bridé avec eau, 1 graine, 10 ans] à +42 % [prototype non bridé, 1 graine, 10 ans].
+
+**Alerte du 2026-12-24 (trois profondeurs ③)** : tick entier +14 / +29 / +28 % sur cinq ans contre la fin du sprint 1 [graines 42, 7, 2026, lancés ensemble], pour 8 % visés par la consigne. Boire coûte 4 % [semaine 60, 1 graine] ; le reste vient de
+plantes plus nombreuses (326 contre 192, 244 contre 140), bambou en tête (97 / 118 / 101 pieds). À tenir au sprint de la relève, qui freine le bambou et accélère la faune (EX-2, DEC-3).
 
 Plusieurs cœurs (idée de Nico, 2026-12-23) : `mesures/coeurs.py`, `resultats/coeurs_*.txt`, résumé dans `dossiers/01_calcul.md`.
 

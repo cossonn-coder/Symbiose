@@ -28,12 +28,14 @@ def check(name, cond, detail=""):
 def test_secheresse_sable():
     """Après quelques semaines sur sable sec sans arrosage, le basilic montre le
     signe `secheresse` (et reste vivant — c'est un stress, pas une mort)."""
-    # 6 semaines : le signe est présent dès la sem. 1 (drought_memory pré-chargé) ;
-    # on en simule plusieurs pour vérifier qu'il PERSISTE (le sol drainant maintient
-    # le déficit), pas un flash d'init. Banc rapide à observer au F5 (< 15 sem).
-    # Départ en semaine 40 : à la semaine 1 (équinoxe), le basilic meurt de froid en
-    # semaine 3, avant toute lecture (D199). Fenêtre étroite : 39 à 41.
-    game_state, _ = run_banc("secheresse_sable", semaines=6, week_depart=40)
+    # 6 semaines : le signe est présent dès la première ; on en simule plusieurs pour
+    # vérifier qu'il REVIENT entre deux pluies (le sable ne garde rien), pas un flash
+    # d'init. Banc rapide à observer au F5 (< 15 sem).
+    # Départ en semaine 13 (début d'été ; ex-40) : le signe lit l'eau reçue dans la
+    # semaine, et en automne la pluie suffit au basilic (sprint trois profondeurs ③). Les
+    # 52 départs essayés : 9, 10, 13, 14, 16 et 21 conviennent. Ailleurs, il est mort avant
+    # la lecture (1 à 6, 17, 18, 20, 22, 26 à 38, 42 à 52) ou une pluie vient de tomber.
+    game_state, _ = run_banc("secheresse_sable", semaines=6, week_depart=13)
     plante = premiere_plante(game_state)
     signes = signes_du_plot(game_state, plante)
     check("plante vivante", plante.is_alive, f"alive={plante.is_alive}")

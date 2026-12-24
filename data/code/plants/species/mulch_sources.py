@@ -38,6 +38,7 @@ class Wheat(Poaceae):
     # à ≈ 95 % en réalité (fleur cléistogame ou quasi) → lignée qui se FIXE.
     genetique = {"autofecondation": {"neutre": 0.95}}
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.68, 0.28, 0.04)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22, blé d'hiver (180 cm)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     rarity = "Établie"
     keywords = ["Céréale", "Paille", "Couvre-sol", "Comestible"]
@@ -111,6 +112,7 @@ class Rye(Poaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 17.0, 30.0, 44.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.68, 0.28, 0.04)  # 0-20, 20-60, 60-200 cm : proche : blé d'hiver, FAO 56, table 22 (180 cm)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     rarity = "Établie"
     keywords = ["Céréale", "Engrais vert", "Allélopathe", "Couvre-sol"]
@@ -200,6 +202,7 @@ class Hemp(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 1.0, 35.0, 47.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     resilience_base = 1.0          # intermédiaire — annuelle vigoureuse à tige fibreuse mais tendre jeune
     rarity = "Établie"

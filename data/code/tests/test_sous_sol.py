@@ -9,7 +9,10 @@ Conception : `docs/champs/sol/conception_sous_sol_commun.md`, points 1 à 4.
   D. Hors tuile: allée, ceinture, prairie sans ceinture ; état prêt pour le JSON.
   E. Service   : aucun ordre de passage, jamais plus que présent, faim d'azote, prorata.
   F. Jardin    : l'ordre des tuiles ne décide rien ; la parcelle d'en face se vide.
-  G. Pots      : même demande que `plant_uptake`, et la terre autour ne les nourrit pas.
+  G. Pots      : même demande de minéraux que `plant_uptake`, et la terre autour ne les
+     nourrit pas.
+
+L'eau a son propre service depuis le sprint trois profondeurs ③ : `tests/test_soif.py`.
 
 Lancement (depuis data/code/) :  python3 -m tests.test_sous_sol
 """
@@ -197,14 +200,14 @@ def _demandes(eng, ordre=1):
     sol.avancer_semaine(None)
     partage = Partage(sol)
     paires = [(p, eng._eco(t)) for t in eng.tiles for p in t.plants][::ordre]
-    dem = [(p, eco, partage.demander(p, eco, 1.0)) for p, eco in paires]
+    dem = [(p, eco, partage.demander(p, eco)) for p, eco in paires]
     totaux = partage.totaux()
     par_cellule = {sol.monde[n]: tuple(d) for n, d in totaux.items()}
     manques = servir(sol, totaux)
     recu = {}
     for p, eco, demandes in dem:
         recu[(p.name, eco.tile_id, p.position)] = [
-            tuple(x * y for x, y in zip(d, manques.get(n, (1.0,) * 5)))
+            tuple(x * y for x, y in zip(d, manques.get(n, (1.0,) * len(RESSOURCES))))
             for (n, _), d in zip(racines_de(p, eco), demandes)]
     return recu, par_cellule, manques, sol
 
@@ -230,7 +233,7 @@ def test_service():
         eng, _ = _monde([(0, 0), (350, 0)], PLANTES)
         _pommier(eng, 0, 4, 4)
         for eco in eng.game_state["eco"].values():      # terre presque vide : il en manque
-            for nom in ("humidite", "n", "p"):
+            for nom in ("n", "p"):
                 for ligne in eco.get_field(nom).data:
                     ligne[:] = [v * 0.01 for v in ligne]
         avant = [[[l[:] for l in d] for d in t] for t in _sols(eng)]
@@ -262,7 +265,7 @@ def test_service():
     riche, *_ = _demandes(eng)                           # tout le monde servi = la demande
     eco.n.set(2, 2, 0.004)
     maigre, _, manques, _ = _demandes(eng)
-    da, db, ra, rb = (recu[(p.name, "T0", (2, 2))][0][2]
+    da, db, ra, rb = (recu[(p.name, "T0", (2, 2))][0][RESSOURCES.index("n")]
                       for recu in (riche, maigre) for p in (a, b))
     check("s'il en manque, chacune reçoit au prorata de sa demande",
           len(manques) == 1 and da + db > 0.004 and abs(ra * db - rb * da) < 1e-12
@@ -271,7 +274,7 @@ def test_service():
     eco.deposer_litiere(2, 2, "bois", 1000.0)
     recu, *_ = _demandes(eng)
     check("l'azote pris par le bois frais n'est pas servi",
-          eco.n.at_plot(2, 2) == 1.0 and recu[(a.name, "T0", (2, 2))][0][2] == 0.0)
+          eco.n.at_plot(2, 2) == 1.0 and recu[(a.name, "T0", (2, 2))][0][RESSOURCES.index("n")] == 0.0)
 
 
 def _etat(eng):
@@ -305,7 +308,7 @@ def test_jardin():
             _pommier(eng, 0, 3, 5)
         en_face = eng.game_state["eco"]["T1"]
         avant = en_face.n.at_plot(3, 0)
-        eng._prelever([[], []], "ete", 14, 1.0)
+        eng._prelever([[], []], "ete", 14)
         pertes[plante] = avant - en_face.n.at_plot(3, 0)
     check("un pommier au bord puise dans la parcelle d'en face",
           pertes[False] == 0.0 and pertes[True] > 0.0, f"N −{pertes[True]:.5f}")
@@ -318,7 +321,7 @@ def test_jardin():
         p = _pommier(eng, 0, 3, 5)
         for tid, v in (("T0", 0.1), ("T1", 1.5 if riche else 0.1)):
             eng.game_state["eco"][tid].p.fill(v)
-        eng._prelever([[], []], "ete", 14, 1.0)
+        eng._prelever([[], []], "ete", 14)
         recu[riche] = p.nutrition_sentie
     check("la terre soignée d'en face le nourrit", recu[True][0] > recu[False][0],
           f"{recu[False]} → {recu[True]}")
@@ -329,7 +332,8 @@ def test_jardin():
 
 def test_pots():
     print("\n[G] pots")
-    # Une plante, une cellule : la demande du jardin = `plant_uptake`, celui des pots.
+    # Une plante, une cellule : la demande de minéraux du jardin = `plant_uptake`, celui
+    # des pots (qui boit aussi, dans son seul étage : le jardin boit dans `boire.py`).
     eng, (t,) = _monde([(0, 0)], [(0, Tomato, 2, 2)])
     t.current_stage, t.shade_memory, t.drought_memory = 0, 0.4, 0.3
     t.root_herbivory_memory = 0.5
@@ -347,7 +351,8 @@ def test_pots():
                      mycorhization=t.gene("mycorhization"))
     pot = [a - eco.get_field(nom).at_plot(2, 2) for a, nom in zip(avant, RESSOURCES)]
     check("une plante seule prend ce que prend `plant_uptake`",
-          all(abs(x - y) < 1e-12 for x, y in zip(jardin, pot)) and jardin[0] > 0.0,
+          all(abs(x - y) < 1e-12 for x, y in zip(jardin, pot))
+          and jardin[RESSOURCES.index("n")] > 0.0,
           " ".join(f"{x:.5f}" for x in jardin))
 
     # Un pot garde ses parois : la terre autour, riche ou vide, ne change rien.

@@ -7,7 +7,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_s
 |---|---|---|---|
 | 01 | `01_profils_et_terrain.md` | re-figé (`ae6f52ba…`), annoncé | fait le 2026-12-24 |
 | 02 | `02_eau_en_trois_etages.md` | re-figé (`99374e6b…`), annoncé ; population aussi (`5fc2501c…`) | fait le 2026-12-24 |
-| 03 | `03_la_soif.md` | re-figé, annoncé | à faire |
+| 03 | `03_la_soif.md` | re-figé (`5dabf913…`), annoncé ; population aussi (`28f6db08…`) | fait le 2026-12-24 |
 | 04 | `04_mare_et_arrosoir.md` | re-figé si le smoke arrose ou pousse à la mare, sinon inchangé | à faire |
 | 05 | `05_pont_temps_impose_et_banc.md` | INCHANGÉ | à faire |
 | 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
@@ -77,5 +77,43 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - Un pot percé verse encore sa perte dans l'échelle 0-3 de la tuile (`world/container.py`), sans passer par les mm.
 - `bancs.base.sans_herbivorie` ne coupe plus les morsures (`sim/effects/herbivorie.py` lit les champs en direct) : les bancs qui s'en servent ne sont pas isolés. Déjà vrai avant ce tronçon.
 
+## 03 — fait le 2026-12-24
+- **Où lire** : `plant.eau_recue` (0 à 1, part de sa demande reçue dans la semaine ; `None` en pot et avant le premier service). Calcul : `sim/engine/boire.py` (`boire`) ; terre lue et vidée par `lire_eau` et `servir_eau` (`fields/sous_sol/service.py`).
+  Table des racines : `racines_etages`, une ligne sourcée par espèce, 53 espèces. `RESSOURCES` n'a plus l'eau : `("microbiome", "n", "p", "k")`. Journal du tick : `eau↓` en mm sur une parcelle.
+- **Golden** `99374e6b…` → `5dabf913…`, population `5fc2501c…` → `28f6db08…`, vigueur inchangée : les plantes boivent aux trois étages, et la soif se lit sur l'eau reçue.
+- **Restes du 02** :
+  1. *Marais* : nappe seulement sur une tuile qui a une source. Parcelles en marais hors tuile de la mare, fin des années 1, 2, 3 : 51 / 21 / 48 avant, 51 / 7 / 41 la nappe corrigée seule, 34 / 0 / 25 avec la soif
+     [graine 42] ; 64 / 51 / 41, puis 64 / 3 / 8, puis 52 / 1 / 3 [graine 2026] ; 0 partout [graine 7]. Ce sont des lames d'hiver, plus des marais qui durent.
+     *Cuvette creusée à la bêche* dans l'argile, neuf parcelles, un ou quatre coups : **elle se vide chaque été** (aucune semaine avec une lame d'eau sur 14, trois tuiles, deux étés) et se remplit l'hiver (0,2 à 1,0 la première année,
+     0 à 0,2 la seconde) [graines 42, 7, 2026]. Avant ce tronçon elle gardait sa lame le deuxième été (11 à 14 semaines sur 14) [graine 2026]. Rien réglé.
+  2. *`HYDRAULIQUE`* : milieu vide, fond aux trois dixièmes (`FOND_RESTANT`). Le chêne sensible meurt desséché en semaine 17, le tolérant vit. Attente intacte. Aide neuve `bancs/base.secher_dessous`.
+  3. *`HUM_EXCES`* : l'essai gardait 2,3 (`proto_sol.py` importe la constante). Rien changé.
+- **EX-9** tenue : haut sous 0,3 en semaine 13 / 14 / 14, le milieu ne passe sous 0,6 qu'en 16 / 17 / 20 ; fond à la fin 0,90 / 0,94 / 0,94 [graines 42, 7, 2026, tuiles hors mare].
+- **EX-10** tenue : moitié des racines courtes flétries en semaine 16 / 16 / 18, des arbres en 18 / 19 / 22, soit 2, 3 et 4 semaines d'avance ; consoude jamais / 21 / jamais. **Marge nulle en graine 42** : 2 semaines pour 2 exigées.
+- **EX-11** tenue : 82 / 93 / 94 % des herbacées flétries redressées après la pluie. Celles qui restent ont des vaisseaux rompus (`embolie`). **Marge mince en graine 42** : 27 pieds sur 33.
+- **EX-5** rejouée, bac réparti sur dix parcelles puis arrosé : +15,7 / +15,7 / +16,8 % d'azote reçu. **EX-7** : 96 / 106 / 88 % des levées en terre libre.
+- **EX-8, relevé sans juger** : survie sous l'arbre 66 / 58 / 80 %, en terre libre 98 / 100 / 100 % [30 semaines, une partie par graine].
+- **Été sans pluie, contre ce carnet** : haut au quart en 2 à 4 semaines (4 à 5 dans l'essai), milieu à moitié en 7 à 13 (8 à 14), soif des racines courtes en 5 à 7 (5 à 7), des arbres en 7 à 11 (8 à 13).
+- **Cinq ans** [`full`, automate éteint, n=3 graines] : les 14 arbres posés vivent tous. Argile gorgée 2 à 18 semaines par an, sable profond 0.
+- **Temps de calcul** : boire coûte 4 % du tick [semaine 60, graine 7, n=1 machine]. Mais le tick entier sur cinq ans monte de **+14 / +29 / +28 %** contre `574b93b1` lancé en même temps, **au-delà des 8 % demandés**, parce que le jardin
+  porte plus de plantes : 374 contre 350, 326 contre 192, 244 contre 140 à cinq ans. Par plante, le tick coûte +6 / −28 / −27 % [cinquième année].
+- **Bancs** : `secheresse_sable` s'ouvre sec aux trois étages et part en semaine 13 (52 départs essayés ; 9, 10, 13, 14, 16, 21 conviennent) ; `acclimatation` tient sans changement en semaine 41.
+- **Tests** : neuf `tests/test_soif.py`. Mise en scène changée, raison écrite dans chaque test, attentes intactes : `test_racines_donnent` (le noyer mourait de soif au pied du pommier), `test_parasite` (sec imposé aux trois étages),
+  `test_senescence` (un ciel sans averse assoiffait le pommier à 23 ans). `test_sous_sol` ne compare plus que les minéraux à `plant_uptake`.
+- **Toutes les suites** lancées : neuf rouges, les mêmes que D199, mêmes messages ; `test_banc_stress_au_bilan` est redevenu vert. Aucun rouge neuf.
+
+### Découvertes du 03
+- **Pour le 04 : la tuile de la mare a moins de marais**, 14 / 12 / 16 parcelles à trois ans contre 25 / 23 / 27 avant la soif [graines 42, 7, 2026] : ses plantes boivent. À regarder pour la sphaigne et le rossolis (EX-17).
+- **Plus de soif à la mi-juillet que prévu : 1 à 29 %** des plantes selon l'année, 20 / 14 / 7 % en moyenne [cinq ans, graines 42, 7, 2026], pour 2 à 6 % dans l'essai. Surtout des tapis de bambou et de trèfle : 64 bambous sur 96 assoiffés
+  [graine 42, an 4]. L'essai portait déjà les freins de ces deux plantes, prévus au sprint de la relève (9 bambous à cinq ans, 97 ici [graine 42]). Lien probable, pas isolé. À remesurer après ce sprint-là.
+- **Le bambou envahit** : 97 / 118 / 101 pieds à cinq ans, contre 68 / 13 / 0 au départ du sprint [graines 42, 7, 2026].
+- **Le pied d'un arbre adulte se vide** : au ras d'un pommier de 12 ans, le haut tombe à zéro en deux semaines de printemps [banc de test, une tuile]. Un jeune arbre planté à 50 cm y meurt de soif.
+- **La cuvette du joueur n'est plus une mare** (ci-dessus). Le carnet dit pourtant « l'eau viendra seule […] et elle restera » (`sim/carnet.py`, l. 377). À trier avec D202.
+- **Écart au kickoff** : les parts de racines suivent le profil de la CELLULE où elles sont, pas celui de la tuile du pied : une racine passée sous l'allée n'hérite pas de la roche de chez elle.
+- `demande_climatique` ne sert plus au tick (gardée, notée « supplantée ») : le vent et le ciel ne pèsent plus sur ce que boit une plante, seule la semaine de l'année compte.
+- `sim/voix_etres.py` (l. 94) dit toujours « soif » d'après `drought_memory`, donc après le port flétri. Pas changé.
+- Au F5, le banc `secheresse_sable` ouvre encore en semaine 1, où le basilic meurt de froid (D199) : seul le test part en semaine 13.
+- Taille : `cultivees.py` 394 lignes de code, `sauvages.py` 387, `compagnes.py` 323 (une ligne de plus par espèce) : la prochaine espèce demandera de scinder.
+
 ## §REPRISE
-Tronçon 02 fait, golden `99374e6b…`, population `5fc2501c…`. Prochain geste : tronçon 03 (`03_la_soif.md`), avec la scène `HYDRAULIQUE` à remettre en scène, et la nappe des marais à corriger d'abord (tranché, voir ci-dessus).
+Tronçon 03 fait, golden `5dabf913…`, population `28f6db08…`. Prochain geste : tronçon 04 (`04_mare_et_arrosoir.md`).

@@ -9,13 +9,24 @@ UNE seule fois. S'il en manque, chacune reçoit la même part de sa demande ; et
 demande suit les racines, celle qui a le plus de racines sur place reçoit le plus.
 
 Aucun ordre de passage, donc : ni celui des plantes, ni celui des tuiles.
+
+Deux services : `servir`, la vie du sol et les minéraux, pris dans le haut seulement ;
+`servir_eau`, l'eau, prise en mm aux trois étages de la terre (`eau.py`).
 """
 
 from __future__ import annotations
+from math import fsum
+
+from .eau import (CAPACITE_CHAMP, EPAISSEUR_CM, MM_PAR_CM, TROUS, bornes_haut, en_h, en_mm,
+                  etages_dessous)
 
 # Ordre des grandeurs dans toutes les listes de demandes. `microbiome` : la petite part
 # de vie du sol que les racines consomment ; elle n'existe que dans les tuiles.
-RESSOURCES = ("humidite", "microbiome", "n", "p", "k")
+RESSOURCES = ("microbiome", "n", "p", "k")
+
+# La soif commence sous la MOITIÉ de la réserve : au-dessus, un étage offre tout ce qu'on
+# lui demande ; en dessous, la terre retient l'eau de plus en plus fort (FAO 56).
+PART_FACILE = 0.5
 
 
 def servir(sous_sol, demandes: dict) -> dict[int, tuple]:
@@ -30,10 +41,9 @@ def servir(sous_sol, demandes: dict) -> dict[int, tuple]:
     for cellule, demande in demandes.items():
         if cellule < n_parcelles:
             eco, r, c = sous_sol.lieux[cellule]
-            lignes = (eco.humidite.data[r], eco.microbiome.data[r], eco.n.data[r],
-                      eco.p.data[r], eco.k.data[r])
+            lignes = (eco.microbiome.data[r], eco.n.data[r], eco.p.data[r], eco.k.data[r])
             stocks = [ligne[c] for ligne in lignes]
-            stocks[2] = eco.azote_libre(r, c)     # l'azote pris par le bois frais ne se sert pas
+            stocks[1] = eco.azote_libre(r, c)     # l'azote pris par le bois frais ne se sert pas
             court = False
             for ligne, d, stock in zip(lignes, demande, stocks):
                 if d > stock:
@@ -43,12 +53,71 @@ def servir(sous_sol, demandes: dict) -> dict[int, tuple]:
                     ligne[c] -= d
         else:
             h = sous_sol.hors[cellule - n_parcelles]
-            stocks = [h["eau"], 0.0, h["n"], h["p"], h["k"]]   # pas de vie comptée là
-            for cle, d, stock in zip(("eau", None, "n", "p", "k"), demande, stocks):
+            stocks = [0.0, h["n"], h["p"], h["k"]]             # pas de vie comptée là
+            for cle, d, stock in zip((None, "n", "p", "k"), demande, stocks):
                 if cle:
                     h[cle] = stock - min(d, stock)
             court = any(d > stock for d, stock in zip(demande, stocks))
         if court:
             manques[cellule] = tuple(stock / d if d > stock else 1.0
                                      for d, stock in zip(demande, stocks))
+    return manques
+
+
+# --- L'eau, étage par étage ----------------------------------------------------------
+PROFIL_HORS = ("terre",) * 3                  # une terre ordinaire, comme `eau_hors_tuile`
+_RESERVE_HORS = EPAISSEUR_CM[0] * MM_PAR_CM["terre"]
+_BORNES_HORS = (CAPACITE_CHAMP["terre"], _RESERVE_HORS, _RESERVE_HORS * TROUS["terre"])
+
+
+def lire_eau(sous_sol, cellule: int) -> tuple:
+    """L'eau d'une cellule vue par des racines :
+    (offre à une plante ordinaire, offre à une plante des terres gorgées, nombre d'étages
+    où il y a des racines, eau en mm, bornes du haut, demandes reçues — vide au départ).
+
+    OFFRE d'un étage, de 0 à 1 : pleine tant qu'il garde la moitié de sa réserve. Au
+    milieu et au fond, une terre GORGÉE (gros pores à moitié pleins) n'a plus d'air : les
+    racines ordinaires n'y prennent rien. En haut, l'excès d'eau a ses propres lecteurs.
+    Ni la roche ni ce qui est dessous ne porte de racines."""
+    if cellule < len(sous_sol.lieux):
+        eco, r, c = sous_sol.lieux[cellule]
+        profil, bornes = eco.profil, bornes_haut(eco, r, c)
+        eau = (en_mm(eco.humidite.data[r][c], *bornes), eco.mm_milieu[r][c], eco.mm_fond[r][c])
+    else:
+        h = sous_sol.hors[cellule - len(sous_sol.lieux)]
+        profil, bornes = PROFIL_HORS, _BORNES_HORS
+        eau = (en_mm(h["eau"], *bornes), h["mm_milieu"], h["mm_fond"])
+    k1, k2, m1, m2 = etages_dessous(profil)[:4]
+    w0, w1, w2 = eau
+    haut = min(1.0, w0 / (PART_FACILE * bornes[1]))
+    milieu = min(1.0, w1 / (PART_FACILE * k1))
+    fond = min(1.0, w2 / (PART_FACILE * k2))
+    ordinaire = (haut, 0.0 if w1 > (k1 + m1) / 2.0 else milieu,
+                 0.0 if w2 > (k2 + m2) / 2.0 else fond)
+    etages = 1 if profil[1] == "roche" else 2 if profil[2] == "roche" else 3
+    return ordinaire, (haut, milieu, fond), etages, eau, bornes, []
+
+
+def servir_eau(sous_sol, cellules: dict) -> dict[int, tuple]:
+    """Sert `{cellule: lire_eau(…)}`, dont la dernière liste porte les demandes en mm
+    (haut, milieu, fond) de chaque plante, et retire l'eau prise. Une écriture par
+    cellule. Rend la part servie par étage pour les seules cellules où il en manque."""
+    manques = {}
+    n_parcelles = len(sous_sol.lieux)
+    for cellule, (_, _, _, eau, bornes, demandes) in cellules.items():
+        if not demandes:
+            continue
+        total = [fsum(d) for d in zip(*demandes)] if len(demandes) > 1 else demandes[0]
+        (w0, w1, w2), (d0, d1, d2) = eau, total
+        haut, milieu, fond = max(0.0, w0 - d0), max(0.0, w1 - d1), max(0.0, w2 - d2)
+        if cellule < n_parcelles:
+            eco, r, c = sous_sol.lieux[cellule]
+            if d0:
+                eco.humidite.data[r][c] = en_h(haut, *bornes)
+            eco.mm_milieu[r][c], eco.mm_fond[r][c] = milieu, fond
+        else:
+            sous_sol.hors[cellule - n_parcelles].update(
+                eau=en_h(haut, *bornes), mm_milieu=milieu, mm_fond=fond)
+        if d0 > w0 or d1 > w1 or d2 > w2:
+            manques[cellule] = tuple(w / d if d > w else 1.0 for d, w in zip(total, eau))
     return manques

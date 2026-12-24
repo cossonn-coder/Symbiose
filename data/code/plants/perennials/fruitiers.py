@@ -20,6 +20,7 @@ class Fig(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 12.0, 40.0, 50.0
     feuillage = "large"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après le pommier et le chêne
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 0.85  # D111 ②ter : héliophile (méditerranéen de plein soleil) (≠ défaut strate haute 0,90)
     rarity = "Établie"
@@ -88,6 +89,7 @@ class AppleTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 30.0, 35.0, 47.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (200 cm)
     nectar = 0.55  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE)  # couleur de fleur (D139 ①) : blanc rosé
     shade_tolerance = 0.85  # D111 ②ter : héliophile modéré (fruitier de lumière, supporte une mi-ombre) (≠ défaut strate haute 0,90)
@@ -178,6 +180,7 @@ class CherryTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 27.0, 35.0, 47.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (200 cm)
     nectar = 0.55  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE_PALE)  # couleur de fleur (D139 ①) : blanc pur à rosé
     shade_tolerance = 0.80  # D111 ②ter : héliophile (≠ défaut strate haute 0,90)
@@ -240,6 +243,7 @@ class WalnutTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -2.0, 25.0, 38.0, 48.0
     feuillage = "large"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après le pommier et le chêne
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 0.80  # D111 ②ter : héliophile strict (≠ défaut strate haute 0,90)
     rarity = "Climacique"

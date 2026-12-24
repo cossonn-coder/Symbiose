@@ -39,6 +39,7 @@ class Nettle(Urticaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 20.0, 30.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     resilience_base = 1.25         # S — pionnière nitrophile robuste, quasi increvable
     resistance_ecrasement  = 0.6   # touffe dressée, repart de la souche
@@ -91,6 +92,7 @@ class Vaccinium(Ericaceae):
     bois_chute_cm3 = 60.0
     bois_chute_semaine = 46
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.74, 0.26, 0.0)  # 0-20, 20-60, 60-200 cm : synthèse, 20 à 30 cm, doi 10.3732/ajb.0800092
     nectar = 0.6  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (ROSE_PALE, BLANC)  # couleur de fleur (D139 ①) : grelots rosés
     resilience_base = 1.25         # S — sous-arbrisseau ligneux de lande acide, lent et coriace
@@ -156,6 +158,7 @@ class Raspberry(PlantBase):
     bois_chute_cm3 = 600.0
     bois_chute_semaine = 38
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.40, 0.41, 0.19)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22, petits fruits (120 cm)
     nectar = 0.8  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, BLANC)  # couleur de fleur (D139 ①) : petites fleurs blanches
     resilience_base = 1.25         # S — ronce ligneuse drageonnante, repart du réseau souterrain
@@ -235,6 +238,7 @@ class RunningBamboo(Poaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 12.0, 38.0, 48.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.76, 0.24, 0.0)  # 0-20, 20-60, 60-200 cm : rhizomes de moso, 4 à 38 cm
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     resistance_ecrasement  = 0.7   # chaume flexible, plie sans casser
     stimulation_ecrasement = 0.5
@@ -292,6 +296,7 @@ class SweetViolet(Violaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 15.0, 28.0, 42.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.3  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (VIOLET, BLANC)  # couleur de fleur (D139 ①) : violette, parfois blanche
     resilience_base = 1.0          # intermédiaire — petit couvre-sol d'ombre vivace, tenue moyenne
@@ -357,6 +362,7 @@ class Mugwort(Asteraceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 20.0, 35.0, 48.0
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     resilience_base = 1.25         # S — vivace rustique quasi-increvable, souche ligneuse
     resistance_ecrasement  = 0.6   # touffe dressée, repart de la souche
@@ -438,6 +444,7 @@ class Sphagnum(Sphagnaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 15.0, 28.0, 40.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les herbes (une mousse boit par ses tiges, pas par des racines)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     rarity = "Établie"
     keywords = ["Tourbière", "Ingénieur", "Acidophile", "Zone humide"]
@@ -520,6 +527,7 @@ class Drosera(Droseraceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 15.0, 30.0, 42.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.1  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE)  # couleur de fleur (D139 ①) : petites fleurs blanches à roses
     rarity = "Ancienne"                # curiosité rare des tourbières

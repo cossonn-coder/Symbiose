@@ -11,8 +11,8 @@ C'est ce qui permet la RECHARGE D'HIVER du sol en climat océanique : le jardin
 dort, la pluie remplit le réservoir, puis l'été le vide doucement.
 
 Facteur = demande climatique × feuillage présent × coefficient de feuillage.
-Il ne module QUE le prélèvement d'eau (`plant_uptake(transpiration=…)`), jamais
-la plante elle-même (philo #2 : on agit sur un flux). Pur, zéro RNG.
+Il ne module QUE l'eau bue (`boire.py`), jamais la plante elle-même (philo #2 : on agit
+sur un flux). Pur, zéro RNG.
 
 Couches : vit dans `sim.engine` (lit `semaine_abscission` du frère `decompo`) ;
 la saison et la météo du tick lui sont passées par la boucle.
@@ -54,7 +54,10 @@ FEUILLAGE_DORMANT = 0.15
 
 
 def demande_climatique(t_air: float, nebulosite: float, vent: float) -> float:
-    """Demande évaporatoire de l'air ∈ [0, ~2] : chaleur × ciel × vent. PURE."""
+    """Demande évaporatoire de l'air ∈ [0, ~2] : chaleur × ciel × vent. PURE.
+
+    SUPPLANTÉ (sprint trois profondeurs ③) — conservé pour mémoire, plus appelé : ce que
+    l'air boit se lit sur la semaine de l'année, en mm (`fields/sous_sol/eau.etp`)."""
     f_t = (t_air - T_DEMANDE_MIN) / (T_DEMANDE_REF - T_DEMANDE_MIN)
     f_t = max(0.0, min(T_DEMANDE_MAX, f_t))
     f_ciel = CIEL_COUVERT + (1.0 - CIEL_COUVERT) * (1.0 - nebulosite)

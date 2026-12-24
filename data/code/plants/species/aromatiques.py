@@ -36,6 +36,7 @@ class Mint(Lamiaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 15.0, 32.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.30, 0.01)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (80 cm)
     nectar = 0.65  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (LAVANDE, BLANC)  # couleur de fleur (D139 ①) : verticilles mauve pâle à blancs
     resilience_base = 1.25         # S — vivace robuste, repart du rhizome après un coup
@@ -97,6 +98,7 @@ class Thyme(Lamiaceae):
     bois_chute_cm3 = 40.0
     bois_chute_semaine = 48
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.40, 0.41, 0.19)  # 0-20, 20-60, 60-200 cm : estimé, d'après les petits fruits (FAO 56)
     nectar = 0.8  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (ROSE, LAVANDE)  # couleur de fleur (D139 ①) : rose pâle à mauve
     resilience_base = 1.25         # S — coussin ligneux de garrigue, très coriace
@@ -153,6 +155,7 @@ class Lavender(Lamiaceae):
     bois_chute_cm3 = 80.0
     bois_chute_semaine = 48
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.40, 0.41, 0.19)  # 0-20, 20-60, 60-200 cm : estimé, d'après les petits fruits (FAO 56)
     nectar = 0.85  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (VIOLET, LAVANDE)  # couleur de fleur (D139 ①) : épis violets à mauve pâle
     resilience_base = 1.25         # S — sous-arbrisseau ligneux méditerranéen, rustique

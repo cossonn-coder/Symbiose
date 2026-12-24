@@ -40,6 +40,7 @@ class Alder(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -4.0, 35.0, 32.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après le pommier et le chêne
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 0.85  # D111 ②ter : pionnier de berge, héliophile modéré (≠ défaut strate haute 0,90)
     rarity = "Établie"
@@ -132,6 +133,7 @@ class Willow(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -4.0, 40.0, 33.0, 45.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après le pommier et le chêne
     nectar = 0.75  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, JAUNE)  # couleur de fleur (D139 ①) : chatons jaunes nectarifères
     shade_tolerance = 0.80  # D111 ②ter : pionnier héliophile (≠ défaut strate haute 0,90)

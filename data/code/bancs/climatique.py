@@ -14,7 +14,7 @@ from world import House
 from fields.seedbank import GrainEnAttente
 from sim.seeds import semer_fondateur
 from sim.actions.couvertures import VOILE_COUVERT
-from .base import build_banc_tile, monde, force_memoire
+from .base import build_banc_tile, monde, force_memoire, secher_dessous
 
 # Pré-charge de `drought_memory` au-DELÀ du seuil de dégât (DROUGHT_DAMAGE_THRESHOLD
 # = 0.6, cf. sim/effects/perturbations + sim/semiologie.secheresse). Pourquoi
@@ -24,6 +24,9 @@ from .base import build_banc_tile, monde, force_memoire
 # Le banc pose donc le stress DÉJÀ installé (accélération assumée, cf. base.py) ; le
 # sable drainant + l'humidité basse le MAINTIENNENT au-dessus du seuil pendant toute
 # la fenêtre d'observation. 0.8 → signe `secheresse` d'intensité ~0.5 dès la sem. 1.
+# Depuis le sprint trois profondeurs ③, le signe lit l'EAU REÇUE dans la semaine : c'est
+# le sec des trois étages qui le donne, la mémoire pré-chargée dit seulement que la soif
+# dure (elle nourrit l'endurcissement).
 DROUGHT_PRECHARGE = 0.8
 
 # Humidité initiale du sable : assez basse pour que le `drought_stress`
@@ -32,13 +35,14 @@ HUM_SABLE_SEC = 0.1
 
 
 def secheresse_sable():
-    """Banc « sécheresse sur sable » : une tuile sableuse petite et sèche, un
-    basilic (NON xérophile) au centre, AUCUN arrosage. Le tissu montre le signe
-    `secheresse` (turgescence perdue) dès la première semaine et le garde tant que
-    le sol reste sec. Oracle associé : tests/bancs/test_climatique.py."""
+    """Banc « sécheresse sur sable » : une tuile sableuse petite et sèche aux trois
+    étages, un basilic (NON xérophile) au centre, AUCUN arrosage. Le tissu montre le
+    signe `secheresse` (turgescence perdue) dès la première semaine ; il se relève à
+    chaque vraie pluie et retombe entre deux. Oracle associé : tests/bancs/test_climatique.py."""
     tile, eco = build_banc_tile("SECHERESSE", "sable", 8, 8,
                                 humidite=HUM_SABLE_SEC, fertilite=0.6,
                                 microbiome=0.2)
+    secher_dessous(eco)          # sinon le basilic boit dessous, il n'a pas soif
     plante = tile.add_plant(Basil, 4, 4)
     force_memoire(plante, "drought_memory", DROUGHT_PRECHARGE)
     return monde([tile], {tile.tile_id: eco})

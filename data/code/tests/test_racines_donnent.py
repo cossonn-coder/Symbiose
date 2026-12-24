@@ -169,7 +169,7 @@ def test_ressenti():
     _eco(eng, 0).ph.fill(6.5)
     check("racines sous l'allée : aucun pH nul dans la moyenne",
           6.0 < ph_racines(p, _eco(eng, 0)) < 7.0, f"{ph_racines(p, _eco(eng, 0)):.2f}")
-    eng._prelever([[]], "ete", 14, 1.0)
+    eng._prelever([[]], "ete", 14)
     check("ressenti gardé = mesuré juste après le service",
           p.terre_sentie == (allelopathie_sentie(p, _eco(eng, 0)),
                              pression_parasite(p, _eco(eng, 0))))
@@ -182,21 +182,25 @@ CHAMPS = ("humidite", "microbiome", "n", "p", "k", "ph", "structure_sol", "mycel
 def _tout(eng):
     """État complet : plantes, champs, faune, terre hors tuile."""
     etat = {t.tile_id: ([(p.name, p.position, p.reserves, p.growth_factor, p.feuillage,
-                          p.nutrition_sentie, p.terre_sentie, p.root_herbivory_memory)
+                          p.nutrition_sentie, p.terre_sentie, p.root_herbivory_memory,
+                          p.eau_recue)
                          for p in t.plants],
-                        [eng._eco(t).get_field(nom).data for nom in CHAMPS],
+                        [eng._eco(t).get_field(nom).data for nom in CHAMPS]
+                        + [eng._eco(t).mm_milieu, eng._eco(t).mm_fond],
                         {nom: g.data for nom, g in eng._eco(t).populations.items()})
             for t in eng.tiles}
-    etat["hors"] = sorted((h["ligne"], h["colonne"], h["eau"], h["n"], h["p"], h["k"])
-                          for h in eng.game_state["sous_sol"]["hors"])
+    etat["hors"] = sorted((h["ligne"], h["colonne"], h["eau"], h["mm_milieu"], h["mm_fond"],
+                           h["n"], h["p"], h["k"]) for h in eng.game_state["sous_sol"]["hors"])
     return etat
 
 
 def test_ordre():
     print("\n[E] ordre des tuiles")
     # Fixatrices, allélopathiques et pivots aux bords ; deux tuiles collées, la troisième
-    # derrière une allée. Le noyer, vivace, lasse la terre d'une saison à l'autre.
-    plantes = [(0, Bean, 3, 5), (0, WalnutTree, 4, 5), (0, MedicagoLupulina, 1, 5),
+    # derrière une allée. Le noyer, vivace, lasse la terre d'une saison à l'autre ; loin du
+    # pommier, qui boit toute l'eau à son pied et l'y ferait mourir de soif (trois
+    # profondeurs ③ ; avant, il poussait à 50 cm du tronc).
+    plantes = [(0, Bean, 3, 5), (0, WalnutTree, 1, 5), (0, MedicagoLupulina, 4, 5),
                (1, Sunflower, 3, 0), (1, Clover, 1, 0), (1, Comfrey, 5, 0),
                (2, Tomato, 0, 3), (2, Bean, 0, 1), (2, MedicagoLupulina, 0, 5)]
     mondes = []
@@ -214,7 +218,7 @@ def test_ordre():
         if _tout(endroit) != _tout(envers):
             ecart = semaine
             break
-        lassee = max(lassee, _eco(endroit, 1).autotox.at_plot(4, 0))
+        lassee = max(lassee, _eco(endroit, 1).autotox.at_plot(1, 0))
     check("une année, tuiles à l'envers : même jardin, au bit près", ecart is None,
           "" if ecart is None else f"premier écart semaine {ecart}")
     check("… et le noyer y a lassé la terre d'en face", lassee > 0.0, f"{lassee:.3f}")

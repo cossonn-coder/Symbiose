@@ -27,6 +27,7 @@ class Dactyle(Poaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 15.0, 32.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : limbe large pour une graminée
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après le ray-grass (FAO 56)
     nectar = 0.0  # anémophile
     resistance_ecrasement = 0.6    # touffe dressée, repart de la souche
     stimulation_ecrasement = 0.3
@@ -75,6 +76,7 @@ class FetuqueRouge(Poaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 15.0, 30.0, 44.0
     feuillage = "fin"  # feuilles filiformes
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après le gazon de saison fraîche (FAO 56)
     nectar = 0.0  # anémophile
     resistance_ecrasement = 0.9    # gazon : talle sous le pied, comme le pâturin
     stimulation_ecrasement = 0.8
@@ -123,6 +125,7 @@ class PlantainLanceole(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 15.0, 33.0, 46.0
     feuillage = "moyen"
+    racines_etages = (0.68, 0.28, 0.04)  # 0-20, 20-60, 60-200 cm : mesuré en champ, Suisse (188 cm), doi 10.3390/agriculture14081352
     nectar = 0.0
     resilience_base = 1.25         # S — rosette plaquée à souche courte, comme le pissenlit
     resistance_ecrasement = 0.85   # la plante des chemins : le pied ne la tue pas

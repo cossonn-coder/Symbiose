@@ -16,7 +16,9 @@ Deux lectures PURES, appelées par le tick (aucun état neuf, rien à sauver) :
    Un hôte vigoureux n'est JAMAIS attaqué. Elle s'AJOUTE à la pression du campagnol
    dans la cible de `root_herbivory_memory` (canal racinaire existant).
 
-2. `eau_percue(plant, eco, hum)` — l'eau que la plante RESSENT = humidité du plot ×
+2. `eau_percue(plant, eco, hum)` — l'eau que la plante RESSENT. En pleine terre, depuis le
+   sprint trois profondeurs ③ : 0,5 × l'EAU REÇUE dans la semaine (`boire.py`), qui compte
+   déjà les racines perdues. Sinon (pot, plante née cette semaine) : humidité du plot ×
    fonction racinaire restante (`facteur_racinaire`, même formule que l'uptake).
    ⚠ Prémisse du kickoff réfutée au code : l'uptake rogné ne faisait QUE laisser plus
    d'eau au sol — aucun lecteur ne ramenait la perte à la plante (le stress hydrique,
@@ -144,10 +146,21 @@ def maj_pourriture(plant, pression: float, asphyxie: float = 0.0) -> None:
         plant.pourriture_memory = m if m > 1e-6 else 0.0
 
 
+# Humidité ressentie par une plante qui a eu toute l'eau qu'elle demandait : le seuil sous
+# lequel ses lecteurs (stomates `feuille.HUM_CONFORT`, `drought_stress`, `bilan.f_eau`)
+# commencent à compter la soif.
+HUM_SERVIE = 0.5
+
+
 def eau_percue(plant, eco, hum: float) -> float:
-    """Humidité ressentie par la plante au plot-foyer : `hum` × fonction racinaire
-    restante (chevelu rongé/pourri, plafonné) × (1 − pourridié du collet, ⑦bis).
-    Mémoires nulles → `hum` inchangé (bit-identique)."""
+    """Humidité ressentie par la plante, sur l'échelle 0 à 3 de ses lecteurs.
+
+    Servie par le sous-sol (`plant.eau_recue`, part 0 à 1 de sa demande) : `HUM_SERVIE` ×
+    cette part, et rien d'autre, les racines perdues y sont DÉJÀ. Pas encore servie (pot,
+    née cette semaine) : `hum` au plot-foyer × fonction racinaire restante (chevelu
+    rongé/pourri, plafonné) × (1 − pourridié du collet, ⑦bis) ; mémoires nulles → `hum`."""
+    if plant.eau_recue is not None:
+        return HUM_SERVIE * plant.eau_recue
     mem = plant.root_herbivory_memory
     pourri = plant.pourriture_memory
     if mem <= 0.0 and pourri <= 0.0:

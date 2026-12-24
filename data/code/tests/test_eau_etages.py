@@ -8,7 +8,8 @@ L'eau d'une tuile sur trois étages (`fields/sous_sol/eau.py`, sprint trois prof
   3. ÉGOUTTAGE  — gorgés quatre semaines, le sable s'égoutte d'abord, l'argile en dernier ;
                   une terre sur roche n'est jamais gorgée toute l'année ;
   4. CIEL       — l'averse se décide sur le NOM de l'événement ; toit, égout, paillis ;
-  5. NAPPE      — source, rive poussée, marais : le dessous est plein, rien n'y descend ;
+  5. NAPPE      — source, rive poussée, marais d'une tuile à source : le dessous est plein,
+                  rien n'y descend ; un marais posé sur l'argile, loin de toute source, s'écoule ;
   6. RIVE       — la rivière ne prend que l'eau en trop (DEC-11) ;
   7. HORS TUILE — la terre des allées suit les tuiles, étage par étage ;
   8. OUVERTURE  — un jardin neuf s'ouvre réserve pleine, un banc garde l'eau demandée.
@@ -174,9 +175,16 @@ def test_nappe():
     m1, m2 = E.etages_dessous(eco.profil)[2:4]
     pleines = {(r, c) for r in range(N) for c in range(N)
                if (eco.mm_milieu[r][c], eco.mm_fond[r][c]) == (m1, m2)}
-    check("source, rive poussée et marais, elles seules",
+    check("source, rive poussée et marais d'une tuile à source, elles seules",
           poussees and pleines == poussees | {(2, 2), (4, 4)}, f"{len(pleines)} parcelles")
     check("rien n'y descend", all(eco.drainage_last.data[r][c] == 0.0 for r, c in pleines))
+    sans = _eco(("argile",) * 3)
+    sans.marais_etat[4][4] = True
+    sans.humidite.fill(3.0)
+    sans.tick_hydrology(semaine=43)               # l'hiver : l'air ne boit pas l'excès
+    check("sans source, un marais a une terre ordinaire dessous : elle s'écoule comme l'autre",
+          sans.mm_milieu[4][4] < E.etages_dessous(sans.profil)[2]
+          and sans.drainage_last.data[4][4] > 0.0)
     eco.tick_berge(None)
     check("la rive se tait : la nappe est oubliée", not eco.nappe_berge)
 

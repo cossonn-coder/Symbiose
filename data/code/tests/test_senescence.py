@@ -20,6 +20,7 @@ import sys
 from world import Tile
 from plants import AppleTree
 from fields import init_eco, SENESCENCE_ONSET
+from fields.sous_sol.eau import etages_dessous
 from sim.engine import Engine
 import sim.engine.boucle as _boucle
 import sim.wind as _wind
@@ -89,7 +90,14 @@ def run_until_apple_death():
     }
     engine = Engine(game_state)
 
+    # Quatrième isolation (trois profondeurs ③) : l'arbre vide maintenant les trois étages
+    # de terre, et ce ciel sans une averse en 60 ans l'assoiffait à 23 ans. On lui rend
+    # chaque semaine l'humidité médiane du test en haut, et la réserve pleine dessous.
+    k1, k2 = etages_dessous(eco.profil)[:2]
     for _ in range(MAX_YEARS * 52):
+        eco.humidite.fill(1.5)
+        eco.mm_milieu[:] = [[k1] * eco.cols for _ in range(eco.rows)]
+        eco.mm_fond[:] = [[k2] * eco.cols for _ in range(eco.rows)]
         log = engine.tick_semaine()
         if not apple.is_alive:        # NOTRE pommier vient de mourir cette semaine
             cause = "autre"

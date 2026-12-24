@@ -35,7 +35,6 @@ from fields.population.resources import appetence_racinaire
 from fields.sous_sol import figer, sous_sol_du_monde   # racines de tout le jardin
 from fields.peripherie import tick_repousse, tick_ouvrages  # ceinture : repousse (④) + ouvrages d'eau (⑤)
 from sim.weather import weather_state, K_PEST, TEMP_DRIVEN, patch_local, humidite_air
-from .transpiration import demande_climatique   # transpiration foliaire (D111 ①)
 from sim.wind import wind_at, gust_profile
 from sim.vigueur import tick_player_vigueur, refill_saison
 from sim.zoochorie import merle_seme   # le merle sème (zoochorie ④)
@@ -128,11 +127,10 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
         # pluie/sécheresse → ces semaines-là l'hydrologie est inchangée.
         pluie_event   = PLUIE_APPORT.get(event.kind, 0.0)
         # Sprint « le sol qui respire » ① (D111) : humidité de l'AIR océanique (lue
-        # par la rosée à la place de l'humidité du sol) et DEMANDE climatique de
-        # transpiration (chaleur × ciel × vent, lue par l'uptake d'eau). Scalaires
-        # uniformes PURS, calculés une fois par tick comme T_air/nébulosité.
+        # par la rosée à la place de l'humidité du sol). Scalaire uniforme PUR, calculé
+        # une fois par tick comme T_air/nébulosité. (La soif de l'air, `demande_climatique`
+        # jusqu'au 2026-12-24, se lit maintenant sur la semaine : `fields/sous_sol/eau.etp`.)
         hr_air        = humidite_air(seed, week, event)
-        demande_eau   = demande_climatique(temp_now, nebul, vent_force)
         for tile in self.tiles:
             eco = self._eco(tile)
             eco.temperature.fill(temp_now)
@@ -250,7 +248,7 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
         self._effets_hebdo(journaux)
         # 8. Uptake racinaire (après effets, avant physiologie) : toutes les plantes du
         #    jardin demandent, puis chaque cellule du sous-sol sert une seule fois.
-        self._prelever(journaux, saison, week_in_year, demande_eau)
+        self._prelever(journaux, saison, week_in_year)
         # 8b. Exsudats racinaires — boucle rhizosphère (chantier A)
         self._exsuder(journaux)
         # Racines vues par le campagnol (13b) et, en fin de saison, par la mémoire du sol

@@ -71,6 +71,12 @@ RAVAGEURS_FLOOR = 0.005 / HERBIVORY_GAIN   # ≈ 0.025
 # perception PROPRE au signe. Valeur INCHANGÉE (0.05) → sémiologie bit-identique.
 RONGEUR_RACINAIRE_FLOOR = 0.05
 
+# Part d'eau MANQUANTE (1 − `eau_recue`) où le port commence à tomber, et où il est au plus
+# bas. Mêmes bornes que la photosynthèse d'une plante de tolérance ordinaire
+# (`sim/bilan.f_eau` : pleine à 0,6 d'eau reçue, nulle à 0,3).
+SOIF_VISIBLE = 0.4
+SOIF_PLEINE = 0.7
+
 
 def _ramp(mesure: float, apparition: float, plein: float) -> float:
     """Rampe linéaire bornée [0,1] : 0 sous `apparition`, 1 à `plein` (§2.4).
@@ -106,20 +112,25 @@ def chlorose(plant, eco, saison) -> float:
 
 
 def secheresse(plant, eco, saison) -> float:
-    """Stress hydrique sévère : turgescence perdue → feuilles flétries, désaturées.
-    Miroir de `drought_stress_damage` — même `drought_memory` (intégration lente du
-    déficit) et même seuil DROUGHT_DAMAGE_THRESHOLD : le signe apparaît quand un
-    stress INSTALLÉ (pas une semaine sèche isolée) commence à abîmer le tissu.
-    Couvre la canicule (qui n'est qu'une chute d'humidité). Plein à mémoire saturée.
+    """SOIF : turgescence perdue → feuilles flétries, désaturées. Le port lit l'EAU REÇUE
+    cette semaine (trois profondeurs ③, `sim/engine/boire.py`) : il tombe avec la soif et
+    se relève à la première vraie pluie, comme au jardin.
+
+    Une plante que le sous-sol ne sert pas (pot) garde l'ancienne lecture, miroir de
+    `drought_stress_damage` : la mémoire lente `drought_memory`, au-delà de
+    DROUGHT_DAMAGE_THRESHOLD, pleine à mémoire saturée.
 
     DESSÈCHEMENT (stress au bilan ⑤) : depuis ①, la sécheresse extrême tue par
     EMBOLIE (`sim/embolie.py`) et non plus par `drought_stress_damage` (supplanté).
-    Le signe prend donc le MAX des deux lectures : la mémoire de soif (le tissu a soif
+    Le signe prend donc le MAX des deux lectures : la soif (le tissu manque d'eau
     maintenant) et l'embolie (vaisseaux rompus), en rampe de 0 au seuil de mort
     `SEUIL_EMBOLIE`. L'embolie ne se répare pas à la pluie (seul le bois neuf la
     dilue) : la plante embolisée RESTE flétrie après l'averse — c'est ce qu'on voit
     d'une défaillance hydraulique (posture et teinte du signe `secheresse`, vue)."""
-    soif = _ramp(plant.drought_memory, DROUGHT_DAMAGE_THRESHOLD, 1.0)
+    if plant.eau_recue is None:
+        soif = _ramp(plant.drought_memory, DROUGHT_DAMAGE_THRESHOLD, 1.0)
+    else:
+        soif = _ramp(1.0 - plant.eau_recue, SOIF_VISIBLE, SOIF_PLEINE)
     return max(soif, _ramp(plant.embolie, 0.0, SEUIL_EMBOLIE))
 
 

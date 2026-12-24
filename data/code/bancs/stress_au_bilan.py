@@ -36,7 +36,7 @@ from __future__ import annotations
 
 from plants import Comfrey, OakTree, AppleTree, Pepper, Phacelia
 from .base import (build_banc_tile, monde, banque_de, force_faune, force_memoire,
-                   sans_herbivorie, vieillir)
+                   sans_herbivorie, secher_dessous, vieillir)
 
 # Origines (cm, monde 20 m, maison au centre 600-1400). Le SUD (y > 1400) est au
 # soleil ; le pied du mur NORD (y 550-600) est dans l'ombre de la maison.
@@ -48,9 +48,13 @@ CAMPAGNOL = 0.9            # densité ≥ ROOT_HERBIVORY_LETHAL (0,55) : annéla
 AGE_CHENE_JEUNE = 3.0      # ans — sous LIGNEUX_ANNELE_CM, écorce annelable
 AGE_CHENE_SEC = 8.0        # ans — ligneux installé, réserves pour des mois
 EMBOLIE_DEPART = 0.6       # > ½ seuil : « desséchée », flétris dès l'ouverture
-# Le sable sec du banc reste au-dessus du seuil EXTRÊME d'un chêne neutre (0,075) : ses
-# stomates ferment, il ne cavite pas. Le pied condamné est un individu SENSIBLE (gène
-# `tolerance_secheresse` bas, variation individuelle du jeu) : seuil extrême 0,15.
+# Le sec est descendu : haut et milieu vides, il ne reste au FOND que ces trois dixièmes
+# d'eau. Un chêne y garde un huitième de ses racines (`racines_etages`) : il reçoit 15 à
+# 25 % de ce qu'il demande. Pour un chêne neutre, c'est au-dessus du seuil EXTRÊME (0,075
+# d'eau ressentie) : ses stomates ferment, il ne cavite pas. Le pied condamné est un
+# individu SENSIBLE (gène `tolerance_secheresse` bas, variation individuelle du jeu) :
+# seuil extrême 0,15. (Avant le sprint trois profondeurs ③, le haut sec suffisait.)
+FOND_RESTANT = 0.3
 TOLERANCE_SENSIBLE = 0.5
 SENSIBLE, TOLERANT = 1, 3  # colonnes des deux chênes (ouest : sensible)
 AGE_POMMIER = 6.0          # ans
@@ -85,6 +89,7 @@ def _hydraulique():
     tile, eco = build_banc_tile("HYDRAULIQUE", "sable", 5, 5, X_SCENES[1], OY_SUD,
                                 humidite=0.0, fertilite=0.6, microbiome=0.2)
     sans_herbivorie(eco)
+    secher_dessous(eco, fond=FOND_RESTANT)
     for c in (SENSIBLE, TOLERANT):
         chene = tile.add_plant(OakTree, 2, c)
         vieillir(chene, AGE_CHENE_SEC)

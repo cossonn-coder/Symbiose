@@ -12,7 +12,7 @@ Conception : `docs/champs/sol/conception_sous_sol_commun.md`.
   - `profils.py`  — la nature de la terre sous chaque tuile, tirée de la graine du monde.
 
 Couche `fields` : n'importe jamais `sim`. Ce que CHAQUE plante demande se calcule
-dans `sim/engine/prelevement.py`.
+dans `sim/engine/` : `prelevement.py` (minéraux), `boire.py` (eau).
 """
 
 from .cellules import PH_HORS, SousSol, moyenne_racines, racines_de, sous_sol_du_monde
@@ -20,4 +20,4 @@ from .depots import Depots, recoit, teneur
 from .eau import ouvrir_haut
 from .presence import figer, jardin_du_monde, releve_de, relever
 from .profils import PROFILS, tirer_profil
-from .service import RESSOURCES, servir
+from .service import RESSOURCES, lire_eau, servir, servir_eau

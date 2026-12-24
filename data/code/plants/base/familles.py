@@ -153,6 +153,14 @@ class PlantBase(ABC):
     # est un trait fixe de l'espèce ; `tolerance_secheresse` (gène) est une tolérance de
     # croissance, autre notion. Littéral seul (règle de couches : plants n'importe rien).
     feuillage: str = "moyen"
+    # `racines_etages` (sprint trois profondeurs ③) : où sont les racines de l'espèce, en
+    # parts (somme 1) des trois étages de terre, 0-20, 20-60 et 60-200 cm. C'est ce qui
+    # décide qui a soif le premier (`sim/engine/boire.py`). Constante d'ESPÈCE, calculée
+    # (pas mesurée) d'après la profondeur de la source citée : courbe de Jackson 1996,
+    # `docs/champs/sol/etude_sous_sol_racines_mycelium.md` §6. « Estimé » = sans chiffre
+    # trouvé pour l'espèce. Table COMPLÈTE exigée : chaque espèce du catalogue la déclare ;
+    # ce défaut (une herbe) ne sert qu'aux classes nues de test.
+    racines_etages: tuple = (0.69, 0.28, 0.03)
     # `nectar` (sprint « le sol qui respire » ⑦, D111 §5, D-nectar) : PRODUCTION DE
     # NECTAR de la fleur de l'espèce ∈ [0,1] — ce qu'une fleur ouverte OFFRE au
     # butineur, indépendamment de qui la visite (le goût de famille, lui, est porté par

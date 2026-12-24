@@ -28,6 +28,7 @@ import sys
 from fields import init_eco
 from fields.ecofields import EcoFields
 from fields.fongique import REGISTRE_FONGIQUE
+from fields.sous_sol.eau import etages_dessous
 from plants import PlantInstance
 from plants.base.instance import SEUIL_SAIN, SEUIL_AFFAIBLI
 from plants.perennials import AppleTree, Fig, BirchTree, OakTree
@@ -135,6 +136,11 @@ def _run(myc: float, hum_max: float = 0.4, n: int = 104):
             for c in range(ec.cols):
                 ec.mycelium.set(r, c, myc)
                 ec.humidite.set(r, c, min(hum_max, ec.humidite.at_plot(r, c)))
+        # Trois profondeurs ③ : l'arbre boit aussi dessous, un haut sec ne lui donne plus
+        # soif. Milieu et fond sont tenus au même sec que le haut (un sixième de réserve).
+        k1, k2 = etages_dessous(ec.profil)[:2]
+        ec.mm_milieu[:] = [[k1 / 6] * ec.cols for _ in range(ec.rows)]
+        ec.mm_fond[:] = [[k2 / 6] * ec.cols for _ in range(ec.rows)]
         return orig(self, t, ec, *a, **k)
     Engine._apply_uptake = force
     mem = dm = 0.0

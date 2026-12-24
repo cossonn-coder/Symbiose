@@ -24,6 +24,7 @@ class BursaPastoris(PlantBase):
     # à ≈ 95 % en réalité (fleur cléistogame ou quasi) → lignée qui se FIXE.
     genetique = {"autofecondation": {"neutre": 0.95}}
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.2  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, BLANC)  # couleur de fleur (D139 ①) : petites croix blanches
     resilience_base = 1.25         # S — pionnière rustique r-stratège, la rosette encaisse tout
@@ -83,6 +84,7 @@ class MedicagoLupulina(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 10.0, 32.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.29, 0.02)  # 0-20, 20-60, 60-200 cm : proche : trèfle d'Alexandrie, FAO 56, table 22 (90 cm)
     nectar = 0.6  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, JAUNE)  # couleur de fleur (D139 ①) : glomérules jaunes
     resilience_base = 1.25         # S — légumineuse pionnière rampante des sols pauvres, rustique
@@ -148,6 +150,7 @@ class PoaAnnua(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 12.0, 30.0, 44.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     # D140 A : graminée ANÉMOPHILE (elle hérite de PlantBase, pas de la classe
     # Poaceae : le mode est posé en explicite, sinon défaut « insect » sans nectar →
@@ -206,6 +209,7 @@ class Taraxacum(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 20.0, 32.0, 46.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.74, 0.26, 0.0)  # 0-20, 20-60, 60-200 cm : Bugwood, cas courant (46 cm, jusqu'à 460)
     nectar = 0.7  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, ORANGE)  # couleur de fleur (D139 ①) : capitule jaune d'or
     resilience_base = 1.25         # S — pivot profond, rosette plaquée : repart de la racine
@@ -278,6 +282,7 @@ class Molene(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 15.0, 35.0, 48.0
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.05  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, JAUNE)  # couleur de fleur (D139 ①) : épi jaune
     resilience_base = 1.2          # S — pionnière rustique des sols pauvres/remués, rosette coriace

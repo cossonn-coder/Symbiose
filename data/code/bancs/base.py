@@ -66,6 +66,15 @@ def monde(tiles, ecos, house=None, banque=None):
     return (tiles, ecos, house or House(), banque or PlayerSeedBank())
 
 
+def secher_dessous(eco, milieu: float = 0.0, fond: float = 0.0) -> None:
+    """Un sec DÉJÀ descendu (trois profondeurs ③) : ne laisse au milieu (20-60 cm) et au
+    fond (60-200 cm) que cette part de l'eau qu'ils ont. Le haut se règle par `humidite` :
+    sec tout seul, il ne donne pas soif, les racines boivent dessous."""
+    for etage, part in ((eco.mm_milieu, milieu), (eco.mm_fond, fond)):
+        for ligne in etage:
+            ligne[:] = [mm * part for mm in ligne]
+
+
 def sans_herbivorie(eco) -> None:
     """Banc d'observation : les ravageurs ne mordent plus. Seule la lecture par
     `category_density` est coupée, le champ continue de vivre et de se dessiner. Patron de

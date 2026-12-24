@@ -46,6 +46,7 @@ class Ivy(PlantBase):
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 10.0, 35.0, 46.0
     ligneux = True                       # D111 ②bis : liane ligneuse (tiges lignifiées) → bois mort
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après les arbres
     nectar = 0.8  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE_VERT, JAUNE)  # couleur de fleur (D139 ①) : ombelles vert-jaune
     resilience_base = 1.25         # S — liane ligneuse persistante, extrêmement rustique
@@ -138,6 +139,7 @@ class Jasmine(PlantBase):
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 8.0, 35.0, 47.0
     ligneux = True                       # D111 ②bis : sarments ligneux → bois mort
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après les arbres
     nectar = 0.5  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, JAUNE)  # couleur de fleur (D139 ①) : blanc (officinal) à jaune (d'hiver)
     resilience_base = 1.0          # intermédiaire — sarment ligneux, mais rameaux tendres au froid

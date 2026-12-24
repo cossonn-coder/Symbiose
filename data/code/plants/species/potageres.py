@@ -43,6 +43,7 @@ class Carrot(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 5.0, 30.0, 44.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (100 cm)
     nectar = 0.4  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE_PALE)  # couleur de fleur (D139 ①) : ombelle blanche, cœur pourpre
     resilience_base = 0.8          # R — potagère bisannuelle exigeante, feuillage fin fragile
@@ -115,6 +116,7 @@ class Zucchini(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = 10.0, -1.0, 0.0, 35.0, 46.0
     feuillage = "large"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (100 cm)
     nectar = 0.6  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, ORANGE)  # couleur de fleur (D139 ①) : grande corolle jaune-orangé
     resilience_base = 0.8          # R — annuelle gourmande à grandes feuilles molles
@@ -193,6 +195,7 @@ class Strawberry(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 12.0, 30.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.83, 0.17, 0.0)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (30 cm)
     nectar = 0.35  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, BLANC)  # couleur de fleur (D139 ①) : cinq pétales blancs
     resilience_base = 1.0          # intermédiaire — vivace couvre-sol stolonifère, tenue moyenne
@@ -267,6 +270,7 @@ class CornSalad(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -10.0, 10.0, 25.0, 42.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.15  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, BLEU_PALE)  # couleur de fleur (D139 ①) : minuscules fleurs blanc bleuté
     resilience_base = 0.8          # R — petite annuelle en rosette tendre de mi-saison

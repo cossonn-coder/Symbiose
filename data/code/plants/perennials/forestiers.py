@@ -16,6 +16,7 @@ class OakTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 30.0, 38.0, 48.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : LWF Bavière (240 cm) [n=1 arbre]
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 0.90  # D111 ②ter : intermédiaire (jeune : supporte une ombre légère) (= défaut strate haute, explicité)
     rarity = "Sentinelle"
@@ -79,6 +80,7 @@ class BeechTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 30.0, 33.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : Köstler 1968 (180 cm ; autre source : 570 à 620)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 1.30  # D111 ②ter : sciaphile (l'arbre d'ombre par excellence) (≠ défaut strate haute 0,90)
     rarity = "Climacique"
@@ -132,6 +134,7 @@ class BirchTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -4.0, 40.0, 32.0, 44.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.52, 0.41, 0.07)  # 0-20, 20-60, 60-200 cm : Sinn 1988, essai en substrat homogène (90 cm)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 0.75  # D111 ②ter : héliophile pionnier (le plus exigeant en lumière) (≠ défaut strate haute 0,90)
     rarity = "Établie"
@@ -183,6 +186,7 @@ class HornbeamTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 30.0, 35.0, 46.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.54, 0.42, 0.04)  # 0-20, 20-60, 60-200 cm : LWF Bavière, cas courant (75 cm)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 1.15  # D111 ②ter : semi-sciaphile (sous-étage de chênaie) (≠ défaut strate haute 0,90)
     rarity = "Établie"
@@ -241,6 +245,7 @@ class HazelTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -4.0, 30.0, 35.0, 46.0
     feuillage = "moyen"  # transpiration (D111 ①) : grandes feuilles rondes, molles
+    racines_etages = (0.49, 0.51, 0.0)  # 0-20, 20-60, 60-200 cm : Oregon State, l'essentiel des racines (60 cm)
     nectar = 0.0         # anémophile : aucun nectar (D111 ⑦)
     shade_tolerance = 1.05  # D111 ②ter : semi-sciaphile (sous-bois clair, lisière) (≠ défaut 0,90)
     rarity = "Établie"
@@ -329,6 +334,7 @@ class AshTree(PerennialWoody):
     # d'un feuillu tempéré : le levier de date n'existe pas par espèce).
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 35.0, 33.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : feuilles composées, folioles minces
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : estimé, d'après le pommier et le chêne
     nectar = 0.0         # anémophile : aucun nectar (D111 ⑦) — les goûts Oleaceae des butineurs restent sans prise
     shade_tolerance = 1.0  # D111 ②ter : semis tolérant l'ombre du sous-bois, adulte de lumière → intermédiaire [odg]
     rarity = "Établie"
@@ -387,6 +393,7 @@ class FirTree(PerennialWoody):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 25.0, 30.0, 44.0
     feuillage = "aiguilles"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.50, 0.38, 0.12)  # 0-20, 20-60, 60-200 cm : LWF Bavière (200 cm)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     shade_tolerance = 1.25  # D111 ②ter : sciaphile (sapin pectiné : régénère sous couvert) (≠ défaut strate haute 0,90)
     rarity = "Établie"

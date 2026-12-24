@@ -221,6 +221,10 @@ class PlantInstance:
     # Le reste de ce que les racines RESSENTENT, mesuré au même moment (sous-sol commun ③) :
     # (allélopathie effective, pression parasite). Mêmes lecteur, None et statut.
     terre_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    # EAU REÇUE cette semaine (trois profondeurs ③), en part de sa demande [0-1] : posée par
+    # `sim/engine/boire.py`, lue par `eau_percue` et par le signe de soif. None = jamais
+    # servie par le sous-sol (pot, plante née ce tick) → lecture au pied. Hors `_PLANT_ATTRS`.
+    eau_recue: float | None = field(default=None, init=False, compare=False, repr=False)
     # État post-mortem (décompo·compost ②, phase B). Defaults → plante vivante
     # strictement inchangée (golden de structure intact). À la mort, le sujet n'est
     # plus retiré : `sim.effects.deposer_mort` le marque squelette, puis

@@ -25,6 +25,7 @@ class Tomato(Solanaceae):
                  "appetence_feuille": {"neutre": -0.6}, "appetence_fruit": {"neutre": 0.7},
                  "rusticite_froid": {"sigma_a": SIGMA_GEL_TENDRE}}  # tendre : point de gel peu variable (D140 C.6)
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.68, 0.29, 0.03)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (150 cm)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, JAUNE)  # couleur de fleur (D139 ①) : la tomate reste jaune
     # Sensibilité EMBLÉMATIQUE à la juglone (sprint ALLÉLOPATHIE ⑤) : la tomate est
@@ -112,6 +113,7 @@ class Pepper(Solanaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = 10.0, -1.0, 0.0, 33.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (100 cm)
     nectar = 0.05  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, BLANC)  # couleur de fleur (D139 ①) : étoiles blanches
     t_germ_opt = 24.0              # la PLUS frileuse : tropicale, lève très tard (fenêtre ③)
@@ -168,6 +170,7 @@ class Bean(Fabaceae):
     # à ≈ 95 % en réalité (fleur cléistogame ou quasi) → lignée qui se FIXE.
     genetique = {"autofecondation": {"neutre": 0.95}, "rusticite_froid": {"sigma_a": SIGMA_GEL_TENDRE}}  # tendre : point de gel peu variable (D140 C.6)
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.31, 0.0)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (70 cm)
     nectar = 0.25  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROUGE)  # couleur de fleur (D139 ①) : blanc (nain) à rouge (d'Espagne)
     resilience_base = 0.8          # R — annuelle tendre à tige volubile fragile
@@ -228,6 +231,7 @@ class Clover(Fabaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 10.0, 30.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.29, 0.02)  # 0-20, 20-60, 60-200 cm : proche : trèfle d'Alexandrie, FAO 56, table 22 (90 cm)
     nectar = 0.85  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE)  # couleur de fleur (D139 ①) : têtes blanches à roses
     resilience_base = 1.25         # S — couvre-sol vivace piétinable, repart du stolon
@@ -289,6 +293,7 @@ class Sunflower(Asteraceae):
     # gel (`t_gel_tendre`) l'atteint.
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 1.0, 36.0, 48.0
     feuillage = "large"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.68, 0.29, 0.03)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (150 cm)
     nectar = 0.6  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, ORANGE)  # couleur de fleur (D139 ①) : ligules jaunes à orangées
     # --- Allélopathie racinaire (sprint ALLÉLOPATHIE ⑤) ---
@@ -393,6 +398,7 @@ class Basil(Lamiaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = 10.0, -1.0, 0.0, 35.0, 45.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.5  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, LAVANDE)  # couleur de fleur (D139 ①) : épis blancs à mauves
     resilience_base = 0.8          # R — annuelle tendre frileuse, noircit au moindre stress

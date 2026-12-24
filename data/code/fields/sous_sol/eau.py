@@ -18,6 +18,8 @@ l'une à l'autre, par une droite en deux morceaux. Le milieu et le fond sont ran
 mm (`eco.mm_milieu`, `eco.mm_fond`).
 
 NAPPE : mare, source, rive poussée. L'eau y affleure, le dessous est plein et le reste.
+Un marais n'en est une que sur une tuile qui a une source : ailleurs, c'est une lame de
+pluie posée sur l'argile, avec une terre ordinaire dessous, et elle finit par descendre.
 
 Les pots n'ont qu'un étage et gardent leur calcul (`fields/ecofields/hydrologie.py`).
 """
@@ -163,6 +165,7 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
     soif_air = etp(semaine) * RYTHME
     dessous = etages_dessous(eco.profil)
     nappe = {(r, c) for r, c, _ in eco.sources or ()} | eco.nappe_berge
+    mare = bool(eco.sources)
     pertes = []
     for r in range(eco.rows):
         hum, milieu, fond = eco.humidite.data[r], eco.mm_milieu[r], eco.mm_fond[r]
@@ -187,7 +190,7 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
                 air *= 1.0 - FREIN_PAILLIS * paillis[c] * eco.nature_at(r, c)["humidite_w"]
             (w, milieu[c], fond[c]), (_, descendu, _, deborde, _) = semaine_parcelle(
                 (en_mm(hum[c], cc, reserve, trous), milieu[c], fond[c]), pluie, air,
-                reserve, trous, dessous, marais[c] or (r, c) in nappe)
+                reserve, trous, dessous, (mare and marais[c]) or (r, c) in nappe)
             if deborde:
                 eco.eau_surface.add(r, c, deborde / trous * (HUM_CAP - cc))
             hum[c] = en_h(w, cc, reserve, trous)

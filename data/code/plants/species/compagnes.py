@@ -30,6 +30,7 @@ class Yarrow(Asteraceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 20.0, 35.0, 48.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.96, 0.04, 0.0)  # 0-20, 20-60, 60-200 cm : USDA Forest Service (22 cm)
     nectar = 0.35  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE)  # couleur de fleur (D139 ①) : corymbes blancs à roses
     resilience_base = 1.25         # S — vivace rustique stolonifère, très encaissante
@@ -79,6 +80,7 @@ class Phacelia(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 2.0, 32.0, 45.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 1.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (LAVANDE, BLANC)  # couleur de fleur (D139 ①) : cymes lavande à blanches
     resilience_base = 0.8          # R — engrais vert annuel à tige tendre, cycle court
@@ -148,6 +150,7 @@ class Borage(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -4.0, 3.0, 32.0, 45.0
     feuillage = "large"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.95  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLEU, ROSE)  # couleur de fleur (D139 ①) : étoile bleue, parfois rose
     resilience_base = 1.0          # intermédiaire — annuelle vigoureuse mais charnue/cassante
@@ -211,6 +214,7 @@ class Comfrey(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 20.0, 32.0, 45.0
     feuillage = "large"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.40, 0.35, 0.25)  # 0-20, 20-60, 60-200 cm : choix de Nico (180 cm), valeur courante, sans mesure trouvée
     nectar = 0.7  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (VIOLET, BLANC)  # couleur de fleur (D139 ①) : clochettes pourpres à crème
     resilience_base = 1.25         # S — vivace pionnière à pivot profond, quasi indestructible
@@ -273,6 +277,7 @@ class Mustard(PlantBase):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 4.0, 30.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.68, 0.29, 0.03)  # 0-20, 20-60, 60-200 cm : proche : colza, FAO 56, table 22 (150 cm)
     nectar = 0.65  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (JAUNE, JAUNE)  # couleur de fleur (D139 ①) : croix jaunes
     resilience_base = 0.8          # R — engrais vert annuel à croissance éclair, tendre
@@ -340,6 +345,7 @@ class Garlic(Amaryllidaceae):
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 10.0, 30.0, 44.0
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
+    racines_etages = (0.79, 0.21, 0.0)  # 0-20, 20-60, 60-200 cm : FAO 56, table 22 (50 cm)
     nectar = 0.3  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
     axe_couleur = (BLANC, ROSE_PALE)  # couleur de fleur (D139 ①) : ombelle blanc rosé
     resilience_base = 1.0          # intermédiaire — bisannuelle bulbeuse, tenue moyenne
