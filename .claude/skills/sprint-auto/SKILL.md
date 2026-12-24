@@ -77,6 +77,7 @@ change pas :
 - **Quota** : avant chaque tronçon, `tools/verif/quota.sh <epic>`, puis usage avant et après
   dans « Quota mesuré » du `00_epic.md` (règle du skill `/epic`, §3 a). Il dit de s'arrêter, ou
   un sous-agent s'est arrêté sur l'avertissement : pas de tronçon suivant, retour à `/epic`, arrêt 4.
+- **Contexte bas** : le §5 ne s'applique pas. Règle « Contexte bas et compactage » du skill `/epic` : écrire l'état et continuer.
 - **Points F5** : pas de liste à Nico. Verse chacun dans le tableau « À regarder à la
   recette » du `00_epic.md`, en face de son use case (« hors use case » sinon).
 - **À la fin (§3) ou sur échec bloquant (§4)** : pas de rapport final à Nico. Commite

@@ -126,6 +126,10 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
 
 Rien d'autre n'arrête l'epic. Un point à voir à l'écran attend la recette.
 
+### Contexte bas et compactage (Nico, 2026-12-24)
+Ce n'est pas un arrêt. À l'alerte « Contexte bas » : mettre `00_epic.md` à jour (§REPRISE : prochain geste, agent en route), commiter, et **continuer** sans rendre la main ni
+demander `/compact`. Le compactage automatique se fait seul. Juste après lui : relire `00_epic.md`, `git status --short`, et repartir du §0 sans attendre Nico ; un agent encore en route n'est pas relancé.
+
 ### Reprise après une coupure
 Jamais de suite donnée à un agent coupé : un agent **neuf**, qui lit l'état et `git status`. Arbre propre → suivre le tableau. Arbre sale, selon l'état :
 - `à faire` : relecture inachevée → scrummaster mission 3, qui relit aussi ces modifications ;
