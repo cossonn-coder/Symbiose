@@ -318,10 +318,10 @@ ROSEE_WET_GAIN       = 0.9    # la rosée est la source d'humectation la plus R�
 PLUIE_WET_GAIN       = 0.8    # la pluie mouille fort mais passe
 PLUIE_WET_REF        = 0.5    # pluie_event saturant le signal d'humectation
 ASPERSION_WET_GAIN   = 1.0    # arroser AU FEUILLAGE : la source la plus mouillante (③)
-# Dose d'humidité d'un geste `arroser` (CONCEPTION_PLANTER_ARROSER §4, Q9), échelle
-# [0,3]. Calée sur l'aléa « Pluies » (`+0.5`) : un geste = une bonne pluie locale. Cap
-# 3.0 appliqué dans `arroser` ; le tick (évaporation × drainage) la fait redescendre.
-# VIT ICI (bas de couche) et non dans `sim/actions/gestes.py` : c'est AUSSI la référence
+# Ce qu'un geste `arroser(feuillage=True)` pose sur le FEUILLAGE (CONCEPTION_PLANTER_ARROSER
+# §4, Q9). Ce que le geste verse dans la TERRE se compte en mm depuis le sprint trois
+# profondeurs ④ : `fields/sous_sol/eau.DOSE_MM`.
+# VIT ICI (bas de couche) et non dans `sim/actions/gestes.py` : c'est la référence
 # de NORMALISATION de l'aspersion foliaire (③) lue par `sim/engine/croissance.py`
 # (`aspersion / DOSE_ARROSAGE` ∈ [0,1]) — une seule source de vérité évite tout drift, et
 # la loger dans `sim.actions` créerait un cycle d'import (engine → actions → world → sim).

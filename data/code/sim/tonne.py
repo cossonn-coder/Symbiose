@@ -27,7 +27,8 @@ clé naît au premier colis → golden intact. Zéro RNG. COUCHES : niveau `sim`
 """
 from __future__ import annotations
 
-from fields.ecofields.constants import BASE_RAIN, DOSE_ARROSAGE, HUM_CAP, PLUIE_APPORT
+from fields.ecofields.constants import BASE_RAIN, PLUIE_APPORT
+from fields.sous_sol import DOSE_MM, verser
 from sim import appentis_lieu, tonne_murs
 from sim.atelier_batiment import _log, _payer_vigueur
 from sim.engine.calendrier import saison_de
@@ -147,11 +148,9 @@ def reprendre(game_state: dict, player: str, batiment: str) -> None:
 
 # --- L'eau ------------------------------------------------------------------------
 def _verser(game_state: dict, t: dict) -> None:
-    """Toute l'eau va aux pores du plot le plus proche, au barème et au plafond de
-    `arroser` ; ce que le sol ne peut pas boire file."""
-    hum = game_state["eco"][t["tile"]].humidite
-    h = hum.at_plot(t["r"], t["c"])
-    hum.set(t["r"], t["c"], min(HUM_CAP, h + t["eau_l"] / L_PAR_DOSE * DOSE_ARROSAGE))
+    """Toute l'eau va au plot le plus proche, au barème de `arroser` : la terre la boit
+    étage par étage, le trop fait une flaque, le reste file."""
+    verser(game_state["eco"][t["tile"]], t["r"], t["c"], t["eau_l"] / L_PAR_DOSE * DOSE_MM)
     t["eau_l"] = 0.0
 
 

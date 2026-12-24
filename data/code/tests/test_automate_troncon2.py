@@ -17,6 +17,9 @@ Usage (depuis data/code/) :
 from __future__ import annotations
 from types import SimpleNamespace
 
+from fields import init_eco
+from fields.sous_sol.eau import bornes_haut, en_h, part_reserve
+from tools.jardinier_auto.diagnostic import facteur_limitant
 from tools.jardinier_auto.profil import LIBRE
 from tools.jardinier_auto.proposition import proposer, Plan
 from tools.jardinier_auto.impasses import (
@@ -36,7 +39,7 @@ def check(name, cond, detail=""):
 
 def _percept(**over):
     """Une perception neutre (rien à faire) surchargée par `over`."""
-    base = dict(position=(3, 4), vitalite=1.0, maturite=0.0, humidite=1.5,
+    base = dict(position=(3, 4), vitalite=1.0, maturite=0.0, reserve=0.8,
                 lumiere=1.0, qi=1.0, paillage=1.0, structure=1.0,
                 litiere_tendre=0.0,
                 ferale_cible=None, voisin_ombrageant=None)
@@ -98,7 +101,7 @@ def test_impasse_geste_inexistant():
     """exces_eau : aucun geste dans la table (drainer/creuser n'existent pas)."""
     gs = {}
     plant = _plant()
-    p = proposer(gs, plant, [plant], "T0", "exces_eau", _percept(humidite=2.9))
+    p = proposer(gs, plant, [plant], "T0", "exces_eau", _percept(reserve=1.5))
     ok = isinstance(p, Impasse) and p.cause == GESTE_INEXISTANT
     check("impasse — exces_eau sans geste → geste_inexistant", ok,
           f"{getattr(p, 'cause', p)}")
@@ -110,7 +113,7 @@ def test_repli_hydrique_pailler_vers_arroser():
     gs = {}
     mulch_stock(gs)
     plant = _plant()
-    p = proposer(gs, plant, [plant], "T0", "hydrique", _percept(humidite=0.5))
+    p = proposer(gs, plant, [plant], "T0", "hydrique", _percept(reserve=0.2))
     ok = isinstance(p, Plan) and p.verbe == "arroser"
     check("repli — hydrique sans mulch → arroser", ok, f"{getattr(p, 'verbe', p)}")
 
@@ -153,13 +156,30 @@ def test_priorite_hydrique_pailler_avant_arroser():
           f"{verbes}")
 
 
+def test_meme_reserve_meme_diagnostic():
+    """Trois profondeurs ④ : l'automate juge l'eau en part de réserve, donc pareil sur
+    les trois terres ; il arrose avant que le haut soit vide et jamais une terre pleine."""
+    for part, attendu in ((0.2, "hydrique"), (0.6, None), (1.0, None), (1.1, None),
+                          ("gorgé", "exces_eau")):
+        vus = set()
+        for sol in ("terre", "argile", "sable"):
+            eco = init_eco("T0", 2, 2, soil_type=sol)
+            _, reserve, trous = bornes = bornes_haut(eco, 0, 0)
+            mm = reserve + trous if part == "gorgé" else part * reserve
+            eco.humidite.set(0, 0, en_h(mm, *bornes))
+            vus.add(facteur_limitant(_percept(reserve=part_reserve(eco, 0, 0))))
+        check(f"diagnostic — haut à {part} : même réponse sur les trois terres",
+              vus == {attendu}, f"{vus}")
+
+
 def main() -> int:
     print("=== test_automate_troncon2 ===")
     for fn in (test_chainage_broyer_puis_pailler, test_impasse_ravitaillement,
                test_glaner_leve_impasse,
                test_impasse_geste_inexistant, test_repli_hydrique_pailler_vers_arroser,
                test_desherbage_seuils, test_deraciner_cible, test_part_recoltee,
-               test_priorite_hydrique_pailler_avant_arroser):
+               test_priorite_hydrique_pailler_avant_arroser,
+               test_meme_reserve_meme_diagnostic):
         fn()
     ko = [n for n, ok in _results if not ok]
     if ko:

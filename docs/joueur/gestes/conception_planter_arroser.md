@@ -88,9 +88,10 @@ avec l'humidité du sol, on n'écrit **jamais** un attribut de la plante.
 
 - **Cible = plot cliqué** + **diffusion naturelle** (`HUMIDITY_INERTIA = 0.55`,
   déjà au tick) = l'arrosoir mouille un peu autour (Q8).
-- **Dose cumulative, plafonnée à [0, 3]** (Q9) : chaque geste fait
-  `hum += DOSE_ARROSAGE` (cap 3.0). **Transitoire par construction** :
-  `tick_hydrology` (évaporation × drainage) **fait redescendre** l'apport →
+- **Dose cumulative** (Q9) : chaque geste verse 10 litres, soit 40 mm sur la parcelle
+  (`DOSE_MM`, depuis le 2026-12-24, DEC-10 ; avant : `hum += 0.5`). Le haut remplit sa
+  réserve, le reste descend. **Transitoire par construction** : l'air et les racines
+  **reprennent** l'apport →
   ré-arroser **coûte** = l'usure de la solution facile (philo #1).
 - **Deux phases** (Q10) : **planification** (prévention, coût simple) **ET**
   **saison** (réaction, `× URGENCE_MULT = 1.5` déjà codé). Coût **MODÉRÉ**.
@@ -179,7 +180,7 @@ Comme les `K`/`BASE` de la maîtrise : **valeurs de départ**, affinées post-te
 
 | Constante | Valeur proposée | Justification (ancrage) |
 |---|---|---|
-| `DOSE_ARROSAGE` | **+0.5** / geste | calé sur l'aléa « Pluies » (`+0.5`), cap 3.0 |
+| `DOSE_MM` | **40 mm** / geste | 10 litres sur 50 × 50 cm (DEC-10, 2026-12-24) ; `DOSE_ARROSAGE` (0.5) ne compte plus que l'eau posée sur le feuillage |
 | `HUM_EXCES` (seuil palier 1, uptake↓) | **2.3** sur [0,3] | au-dessus du régime sain ; demande un vrai sur-arrosage (≥ 2 doses cumulées) ou une argile gorgée |
 | `HUM_NOYE` (seuil stagnation « noyé ») | **2.6** sur [0,3] | miroir haut du seuil « sec » (`0.15/tol`) |
 | `asphyxie_memory` lerp | **0.05** | identique à `drought_memory` (`engine.py:303`) — symétrie |

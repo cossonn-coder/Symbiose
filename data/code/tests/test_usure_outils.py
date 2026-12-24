@@ -17,6 +17,7 @@ Usage (depuis data/code/) :
 import contextlib
 import sys
 
+from fields.sous_sol.eau import bornes_haut, en_mm
 from sim import vigueur as V
 from sim import outils_objets as OO
 from sim import outils_usure as OU
@@ -116,9 +117,13 @@ def test_arrosoir_perce():
         t = gs["tiles"][0]
         eco = gs["eco"][t.tile_id]
         eco.humidite.set(2, 2, 0.0)
+        eco.mm_milieu[2][2] = eco.mm_fond[2][2] = 0.0
         r = srv.cmd_action({"verb": "arroser",
                             "target": {"tile": t.tile_id, "x_cm": 125.0, "y_cm": 125.0}})
-        livre.append((r["result"]["applied"], eco.humidite.at_plot(2, 2)))
+        # Mesure changée au sprint trois profondeurs ④ (DEC-10) : un arrosoir plein déborde
+        # du haut vers le milieu. La dose se compte donc en mm, sur les trois étages.
+        haut = en_mm(eco.humidite.at_plot(2, 2), *bornes_haut(eco, 2, 2))
+        livre.append((r["result"]["applied"], haut + eco.mm_milieu[2][2] + eco.mm_fond[2][2]))
     check("arrosoir neuf puis rouillé : les deux gestes appliqués",
           livre[0][0] and livre[1][0] and livre[0][1] > 0, livre)
     check("arrosoir rouillé : 40 % de la dose",

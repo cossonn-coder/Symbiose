@@ -84,8 +84,8 @@ SURCHARGES: dict[str, dict] = {
     "Nettle":     {"reserve_semaines": 12.0},                # rhizome jaune très fourni
     "SweetViolet": {},                                       # sciaphile de sous-bois (défaut ombre)
     "Mugwort":    {"reserve_semaines": 10.0},                # souche ligneuse à la base
-    "Sphagnum":   {"reserve_semaines": 4.0, "photo_max": 2.0},  # mousse : pas d'organe de réserve
-    "Drosera":    {"reserve_semaines": 5.0, "photo_max": 2.0},  # petite rosette, hibernacle
+    "Sphagnum":   {"reserve_semaines": 4.0, "photo_max": 3.0},  # mousse de plein soleil, sans organe de réserve
+    "Drosera":    {"reserve_semaines": 5.0, "photo_max": 2.5},  # petite rosette, hibernacle
     "MedicagoLupulina": {"reserve_semaines": 6.0},           # vivace de courte vie
     "PoaAnnua":   {"reserve_semaines": 4.0},                 # graminée minuscule, vie courte
     "Taraxacum":  {"reserve_semaines": 15.0},                # racine pivot charnue

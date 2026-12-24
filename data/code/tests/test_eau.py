@@ -5,8 +5,8 @@ planter/arroser) : drainage par `soil_type` et asphyxie par paliers (uptake puis
 santé), miroir HAUT de la gradation sécheresse existante.
 
 Couvre (critères Session B) :
-  1. arroser : le champ monte (+DOSE, cap 3.0, cumulatif), coût MODÉRÉ, × urgence
-     en saison, refus si Vigueur insuffisante (binaire).
+  1. arroser : 40 mm versés, le haut remplit sa réserve et le reste descend (cap 3.0,
+     cumulatif), coût MODÉRÉ, × urgence en saison, refus si Vigueur insuffisante (binaire).
   2. arroser → tick : l'apport REDESCEND (évaporation × drainage).
   3. drainage par sol : l'argile retient plus que la terre, la terre que le sable.
   4. asphyxie palier 1 (uptake) : au-dessus de HUM_EXCES l'uptake baisse ∝ excès,
@@ -26,6 +26,7 @@ import sys
 from world import Tile
 from plants import Tomato
 from fields import init_eco, HUM_EXCES, HUM_NOYE, ASPHYXIE_UPTAKE_FLOOR
+from fields.sous_sol.eau import DOSE_MM, bornes_haut, en_mm
 from sim import actions as ACT
 from sim import vigueur as V
 
@@ -55,15 +56,24 @@ def _state(soil="terre", humidite=1.5):
 # 1. arroser : champ monte, cap, cumulatif, coûts
 # ---------------------------------------------------------------------------
 def test_arroser_champ_et_couts():
-    print("\n[1] arroser : champ monte (+DOSE, cap 3, cumulatif), coût MODÉRÉ × urgence")
+    print("\n[1] arroser : le haut se remplit (cap 3, cumulatif), coût MODÉRÉ × urgence")
     gs, tile, eco = _state(humidite=1.0)
+    bornes = bornes_haut(eco, 1, 1)
+    manque = bornes[1] - en_mm(1.0, *bornes)       # ce qui manque au haut pour être plein
+    milieu = eco.mm_milieu[1][1]
     avant = gs["vigueur"]["joueur_1"]["courante"]
 
     ok = ACT.arroser(gs, "joueur_1", eco, 1, 1)
     apres = gs["vigueur"]["joueur_1"]["courante"]
     check("arroser renvoie True", ok)
-    check("humidité montée de +DOSE_ARROSAGE", abs(eco.humidite.at_plot(1, 1) - (1.0 + ACT.DOSE_ARROSAGE)) < 1e-9,
+    # Attente changée au sprint trois profondeurs ④ (DEC-10) : un arrosoir est une vraie
+    # dose, 10 litres = 40 mm. Il ne monte plus l'humidité d'un pas fixe de 0,5 ; il
+    # remplit la réserve du haut, et ce qui dépasse descend.
+    check("le haut a sa réserve pleine", abs(eco.humidite.at_plot(1, 1) - bornes[0]) < 1e-9,
           f"hum={eco.humidite.at_plot(1, 1):.3f}")
+    check("le reste des 40 mm est descendu au milieu",
+          abs(eco.mm_milieu[1][1] - milieu - (DOSE_MM - manque)) < 1e-9,
+          f"+{eco.mm_milieu[1][1] - milieu:.1f} mm")
     check("coût MODÉRÉ débité (planification, pas d'urgence)",
           abs((avant - apres) - ACT.MODERE) < 1e-9, f"débit={avant - apres:.2f}")
 

@@ -78,6 +78,8 @@ Ce que porte chacun :
 | UC-9 | Ouvrir deux jardins avec deux graines de monde : le relief et les flaques ne sont plus aux mêmes endroits. | profondeurs 01 |
 | UC-4 | L'argile se gorge l'hiver et des flaques y apparaissent, même loin de la mare : est-ce lisible, est-ce trop ? | profondeurs 02 |
 | UC-3 | L'été, l'herbe se fane avant les arbres et se redresse après la pluie. Trop de plantes fanées ? 1 à 29 % à la mi-juillet selon l'année [cinq ans, n=3 graines], surtout bambou et trèfle, que `sprint_releve_vivaces` doit freiner. | profondeurs 03 |
+| hors use case | La mare baisse l'été et se remplit l'hiver, sans jamais sécher [cinq ans, graines 42, 7, 2026]. Les aulnes sont passés au nord de la mare, la sphaigne et le rossolis au sud, au soleil (DEC-11). La mare garde-t-elle bien l'air vrai l'été ? | profondeurs 04 |
+| hors use case | L'arrosoir verse ses 10 litres : le haut se remplit d'un coup, le reste descend. L'automate arrose-t-il assez (seuil 0,4 de la réserve, 0,5 essayé) ? | profondeurs 04 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
@@ -94,6 +96,7 @@ Ce que porte chacun :
 | profondeurs 01 | 19 % | 23 % | 29 % | 29 % |
 | profondeurs 02 | 24 % | 38 % | 30 % | 31 % |
 | profondeurs 03 | 38 % | 53 % | 31 % | 33 % |
+| profondeurs 04 (avec les échanges de Nico au milieu) | 53 % | 64 % | 33 % | 35 % |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
@@ -214,7 +217,11 @@ DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posée
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
 DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
-`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. Prochain geste : `/sprint-auto sprint_trois_profondeurs`, dans l'epic ; il dit lui-même à quel tronçon il en est. Pour le testeur, si EX-14 sort « non observable » : relire l'exigence, son test veut un haut à 1 sur sable juste après la pluie. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
+`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Tronçons 01 à 04 faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont encore 0.6.51). Aucun agent en route, aucune question n'attend Nico.
+**Prochain geste** : quota, puis `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 05 (`05_pont_temps_impose_et_banc.md`), puis 06 (vue Godot), fin de sprint (journal, coût, push), puis `à vérifier`.
+Pour relire vite un tronçon : rejouer en parallèle (`xargs -P 6`) golden, population, vigueur et les suites nommées dans le carnet. `test_automate_determinisme` dépasse deux minutes : lancer ses sept fonctions séparément. Consigne des codeurs : celle de `/sprint-auto` §2a et §1bis, plus « tu es seul à coder,
+pas de sous-agent, suites en parallèle, aucun script de `verif/`, aucun seuil déplacé ».
+Marges minces à surveiller au verdict : EX-10 en graine 42 (2 semaines pour 2 exigées), EX-11 en graine 42 (82 % pour 80). Pour le testeur, si EX-14 sort « non observable » : relire l'exigence, son test veut un haut à 1 sur sable juste après la pluie. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
 Choix technique pris à la relecture : `plants[].nourriture` dit la part RESSENTIE par la plante, pas « servi / demandé », qui vaut 1,000 même sur une terre vidée [30 semaines, n=3 graines].
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :

@@ -8,7 +8,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_s
 | 01 | `01_profils_et_terrain.md` | re-figé (`ae6f52ba…`), annoncé | fait le 2026-12-24 |
 | 02 | `02_eau_en_trois_etages.md` | re-figé (`99374e6b…`), annoncé ; population aussi (`5fc2501c…`) | fait le 2026-12-24 |
 | 03 | `03_la_soif.md` | re-figé (`5dabf913…`), annoncé ; population aussi (`28f6db08…`) | fait le 2026-12-24 |
-| 04 | `04_mare_et_arrosoir.md` | re-figé si le smoke arrose ou pousse à la mare, sinon inchangé | à faire |
+| 04 | `04_mare_et_arrosoir.md` | INCHANGÉ | fait le 2026-12-24 |
 | 05 | `05_pont_temps_impose_et_banc.md` | INCHANGÉ | à faire |
 | 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
 
@@ -115,5 +115,40 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - Au F5, le banc `secheresse_sable` ouvre encore en semaine 1, où le basilic meurt de froid (D199) : seul le test part en semaine 13.
 - Taille : `cultivees.py` 394 lignes de code, `sauvages.py` 387, `compagnes.py` 323 (une ligne de plus par espèce) : la prochaine espèce demandera de scinder.
 
+## 04 — fait le 2026-12-24
+- **Où lire** : `verser(eco, r, c, mm)`, `DOSE_MM` (40) et `part_reserve(eco, r, c)` (eau du haut, 1 = réserve pleine) dans `fields/sous_sol/eau.py`. `verser` rend les mm que rien ne peut plus tenir. `arroser` et la tonne renversée y passent.
+- **Golden** `5dabf913…`, population `28f6db08…`, vigueur : inchangés.
+- **EX-17** tenue : à 104 semaines, 3 sphaignes sur 3 et 2 rossolis sur 2 vivants, la mare en eau toute l'année [graines 42, 7, 2026]. À cinq ans : 3 / 1 / 4 sphaignes, 2 / 2 / 3 rossolis, la mare n'a jamais été à sec.
+  Avant ce tronçon, les trois sphaignes mouraient en semaine 8 à 12, d'**ombre** (saule et aulnes de la berge sud), pas de soif.
+- **EX-12** tenue : semaine 20 en sécheresse, tuile O, parcelle (3, 3). Haut 0,03 → 1,00 et 0,31 → 1,00 juste après ; une semaine plus tard, milieu à 0,59 contre 0,37 sans arroser, et 1,07 contre 1,00 [graines 42, 7].
+- **EX-9 à EX-11** rejouées, tenues : racines courtes flétries en semaine 15 / 16 / 18, arbres en 17 / 19 / 22 ; redressées 82 / 93 / 96 % [graines 42, 7, 2026]. La marge reste nulle en graine 42 (2 semaines pour 2 exigées).
+- **Mare** : `DEBIT_FOND` 0,30 → 1,2. Depuis le 03 les arbres boivent dans la mare et elle était **à sec 9 à 15 semaines par été** [graines 42 et 7 ; 0 en 2026]. Essayés sur 104 semaines : 0,6 et 0,9 la laissaient encore sécher.
+  Elle baisse maintenant l'été et se remplit l'hiver ; les marais autour ne changent pas.
+- **Automate** : il lit le haut en part de réserve, `RESERVE_BASSE` 0,4 (l'ancien 0,8 valait 0,39 en terre) et `RESERVE_HAUTE` 1,25 (début du manque d'air en terre).
+
+  | `full`, mode libre, deux ans [graines 42 / 7 / 2026] | début du sprint | avant le 04 | après |
+  |---|---|---|---|
+  | arrosages, an 1 | 9 / 40 / 16 | 204 / 242 / 3 | 131 / 177 / 3 |
+  | arrosages, an 2 | 12 / 82 / 10 | 68 / 0 / 2 | 42 / 38 / 0 |
+  | plantes cultivées vivantes à la fin | 86 / 66 / 58 | 102 / 147 / 86 | 94 / 150 / 92 |
+  | plantes-semaines en soif | non mesuré | 3,5 / 3,4 / 1,8 % | 3,6 / 2,2 / 1,9 % |
+
+  Seuil bas à 0,33 : 92 / 143 / 86 vivantes, 38 / 227 / 3 arrosages en deux ans ; à 0,5 : 110 / 150 / 91 vivantes, 260 / 139 / 6 arrosages [mêmes graines, seuil haut à 1,4]. Gardé 0,4, l'équivalent de l'ancien repère en terre ;
+  0,5 reste une piste si Nico trouve l'automate avare. Il ne noie pas : le haut finit à 1,03 en moyenne après son geste. Ses constats « excès d'eau » doublent presque (278 → 526 [graine 42]) :
+  210 des 500 plantes-semaines gorgées sont la sphaigne et le rossolis, qui vivent là maintenant ; sur l'argile, 309 → 284.
+- **Tests** : `verser` dans `test_eau_etages`, l'automate sur trois terres dans `test_automate_troncon2`. Attentes changées, raison écrite : `test_eau`, `test_tonne`, `simserver/planter.py`, et `test_usure_outils`, **que le kickoff ne citait pas** (l'arrosoir percé se mesurait sur
+  l'échelle 0-3 du haut ; en mm il livre bien 16 pour 40). `test_humectation` vert tel quel.
+- **Toutes les suites** lancées : neuf rouges, ceux de D199. Aucun rouge neuf restant.
+
+### Découvertes du 04
+- **Kickoff incomplet** : il ne donnait que deux réglages du rossolis. Le reste (froid, goût, noyade, `photo_max` de la sphaigne, aulnes au nord, tourbe au sud) vient de `sprints/champs/eau/sprint_eau_du_sol/03_tourbe.md`, validé ENSEMBLE (DEC-11).
+  Les arbres et la tourbe du monde `full` ont donc **changé de place** autour de la mare.
+- **La berge s'essuie l'été** : 0,5 à 1,5 d'humidité moyenne, contre 2,1 à 2,5 toute l'année au début du sprint ; au plus bas 0,23 [graine 42]. La tourbe y tient. `DEBIT_BERGE` laissé à 0,03 : 0,4 la garde humide mais ajoute des marais (25 à 27 parcelles contre 13 à 19).
+- **D202 à relire** : elle dit que la mare ne baisse jamais l'été. C'est faux depuis le 03, à cause des racines, pas de l'air. L'évaporation de l'eau libre, elle, ne suit toujours pas la saison.
+- **Des plantes poussent dans l'eau** : 15 / 0 / 10 pieds dans le fond de la mare à cinq ans [graines 42, 7, 2026], espèces non regardées.
+- **L'automate arrive tard** : quand il arrose, le haut est déjà à 0,15 de sa réserve en moyenne, pour un seuil à 0,4 [graines 42 et 7]. Au printemps, une semaine suffit à passer de l'un à l'autre.
+- **Aucun chemin n'arrose un pot** : `arroser` ne reçoit que la terre d'une tuile (D148 (3), déjà en dette). « Pot : ancienne dose » n'a donc demandé aucun code.
+- `sauvages.py` est à 391 lignes de code sur 400 : la prochaine espèce demande de scinder.
+
 ## §REPRISE
-Tronçon 03 fait, golden `5dabf913…`, population `28f6db08…`. Prochain geste : tronçon 04 (`04_mare_et_arrosoir.md`).
+Tronçon 04 fait, golden `5dabf913…`, population `28f6db08…`. Prochain geste : tronçon 05 (`05_pont_temps_impose_et_banc.md`).

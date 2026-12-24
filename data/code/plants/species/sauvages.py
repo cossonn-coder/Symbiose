@@ -441,8 +441,12 @@ class Sphagnum(Sphagnaceae):
     """
     genus = "Sphagnum"
     name = "Sphaigne"
-    # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
-    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 15.0, 28.0, 40.0
+    # Réglée pour vivre à la mare (DEC-11, trois profondeurs ④) : elle travaille presque à 0 °C…
+    temp_min_growth = -2.0
+    # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C).
+    # … et passe les coups de froid ordinaires (à −5, une nuit à −8 °C la tuait).
+    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -15.0, 15.0, 28.0, 40.0
+    genetique = {"appetence_feuille": {"neutre": -1.0}}  # goût (D139 ②) : presque rien ne broute une sphaigne
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
     racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les herbes (une mousse boit par ses tiges, pas par des racines)
     nectar = 0.0  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
@@ -459,7 +463,7 @@ class Sphagnum(Sphagnaceae):
     pollination_mode = "self"       # bryophyte (spores) — aucune fleur/butineur
     ph_opt = 4.2                    # ACIDOPHILE STRICTE (tourbière) — la plus basse du catalogue
     ph_tol = 1.0
-    asphyxie_tolerance_base = 4.0   # quasi flottante : increvable au sol gorgé (⑤)
+    asphyxie_tolerance_base = 15.0  # quasi flottante, pas de vraies racines à noyer (⑤)
     litter_tissue = "mousse"        # nécromasse-TOURBE (flux c) — decay quasi nul
     t_germ_opt = 11.0               # milieu froid et humide
     t_germ_tol = 10.0
@@ -525,7 +529,11 @@ class Drosera(Droseraceae):
     genus = "Drosera"
     name = "Rossolis"
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
-    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 15.0, 30.0, 42.0
+    t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -15.0, 15.0, 30.0, 42.0
+    # Réglé pour vivre à la mare (DEC-11, trois profondeurs ④) : hiverne en bourgeon (gel
+    # ci-dessus) et pousse dès 0 °C.
+    temp_min_growth = 0.0
+    genetique = {"appetence_feuille": {"neutre": -0.8}}  # goût (D139 ②) : feuilles collantes
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
     racines_etages = (0.69, 0.28, 0.03)  # 0-20, 20-60, 60-200 cm : estimé, d'après les potagères (FAO 56)
     nectar = 0.1  # nectar d'espèce (D111 ⑦) : nourriture offerte au butineur
@@ -539,7 +547,7 @@ class Drosera(Droseraceae):
     carnivore = True                   # végétal-prédateur (puits moustique + N interne, ⑥)
     ph_opt = 4.2                       # ACIDOPHILE STRICTE (tourbière), comme la sphaigne
     ph_tol = 1.0
-    asphyxie_tolerance_base = 3.0      # pieds dans la tourbe gorgée — increvable au sol noyé
+    asphyxie_tolerance_base = 10.0     # pieds dans la tourbe gorgée — increvable au sol noyé
     space_tolerance_weeks = 3
     life_cycle = "perennial"
     winter_strategy = "dormant"        # rosette d'hiver (hibernacle) au ras du sol

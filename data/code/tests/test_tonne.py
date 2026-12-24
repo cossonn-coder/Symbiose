@@ -18,7 +18,8 @@ import json
 import math
 import sys
 
-from fields.ecofields.constants import BASE_RAIN, DOSE_ARROSAGE, HUM_CAP, PLUIE_APPORT
+from fields.ecofields.constants import BASE_RAIN, HUM_CAP, PLUIE_APPORT
+from fields.sous_sol.eau import DOSE_MM, bornes_haut, en_mm
 from sim import abri_lieu as AL
 from sim import appentis as AP
 from sim import atelier_batiment as AB
@@ -245,11 +246,21 @@ def test_gel():
 def test_eau():
     print("\n[6] vider, puiser")
     gs, t = _posee(20.0)
-    hum = gs["eco"]["N"].humidite
-    hum.set(t["r"], t["c"], 0.2)
+    eco = gs["eco"]["N"]
+    hum = eco.humidite
+    hum.set(t["r"], t["c"], 0.2)                  # terre sèche : les bancs d'avant y ont versé
+    eco.mm_milieu[t["r"]][t["c"]] = eco.mm_fond[t["r"]][t["c"]] = 0.0
+
+    def dans_la_terre():
+        return (en_mm(hum.at_plot(t["r"], t["c"]), *bornes_haut(eco, t["r"], t["c"]))
+                + eco.mm_milieu[t["r"]][t["c"]] + eco.mm_fond[t["r"]][t["c"]])
+
+    avant = dans_la_terre()
     r = _srv.cmd_vider_tonne({"tonne": t["id"]})["result"]
+    # Attente changée au sprint trois profondeurs ④ (DEC-10) : 20 litres ne montent plus
+    # l'humidité de deux pas de 0,5, ils versent deux doses de 40 mm sur les trois étages.
     check("vidée : l'eau au plot voisin, au barème d'arroser", r["applied"] and t["eau_l"] == 0.0
-          and math.isclose(hum.at_plot(t["r"], t["c"]), 0.2 + 2 * DOSE_ARROSAGE)
+          and math.isclose(dans_la_terre() - avant, 2 * DOSE_MM)
           and math.isclose(_vig(gs), 100.0 - TN.COUT_VIDER), r)
     check("déjà vide : refus sans dépense", not TN.vider_tonne(gs, J)[0]
           and math.isclose(_vig(gs), 100.0 - TN.COUT_VIDER))

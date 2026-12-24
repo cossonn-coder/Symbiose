@@ -21,10 +21,13 @@ from __future__ import annotations
 
 from .perception import Perception, PerceptionSemio
 
-# Humidité de sol [0,3] : sous ce seuil = déficit hydrique ; au-dessus de HAUTE =
-# excès d'eau (asphyxie racinaire). 0.8 / 2.7 = repères provisoires (sol franc).
-HUMIDITE_BASSE = 0.8
-HUMIDITE_HAUTE = 2.7
+# Eau du haut (0-20 cm) en part de sa réserve pleine : 0 = vide, 1 = pleine, au-delà
+# elle est dans les gros pores. La même mesure dans toutes les terres (trois profondeurs
+# ④) : sur l'échelle 0 à 3, le même chiffre valait 33 % en argile et 58 % en sable.
+# BASSE : l'ancien repère (0,8 sur 3) valait 39 % en terre. HAUTE : là où les racines
+# manquent d'air en terre (`HUM_EXCES` y vaut 1,22) ; l'argile gorgée ne dépasse pas 1,35.
+RESERVE_BASSE = 0.4
+RESERVE_HAUTE = 1.25
 
 # Lumière reçue [0,1] (1 = plein soleil) sous laquelle on juge la plante ombragée.
 LUMIERE_BASSE = 0.5
@@ -54,9 +57,9 @@ def _facteur_limitant_omni(percept: Perception) -> str | None:
     en premier ; vient ensuite la lumière (ombrage), puis la concurrence, puis
     l'état du sol (compaction, couverture), et enfin l'OPPORTUNITÉ de récolte —
     une plante saine et mûre bascule sur `organe_mur`."""
-    if percept.humidite < HUMIDITE_BASSE:
+    if percept.reserve < RESERVE_BASSE:
         return "hydrique"
-    if percept.humidite > HUMIDITE_HAUTE:
+    if percept.reserve > RESERVE_HAUTE:
         return "exces_eau"
     if percept.lumiere < LUMIERE_BASSE and percept.voisin_ombrageant is not None:
         return "ombrage"

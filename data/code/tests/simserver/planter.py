@@ -6,6 +6,7 @@ serveur. `planter` dépose une graine de la banque-joueur ; `arroser` mouille le
 champ humidité (cap 3, cumulatif). Refus sans coût, banque exposée au snapshot,
 déterminisme byte-à-byte.
 """
+from fields.sous_sol.eau import CAPACITE_CHAMP, CC_EPAISSEUR, CC_HUMUS
 from .harness import check, ServerProc
 
 
@@ -48,7 +49,7 @@ def test_planter_arroser():
     check("aucun refus de planter n'a coûté de Vigueur",
           r["result"]["vigueur"] == 100.0, f"vigueur={r['result']['vigueur']}")
 
-    # Arroser : le champ humidité monte de DOSE au plot visé, coût MODÉRÉ (15).
+    # Arroser : le haut du plot visé remplit sa réserve, coût MODÉRÉ (15).
     # Depuis la progression geste/outil/technique (D60 ③), le 1ᵉ arroser DÉCOUVRE le
     # geste + sa technique + ses outils (canal Q3) → petit gain de Vigueur de
     # découverte (§4.3) qui compense le coût de ce 1ᵉ geste. On vérifie donc le `cost`
@@ -60,8 +61,12 @@ def test_planter_arroser():
           f"cost={r['result']['cost']} vigueur={r['result']['vigueur']}")
     v_apres_calme = r["result"]["vigueur"]
     h1 = hum_at(s12, "T0", 1, 1)
-    check("le champ humidité monte de DOSE_ARROSAGE (0.5) au plot visé",
-          abs((h1 - h0) - 0.5) < 1e-6, f"{h0} → {h1}")
+    # Attente changée au sprint trois profondeurs ④ (DEC-10) : un arrosoir verse 40 mm. Le
+    # haut remplit sa réserve (terre : 1,9, un peu plus avec l'humus et l'épaisseur) et le
+    # reste descend ; il ne monte plus d'un pas fixe de 0,5.
+    check("le haut du plot visé a sa réserve pleine",
+          h1 > h0 and CAPACITE_CHAMP["terre"] <= h1
+          <= CAPACITE_CHAMP["terre"] + CC_HUMUS + CC_EPAISSEUR, f"{h0} → {h1}")
     # Urgence (phase Saison, couture §3.1) : × URGENCE_MULT. Le geste est déjà
     # découvert (pas de nouveau gain) → le débit net EST le coût. Les objets sont
     # remisés par le palier ⇒ on vérifie le RATIO URGENCE_MULT (=1.5) porté par le

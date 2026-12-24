@@ -52,11 +52,13 @@ HUM_SATUREE = 3.0        # pores pleins (= HUM_CAP)
 HUM_BERGE = 2.4          # berge gorgée sans être noyée
 EAU_FLAQUE = 1.2         # lame installée (>> SEUIL_FLAQUE 0.10)
 MARAIS_INSTALLE = 0.85   # mémoire déjà au-dessus de MARAIS_ON (0.60)
-# Débits de la nappe (humidité/sem.). PLACEHOLDERS calibrés à la mesure (seed 42,
-# 104 sem.) : le fond doit garder une lame toute l'année malgré EVAP_SURFACE (20 %)
-# et le drainage du sable ; la berge reçoit un suintement qui la garde humide sans
-# l'inonder (les pores la boivent, presque rien n'affleure).
-DEBIT_FOND = 0.30
+# Débits de la nappe (humidité/sem.). PLACEHOLDERS calibrés à la mesure : le fond doit
+# garder une lame toute l'année, malgré EVAP_SURFACE (20 %) et les racines du saule et
+# des herbes qui y boivent. Recalé de 0,30 à 1,2 quand les plantes se sont mises à boire
+# aux trois étages (trois profondeurs ④) : à 0,30 la mare était à sec 9 à 15 semaines par
+# été [graines 42 et 7], à 0,9 encore 5 [graine 42]. La berge reçoit un suintement (les
+# pores le boivent, presque rien n'affleure) ; elle s'essuie l'été, la tourbe y tient.
+DEBIT_FOND = 1.2
 DEBIT_BERGE = 0.03
 
 # pH d'une bordure tourbeuse installée (sable 5,8 → la sphaigne et le rossolis,
@@ -68,14 +70,14 @@ PH_TOURBE_INSTALLEE = 4.8
 FAUNE_AMORCE = {"moustique": 0.10, "libellule": 0.05}
 
 # --- Plantes de mare : (clé catalogue, ligne, colonne) --------------------------
-# Aulnes sur la berge SUD : leur ombre, portée vers le nord, tombe d'abord sur la
-# mare. Sphaigne et rossolis sur la bordure tourbeuse nord, ouest et est. (Mesuré
-# dans un premier placement : un aulne posé dans un angle de tuile s'asphyxiait,
-# vitalité 0,2 en fin d'an 2 — on le garde hors des angles.)
+# Plantes de tourbe sur la berge SUD, en plein soleil (DEC-11) : la sphaigne et le
+# rossolis sont des plantes de lumière. Les aulnes sont au bord NORD de la tuile, leur
+# ombre part vers le nord : sur la berge sud, ils couvraient la mare et les plantes de
+# tourbe y mouraient d'ombre en deux mois (mesuré).
 SEMIS_MARE = [
-    ("aulne",    10, 3), ("aulne",    10, 7),
-    ("sphaigne",  6, 4), ("sphaigne",  6, 5), ("sphaigne",  8, 3),
-    ("drosera",   6, 6), ("drosera",   8, 7),
+    ("aulne",     0, 3), ("aulne",     0, 8),
+    ("sphaigne", 10, 4), ("sphaigne", 10, 5), ("sphaigne",  9, 3),
+    ("drosera",  10, 6), ("drosera",   9, 7),
 ]
 
 

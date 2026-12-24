@@ -119,7 +119,7 @@ lumière (`geom_key`) et d'abri restent HIT ; coût ≈ 0 au tick hors semaine d
 **Constat au code** : `arroser` (`sim/actions/gestes.py`) a de l'eau **illimitée** (seule la
 Vigueur paie). Avec la tonne, l'eau devient une ressource.
 
-- **E1 Contenance** : l'arrosoir porte `CONTENANCE` = 4 doses (`DOSE_ARROSAGE`). Arroser à
+- **E1 Contenance** : l'arrosoir porte `CONTENANCE` = 4 doses (`DOSE_MM`). Arroser à
   vide est refusé sans Vigueur (« l'arrosoir est vide »). Arrosoir rouillé percé (D149 ②
   `facteur_eau`) : il **fuit**, perd une dose par semaine en plus de livrer moins.
 - **E2 Geste `remplir`** à une source, l'arrosoir en main :

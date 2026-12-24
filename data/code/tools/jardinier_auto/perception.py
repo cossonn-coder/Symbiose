@@ -16,6 +16,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
+from fields.sous_sol import part_reserve
 from sim.vigueur_plante import maturite, qi_local
 from sim.semiologie import leaf_symptoms
 from sim.actions.paillage import TISSUS_GLANABLES   # tissus glanables → mulch (③, canal 1)
@@ -38,7 +39,7 @@ class Perception:
     position: tuple      # (row, col) plot-foyer, cible des gestes de milieu
     vitalite: float      # santé continue [0,1] (D75)
     maturite: float      # avancement du cycle [0,1] — mûr → récolte possible
-    humidite: float      # humidité du sol au plot-foyer [0,3]
+    reserve: float       # eau du haut au plot-foyer, en part de réserve pleine (1 = pleine)
     lumiere: float       # lumière reçue par la canopée [0,1] (1 = plein soleil)
     qi: float            # Qi territorial puisé sous l'empreinte racinaire [0,1]
     paillage: float      # couverture du sol au plot-foyer [0,1] (0 = sol nu)
@@ -137,7 +138,7 @@ def percevoir(plant, eco, profil, voisins, tile_id, cultivees, saison=None):
         position=(r, c),
         vitalite=plant.vitalite,
         maturite=maturite(plant),
-        humidite=eco.humidite.at_plot(r, c),
+        reserve=part_reserve(eco, r, c),
         lumiere=eco.lumiere.light_received(plant),
         qi=qi_local(plant, eco),
         paillage=eco.paillage.at_plot(r, c),

@@ -33,7 +33,8 @@ from fields.ecofields import VITALITE_STEP   # pas d'érosion de vitalité (éci
 from fields.ecofields import BECHAGE_MALUS, GRELINETTE_GAIN   # deltas structure du sol des gestes (physico-chimie ⑧)
 from fields.ecofields import BECHAGE_MYCELIUM_MALUS   # quantum de réseau fongique cassé par le bêchage (mycélium ⑤, event-driven)
 from fields.ecofields import PAILLAGE_DOSE   # dose de mulch d'un geste `pailler` (équilibre invasion ③)
-from fields.ecofields.constants import DOSE_ARROSAGE   # dose d'un arrosage — source de vérité bas-couche (aussi réf. de normalisation de l'aspersion ③, évite le cycle engine→actions)
+from fields.ecofields.constants import DOSE_ARROSAGE   # ce qu'un arrosage pose sur le FEUILLAGE (réf. de normalisation de l'aspersion ③) — bas de couche, évite le cycle engine→actions
+from fields.sous_sol import DOSE_MM, verser   # ce qu'il verse dans la TERRE, en mm (trois profondeurs ④)
 from fields.ecofields import CREUSER_DELTA, DRAINER_ASSECHE   # terrassement joueur (hydrologie ⑦, event-driven)
 from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu = un quantum » (D31.3 §5)
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
@@ -227,25 +228,25 @@ def arroser(game_state: dict, player: str, eco, r: int, c: int,
     stagnation « sec » se lève si l'eau remonte, l'excès → asphyxie (modèle eau, tick).
 
     DEUX modes (§2.5, le levier qui rend le dilemme jouable) :
-    • `feuillage=False` (DÉFAUT — le BON geste permacole) : arrosage AU PIED. On écrit
-      SEULEMENT `eco.humidite` (`+DOSE_ARROSAGE`, cap 3.0, CUMULATIF). Le feuillage reste
-      sec → aucune humectation foliaire → la pression fongique (bascule ②) n'est PAS
-      nourrie. Comportement STRICTEMENT inchangé — tous les appelants historiques sont
-      bit-identiques.
-    • `feuillage=True` : ASPERSION du feuillage. On écrit `eco.humidite` COMME AU PIED
+    • `feuillage=False` (DÉFAUT — le BON geste permacole) : arrosage AU PIED. On verse
+      10 litres dans la terre (`DOSE_MM` = 40 mm sur la parcelle, DEC-10) : le haut
+      remplit sa réserve, le reste descend vers les racines profondes
+      (`fields/sous_sol/eau.verser`, CUMULATIF). Le feuillage reste sec → aucune
+      humectation foliaire → la pression fongique (bascule ②) n'est PAS nourrie.
+    • `feuillage=True` : ASPERSION du feuillage. On mouille la terre COMME AU PIED
       **et** on pose `eco.aspersion_last.set(r, c, DOSE_ARROSAGE)` (carte transiente ③,
       remise à plat chaque tick). Le feuillage MOUILLÉ alimente `wetness_memory` au tick
       suivant (croissance.py, terme ASPERSION_WET_GAIN) → mildiou ↑ (et oïdium ↓, ④). Le
       mauvais geste n'est PAS puni par le PRIX (coût identique, §2.5, décision de design :
       le choix est écologique, pas économique) — il produit sa CONSÉQUENCE (philo #6).
 
-    Transitoire par construction : `tick_hydrology` (évaporation × drainage) fait
-    REDESCENDRE l'apport hydrique → ré-arroser COÛTE = l'usure de la solution facile
-    (philo #1). Cumuler les doses peut franchir le seuil d'excès → noyade (§2.3).
+    Transitoire par construction : l'air et les racines reprennent cette eau au fil des
+    semaines → ré-arroser COÛTE = l'usure de la solution facile (philo #1). Cumuler les
+    doses remplit les étages puis les gros pores du haut → noyade (§2.3).
 
     DEUX phases (Q10) : planification (coût simple) ET saison (réaction, `urgence=True`
     → `× URGENCE_MULT`). Coût **MODÉRÉ**, IDENTIQUE dans les deux modes. Binaire
-    tout-ou-rien (modèle `deraciner`) : NI `humidite` NI `aspersion_last` ne sont écrits
+    tout-ou-rien (modèle `deraciner`) : NI l'eau du sol NI `aspersion_last` ne sont écrites
     tant que le coût n'est pas intégralement payé — forcer le geste à vide draine la
     Vigueur sans rien arroser.
     EAU DE L'ARROSOIR ① : dans un monde à outils incarnés, une dose sort de l'arrosoir ;
@@ -262,17 +263,16 @@ def arroser(game_state: dict, player: str, eco, r: int, c: int,
         return False                          # Vigueur insuffisante → champ ET aspersion intacts
     # OUTILS INCARNÉS ② : un arrosoir rouillé est PERCÉ, il livre moins (le reste est
     # perdu en chemin, aucune eau ailleurs). Sans outils incarnés : dose pleine.
-    dose = DOSE_ARROSAGE
+    part = 1.0
     if incarne:
         from sim.outils_usure import facteur_eau   # paresseux, idem
-        dose *= facteur_eau(game_state, player)
+        part = facteur_eau(game_state, player)
         eau_arrosoir.consommer(game_state, player)
-    h = eco.humidite.at_plot(r, c)
-    eco.humidite.set(r, c, min(3.0, h + dose))
+    verser(eco, r, c, DOSE_MM * part)
     if feuillage:
         # Asperger le feuillage : humectation foliaire au plot cliqué (③). Carte
         # transiente lue par `_update_physiology` puis effacée par le tick.
-        eco.aspersion_last.set(r, c, dose)
+        eco.aspersion_last.set(r, c, DOSE_ARROSAGE * part)
     return True
 
 

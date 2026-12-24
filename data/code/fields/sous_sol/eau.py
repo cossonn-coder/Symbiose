@@ -68,6 +68,9 @@ AIR_PLANCHER = 0.4                    # … et plus rien sous celle-ci
 
 LESSIVAGE_PLEIN_MM = 10.0             # descente qui emporte autant d'azote qu'elle le peut
 
+# Une dose d'arrosoir : 10 litres sur une parcelle de 50 × 50 cm (DEC-10).
+DOSE_MM = 40.0
+
 
 def etp(semaine: int) -> float:
     """Ce que l'air de Grenoble peut boire, en mm par semaine (`semaine` de l'année,
@@ -106,6 +109,14 @@ def en_h(w: float, cc: float, reserve: float, trous: float) -> float:
     if w <= reserve:
         return HUM_VIDE + w / reserve * (cc - HUM_VIDE)
     return min(HUM_CAP, cc + (w - reserve) / trous * (HUM_CAP - cc))
+
+
+def part_reserve(eco, r: int, c: int) -> float:
+    """L'eau du haut d'une parcelle, en part de sa réserve : 0 = vide, 1 = pleine, au-delà
+    l'eau est dans les gros pores. Se compare d'une terre à l'autre, à l'inverse de
+    l'échelle 0 à 3."""
+    bornes = bornes_haut(eco, r, c)
+    return en_mm(eco.humidite.data[r][c], *bornes) / bornes[1]
 
 
 @lru_cache(maxsize=None)
@@ -200,6 +211,34 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
     return pertes
 
 
+# --- L'eau versée d'un coup ------------------------------------------------------------
+def verser(eco, r: int, c: int, mm: float) -> float:
+    """Verse `mm` d'eau d'un coup sur une parcelle de tuile (arrosoir, tonne renversée).
+
+    📖 Le haut remplit d'abord sa réserve. Le reste descend tout de suite, par les gros
+    pores : au milieu, puis au fond, chacun jusqu'à son plafond. Ce qui ne trouve plus de
+    place dessous reste dans les gros pores du haut, puis en lame à la surface. Peu
+    d'eau ne mouille que le dessus ; beaucoup d'un coup nourrit les racines profondes.
+
+    Rend ce qui file, en mm : l'eau qu'aucun étage ni la lame ne peut plus tenir."""
+    m1, m2 = etages_dessous(eco.profil)[2:4]
+    bornes = cc, reserve, trous = bornes_haut(eco, r, c)
+    haut = en_mm(eco.humidite.data[r][c], *bornes)
+    pris = min(mm, max(0.0, reserve - haut))
+    haut, reste = haut + pris, mm - pris
+    for etage, plafond in ((eco.mm_milieu, m1), (eco.mm_fond, m2)):
+        pris = min(reste, max(0.0, plafond - etage[r][c]))
+        etage[r][c] += pris
+        reste -= pris
+    pris = min(reste, max(0.0, reserve + trous - haut))
+    haut, reste = haut + pris, reste - pris
+    eco.humidite.set(r, c, en_h(haut, *bornes))
+    par_mm = (HUM_CAP - cc) / trous            # la lame se compte sur l'échelle du haut
+    lame = min(reste * par_mm, HUM_CAP - eco.eau_surface.data[r][c])
+    eco.eau_surface.add(r, c, lame)
+    return reste - lame / par_mm
+
+
 # --- L'ouverture d'un jardin, et la terre hors des tuiles ----------------------------
 def ouvrir_haut(eco) -> None:
     """Le haut d'une tuile à l'ouverture d'un jardin, fin du printemps : réserve pleine.
@@ -221,8 +260,7 @@ def parts_moyennes(ecos) -> tuple[float, float, float]:
         k1, k2 = etages_dessous(eco.profil)[:2]
         for r in range(eco.rows):
             for c in range(eco.cols):
-                bornes = bornes_haut(eco, r, c)
-                parts[0].append(en_mm(eco.humidite.data[r][c], *bornes) / bornes[1])
+                parts[0].append(part_reserve(eco, r, c))
                 parts[1].append(eco.mm_milieu[r][c] / k1)
                 parts[2].append(eco.mm_fond[r][c] / k2)
     return tuple(fsum(p) / len(p) if p else 0.0 for p in parts)

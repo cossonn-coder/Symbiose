@@ -12,7 +12,9 @@ L'eau d'une tuile sur trois étages (`fields/sous_sol/eau.py`, sprint trois prof
                   rien n'y descend ; un marais posé sur l'argile, loin de toute source, s'écoule ;
   6. RIVE       — la rivière ne prend que l'eau en trop (DEC-11) ;
   7. HORS TUILE — la terre des allées suit les tuiles, étage par étage ;
-  8. OUVERTURE  — un jardin neuf s'ouvre réserve pleine, un banc garde l'eau demandée.
+  8. OUVERTURE  — un jardin neuf s'ouvre réserve pleine, un banc garde l'eau demandée ;
+  9. ARROSAGE   — versée d'un coup, l'eau remplit le haut, puis descend ; rien ne se perd
+                  sans être rendu (trois profondeurs ④).
 
 Usage (depuis data/code/) :
   python3 -m tests.test_eau_etages
@@ -239,6 +241,50 @@ def test_ouverture():
           any(abs(_part(eco) - 1.0) > 0.05 for eco in bancs.values()))
 
 
+def _colonne(eco, r=2, c=2):
+    """(haut, milieu, fond, lame) d'une parcelle, en mm."""
+    cc, _, trous = bornes = E.bornes_haut(eco, r, c)
+    return (E.en_mm(eco.humidite.data[r][c], *bornes), eco.mm_milieu[r][c],
+            eco.mm_fond[r][c], eco.eau_surface.data[r][c] / (E.HUM_CAP - cc) * trous)
+
+
+def test_verser():
+    print("\n[9] l'eau versée d'un coup")
+    pire = 0.0
+    for sol in SOLS:                             # du goutte-à-goutte à la tonne renversée
+        for depart in (0.1, 1.0, 2.9):
+            for mm in (3.0, 40.0, 150.0, 800.0):
+                eco = _eco((sol, "terre", "argile"), depart)
+                avant = sum(_colonne(eco))
+                file = E.verser(eco, 2, 2, mm)
+                pire = max(pire, abs(sum(_colonne(eco)) + file - avant - mm))
+    check("bilan exact, toutes terres et toutes doses", pire < 1e-9, f"pire écart {pire:.1e} mm")
+
+    for sol in SOLS[:3]:
+        eco = _eco((sol,) * 3, 0.1)
+        eco.mm_milieu[2][2] = 0.0
+        E.verser(eco, 2, 2, E.DOSE_MM)
+        haut, milieu, _, lame = _colonne(eco)
+        reserve = E.bornes_haut(eco, 2, 2)[1]
+        check(f"{sol} sec : un arrosoir remplit le haut, sans plus, et le reste descend",
+              abs(haut - reserve) < 1e-9 and abs(milieu - (E.DOSE_MM - reserve)) < 1e-9
+              and lame == 0.0, f"haut {haut:.1f} mm, milieu {milieu:.1f} mm")
+    eco = _eco(("terre",) * 3, 0.1)
+    E.verser(eco, 2, 2, 5.0)
+    check("une petite dose ne mouille que le haut",
+          abs(_colonne(eco)[0] - 5.0) < 1e-9 and _colonne(eco)[1] == E.etages_dessous(eco.profil)[0])
+    eco = _eco(("terre",) * 3)
+    k1, k2, m1, m2 = E.etages_dessous(eco.profil)[:4]
+    eco.mm_milieu[2][2], eco.mm_fond[2][2] = m1, m2
+    E.verser(eco, 2, 2, E.DOSE_MM)
+    haut, _, _, lame = _colonne(eco)
+    _, reserve, trous = E.bornes_haut(eco, 2, 2)
+    check("dessous plein : l'eau reste dans les gros pores du haut, puis fait une flaque",
+          abs(haut - reserve - trous) < 1e-9 and lame > 0.0, f"lame {lame:.1f} mm")
+    check("une autre parcelle ne bouge pas", eco.mm_milieu[0][0] == k1 and eco.mm_fond[0][0] == k2
+          and eco.humidite.data[0][0] == 1.0)
+
+
 def lancer():
     test_echelle()
     test_bilan()
@@ -248,6 +294,7 @@ def lancer():
     test_rive()
     test_hors_tuile()
     test_ouverture()
+    test_verser()
     ok = sum(1 for _, c in _results if c)
     print(f"\n[test_eau_etages] {ok}/{len(_results)} OK")
     if ok != len(_results):
