@@ -16,7 +16,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
-| `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | à trier | `8a7f46a3` |
+| `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à faire | |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
@@ -35,6 +35,20 @@ Ce que porte chacun :
 ## Découvertes triées
 | Découverte | Où va-t-elle |
 |---|---|
+| commun 05 : au pied de l'arbre les plantains vivent MIEUX, 100 % contre 63, 34 et 67 % [graines 42, 7, 2026, 1 partie chacune]. Cause corrigée au tri : l'eau, pas la grêle (sans grêle, 100 % contre 65, 42 et 67 % [mêmes graines]). Un arbre prend aussi peu d'azote | dans l'epic, EX-8 : `sprint_nourriture_racines` 04, relevé dès `sprint_trois_profondeurs` 03. Aucune décision contredite : l'essai à trois profondeurs va dans le bon sens |
+| commun 03 : lire le jardin peut créer une cellule hors tuile, sans effet aujourd'hui | dans l'epic, EX-1 : `sprint_trois_profondeurs` 02 |
+| commun 04 : `test_place_en_surface` et `test_parasite` passent de peu | dans l'epic, EX-7 : `sprint_trois_profondeurs` 02 |
+| commun 03 : la terre se lasse un peu plus, +3 à +18 % [huit graines, 1 partie chacune] | dans l'epic, EX-33 : `sprint_releve_vivaces` 01 |
+| commun 04 : le trèfle recule, la menthe s'éteint à une graine | dans l'epic, EX-33 et EX-35 : `sprint_releve_vivaces` 02 |
+| commun 05 : une nuit à −17 °C tue net la consoude adulte [banc `allee`, graines 1 et 5] | dans l'epic, EX-38 (DEC-31) : `sprint_releve_vivaces` 03 |
+| commun 05 : la même nuit tue net le figuier adulte | `DETTE.md`, D131 (existait) |
+| commun 01 : `chrono_tick.py` et `releve_vraie_vitesse.py` ne suivent plus le tick coupé en deux | dans l'epic, EX-2 : `sprint_releve_vivaces` 04 |
+| Dix suites de tests rouges avant le sprint ; golden et population sur des tuiles presque nues ; merle qui dépend de l'ordre des tuiles ; `/curator` qui ne voit plus les phases | `DETTE.md`, D199 (neuve) |
+| commun 04 : rien ne freine une herbe au milieu de plantes hautes, sinon l'ombre | `DETTE.md`, D200 (neuve) |
+| Quatre docs qui ne disent plus vrai ; la vie du sol baisse un peu | `DETTE.md`, D201 (neuve) |
+| commun 06 : `épandre` vide tout le bac sur une parcelle | `DETTE.md`, D198 (existait) |
+| `qi_local` et la chlorose lisaient zéro hors de la tuile | réparé au 03 ; `DETTE.md`, D195 mise à jour |
+| `population_hash.txt` périmé ; `autotoxicite.emetteur_du_plot` appelée par personne | réglé au 03 : empreinte re-figée, fonction gardée exprès pour mémoire |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -173,7 +187,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées). **Aucune question n'attend Nico.**
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
-DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Prochain geste : trier ses découvertes (scrummaster, mission 4), puis `sprint_trois_profondeurs`. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
+DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24. Prochain geste : `sprint_trois_profondeurs`, à la ligne de son état. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
 Choix technique pris à la relecture : `plants[].nourriture` dit la part RESSENTIE par la plante, pas « servi / demandé », qui vaut 1,000 même sur une terre vidée [30 semaines, n=3 graines].
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :

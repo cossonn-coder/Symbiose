@@ -13,4 +13,5 @@ N, P et K restent puisés en haut seulement, comme au sprint 1.
 Il BOUGE. Re-figeage annoncé. Population et vigueur aussi s'ils bougent.
 ## Preuve
 Été imposé sans pluie, graines 42, 7, 2026 : l'ordre et les semaines du carnet (« Ce que l'essai a donné »). Une semaine de pluie redresse au moins 80 % des herbes flétries. `test_embolie`, `test_bilan`, `test_couplage`,
-`test_campagnol_uptake`, `test_signes`, `test_plasticite` verts ou écart expliqué. Cinq ans, trois graines : arbres tous vivants, tick au plus +8 % contre le début du sprint.
+`test_campagnol_uptake`, `test_signes`, `test_plasticite` verts ou écart expliqué. Relever, sans juger, la survie au banc `pied_arbre` (EX-8, jugée au sprint 3) : aujourd'hui à l'envers, sans doute parce que la terre
+libre sèche plus que l'ombre de l'arbre (détail : `sprint_nourriture_racines/04_pont_et_bancs.md`). Cinq ans, trois graines : arbres tous vivants, tick au plus +8 % contre le début du sprint.

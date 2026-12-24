@@ -7,6 +7,7 @@
    comme aujourd'hui. Une graine peut tomber sur l'allée (perdue) ou chez la voisine (elle y lève).
 3. **Le clair au sol** : une moyenne par parcelle de la lumière d'avril à octobre, la saison passée comptant pour un tiers. Une lecture par semaine, déjà en mémoire (`eco.lumiere`).
 4. **Terre lasse** : trait `lasse_adulte` faux pour thym, lavande, menthe et armoise : passé un an, `f_allelo` vaut 1 pour elles.
+   Depuis le sprint 1 la terre se lasse un peu plus, +3 à +18 % [huit graines, 1 partie chacune, 3 ou 5 ans], sans doute parce que l'émettrice retenue est la plus dense et non plus la première [cause non mesurée]. À relever avant et après (EX-33).
 5. **Ouverture** : trois pieds des sept vivaces, et les places au clair (`NV` avec `places`, et `pieds`, dans l'essai). Vérifier plot par plot : le sprint de l'eau a changé le relief.
 6. `mortalite.py` et `succession.py` sont proches de 300 lignes : sortir la relève dans un fichier à elle (`sim/releve.py`).
 ## Golden
