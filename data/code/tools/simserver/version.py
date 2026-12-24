@@ -1138,7 +1138,16 @@ from __future__ import annotations
 #       MOTS choisis ici (`corps_pont.py`), aucun nombre ; None si le joueur n'a pas de
 #       corps. faim `rassasié` | `un creux` | `affamé` ; forme `rouillé` | `en forme` |
 #       `endurci` ; repos `reposé` | `au travail` | `fourbu`. Golden neutre.
-ENGINE_VERSION = "0.6.50"
+# 0.6.51 (SOUS-SOL COMMUN ⑤) : `plants[].nourriture` = {n, p, k}, part de chaque minéral
+#       que la plante ressent sous ses racines, 0 à 1, arrondie à 3 décimales ; null avant
+#       son premier tick ou si elle ne demande rien. Pleine terre et pots (un pot est lu sur
+#       sa terre du moment, donc dès l'ouverture). Option d'init NEUVE `sous_sol: true` :
+#       ajoute `plants[].parcelles` = [[ligne, colonne], …], cellules de 50 cm du MONDE où
+#       la plante puise, hors tuile comprises (pleine terre seulement), et la clé
+#       `sous_sol` = [[ligne, colonne, type], …], les cellules hors tuile où va une racine
+#       (`allee` | `foret` | `riviere` | `falaise` | `prairie` | `friche`). Sans l'option,
+#       ces deux clés sont ABSENTES. Bancs neufs `allee` et `pied_arbre`. Golden neutre.
+ENGINE_VERSION = "0.6.51"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

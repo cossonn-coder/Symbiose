@@ -43,6 +43,7 @@ from . import caracteres_vivants as _caracteres_vivants
 from . import plante_vivante as _plante_vivante
 from . import stress_au_bilan as _stress_au_bilan
 from . import depart_jardin as _depart_jardin
+from . import sous_sol as _sous_sol
 
 BANCS = {
     "secheresse_sable": secheresse_sable,
@@ -108,6 +109,9 @@ BANCS = {
     "stress_au_bilan": _stress_au_bilan.stress_au_bilan,
     # départ du jardin ⑥ (D140 C) : pots dedans/dehors, repiqué trop tôt, graines.
     "depart_jardin": _depart_jardin.depart_jardin,
+    # sous-sol commun ⑤ : le pommier du bord et la terre d'en face ; semer au pied d'un arbre.
+    "allee": _sous_sol.allee,
+    "pied_arbre": _sous_sol.pied_arbre,
 }
 
 # Hook POST-INIT par banc (palette de gestes ⑤) : callback OPTIONNEL `(game_state,
@@ -156,7 +160,11 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "stress_au_bilan": _stress_au_bilan.post_init,
                   # `depart_jardin` (D140 C ⑥) : godets, tomate repiquée trop tôt,
                   # gestes de pot ouverts, germination férale coupée.
-                  "depart_jardin": _depart_jardin.post_init}
+                  "depart_jardin": _depart_jardin.post_init,
+                  # sous-sol commun ⑤ : ni l'un ni l'autre n'a d'herbes sauvages ; le pot et
+                  # `epandre` de `allee`, les deux ronds de graines de `pied_arbre`.
+                  "allee": _sous_sol.post_init_allee,
+                  "pied_arbre": _sous_sol.post_init_pied_arbre}
 
 # PLAN DE TEST par banc (gestes lisibles ⑤, `plan_test.py`) : liste ordonnée
 # `(verbe, cible[, cible2])` que la vue déroule comme des clics du joueur (touche B).
@@ -247,7 +255,9 @@ BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
 # les montrait déjà refaites à 0,35 (refeuillaison ≤ 0,15/sem, `sim/bilan.py`).
 BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
                # `depart_jardin` (⑥) : la vue ouvre AVANT la gelée — on voit geler.
-               "depart_jardin": 0}
+               "depart_jardin": 0,
+               # sous-sol commun ⑤ : on épand avant que rien ne bouge, on voit lever.
+               "allee": 0, "pied_arbre": 0}
 
 
 def banc_categorie(nom: str) -> str:

@@ -195,8 +195,11 @@ class SousSol:
     def terre_hors(self, cote: int | None) -> tuple[float, float]:
         """(part d'eau, part de minéraux) d'une allée ou d'un côté de la ceinture. Sans
         ceinture (golden, bancs), le jardin est entouré de prairie."""
-        return TERRE_HORS_TUILE[ALLEE if cote is None
-                                else self._types.get(cote, "prairie")]
+        return TERRE_HORS_TUILE[self.type_hors(cote)]
+
+    def type_hors(self, cote: int | None) -> str:
+        """Clé de `TERRE_HORS_TUILE` d'une allée (`cote` nul) ou d'un côté de la ceinture."""
+        return ALLEE if cote is None else self._types.get(cote, "prairie")
 
     def avancer_semaine(self, ceinture) -> None:
         """Une semaine passe sur la terre hors tuile : son eau suit la moyenne des

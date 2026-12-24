@@ -246,6 +246,11 @@ class CommandsMixin:
             player = game_state["current_player"]
             game_state.setdefault("options", {}).setdefault(player, {})[
                 "vigueur_infinie"] = bool(vigueur_infinie)
+        # Option d'init « sous_sol » (sous-sol commun ⑤, 0.6.51) : même patron. Le
+        # snapshot porte alors les parcelles des racines, trop lourdes pour tous les jours.
+        if msg.get("sous_sol"):
+            player = game_state["current_player"]
+            game_state.setdefault("options", {}).setdefault(player, {})["sous_sol"] = True
         self.engine = Engine(game_state)
         # Un nouvel `init` repart d'un monde neuf : tout automate actif d'une
         # session précédente pointait l'ancien engine → on le démonte (opt-in :

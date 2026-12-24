@@ -212,10 +212,11 @@ class PlantInstance:
     # Racines en CELLULES DU MONDE (sous-sol commun ②) : (clé, [(cellule, poids)]), même
     # mémoïsation. Écrit et lu par `fields.sous_sol.racines_de` seul. Hors `_PLANT_ATTRS`.
     _racines: tuple | None = field(default=None, init=False, compare=False, repr=False)
-    # Nourriture RESSENTIE (sous-sol commun ②) : (facteur de croissance, nutriment limitant),
-    # mesurée pour tout le jardin juste après le prélèvement de la semaine
-    # (`sim/engine/prelevement.py`), lue plus tard dans le tick par la croissance. None =
-    # jamais prélevé (plante née ce tick, plante en pot). Hors `_PLANT_ATTRS`.
+    # Nourriture RESSENTIE (sous-sol commun ②) : (facteur de croissance, nutriment limitant,
+    # parts N/P/K trouvées), mesurée pour tout le jardin juste après le prélèvement de la
+    # semaine (`sim/engine/prelevement.py`). Le facteur est lu plus tard dans le tick par la
+    # croissance, les parts par le pont (⑤). None = jamais prélevé (plante née ce tick,
+    # plante en pot). Hors `_PLANT_ATTRS`.
     nutrition_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # Le reste de ce que les racines RESSENTENT, mesuré au même moment (sous-sol commun ③) :
     # (allélopathie effective, pression parasite). Mêmes lecteur, None et statut.

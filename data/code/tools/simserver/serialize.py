@@ -101,6 +101,7 @@ from .vent_pont import wind_block, abri_facteur
 from .quatre_feuilles_pont import marquer_quatre_feuilles
 from .taille_pont import marquer_taille
 from .accroche_pont import marquer_accroche
+from .racines_pont import bloc_sous_sol, marquer_racines, nourriture_pot, veut_sous_sol   # 0.6.51
 from .genes_pont import TABLE_CARACTERES   # D139 ④ : unités des caractères + seuils de F
 from .genes_pont import plage_thermique   # D139 ⑤ : plage vivable en °C (survol G)
 from .genes_pont import fecondation_pont  # D139 caractères ⑤ : lignée vécue (survol G)
@@ -165,6 +166,7 @@ class SerializeMixin:
         if delta is not None:
             delta.debut(week)
         plants = []
+        sous_sol = veut_sous_sol(gs)   # option d'init (sous-sol commun ⑤, 0.6.51)
         for tile in gs["tiles"]:
             eco = gs["eco"][tile.tile_id]
             for p in tile.plants:
@@ -386,6 +388,9 @@ class SerializeMixin:
                 # Accroche de grimpe (D49 volet A, 0.5.18 ; point d'appui 0.6.8) : clé absente si
                 # la plante est libre, cf. `tools/simserver/accroche_pont.py`. Lecture pure.
                 marquer_accroche(base, p)
+                # Part de N, P, K trouvée par les racines, et leurs parcelles sur option
+                # (sous-sol commun ⑤, 0.6.51), cf. `racines_pont.py`. Lecture pure.
+                marquer_racines(base, p, eco, sous_sol)
                 plants.append(base)
         # Vie macro (tranche 6·B, kickoff §4) : sprites échantillonnés depuis
         # les champs de population — PURE lecture (sample_sprites ne modifie
@@ -685,6 +690,8 @@ class SerializeMixin:
         ceinture = ceinture_block(gs)
         if ceinture is not None:
             snap["ceinture"] = ceinture
+        if sous_sol:   # après les plantes : leurs racines font naître les cellules
+            snap["sous_sol"] = bloc_sous_sol(gs)
         # Jardinier automate (sprint jardinier_auto ⑥) : bloc OPT-IN. Présent UNIQUEMENT
         # quand un automate est actif → un snapshot F5 ordinaire (sans automate) est
         # bit-pour-bit inchangé (la vue existante ne voit jamais la clé). PURE lecture
@@ -726,6 +733,7 @@ class SerializeMixin:
                     pd["feuillage_bilan"] = round(p.feuillage, 3)   # bilan (⑥, 0.6.21)
                     pd["reserves"] = round(p.reserves, 3)
                     pd["cause_bilan"] = voix_cause(p)   # stress au bilan ⑤ (0.6.24)
+                    pd["nourriture"] = nourriture_pot(p, eco)   # sous-sol commun ⑤ (0.6.51)
                     pd["leaf_symptoms"] = semiologie.leaf_symptoms(p, eco, saison)
                     pd["posture_thermique"], pd["palier_thermique"] = etat_thermique(p, eco)
                     pd["plage_thermique"] = plage_thermique(p)   # survol G (debug, ⑤)

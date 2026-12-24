@@ -9,7 +9,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 | 02 | `02_cellules_et_partage.md` | re-figé (`9ad34c6c…`), annoncé | fait le 2026-12-23 |
 | 03 | `03_tout_suit_les_racines.md` | re-figé (`a2ffc92d…`), annoncé | fait le 2026-12-23 |
 | 04 | `04_place_en_surface.md` | re-figé (`5f4df380…`), annoncé | fait le 2026-12-24 |
-| 05 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
+| 05 | `05_pont_et_bancs.md` | INCHANGÉ (`5f4df380…`) | fait le 2026-12-24 |
 | 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
 
 ## Fait au 01 (2026-12-23)
@@ -81,6 +81,23 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
   `test_parasite` passe de peu : 0,09 de racines perdues pour moins de 0,10 permis, contre 0,06 avant [n=1] ; cause probable, moins d'herbes et un sol plus humide.
 - Tailles : `succession.py` 295, `mortalite.py` 235 ; `seedbank.py` 325 comme avant (vigilance, une seule responsabilité).
 
+## Fait au 05 (2026-12-24)
+- **Pont 0.6.51**, tout dans `tools/simserver/racines_pont.py` : `plants[].nourriture` toujours (pleine terre et pots) ; `plants[].parcelles` et la clé `sous_sol` sur la seule option d'init `sous_sol: true`.
+  Les parts sont celles que la croissance lit : `nutrition_plante` les rend en plus, `plant.nutrition_sentie` = `(facteur, limitant, (N, P, K))`. La vue n'affiche que le numéro de version, elle ne le contrôle pas : aucun C# touché.
+- **Sans l'option, seul `nourriture` s'ajoute** : comparé au commit d'avant, clé par clé [`full` 30 semaines graines 42 et 7, `smoke` 40, `depart_jardin` 15] ; +0,9 à +1,1 % d'octets sur `full` [mêmes parties, dernière semaine].
+  **Avec l'option** : +19 Ko, soit +2,7 % du snapshot complet et +4,5 % du snapshot en delta, 1 679 parcelles et 241 cellules hors tuile [`full`, graine 42, semaine 30]. Le 06 a donc son chiffre : c'est léger. Le jardin est le même avec ou sans [12 semaines, graine 42].
+- **Bancs** `allee` et `pied_arbre`, tous deux dans `bancs/sous_sol.py` (catégorie `sous_sol`, ouverts en semaine 1, sans semaines d'avance à l'écran). Oracles : `tests/bancs/test_allee.py`, `tests/bancs/test_pied_arbre.py`, graines en argument.
+  Pont : section 32 de `test_sim_server` (`tests/simserver/racines.py`).
+- **EX-5, par le pont** : azote reçu par le pommier du bord, bac épandu sur les deux rangs d'en face (10 parcelles) : **+15,3, +15,1, +15,8 %** en moyenne sur 30 semaines [graines 42, 7, 2026, une partie chacune]. Témoin : 0,00 %.
+  **Le chiffre dépend du geste et du moment.** L'écart fond, car la terre pauvre se refait seule : +33 % la première semaine, +20 % la dixième, +5,5, +4,6 et +6,4 % la trentième [mêmes parties] : la graine 7 passe SOUS les 5 % si on ne lit que la fin.
+  Tout le bac vidé sur UNE parcelle (`epandre` sans quantité) : +4,4, +4,3, +4,5 % en moyenne [mêmes graines], SOUS le seuil : la parcelle déborde, l'azote y est plafonné. La moitié du bac sur les dix parcelles : +6 % [mêmes graines].
+- **EX-6, par le pont** : écart 0,0000 pour la tomate en pot, aucune parcelle sous la maison [graines 42, 7, 2026, 10 semaines]. Le figuier aurait 30 parcelles sur 69 sous la maison et la consoude 1 sur 5 si rien ne les en empêchait.
+- **EX-7, par le pont** : 46 levées contre 54, 49 contre 53, 42 contre 54, soit **85, 92 et 78 %** [graines 42, 7, 2026] ; 81 à 94 % sur les graines 1, 3, 5, 99. Le même banc sur le code du 03 et sur celui d'avant le sprint : 18, 8, 24 % [mêmes trois graines].
+- Mise en scène : les plantes déjà installées reçoivent la rusticité d'un premier hiver (valeur mesurée sur un pommier du jeu [4 graines]). Sans elle, la gelée tardive tuait le pommier net aux graines 1 et 5. Rien ne change aux graines des exigences.
+- Écarts au kickoff : un pot est lu sur sa terre du moment, donc sa `nourriture` existe dès l'ouverture, pas nulle avant le premier tick ; `parcelles` n'est pas émis pour les plantes en pot ; les deux bancs partagent un fichier.
+- Golden, population et vigueur inchangés. 189 suites lancées (sans `test_epaisseur_500ans`), rouges = les dix d'avant, sorties identiques à celles du commit d'avant ; `test_sim_server` 436 sur 436.
+- Tailles : `serialize.py` 376 lignes de code (370 avant, vigilance, une seule responsabilité), `racines_pont.py` 20, `bancs/sous_sol.py` 88, `instance.py` 303 comme avant.
+
 ## Vérifié au code le 2026-12-23
 - `sim/engine/boucle.py` (AVANT le 01) : une tuile après l'autre ; les tuiles ne se lisent pas entre elles pendant la boucle (merle, caches, mulot passent après). Étape 8 = `_apply_uptake`.
 - Le golden hache le JOURNAL ligne à ligne et l'état final (`tests/test_golden.py`). Autres empreintes : `tests/population_hash.txt`, `tests/vigueur_hash.txt`.
@@ -112,6 +129,9 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 - **Trouvé au 04** : huit suites de `tests/bancs/` étaient déjà rouges au 03 et ne figuraient pas aux carnets : `acces_gestes`, `bancs_grimpe`, `biotique`, `climatique`, `edaphique`, `liane_relais`, `nucleation`, `verger_mur`.
 - **Trouvé au 04** : les empreintes golden et population tournent sur des tuiles presque nues ; elles ne voient presque plus de levées sauvages (14 en deux ans) et rien de ce qui se passe au pied d'un arbre.
 - **Trouvé au 04** : rien ne freine plus une herbe sauvage au milieu de plantes hautes, sinon l'ombre. C'est ce qui oblige à baisser la pression partout, terre nue comprise. Un frein par la place des tiges éviterait ce prix : à concevoir, pas à régler.
+- **Trouvé au 05, pour EX-8** (`sprint_nourriture_racines`) : aujourd'hui les plantains vivent MIEUX sous l'arbre, 100 % de survie contre 63, 34 et 67 % en terre libre [graines 42, 7, 2026, 30 semaines]. En terre libre, la grêle tue 16 et 23 pieds
+  aux graines 42 et 7, aucun à la 2026 (soif et bêtes) ; sous la couronne, la grêle n'en tue aucun à ces trois graines. La nourriture seule devra donc peser plus que cet abri, ou l'exigence se relire.
+- **Trouvé au 05** : une gelée tardive de semaine 3 tue net consoude et figuier adultes, collet compris, aux graines 1 et 5 [banc `allee`]. C'est le sujet d'EX-38 (les vivaces repartent de leur souche).
 - `docs/vegetal/catalogue/conception_competition_intraplot.md` (§ des portes) et `conception_trefle_dominant.md` citent encore `occupied_roots`, `root_density` et la pression 0,30 : à reprendre à la clôture.
 - `docs/meta/architecture.md` décrit encore les racines bornées à la tuile (parts égales) : à reprendre à la clôture.
 
@@ -119,4 +139,5 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 Monde `full`, automate éteint, graines 42, 7, 2026, lancées ENSEMBLE et en arrière-plan ; charge de la machine par `uptime` seul. Jamais `test_epaisseur_500ans`.
 
 ## §REPRISE
-04 fait, golden re-figé `5f4df380…`, population `898ac9cf…`. Prochain geste : tronçon 05 (`05_pont_et_bancs.md`), golden inchangé. À surveiller au 05 : EX-7 ne passe que de peu à la graine 42 dans le test, et le banc `pied_arbre` sera un autre monde.
+05 fait, golden inchangé `5f4df380…`, population `898ac9cf…`. Prochain geste : tronçon 06 (`06_vue_godot.md`), qui donne `sous_sol: true` à l'`init` et lit `parcelles`. Pour la vérification d'EX-5 : épandre sur les parcelles qui bordent l'allée et
+dire si l'on juge la moyenne des 30 semaines ou la dernière, le résultat change de côté du seuil à la graine 7.

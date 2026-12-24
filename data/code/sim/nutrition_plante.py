@@ -55,8 +55,12 @@ NUTRITION_SEUIL_PLEIN = 0.6
 _NUTRIMENTS = ("N", "P", "K")
 
 
-def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple[float, str | None]:
-    """(facteur ∈ [PLANCHER, 1], nutriment limitant ou None si pleine nutrition).
+def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
+    """(facteur ∈ [PLANCHER, 1], nutriment limitant ou None si pleine nutrition, parts).
+
+    `parts` = les trois `ratio_i` ci-dessus, (N, P, K) ∈ [0, 1] : ce que la plante trouve
+    de chaque minéral sous ses racines, montré par le pont (`nourriture`). None si elle ne
+    demande rien à ce stade.
 
     `releve` : richesse des cellules déjà lues, `{cellule: richesse}`, complété ici. Un
     balayage de tout le jardin sur un sol qui ne bouge pas le partage entre plantes
@@ -66,7 +70,7 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple[float, str
         besoins["N"] = 0.0
     b_max = max(besoins.values())
     if b_max <= 0.0:                       # stade sans besoin : rien ne limite
-        return 1.0, None
+        return 1.0, None, None
     releve = {} if releve is None else releve
     n_tot = p_tot = k_tot = 0.0
     gm = plant.gene("mycorhization")
@@ -78,19 +82,18 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple[float, str
         n_tot += poids * n
         p_tot += poids * p * (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm))
         k_tot += poids * k                             # × gène mycorhization (D139 ④)
-    recu = {"N": n_tot, "P": p_tot, "K": k_tot}
+    parts = min(1.0, n_tot), min(1.0, p_tot), min(1.0, k_tot)
     s, limitant = 1.0, None
-    for nut in _NUTRIMENTS:
+    for nut, ratio in zip(_NUTRIMENTS, parts):
         if besoins[nut] <= 0.0:
             continue
-        ratio = min(1.0, recu[nut])
         sat = 1.0 - (besoins[nut] / b_max) * (1.0 - ratio)
         if sat < s:
             s, limitant = sat, nut
     rampe = min(1.0, s / NUTRITION_SEUIL_PLEIN)
     if rampe >= 1.0:
-        return 1.0, None
-    return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant
+        return 1.0, None, parts
+    return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant, parts
 
 
 def facteur_nutrition(plant, eco) -> float:
