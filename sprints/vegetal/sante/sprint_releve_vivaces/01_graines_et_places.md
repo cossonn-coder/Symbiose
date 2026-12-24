@@ -3,6 +3,7 @@
 ## À faire
 1. **Traits neufs des fiches** (`plants/`), avec leur source en commentaire ou « supposé » : âge des premières graines (en années, lu sur `age_years`), lumière qu'il faut au sol à la graine, phosphore qu'il lui faut. Neutres par défaut.
    Ordre de grandeur : violette, menthe et armoise la deuxième année ; plantain et minette dans l'année.
+   `plants/species/cultivees.py` (394) et `sauvages.py` (391) sont au ras des 400 lignes de code : les scinder d'abord.
 2. **Semer** : dans `_reproduction`, une vivace herbacée sans archétype dépose ses graines une fois par an à la place de la recrue directe. Modèle : `rep` dans `releve_vraie_vitesse.py`. Hérédité par `heredite` et `child_expression`,
    comme aujourd'hui. Une graine peut tomber sur l'allée (perdue) ou chez la voisine (elle y lève).
 3. **Le clair au sol** : une moyenne par parcelle de la lumière d'avril à octobre, la saison passée comptant pour un tiers. Une lecture par semaine, déjà en mémoire (`eco.lumiere`).

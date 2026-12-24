@@ -8,5 +8,6 @@
   terre nue. Modèle : `epic_sous_sol/mesures/uc6_moutarde.py`.
 - Banc **`souches`** : deux souches égales, l'une déjà prise par les champignons du bois, le parasite au bord des deux. Variante `arbres` : quatre pommiers du même âge, sain ou affaibli, avec ou sans parasite, trop loin pour se gêner.
 - Une variante est un nom de banc à part (`moutarde_ble_couvert`, `souches_arbres`) si `init` n'a pas d'option pour cela : le dire dans `00_etat.md`, le testeur en a besoin.
+- Au banc `deux_terres`, les trois graines donnent la même courbe d'eau : une seule mesure (tri du sprint 2). Dire ce que la graine change dans `moutarde_ble` et `souches` (EX-24, EX-28 à EX-30, EX-45) ; si c'est rien, écrire `[une seule mesure]`.
 ## Preuve
 Golden inchangé, `test_sim_server` vert, un test par banc. Jouer les exigences du sprint par le pont, chiffres dans `00_etat.md`. Rejouer EX-5 à EX-8, EX-10, EX-19 et EX-22.

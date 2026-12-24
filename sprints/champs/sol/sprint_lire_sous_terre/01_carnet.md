@@ -7,5 +7,7 @@
    Le pourpre a deux causes, froid et terre pauvre : garder dans l'événement celle qui valait ce jour-là.
 3. Textes : à la première personne, une phrase, sans chiffre ni jargon ; le registre qui explique nomme la cause. Ton des gabarits voisins.
 4. Ces événements donnent une preuve de maîtrise comme les autres : suivre `sim/maitrise_detection.py`, sans changer les seuils.
+5. **Première soif** : la lire sur le signe que l'écran montre, `sim/semiologie.secheresse` (eau reçue × vaisseaux qui conduisent, depuis la correction 1 du sprint 2), pas sur `eau_recue` seule ni sur `drought_memory`. Le carnet et le port flétri disent
+   ainsi la même chose la même semaine (EX-41).
 ## Preuve
 Golden inchangé. Test neuf : chaque événement est noté une fois, pas deux ; le texte change au palier. `test_carnet`, `test_journal`, `test_maitrise_detection`, `test_voix_dispersion` verts.

@@ -7,5 +7,7 @@
 - Banc **`menu_ravageurs`** : ortie, thym, lavande, et basilic, du même âge, avec la même quantité de chenilles et de limaces sur chaque plante (`force_faune`), et sans prédateurs. Le catalogue n'a pas de laitue
   (vérifié le 2026-12-23) : le basilic suffit, EX-37 le permet.
 - EX-38 et EX-39 se jouent sur `full` avec `temps_impose` et la tranche `gel` : vérifier que la semaine imposée gèle vraiment les feuilles, sur les trois graines.
+  Constat du sprint 2 (`sim/temps_impose.py`) : la clé est la semaine AFFICHÉE, le moteur vit la précédente. Le `gel` ne passe sous zéro que la nuit, sur terre nue, jusqu'à la semaine 9 du moteur au moins ; le jour, l'air reste au-dessus de zéro dès la
+  semaine 4. Trop tard dans le printemps, ou sous un couvert, il ne gèlera rien : choisir la semaine d'après cela.
 ## Preuve
 Golden inchangé, `test_sim_server` vert, un test par banc. Jouer EX-36 à EX-40 par le pont, chiffres dans `00_etat.md`. Rejouer les exigences des sprints précédents que la relève peut déplacer : EX-7, EX-10, EX-17, EX-18.

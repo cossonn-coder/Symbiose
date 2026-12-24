@@ -3,6 +3,8 @@
 ## À faire
 1. Trois nombres par plante (la part de chaque étage, en multiple de celle de l'espèce), mis à jour une fois par semaine dans le calcul de la demande. « Donner » = l'eau et le nutriment limitant offerts par l'étage. Dans l'essai, seule
    l'eau comptait (`partage`, « vers l'étage qui nourrit ») : ajouter le nutriment limitant et vérifier qu'EX-22 tient toujours.
+   Depuis le sprint 2, les étages permis suivent le profil de la CELLULE où est la racine, pas celui de la tuile du pied (`racines_possibles`, `sim/engine/boire.py`).
+   Cette fonction est en cache illimité, une entrée par espèce : avec trois nombres par plante, le cache grossirait sans fin, à revoir.
 2. Gène `profondeur_racines`, en queue de `plants/caracteres.py`, avec sa variabilité et son coût. Il déplace la part vers le milieu et le fond ; son coût est une dépense du bilan (`sim/bilan.py`), jamais un malus direct.
    Modèle : mode `profondeur` de `epic_sous_sol/mesures/uc_dans_moteur_2.py`.
 3. Le gène suit les chemins de l'hérédité (graine, bouture, banque de graines, introgression) : ils lisent tous le registre, le vérifier par `test_heredite` et `test_genes_muets`.

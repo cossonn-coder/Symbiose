@@ -9,6 +9,9 @@
 5. Stolons par pied : trois pour le fraisier, quatre pour le trèfle. Rossolis : rosettes filles.
    Ces nombres viennent d'un essai d'avant le sprint 1. Depuis, le trèfle est tombé de 193 à 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] et la menthe s'éteint à la graine 1 [n=1 partie], cause non cherchée ; la pression des
    herbes sauvages est passée de 0,30 à 0,07. Compter trèfle et menthe AVANT de régler (EX-33, EX-35).
+   **Le bambou, lui, a explosé au sprint 2** : 97, 118 et 101 pieds à cinq ans, contre 68, 13 et 0 au départ de ce sprint [graines 42, 7, 2026, 1 partie chacune] ; EX-35 en permet 100. Beaucoup ont soif : 64 sur 96 [graine 42, an 4].
+   En soif à la mi-juillet, tout le jardin : 20, 14 et 7 % des plantes en moyenne, 1 à 29 % selon l'année [cinq ans, mêmes graines], pour 2 à 6 % dans l'essai [cinq ans, n=3 graines], qui freinait déjà bambou et trèfle. Lien probable, pas isolé :
+   relever pieds et soif avant et après ce tronçon.
 6. `clonal_mode` et `clonal_interval` sont lus ailleurs (`plants/base/instance.py` 419, outils) : les passer en revue avant de retirer quoi que ce soit. Le figuier garde ses rejets de souche.
 ## Golden
 Annoncé re-figé si une traçante vit dans le smoke ; sinon inchangé.

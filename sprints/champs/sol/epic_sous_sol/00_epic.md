@@ -26,7 +26,7 @@ Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut do
 | D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
 | D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
 | D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
-| D197, D198, D200, D201, D202 | dehors | nées pendant l'epic |
+| D197, D198, D200, D201, D202, D204 | dehors | nées pendant l'epic |
 
 ## Sprints, dans l'ordre
 Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sprint_trois_profondeurs` trop gros. Coupé en deux, comme `uptake.py` sépare déjà l'eau des minéraux.
@@ -34,7 +34,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à trier | `04696ce2` |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | conforme | `04696ce2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -66,6 +66,25 @@ Ce que porte chacun :
 | commun 06 : `épandre` vide tout le bac sur une parcelle | `DETTE.md`, D198 (existait) |
 | `qi_local` et la chlorose lisaient zéro hors de la tuile | réparé au 03 ; `DETTE.md`, D195 mise à jour |
 | `population_hash.txt` périmé ; `autotoxicite.emetteur_du_plot` appelée par personne | réglé au 03 : empreinte re-figée, fonction gardée exprès pour mémoire |
+| profondeurs 03 : le tick monte de +14, +29 et +28 % sur cinq ans [graines 42, 7, 2026, lancés ensemble], par les plantes plus nombreuses | dans l'epic, EX-2 : `sprint_releve_vivaces` 04 (l'alerte n'y était pas) |
+| profondeurs 03 : le bambou envahit, 97, 118 et 101 pieds à cinq ans, et a soif [graines 42, 7, 2026, 1 partie chacune] ; plus de soif à la mi-juillet que dans l'essai | dans l'epic, EX-35 : `sprint_releve_vivaces` 02 |
+| profondeurs 03 : le haut se vide au pied d'un arbre adulte ; la survie y est maintenant plus basse qu'en terre libre | dans l'epic, EX-8 : `sprint_nourriture_racines` 04, consigne remise à jour |
+| profondeurs 05 : le sable ne gagne au printemps que si l'azote du banc part au plafond | dans l'epic, EX-18 : `sprint_nourriture_racines` 04 ; déjà à la recette (UC-9) |
+| correction 1 : en graine 5, la consoude flétrit avant les arbres [1 partie, hors exigence]. Cause probable, non mesurée : sa tuile est sur roche dès 20 cm | dans l'epic, EX-10 : `sprint_nourriture_racines` 04 ; rien à régler, c'est DEC-5 |
+| verdict 2 : au banc `deux_terres`, trois graines valent une seule mesure | dans l'epic, bancs neufs : EX-19, EX-20 et EX-22 (`sprint_nourriture_racines` 04), EX-24, EX-28 à EX-30 et EX-45 (`sprint_reseaux_fongiques` 04) |
+| profondeurs 02 : une argile pleine compte déjà en « excès d'eau » | dans l'epic, EX-33 : `sprint_releve_vivaces` 04, à relever sur dix ans |
+| profondeurs 05 : le gel imposé ne gèle que la nuit, sur terre nue, en début d'année | dans l'epic, EX-38 et EX-39 : `sprint_releve_vivaces` 05 |
+| profondeurs 03 : les racines suivent le profil de la cellule, pas celui de la tuile du pied | dans l'epic, EX-22 : `sprint_nourriture_racines` 03 |
+| correction 1 : le port flétri lit l'eau qui arrive aux feuilles ; la première soif du carnet doit lire le même signe | dans l'epic, EX-41 : `sprint_lire_sous_terre` 01 |
+| Fichiers au ras des 400 lignes de code : fiches de plantes, `serialize.py` | dans l'epic, EX-40 : `sprint_releve_vivaces` 01 ; EX-21 et EX-22 : `sprint_nourriture_racines` 04 |
+| profondeurs 02 et 03 : vent, chaleur et ciel ne dessèchent plus la terre ni les plantes | `DETTE.md`, D204 (neuve) ; canicule : D107 (existait) |
+| profondeurs 03 et correction 1 : la voix d'une plante dit « soif » en retard ; en pot, une trace d'embolie fait flétrir ; un pot percé verse hors des mm | `DETTE.md`, D201 (existait, élargie à tout l'epic) |
+| profondeurs 03 et 04 : la cuvette creusée se vide l'été, la berge s'essuie, des plantes poussent au fond de la mare | `DETTE.md`, D202 (existait) |
+| profondeurs 04 : l'automate arrose tard, et croit noyées les plantes de la mare | `DETTE.md`, D170 (existait) |
+| profondeurs 02, 05 et 06 : `sans_herbivorie` ne protège plus, bancs `secheresse_sable` et `pluie_continue`, `capture_vm.sh` sans `dotnet` ; suites rouges, de dix à neuf | `DETTE.md`, D199 (existait) |
+| profondeurs 06 : la terre mouillée, claire et craquelée se voit | `DETTE.md`, D44, D108 et D138 mises à jour, F5 à la recette |
+| Marais d'argile, scène `HYDRAULIQUE`, plantes flétries tout l'hiver, rives, sable à égalité, arroser un pot | réglés au 03, à la correction 1 et par DEC-37 et DEC-38 ; arroser un pot : D148 (3), existait |
+| EX-3 cite `om_active` pour l'humus, qui vaut 0 partout à l'ouverture (`om_stable` suit la graine) | rien à faire : son seuil ne lit que le relief et les profils |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -86,6 +105,7 @@ Ce que porte chacun :
 | UC-3 | Moins de plantes fanées qu'avant la correction : la moitié de celles qu'on voyait fanées buvaient à leur faim [deux ans, graines 42, 7, 2026]. Une plante qui a perdu plus de quatre vaisseaux sur dix reste fanée après la pluie. La soif se voit-elle encore assez ? | profondeurs, correction 1 |
 | UC-3 | Survoler une plante qui a soif, une fois ce signe appris : l'info-bulle dit si la terre est sèche jusqu'au fond (vu sur le basilic de la tuile O, semaine 21 [graine 42]). | profondeurs 06 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
+| hors use case | Le vent et la canicule ne sèchent plus la terre : à l'abri ou au vent, elle sèche pareil, et une haie n'y garde plus l'eau. Tu l'avais voulu (D37), l'eau neuve l'a perdu sans te le dire. Conseil : le remettre après l'epic (D204). | tri du sprint profondeurs |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -249,7 +269,8 @@ DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac pa
 DEC-37 = A et DEC-38 = A, EX-16 et EX-14 précisées. Deux règles neuves, écrites au skill `/epic` §3 : une mesure mal posée ne s'arrête plus (conseil pris, « à confirmer à la recette ») ; toute autre question attend 30 minutes, puis le conseil est suivi.
 Correction 1 faite et relue le 2026-12-24 : golden `5dabf913…`, population `28f6db08…` et vigueur inchangés, pont 0.6.53 (option `sans_riviere`).
 Deuxième passe conforme le 2026-12-24, seize exigences sur seize : `verif/verdicts_2026-12-24_sprint_trois_profondeurs_2.md`.
-**PROCHAIN GESTE** : tri des découvertes (scrummaster, mission 4), `conforme`, puis `sprint_nourriture_racines` (mission 3, quota, `en cours`).
+Découvertes triées, sprint `conforme`. **À dire à Nico, sans attendre sa réponse** : D204, le vent et la canicule ne sèchent plus la terre (conseil : après l'epic ; s'il préfère maintenant, amender l'epic entre deux sprints).
+**PROCHAIN GESTE** : `sprint_nourriture_racines`, relecture des kickoffs (scrummaster, mission 3), commit, « Commit de départ », `en cours`, quota, `/sprint-auto`.
 Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
