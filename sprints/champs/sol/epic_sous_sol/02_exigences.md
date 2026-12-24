@@ -12,7 +12,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7
 - **Durée** : 30 semaines
 - **Seuil** : aucune différence
-- **État** : à tester
+- **État** : passe
 
 ### EX-2 — Une semaine du jeu ne coûte pas plus de 20 % de plus qu'avant l'epic
 - **Sert** : règle : budget de tick
@@ -51,7 +51,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 0 semaine
 - **Seuil** : le même que sur le commit de départ, pour les huit tuiles
-- **État** : à tester
+- **État** : passe
 
 ### EX-5 — Le pommier planté au bord profite de la terre soignée de l'autre côté de l'allée
 - **Sert** : UC-1
@@ -77,7 +77,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7
 - **Durée** : 10 semaines
 - **Seuil** : aucune différence pour la plante en pot (écart < 0,001) ; aucune parcelle sous la maison
-- **État** : à tester
+- **État** : passe
 
 ### EX-7 — Une graine lève au pied d'un arbre
 - **Sert** : UC-2
@@ -90,7 +90,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 30 semaines
 - **Seuil** : levées sous l'arbre ≥ 60 % des levées en terre libre ; aujourd'hui moins de 15 %
-- **État** : à tester
+- **État** : passe
 
 ### EX-8 — Au pied de l'arbre, la jeune plante vit moins bien qu'en terre libre
 - **Sert** : UC-2

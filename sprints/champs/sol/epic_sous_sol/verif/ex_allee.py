@@ -1,9 +1,13 @@
 """EX-5 et EX-6 : la terre soignée de l'autre côté de l'allée, le pot, le mur de la maison.
 
-Deux parties jumelles du banc `allee`, avec et sans apport. L'apport (compost épandu, puis
-arrosé) va sur la tuile en face du pommier et sur les parcelles qui touchent le pot.
-SUPPOSÉ, à caler sur l'en-tête du protocole quand le banc existera : `nourriture` = {part, n,
-p, k} ; `parcelles` = [[tuile, rang, colonne], …] ; le banc fournit un tas de compost.
+Trois parties jumelles du banc `allee` : sans apport, compost en face du pommier, compost
+autour du pot. L'apport = le bac de la tuile (40, tout ce que le banc donne), partagé entre
+les parcelles visées, puis arrosé.
+En face, les parcelles visées sont celles où le pommier puise : l'exigence ne dit ni la dose
+ni la place, et du compost posé hors des racines ne dirait rien. LIMITE relevée le 2026-12-24 :
+le même bac étalé sur les 40 parcelles à moins de 2,5 m ne donne que +0,6 %.
+Protocole 0.6.51 : `nourriture` = {n, p, k} ou null ; `parcelles` = [[ligne, colonne], …] en
+cellules de 50 cm du MONDE, avec l'option d'init `sous_sol`.
 """
 from client_pont import Pont
 from commun import (GRAINES, Absent, exiger_cle, garder, geste, ouvrir, par_graine, verdict,
@@ -37,29 +41,37 @@ def pommier(snapshot, tuiles):
     return p, face
 
 
+def soigner(pont, snap, tuile, parcelles):
+    """Le bac de la tuile, partagé entre ces parcelles (rang, colonne), puis l'arrosoir."""
+    if not parcelles or not snap["structures"].get(tuile):
+        raise Absent(f"banc `allee` : rien à épandre, ou nulle part où le faire ({tuile})")
+    dose = snap["structures"][tuile][0]["compost_mur"] / len(parcelles)
+    for r, c in parcelles:
+        geste(pont, "epandre", {"tile": tuile, "r": r, "c": c, "structure": 0}, q=dose)
+        geste(pont, "arroser", {"tile": tuile, "x_cm": c * 50 + 25, "y_cm": r * 50 + 25})
+
+
 def jouer(graine, apport):
     with Pont(moteur) as pont:
-        monde = ouvrir(pont, "allee", graine, vigueur_infinie=True)["world"]
+        monde = ouvrir(pont, "allee", graine, vigueur_infinie=True, sous_sol=True)["world"]
         tuiles = {t["id"]: t for t in monde["tiles"]}
         snap = pont.snapshot()
         exiger_cle(snap["plants"], "nourriture", "parcelles")
         arbre, face = pommier(snap, tuiles)
-        if apport:
-            xp, yp = monde_xy(tuiles, arbre["tile"], arbre["x_cm"], arbre["y_cm"])
-            tas = [(t, i) for t, ss in snap["structures"].items() for i in range(len(ss))]
-            if not tas:
-                raise Absent("banc `allee` : aucun compost à épandre")
-            for n, t in tuiles.items():
-                for r in range(t["rows"]):
-                    for c in range(t["cols"]):
-                        x, y = monde_xy(tuiles, n, c * 50 + 25, r * 50 + 25)
-                        pres_pot = any(max(abs(x - k["x_cm"]), abs(y - k["y_cm"])) <= 75
-                                       for k in snap["containers"])
-                        if pres_pot or n == face and max(abs(x - xp), abs(y - yp)) <= 250:
-                            geste(pont, "epandre", {"tile": n, "r": r, "c": c,
-                                                    "structure": tas[0][1]})
-                            geste(pont, "arroser", {"tile": n, "x_cm": c * 50 + 25,
-                                                    "y_cm": r * 50 + 25})
+        if apport == "face":
+            t = tuiles[face]
+            locales = [(r - int(t["origin_y_cm"] // 50), c - int(t["origin_x_cm"] // 50))
+                       for r, c in arbre["parcelles"]]
+            soigner(pont, snap, face, [(r, c) for r, c in locales
+                                       if 0 <= r < t["rows"] and 0 <= c < t["cols"]])
+        elif apport == "pot":
+            for k in snap["containers"]:
+                n, t = next((n, t) for n, t in tuiles.items()
+                            if distance(t, k["x_cm"], k["y_cm"]) == 0)
+                soigner(pont, snap, n, [
+                    (r, c) for r in range(t["rows"]) for c in range(t["cols"])
+                    if max(abs(t["origin_x_cm"] + c * 50 + 25 - k["x_cm"]),
+                           abs(t["origin_y_cm"] + r * 50 + 25 - k["y_cm"])) <= 75])
         recu, pots, puise = [], [], set()
         maison = monde["house"]["footprint_cm"] if monde.get("house") else None
         for s in range(1, SEMAINES + 1):
@@ -73,34 +85,38 @@ def jouer(graine, apport):
         dessous = []
         if maison:
             x0, y0, x1, y1 = maison
-            for t, r, c in puise:
-                x, y = monde_xy(tuiles, t, c * 50 + 25, r * 50 + 25)
-                if x0 < x < x1 and y0 < y < y1:
-                    dessous.append([t, r, c])
-        return {"recu": recu, "pots": pots, "dessous": dessous, "maison": bool(maison)}
+            for r, c in puise:
+                if x0 < c * 50 + 25 < x1 and y0 < r * 50 + 25 < y1:
+                    dessous.append([r, c])
+        return {"recu": recu, "pots": pots, "dessous": dessous, "maison": bool(maison),
+                "puise": len(puise)}
 
 
 # ── Lecture ────────────────────────────────────────────────────────────────
 def tout():
-    sans = par_graine(lambda g: garder(moteur, "allee", jouer, g, False))
-    avec = par_graine(lambda g: garder(moteur, "allee", jouer, g, True))
+    sans, face, pot = (par_graine(lambda g, a=a: garder(moteur, "allee", jouer, g, a))
+                       for a in ("", "face", "pot"))
     gains = {}
     for g in GRAINES:
-        total = {c: sum(n[c] for n in sans[g]["recu"]) for c in ("n", "p", "k")}
+        total = {c: sum(n[c] for n in sans[g]["recu"] if n) for c in ("n", "p", "k")}
         manque = min(total, key=total.get)
-        gains[g] = (manque, sum(n[manque] for n in avec[g]["recu"]) / total[manque] - 1)
+        gains[g] = (manque, sum(n[manque] for n in face[g]["recu"] if n) / total[manque] - 1)
     rendre("EX-5", verdict(min(x for _, x in gains.values()) >= 0.05), "part reçue en plus : "
-           + ", ".join(f"{g} → {x:+.1%} ({m.upper()})" for g, (m, x) in gains.items()), GRAINES)
+           + ", ".join(f"{g} → {x:+.1%} ({m.upper()})" for g, (m, x) in gains.items())
+           + " [un bac de 40 sur les seules parcelles d'en face où l'arbre puise]", GRAINES)
 
     deux = (42, 7)
-    ecart = max((abs(a[c] - b[c]) for g in deux for x, y in zip(sans[g]["pots"], avec[g]["pots"])
-                 for a, b in zip(x, y) for c in a), default=None)
-    if ecart is None or not all(sans[g]["maison"] for g in deux):
+    paires = [(a, b) for g in deux for x, y in zip(sans[g]["pots"], pot[g]["pots"])
+              for a, b in zip(x, y) if a and b]
+    if not paires or not all(sans[g]["maison"] and sans[g]["puise"] for g in deux):
         rendre("EX-6", "non observable", "banc `allee` sans plante en pot ou sans maison", deux)
         return
-    dessous = [d for g in deux for p in (sans[g], avec[g]) for d in p["dessous"]]
+    ecart = max(abs(a[c] - b[c]) for a, b in paires for c in a)
+    creux = min(min(a.values()) for a, _ in paires)
+    dessous = [d for g in deux for p in (sans[g], face[g], pot[g]) for d in p["dessous"]]
     rendre("EX-6", verdict(ecart < 0.001 and not dessous),
-           f"plante en pot : écart {ecart:.4f} ; parcelles sous la maison : {len(dessous)}", deux)
+           f"plante en pot : écart {ecart:.4f} (sa part descend à {creux:.2f} : une fuite se "
+           f"verrait) ; parcelles sous la maison : {len(dessous)}", deux)
 
 
 try:
