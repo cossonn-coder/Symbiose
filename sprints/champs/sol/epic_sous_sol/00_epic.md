@@ -80,6 +80,7 @@ Ce que porte chacun :
 | UC-3 | L'été, l'herbe se fane avant les arbres et se redresse après la pluie. Trop de plantes fanées ? 1 à 29 % à la mi-juillet selon l'année [cinq ans, n=3 graines], surtout bambou et trèfle, que `sprint_releve_vivaces` doit freiner. | profondeurs 03 |
 | hors use case | La mare baisse l'été et se remplit l'hiver, sans jamais sécher [cinq ans, graines 42, 7, 2026]. Les aulnes sont passés au nord de la mare, la sphaigne et le rossolis au sud, au soleil (DEC-11). La mare garde-t-elle bien l'air vrai l'été ? | profondeurs 04 |
 | hors use case | L'arrosoir verse ses 10 litres : le haut se remplit d'un coup, le reste descend. L'automate arrose-t-il assez (seuil 0,4 de la réserve, 0,5 essayé) ? | profondeurs 04 |
+| UC-9 | Banc `deux_terres`, ou un jardin avec sable et argile : sous une longue pluie, le sable garde de l'air mais perd son azote. À nourriture égale il gagne (1,4 fois l'argile) ; avec une terre ordinaire il perd (0,8 fois) [banc, n=3 graines]. Est-ce l'histoire que tu veux voir ? | profondeurs 05 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
@@ -97,6 +98,7 @@ Ce que porte chacun :
 | profondeurs 02 | 24 % | 38 % | 30 % | 31 % |
 | profondeurs 03 | 38 % | 53 % | 31 % | 33 % |
 | profondeurs 04 (avec les échanges de Nico au milieu) | 53 % | 64 % | 33 % | 35 % |
+| profondeurs 05 (avec les échanges de Nico au milieu) | 65 % | 80 % | 35 % | 37 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -110,8 +112,9 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 5 | 24/12 00:15 | 00:16 | 1 min | commun 04 | session changée pour passer dans `tmux`, codeur perdu | Nico retape `/epic` |
 | 6 | 24/12 02:11 | 08:02 | 5 h 51 | verdict du sprint commun | question DEC-36 : EX-5 ne disait pas où poser le compost ; Nico dormait | réponse de Nico |
 | 7 | 24/12 10:56 | 11:01 | 5 min | profondeurs, entre 04 et 05 | alerte « contexte bas » : la règle demande de s'arrêter et d'attendre `/compact` | Nico : `/compact` puis `/epic` |
+| 8 | 24/12 11:36 | prévue 13:02 | à compléter | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique (à confirmer) |
 
-Total 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
+Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
 
 ## Budget de calcul : mesures du 2026-12-23
@@ -233,13 +236,13 @@ DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posée
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
 DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
-`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Tronçons 01 à 04 faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont encore 0.6.51). Aucun agent en route, aucune question n'attend Nico.
-**Prochain geste** : quota, puis `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 05 (`05_pont_temps_impose_et_banc.md`), puis 06 (vue Godot), fin de sprint (journal, coût, push), puis `à vérifier`.
+`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Tronçons 01 à 05 faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route, aucune question n'attend Nico.
+**Pause de quota jusqu'à 13:02 le 2026-12-24**, réveil automatique ; session fermée : `/epic sous-sol`. **Prochain geste** : quota, puis `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 06 (`06_vue_godot.md`), fin de sprint (journal, coût, push), puis `à vérifier`.
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
 Pour relire vite un tronçon : rejouer en parallèle (`xargs -P 6`) golden, population, vigueur et les suites nommées dans le carnet. `test_automate_determinisme` dépasse deux minutes : lancer ses sept fonctions séparément. Consigne des codeurs : celle de `/sprint-auto` §2a et §1bis, plus « tu es seul à coder,
 pas de sous-agent, suites en parallèle, aucun script de `verif/`, aucun seuil déplacé ».
-Marges minces à surveiller au verdict : EX-10 en graine 42 (2 semaines pour 2 exigées), EX-11 en graine 42 (82 % pour 80). Pour le testeur, si EX-14 sort « non observable » : relire l'exigence, son test veut un haut à 1 sur sable juste après la pluie. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
+Marges minces à surveiller au verdict : EX-10 en graine 42 (2 semaines pour 2 exigées), EX-11 en graine 42 (82 % pour 80) et en graine 7 (81 %) ; EX-16 manquée selon le codeur sur deux tuiles de la graine 7 (80 et 84 % pour 90) : si le testeur le confirme, `correction 1`. Pour le testeur, si EX-14 sort « non observable » : relire l'exigence, son test veut un haut à 1 sur sable juste après la pluie. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
 Choix technique pris à la relecture : `plants[].nourriture` dit la part RESSENTIE par la plante, pas « servi / demandé », qui vaut 1,000 même sur une terre vidée [30 semaines, n=3 graines].
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :
