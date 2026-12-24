@@ -147,7 +147,11 @@ class PasseMilieuMixin:
         # 3. L'eau sur trois étages (trois profondeurs ②) : pluie → air → descente. La
         #    pluie se décide sur le NOM de l'événement, la soif de l'air sur le temps de la
         #    semaine (`sim/soif_air.py`) × le vent de chaque parcelle, calculé en 2a.
+        #    `sans_abri` (option d'`init`, instrument de mesure) : pour SÉCHER, et pour cela
+        #    seulement, la masse d'air souffle partout ; `eco.vent` reste celui de l'abri.
         eco.tick_hydrology(semaine=week_in_year, evenement=event.kind, soif=soif,
+                           vent_partout=(vent_force if self.game_state.get("sans_abri")
+                                         else None),
                            plots_secs=tile.plots_couverts,   # sous l'Atelier : pas de pluie
                            apport_plots=egout)   # égout du toit
         # 3b. Ruissellement latéral (sprint hydrologie & marécages ②) : la lame

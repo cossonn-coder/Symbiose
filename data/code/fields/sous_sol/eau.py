@@ -197,7 +197,8 @@ def semaine_parcelle(eau: tuple, pluie: float, air: float, reserve: float, trous
 
 
 def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
-                  apport_plots: dict | None = None, soif: float | None = None) -> list:
+                  apport_plots: dict | None = None, soif: float | None = None,
+                  vent_partout: float | None = None) -> list:
     """Une semaine d'eau sur toute une tuile : écrit `humidite`, `mm_milieu`, `mm_fond`,
     `eau_surface` (ce qui ne tient plus dans le haut) et `drainage_last` (ce qui descend
     du haut, lu par le lessivage). Rend `drainage_last` en liste `[(r, c, perte)]`.
@@ -205,6 +206,8 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
     `soif` = ce que l'air de CETTE semaine peut boire, en mm sans vent
     (`sim/soif_air.py`) ; chaque parcelle y ajoute le vent qui l'atteint (`eco.vent`, l'abri
     compris). Absente, l'air boit la moyenne de la `semaine` de l'année, sans vent.
+    `vent_partout` (option d'`init` `sans_abri`, un instrument de mesure) : ce vent-là sur
+    toutes les parcelles, comme si rien ne l'arrêtait ; `eco.vent` n'est alors pas lu.
     `evenement` donne la pluie. Sous un toit (`plots_secs`) il ne pleut pas ; son égout
     (`apport_plots`, ancienne unité) s'ajoute."""
     fond_mm = 0.0 if evenement == SANS_PLUIE else PLUIE_FOND_MM * RYTHME
@@ -219,7 +222,8 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
         lumiere, couvert = eco.lumiere.data[r], eco.couverture_sol.data[r]
         paillis, structure = eco.paillage.data[r], eco.structure_sol.data[r]
         altitude, marais = eco.altitude.data[r], eco.marais_etat[r]
-        vent = None if soif is None else eco.vent.data[r]
+        vent = (None if soif is None else eco.vent.data[r] if vent_partout is None
+                else [vent_partout] * eco.cols)
         for c in range(eco.cols):
             cc, reserve, trous = bornes_haut(eco, r, c)
             if plots_secs and (r, c) in plots_secs:
@@ -276,6 +280,24 @@ def verser(eco, r: int, c: int, mm: float) -> float:
     lame = min(reste * par_mm, HUM_CAP - eco.eau_surface.data[r][c])
     eco.eau_surface.add(r, c, lame)
     return reste - lame / par_mm
+
+
+# --- L'eau en trop, et son départ --------------------------------------------------------
+def eau_en_trop(eco, r: int, c: int) -> float:
+    """L'eau logée dans les GROS trous du haut et du milieu d'une parcelle de tuile, en mm :
+    celle qui dépasse la réserve et prend la place de l'air. 0 = la terre respire."""
+    bornes = bornes_haut(eco, r, c)
+    return (max(0.0, en_mm(eco.humidite.data[r][c], *bornes) - bornes[1])
+            + max(0.0, eco.mm_milieu[r][c] - etages_dessous(eco.profil)[0]))
+
+
+def ressuyer(eco, r: int, c: int) -> None:
+    """Vide d'un coup les gros trous du haut et du milieu (geste `drainer`). 📖 Un fossé
+    n'emporte que l'eau qui coule : celle des petits trous, la RÉSERVE, la terre la retient.
+    La parcelle garde donc de quoi boire, et l'air redescend aux racines. Le fond, sous
+    60 cm, est plus bas que le fossé : il ne change pas."""
+    eco.humidite.set(r, c, min(eco.humidite.data[r][c], capacite_champ(eco, r, c)))
+    eco.mm_milieu[r][c] = min(eco.mm_milieu[r][c], etages_dessous(eco.profil)[0])
 
 
 # --- L'ouverture d'un jardin, et la terre hors des tuiles ----------------------------

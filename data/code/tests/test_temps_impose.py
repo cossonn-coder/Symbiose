@@ -71,7 +71,6 @@ def test_option():
 # --- B. les fonctions de météo ------------------------------------------------
 def test_fonctions():
     print("\n[B] les fonctions de météo")
-    tout = {"temps_impose": {w: "pluie" for w in range(1, 53)}}
     rien = {}
     semaines = range(1, 105)
     pareil = True
@@ -86,24 +85,34 @@ def test_fonctions():
                        == weather.weather_signs(g, w, impose=annonce(rien))
                        and ciel.ciel_semaine(g, w) == ciel.ciel_semaine(g, w, impose=annonce(rien)))
     check("rien d'imposé : la même météo, au bit près [3 graines, 104 semaines]", pareil)
+    for genre in GENRES:
+        _vu_partout(genre, semaines)
 
-    pluie, impose = GENRES["pluie"], annonce(tout)
+
+def _vu_partout(genre: str, semaines) -> None:
+    """Ce temps, toutes les semaines : chaque fonction de météo le dit, et lui seul."""
+    voulu = GENRES[genre]
+    tout = {"temps_impose": {w: genre for w in range(1, 53)}}
+    impose = annonce(tout)
+    # Le beau temps n'a pas de signe. Un coup dur toutes les semaines : le ciel se plombe.
+    annonces = set() if genre == "beau" else {voulu.kind}
+    danger = voulu.intensity >= ciel.SEUIL_SEVERE
     vues = {"weather_state": True, "vent": True, "nuages": True, "forecast": True,
             "signes": True, "ciel": True}
     for g in GRAINES:
         for w in semaines:
             ev, _, nebul = weather.weather_state(g, w, temps_force(tout, w))
-            vues["weather_state"] &= ev is pluie
-            # Un vent de pluie prolongée : le même calcul, si le ciel avait donné la pluie.
-            vues["vent"] &= wind.wind_at(g, w, impose(w)) == _vent_si(g, w, pluie)
-            vues["nuages"] &= nebul == wind.nebulosite_dynamique(g, w, pluie, pluie)
-            vues["forecast"] &= weather.forecast(g, w, impose=impose) == [pluie, pluie]
+            vues["weather_state"] &= ev is voulu
+            # Le vent de ce temps-là : le même calcul, si le ciel l'avait donné.
+            vues["vent"] &= wind.wind_at(g, w, impose(w)) == _vent_si(g, w, voulu)
+            vues["nuages"] &= nebul == wind.nebulosite_dynamique(g, w, voulu, voulu)
+            vues["forecast"] &= weather.forecast(g, w, impose=impose) == [voulu, voulu]
             vues["signes"] &= {s.kind for s in weather.weather_signs(g, w, impose=impose)} \
-                <= {pluie.kind}
+                == annonces
             c = ciel.ciel_semaine(g, w, impose=impose)
-            vues["ciel"] &= c.evenement_courant == pluie.kind and not c.signe_compose
+            vues["ciel"] &= c.evenement_courant == voulu.kind and bool(c.signe_compose) == danger
     for nom, ok in vues.items():
-        check(f"imposée, la pluie est vue par : {nom}", ok)
+        check(f"imposé, « {genre} » est vu par : {nom}", ok)
 
 
 def _vent_si(g: int, w: int, evenement):
@@ -230,8 +239,18 @@ def test_effets():
           max(froid.values()) < 0.0, max(froid.items(), key=lambda x: x[1]))
     check("sec : pas une goutte, la bruine de fond est tarie",
           BASE_RAIN + PLUIE_APPORT[GENRES["sec"].kind] <= 0.0)
-    check("sec et pluie n'annoncent pas un hiver terrible",
-          all(GENRES[g].intensity < ciel.SEUIL_SEVERE for g in ("sec", "pluie")))
+    check("sec, pluie, vent et beau temps n'annoncent pas un hiver terrible",
+          all(GENRES[g].intensity < ciel.SEUIL_SEVERE for g in ("sec", "pluie", "vent", "beau")))
+    dangers = [bool(ciel.ciel_semaine(42, 13, impose=annonce(
+        {"temps_impose": {w: "canicule" if w in chaudes else "beau" for w in range(1, 53)}}
+    )).signe_compose) for chaudes in ((14,), (14, 15))]
+    check("une canicule seule non plus ; deux semaines de suite, si", dangers == [False, True])
+    chaud = {weather.weather_state(g, w, GENRES["canicule"])[1]
+             - weather.weather_state(g, w, GENRES["beau"])[1] for g in GRAINES for w in range(1, 53)}
+    check("canicule : 7 °C de plus que le beau temps, toute l'année [3 graines]",
+          max(abs(ecart - 7.0) for ecart in chaud) < 1e-9)
+    check("vent : un coup de vent, quelle que soit la semaine [3 graines]",
+          min(wind.wind_at(g, w, GENRES["vent"]).force for g in GRAINES for w in range(1, 53)) > 0.9)
 
 
 def main() -> int:

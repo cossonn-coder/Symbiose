@@ -18,6 +18,12 @@ grande pour que rien ne manque, même vie du sol, même soleil, même âge, mêm
 reste propre à chaque terre est sa nature : l'eau qu'elle retient, la vitesse où elle la
 laisse descendre, l'air entre ses grains.
 
+LA NOURRITURE RESTE ÉGALE toute la partie : chaque semaine, N, P et K des trois terres sont
+remis à leur valeur d'ouverture. C'est un instrument de mesure, comme le temps imposé, et ce
+banc est le seul à s'en servir (`game_state["richesse_tenue"]`, lue par `tick_semaine`). Au
+jardin rien de tel : une longue pluie emporte l'azote du sable bien avant celui de l'argile,
+et la plante du sable a faim. C'est vrai, et c'est une autre leçon que celle de l'eau.
+
 Ni herbes sauvages, ni ceinture. Départ en semaine 1, haut plein partout. Pure COMPOSITION
 d'un état : golden NEUTRE (jamais monté pour smoke/full).
 """
@@ -38,8 +44,11 @@ AGE_ANS = 1.0
 # de la plus riche des trois suffit. L'azote part plein, au plafond du champ, car la pluie
 # l'emporte : parti lui aussi de 1,1, il tombait à 0,3 sous le sable en dix semaines de pluie,
 # et le banc comparait des plantes affamées (sable / argile au printemps : 0,8 au lieu de 1,4).
+# Partir du plafond ne suffit plus depuis que l'air gris boit moins (« l'air qui sèche » ①) :
+# treize semaines de pluie le vidaient quand même. D'où `TENUS`, remis chaque semaine.
 MEME_TERRE = {"n": 3.0, "p": 1.1, "k": 1.1, "ph": 6.8, "om_stable": OM_STABLE_INIT,
               "altitude": ALT_BASE}
+TENUS = ("n", "p", "k")
 VIE_DU_SOL = 0.4
 
 
@@ -59,3 +68,4 @@ def deux_terres():
 
 def post_init(game_state: dict, _player: str) -> None:
     game_state["feral_off"] = True
+    game_state["richesse_tenue"] = {nom: MEME_TERRE[nom] for nom in TENUS}

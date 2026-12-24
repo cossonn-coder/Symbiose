@@ -7,7 +7,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs
 |---|---|---|---|
 | 01 | `01_la_soif_de_l_air.md` | re-figé (`f82ef1b9…`), annoncé ; population aussi (`db6b2784…`) | fait |
 | 02 | `02_l_air_des_racines.md` | re-figé (`2ec91ffb…`), annoncé ; population inchangée | fait |
-| 03 | `03_pont_gestes_et_textes.md` | INCHANGÉ | à faire |
+| 03 | `03_pont_gestes_et_textes.md` | INCHANGÉ (`2ec91ffb…`) | fait |
 | 04 | `04_vue_godot.md` | INCHANGÉ | à faire |
 
 En série. Les empreintes de `test_population` et `test_vigueur` peuvent bouger avec le golden aux 01 et 02 : re-figer avec la raison, et noter les valeurs ici.
@@ -28,7 +28,7 @@ Fichiers, lignes, suites et ordre du tick vérifiés ; les kickoffs sont corrig�
 - **À mesurer et à écrire, sans rien régler** : les plantes de plus de 80 cm boiront 13 à 14 % de plus sur l'année [calcul hors jeu, trente ans, graines 42, 7, 2026] (01) ; sable et terre ordinaire manqueront d'air un peu plus tôt qu'aujourd'hui (02).
 
 ## Suites déjà rouges au départ (D199), à ne pas réparer ici
-Depuis le 01, en plus : `bancs.test_deux_terres` (12/13), voir ses découvertes.
+Du 01 au 02, en plus : `bancs.test_deux_terres` (12/13). Vert depuis le 03 (13/13).
 `test_infobulle_vivant`, `test_peripherie`, `bancs.test_edaphique` (`carence_npk`), `bancs.test_biotique`, `bancs.test_liane_relais`, `bancs.test_verger_mur`, `bancs.test_bancs_grimpe`, `bancs.test_acces_gestes` (64/65), `bancs.test_nucleation` (6/7).
 
 ## 01 — codé le 2026-12-24
@@ -100,5 +100,44 @@ Depuis le 01, en plus : `bancs.test_deux_terres` (12/13), voir ses découvertes.
 - **Kozlowski 1997 reste « à relire »** : l'article existe (Tree Physiology 17, p. 490), son texte est payant et n'a pas été lu. Qu'un arbre au repos supporte mieux l'eau est dit ailleurs (service de vulgarisation de l'université du Wisconsin, « Effects of flooding on woody landscape plants ») ; « deux à trois fois moins tous les dix degrés » n'a pas de source lue.
 - **Toutes les suites** lancées, avant et après côte à côte : les mêmes rouges, mêmes messages (D199 et `test_deux_terres`, 12/13). `bancs.test_nucleation` passe encore. Test neuf : `tests/test_air_racines.py`, 26/26.
 
+## 03 — codé le 2026-12-25 (un premier codeur s'est figé, un second a relu, complété et mesuré)
+- **Golden** `2ec91ffb…`, population `db6b2784…`, vigueur 137/137 : inchangés. Pont `0.6.54`.
+- **Où lire** : `GENRES` (`sim/temps_impose.py`) ; `game_state["sans_abri"]`, lu par `passe_milieu` (la terre, argument `vent_partout`) et par `prelevement` (les plantes, argument `sans_abri` de `boire`) ; `eau_en_trop` et `ressuyer` (`fields/sous_sol/eau.py`) ; `drainage_en_mots` (`tools/simserver/mots.py`) ;
+  `game_state["richesse_tenue"]`, posé par le banc `deux_terres` seul, lu par `tick_semaine` seul.
+- **Tests neufs** : `tests/test_sans_abri.py` (11/11), section 34 du pont (`tests/simserver/air.py`), les six genres dans `test_temps_impose` (67/67). Douze câbles coupés exprès dans une copie : les suites tombent à chaque fois. Le premier jet laissait passer l'option débranchée de la TERRE, les plantes suffisaient à la sécher : ajouté le même jardin sans une plante.
+- **Toutes les suites** lancées, avant et après côte à côte (`test_sim_server` section par section, 32 sur 32) : les rouges de D199, mêmes messages ; `test_deux_terres` revenu au vert, aucune vérification touchée. `bancs.test_nucleation` passe avant comme après.
+- **Tick** : aucun écart visible, 676 et 652 ms avant, 695 et 624 après [médiane de 20 semaines, graine 7, n=2].
+
+### Mesures
+| | graine 42 | graine 7 | graine 2026 |
+|---|---|---|---|
+| EX-46, eau perdue, canicule / beau temps (≥ 1,10) | 1,17 | 1,17 | 1,20 |
+| … part de réserve perdue : beau, canicule, sec | 0,55, 0,64, 0,72 | 0,51, 0,60, 0,69 | 0,44, 0,53, 0,64 |
+| EX-47, eau qui reste à l'abri / sans abri (≥ 1,10) | 1,28 | 1,28 | 1,28 |
+| **EX-18**, printemps, sable / argile, avant → après (≥ 1,1) | 1,25 → 1,55 | 1,40 → 1,64 | 1,24 → 1,43 |
+| **EX-18**, été, argile / sable, avant → après (≥ 1,1) | 2,35 → 1,35 | 2,73 → 1,65 | 2,17 → 1,47 |
+| Banc, azote du sable au plus bas, avant → après | 0,15 → 2,30 | 0,17 → 2,30 | 0,18 → 2,30 |
+
+[ma mesure, pas celle du testeur ; une partie par graine ; EX-46 et 47 : `full`, hors mare]
+
+- **EX-50, juste après** : 1,00 en haut et au milieu, sur les 13 parcelles drainées de chaque graine [42, 7, 2026]. **Une semaine après** : voir ci-dessous.
+
+### Écarts au kickoff
+- **« De l'eau en trop » commence à 1 mm** (`_EGOUTTAGE_MM`), pas à zéro : la terre s'égoutte par moitiés, il en traîne toujours une trace et le joueur aurait lu « l'air revient » pour rien. Le geste, lui, vide tout. Gros trous d'une argile, haut et milieu : 26 mm.
+- **Cinq tests portaient le numéro du pont en dur**, pas deux : `conteneurs`, `emission` et `voix` aussi.
+- La fiche de `deriver` dit que l'abaisser encore « n'y ajoute **presque** rien » : un lit plus creux tire un peu plus vite l'eau en trop. Mesuré sous sept semaines de pluie, un geste de plus sur une rivière déjà en creux : 0,02 à 0,08 de réserve en moins sur la parcelle la plus touchée, 0,002 à 0,012 en moyenne [graines 7 et 2026 ; la 42 n'a pas de rivière]. Le message du kickoff tient.
+
+### Textes relus (point 6)
+Corrigés : `drainer` (niveau 2), `deriver` (trois niveaux), son carnet (deux phrases), le signe `asphyxie` (niveau 2 : la même terre gorgée se supporte l'hiver). Relus et justes : anémomètre, paillage, ombrière, arrosage, concepts `eau` et `météo`, voix des plantes, quêtes, pages.
+Laissé : « ce qui se gorge ici manque en aval » (`endiguer`, carnet, terrassement) ; le jeu ne calcule pas l'aval, la phrase ne contredit rien.
+
+### Découvertes du 03
+- **EX-50 passe ou non SELON LA PARCELLE CHOISIE, à dire au testeur.** Une semaine après, 56, 37 et 56 % des parcelles d'argile drainées sont au moins 0,05 plus basses que sans le geste [32, 52 et 55 parcelles, graines 42, 7, 2026]. Les plus gorgées (1,27 et plus) : 0,09 à 0,17 [4 par graine]. Une argile rend seule la moitié de son excès dans la semaine : une parcelle à 1,05 ne peut pas faire mieux que 0,03.
+  Au bord d'une rivière en creux l'écart tombe à zéro, la rive se ressuie seule. Rien réglé, aucun seuil touché.
+- **Une bonne part de l'écart d'été d'EX-18 venait de l'azote** : à nourriture égale il passe de 2,17 à 2,73 à 1,35 à 1,65 [graines 42, 7, 2026]. L'eau seule suffit encore, des deux côtés.
+- **Banc `gestes_lisibles`** : sa parcelle « détrempée » est à 1,0 d'humidité, ce qui, depuis les trois profondeurs, fait une terre à moitié sèche. `drainer` y répond maintenant « la terre n'avait pas d'eau en trop », la bonne réponse, mais le banc ne montre plus le geste utile. Un chiffre à changer (`eco.humidite.set(*DETREMPE, …)`), hors de ce tronçon : à trier avant la recette.
+- **Pour le 04** : le commentaire de `drainer` dans `world/WorldView.Actions.cs` (l. 59) ne cite que la flaque et le marais.
+- **Ce que le joueur ne lit plus** : « drainé : le sol s'assèche » (faux, rien ne séchait) et la promesse que dériver assèche les premiers rangs (faux depuis DEC-11). Aucun geste ni effet retiré.
+
 ## §REPRISE
-01 commité. 02 codé, relu et commité. `bancs.test_deux_terres` reste rouge jusqu'au 03 (point 7), le banc y gardera la nourriture égale. Prochain geste : tronçon 03.
+01, 02 et 03 commités. Prochain geste : tronçon 04, qui prend aussi le banc `gestes_lisibles` (son point 6).

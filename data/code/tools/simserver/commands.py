@@ -135,9 +135,11 @@ class CommandsMixin:
             return {"ok": False, "error": f"seed doit être un entier (reçu {seed!r})"}
         temps = lire_temps_impose(msg.get("temps_impose"))   # mal écrit → `ok: false`, rien ne bouge
         sans_riviere = msg.get("sans_riviere")               # idem
-        if not (sans_riviere is None or isinstance(sans_riviere, bool)):
-            return {"ok": False,
-                    "error": f"sans_riviere doit être true ou false (reçu {sans_riviere!r})"}
+        sans_abri = msg.get("sans_abri")                     # idem
+        for nom, option in (("sans_riviere", sans_riviere), ("sans_abri", sans_abri)):
+            if not (option is None or isinstance(option, bool)):
+                return {"ok": False,
+                        "error": f"{nom} doit être true ou false (reçu {option!r})"}
         banque = None   # renseignée par une fabrique de banc ; sinon helper plus bas
         # Semaine de départ : `week=1` par défaut (début printemps, smoke). Les mondes
         # de jeu `full`/`propre` ouvrent en SEMAINE_OUVERTURE (10, juste après les
@@ -328,6 +330,12 @@ class CommandsMixin:
         # un banc pose sa ceinture là. Absente ou fausse → aucune clé, rien ne change.
         if sans_riviere:
             couper_eau_rivieres(game_state.get("ceinture"))
+        # Option d'init « sans_abri » (l'air qui sèche, 0.6.54) : même genre d'instrument, pour
+        # mesurer ce que gardent les haies et les murs. Le vent SÈCHE partout comme en terrain
+        # découvert, la terre (`passe_milieu`) et les plantes (`prelevement`) ; ses autres
+        # effets et la carte `vent` ne changent pas. Absente ou fausse → aucune clé.
+        if sans_abri:
+            game_state["sans_abri"] = True
         # Option d'init « encyclopédie de démarrage » (T2). APRÈS l'opt-in Vigueur
         # et le hook de banc, comme `BANC_POST_INIT` : l'état maîtrise est prêt.
         # Champ OPTIONNEL : absent → pas d'amorçage (encyclo vierge, comportement

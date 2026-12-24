@@ -141,6 +141,10 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
             # ⑦ : manteau neigeux AVANT le gel (le gel lit `eco.snow` via t_min_nuit_at).
             # Accumule si Neige, fond sinon (∝ température). Scalaire par tuile.
             eco.tick_snow(temp_now, is_neige)
+            # Banc `deux_terres` SEUL (il pose la clé, absente partout ailleurs) : N, P et K
+            # remis chaque semaine à leur valeur d'ouverture, pour ne comparer que l'eau.
+            for nom, valeur in self.game_state.get("richesse_tenue", {}).items():
+                eco.get_field(nom).fill(valeur)
 
         # Nuit la plus froide : GEL et FROID SANS GEL (D139 niche thermique ③,
         # `reponse_thermique.py`). Piloté par le MILIEU (température), pas par le nom

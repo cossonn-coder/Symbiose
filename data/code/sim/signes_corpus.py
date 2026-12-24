@@ -77,7 +77,7 @@ SIGNES: dict[str, dict] = {
         },
         "fiche": {
             1: "Le feuillage perd son éclat et tire vers un vert brunâtre, sans flétrir de soif.",
-            2: "Asphyxie racinaire : dans un sol gorgé d'eau, l'air chassé des pores n'arrive plus aux racines ; elles cessent de respirer, puis pourrissent.",
+            2: "Asphyxie racinaire : dans un sol gorgé d'eau, l'air chassé des pores n'arrive plus aux racines ; elles cessent de respirer, puis pourrissent. Le froid les met au repos : la même terre gorgée se supporte l'hiver et étouffe aux beaux jours.",
             3: "On rend l'air au sol : ne plus arroser, drainer ou creuser une mare qui recueille l'excès, ameublir sans retourner, installer des espèces de sol frais qui boivent beaucoup.",
         },
     },

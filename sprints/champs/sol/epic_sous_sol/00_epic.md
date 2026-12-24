@@ -134,7 +134,8 @@ Ce que porte chacun :
 | air 01 | 57 % | remise | 49 % | 50 % |
 | air 02 | 2 % | 10 % | 50 % | 51 % |
 | air 03, codeur figé | 10 % | 15 % | 51 % | 52 % |
-| air 03, reprise | 15 % | | 52 % | |
+| air 03, reprise | 15 % | 23 % | 52 % | 53 % |
+| air 04 | 23 % | | 53 % | |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -290,7 +291,7 @@ Découvertes triées, sprint `conforme`.
 **Audit d'étape fini** : `audit/audit_2026-12-24.md`, quatre rouges confirmés. À DIRE à Nico au réveil : le rouge neuf (les plantes étouffent sur l'argile), les quatre décisions prises sans lui (DEC-40 à 43), et que la mémoire du sol n'était PAS une perte cachée (modèle qu'il a validé le 2026-12-22 ; je lui avais dit le contraire).
 **PROCHAIN GESTE**, dans l'ordre :
 1. FAIT : `sprint_air_qui_seche` figé (quatre tronçons, EX-46 à EX-50, doc `docs/champs/sol/conception_air_qui_seche.md`).
-2. FAIT : tests d'EX-46 à EX-50 écrits avant le code (`verif/verdicts_2026-12-24_base_air_qui_seche.md`), consignes relues. 01 fait (golden `f82ef1b9…`, population `db6b2784…`). 02 fait (golden `2ec91ffb…`, population inchangée). **En cours : `/sprint-auto` tronçon 03**, puis 04, `/verifier`, tri, §3 g.
+2. FAIT : tests d'EX-46 à EX-50 écrits avant le code (`verif/verdicts_2026-12-24_base_air_qui_seche.md`), consignes relues. 01 fait (golden `f82ef1b9…`, population `db6b2784…`). 02 fait (golden `2ec91ffb…`, population inchangée). 03 fait (pont 0.6.54, golden inchangé). **En cours : `/sprint-auto` tronçon 04**, `/verifier`, tri, §3 g.
    À DIRE à Nico aussi : les plantes de plus de 80 cm demandent 13 à 14 % d'eau de plus sur l'année, elles sont en plein vent [calcul hors jeu, 3 graines] ; au froid, une argile gorgée abîme bien moins les racines (DEC-42) ; le jardin est un peu plus sec, 4 à 12 % de plantes en moins au bout de deux ans, soif du deuxième été +3 points [graines 42, 7, 2026, une partie chacune]. Hors de la mare, le signe « étouffe » ne se montre plus dans une partie ordinaire, seulement après une très longue pluie [trois ans, mêmes graines] ; avant l'epic il touchait 0 à 1 % des herbes d'argile. Dit à Nico le 2026-12-24.
 3. `sprint_nourriture_racines` : ajouter EX-18 avec la nourriture du jardin (DEC-40), l'allée pauvre qui se sent (audit jeu, 5), DEC-43 est prise ; recopier golden, population et pont dans son `00_etat.md`.
 **Essai dans la copie du moteur, 2026-12-24** (`/tmp/claude-1000/s/101894282272/scratchpad/proto_air/`, copie `v2` = la plus récente, réglages `sim/soif_air.py` et `fields/sous_sol/eau.py`) :

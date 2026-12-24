@@ -147,6 +147,11 @@ def route_peripherie(game_state: dict, player: str, verb: str, target: dict,
         return bilan(False, 0.0, 0.0, f"secteur introuvable : {cote}")
 
     nom = NOMS_COTES[cote]
+    # `deriver` sur une eau déjà sous le terrain (DEC-41) : il passe, il coûte, mais la terre
+    # n'a presque plus rien à y perdre (`bordure.tick_berge` ne prend que l'eau en trop, et la
+    # prenait déjà). Lu AVANT le geste, qui abaisse encore la ligne. « L'eau », pas « la
+    # rivière » : une mare creusée au bord se dérive aussi.
+    deja_bas = verb == "deriver" and secteur["ligne_eau"] < 0.0
     cost = A.cout_action(game_state, player, verb, A.OBJETS_TOUCHES[verb])
     # Outils incarnés ③ (0.6.32) : `params.garder_bois` sur les trois coupes.
     if verb in ("abattre", "receper", "eteter"):
@@ -161,4 +166,8 @@ def route_peripherie(game_state: dict, player: str, verb: str, target: dict,
         return bilan(False, 0.0, 0.0,
                      f"{verb} refusé au bord {nom} — outil manquant, "
                      "rien à prendre ici, ou Vigueur insuffisante")
+    if deja_bas:
+        return bilan(True, cost, 0.0,
+                     f"{verb} au bord {nom} : l'eau y coulait déjà plus bas que la terre, "
+                     "les premiers rangs ne sècheront pas davantage")
     return bilan(True, cost, 0.0, f"{verb} au bord {nom} : {_etat(secteur)}")

@@ -36,7 +36,8 @@ class HydrologieMixin:
                        plots_secs: "frozenset | None" = None,
                        apport_plots: "dict | None" = None,
                        drainage_override: float | None = None,
-                       soif: "float | None" = None) -> list:
+                       soif: "float | None" = None,
+                       vent_partout: "float | None" = None) -> list:
         """Une semaine d'eau. Ce que les racines boivent est à part (étape 8).
 
         `drainage_override` (pots et bacs) : le drainage du substrat (`world.substrat`),
@@ -46,14 +47,16 @@ class HydrologieMixin:
         l'air de la semaine y boit, en mm sans vent (`sim/soif_air.py`) ; sans elle, la
         moyenne de la `semaine` de l'année (1-52). `plots_secs` : les parcelles sous un toit
         (`Tile.plots_couverts`), où il ne pleut pas. `apport_plots` : l'égout de ce toit,
-        `{(r, c): eau}` dans l'unité de `PLUIE_APPORT`.
+        `{(r, c): eau}` dans l'unité de `PLUIE_APPORT`. `vent_partout` : le vent qui sèche
+        toutes les parcelles à la place de `eco.vent` (option d'`init` `sans_abri`).
 
         RETOUR `[(r, c, perte), …]` : l'eau qui quitte le haut par le fond. Une tuile n'en
         fait rien ; un conteneur posé la verse dans la tuile sous lui (`world/container.py`).
         Elle est aussi rangée dans `self.drainage_last`, que `tick_decomposition` lit pour
         amplifier le lessivage."""
         if drainage_override is None:
-            return semaine_tuile(self, semaine, evenement, plots_secs, apport_plots, soif)
+            return semaine_tuile(self, semaine, evenement, plots_secs, apport_plots, soif,
+                                 vent_partout)
         return self._semaine_pot(drainage_override)
 
     def _semaine_pot(self, drainage: float) -> list:

@@ -95,7 +95,8 @@ class PrelevementMixin:
         # L'eau après les demandes de minéraux : elles lisent l'air du sol d'AVANT.
         bus = boire(sous_sol, [(self._eco(tile), [plant for plant, _ in puisage])
                                for tile, puisage in zip(self.tiles, puisages)],
-                    saison, week_in_year, soif, vent_force)
+                    saison, week_in_year, soif, vent_force,
+                    sans_abri=self.game_state.get("sans_abri", False))
         manques = servir(sous_sol, partage.totaux())
         releve: dict = {}                        # le sol ne bouge plus : lu une fois
         for tile, tampon, puisage in zip(self.tiles, journaux, puisages):

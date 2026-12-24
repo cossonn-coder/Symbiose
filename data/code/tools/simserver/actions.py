@@ -32,7 +32,7 @@ from .lames_pont import fiche_de_lame   # LAMES BORNÉES ② : maîtrise de la l
 from .main_pont import verbe_effectif   # GESTES DE MAIN ② : `tirer` → verbe consigné
 from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
 from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
-from .mots import quantite_en_mots   # quantités dites en mots, pas en chiffres (0.6.14)
+from .mots import quantite_en_mots, drainage_en_mots   # dit en mots, pas en chiffres (0.6.14)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
 from .maitrise_pont import (
@@ -452,7 +452,8 @@ class ActionsMixin:
         # Terrassement (sprint hydrologie & marécages ⑦) : gestes sur le MILIEU au PLOT
         # {tile, r, c}, patron `grelinette`. `creuser` abaisse l'altitude (cuvette qui
         # accumule l'eau au ruissellement ②) + perturbe le microbiome ; `drainer` vide la
-        # flaque (`eau_surface`) et fait reculer `marais_memory` (assèchement forcé ③). Les
+        # flaque (`eau_surface`) et l'eau en trop de la terre (l'air qui sèche ③), et fait
+        # reculer `marais_memory` (assèchement forcé ③). Les
         # façades `A.creuser`/`A.drainer` font foi (coût, effet, bornes des champs). Message
         # DIAGNOSTIC en lecture pure (avant/après du champ agi), on lit ce que le geste a fait.
         if verb in ("creuser", "drainer"):
@@ -473,13 +474,10 @@ class ActionsMixin:
                 return bilan(ok, cost, 0.0,
                              "une cuvette se creuse, la terre rejetée autour" if ok
                              else "Vigueur insuffisante — rien creusé")
-            lame_avant = eco.eau_surface.at_plot(r, c)
+            fait = drainage_en_mots(eco, r, c)     # lu AVANT : après, l'eau est partie
             ok = A.drainer(gs, player, eco, r, c)
             return bilan(ok, cost, 0.0,
-                         ("drainé : la flaque s'écoule, le marais recule"
-                          if lame_avant > 0.0 else "drainé : le sol s'assèche")
-                         if ok
-                         else "Vigueur insuffisante — rien drainé")
+                         fait if ok else "Vigueur insuffisante — rien drainé")
 
         # Supports de grimpe, perchoir, palissage et couvertures climatiques (accès aux
         # gestes ③, protocole 0.6.12) : routage délégué au module `supports_route`

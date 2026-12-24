@@ -22,7 +22,7 @@ touche aucun être vivant :
 
   • `endiguer` / `deriver` — relever / abaisser la ligne d'eau d'un secteur en eau.
                      Le joueur découvre qu'il a **déplacé** l'eau, pas créé : la
-                     berge se gorge ici, s'assèche là. Un OUVRAGE, donc : il se rompt
+                     berge se gorge ici, se ressuie là. Un OUVRAGE, donc : il se rompt
                      sans entretien (8 ans, `tick_ouvrages`).
   • `creuser`      — le geste EXISTANT (`sim/actions/gestes.py`) appliqué à une autre
                      cible : une MARE de bordure. Aucun verbe de plus.
@@ -308,11 +308,13 @@ def endiguer(game_state: dict, player: str, cote: int) -> bool:
 
 
 def deriver(game_state: dict, player: str, cote: int) -> bool:
-    """Dériver un bord en eau (bêche, coût ÉLEVÉ) — abaisser la ligne d'eau d'un pas :
-    le bord s'assèche, et si la ligne passe en creux le lit APPELLE l'eau du jardin.
-    C'est le geste qui enseigne l'autre moitié de la leçon : ce qu'on retire ici
-    manque là. Pose le même OUVRAGE qu'`endiguer`, avec la même fragilité — un fossé
-    non entretenu se comble."""
+    """Dériver un bord en eau (bêche, coût ÉLEVÉ) — abaisser la ligne d'eau d'un pas : une
+    rive que la nappe gorgeait se RESSUIE. Passée sous le terrain, l'eau ne prend aux
+    premiers rangs que ce que la terre a EN TROP (DEC-11, `bordure.tick_berge`) : elle ne
+    les met jamais à sec, et l'abaisser encore n'y change presque rien. Le geste reste permis
+    (DEC-41) ; c'est le pont qui le dit au joueur (`peripherie_route`).
+    L'autre moitié de la leçon : on ne supprime pas l'eau, on la déplace. Pose le même
+    OUVRAGE qu'`endiguer`, avec la même fragilité — un fossé non entretenu se comble."""
     secteur = _secteur(game_state, cote)
     if secteur is None or not est_debloque(game_state, player, "deriver"):
         return False

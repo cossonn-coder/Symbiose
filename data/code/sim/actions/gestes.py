@@ -35,6 +35,7 @@ from fields.ecofields import BECHAGE_MYCELIUM_MALUS   # quantum de réseau fongi
 from fields.ecofields import PAILLAGE_DOSE   # dose de mulch d'un geste `pailler` (équilibre invasion ③)
 from fields.ecofields.constants import DOSE_ARROSAGE   # ce qu'un arrosage pose sur le FEUILLAGE (réf. de normalisation de l'aspersion ③) — bas de couche, évite le cycle engine→actions
 from fields.sous_sol import DOSE_MM, verser   # ce qu'il verse dans la TERRE, en mm (trois profondeurs ④)
+from fields.sous_sol import ressuyer   # `drainer` : l'eau des gros trous s'en va (l'air qui sèche ③)
 from fields.ecofields import CREUSER_DELTA, DRAINER_ASSECHE   # terrassement joueur (hydrologie ⑦, event-driven)
 from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu = un quantum » (D31.3 §5)
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
@@ -761,10 +762,14 @@ def creuser(game_state: dict, player: str, eco, r: int, c: int) -> bool:
 def drainer(game_state: dict, player: str, eco, r: int, c: int) -> bool:
     """Drainer — ASSÉCHER une flaque / un marais au plot cliqué (sprint hydrologie &
     marécages ⑦) — geste sur le MILIEU (philo #1), coûteux. Canon philo #2 : on n'écrit
-    QUE des champs du milieu. Deux écritures :
+    QUE des champs du milieu. Trois écritures :
       1) `eau_surface ← 0.0` : la lame d'eau de surface est ÉVACUÉE (fossé de drainage,
          l'eau part au réseau). La flaque disparaît immédiatement.
-      2) `marais_memory *= (1 − DRAINER_ASSECHE)` : la MÉMOIRE de marais recule d'un
+      2) l'eau EN TROP quitte les gros trous du haut et du milieu (`ressuyer`, l'air qui
+         sèche ③) : l'air redescend aux racines, la réserve reste, la plante a toujours à
+         boire. Là où une nappe affleure (mare, rive poussée), elle les remplit de nouveau
+         la semaine suivante : un fossé ne vide pas une rivière.
+      3) `marais_memory *= (1 − DRAINER_ASSECHE)` : la MÉMOIRE de marais recule d'un
          coup (assèchement forcé). Répété, elle repasse sous le seuil de sortie
          d'hystérèse (`MARAIS_OFF`) → l'état `est_marais` se lève au `tick_marais` (③),
          la décompo redémarre et le pH remonte — tout ÉMERGE du tick, rien n'est
@@ -772,12 +777,13 @@ def drainer(game_state: dict, player: str, eco, r: int, c: int) -> bool:
          (la tourbe garde l'eau) : l'assèchement se mérite.
 
     Coût MODÉRÉ-élevé (phase planification/réaction). Binaire tout-ou-rien (modèle
-    `becher`) : les deux champs ne bougent QUE si le coût est intégralement payé.
+    `becher`) : rien ne bouge si le coût n'est pas intégralement payé.
     Renvoie True si le geste a été pleinement payé (et donc appliqué)."""
     cost = cout_action(game_state, player, "drainer", OBJETS_TOUCHES["drainer"])
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → eau ET marais intacts
     eco.eau_surface.set(r, c, 0.0)            # vide la flaque de surface
+    ressuyer(eco, r, c)                       # … et les gros trous de la terre
     mem = eco.marais_memory.at_plot(r, c)
     eco.marais_memory.set(r, c, mem * (1.0 - DRAINER_ASSECHE))   # assèchement forcé de la mémoire
     return True

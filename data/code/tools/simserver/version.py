@@ -1173,7 +1173,19 @@ from __future__ import annotations
 #       Le signe `secheresse` d'une plante de pleine terre lit l'eau qui ARRIVE AUX FEUILLES,
 #       `eau_recue` × (1 − embolie) : naît sous 0,6, plein à 0,3. Quelques vaisseaux rompus ne
 #       le montrent plus une fois la terre mouillée. En pot : inchangé. Golden neutre.
-ENGINE_VERSION = "0.6.53"
+# 0.6.54 (L'AIR QUI SÈCHE ③) : trois genres de plus à `temps_impose` : `beau` = « Beau temps »
+#       (rien ne tombe, la petite pluie de fond reste), `canicule` = « Canicule » (7 °C de
+#       plus), `vent` = « Tempête ». Une canicule, comme un gel, compte parmi les coups durs :
+#       deux semaines de suite et `ciel.signe_compose` s'allume. Option d'init NEUVE
+#       `sans_abri` = true | false : pour SÉCHER, terre et plantes, le vent vaut partout celui
+#       de la masse d'air (`weather.wind`), comme si rien ne l'arrêtait. Tout le reste est
+#       identique, champ `vent` de `fields` et autres effets du vent compris. Absente, null ou
+#       false : rien ne change. Tout autre non-booléen → `ok: false`.
+#       `drainer` vide aussi l'eau au-dessus de la réserve, en haut et au milieu (`eau_haut` et
+#       `eau_milieu` à 1 au plus) ; son message dit ce qu'il a trouvé : une flaque, de l'eau en
+#       trop, ou rien. `deriver` sur une eau déjà sous le terrain (`ligne_eau` < 0) passe et
+#       coûte toujours, et son message dit que la terre ne sèchera pas davantage. Golden neutre.
+ENGINE_VERSION = "0.6.54"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

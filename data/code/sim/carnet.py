@@ -371,8 +371,8 @@ GABARIT: dict[tuple[str, str | None, str], str] = {
 
     ("terrassement", "endiguer", _D): "J'ai relevé l'eau au bord ; la terre des premiers rangs est plus sombre.",
     ("terrassement", "endiguer", _I): "J'ai endigué : je n'ai pas fait d'eau, je l'ai retenue ici — elle manquera en aval, et mon barrage ne tiendra pas si je ne reviens pas.",
-    ("terrassement", "deriver", _D): "J'ai fait descendre l'eau du bord ; les premiers rangs s'assèchent déjà.",
-    ("terrassement", "deriver", _I): "J'ai dérivé : le bord se vide, et c'est le jardin qui devra rendre l'eau au fossé — ce qu'on retire ici manque là.",
+    ("terrassement", "deriver", _D): "J'ai fait descendre l'eau du bord ; si la terre des premiers rangs était gorgée, elle va se ressuyer.",
+    ("terrassement", "deriver", _I): "J'ai dérivé : l'eau du bord ne prend à la terre que ce qu'elle a en trop. Une rive gorgée se ressuie, une autre ne change pas — et ce qu'on retire ici manque là.",
     ("terrassement", "creuser", _D): "J'ai creusé au bord ; le fond est encore sec, mais il est plus bas que tout le reste.",
     ("terrassement", "creuser", _I): "J'ai creusé une mare : l'eau viendra seule au point le plus bas, et elle restera — un creux, contrairement à une digue, ne rompt jamais.",
     ("terrassement", "entailler", _D): "J'ai entamé la roche à la pioche ; la paroi a reculé, la pierre est à vif.",

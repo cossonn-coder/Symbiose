@@ -168,7 +168,7 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   # `epandre` de `allee`, les deux ronds de graines de `pied_arbre`.
                   "allee": _sous_sol.post_init_allee,
                   "pied_arbre": _sous_sol.post_init_pied_arbre,
-                  # trois profondeurs ⑤ : pas d'herbes sauvages.
+                  # trois profondeurs ⑤ : pas d'herbes sauvages ; N, P, K tenus égaux.
                   "deux_terres": _deux_terres.post_init}
 
 # PLAN DE TEST par banc (gestes lisibles ⑤, `plan_test.py`) : liste ordonnée

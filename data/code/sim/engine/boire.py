@@ -106,12 +106,14 @@ def _vent_sur(plant, eco, vent_force: float) -> float:
 
 
 def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int,
-          soif: float | None = None, vent_force: float = 0.0) -> dict[int, float]:
+          soif: float | None = None, vent_force: float = 0.0,
+          sans_abri: bool = False) -> dict[int, float]:
     """Toutes les plantes de `jardin` = [(eco, plantes vivantes)] boivent une fois. Pose
     `eau_recue` sur chacune, vide la terre, rend {id(plante): mm bus} (en mm sur une
     parcelle). `semaine` = semaine de l'année. `soif` = ce que l'air de la semaine peut
     boire, en mm sans vent, et `vent_force` le vent de la masse d'air ; sans `soif`, l'air
-    boit la moyenne de la semaine et le vent ne compte pas."""
+    boit la moyenne de la semaine et le vent ne compte pas. `sans_abri` (option d'`init`) :
+    toutes prennent le vent plein, comme si rien ne l'arrêtait."""
     buveuses = [(plant, eco) for eco, plantes in jardin for plant in plantes]
     couronnes = [_couronne(plant, eco, saison, semaine) for plant, eco in buveuses]
     soif_air = (etp(semaine) * RYTHME if soif is None else soif) * PART_FEUILLES
@@ -135,7 +137,7 @@ def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int,
         plant.eau_recue = min(1.0, offre * _racines_restantes(plant, eco) / OFFRE_SUFFISANTE)
         bu = soif_air * actif * part * plant.eau_recue * frein_secheresse(plant.drought_memory)
         if soif is not None:
-            bu *= vent_seche(_vent_sur(plant, eco, vent_force))
+            bu *= vent_seche(vent_force if sans_abri else _vent_sur(plant, eco, vent_force))
         if bu > 0.0:
             z = bu / offre
             for cellule, x0, x1, x2 in acces:

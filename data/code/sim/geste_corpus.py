@@ -528,9 +528,12 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
     "drainer": {
         1: "Ouvrir une saignée pour évacuer l'eau qui stagne. La lame d'eau disparaît "
            "aussitôt du plot.",
-        2: "Drainer fait deux choses : il évacue l'eau de SURFACE sur-le-champ, et il "
-           "entame la MÉMOIRE d'eau du lieu — cette inertie qui fait qu'un sol longtemps "
-           "gorgé le reste. La flaque s'en va d'un coup, mais l'état de marais, lui, ne "
+        2: "Drainer fait trois choses. Il évacue l'eau de SURFACE sur-le-champ. Il vide "
+           "les gros trous de la terre, et l'AIR y redescend jusqu'aux racines ; l'eau des "
+           "petits trous, la réserve où elles boivent, reste. Il entame enfin la MÉMOIRE "
+           "d'eau du lieu — cette inertie qui fait qu'un sol longtemps gorgé le reste. Au "
+           "bord d'une mare, la nappe reprend vite sa place : un fossé ne vide pas une "
+           "source. La flaque s'en va d'un coup, mais l'état de marais, lui, ne "
            "se lève qu'après plusieurs assèchements : la tourbe garde l'eau. Une fois "
            "l'état levé, la décomposition redémarre et l'acidité reflue d'elle-même.",
         3: "Drainer arrache un milieu ENTIER, pas une flaque : avec l'eau partent la "
@@ -608,15 +611,17 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
            "entre façonner le terrain et lui imposer une pièce d'artifice.",
     },
     "deriver": {
-        1: "Abaisser à la bêche la ligne d'eau d'un bord en eau. Les premiers plots de "
-           "ce côté-là s'assèchent.",
-        2: "Dériver détourne l'eau du bord : le sol des premiers rangs se vide, et si le "
-           "lit descend sous le niveau du jardin, il APPELLE à lui l'eau des plots "
-           "voisins. C'est l'autre moitié de la leçon de l'eau : on ne la supprime pas, "
-           "on choisit où elle va — et ce qu'on retire ici manque là.",
-        3: "Dériver assèche vite et bien, et c'est justement le piège : un bord privé de "
-           "sa nappe perd ses hélophytes, sa faune de mare et sa fraîcheur d'été, tandis "
-           "que le jardin, lui, réclame l'arrosoir. Comme l'endiguement, c'est un OUVRAGE "
+        1: "Abaisser à la bêche la ligne d'eau d'un bord en eau. Si la terre des premiers "
+           "rangs était gorgée, elle se ressuie ; sinon, rien n'y change.",
+        2: "Dériver fait baisser la nappe du bord : la terre des premiers rangs perd l'eau "
+           "qu'elle avait EN TROP, et l'air redescend aux racines. Sa réserve, elle la "
+           "garde — l'eau des petits trous ne coule vers aucun lit. Une rivière qui passe "
+           "déjà plus bas que le jardin n'assèche donc pas sa rive, et l'abaisser encore "
+           "n'y ajoute presque rien. C'est l'autre moitié de la leçon de l'eau : on ne la "
+           "supprime pas, on choisit où elle va — et ce qu'on retire ici manque là.",
+        3: "Le piège est sur les rives que la nappe nourrissait : privé d'elle, le bord "
+           "perd ses hélophytes, sa faune de mare et l'eau fraîche que les racines "
+           "profondes y trouvaient en plein été. Comme l'endiguement, c'est un OUVRAGE "
            "fragile — un fossé que personne ne recreuse se comble en quelques années et "
            "l'eau revient. Le geste sert à sauver des racines qui étouffent, pas à "
            "installer un jardin sec sur une terre humide.",
