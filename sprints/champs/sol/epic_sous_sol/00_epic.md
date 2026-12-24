@@ -112,10 +112,11 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 5 | 24/12 00:15 | 00:16 | 1 min | commun 04 | session changée pour passer dans `tmux`, codeur perdu | Nico retape `/epic` |
 | 6 | 24/12 02:11 | 08:02 | 5 h 51 | verdict du sprint commun | question DEC-36 : EX-5 ne disait pas où poser le compost ; Nico dormait | réponse de Nico |
 | 7 | 24/12 10:56 | 11:01 | 5 min | profondeurs, entre 04 et 05 | alerte « contexte bas » : la règle demande de s'arrêter et d'attendre `/compact` | Nico : `/compact` puis `/epic` |
-| 8 | 24/12 11:36 | prévue 13:02 | à compléter | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique (à confirmer) |
+| 8 | 24/12 11:36 | 13:02 | 1 h 26 | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique, sans Nico |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
+Confirmé le 2026-12-24 : compactage automatique à 12:31, pendant la pause n° 8 ; le réveil de 13:02 a marché quand même et l'epic est reparti seul. Au réveil, `quota.sh` a répondu deux fois « on ne sait pas » (aucun relevé depuis la remise à zéro), puis « continuer » une minute plus tard.
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
@@ -237,7 +238,7 @@ Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
 DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
 `sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Tronçons 01 à 05 faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route, aucune question n'attend Nico.
-**Pause de quota jusqu'à 13:02 le 2026-12-24**, réveil automatique ; session fermée : `/epic sous-sol`. **Prochain geste** : quota, puis `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 06 (`06_vue_godot.md`), fin de sprint (journal, coût, push), puis `à vérifier`.
+Pause de quota finie à 13:02. **Prochain geste** : `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 06 (`06_vue_godot.md`, codeur lancé à 13:05 le 2026-12-24 ; arbre sale = son travail inachevé), fin de sprint (journal, coût, push), puis `à vérifier`.
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
 Pour relire vite un tronçon : rejouer en parallèle (`xargs -P 6`) golden, population, vigueur et les suites nommées dans le carnet. `test_automate_determinisme` dépasse deux minutes : lancer ses sept fonctions séparément. Consigne des codeurs : celle de `/sprint-auto` §2a et §1bis, plus « tu es seul à coder,
