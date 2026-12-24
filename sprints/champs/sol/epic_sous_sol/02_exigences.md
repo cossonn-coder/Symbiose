@@ -591,12 +591,12 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_air_qui_seche`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : eau du haut, moyenne des tuiles hors mare, dans deux parties jumelles : pluie imposée les semaines 12 et 13, puis canicule dans l'une et beau temps dans l'autre les semaines 14 et 15 ; eau perdue de la semaine 13 à la semaine 15
+- **Observer** : eau du haut, moyenne des tuiles hors mare, dans deux parties jumelles : pluie imposée les semaines 12 et 13, puis canicule dans l'une et beau temps dans l'autre les semaines 14 et 15 ; eau perdue de la semaine 13 à la semaine 15 ; une troisième partie jumelle en temps `sec` sert de témoin (la canicule garde la petite pluie de fond, elle vide donc moins qu'un temps sans une goutte)
 - **Où** : `fields` → `eau_haut` ; option `temps_impose` de `init`, genres `canicule` et `beau` à ajouter au pont par `sprint_air_qui_seche`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 6 semaines
-- **Seuil** : eau perdue sous la canicule ≥ 1,10 fois celle du beau temps, pour chaque graine
+- **Seuil** : eau perdue sous la canicule ≥ 1,10 fois celle du beau temps, et moins que celle du temps `sec`, pour chaque graine
 - **État** : à tester
 
 ### EX-47 — À l'abri du vent, la terre garde son eau plus longtemps
@@ -605,7 +605,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : eau du haut des parcelles abritées (vent local sous la moitié du plus fort du jardin, tuiles hors mare), après pluie imposée les semaines 12 et 13 puis grand vent les semaines 14 et 15, comparée aux mêmes parcelles du même jardin ouvert sans abri
-- **Où** : `fields` → `eau_haut` et `vent` ; `temps_impose`, genre `vent` ; option `sans_abri` de `init` (le vent souffle partout pareil pour ce qui est de sécher, tout le reste est identique) ; les deux à ajouter au pont par `sprint_air_qui_seche`
+- **Où** : `fields` → `eau_haut` et `vent` ; `temps_impose`, genre `vent` ; option `sans_abri` de `init` (pour ce qui est de sécher, le vent vaut partout celui qui souffle en terrain découvert, comme si rien ne l'arrêtait ; tout le reste est identique) ; les deux à ajouter au pont par `sprint_air_qui_seche`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 6 semaines
@@ -622,7 +622,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 156 semaines, ans 2 et 3
-- **Seuil** : ≤ 10 % en moyenne sur les deux ans, pour chaque graine
+- **Seuil** : ≤ 10 % en moyenne sur les deux ans toutes tuiles d'argile ensemble, et ≤ 20 % sur chacune d'elles, pour chaque graine
 - **État** : à tester
 
 ### EX-49 — L'argile punit encore une très longue pluie, le sable non
@@ -635,7 +635,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 16 semaines
-- **Seuil** : en semaine 26, argile ≥ 10 % et sable ≤ 5 %, pour chaque graine
+- **Seuil** : en semaine 26, argile ≥ 10 %, et sur le sable une plante au plus, pour chaque graine
 - **État** : à tester
 
 ### EX-50 — Drainer rend l'air à une terre gorgée
@@ -648,5 +648,5 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Monde** : full
 - **Graines** : 42, 7
 - **Durée** : 8 semaines
-- **Seuil** : juste après : ≤ 1,00 ; une semaine après : plus basse que sans le geste
+- **Seuil** : juste après : entre 0,90 et 1,00 (l'eau en trop s'en va, la réserve reste) ; une semaine après : au moins 0,05 plus basse que sans le geste
 - **État** : à tester
