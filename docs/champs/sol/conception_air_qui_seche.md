@@ -11,10 +11,11 @@
 1. **La soif de l'air de la semaine**, en mm, sans vent : `etp(semaine) × RYTHME × tirage / normale`.
    `tirage = (max(-10, T) + 17,8) × (1 − 0,55 × nuages)`. `normale` = moyenne, sur les trente premières années de CETTE graine, de `tirage × (1 + 0,8 × 0,3 × vent)`, semaine de l'année par semaine, lissée sur cinq semaines. Trente ans, comme une vraie « normale » de météorologue.
    La moyenne de l'année reste donc celle d'aujourd'hui : seules les semaines chaudes, grises ou ventées s'en écartent.
+   Une exception, voulue : les plantes de plus de 80 cm, en plein vent, demandent 13 à 14 % d'eau de plus sur l'année [calcul hors jeu, trente ans, 3 graines]. L'essai le contient déjà, et EX-10 y tient, avec peu de marge en graine 42.
 2. **Le vent, sur place** : × `1 + 0,8 × vent local` sur chaque parcelle, et pour chaque plante au pied de laquelle il souffle. Une plante de plus de 80 cm (`ABRI_HAUTEUR_MIN_CM`) prend le vent plein : c'est elle qui abrite les autres.
    0,3 = part du vent qui arrive au sol du jardin, 0,24 à 0,43 [dix semaines, graines 42, 7, 2026].
 3. **Les plantes endurcies au sec boivent moins** : `frein_secheresse` revient pour la pleine terre (perdu sans le dire au sprint des trois profondeurs).
-4. **L'air des racines** : une échelle commune, 2,0 = gros trous vides, 3,0 = gros trous pleins, chaque terre selon la sienne. Les seuils du jeu (2,3 et 2,6) ne changent pas, ils se lisent sur cette échelle. Le besoin d'air est multiplié par `2,5^((T − 18)/10)`, 1 au plus.
+4. **L'air des racines** : une échelle commune, 2,0 = gros trous vides, 3,0 = gros trous pleins, chaque terre selon la sienne. Les seuils du jeu (2,3 et 2,6) ne changent pas, ils se lisent sur cette échelle. L'excès commence donc un peu plus tôt sur le sable (1,30 fois la réserve au lieu de 1,59) et sur la terre (1,18 au lieu de 1,22) [calculé, sans humus] ; le sable, qui s'égoutte en une semaine, n'étouffe toujours personne dans l'essai. Le besoin d'air est multiplié par `2,5^((T − 18)/10)`, 1 au plus.
 5. **Drainer** vide aussi les gros trous du haut et du milieu de la parcelle : l'air y revient. **Dériver** une rivière déjà plus basse que la terre reste permis ; le jeu dit que l'eau coule déjà trop bas.
 
 ## 3. Mesures de l'essai (copie du moteur, automate éteint)
