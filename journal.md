@@ -304,6 +304,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-23 — conception **EPIC + SCRUMMASTER FIGÉE** (D196) : plusieurs conceptions figées ensemble, sprints enchaînés, testeur indépendant du code, arrêt propre sur quota ; `sprint_epic_scrummaster`, 5 tronçons, golden intact](journal/259_2026-12-23_conception-epic-scrummaster-FIGEE.md)
 - [2026-12-23 — sprint **EPIC + SCRUMMASTER CLOS côté code** (D196) : `/epic`, `/verifier`, agents scrummaster et testeur, quota, page pour téléphone ; défauts glissés trouvés sans indice ; golden intact](journal/260_2026-12-23_sprint-epic-scrummaster-CLOS.md)
 - [2026-12-24 — sprint **SOUS-SOL COMMUN codé** (epic sous-sol, 1 sur 6) : les racines passent sous les allées et se partagent la terre, une graine lève au pied d'un arbre, F6 « racines » ; golden re-figé `5f4df380…`, annoncé ; vérification à venir](journal/261_2026-12-24_sprint-sous-sol-commun-CODE.md)
+- [2026-12-24 — sprint **TROIS PROFONDEURS codé** (epic sous-sol, 2 sur 6) : l'eau vit sur trois étages, l'herbe a soif avant l'arbre, chaque graine de monde a son sous-sol, la terre se voit mouillée, claire ou craquelée ; golden re-figé `5dabf913…`, annoncé ; vérification à venir](journal/262_2026-12-24_sprint-trois-profondeurs-CODE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

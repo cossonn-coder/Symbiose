@@ -34,7 +34,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | en cours | `518874b7` |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à vérifier | `518874b7` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -81,6 +81,9 @@ Ce que porte chacun :
 | hors use case | La mare baisse l'été et se remplit l'hiver, sans jamais sécher [cinq ans, graines 42, 7, 2026]. Les aulnes sont passés au nord de la mare, la sphaigne et le rossolis au sud, au soleil (DEC-11). La mare garde-t-elle bien l'air vrai l'été ? | profondeurs 04 |
 | hors use case | L'arrosoir verse ses 10 litres : le haut se remplit d'un coup, le reste descend. L'automate arrose-t-il assez (seuil 0,4 de la réserve, 0,5 essayé) ? | profondeurs 04 |
 | UC-9 | Banc `deux_terres`, ou un jardin avec sable et argile : sous une longue pluie, le sable garde de l'air mais perd son azote. À nourriture égale il gagne (1,4 fois l'argile) ; avec une terre ordinaire il perd (0,8 fois) [banc, n=3 graines]. Est-ce l'histoire que tu veux voir ? | profondeurs 05 |
+| UC-3 | La terre dit quand arroser : sombre quand elle est mouillée, claire quand elle sèche, craquelée quand elle a perdu plus de la moitié de son eau. Le premier été, 48 à 81 % des parcelles craquellent [graines 42, 7, 2026] : est-ce trop ? | profondeurs 06 |
+| UC-4 | Le jardin est sombre tout l'hiver, 97 à 99 % des parcelles mouillées [deux ans, graines 42, 7, 2026] : trop triste ? La terre sombre se lit-elle encore sous la pluie ? | profondeurs 06 |
+| UC-3 | Survoler une plante qui a soif, une fois ce signe appris : l'info-bulle dit si la terre est sèche jusqu'au fond (vu sur le basilic de la tuile O, semaine 21 [graine 42]). | profondeurs 06 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
@@ -99,6 +102,7 @@ Ce que porte chacun :
 | profondeurs 03 | 38 % | 53 % | 31 % | 33 % |
 | profondeurs 04 (avec les échanges de Nico au milieu) | 53 % | 64 % | 33 % | 35 % |
 | profondeurs 05 (avec les échanges de Nico au milieu) | 65 % | 80 % | 35 % | 37 % |
+| profondeurs 06 | 1 % | 10 % | 37 % | 39 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -237,8 +241,8 @@ DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posée
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
 DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
-`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Tronçons 01 à 05 faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route, aucune question n'attend Nico.
-Pause de quota finie à 13:02. **Prochain geste** : `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 06 (`06_vue_godot.md`, codeur lancé à 13:05 le 2026-12-24 ; arbre sale = son travail inachevé), fin de sprint (journal, coût, push), puis `à vérifier`.
+`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Les six tronçons sont faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route, aucune question n'attend Nico.
+Pause de quota finie à 13:02. **Prochain geste** : `/verifier epic_sous_sol sprint_trois_profondeurs` (testeur neuf), page à jour, puis selon sa conclusion.
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
 Pour relire vite un tronçon : rejouer en parallèle (`xargs -P 6`) golden, population, vigueur et les suites nommées dans le carnet. `test_automate_determinisme` dépasse deux minutes : lancer ses sept fonctions séparément. Consigne des codeurs : celle de `/sprint-auto` §2a et §1bis, plus « tu es seul à coder,
