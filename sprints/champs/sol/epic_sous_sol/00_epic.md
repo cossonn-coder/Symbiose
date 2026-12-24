@@ -34,7 +34,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | bloqué (à vérifier) | `518874b7` |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | correction 1 | `04696ce2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -117,7 +117,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 6 | 24/12 02:11 | 08:02 | 5 h 51 | verdict du sprint commun | question DEC-36 : EX-5 ne disait pas où poser le compost ; Nico dormait | réponse de Nico |
 | 7 | 24/12 10:56 | 11:01 | 5 min | profondeurs, entre 04 et 05 | alerte « contexte bas » : la règle demande de s'arrêter et d'attendre `/compact` | Nico : `/compact` puis `/epic` |
 | 8 | 24/12 11:36 | 13:02 | 1 h 26 | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique, sans Nico |
-| 9 | 24/12 13:58 | à compléter | à compléter | verdict du sprint profondeurs | questions DEC-37 et DEC-38 : deux exigences qui mesurent au mauvais endroit, vues seulement une fois le jeu codé | réponse de Nico |
+| 9 | 24/12 13:58 | 16:50 | 2 h 52 | verdict du sprint profondeurs | questions DEC-37 et DEC-38 : deux exigences qui mesurent au mauvais endroit, vues seulement une fois le jeu codé | réponse de Nico |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -243,11 +243,9 @@ Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
 DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
 `sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Les six tronçons sont faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont 0.6.52). Aucun agent en route.
-**QUESTIONS À NICO, elles attendent sa réponse : DEC-37 et DEC-38** (`dossiers/03_eau.md`), plus une règle. Verdicts du 2026-12-24 : 13 exigences sur 16 tenues ; EX-11 à corriger ; EX-16 et EX-14 en cause (`verif/verdicts_2026-12-24_sprint_trois_profondeurs.md`).
-1. DEC-37, les rives : A, comparer la rive à elle-même sans la rivière, 90 % (conseil) ; B, garder le reste de la tuile, seuil vers 55 % ; C, garder tout et ajouter de l'eau.
-2. DEC-38, le sable : A, compter jusqu'à l'éclaircie à l'écran, 0,7 de la réserve (conseil) ; B, garder la réserve pleine, lue en moyenne.
-3. Règle pour la suite de l'epic : quand c'est la mesure d'une exigence qui est mal posée, et pas le jeu, prendre le conseil, l'écrire « à confirmer à la recette » et continuer sans attendre. Ce qui change le jeu à l'écran, ou baisse un seuil, s'arrête toujours.
-**Après sa réponse** : écrire DEC-37 et DEC-38 prises, préciser EX-16 et EX-14 (`controle.py exigences`), et si 3 est oui, le skill `/epic` §3 et D203 (a). Puis, comme EX-11 échoue de toute façon : `correction 1`, « Commit de départ » = le commit des verdicts, un codeur neuf pour EX-11 ; si DEC-37 = A, il donne aussi au pont de quoi ouvrir un jardin sans l'effet de la rivière, pour le testeur.
+**Réponse de Nico le 2026-12-24 : « si je n'ai pas répondu en 30 minutes, suis tes propres recommandations. ici. 1.a 2.a 3.oui ».** Aucune question n'attend.
+DEC-37 = A et DEC-38 = A, EX-16 et EX-14 précisées. Deux règles neuves, écrites au skill `/epic` §3 : une mesure mal posée ne s'arrête plus (conseil pris, « à confirmer à la recette ») ; toute autre question attend 30 minutes, puis le conseil est suivi.
+**PROCHAIN GESTE** : `sprint_trois_profondeurs` en `correction 1`, un codeur neuf, à partir de `verif/verdicts_2026-12-24_sprint_trois_profondeurs.md` : EX-11, et l'option `sans_riviere` du pont que demande EX-16. Puis `à vérifier, 1`, `/verifier` : le testeur refait ses tests d'EX-14 et EX-16 d'après leur nouveau texte.
 Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.

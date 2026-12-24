@@ -22,7 +22,7 @@ Nom en minuscules, sans accent, `_` pour les séparateurs (« sous-sol » → `e
 
 | Ce que dit `00_epic.md` | Suite |
 |---|---|
-| une question à Nico attend dans §REPRISE | la reposer ; rien d'autre avant sa réponse |
+| une question à Nico attend dans §REPRISE | étape 3 : posée il y a 30 minutes ou plus → suivre le conseil (« Sans réponse ») ; sinon, et aux autres étapes : la reposer, rien d'autre avant sa réponse |
 | pas d'accord sur le cadre | étape 1 |
 | cadre accordé, pas d'accord sur la conception | étape 2 |
 | conception accordée, docs ou kickoffs manquants | étape 2, « Figer » |
@@ -105,7 +105,7 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
     le contrôle du codeur repart de là ;
   - *test à reprendre* → `/verifier` de nouveau, avec l'exigence concernée ; ce n'est pas une correction. Le noter dans §REPRISE ;
     une deuxième reprise du même test sans issue vaut *exigence en cause* ;
-  - *exigence en cause*, ou `verif/` modifié par un autre que le testeur → arrêt.
+  - *exigence en cause* → « Mesure mal posée » si c'en est une, sinon arrêt ; `verif/` modifié par un autre que le testeur → arrêt.
 - **e. Correction** : consigne de `/sprint-auto` §2a (golden, build, pas de commit), où le travail à faire est le fichier de verdicts et les exigences en
   échec, sans conseil de code. Ajouter : « N'écris rien dans `verif/`. Si le test te semble contredire le texte de l'exigence, ou l'exigence contredire la conception, dis-le au lieu de coder. »
   Vérifier comme `/sprint-auto` §2b et §2c, puis commiter. S'il conteste : mettre son code inachevé de côté (`git stash push -u -- <ses fichiers>`), revenir à l'état
@@ -123,6 +123,15 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
    reprise dans §REPRISE, commiter. L'état du sprint ne change pas ; un travail inachevé reste non commité, « Reprise après une coupure » s'en charge.
    Puis lancer en arrière-plan (`run_in_background`) la commande `sleep` donnée par le script, et s'arrêter sans question. À son réveil, repartir du §0.
    Claude Code ne repart seul qu'après une vraie coupure, pas après un arrêt voulu. Session fermée : Nico tape `/epic <nom>`.
+
+**Mesure mal posée** (Nico, 2026-12-24) : le jeu fait ce que la conception veut, mais l'exigence le mesure au mauvais endroit. Pas d'arrêt : écrire la `DEC-n` avec
+ses options, suivre le conseil (« prise par défaut le <date>, à confirmer à la recette »), préciser l'exigence, ajouter le point à « À regarder à la recette », continuer.
+Il faut une mesure qui le prouve. Baisser un seuil, ou changer ce que le jeu montre, n'en est jamais une : arrêt.
+
+**Sans réponse au bout de 30 minutes** (Nico, 2026-12-24), pour les arrêts 1 à 3 : noter dans §REPRISE l'heure de la question, les options et le conseil, lancer `sleep 1800`
+en arrière-plan (`run_in_background`), rendre la main. Au réveil, toujours rien de Nico : suivre le conseil, noté comme ci-dessus, et reprendre. Sa réponse arrive après : elle prime,
+on corrige. Le conseil doit donc toujours pouvoir se défaire : jamais supprimer un fichier ou un travail inexpliqué, le mettre de côté.
+Ne vaut ni pour les deux accords (cadre, conception), ni pour la validation de la recette : là, un silence n'est pas un oui.
 
 Rien d'autre n'arrête l'epic. Un point à voir à l'écran attend la recette.
 

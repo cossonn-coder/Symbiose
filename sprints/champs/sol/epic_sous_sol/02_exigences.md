@@ -175,7 +175,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : nombre de semaines pour que le haut repasse sous sa réserve pleine, après quatre semaines de pluie imposée
+- **Observer** : nombre de semaines pour que le haut passe sous 0,7 de sa réserve, là où la terre s'éclaircit à l'écran, en moyenne sur la tuile, après quatre semaines de pluie imposée (DEC-38)
 - **Où** : banc `deux_terres` (sable, terre, argile sur toute la profondeur), à ajouter au pont par `sprint_trois_profondeurs` ; `eau_haut`
 - **Monde** : banc `deux_terres`
 - **Graines** : 42, 7, 2026
@@ -201,12 +201,12 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : eau du haut des deux rangs de parcelles côté rivière, comparée au reste de la même tuile
-- **Où** : `fields` → `eau_haut`, à ajouter au pont par `sprint_trois_profondeurs`
+- **Observer** : eau du haut des deux rangs de parcelles côté rivière, comparée aux mêmes parcelles du même jardin ouvert sans l'effet de la rivière (DEC-37)
+- **Où** : `fields` → `eau_haut` ; option `sans_riviere` de `init` (la rivière ne prend ni ne donne d'eau à ses bords, tout le reste est identique) ; les deux à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : full
 - **Graines** : 7, 2026
 - **Durée** : 104 semaines, moyenne de l'an 2
-- **Seuil** : rive ≥ 90 % du reste de la tuile
+- **Seuil** : chaque rive garde ≥ 90 % de l'eau qu'elle a sans la rivière
 - **État** : à tester
 
 ### EX-17 — La mare, la sphaigne et le rossolis restent
