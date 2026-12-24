@@ -17,7 +17,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à faire | |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | en cours | `518874b7` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -187,7 +187,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées). **Aucune question n'attend Nico.**
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
 `sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
-DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24. Prochain geste : `sprint_trois_profondeurs`, à la ligne de son état. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
+DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
+`sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. Prochain geste : `/sprint-auto sprint_trois_profondeurs`, dans l'epic ; il dit lui-même à quel tronçon il en est. Pour le testeur, si EX-14 sort « non observable » : relire l'exigence, son test veut un haut à 1 sur sable juste après la pluie. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
 Choix technique pris à la relecture : `plants[].nourriture` dit la part RESSENTIE par la plante, pas « servi / demandé », qui vaut 1,000 même sur une terre vidée [30 semaines, n=3 graines].
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :
