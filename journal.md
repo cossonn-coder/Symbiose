@@ -303,6 +303,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-23 — sprint **ÉCONOMIE DE LA VIGUEUR CLOS côté code** (D192) : effort, forme, repos, faim, fiches par fruit, le corps dit en mots à côté de la Vigueur ; pont 0.6.50, golden `bce813af…` intact, D195 ouverte (`qi_local` hors tuile), D137 peut reprendre, F5 attendu](journal/258_2026-12-23_sprint-economie-vigueur-CLOS.md)
 - [2026-12-23 — conception **EPIC + SCRUMMASTER FIGÉE** (D196) : plusieurs conceptions figées ensemble, sprints enchaînés, testeur indépendant du code, arrêt propre sur quota ; `sprint_epic_scrummaster`, 5 tronçons, golden intact](journal/259_2026-12-23_conception-epic-scrummaster-FIGEE.md)
 - [2026-12-23 — sprint **EPIC + SCRUMMASTER CLOS côté code** (D196) : `/epic`, `/verifier`, agents scrummaster et testeur, quota, page pour téléphone ; défauts glissés trouvés sans indice ; golden intact](journal/260_2026-12-23_sprint-epic-scrummaster-CLOS.md)
+- [2026-12-24 — sprint **SOUS-SOL COMMUN codé** (epic sous-sol, 1 sur 6) : les racines passent sous les allées et se partagent la terre, une graine lève au pied d'un arbre, F6 « racines » ; golden re-figé `5f4df380…`, annoncé ; vérification à venir](journal/261_2026-12-24_sprint-sous-sol-commun-CODE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

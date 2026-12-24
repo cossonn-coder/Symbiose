@@ -16,7 +16,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
-| `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | en cours | `360c2448` |
+| `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | à vérifier | `360c2448` |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à faire | |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
@@ -172,7 +172,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées). **Aucune question n'attend Nico.**
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
-**Prochain geste** : `/sprint-auto sprint_sous_sol_commun, dans l'epic sprints/champs/sol/epic_sous_sol` (kickoffs relus le 2026-12-23). Choix technique pris à la relecture : `plants[].nourriture` dit la part RESSENTIE par la plante, pas « servi / demandé », qui vaut 1,000 même sur une terre vidée [30 semaines, n=3 graines].
+`sprint_sous_sol_commun` : six tronçons codés le 2026-12-24, golden `5f4df380…`.
+**Prochain geste** : `/verifier epic_sous_sol sprint_sous_sol_commun`. Choix technique pris à la relecture : `plants[].nourriture` dit la part RESSENTIE par la plante, pas « servi / demandé », qui vaut 1,000 même sur une terre vidée [30 semaines, n=3 graines].
 Jeu de départ pour EX-2 : copie de `data/code` au commit `23e635f8`, à donner par `SYMBIOSE_MOTEUR_DEPART`.
 Historique de la conception :
 1. FAIT : essai G lu (`mesures/resultats/releve_dix_G_*.txt`, référence `releve_dix_ref_avec_G_*.txt`), c'est l'essai RETENU, options `trefle pieds brins souche menu2 age2`.
