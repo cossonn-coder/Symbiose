@@ -121,7 +121,7 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - **Pourquoi** : EX-18 est tenue sur un banc où les deux terres ont autant d'azote, bien plus que dans le jardin. Avec la nourriture du jardin, la plante du sable gagne la moitié de celle de l'argile sous un printemps pluvieux, 0,51 fois [banc, une seule mesure].
 - **Options** : A, EX-18 dit « à nourriture égale », et on remesure avec la nourriture du jardin au sprint de la nourriture ; B, le sable doit gagner aussi dans le jardin, quitte à l'enrichir ; C, on retire la phrase
 - **Conseil** : A. Dans la nature aussi, un sable lavé par la pluie perd son azote : c'est une bonne leçon, à condition de la dire.
-- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**. Le même soir, prévenu que le banc n'avait plus la même nourriture sur les deux terres, il écrit : « c'est normal je pense que la terre ou l'argile n'ait pas la même nourriture ». Cela va dans le sens de A : au jardin l'écart de nourriture reste, seul le banc de mesure le neutralise. Ce n'est pas encore une confirmation de A.
 
 ### DEC-41 — « Dériver » quand la rivière est déjà plus basse que le jardin : que fait le geste ?
 - **État** : prise le 2026-12-24
