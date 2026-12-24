@@ -26,7 +26,8 @@ Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut do
 | D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
 | D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
 | D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
-| D197, D198, D200, D201, D202, D204 | dehors | nées pendant l'epic |
+| D197, D198, D200, D201, D202 | dehors | nées pendant l'epic |
+| D204 vent, chaleur et ciel qui ne sèchent plus la terre | dans | amendement de Nico, 2026-12-24 (DEC-39) : `sprint_air_qui_seche` |
 
 ## Sprints, dans l'ordre
 Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sprint_trois_profondeurs` trop gros. Coupé en deux, comme `uptake.py` sépare déjà l'eau des minéraux.
@@ -105,7 +106,7 @@ Ce que porte chacun :
 | UC-3 | Moins de plantes fanées qu'avant la correction : la moitié de celles qu'on voyait fanées buvaient à leur faim [deux ans, graines 42, 7, 2026]. Une plante qui a perdu plus de quatre vaisseaux sur dix reste fanée après la pluie. La soif se voit-elle encore assez ? | profondeurs, correction 1 |
 | UC-3 | Survoler une plante qui a soif, une fois ce signe appris : l'info-bulle dit si la terre est sèche jusqu'au fond (vu sur le basilic de la tuile O, semaine 21 [graine 42]). | profondeurs 06 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
-| hors use case | Le vent et la canicule ne sèchent plus la terre : à l'abri ou au vent, elle sèche pareil, et une haie n'y garde plus l'eau. Tu l'avais voulu (D37), l'eau neuve l'a perdu sans te le dire. Conseil : le remettre après l'epic (D204). | tri du sprint profondeurs |
+| hors use case | Le vent, la chaleur et le ciel sèchent de nouveau la terre (DEC-39) : une semaine de canicule la vide plus vite, un coin derrière une haie garde son eau plus longtemps. Est-ce assez net à l'œil ? | tri du sprint profondeurs |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -269,8 +270,10 @@ DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac pa
 DEC-37 = A et DEC-38 = A, EX-16 et EX-14 précisées. Deux règles neuves, écrites au skill `/epic` §3 : une mesure mal posée ne s'arrête plus (conseil pris, « à confirmer à la recette ») ; toute autre question attend 30 minutes, puis le conseil est suivi.
 Correction 1 faite et relue le 2026-12-24 : golden `5dabf913…`, population `28f6db08…` et vigueur inchangés, pont 0.6.53 (option `sans_riviere`).
 Deuxième passe conforme le 2026-12-24, seize exigences sur seize : `verif/verdicts_2026-12-24_sprint_trois_profondeurs_2.md`.
-Découvertes triées, sprint `conforme`. **À dire à Nico, sans attendre sa réponse** : D204, le vent et la canicule ne sèchent plus la terre (conseil : après l'epic ; s'il préfère maintenant, amender l'epic entre deux sprints).
-**PROCHAIN GESTE** : `sprint_nourriture_racines`, relecture des kickoffs (scrummaster, mission 3), commit, « Commit de départ », `en cours`, quota, `/sprint-auto`.
+Découvertes triées, sprint `conforme`.
+**L'epic est amendé, 2026-12-24, sur la réponse de Nico (DEC-39)** : la terre doit sécher selon la chaleur, le ciel et le vent. Un petit sprint neuf, `sprint_air_qui_seche`, passe AVANT `sprint_nourriture_racines`. Il ferme D204 et rouvre la voie à D107.
+**PROCHAIN GESTE** : 1. finir et commiter la relecture des kickoffs de `sprint_nourriture_racines` (scrummaster, mission 3), qui reste `à faire` ; 2. `/conception` de `sprint_air_qui_seche` dans l'epic : exigences neuves (à partir d'EX-46), kickoffs, ligne au tableau des sprints ; 3. le testeur écrit les tests de ces exigences sur le jeu actuel, avant le code ; 4. `/sprint-auto`.
+La formule d'avant existe encore, `demande_climatique` (`sim/engine/transpiration.py`) ; calcul des effets : `/tmp/claude-1000/s/101894282272/scratchpad/air.py`. La moyenne de l'année ne doit pas bouger, pour ne pas défaire EX-9 à EX-18.
 Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.

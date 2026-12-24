@@ -108,3 +108,10 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - **Options** : A, on compte jusqu'au moment où la terre s'éclaircit à l'écran, 0,7 de la réserve ; B, on garde la réserve pleine, lue en moyenne sur la tuile, comme le premier test
 - **Conseil** : A. C'est ce que Nico voit, et les deux façons de lire donnent alors le même résultat. Proposé après avoir vu les chiffres.
 - **Réponse de Nico** : A. On compte jusqu'au moment où la terre s'éclaircit à l'écran, 0,7 de la réserve.
+
+### DEC-39 — La terre doit-elle sécher selon le temps qu'il fait, et pas seulement selon la saison ?
+- **État** : prise le 2026-12-24
+- **Pourquoi** : depuis l'eau sur trois étages, ce que l'air boit suit une moyenne par semaine de l'année. La chaleur, le ciel et le vent n'y changent plus rien, alors que Nico l'avait accordé en juin (D37). Perte écrite dans une consigne de codeur, sans lui être dite. Avec l'ancienne formule, une semaine de canicule tirerait 1,30 fois l'eau d'une semaine d'été moyenne, une semaine d'orage 0,80 fois ; un coin tout à fait à l'abri 0,85 fois celle d'un coin en plein vent, par vent fort [calcul hors jeu, dix ans, graines 42, 7, 2026 ; 14 semaines de canicule seulement].
+- **Options** : A, le remettre maintenant, avant le sprint de la nourriture ; B, après l'epic
+- **Conseil** : A. L'orchestrateur avait d'abord conseillé B, à tort : les quatre sprints qui restent se règlent sur cette eau, il faudrait les revérifier.
+- **Réponse de Nico** : « l'eau devrait sécher en fonction du temps, chaleur et vent, je ne comprends pas pourquoi ça n'est plus le cas ». Donc A : la chaleur, le ciel et le vent de la semaine pèsent de nouveau, à l'abri d'une haie la terre sèche moins.
