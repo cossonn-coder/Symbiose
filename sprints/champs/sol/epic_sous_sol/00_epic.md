@@ -37,6 +37,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | conforme | `04696ce2` |
+| `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | à faire | |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -46,6 +47,7 @@ Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
 2. **trois_profondeurs, l'eau** : profils par graine de monde (DEC-5, DEC-6), eau sur trois étages, drainage par le fond, arrosoir 40 mm, soif lue sur l'eau reçue, couleur de la terre, rives,
    réglages de la sphaigne ET du rossolis (`temp_min_growth` 0 °C, `photo_max` 2,5 : EX-17 en dépend). DEC-9 y est à l'essai.
+2 bis. **air_qui_seche** (DEC-39, ajouté le 2026-12-24) : chaleur, ciel et vent sur la terre et les plantes, l'air des racines sur l'argile, drainer et dériver qui disent vrai.
 3. **nourriture_racines** : minéraux sur trois étages, lessivage vers le milieu, retour des minéraux ralenti, froid et phosphore, feuilles pourpres, racines vivantes (DEC-17, budget à mesurer ici), gène de profondeur (DEC-24).
 4. **reseaux_fongiques** : quatre réseaux, paie, moutarde, sorties décalées (DEC-19 à 23, DEC-30). EX-20 (pourpre) y est rejouée, le phosphore reçu change.
 5. **releve_vivaces** : graines, touffes, gel, menu des ravageurs, pieds, rosettes filles du rossolis ; EX-32 (parasite à dix ans) ; accélère la faune en dernier (DEC-3).
@@ -102,6 +104,8 @@ Ce que porte chacun :
 | hors use case | La mare baisse l'été et se remplit l'hiver, sans jamais sécher [cinq ans, graines 42, 7, 2026]. Les aulnes sont passés au nord de la mare, la sphaigne et le rossolis au sud, au soleil (DEC-11). La mare garde-t-elle bien l'air vrai l'été ? | profondeurs 04 |
 | hors use case | L'arrosoir verse ses 10 litres : le haut se remplit d'un coup, le reste descend. L'automate arrose-t-il assez (seuil 0,4 de la réserve, 0,5 essayé) ? | profondeurs 04 |
 | UC-9 | Banc `deux_terres`, ou un jardin avec sable et argile : sous une longue pluie, le sable garde de l'air mais perd son azote. À nourriture égale il gagne (1,4 fois l'argile) ; avec une terre ordinaire il perd (0,8 fois) [banc, n=3 graines]. Est-ce l'histoire que tu veux voir ? | profondeurs 05 |
+| UC-7 | Le bambou prend toute la tuile NO : 84 à 146 pieds à six ans, 1 ou 2 autres plantes [graines 42, 7, 2026]. Le freiner est l'affaire de `sprint_releve_vivaces` : à regarder après lui. | audit |
+| UC-3 | La terre craquelle l'été sur 46 à 82 % des parcelles la première année, 60 à 91 % la deuxième, alors que 2 à 22 % des plantes seulement manquent d'eau [graines 42, 7, 2026] : elles boivent dessous. Le signe crie-t-il trop ? | audit |
 | UC-3 | La terre dit quand arroser : sombre quand elle est mouillée, claire quand elle sèche, craquelée quand elle a perdu plus de la moitié de son eau. Le premier été, 48 à 81 % des parcelles craquellent [graines 42, 7, 2026] : est-ce trop ? | profondeurs 06 |
 | UC-4 | Le jardin est sombre tout l'hiver, 97 à 99 % des parcelles mouillées [deux ans, graines 42, 7, 2026] : trop triste ? La terre sombre se lit-elle encore sous la pluie ? | profondeurs 06 |
 | UC-3 | Moins de plantes fanées qu'avant la correction : la moitié de celles qu'on voyait fanées buvaient à leur faim [deux ans, graines 42, 7, 2026]. Une plante qui a perdu plus de quatre vaisseaux sur dix reste fanée après la pluie. La soif se voit-elle encore assez ? | profondeurs, correction 1 |
@@ -280,8 +284,7 @@ Découvertes triées, sprint `conforme`.
 **Audit « travail » : rouges dits à Nico le 2026-12-24** (« dériver », EX-18, vent) ; il n'a pas répondu dessus.
 **Audit d'étape fini** : `audit/audit_2026-12-24.md`, quatre rouges confirmés. À DIRE à Nico au réveil : le rouge neuf (les plantes étouffent sur l'argile), les quatre décisions prises sans lui (DEC-40 à 43), et que la mémoire du sol n'était PAS une perte cachée (modèle qu'il a validé le 2026-12-22 ; je lui avais dit le contraire).
 **PROCHAIN GESTE**, dans l'ordre :
-1. Figer `sprint_air_qui_seche` (`sprints/champs/sol/sprint_air_qui_seche/`), quatre tronçons : **01** la soif de l'air suit chaleur, ciel et vent, pour la terre ET les plantes ; **02** l'air des racines (DEC-42) ; **03** pont, bancs, gestes et textes (drainer, dériver) ; **04** vue Godot.
-   Exigences neuves à partir d'EX-46, ligne au tableau AVANT `sprint_nourriture_racines`, doc `docs/champs/sol/conception_air_qui_seche.md`.
+1. FAIT : `sprint_air_qui_seche` figé (quatre tronçons, EX-46 à EX-50, doc `docs/champs/sol/conception_air_qui_seche.md`).
 2. Le testeur écrit les tests de ces exigences sur le jeu actuel, avant le code ; puis `/sprint-auto`, `/verifier`, tri, §3 g.
 3. `sprint_nourriture_racines` : ajouter EX-18 avec la nourriture du jardin (DEC-40), l'allée pauvre qui se sent (audit jeu, 5), DEC-43 est prise ; recopier golden, population et pont dans son `00_etat.md`.
 **Essai dans la copie du moteur, 2026-12-24** (`/tmp/claude-1000/s/101894282272/scratchpad/proto_air/`, copie `v2` = la plus récente, réglages `sim/soif_air.py` et `fields/sous_sol/eau.py`) :

@@ -227,7 +227,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : croissance et réserves de neuf plantains sur sable et neuf sur argile, printemps très pluvieux puis été sans pluie
+- **Observer** : croissance et réserves de neuf plantains sur sable et neuf sur argile, printemps très pluvieux puis été sans pluie, à nourriture égale (les deux terres au plafond d'azote, DEC-40)
 - **Où** : `plants[].bilan` (sucres gagnés dans la semaine), à ajouter au pont par `sprint_trois_profondeurs` ; temps imposé : option `temps_impose` de `init`, à ajouter au pont par `sprint_trois_profondeurs`
 - **Monde** : banc `deux_terres`
 - **Graines** : 42, 7, 2026
@@ -584,4 +584,69 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 26 semaines
 - **Seuil** : affaibli : au moins 5 % de réserves en moins avec le parasite ; sain : écart < 0,001
+- **État** : à tester
+
+### EX-46 — Une canicule vide la terre plus vite qu'un beau temps ordinaire
+- **Sert** : UC-3
+- **Sprint** : `sprint_air_qui_seche`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau du haut, moyenne des tuiles hors mare, dans deux parties jumelles : pluie imposée les semaines 12 et 13, puis canicule dans l'une et beau temps dans l'autre les semaines 14 et 15 ; eau perdue de la semaine 13 à la semaine 15
+- **Où** : `fields` → `eau_haut` ; option `temps_impose` de `init`, genres `canicule` et `beau` à ajouter au pont par `sprint_air_qui_seche`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 6 semaines
+- **Seuil** : eau perdue sous la canicule ≥ 1,10 fois celle du beau temps, pour chaque graine
+- **État** : à tester
+
+### EX-47 — À l'abri du vent, la terre garde son eau plus longtemps
+- **Sert** : UC-3
+- **Sprint** : `sprint_air_qui_seche`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau du haut des parcelles abritées (vent local sous la moitié du plus fort du jardin, tuiles hors mare), après pluie imposée les semaines 12 et 13 puis grand vent les semaines 14 et 15, comparée aux mêmes parcelles du même jardin ouvert sans abri
+- **Où** : `fields` → `eau_haut` et `vent` ; `temps_impose`, genre `vent` ; option `sans_abri` de `init` (le vent souffle partout pareil pour ce qui est de sécher, tout le reste est identique) ; les deux à ajouter au pont par `sprint_air_qui_seche`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 6 semaines
+- **Seuil** : en semaine 15, l'eau restante à l'abri ≥ 1,10 fois la même sans abri, pour chaque graine
+- **État** : à tester
+
+### EX-48 — Sur l'argile ordinaire, les plantes n'étouffent plus
+- **Sert** : UC-4
+- **Sprint** : `sprint_air_qui_seche`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : part des plantes vivantes des tuiles d'argile, tuile de la mare exclue, qui portent le signe `asphyxie`, relevée chaque semaine
+- **Où** : `plants[].leaf_symptoms`, signe `asphyxie` ; `world.tiles[].soil`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 156 semaines, ans 2 et 3
+- **Seuil** : ≤ 10 % en moyenne sur les deux ans, pour chaque graine
+- **État** : à tester
+
+### EX-49 — L'argile punit encore une très longue pluie, le sable non
+- **Sert** : UC-9
+- **Sprint** : `sprint_air_qui_seche`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : part des plantes vivantes qui portent le signe `asphyxie`, sur les tuiles d'argile et sur les tuiles de sable, tuile de la mare exclue, après pluie imposée des semaines 11 à 26
+- **Où** : `plants[].leaf_symptoms`, signe `asphyxie` ; `temps_impose`, genre `pluie`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 16 semaines
+- **Seuil** : en semaine 26, argile ≥ 10 % et sable ≤ 5 %, pour chaque graine
+- **État** : à tester
+
+### EX-50 — Drainer rend l'air à une terre gorgée
+- **Sert** : UC-4
+- **Sprint** : `sprint_air_qui_seche`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau du haut d'une parcelle d'argile gorgée (au-dessus de 1,05 après six semaines de pluie imposée, sans flaque), juste après le geste, et une semaine plus tard contre la même parcelle non drainée
+- **Où** : geste `drainer` ; `fields` → `eau_haut` ; `temps_impose`, genres `pluie` puis `beau`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 8 semaines
+- **Seuil** : juste après : ≤ 1,00 ; une semaine après : plus basse que sans le geste
 - **État** : à tester

@@ -39,14 +39,14 @@ de garder ses vivaces et ses arbres dix ans, sans jardinier.
 - **Situation** : plusieurs semaines sèches, sans arrosage.
 - **Nico fait** : il regarde la terre et les plantes, semaine après semaine.
 - **Nico voit** : le dessus sèche d'abord ; les plantes à racines courtes flétrissent avant celles qui vont au fond.
-- **Exigences** : EX-9, EX-10, EX-11, EX-12, EX-22, EX-41, EX-44
+- **Exigences** : EX-9, EX-10, EX-11, EX-12, EX-22, EX-41, EX-44, EX-46, EX-47
 
 ### UC-4 — Après les grosses pluies
 - **Situation** : un printemps ou un automne très arrosé, sur des tuiles de sable, de terre et d'argile.
 - **Nico fait** : il regarde la terre sécher, loin de la mare et près de la rivière.
 - **Nico voit** : la terre sombre s'éclaircit, le sable d'abord, l'argile en dernier ; plus de plantes noyées sur une tuile ordinaire ; les rives ne sont
   plus à sec ; la mare et ses plantes de tourbe restent.
-- **Exigences** : EX-13, EX-14, EX-15, EX-16, EX-17, EX-44
+- **Exigences** : EX-13, EX-14, EX-15, EX-16, EX-17, EX-44, EX-48, EX-50
 
 ### UC-5 — Je bêche là où vivent les champignons
 - **Situation** : une terre jamais travaillée, avec un réseau bien installé.
@@ -76,4 +76,4 @@ de garder ses vivaces et ses arbres dix ans, sans jardinier.
 - **Situation** : une tuile de sable et une tuile d'argile, la même espèce plantée dans les deux, même temps qu'il fait.
 - **Nico fait** : il laisse passer une saison pluvieuse, puis une saison sèche, sans intervenir.
 - **Nico voit** : deux histoires différentes : le sable pardonne la pluie et punit la sécheresse, l'argile fait l'inverse.
-- **Exigences** : EX-3, EX-4, EX-18, EX-19, EX-44
+- **Exigences** : EX-3, EX-4, EX-18, EX-19, EX-44, EX-49

@@ -40,6 +40,11 @@ Ordre du tick (`sim/engine/boucle.py`) : `_passe_milieu` sur toutes les tuiles (
 - De la place : `matiere_organique.py` 165, `cellules.py` 221, `eau.py` 163, `prelevement.py` 78, `boire.py` 86, `nutrition_plante.py` 40, `semiologie.py` 92, `caracteres.py` 118, `racines_pont.py` 20, `eau_pont.py` 32, `bancs/sous_sol.py` 88.
 - Fichiers neufs : `fields/sous_sol/mineraux.py` (01), `tools/simserver/mineraux_pont.py` et `bancs/racines.py` (04).
 
+## Ajouts de l'audit du 2026-12-24 (à intégrer aux kickoffs à la prochaine relecture)
+- **DEC-40** : mesurer aussi EX-18 avec la nourriture du jardin (azote d'ouverture : sable 0,6, argile 1,2) et la donner dans le carnet, 04. Aujourd'hui 0,51 fois au printemps [une mesure].
+- **DEC-43 = A** : corriger la terre du dessus ne sert qu'aux racines du haut. Tranché, sans Nico, à confirmer à la recette.
+- **L'allée pauvre ne se sent pas** (DEC-14) : `richesse` (`fields/sous_sol/cellules.py` l. 244) divise la terre hors tuile par l'équilibre de l'allée elle-même, donc elle paraît pleine à 99 %. La rapporter à une terre ordinaire, au 01 ; vérifier que les pommiers du bord n'en sont pas affamés (EX-5).
+
 ## Relu au code le 2026-12-24
 Rien du sprint n'était déjà fait. Aucune décision contredite. Les pistes marquées « non essayée » dans les kickoffs sont à vérifier avant de bâtir dessus.
 
