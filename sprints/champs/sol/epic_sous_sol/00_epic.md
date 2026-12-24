@@ -98,6 +98,22 @@ Ce que porte chacun :
 | profondeurs 03 | 38 % | 53 % | 31 % | 33 % |
 | profondeurs 04 (avec les échanges de Nico au milieu) | 53 % | 64 % | 33 % | 35 % |
 
+## Arrêts de l'epic
+Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
+
+| N° | Arrêt | Reprise | Durée | Où | Raison | Reparti grâce à |
+|---|---|---|---|---|---|---|
+| 1 | 23/12 18:31 | 18:35 | 4 min | ligne de base | trois questions à Nico, dont DEC-34 et DEC-35 : des seuils d'exigences mal posés, vus seulement en les jouant sur le jeu | réponse de Nico |
+| 2 | 23/12 18:38 | 18:42 | 4 min | ligne de base | quota de 5 h épuisé | réveil automatique |
+| 3 | 23/12 20:53 | 22:20 | 1 h 27 | commun 03 | téléphone en veille, SSH coupé, Claude et son codeur tués | Nico retape `/epic` |
+| 4 | 23/12 23:18 | 24/12 00:05 | 47 min | commun 04 | même cause | Nico : « vas y » |
+| 5 | 24/12 00:15 | 00:16 | 1 min | commun 04 | session changée pour passer dans `tmux`, codeur perdu | Nico retape `/epic` |
+| 6 | 24/12 02:11 | 08:02 | 5 h 51 | verdict du sprint commun | question DEC-36 : EX-5 ne disait pas où poser le compost ; Nico dormait | réponse de Nico |
+| 7 | 24/12 10:56 | 11:01 | 5 min | profondeurs, entre 04 et 05 | alerte « contexte bas » : la règle demande de s'arrêter et d'attendre `/compact` | Nico : `/compact` puis `/epic` |
+
+Total 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
+Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil.
+
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
 - Une semaine : 843 ms en an 4 [VM, n=3 graines], contre 616 ms en an 1 [VM, n=3 graines].
@@ -219,6 +235,7 @@ Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2
 DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac partagé entre les parcelles d'en face où l'arbre puise, seuil 5 % ; le geste qui étale est en dette (D198). **Aucune question n'attend Nico.** Vérifié de nouveau le 2026-12-24 : les cinq exigences tenues, conforme (`verif/verdicts_2026-12-24_sprint_sous_sol_commun_2.md`). Découvertes triées le 2026-12-24.
 `sprint_trois_profondeurs` : consignes relues le 2026-12-24, ouvert. **Tronçons 01 à 04 faits, vérifiés, commités et poussés le 2026-12-24** (golden `5dabf913…`, population `28f6db08…`, pont encore 0.6.51). Aucun agent en route, aucune question n'attend Nico.
 **Prochain geste** : quota, puis `/sprint-auto sprint_trois_profondeurs`, dans l'epic, au tronçon 05 (`05_pont_temps_impose_et_banc.md`), puis 06 (vue Godot), fin de sprint (journal, coût, push), puis `à vérifier`.
+**À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
 Pour relire vite un tronçon : rejouer en parallèle (`xargs -P 6`) golden, population, vigueur et les suites nommées dans le carnet. `test_automate_determinisme` dépasse deux minutes : lancer ses sept fonctions séparément. Consigne des codeurs : celle de `/sprint-auto` §2a et §1bis, plus « tu es seul à coder,
 pas de sous-agent, suites en parallèle, aucun script de `verif/`, aucun seuil déplacé ».
 Marges minces à surveiller au verdict : EX-10 en graine 42 (2 semaines pour 2 exigées), EX-11 en graine 42 (82 % pour 80). Pour le testeur, si EX-14 sort « non observable » : relire l'exigence, son test veut un haut à 1 sur sable juste après la pluie. Commit de départ passé de `360c2448` (vrai début du sprint) à `8a7f46a3` (les verdicts) : le testeur y a repris son test, aucun codeur n'a tourné depuis.
