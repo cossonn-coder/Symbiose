@@ -20,6 +20,7 @@ from sim.reproduction import (find_father, heredite, child_expression,
                               is_seed_bearing, graine_fertile,
                               recrue_par_fruits)
 from sim.capacite import recrutement_bloque
+from sim.clonal import COUVERTURE_SATURATION
 from sim.tempo import declin_senescent
 from sim.growth import est_etiole
 from .fin_de_cycle import fin_de_cycle, semer_fin_de_cycle
@@ -240,7 +241,9 @@ class MortaliteMixin:
              archétypes se ressèment via _succession, qui échantillonne le pool.
 
         Le recrutement reste gated par la lumière (un semis a besoin d'un gap ;
-        sous canopée fermée → auto-limitation, pas de climax galopant).
+        sous canopée fermée → auto-limitation, pas de climax galopant) et par la
+        place en SURFACE : une tige, ou un tapis bas fermé. Jamais par les racines
+        des voisines (sous-sol commun ④).
         Déterministe (_hash_noise / hash_gauss).
         """
         log = []
@@ -250,11 +253,9 @@ class MortaliteMixin:
         if recrutement_bloque(tile):
             return [f"    ⚠ cap perf tuile {tile.tile_id} atteint (reproduction gelée)"]
         seed = self.game_state.get("seed", 42)
-        occupied: set[tuple] = set()
-        for p in tile.plants:
-            if p.is_alive:
-                occupied.update(p.root_plots)
-                occupied.add(p.position)
+        # Parcelles où une tige est debout. HISTORIQUE (avant sous-sol commun ④) :
+        # l'ensemble `occupied` ajoutait `p.root_plots`, toutes les parcelles des racines.
+        tiges = {p.position for p in tile.plants if p.is_alive}
         radius_plots = int(RESEED_RADIUS_CM // 50) + 1
 
         for parent in list(tile.plants):
@@ -319,7 +320,10 @@ class MortaliteMixin:
                 rayon = radius_plots
                 best, best_light = None, 0.35   # seuil de viabilité d'un semis
             for (r, c) in sorted(tile.plots_within_radius(pr, pc, rayon)):
-                if (r, c) in occupied or not tile.is_valid_plot(r, c):
+                if (r, c) in tiges or not tile.is_valid_plot(r, c):
+                    continue
+                # Tapis bas fermé : même seuil que les ramets (`sim/clonal.py`).
+                if eco.couverture_sol.at_plot(r, c) >= COUVERTURE_SATURATION:
                     continue
                 light = eco.lumiere.at_plot(r, c)
                 if light > best_light:
@@ -330,8 +334,7 @@ class MortaliteMixin:
                     child.genes = g_child
                     child.F = f_child
                     child.expression.update(e_child)   # priming direct (mère vivante, ④)
-                    occupied.add(best)
-                    occupied.update(child.root_plots)
+                    tiges.add(best)
                     # Autofécondé ⇔ F > 0 (D139 ② : le choix se fait dans
                     # `heredite`, même quand un père est à portée).
                     tag = "auto" if father is None or f_child > 0.0 else (

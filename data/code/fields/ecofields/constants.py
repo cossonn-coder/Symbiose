@@ -379,6 +379,8 @@ WORM_DECOMP_BONUS = 0.25   # densité ver [0,1] → bonus additif à `speed` (kn
 #      ÉTOUFFE la levée spontanée des pionnières (`succession`) : bénéfice permacole réel.
 #      Gate DÉTERMINISTE (pas de RNG) sur la seule germination férale (pas les grains
 #      plantés, qui restent un geste délibéré du joueur).
+#      Les graines SEMÉES n'ont pas ce couperet : le tapis les freine en
+#      (1 − couverture), par `niche_index` (la place en surface, sous-sol commun ④).
 # PLACEHOLDERS, calibrage F5 / bancs d'essai.
 COUVERTURE_EVAP_FRAC     = 0.4   # part du chemin evap→1.0 (rétention) à couverture pleine
 COUVERTURE_ADVENTICE_SEUIL = 0.5  # couverture au-delà de laquelle la germination férale est ÉTOUFFÉE (cutoff dur). ABAISSÉ 0.6→0.5 au sprint PERF ③ (vis A) : combiné à la réponse graduée (1−couverture)**COUVERTURE_GERM_EXP de `succession`, resserre le recrutement jusqu'au plateau de N (capacité de charge émergente, cf. sim/succession)

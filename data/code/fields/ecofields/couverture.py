@@ -9,8 +9,10 @@ Mixin de comportement d'`EcoFields` (comme hydrologie/ticks). Aucun état propre
 opère sur `self`. Un SEUL balayage des plantes/tick (jamais un sweep de grille —
 perf : le LightField pèse déjà 53 % du CPU). Le champ est LU par :
   (a) l'évaporation (`hydrologie.tick_hydrology`) — sol couvert = moins d'évaporation ;
-  (b) la germination férale (`sim/succession`) — couvert dense = adventices étouffées ;
-  (c) [tronçon ②] le gate d'établissement du clonal (auto-limitation + cap perf).
+  (b) toute levée (`sim/succession`) — couvert dense = adventices étouffées, et graines
+      semées qui patientent : c'est la PLACE EN SURFACE (sous-sol commun ④) ;
+  (c) le gate d'établissement du clonal (auto-limitation + cap perf) et des recrues
+      directes (`_reproduction`), au même seuil.
 
 Règle de couches : `fields` n'importe pas `sim`. Les plantes sont passées en
 argument (comme `tick_light`) ; on ne lit d'elles QUE de la géométrie et la strate

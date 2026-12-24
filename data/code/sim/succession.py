@@ -47,7 +47,30 @@ COUVERTURE_GERM_EXP = 4.0
 # PRESSION férale, flux → contrainte, pas de bonus direct sur les plantes). Calibré
 # 8 tuiles (tools/diag_population + _mesure) → voir CONCEPTION_EQUILIBRE_INVASION §7.
 # 1.0 = comportement historique (2 tuiles) ; < 1 = pression réduite.
-GERM_PRESSION_FERALE = 0.30
+# RECALÉ 0.30 → 0.07 (sous-sol commun ④) : les racines voisines ne refusent plus une
+# graine, et c'étaient elles qui tenaient le nombre. À 0.30 le jardin comptait 2,5 fois
+# plus de plantes à cinq ans [n=3 graines]. 0.07 rend le compte d'avant : +4 %
+# [n=3 graines], −4 % [n=6 graines] ; 0.08 donne +15 % [n=3 graines].
+# PRIX À PAYER : une terre NUE, où aucune racine ne freinait, se couvre plus lentement,
+# 12 plantes contre 30 au bout d'un an, 42 contre 54 au bout de trois, sur 36 m²
+# [n=3 graines].
+GERM_PRESSION_FERALE = 0.07
+
+# Niche (avant pression) sous laquelle une parcelle est passée sans tirage : 0.01 / 0.30,
+# les mêmes parcelles qu'avant ④.
+NICHE_NEGLIGEABLE = 0.033
+# Niche (avant pression) qu'il faut à une HERBE SAUVAGE pour lever : lumière, terre
+# remuée, sol jeune, tapis ouvert. Ce seuil existait sans être dit : `niche < 0.01` jugé
+# après la pression, donc 0.033 à 0.30 et 0.143 à 0.07. Il ferme les trois quarts des
+# parcelles sous les couronnes [n=3 graines, 2 ans] ; il y lève pourtant 170 herbes
+# contre 73 avant ④ [n=3 graines, 3 ans].
+# ESSAYÉ SANS LUI (0.033) : il faut alors 0.03 de pression pour garder le compte, et la
+# terre nue ne porte plus que 6 plantes au bout d'un an [n=3 graines] ; le sol s'y gorge
+# d'eau (`test_parasite`), un potager neuf reste vide (`test_maitrise_detection`).
+NICHE_MIN_FERALE = 0.143
+# Pression sur les ANNUELLES DU JARDIN qui se ressèment (`_ressemis`) : restée à 0.30, le
+# recalage des herbes sauvages ne les regarde pas.
+PRESSION_RESSEMIS = 0.30
 
 # Placement sous-plot des germinations FÉRALES (sprint MODÈLE SPATIAL ①). Marge en
 # cm garantissant que le plot-foyer reste inchangé : l'offset est borné à
@@ -345,19 +368,16 @@ def _germer(tile, eco, plant_class: type, r: int, c: int, seed: int, week: int,
 
 
 def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
-                             occupied_roots: set, niche_mult: float,
-                             hash_canal: int) -> list[str]:
+                             niche_mult: float, hash_canal: int) -> list[str]:
     """Lève les graines DÉPOSÉES par le joueur (`planter`) AVANT le balayage des
-    adventices. Pour chaque plot LIBRE portant un `GrainEnAttente` et dont la niche
+    adventices. Pour chaque plot portant un `GrainEnAttente` et dont la niche
     est favorable, lève la PLUS ANCIENNE (FIFO) : crée la plante via
     `tile.add_plant`, lui donne ses gènes PROPRES (PAS de `sample_genes`) et
     transmet le tag `cultive` (`marquer_replante`, par avatar — cultivé vs féral,
-    §9.4). Déterministe (réutilise le hash de niche, aucun RNG). Un plot occupé → la
-    graine PATIENTE (Q4) ; elle lèvera quand le plot se libérera.
+    §9.4). Déterministe (réutilise le hash de niche, aucun RNG). Un tapis de plantes
+    basses fermé → la graine PATIENTE ; elle lèvera quand le tapis s'ouvrira.
 
-    `occupied_roots` est MUTÉ (les plots de la plante levée s'y ajoutent) → le
-    balayage adventices qui suit ne re-germe pas sur le plot pris. VIDE au repos
-    (`grains_en_attente` vide) → court-circuit immédiat, golden inchangé."""
+    VIDE au repos (`grains_en_attente` vide) → court-circuit immédiat."""
     if not tile.grains_en_attente:
         return []                              # cas nominal du golden : rien à lever
     # Import local : couplage event-driven (uniquement sur le chemin « planté »),
@@ -381,15 +401,16 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
             continue
         # Verrou d'occupation LEVÉ (compétition intra-plot, Q1/Q4) : un grain lève
         # même sur plot occupé — la cohabitation est décidée par les champs réels
-        # (lumière-sol ombragée + sol établi déjà dans niche_index), pas par un
-        # terme « occupation » artificiel. `occupied_roots` reste lu pour la
-        # densité racinaire voisine et MUTÉ après chaque levée (anti
-        # double-germination intra-tick sur la même position).
-
-        neighbors = tile.neighbors(r, c)
-        root_density = sum(
-            1 for nr, nc in neighbors if (nr, nc) in occupied_roots
-        ) / max(len(neighbors), 1)
+        # (lumière-sol ombragée, tapis bas, sol établi, tous dans niche_index), pas
+        # par un terme « occupation » artificiel.
+        # La place se compte en SURFACE (sous-sol commun ④) : le tapis de plantes
+        # basses de la parcelle, déjà borné à [0,1] par son champ. Ni les racines
+        # (elles se partagent la terre) ni la couronne d'un arbre (elle fait de
+        # l'ombre, lue par `light`).
+        # HISTORIQUE (avant ④), part des voisines où passait une racine :
+        #   root_density = sum(1 for nr, nc in tile.neighbors(r, c)
+        #                      if (nr, nc) in occupied_roots) / 6
+        tapis = eco.couverture_sol.at_plot(r, c)
 
         light       = eco.lumiere.at_plot(r, c)
         disturbance = eco.disturbance.at_plot(r, c)
@@ -410,7 +431,7 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
             continue
 
         niche = eco.seed_bank.niche_index(
-            r, c, light, root_density, disturbance, soil_deep
+            r, c, light, tapis, disturbance, soil_deep
         ) * niche_mult
 
         # Escompte la lumière requise par la tolérance à l'ombre du grain (Q6,
@@ -491,8 +512,6 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
                 plant_class, seed, week, r, c, new_plant.x_cm, new_plant.y_cm)
         if grain.expression:                   # priming hérité (④) : la graine naît pré-armée
             new_plant.expression.update(grain.expression)
-        occupied_roots.update(new_plant.root_plots)
-        occupied_roots.add(new_plant.position)
         if grain.cultive:
             marquer_replante(game_state, grain.player, tile.tile_id, r, c)
         # Format lu par les voix (⑦) : « (planté) » pour le joueur, sinon
@@ -510,7 +529,7 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
     Succession écologique — germination des adventices sur niches libres.
 
     Pour chaque plot sans plante vivante :
-      1. Calcule l'indice de niche (lumière, racines, perturbation, sol)
+      1. Calcule l'indice de niche (lumière, tapis bas, perturbation, sol)
       2. Tirage déterministe via hash(seed, week, r, c)
       3. Si germination → spawn de l'adventice correspondante
 
@@ -527,13 +546,6 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
     arch_tolerance = {a: cls.shade_tolerance_base()
                       for a, cls in WEED_CATALOGUE.items()}
 
-    # Index des plots occupés (racinaire)
-    occupied_roots: set[tuple] = set()
-    for p in tile.plants:
-        if p.is_alive:
-            occupied_roots.update(p.root_plots)
-            occupied_roots.add(p.position)
-
     # Backstop PUR-perf (sprint PERF ③) : si la tuile a atteint le cap dur, on gèle
     # TOUT recrutement de ce tick (grains plantés + adventices férales). Disjoncteur
     # anti-pathologie, jamais atteint en jeu normal (cf. sim/capacite.py) → en
@@ -545,8 +557,7 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
     # Levée des graines plantées (event-driven) AVANT les adventices : un grain
     # déposé a priorité sur la germination spontanée du plot.
     log += _lever_grains_en_attente(game_state, tile, eco, week, seed,
-                                    occupied_roots, niche_mult=1.0,
-                                    hash_canal=week * 7 + 50)
+                                    niche_mult=1.0, hash_canal=week * 7 + 50)
 
     # Banc « monde propre » (sprint équilibre invasion ①, D69) : coupe la
     # germination férale SPONTANÉE. Les grains PLANTÉS ont déjà levé ci-dessus —
@@ -594,19 +605,17 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             if paillage >= PAILLAGE_GERM_SEUIL:
                 continue
 
-            # Densité racinaire voisine normalisée
-            neighbors = tile.neighbors(r, c)
-            root_density = sum(
-                1 for nr, nc in neighbors if (nr, nc) in occupied_roots
-            ) / max(len(neighbors), 1)
-
             light       = eco.lumiere.at_plot(r, c)
             disturbance = eco.disturbance.at_plot(r, c)
             soil_deep   = eco.soil_memory_deep.at_plot(r, c)
             fertilite   = eco.fertilite_index(r, c)
 
+            # Tapis passé à 0 : il ferme déjà la fenêtre juste dessous, en
+            # (1 − couverture)**COUVERTURE_GERM_EXP ; le compter ici aussi le compterait
+            # deux fois. Les racines voisines ne refusent plus rien (sous-sol commun ④ ;
+            # avant, le même `root_density` que pour les graines semées).
             niche = eco.seed_bank.niche_index(
-                r, c, light, root_density, disturbance, soil_deep
+                r, c, light, 0.0, disturbance, soil_deep
             )
 
             # Vis A — frein de recrutement GRADUÉ par la couverture (sprint PERF ③) :
@@ -615,7 +624,6 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             # calibrée). Plot nu (couverture=0) → ×1.0 (golden neutre au démarrage) ;
             # tapis dense → fenêtre quasi fermée bien avant le seuil dur.
             niche *= (1.0 - couverture) ** COUVERTURE_GERM_EXP
-            niche *= GERM_PRESSION_FERALE   # base de la vague férale (②, D69)
             # Frein GRADUÉ du paillage (③, D69) — sous le seuil dur, la fenêtre de
             # germination férale rétrécit ∝ (1 − paillage) : plus le mulch est épais,
             # moins la graine férale lève, jusqu'à l'extinction au seuil. Paillage=0
@@ -628,7 +636,7 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             # repos (nature "") → NATURE_NEUTRE → ×1.0 → golden INTACT.
             niche *= (1.0 - eco.nature_at(r, c)["allelo"] * paillage)
 
-            if niche < 0.01:
+            if niche < NICHE_NEGLIGEABLE:
                 continue
 
             # Fenêtre pH par espèce candidate (tronçon ⑤) : cloche de l'archétype
@@ -679,11 +687,12 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
                 eco.inoculum.total(r, c), INOC_MOLENE_SEUIL, 2.0 * INOC_MOLENE_SEUIL)
 
             # Priorité écologique : sol pauvre → fixatrice, sinon ordre standard
+            niche_tirage = niche * GERM_PRESSION_FERALE   # base de la vague férale (②, D69)
             candidates = eco.seed_bank.germination_candidates(
-                r, c, seed, week, niche, light=light,
+                r, c, seed, week, niche_tirage, light=light,
                 arch_tolerance=arch_tolerance, arch_ph=arch_ph, arch_temp=arch_temp,
                 arch_allelo=arch_allelo, arch_inoculum=arch_inoculum
-            )
+            ) if niche >= NICHE_MIN_FERALE else []
 
             # Choisir l'archétype ∝ maturité du sol (gradient succession), puis
             # l'espèce ∝ son pool (S3, D139 ①d).
@@ -696,7 +705,9 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
                 # Aucun archétype ne lève → les annuelles du jardin se ressèment
                 # depuis leur pool (S2, D139 ①d).
                 chosen = None
-                plant_class = _ressemis(eco, r, c, seed, week, niche, light, ph, t_sol)
+                niche_tirage = niche * PRESSION_RESSEMIS
+                plant_class = _ressemis(eco, r, c, seed, week, niche_tirage,
+                                        light, ph, t_sol)
                 if not plant_class:
                     continue
             new_plant = _germer(tile, eco, plant_class, r, c, seed, week, t_sol)
@@ -704,7 +715,7 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
                 quoi = f"arch={chosen}" if chosen else "ressemis"
                 log.append(
                     f"    🌿 Germination : {plant_class.name} @({r},{c}) "
-                    f"[niche={niche:.3f} {quoi}]"
+                    f"[niche={niche_tirage:.3f} {quoi}]"
                 )
 
     return log

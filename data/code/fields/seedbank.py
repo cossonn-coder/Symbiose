@@ -601,23 +601,31 @@ class SeedBank:
                     del cell[cls]
 
     def niche_index(self, r: int, c: int,
-                    light: float, root_density: float,
+                    light: float, tapis: float,
                     disturbance: float, soil_memory_deep: float) -> float:
         """
         Indice de niche libre [0, 1].
 
-        Une niche ouverte = lumière disponible + espace racinaire libre
+        Une niche ouverte = lumière disponible + place libre en surface
                           + perturbation récente + sol encore jeune.
 
         light         : disponibilité lumineuse [0,1] — plein soleil = 1.0 = bonne niche
-        root_density  : fraction de voisins occupés [0,1] — saturé = mauvaise niche
+        tapis         : part de la parcelle couverte par les plantes basses [0,1]
+                        (`couverture_sol`) — tapis fermé = plus de place
         disturbance   : intensité de perturbation [0,1] — élevé = bonne niche
         soil_memory_deep : mémoire profonde [0,1] — sol établi = moins de place
 
-        niche = light * (1-root_density) * disturbance * (1-soil_memory_deep*0.5)
+        niche = light * (1-tapis) * disturbance * (1-soil_memory_deep*0.5)
+
+        La place se compte en SURFACE (sprint sous-sol commun ④) : une racine voisine
+        ne refuse plus une graine, elle freine ensuite la croissance (partage de la
+        terre, `fields/sous_sol`). Une couronne d'arbre ne prend pas de place non plus :
+        elle fait de l'ombre, déjà dans `light`.
+        HISTORIQUE (avant ④) : ce facteur était `root_density`, la part des parcelles
+        voisines où passait une racine. Un pommier fermait ainsi toute sa tuile.
         """
         return (light *
-                max(0.0, 1.0 - root_density) *
+                max(0.0, 1.0 - tapis) *
                 disturbance *
                 max(0.0, 1.0 - soil_memory_deep * 0.5))
 

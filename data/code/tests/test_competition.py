@@ -162,7 +162,8 @@ def test_co_occupation_succession():
     eco.soil_memory_deep.fill(0.0)
     # Banque-sol VIDE partout SAUF au plot occupé : toute germination spontanée
     # ne PEUT survenir que là → si elle survient, elle se co-localise (verrou levé).
-    # (Les voisins restent libres → root_density nulle → niche élevée au plot ciblé.)
+    # (Les racines voisines n'y changent rien ; la bourse-à-pasteur ne fait pas tapis ici,
+    # le champ `couverture_sol` n'étant recalculé que par le tick.)
     for r in range(6):
         for c in range(6):
             for a in SEED_ARCHETYPES:

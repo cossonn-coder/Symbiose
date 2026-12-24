@@ -8,7 +8,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 | 01 | `01_boucle_en_deux_temps.md` | INCHANGÉ (`bce813af…`) | fait le 2026-12-23 |
 | 02 | `02_cellules_et_partage.md` | re-figé (`9ad34c6c…`), annoncé | fait le 2026-12-23 |
 | 03 | `03_tout_suit_les_racines.md` | re-figé (`a2ffc92d…`), annoncé | fait le 2026-12-23 |
-| 04 | `04_place_en_surface.md` | re-figé, annoncé | à faire |
+| 04 | `04_place_en_surface.md` | re-figé (`5f4df380…`), annoncé | fait le 2026-12-24 |
 | 05 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
 
@@ -62,6 +62,25 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 - **Pommier de bord** : Qi 0,061 → 0,209, 0,065 → 0,219, 0,047 → 0,167, 0,058 → 0,199 [graines 42, 7, 1, 99 ; semaine 52, 1 pied]. Ce que D195 attendait ; une pomme mangée rend donc davantage de Vigueur.
 - Tailles : `resources.py` 378 (379 avant), `instance.py` 303 : bande de vigilance, une seule responsabilité chacun.
 
+## Fait au 04 (2026-12-24, en trois fois : deux agents coupés, relu et terminé par un troisième)
+- **Graines semées** : troisième facteur de `niche_index` = `couverture_sol` de la parcelle (paramètre renommé `tapis`). **Herbes sauvages** : 0 à la place, le tapis les freine déjà. **Recrues directes** : refusées par une tige (`tiges`)
+  ou par `couverture_sol` ≥ `COUVERTURE_SATURATION`, importé de `sim/clonal.py`. `occupied_roots` et `root_density` n'existent plus, sauf en commentaire.
+- **EX-7** (`tests/test_place_en_surface.py`, 14 vérifications) : 19 levées contre 31, 24 contre 32, 20 contre 27 [graines 42, 7, 2026]. **Marge mince à la graine 42 : 61 % pour 60 exigés.** Quatre autres graines (1, 3, 5, 99) : 64 à 82 %.
+- **`GERM_PRESSION_FERALE` 0,30 → 0,07.** Sans frein des racines et à 0,30 : 2,5 fois plus de plantes à cinq ans [n=3 graines]. À 0,07 : +4 % [n=3 graines], −4 % [n=6 graines] ; à 0,08 : +15 % [n=3 graines].
+- **Le refus caché, trouvé en relisant.** `niche < 0.01` était jugé APRÈS la pression : la baisser fermait en silence les trois quarts des parcelles sous les couronnes aux herbes sauvages (7 % avant) [n=3 graines, 2 ans].
+  Essayé sans ce seuil : il faut alors 0,03 de pression, la terre nue ne porte plus que 6 plantes au bout d'un an [n=3 graines] et deux suites cassent (sol gorgé d'eau, potager sans vie). Le seuil est donc GARDÉ, mais nommé
+  (`NICHE_MIN_FERALE` = 0,143) et expliqué. Herbes sauvages levées sous une couronne : 73 avant, 170 maintenant, 255 sans seuil [n=3 graines, 3 ans].
+- **Annuelles du jardin** (`_ressemis`) : elles lisaient la même pression. Elles gardent la leur, `PRESSION_RESSEMIS` = 0,30, et l'ancien seuil. Banc de 16 bourraches, trois ans : 59 levées contre 20 avant [n=3 graines], sans envahir.
+- **Prix à payer** : une terre NUE se couvre plus lentement, 12 plantes contre 30 au bout d'un an, 42 contre 54 au bout de trois, sur 36 m² [n=3 graines].
+- **Golden** `a2ffc92d…` → `5f4df380…`. Premier écart en semaine 13, une herbe sauvage. L'écart va À L'INVERSE du kickoff, qui attendait des levées en plus : ces deux tuiles sont presque nues, aucune racine n'y freinait, la pression baissée domine.
+  Levées sauvages 35 → 14, plantes 65 → 59 ; lumière au sol +26 %, P +15 %, eau +6 %, matière organique −16 % [2 ans, n=1 monde].
+- **Population** re-figée `768e2eab…` → `898ac9cf…`, même cause : moins d'herbes, donc moins d'hôtes. 20 guildes sur 23 bougent ; pucerons 0,009 → 0,002, campagnol 0,082 → 0,074, limace 0,079 → 0,073 en moyenne [semaine 60, n=1 monde]. Vigueur inchangée.
+- **Cinq ans, `full`, contre le début du sprint, lancés ensemble** (graines 42 / 7 / 2026, an 5 [n=1 partie par graine]) : plantes 281 → 350, 228 → 192, 146 → 140 ; ligneux 17 → 26, 13 → 16, 19 → 18 ; tick 781 → 800, 785 → 770, 745 → 762 ms
+  (+2,4, −1,9, +2,3 %). Les arbres en plus sont surtout de jeunes plants levés de graines tombées ou semées par les bêtes : 85 levées contre 41 [mêmes parties, cinq ans].
+- 187 suites lancées sur le code final (sans `test_epaisseur_500ans`) : rouges = `test_peripherie`, `test_infobulle_vivant` et huit suites de `tests/bancs/`, toutes avec les mêmes échecs que le code du 03. Les 49 bancs tournent [2 semaines, graine 42].
+  `test_parasite` passe de peu : 0,09 de racines perdues pour moins de 0,10 permis, contre 0,06 avant [n=1] ; cause probable, moins d'herbes et un sol plus humide.
+- Tailles : `succession.py` 295, `mortalite.py` 235 ; `seedbank.py` 325 comme avant (vigilance, une seule responsabilité).
+
 ## Vérifié au code le 2026-12-23
 - `sim/engine/boucle.py` (AVANT le 01) : une tuile après l'autre ; les tuiles ne se lisent pas entre elles pendant la boucle (merle, caches, mulot passent après). Étape 8 = `_apply_uptake`.
 - Le golden hache le JOURNAL ligne à ligne et l'état final (`tests/test_golden.py`). Autres empreintes : `tests/population_hash.txt`, `tests/vigueur_hash.txt`.
@@ -89,10 +108,15 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 - **Trouvé au 03** : la vie du sol baisse de 2 à 8 % sur sept graines, monte de 15 % sur la huitième [n=1 partie par graine, 3 ou 5 ans]. Cause probable, non mesurée : sucres perdus sous l'allée, dépôt du pied freiné par la saturation.
 - `test_infobulle_vivant` passe en entier (31/31) si l'on pose une graine dans son faux monde [essai hors dépôt] : une ligne de test à corriger, pas un défaut du jeu.
 - Lire le jardin (voix, champignons) peut créer une cellule hors tuile, à l'équilibre : 208 cellules contre 205 [30 semaines, graine 42]. Ni les plantes ni les champs n'en changent.
+- **Trouvé au 04** : le trèfle recule de 193 à 117 pieds [an 5, n=6 graines, 1 partie chacune], et la menthe s'éteint à la graine 1, la seule où elle tenait encore cinq ans [n=1 partie]. Cause non cherchée.
+- **Trouvé au 04** : huit suites de `tests/bancs/` étaient déjà rouges au 03 et ne figuraient pas aux carnets : `acces_gestes`, `bancs_grimpe`, `biotique`, `climatique`, `edaphique`, `liane_relais`, `nucleation`, `verger_mur`.
+- **Trouvé au 04** : les empreintes golden et population tournent sur des tuiles presque nues ; elles ne voient presque plus de levées sauvages (14 en deux ans) et rien de ce qui se passe au pied d'un arbre.
+- **Trouvé au 04** : rien ne freine plus une herbe sauvage au milieu de plantes hautes, sinon l'ombre. C'est ce qui oblige à baisser la pression partout, terre nue comprise. Un frein par la place des tiges éviterait ce prix : à concevoir, pas à régler.
+- `docs/vegetal/catalogue/conception_competition_intraplot.md` (§ des portes) et `conception_trefle_dominant.md` citent encore `occupied_roots`, `root_density` et la pression 0,30 : à reprendre à la clôture.
 - `docs/meta/architecture.md` décrit encore les racines bornées à la tuile (parts égales) : à reprendre à la clôture.
 
 ## Mesurer
 Monde `full`, automate éteint, graines 42, 7, 2026, lancées ENSEMBLE et en arrière-plan ; charge de la machine par `uptime` seul. Jamais `test_epaisseur_500ans`.
 
 ## §REPRISE
-03 fait, golden re-figé `a2ffc92d…`, population `768e2eab…`. Prochain geste : tronçon 04 (`04_place_en_surface.md`), qui re-fige le golden (levées).
+04 fait, golden re-figé `5f4df380…`, population `898ac9cf…`. Prochain geste : tronçon 05 (`05_pont_et_bancs.md`), golden inchangé. À surveiller au 05 : EX-7 ne passe que de peu à la graine 42 dans le test, et le banc `pied_arbre` sera un autre monde.
