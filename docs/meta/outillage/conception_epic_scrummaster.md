@@ -19,13 +19,14 @@ jour. Un **epic** pense plusieurs conceptions **ensemble**, les fige toutes, pui
 | E7 | Quota : arrêt propre AVANT la fin, reprise automatique, sans contexte incomplet ni encombré. |
 | E8 | La vision d'ensemble est une page interactive, « comme un PowerPoint mais mieux ». Pensée d'abord pour le téléphone ; pour l'écran d'ordinateur depuis le 2026-12-23 (demande de Nico). |
 | E9 | Recette de taille variable, pas de barrières dures : des repères, pas des plafonds. |
+| E10 | Un epic commence par lire les dettes liées au sujet, avant toute question ; chacune est classée dans, en partie ou dehors (2026-12-24). |
 
 ## 3. Les étapes
 Une commande, `/epic <nom ou sujet>` : elle lit l'état et reprend à la bonne étape.
 
 | Étape | Contenu | Sortie |
 |---|---|---|
-| 1. Cadrer | but, dedans, dehors, use cases | **accord de Nico** |
+| 1. Cadrer | dettes liées lues et classées d'abord (E10), puis but, dedans, dehors, use cases | **accord de Nico** |
 | 2. Concevoir | carte du système, dossiers par thème, questions, exigences, relecture | **accord de Nico**, tout est figé |
 | 3. Dérouler | tests avant code, puis sprints en série | exigences machine toutes passées |
 | 4. Recette | Nico joue les use cases | **Nico valide l'epic** |

@@ -24,5 +24,8 @@ tools/capture_vm.sh -b full -S 42 -z 8 -c 275,1000 -w 6 -n 40 -f 10 -o DOSSIER_B
 Comparer `frame00000039.png` des deux dossiers avec une petite mesure à soi (luminosité moyenne de zones de sol nu), sans se servir des scripts de `verif/`, qui sont au testeur. Le toit sert de témoin (la pluie voile toute l'image). Vérifier à l'œil que les zones mesurées sont bien du sol nu : le relief a changé au 01. Lire aussi `eau_haut` de la tuile O à ces deux semaines, pour caler les seuils des états.
 Regarder l'ensemble au palier ×1 : pas de damier entre parcelles voisines. F6 : `tools/capture_vm.sh --f6 eau_milieu`.
 
+## Dettes touchées
+D108 (états du sol), D138 (f) (« craquelé jamais vu en 8 ans ») et D44 (sol craquelé) : ce tronçon fait mouillé, clair et craquelé. Dire dans `00_etat.md` si le craquelé se voit vraiment dans une partie normale, et ce qui reste de chacune.
+
 ## Pour la recette
 UC-3 (un été sans pluie), UC-4 (après les grosses pluies), UC-9 (la même plante dans deux terres).

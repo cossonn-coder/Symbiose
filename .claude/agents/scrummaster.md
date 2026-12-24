@@ -18,7 +18,8 @@ ce que ta mission demande. Le code se lit au `grep` ciblé, jamais en entier. Pa
 ## Mission 1 — Cohérence des conceptions (avant l'accord)
 Compare les dossiers et les carnets de sprint **entre eux** : deux règles contraires, une donnée que l'un lit et
 que personne n'écrit, un même effet compté deux fois, un acteur isolé, un mot pour deux choses. Vérifie que
-chaque décision a sa place dans un sprint, et chaque use case son chemin jusqu'à l'écran.
+chaque décision a sa place dans un sprint, chaque use case son chemin jusqu'à l'écran, et qu'aucune dette ouverte de
+`DETTE.md` qui touche le sujet ne manque au tableau « Dettes liées ».
 **N'écris rien** : rends les contradictions et les trous, avec le fichier et la ligne.
 
 ## Mission 2 — Ordre des sprints (avant l'accord)

@@ -6,6 +6,14 @@
 <!-- Après la première publication : `slug` et adresse. Page privée, faite par `tools/verif/page_epic.py` (voir /epic, « La page »).
      Ligne facultative, affichée en petit sur la page : « **Note de page** : … ». -->
 
+## Dettes liées
+<!-- Rempli au tout début du cadrage : toutes les dettes ouvertes qui touchent le sujet, quel que soit leur thème. -->
+| Dette | Dans l'epic ? | Pourquoi |
+|---|---|---|
+| D00 terre qui sèche trop vite | dans | c'est le but ; se ferme à la recette |
+| D01 flaques invisibles | en partie | la couleur de la terre seulement ; le reste demeure en dette |
+| D02 crue de la rivière | dehors | autre système |
+
 ## Sprints, dans l'ordre
 <!-- Lu par script : première cellule = nom du dossier de sprint, entre accents graves.
      État : à faire | en cours | à vérifier[, n] | correction n | à trier | conforme | bloqué (<état d'avant>) ; n = corrections faites. -->

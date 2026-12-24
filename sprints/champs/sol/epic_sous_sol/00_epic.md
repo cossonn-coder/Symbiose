@@ -11,6 +11,22 @@
   scripts dans son dossier `prototype/`.
 - **Réseau fongique qui ne reçoit pas les sucres payés par la plante** : D142 (a).
 
+## Dettes liées
+Tableau fait après coup, le 2026-12-24 (règle de Nico : un epic commence par lire les dettes du sujet). Au cadrage, huit étaient citées ; D44, D102, D107, D108, D115, D138, D148, D158, D159 et D194 avaient été manquées. Rien n'est ajouté aux sprints figés.
+
+| Dette | Dans l'epic ? | Pourquoi |
+|---|---|---|
+| D195 racines au-delà de la tuile ; D187 eau du sol et relève ; D142 (a) sucres du réseau | dans | le but même de l'epic |
+| D108, D138 (f), D44 : la terre mouillée, claire, craquelée se voit | en partie | trois profondeurs 06 fait ces trois états ; litière, neige et banc aride restent en dette |
+| D115 prairie qui remplace les pionnières | en partie | son banc est à rejouer à la clôture, puis à fermer s'il tient |
+| D102 acidité et structure qui bougent à peine | dehors | à remesurer après `sprint_nourriture_racines`, qui change les minéraux |
+| D107 canicule sans effet | dehors | mais la soif ne passe plus par la mémoire lente : son constat (2) est à réécrire à la clôture |
+| D30 tassement de la terre | dehors | cahier des charges ; rejoint D202, l'argile tassée qui se ferme |
+| D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
+| D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
+| D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
+| D197, D198, D200, D201, D202 | dehors | nées pendant l'epic |
+
 ## Sprints, dans l'ordre
 Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sprint_trois_profondeurs` trop gros. Coupé en deux, comme `uptake.py` sépare déjà l'eau des minéraux.
 

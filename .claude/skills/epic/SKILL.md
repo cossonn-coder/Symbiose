@@ -35,9 +35,11 @@ chaque pas, §REPRISE dit toujours le prochain geste. Il remplace `HANDOFF.md`, 
 
 ## 1. Cadrer
 1. Créer `sprints/<type>/<theme>/epic_<nom>/00_epic.md` dès le premier échange (gabarits : `.claude/skills/epic/gabarits/`).
-   Relire la dette, le backlog et les carnets ou sprints déjà ouverts sur le sujet : ils entrent dans l'epic, ils ne se refont pas.
-2. Avec Nico : but, dedans, dehors, use cases → `01_cahier_des_charges.md`, marqué « proposé ».
-3. Lui montrer le cadre et demander : **« d'accord pour ce cadre ? »**
+2. **Lire d'abord les dettes du sujet**, avant toute question à Nico (sa règle, 2026-12-24). Parcourir le début de TOUTES les lignes de `DETTE.md`, dormantes comprises (`cut -c1-300`), lire en entier
+   celles qui touchent le sujet, même rangées sous un autre thème (rendu, météo, gestes) ; puis `BACKLOG.md` et les carnets ou sprints déjà ouverts.
+   Chacune a sa ligne dans « Dettes liées » de `00_epic.md` : dans, en partie, ou dehors, et pourquoi. Ce qui entre ne se refait pas ; ce qui reste dehors reste dans `DETTE.md`.
+3. Avec Nico : but, dedans, dehors, use cases → `01_cahier_des_charges.md`, marqué « proposé ».
+4. Lui montrer le cadre, dettes prises et laissées comprises, et demander : **« d'accord pour ce cadre ? »**
 
 ## 2. Concevoir
 Dans cet ordre, tout écrit au fil de l'eau dans `dossiers/` :
