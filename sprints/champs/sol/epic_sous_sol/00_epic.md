@@ -274,7 +274,12 @@ Deuxième passe conforme le 2026-12-24, seize exigences sur seize : `verif/verdi
 Découvertes triées, sprint `conforme`.
 **L'epic est amendé, 2026-12-24, sur la réponse de Nico (DEC-39)** : la terre doit sécher selon la chaleur, le ciel et le vent. Un petit sprint neuf, `sprint_air_qui_seche`, passe AVANT `sprint_nourriture_racines`. Il ferme D204 et rouvre la voie à D107.
 **Demande de Nico, 2026-12-24** : « il faut un skill qui audite le travail de l'epic, sa propreté, son efficacité, sa pertinence… ce skill se lancera à la fin de l'epic ». Fait : `/audit-epic`, branché au §4 de `/epic`, avant la recette. Essai en cours sur les deux sprints finis (deux agents, missions « jeu » et « travail », rapports dans `audit/`) : lire ses rouges AVANT de coder la suite.
-**PROCHAIN GESTE** : 1. finir et commiter la relecture des kickoffs de `sprint_nourriture_racines` (scrummaster, mission 3), qui reste `à faire` ; 2. `/conception` de `sprint_air_qui_seche` dans l'epic : exigences neuves (à partir d'EX-46), kickoffs, ligne au tableau des sprints ; 3. le testeur écrit les tests de ces exigences sur le jeu actuel, avant le code ; 4. `/sprint-auto`.
+**PROCHAIN GESTE**, dans l'ordre :
+1. Attendre les deux auditeurs (en route depuis 18:22, ne pas les relancer), contre-vérifier leurs rouges, écrire `audit/audit_2026-12-24.md`, le dire à Nico (skill `/audit-epic` §3 à §6).
+2. `/conception` de `sprint_air_qui_seche` dans l'epic (DEC-39) : exigences neuves à partir d'EX-46, kickoffs, ligne au tableau des sprints AVANT `sprint_nourriture_racines`.
+3. Le testeur écrit les tests de ces exigences sur le jeu actuel, avant le code ; puis `/sprint-auto`, `/verifier`, tri, §3 g.
+4. `sprint_nourriture_racines` : kickoffs relus et commités le 2026-12-24 (mission 3 faite). Avant de l'ouvrir, recopier golden, population et pont dans son `00_etat.md`. **À trancher avec Nico avant de coder** : son 01 fait que corriger
+   l'acidité, la structure ou les champignons n'agit plus que sur les racines du haut, 5 sur 10 pour un arbre ; voulu par `docs/champs/sol/conception_sol_ph.md`, jamais dit dans les dossiers.
 La formule d'avant existe encore, `demande_climatique` (`sim/engine/transpiration.py`) ; calcul des effets : `/tmp/claude-1000/s/101894282272/scratchpad/air.py`. La moyenne de l'année ne doit pas bouger, pour ne pas défaire EX-9 à EX-18.
 Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
