@@ -16,6 +16,9 @@
 5. **Version du pont** : 0.6.54, en-tête du protocole mis à jour (options, genres) dans `tools/simserver/version.py` ; deux tests portent le numéro en dur, `tests/simserver/structures.py` l. 17 et `tests/simserver/delta.py` l. 97.
 6. **`git grep`** sur « évapor », « dessèch », « assèch », « vent » dans `sim/*corpus*.py`, `sim/carnet.py`, `sim/signes_corpus.py` : tout texte qui contredit le calcul se corrige, ou se note ici.
 
+7. **Banc `deux_terres` : la nourriture reste égale** (ajouté le 2026-12-24 après le 01, tranché par l'orchestrateur). DEC-40 veut EX-18 « à nourriture égale » ; treize semaines de pluie lavent maintenant l'azote du sable, 0,29 à 0,34 en fin de printemps, et `bancs.test_deux_terres` le dit (12/13).
+   Le banc remet chaque semaine N, P et K de ses trois terres à leur valeur d'ouverture : un instrument de mesure, comme le temps imposé, sans effet hors de ce banc. Le chemin le plus simple qui existe déjà ; sinon une marque dans `game_state`, posée par le banc seul et lue à un seul endroit. L'écrire dans l'en-tête du banc.
+   Ne changer aucune vérification du test : elles doivent passer telles quelles. Redonner les deux rapports d'EX-18 (sable / argile au printemps, argile / sable l'été), trois graines, dans le carnet.
 ## Preuve
 - Golden, population et vigueur INCHANGÉS depuis le 02. `test_sim_server` (fonctions neuves : options, genres, drainer, dériver), `test_marais`, `test_temps_impose`, `test_sans_riviere`, `test_peripherie_voix`, et ceux que `git grep -l "drainer\|deriver" tests` donne (onze fichiers, dont `test_peripherie_eau_roche` et `test_gestes_lisibles`).
 - `sans_abri` : même partie avec et sans, seules l'eau et ce qui en découle changent ; la carte `vent` est identique la première semaine.

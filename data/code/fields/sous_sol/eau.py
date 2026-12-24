@@ -65,6 +65,7 @@ AIR_FERME = 0.15                      # part de la demande qui atteint un sol co
 FREIN_PAILLIS = 0.7                   # frein d'un paillis plein (× sa nature)
 AIR_FREIN = 0.5                       # sous cette part de réserve, l'air tire de moins en moins
 AIR_PLANCHER = 0.4                    # … et plus rien sous celle-ci
+VENT_SECHE = 0.8                      # surcroît de soif de l'air par force de vent 1
 
 LESSIVAGE_PLEIN_MM = 10.0             # descente qui emporte autant d'azote qu'elle le peut
 
@@ -76,6 +77,13 @@ def etp(semaine: int) -> float:
     """Ce que l'air de Grenoble peut boire, en mm par semaine (`semaine` de l'année,
     1 = équinoxe de printemps) : 1,3 en plein hiver, 28,5 en plein été, vitesse réelle."""
     return 16.9 - 13.6 * cos(2.0 * pi * (semaine - 43) / 52.0) - 2.0
+
+
+def vent_seche(vent: float) -> float:
+    """Par combien le vent qui souffle LÀ multiplie la soif de l'air : 1 à l'abri complet,
+    1,8 à force 1. Le vent emporte l'air humide posé sur la terre et sur les feuilles, et
+    l'air sec qui le remplace boit de nouveau."""
+    return 1.0 + VENT_SECHE * vent
 
 
 # --- Conversions et réserves ---------------------------------------------------------
@@ -164,16 +172,19 @@ def semaine_parcelle(eau: tuple, pluie: float, air: float, reserve: float, trous
 
 
 def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
-                  apport_plots: dict | None = None) -> list:
+                  apport_plots: dict | None = None, soif: float | None = None) -> list:
     """Une semaine d'eau sur toute une tuile : écrit `humidite`, `mm_milieu`, `mm_fond`,
     `eau_surface` (ce qui ne tient plus dans le haut) et `drainage_last` (ce qui descend
     du haut, lu par le lessivage). Rend `drainage_last` en liste `[(r, c, perte)]`.
 
-    `semaine` (de l'année) donne la soif de l'air, `evenement` la pluie. Sous un toit
-    (`plots_secs`) il ne pleut pas ; son égout (`apport_plots`, ancienne unité) s'ajoute."""
+    `soif` = ce que l'air de CETTE semaine peut boire, en mm sans vent
+    (`sim/soif_air.py`) ; chaque parcelle y ajoute le vent qui l'atteint (`eco.vent`, l'abri
+    compris). Absente, l'air boit la moyenne de la `semaine` de l'année, sans vent.
+    `evenement` donne la pluie. Sous un toit (`plots_secs`) il ne pleut pas ; son égout
+    (`apport_plots`, ancienne unité) s'ajoute."""
     fond_mm = 0.0 if evenement == SANS_PLUIE else PLUIE_FOND_MM * RYTHME
     averse_mm = PLUIE_AVERSE_MM * RYTHME if evenement in AVERSES else 0.0
-    soif_air = etp(semaine) * RYTHME
+    soif_air = etp(semaine) * RYTHME if soif is None else soif
     dessous = etages_dessous(eco.profil)
     nappe = {(r, c) for r, c, _ in eco.sources or ()} | eco.nappe_berge
     mare = bool(eco.sources)
@@ -183,6 +194,7 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
         lumiere, couvert = eco.lumiere.data[r], eco.couverture_sol.data[r]
         paillis, structure = eco.paillage.data[r], eco.structure_sol.data[r]
         altitude, marais = eco.altitude.data[r], eco.marais_etat[r]
+        vent = None if soif is None else eco.vent.data[r]
         for c in range(eco.cols):
             cc, reserve, trous = bornes_haut(eco, r, c)
             if plots_secs and (r, c) in plots_secs:
@@ -197,6 +209,8 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
             if apport_plots:
                 pluie += apport_plots.get((r, c), 0.0) * MM_PAR_LAME * RYTHME
             air = soif_air * (AIR_FERME + (1.0 - AIR_FERME) * (1.0 - couvert[c]) * lumiere[c])
+            if vent is not None:
+                air *= vent_seche(vent[c])
             if paillis[c] > 0.0:
                 air *= 1.0 - FREIN_PAILLIS * paillis[c] * eco.nature_at(r, c)["humidite_w"]
             (w, milieu[c], fond[c]), (_, descendu, _, deborde, _) = semaine_parcelle(

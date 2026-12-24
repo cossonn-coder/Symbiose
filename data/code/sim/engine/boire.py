@@ -12,6 +12,12 @@ Conception : `docs/champs/sol/conception_trois_profondeurs.md`, points 8 à 10.
     moitié plus bas, où l'eau tient tout l'été. C'est pour cela que l'herbe a soif avant
     l'arbre : aucune règle ne le dit, la place des racines suffit.
 
+LE TEMPS QU'IL FAIT règle ce que l'air tire : chaleur et ciel pour tout le jardin
+(`sim/soif_air.py`), vent sur place. Une herbe derrière une haie boit moins ; un arbre
+prend le vent plein, puisque c'est lui qui abrite les autres. Une plante ENDURCIE au sec
+ferme ses stomates et boit moins aussi. Rien de cela ne donne soif sur le moment : boire
+plus vide la terre, et c'est la terre vide qui donne soif, les semaines d'après.
+
 L'EAU REÇUE (`plant.eau_recue`, 0 à 1) est la part de sa demande que la plante a eue. Le
 port flétri, la photosynthèse, la chaleur de la feuille et la cavitation la lisent.
 
@@ -25,9 +31,10 @@ from functools import lru_cache
 from math import fsum, pi
 
 from constants import PLOT_CM
-from fields.ecofields.uptake import facteur_racinaire, myco_effectif
+from fields.ecofields.constants import ABRI_HAUTEUR_MIN_CM
+from fields.ecofields.uptake import facteur_racinaire, frein_secheresse, myco_effectif
 from fields.sous_sol import lire_eau, moyenne_racines, racines_de, servir_eau
-from fields.sous_sol.eau import RYTHME, etp
+from fields.sous_sol.eau import RYTHME, etp, vent_seche
 from .transpiration import facteur_transpiration
 
 # Part de ce que l'air demande qui passe par les feuilles ; le reste sèche la terre, même
@@ -90,13 +97,24 @@ def _racines_restantes(plant, eco) -> float:
     return reste
 
 
-def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int) -> dict[int, float]:
+def _vent_sur(plant, eco, vent_force: float) -> float:
+    """Le vent dans les feuilles : celui du pied, ou celui de la masse d'air dès que la
+    plante est assez haute pour abriter les autres (même mesure que `fields/abri.py`)."""
+    if plant.current_height >= ABRI_HAUTEUR_MIN_CM:
+        return vent_force
+    return eco.vent.at_plot(*plant.plot_foyer)
+
+
+def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int,
+          soif: float | None = None, vent_force: float = 0.0) -> dict[int, float]:
     """Toutes les plantes de `jardin` = [(eco, plantes vivantes)] boivent une fois. Pose
     `eau_recue` sur chacune, vide la terre, rend {id(plante): mm bus} (en mm sur une
-    parcelle). `semaine` = semaine de l'année."""
+    parcelle). `semaine` = semaine de l'année. `soif` = ce que l'air de la semaine peut
+    boire, en mm sans vent, et `vent_force` le vent de la masse d'air ; sans `soif`, l'air
+    boit la moyenne de la semaine et le vent ne compte pas."""
     buveuses = [(plant, eco) for eco, plantes in jardin for plant in plantes]
     couronnes = [_couronne(plant, eco, saison, semaine) for plant, eco in buveuses]
-    soif_air = etp(semaine) * RYTHME * PART_FEUILLES
+    soif_air = (etp(semaine) * RYTHME if soif is None else soif) * PART_FEUILLES
     cellules: dict = {}                  # cellule → `lire_eau`, lue une fois par semaine
     prises = []
     for (plant, eco), (actif, _), part in zip(buveuses, couronnes, _part_d_air(couronnes)):
@@ -115,7 +133,9 @@ def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int) -> dict[int,
             offre += x0 + x1 + x2
             acces.append((cellule, x0, x1, x2))
         plant.eau_recue = min(1.0, offre * _racines_restantes(plant, eco) / OFFRE_SUFFISANTE)
-        bu = soif_air * actif * part * plant.eau_recue
+        bu = soif_air * actif * part * plant.eau_recue * frein_secheresse(plant.drought_memory)
+        if soif is not None:
+            bu *= vent_seche(_vent_sur(plant, eco, vent_force))
         if bu > 0.0:
             z = bu / offre
             for cellule, x0, x1, x2 in acces:

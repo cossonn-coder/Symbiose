@@ -24,14 +24,16 @@ class HydrologieMixin:
     def tick_hydrology(self, *, semaine: int = 1, evenement: str = "Beau temps",
                        plots_secs: "frozenset | None" = None,
                        apport_plots: "dict | None" = None,
-                       drainage_override: float | None = None) -> list:
+                       drainage_override: float | None = None,
+                       soif: "float | None" = None) -> list:
         """Une semaine d'eau. Ce que les racines boivent est à part (étape 8).
 
         `drainage_override` (pots et bacs) : le drainage du substrat (`world.substrat`),
-        qui choisit le calcul des pots ; il ne lit rien des quatre autres paramètres.
+        qui choisit le calcul des pots ; il ne lit rien des autres paramètres.
 
-        `semaine` (de l'année, 1-52) et `evenement` (le NOM de l'événement météo) donnent
-        la soif de l'air et la pluie d'une tuile. `plots_secs` : les parcelles sous un toit
+        `evenement` (le NOM de l'événement météo) donne la pluie d'une tuile, `soif` ce que
+        l'air de la semaine y boit, en mm sans vent (`sim/soif_air.py`) ; sans elle, la
+        moyenne de la `semaine` de l'année (1-52). `plots_secs` : les parcelles sous un toit
         (`Tile.plots_couverts`), où il ne pleut pas. `apport_plots` : l'égout de ce toit,
         `{(r, c): eau}` dans l'unité de `PLUIE_APPORT`.
 
@@ -40,7 +42,7 @@ class HydrologieMixin:
         Elle est aussi rangée dans `self.drainage_last`, que `tick_decomposition` lit pour
         amplifier le lessivage."""
         if drainage_override is None:
-            return semaine_tuile(self, semaine, evenement, plots_secs, apport_plots)
+            return semaine_tuile(self, semaine, evenement, plots_secs, apport_plots, soif)
         return self._semaine_pot(drainage_override)
 
     def _semaine_pot(self, drainage: float) -> list:

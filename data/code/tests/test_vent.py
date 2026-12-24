@@ -12,8 +12,9 @@ Vérifie que `sim/wind.py` est :
                      plus venteux, §2.1) ;
   D. RÉACTIF À LA MÉTÉO — une Tempête force une force HAUTE ;
   E. CÂBLÉ (tronçon ②) — la boucle lit `wind_at` et la masse d'air entre dans le
-                     champ d'abri `eco.vent`. Elle ne pèse plus sur l'évaporation des
-                     tuiles : `etp` porte la saison (trois profondeurs ②).
+                     champ d'abri `eco.vent`. Elle sèche la terre (« l'air qui sèche »
+                     ①) : mesuré sur deux tuiles jumelles, pas lu dans le texte du
+                     code. Chaleur, nuages, plantes et normale : `test_soif_air`.
 
 Déterminisme total (fonctions pures, aucun RNG live).
 Usage (depuis data/code/) :
@@ -25,6 +26,7 @@ from sim.weather import weather_at
 from sim.wind import (
     wind_at, gust_profile, nebulosite_dynamique, WindState, SUBTICKS,
 )
+from tests.test_soif_air import terre_nue
 
 _results = []
 
@@ -110,19 +112,22 @@ def test_evenement_venteux():
         check("Tempête → force haute (> 0.7)", f > 0.7, f"force={f:.3f}")
 
 
-# --- E. Câblage du vent dans l'évaporation (tronçon ②) ---------------------
+# --- E. Câblage : le vent sèche la terre -----------------------------------
 def test_cable_evapotranspiration():
     # Au tronçon ① le module était GOLDEN-NEUTRE (preuve d'isolement : la boucle
-    # n'importait pas sim.wind). Le tronçon ② le CÂBLE : la masse d'air pilote
-    # le champ d'abri, lu par la physiologie. Elle pilotait aussi l'évaporation du sol ;
-    # depuis trois profondeurs ②, `etp` y porte la saison (moyenne de la région, vent
-    # compris) et l'eau des tuiles ne lit plus le vent : l'attente suit l'abri.
+    # n'importait pas sim.wind). Le tronçon ② le CÂBLE : la masse d'air pilote le champ
+    # d'abri. Le sprint des trois profondeurs avait débranché l'eau du vent sans qu'une
+    # seule vérification tombe : elles ne lisaient que le texte. D'où la mesure.
     import sim.engine.boucle as boucle
     import sim.engine.passe_milieu as passe_milieu   # y vit l'étape 2a (abri)
     src_b = open(boucle.__file__).read()
     check("boucle.py câble wind_at (masse d'air)", "wind_at" in src_b)
     check("passe_milieu.py passe la force du vent au champ d'abri",
           "eco.tick_abri(tile.plants, vent_dir, vent_force" in open(passe_milieu.__file__).read())
+
+    calme, vente = terre_nue(vent=0.0), terre_nue(vent=1.0)
+    check("terre nue : le vent la sèche plus vite", vente > 1.2 * calme > 0.0,
+          f"perdu {calme:.3f} au calme, {vente:.3f} à force 1")
 
 
 # --- F. Champ d'abri spatial (tronçon ③) -----------------------------------

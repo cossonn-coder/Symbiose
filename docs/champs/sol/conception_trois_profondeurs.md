@@ -17,7 +17,7 @@ L'herbe a soif avant l'arbre. Chaque jardin a son terrain.
 6. **Nappe** (mare, source, rive) : milieu et fond pleins, rien ne descend. La rivière ne prend que l'eau en trop (DEC-11).
 7. **L'air** ne vide que le haut, freiné par couverture et paillis, jamais sous 40 % de sa réserve.
 8. **Racines par étage** : trois parts par espèce, écrites dans sa classe avec leur source ou « estimé, d'après … » (étude du sous-sol §6). Roche ou étage gorgé : pas de racines pour qui ne tolère pas.
-9. **Boire** : une plante demande selon son feuillage, la lumière et la saison ; chaque étage offre `min(1, 2 × eau / réserve)`. **Eau reçue** `s`, de 0 à 1, gardée sur la plante. La soif commence sous la moitié de la réserve.
+9. **Boire** : une plante demande selon son feuillage, la lumière et la saison ; chaque étage offre `min(1, 2 × eau / réserve)`. **Eau reçue** `s`, de 0 à 1, gardée sur la plante. Sous la moitié de la réserve, l'offre baisse ; la plante n'a vraiment soif que sous le quart, car la moitié de l'offre lui suffit (`PART_FACILE` × `OFFRE_SUFFISANTE`).
 10. **Ce qu'elle ressent** : `eau_percue` se tire de `s`. Le flétrissement lit `s` de la semaine : il vient avec la soif, part avec la pluie. `drought_memory` reste pour l'adaptation. L'excès d'eau continue de lire le haut.
 11. **Arrosoir** : 10 litres sur une parcelle = 40 mm (DEC-10).
 

@@ -28,6 +28,8 @@ EVAPORATION    = 0.997
 DRAINAGE       = 0.993   # drainage de référence (terre) — conservé comme fallback
 SOIL_RETENTION = 0.010
 
+# PLUS LU PAR PERSONNE (depuis trois profondeurs ②), gardé pour mémoire : l'eau d'une
+# tuile descend selon `PART` et `TROUS` (`fields/sous_sol/eau.py`), un pot suit son substrat.
 # Drainage par type de sol (CONCEPTION_PLANTER_ARROSER §2.3 (a), Q8/Q11). Plus
 # proche de 1 = MOINS d'eau évacuée par tick = sol qui RETIENT. La terre garde la
 # valeur historique (0.993) → tuile terre du golden bit-identique. L'argile retient
@@ -57,11 +59,15 @@ ASPHYXIE_RATE         = 0.04  # pente de la pression santé (proba/sem) — miro
 T_AMBIENT_INIT = 11.0    # °C — initialisation (= T_MOY) avant la 1re écriture météo
 TEMP_MIN       = -20.0   # plancher physique du champ (gel sévère)
 TEMP_MAX       = 45.0    # plafond physique
-# Couplage évaporation ↔ température : au-dessus d'une référence, plus il fait
-# chaud, plus le sol perd d'humidité (canicule → stress hydrique émergent).
+# Couplage évaporation ↔ température, POTS SEULEMENT (pour une tuile : `sim/soif_air.py`) :
+# au-dessus d'une référence, plus il fait chaud, plus le sol perd d'humidité (canicule →
+# stress hydrique émergent).
 EVAP_TEMP_REF  = 11.0    # °C — référence (aucun surplus d'évaporation en dessous)
 EVAP_TEMP_COEF = 0.0008  # perte d'humidité supplémentaire par °C au-dessus de la réf
 EVAP_MIN       = 0.975   # borne basse du multiplicateur (n'assèche jamais brutalement)
+# PLUS LUS PAR PERSONNE (depuis trois profondeurs ②), gardés pour mémoire : `EVAP_RAD_COEF`
+# et `EVAP_WIND_COEF`. Ciel clair et vent sèchent de nouveau les tuiles depuis « l'air qui
+# sèche » ①, en mm : `sim/soif_air.py` et `vent_seche` (`fields/sous_sol/eau.py`).
 # Évapotranspiration enrichie (sprint VENT & ÉVAPOTRANSPIRATION ②, §3) : on donne à
 # l'évaporation les DEUX pilotes qui lui manquaient — le rayonnement (ciel clair) et
 # le vent — sans quoi la rosée (apport des nuits claires) montait de façon monotone

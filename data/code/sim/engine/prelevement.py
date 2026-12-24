@@ -82,8 +82,10 @@ class Partage:
 class PrelevementMixin:
     """Le prélèvement racinaire de la semaine."""
 
-    def _prelever(self, journaux, saison, week_in_year) -> None:
-        """Étape 8 entière. `journaux` = un tampon par tuile, dans l'ordre des tuiles."""
+    def _prelever(self, journaux, saison, week_in_year, soif=None, vent_force=0.0) -> None:
+        """Étape 8 entière. `journaux` = un tampon par tuile, dans l'ordre des tuiles.
+        `soif` et `vent_force` : ce que l'air de la semaine peut boire et le vent de la
+        masse d'air, pour l'eau seulement (`boire`)."""
         if not self.tiles:
             return
         sous_sol = sous_sol_du_monde(self.game_state)
@@ -93,7 +95,7 @@ class PrelevementMixin:
         # L'eau après les demandes de minéraux : elles lisent l'air du sol d'AVANT.
         bus = boire(sous_sol, [(self._eco(tile), [plant for plant, _ in puisage])
                                for tile, puisage in zip(self.tiles, puisages)],
-                    saison, week_in_year)
+                    saison, week_in_year, soif, vent_force)
         manques = servir(sous_sol, partage.totaux())
         releve: dict = {}                        # le sol ne bouge plus : lu une fois
         for tile, tampon, puisage in zip(self.tiles, journaux, puisages):

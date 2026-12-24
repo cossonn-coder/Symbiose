@@ -57,7 +57,8 @@ def demande_climatique(t_air: float, nebulosite: float, vent: float) -> float:
     """Demande évaporatoire de l'air ∈ [0, ~2] : chaleur × ciel × vent. PURE.
 
     SUPPLANTÉ (sprint trois profondeurs ③) — conservé pour mémoire, plus appelé : ce que
-    l'air boit se lit sur la semaine de l'année, en mm (`fields/sous_sol/eau.etp`)."""
+    l'air de la semaine boit se calcule en mm (`sim/soif_air.py`), vent sur place compris
+    (`fields/sous_sol/eau.vent_seche`)."""
     f_t = (t_air - T_DEMANDE_MIN) / (T_DEMANDE_REF - T_DEMANDE_MIN)
     f_t = max(0.0, min(T_DEMANDE_MAX, f_t))
     f_ciel = CIEL_COUVERT + (1.0 - CIEL_COUVERT) * (1.0 - nebulosite)

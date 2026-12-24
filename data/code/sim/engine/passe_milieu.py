@@ -21,7 +21,7 @@ from fields import PRECIP_NORM
 class PasseMilieuMixin:
     def _passe_milieu(self, tile, log: list, *, saison, week_in_year, seed, event,
                       temp_now, nebul, vent_dir, vent_force, pluie_event, hr_air,
-                      batis_lum, batis_vent):
+                      batis_lum, batis_vent, soif=None):
         """Étapes 2 à 6 d'UNE tuile. `log` = le tampon de la tuile (complété sur
         place) ; les autres valeurs sont celles du tick, communes à toutes les tuiles
         et calculées une seule fois par `tick_semaine`."""
@@ -145,8 +145,9 @@ class PasseMilieuMixin:
             from sim import atelier_milieu
             egout = atelier_milieu.egout(self.game_state, tile, pluie_event)
         # 3. L'eau sur trois étages (trois profondeurs ②) : pluie → air → descente. La
-        #    pluie se décide sur le NOM de l'événement, la soif de l'air sur la semaine.
-        eco.tick_hydrology(semaine=week_in_year, evenement=event.kind,
+        #    pluie se décide sur le NOM de l'événement, la soif de l'air sur le temps de la
+        #    semaine (`sim/soif_air.py`) × le vent de chaque parcelle, calculé en 2a.
+        eco.tick_hydrology(semaine=week_in_year, evenement=event.kind, soif=soif,
                            plots_secs=tile.plots_couverts,   # sous l'Atelier : pas de pluie
                            apport_plots=egout)   # égout du toit
         # 3b. Ruissellement latéral (sprint hydrologie & marécages ②) : la lame

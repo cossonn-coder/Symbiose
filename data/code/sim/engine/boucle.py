@@ -34,6 +34,7 @@ from fields.ecofields.structure import racine_pivot
 from fields.population.resources import appetence_racinaire
 from fields.sous_sol import figer, sous_sol_du_monde   # racines de tout le jardin
 from fields.peripherie import tick_repousse, tick_ouvrages  # ceinture : repousse (④) + ouvrages d'eau (⑤)
+from sim.soif_air import soif_de_lair
 from sim.temps_impose import temps_force, temps_impose
 from sim.weather import weather_state, K_PEST, TEMP_DRIVEN, patch_local, humidite_air
 from sim.wind import wind_at, gust_profile
@@ -129,9 +130,11 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
         pluie_event   = PLUIE_APPORT.get(event.kind, 0.0)
         # Sprint « le sol qui respire » ① (D111) : humidité de l'AIR océanique (lue
         # par la rosée à la place de l'humidité du sol). Scalaire uniforme PUR, calculé
-        # une fois par tick comme T_air/nébulosité. (La soif de l'air, `demande_climatique`
-        # jusqu'au 2026-12-24, se lit maintenant sur la semaine : `fields/sous_sol/eau.etp`.)
+        # une fois par tick comme T_air/nébulosité.
         hr_air        = humidite_air(seed, week, event)
+        # Soif de l'air (« l'air qui sèche » ①) : ce que la semaine peut boire, en mm, selon
+        # sa chaleur et son ciel. La terre (3) et les plantes (8) y ajoutent leur vent.
+        soif          = soif_de_lair(seed, week, temp_now, nebul)
         for tile in self.tiles:
             eco = self._eco(tile)
             eco.temperature.fill(temp_now)
@@ -244,12 +247,12 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
                                seed=seed, event=event, temp_now=temp_now, nebul=nebul,
                                vent_dir=vent_dir, vent_force=vent_force,
                                pluie_event=pluie_event, hr_air=hr_air,
-                               batis_lum=batis_lum, batis_vent=batis_vent)
+                               batis_lum=batis_lum, batis_vent=batis_vent, soif=soif)
         # 7. Effets weekly des plantes (azote des fixatrices, allélopathie, rondelles…).
         self._effets_hebdo(journaux)
         # 8. Uptake racinaire (après effets, avant physiologie) : toutes les plantes du
         #    jardin demandent, puis chaque cellule du sous-sol sert une seule fois.
-        self._prelever(journaux, saison, week_in_year)
+        self._prelever(journaux, saison, week_in_year, soif, vent_force)
         # 8b. Exsudats racinaires — boucle rhizosphère (chantier A)
         self._exsuder(journaux)
         # Racines vues par le campagnol (13b) et, en fin de saison, par la mémoire du sol

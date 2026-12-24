@@ -24,8 +24,10 @@ from .eau import (CAPACITE_CHAMP, EPAISSEUR_CM, MM_PAR_CM, TROUS, bornes_haut, e
 # de vie du sol que les racines consomment ; elle n'existe que dans les tuiles.
 RESSOURCES = ("microbiome", "n", "p", "k")
 
-# La soif commence sous la MOITIÉ de la réserve : au-dessus, un étage offre tout ce qu'on
-# lui demande ; en dessous, la terre retient l'eau de plus en plus fort (FAO 56).
+# Au-dessus de la MOITIÉ de sa réserve, un étage offre tout ce qu'on lui demande ; en
+# dessous, la terre retient l'eau de plus en plus fort (FAO 56). La plante, elle, n'a
+# vraiment soif que sous le QUART : la moitié de l'offre lui suffit
+# (`sim/engine/boire.OFFRE_SUFFISANTE`).
 PART_FACILE = 0.5
 
 
