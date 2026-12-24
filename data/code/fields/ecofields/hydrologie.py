@@ -1,25 +1,36 @@
 """
 SYMBIOSE — fields/ecofields/hydrologie.py
-Responsabilité : une semaine d'EAU dans la terre d'un `EcoFields`. Point d'entrée unique
-du tick (étape 3), deux calculs selon ce qu'est cette terre :
+Responsabilité : l'EAU dans la terre d'un `EcoFields`, sa semaine (`tick_hydrology`, point
+d'entrée unique du tick, étape 3) et l'air qu'elle laisse aux racines (`eau_et_air`). Deux
+calculs, selon ce qu'est cette terre :
 
   - une TUILE a trois étages : la pluie entre par le haut, l'excès descend et sort par le
     fond (`fields/sous_sol/eau.py`, sprint trois profondeurs ②) ;
   - un POT ou un bac n'en a qu'un, vidé par le drainage de son substrat (ci-dessous,
     calcul d'origine, au bit près).
 
-Mixin de comportement de `EcoFields`. Aucun état propre : opère sur `self`.
+Mixin de comportement de `EcoFields`. Seul état propre : `en_pot`. Le reste opère sur `self`.
 """
 
 from __future__ import annotations
 
-from fields.sous_sol.eau import semaine_tuile
+from fields.sous_sol.eau import capacite_champ, eau_et_air, semaine_tuile
 from .constants import *          # BASE_RAIN, EVAP_*, SOIL_RETENTION…
 from .nutriments import cec_norm_at   # module la rétention d'épaisseur par la composition (①b)
 
 
 class HydrologieMixin:
-    """Une semaine d'eau dans la terre."""
+    """Une semaine d'eau dans la terre, et l'air qui y reste."""
+
+    en_pot = False      # terre d'un pot ou d'un bac : marqué par `world.container.make_container`
+
+    def eau_et_air(self, r: int, c: int) -> float:
+        """L'eau du haut de la parcelle, telle que la lisent les racines qui manquent d'air
+        (seuils `HUM_EXCES` et `HUM_NOYE`). Une TUILE : l'échelle commune à toutes les terres
+        (`fields/sous_sol/eau.eau_et_air`). Un POT n'a ni étages ni réserve comptée, son
+        substrat s'égoutte à sa façon : son humidité brute."""
+        h = self.humidite.at_plot(r, c)
+        return h if self.en_pot else eau_et_air(h, capacite_champ(self, r, c))
 
     def tick_hydrology(self, *, semaine: int = 1, evenement: str = "Beau temps",
                        plots_secs: "frozenset | None" = None,

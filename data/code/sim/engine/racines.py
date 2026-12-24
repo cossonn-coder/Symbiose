@@ -3,7 +3,9 @@ SYMBIOSE — sim/engine/racines.py
 Ce qui ABÎME les racines d'une plante, et ce qu'elle en RESSENT (D111 ④, parasite
 de faiblesse). Spec : `docs/champs/sol/conception_sol_qui_respire.md` §3.3.
 
-Deux lectures PURES, appelées par le tick (aucun état neuf, rien à sauver) :
+Lectures PURES, appelées par le tick (aucun état neuf, rien à sauver). Le manque d'air
+d'une terre gorgée (`manque_air`, « l'air qui sèche ») et ce qu'il fait aux racines
+(`pression_asphyxie`) sont plus bas ; les deux du D111 ④ :
 
 1. `pression_parasite(plant, eco)` — pression d'un champignon PARASITE sur les
    racines d'un hôte DÉJÀ affaibli (décision Q8 de Nico). Générique, pilotée par
@@ -37,7 +39,8 @@ from fields.ecofields.uptake import facteur_racinaire, myco_effectif
 from fields.fongique import REGISTRE_FONGIQUE
 from fields.sous_sol import moyenne_racines
 from plants.base.instance import SEUIL_SAIN, SEUIL_AFFAIBLI
-from fields import ASPHYXIE_HEALTH_SEUIL
+from fields import ASPHYXIE_HEALTH_SEUIL, HUM_EXCES
+from fields.ecofields.constants import HUM_CAP
 
 # Labels (familles OU noms d'espèce) attaquables par AU MOINS un parasite du registre.
 # Calculé une fois à l'import, depuis les données (ajouter un parasite = une ligne
@@ -69,6 +72,12 @@ POURRI_REPOUSSE = 0.02
 # réserves pleines. L'ancienne pente `ASPHYXIE_RATE` (0,04) laissait 0,11 au pommier
 # après un été gorgé : à peine une soif au ressuyage.
 ASPHYXIE_TAUX = POURRI_TAUX
+
+# Besoin d'air des racines selon la chaleur : plein à AIR_T_PLEIN, deux fois et demie
+# moindre tous les dix degrés de moins (Kozlowski 1997 : un arbre au repos supporte l'hiver
+# une terre gorgée qui l'abîme au printemps ; cité de mémoire, À RELIRE).
+AIR_T_PLEIN = 18.0       # °C de l'air ; au-dessus, le besoin ne monte plus
+AIR_Q10     = 2.5
 
 # Gain de la pression parasite (knob de calibrage, D111 ④). Mycélium du monde `full`
 # sous racines ~0,02-0,45 : à 2,0 un réseau moyen (0,25) sur un hôte « malade »
@@ -104,15 +113,28 @@ def pression_parasite(plant, eco) -> float:
     return min(1.0, PARASITE_K * myc * f)
 
 
+def manque_air(eau: float, t_air: float) -> float:
+    """L'air qui manque aux racines cette semaine ∈ [0, 1]. `eau` : lue par
+    `EcoFields.eau_et_air` (2 = gros trous vides, 3 = pleins).
+
+    📖 Il reste `HUM_CAP − eau` d'air dans les gros trous, et une racine active en veut
+    `HUM_CAP − HUM_EXCES` (0,7). Au froid elle respire moins, donc elle en veut moins : à
+    18 °C elle étouffe dès 2,3 ; à 4 °C, à partir de 2,8 seulement, et une terre pleine à
+    ras bord l'étouffe près de quatre fois moins (0,28 au lieu de 1). Pure, zéro RNG."""
+    plein = HUM_CAP - HUM_EXCES
+    besoin = plein * min(1.0, AIR_Q10 ** ((t_air - AIR_T_PLEIN) / 10.0))
+    return max(0.0, besoin - (HUM_CAP - eau)) / plein
+
+
 def pression_asphyxie(plant, gorge: bool = True) -> float:
     """Pression de l'asphyxie sur les racines ∈ [0,1] (stress au bilan ③) : excès
     d'eau SOUTENU au-delà de `ASPHYXIE_HEALTH_SEUIL` (« si ça dure »), divisé par la
     tolérance (gène EXPRIMÉ `tolerance_asphyxie` × constitution d'espèce — aulne,
     saule, sphaigne : aérenchyme). MÊME médiation que l'ancienne voie santé
     (`mortalite._tick_senescence_health`, SUPPLANTÉE). `gorge` : le sol est-il
-    gorgé CETTE semaine ? Un sol ressuyé rend l'oxygène aux racines : elles cessent
-    de mourir tout de suite, même si la mémoire d'excès met des mois à retomber.
-    Pure, zéro RNG."""
+    gorgé CETTE semaine (`manque_air` > 0, donc plus rarement au froid) ? Un sol ressuyé
+    rend l'oxygène aux racines : elles cessent de mourir tout de suite, même si la mémoire
+    d'excès met des mois à retomber. Pure, zéro RNG."""
     if not gorge:
         return 0.0
     exces = plant.asphyxie_memory - ASPHYXIE_HEALTH_SEUIL

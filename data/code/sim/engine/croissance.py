@@ -11,7 +11,7 @@ résolues sur l'instance Engine. Comportement identique à l'ancien `engine.py`.
 """
 
 from __future__ import annotations
-from fields import HUM_EXCES, ASPHYXIE_MEMORY_LERP
+from fields import ASPHYXIE_MEMORY_LERP
 from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import (T_PLANTE_ALPHA, ROSEE_SURFACE_REF,
                                         ROSEE_FOLIAIRE_MAX, ROOT_HERBIVORY_MEMORY_LERP,
@@ -23,7 +23,8 @@ from fields.ecofields.constants import (T_PLANTE_ALPHA, ROSEE_SURFACE_REF,
 from plants import EXPR_GAIN, EXPR_MIN, EXPR_MAX, TAU_UP, TAU_DOWN
 from .calendrier import saison_de, wiy_de
 from .transpiration import feuillage_present
-from .racines import eau_percue, pression_parasite, maj_pourriture, pression_asphyxie
+from .racines import (eau_percue, manque_air, maj_pourriture, pression_asphyxie,
+                      pression_parasite)
 from .feuille import t_feuille_de
 from fields.ecofields.thermique import t_max_jour
 from sim.nutrition_plante import facteur_nutrition
@@ -243,6 +244,9 @@ class CroissanceMixin:
             r, c = plant.position
             light = eco.lumiere.light_received(plant)
             hum   = eco.humidite.at_plot(r, c)
+            # La même eau, lue pour l'AIR qu'elle laisse aux racines : une lecture, deux
+            # usages plus bas (mémoire d'asphyxie, bord noyé du bilan).
+            eau_air = eco.eau_et_air(r, c)
             t_air = eco.temperature.at_plot(r, c)
             # Vent LOCAL au plot (champ d'abri spatialisé du ③). None (pots/bacs,
             # outils sans abri) → 0.0 : aucune sollicitation mécanique ni transpiration
@@ -290,12 +294,12 @@ class CroissanceMixin:
                 drought_stress = min(1.0, drought_stress * (1.0 + transpi))
             plant.drought_memory += (drought_stress - plant.drought_memory) * 0.05
             plant.drought_memory  = max(0.0, min(1.0, plant.drought_memory))
-            # Asphyxie memory : MIROIR haut de la sécheresse — stress d'excès quand
-            # hum > HUM_EXCES, même intégration lente (ASPHYXIE_MEMORY_LERP = 0.05).
-            # Réversible : s'efface dès que le sol redescend (exces_stress → 0). Sous
-            # le seuil (terre/sol drainant) → reste 0.0, aucun effet (§2.3 b, palier 2).
-            exces_stress = (max(0.0, (hum - HUM_EXCES) / (3.0 - HUM_EXCES))
-                            if hum > HUM_EXCES else 0.0)
+            # Asphyxie memory : MIROIR haut de la sécheresse — stress d'excès quand les
+            # gros trous se remplissent (au-delà de HUM_EXCES sur l'échelle commune, plus
+            # haut au froid : `manque_air`), même intégration lente (ASPHYXIE_MEMORY_LERP
+            # = 0.05). Réversible : s'efface dès que le sol redescend (exces_stress → 0).
+            # Sous le seuil → reste 0.0, aucun effet (§2.3 b, palier 2).
+            exces_stress = manque_air(eau_air, t_air)
             plant.asphyxie_memory += (exces_stress - plant.asphyxie_memory) * ASPHYXIE_MEMORY_LERP
             plant.asphyxie_memory  = max(0.0, min(1.0, plant.asphyxie_memory))
             # Cold memory (plasticité ①) : froid sub-létal intégré (cold hardening).
@@ -444,7 +448,7 @@ class CroissanceMixin:
                                     presence=presence,
                                     light_eff=light_eff, hum_percue=hum_p, temp=temp,
                                     t_feuille=t_f, t_air=t_air, f_nut=f_nut,
-                                    f_allelo=f_allelo, hum_sol=hum,
+                                    f_allelo=f_allelo, hum_sol=eau_air,
                                     declin=fin_de_cycle(plant, self.week),
                                     vieillesse=declin_senescent(plant))
             # Hauteur ACQUISE (lisibilité du bilan ①) : on retient la tige bâtie AVANT que

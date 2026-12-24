@@ -6,7 +6,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs
 | | Kickoff | Golden | État |
 |---|---|---|---|
 | 01 | `01_la_soif_de_l_air.md` | re-figé (`f82ef1b9…`), annoncé ; population aussi (`db6b2784…`) | fait |
-| 02 | `02_l_air_des_racines.md` | re-figé, annoncé | à faire |
+| 02 | `02_l_air_des_racines.md` | re-figé (`2ec91ffb…`), annoncé ; population inchangée | fait |
 | 03 | `03_pont_gestes_et_textes.md` | INCHANGÉ | à faire |
 | 04 | `04_vue_godot.md` | INCHANGÉ | à faire |
 
@@ -70,5 +70,35 @@ Depuis le 01, en plus : `bancs.test_deux_terres` (12/13), voir ses découvertes.
 - **Écart au kickoff** : `test_vent` n'a que la mesure du vent (299 lignes de code) ; canicule, ciel couvert, plantes, frein et normale sont dans `tests/test_soif_air.py`, neuf. Tout dans `test_vent` le portait à 360. Câble coupé exprès : la suite tombe.
 - **Toutes les suites** lancées, avant et après côte à côte : les rouges de D199, mêmes messages, plus `test_deux_terres`. `bancs.test_nucleation` passe (7/7 au lieu de 6/7) [une graine, à ne pas tenir pour réparé].
 
+## 02 — codé le 2026-12-24
+- **Où lire** : `eau_et_air(h, cc)` (`fields/sous_sol/eau.py`), la formule ; `EcoFields.eau_et_air(r, c)` (`hydrologie.py`), qui choisit entre tuile et pot ; `manque_air(eau, t_air)` (`sim/engine/racines.py`), le froid. Un pot est marqué `en_pot`, posé par `make_container` seul.
+  Trois lecteurs convertis, pas un de plus : `facteurs_sol`, la terre hors tuile, `_update_physiology` (une lecture pour la mémoire et le bilan). Les consignes tenaient toutes contre le code.
+- **Golden** `f82ef1b9…` → `2ec91ffb…`, population inchangée (`db6b2784…`), vigueur inchangée (137/137). La dérive est sur la tuile d'argile seule, à partir de la semaine 33 : ses plantes prennent plus de minéraux et ne perdent plus de racines (0,09 à 0,13 perdues à la fin, 0 maintenant) [5 plantes]. La tuile de terre ordinaire n'a pas une plante de changée.
+- **Tick** : aucun écart visible, 646 et 624 ms avant, 686 et 619 après [40 semaines, graine 7, n=2].
+
+### En jeu, avant / après [`full`, automate éteint, une partie par graine, tuile de la mare à part]
+« Étouffe » = signe `asphyxie` ; part des plantes, toutes semaines confondues. Avant = après le 01.
+| | graine 42 | graine 7 | graine 2026 |
+|---|---|---|---|
+| **Ans 2 et 3** : argile | 32,7 / 0 % | 9,7 / 0 % | 22,0 / 0 % |
+| … herbes d'argile, bambou à part [4 à 10 plantes] | 56 / 0 % | 30 / 0 % | 70 / 0 % |
+| … terre ordinaire | 0 / 0 % | 0,1 / 0 % | 16,3 / 0 % |
+| … sable [5 à 17 plantes] | 0 / 0 % | 0 / 0 % | 0 / 0 % |
+| … plantes, en moyenne | 374 / 366 | 423 / 420 | 295 / 286 |
+| **Pluie imposée 11 à 26**, semaine 26 : argile | 26 / 18 % | 56 / 32 % | 54 / 20 % |
+| … terre ordinaire | 2 / 1 % | 27 / 22 % | 16 / 15 % |
+| … sable [6 ou 7 plantes] | 0 / 0 % | 0 / 0 % | 0 / 0 % |
+| Tuile de la mare, trois ans [12 à 58 plantes] | 35 / 15 % | 35 / 20 % | 43 / 21 % |
+
+- Sous la pluie imposée, l'essai est retrouvé au point près (argile 18, 32, 20 %, terre 1, 22, 15 %).
+- **Qui fait quoi** : l'échelle seule, froid coupé, laisse 18, 3 et 11 % sur l'argile et 0, 0,2 et 17 % sur la terre [ans 2 et 3, graines 42, 7, 2026]. L'excès y commence bien un peu plus tôt, comme annoncé (16,3 → 17,4 % en graine 2026) ; c'est le froid qui ramène tout à 0 : dans une partie ordinaire, le manque d'air venait surtout des semaines froides.
+
+### Découvertes du 02
+- **À DIRE À NICO : hors de la mare, le signe `asphyxie` ne se montre plus du tout dans une partie ordinaire**, ni en argile ni en terre, dès la première année [trois ans, graines 42, 7, 2026, automate éteint]. Avant, il touchait 12 à 33 % des plantes d'argile [mêmes parties, trois ans]. EX-48 le demande, mais « trop d'eau étouffe » ne s'apprend plus qu'à la mare ou sous une très longue pluie.
+  Trop arroser ne le montre guère non plus, avant comme après : un arrosoir par parcelle et par semaine, tout l'été, donne 0 ou 1 plante d'argile qui étouffe, contre 1 à 4 avant [semaine 26, 36 à 55 plantes par graine]. Rien réglé.
+- **`test_eau` partie 5** : « la santé baisse » était vrai pour une mauvaise raison, une tomate juste semée perd 0,09 la première semaine, noyée ou non. Le test impose 20 °C et regarde les racines perdues, contre une jumelle en terre fraîche. Aucun seuil déplacé. Parties 4 et 6 : relues, inchangées.
+- **Kozlowski 1997 reste « à relire »** : l'article existe (Tree Physiology 17, p. 490), son texte est payant et n'a pas été lu. Qu'un arbre au repos supporte mieux l'eau est dit ailleurs (service de vulgarisation de l'université du Wisconsin, « Effects of flooding on woody landscape plants ») ; « deux à trois fois moins tous les dix degrés » n'a pas de source lue.
+- **Toutes les suites** lancées, avant et après côte à côte : les mêmes rouges, mêmes messages (D199 et `test_deux_terres`, 12/13). `bancs.test_nucleation` passe encore. Test neuf : `tests/test_air_racines.py`, 26/26.
+
 ## §REPRISE
-01 codé, relu et commité. Rouge neuf de `bancs.test_deux_terres` tranché : le banc garde la nourriture égale, au 03 (point 7) ; il reste rouge d'ici là, le 02 ne s'en occupe pas. Prochain geste : tronçon 02.
+01 commité. 02 codé, relu et commité. `bancs.test_deux_terres` reste rouge jusqu'au 03 (point 7), le banc y gardera la nourriture égale. Prochain geste : tronçon 03.

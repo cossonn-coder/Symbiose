@@ -31,7 +31,7 @@ from fields.ecofields.constants import PH_PAR_SOL, STRUCTURE_INIT_PAR_SOL
 from fields.ecofields.nutriments import dispo, equilibre_roche, recharge
 from fields.ecofields.uptake import FacteursSol, facteur_asphyxie
 from fields.peripherie import NORD, EST, SUD, OUEST
-from .eau import eau_hors_tuile, parts_moyennes
+from .eau import CAPACITE_CHAMP, eau_et_air, eau_hors_tuile, parts_moyennes
 
 # Terre hors tuile : (part de l'eau des tuiles, part de l'équilibre de la terre en minéraux)
 # [facteurs supposés, essayés dix ans, n=3 graines] (conception, point 2). Une allée
@@ -235,7 +235,7 @@ class SousSol:
         if cellule < len(self.lieux):
             eco, r, c = self.lieux[cellule]
             return eco.facteurs_sol(r, c)
-        eau = self.hors[cellule - len(self.lieux)]["eau"]
+        eau = eau_et_air(self.hors[cellule - len(self.lieux)]["eau"], CAPACITE_CHAMP["terre"])
         return FacteursSol(facteur_asphyxie(eau, STRUCTURE_INIT_PAR_SOL["terre"]),
                            1.0, 1.0, _DISPO_HORS, 1.0, 0.0)
 

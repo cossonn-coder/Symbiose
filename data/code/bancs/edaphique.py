@@ -40,10 +40,11 @@ def chlorose_acidophile():
 
 
 # ───────────────────────────── 2. asphyxie ───────────────────────────────────
-# Argile GORGÉE (humidité > HUM_EXCES = 2.3, l'argile RETIENT → l'excès se
-# maintient) + pré-charge de `asphyxie_memory` au-delà de ASPHYXIE_HEALTH_SEUIL
-# (0.10). Même logique d'accélération que la sécheresse (cf. climatique.py) : on
-# pose l'engorgement DÉJÀ installé, et le sol retenant l'eau l'ENTRETIENT.
+# Argile GORGÉE (à 2,9 ses gros trous sont presque pleins : au-delà de HUM_EXCES, lu par
+# `eau_et_air` ; l'argile RETIENT → l'excès se maintient) + pré-charge de
+# `asphyxie_memory` au-delà de ASPHYXIE_HEALTH_SEUIL (0.10). Même logique d'accélération
+# que la sécheresse (cf. climatique.py) : on pose l'engorgement DÉJÀ installé, et le sol
+# retenant l'eau l'ENTRETIENT.
 # Diagnostic D47-C2 : au F5, le signe `asphyxie` restait muet malgré arrosage
 # répété — ce banc prouve que le moteur SAIT l'émettre quand l'excès est soutenu.
 HUM_ARGILE_GORGEE = 2.9

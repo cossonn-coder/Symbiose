@@ -45,6 +45,9 @@ DRAINAGE_PAR_SOL = {
 # Modèle « eau » — asphyxie par excès (CONCEPTION_PLANTER_ARROSER §2.3 (b), Q11).
 # Versant HAUT, miroir de la gradation sécheresse existante (engine `drought_*`).
 # Échelle humidité = [0, 3]. Valeurs de DÉPART (calibrage post-test, cf. §4).
+# Depuis « l'air qui sèche » ②, les deux seuils se lisent sur l'échelle commune à toutes les
+# terres (`EcoFields.eau_et_air` : 2 = gros trous vides, 3 = pleins) ; un pot, sur son
+# humidité brute.
 HUM_EXCES = 2.3   # seuil palier 1 : au-dessus, les racines boivent mal (anoxie) → uptake↓
 HUM_NOYE  = 2.6   # seuil stagnation « noyé » (miroir haut du seuil « sec ») → ok_hum faux
 ASPHYXIE_UPTAKE_MALUS = 0.5   # réduction max d'uptake à excès plein (hum=3) — palier 1, doux/réversible

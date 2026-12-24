@@ -11,7 +11,7 @@ Couvre (critères Session B) :
   3. drainage par sol : l'argile retient plus que la terre, la terre que le sable.
   4. asphyxie palier 1 (uptake) : au-dessus de HUM_EXCES l'uptake baisse ∝ excès,
      RÉVERSIBLE (assèchement → uptake restauré), inerte sous le seuil.
-  5. asphyxie palier 2 (santé) : asphyxie_memory soutenue → santé ↓ ; un
+  5. asphyxie palier 2 (racines) : asphyxie_memory soutenue → des racines meurent ; un
      assèchement lève la pression (mémoire retombe).
   6. stagnation « noyé » : ok_hum faux par le HAUT au-delà de HUM_NOYE.
 
@@ -29,6 +29,7 @@ from fields import init_eco, HUM_EXCES, HUM_NOYE, ASPHYXIE_UPTAKE_FLOOR
 from fields.sous_sol.eau import DOSE_MM, bornes_haut, en_mm
 from sim import actions as ACT
 from sim import vigueur as V
+from sim.weather import CALME
 
 _results = []
 
@@ -171,43 +172,51 @@ def test_asphyxie_uptake():
 # 5. Asphyxie palier 2 — santé chute si soutenu, réversible
 # ---------------------------------------------------------------------------
 def test_asphyxie_sante():
-    print("\n[5] asphyxie palier 2 : santé ↓ si engorgement SOUTENU, réversible")
-    from sim.engine import Engine
-    # Sur ARGILE et sous la pluie : en trois profondeurs ②, une terre franche rend son eau
-    # en trop dans la semaine, et l'air d'été la boirait avant que les racines la lisent.
-    gs, tile, eco = _state(soil="argile", humidite=2.95)   # engorgement net et constant
-    gs["pluie_forcee"] = True
-    plant = tile.add_plant(Tomato, 1, 1)
-    plant.vitalite = 1.0
-    eng = Engine(gs)
+    print("\n[5] asphyxie palier 2 : des racines meurent si engorgement SOUTENU, réversible")
+    import sim.engine.boucle as boucle
+    from sim.temps_impose import GENRES
+    # Attente relue à « l'air qui sèche » ②. Le test part à la semaine 10, où l'air est à
+    # 12 °C : des racines au frais ont peu besoin d'air (`manque_air`), l'eau ne les gêne pas.
+    # Il veut étouffer, il impose donc sa température avec sa pluie.
+    # « La santé baisse » ne prouvait rien : une tomate juste semée perd 0,09 la première
+    # semaine, noyée ou non. L'excès d'eau tue des RACINES (`pourriture_memory`) : c'est ce
+    # qu'on regarde, contre une jumelle en terre fraîche.
+    def vivre(plante, monde, hum, semaines, ciel):
+        gs, eco = monde
+        vrai = boucle.weather_state
+        boucle.weather_state = lambda *_: ciel
+        pic = 0.0
+        try:
+            for w in semaines:
+                gs["week"] = w
+                eco.humidite.fill(hum)            # maintient le sol gorgé, frais ou sec
+                boucle.Engine(gs).tick_semaine()
+                pic = max(pic, plante.asphyxie_memory)
+        finally:
+            boucle.weather_state = vrai
+        return pic
 
-    # on force l'humidité à rester très haute chaque semaine (sol gorgé soutenu),
-    # et on ticke ~40 semaines : la mémoire monte (lerp 0.05) → santé finit par chuter.
-    sante_initiale = plant.vitalite
-    morte_ou_affaiblie = False
-    mem_pic = 0.0
-    for w in range(10, 60):
-        gs["week"] = w
-        eco.humidite.fill(2.95)               # maintient l'engorgement
-        eng.tick_semaine()
-        mem_pic = max(mem_pic, plant.asphyxie_memory)
-        if plant.vitalite < sante_initiale:
-            morte_ou_affaiblie = True
-            break
+    pluie, beau = (GENRES["pluie"], 20.0, 0.9), (CALME, 20.0, 0.1)
+    plantes = []
+    for hum in (2.95, 1.5):
+        # Sur ARGILE et sous la pluie : en trois profondeurs ②, une terre franche rend son
+        # eau en trop dans la semaine, et l'air d'été la boirait avant que les racines la lisent.
+        gs, tile, eco = _state(soil="argile", humidite=hum)
+        plante = tile.add_plant(Tomato, 1, 1)
+        pic = vivre(plante, (gs, eco), hum, range(10, 32), pluie)
+        plantes.append((plante, (gs, eco), pic, plante.pourriture_memory))
+    noyee, monde, mem_pic, pourri = plantes[0]
     check("asphyxie_memory monte sous engorgement soutenu", mem_pic > 0.0,
           f"mem_pic={mem_pic:.3f}")
-    check("santé chute après un engorgement soutenu (palier 2)", morte_ou_affaiblie,
-          f"vitalité={plant.vitalite:.3f}/{sante_initiale:.3f} mem={plant.asphyxie_memory:.3f}")
-
+    check("des racines meurent après un engorgement soutenu (palier 2)", pourri > 0.0,
+          f"perdues={pourri:.3f}")
+    check("… et aucune chez la jumelle en terre fraîche",
+          plantes[1][2] == plantes[1][3] == 0.0, f"mem={plantes[1][2]} perdues={plantes[1][3]}")
     # réversibilité de la mémoire : assécher la fait retomber
-    gs["pluie_forcee"] = False
-    if plant.is_alive:
-        for w in range(60, 90):
-            gs["week"] = w
-            eco.humidite.fill(0.8)            # sol asséché
-            eng.tick_semaine()
-        check("mémoire d'asphyxie RETOMBE une fois le sol asséché",
-              plant.asphyxie_memory < mem_pic, f"mem={plant.asphyxie_memory:.3f} (pic {mem_pic:.3f})")
+    vivre(noyee, monde, 0.8, range(32, 38), beau)
+    check("la tomate vit encore", noyee.is_alive)
+    check("mémoire d'asphyxie RETOMBE une fois le sol asséché",
+          noyee.asphyxie_memory < mem_pic, f"mem={noyee.asphyxie_memory:.3f} (pic {mem_pic:.3f})")
 
 
 # ---------------------------------------------------------------------------

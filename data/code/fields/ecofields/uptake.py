@@ -57,7 +57,8 @@ class FacteursSol(NamedTuple):
 
 def facteur_asphyxie(hum: float, structure: float) -> float:
     """Part de la fonction racinaire laissée par un sol gorgé (anoxie, aggravée par un
-    sol tassé) et par sa compacité (pénétration des racines). Pure."""
+    sol tassé) et par sa compacité (pénétration des racines). `hum` : l'eau lue par
+    `eau_et_air` (2 = gros trous vides, 3 = pleins ; brute dans un pot). Pure."""
     excess_norm = min(1.0, max(0.0, (hum - HUM_EXCES) / (3.0 - HUM_EXCES))
                       * (2.0 - structure))
     facteur = max(ASPHYXIE_UPTAKE_FLOOR, 1.0 - excess_norm * ASPHYXIE_UPTAKE_MALUS)
@@ -83,14 +84,15 @@ class UptakeMixin:
         # Asphyxie palier 1 (§2.3 b, doux & RÉVERSIBLE) : au-dessus de HUM_EXCES, le
         # sol gorgé devient anoxique → les racines boivent mal → l'uptake de TOUT
         # baisse ∝ l'excès courant (≠ mémoire : se lève dès que le sol s'assèche).
-        # En dessous du seuil (toute la tuile terre) → facteur 1.0, aucun effet.
+        # En dessous du seuil → facteur 1.0, aucun effet. Le seuil se lit sur l'échelle
+        # commune (`eau_et_air`) : une argile simplement pleine respire.
         # ⑧ STRUCTURE (deux couplages lecteurs, §2.3) : un sol compacté (structure
         # basse) AGGRAVE l'anoxie (l'eau ne s'évacue pas des pores écrasés → la SÉVÉRITÉ
         # de l'excès est multipliée par (2−structure) ∈ [1,2]) ET freine la PÉNÉTRATION
         # racinaire (l'uptake résiduel descend jusqu'à STRUCT_UPTAKE_MIN en sol totalement
         # tassé). On plie les deux dans `asphyxie`, appliqué à l'uptake eau ET au besoin
         # N/P/K → la modulation se propage partout.
-        asphyxie = facteur_asphyxie(self.humidite.at_plot(r, c),
+        asphyxie = facteur_asphyxie(self.eau_et_air(r, c),
                                     self.structure_sol.at_plot(r, c))
         # ④ LOCKOUT pH : le besoin est aussi modulé par la cloche dispo(ph, nut) — un
         # nutriment EN STOCK n'est pas forcément ASSIMILABLE (P bloqué hors zone

@@ -429,6 +429,7 @@ def make_container(kind: str, substrat: str, volume_litres: float,
     recette = get_substrat(substrat)
     cid = container_id if container_id is not None else f"{kind}{next(_AUTO_ID)}"
     eco = EcoFields(tile_id=f"{kind}:{cid}", rows=rows, cols=cols)
+    eco.en_pot = True            # pas d'étages : ses racines lisent son humidité brute
 
     if recette.herite_tuile:
         if tile_eco is None or tile_rc is None:

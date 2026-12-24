@@ -17,6 +17,10 @@ DEUX UNITÉS. Le calcul se fait en millimètres d'eau. Le haut reste rangé dans
 l'une à l'autre, par une droite en deux morceaux. Le milieu et le fond sont rangés en
 mm (`eco.mm_milieu`, `eco.mm_fond`).
 
+L'AIR DES RACINES se lit autrement : le même chiffre, sur 0 à 3, veut dire « pleine » dans
+une terre et « gorgée » dans une autre. `eau_et_air` ramène toutes les terres à une échelle
+commune, celle que lisent les seuils de l'excès d'eau.
+
 NAPPE : mare, source, rive poussée. L'eau y affleure, le dessous est plein et le reste.
 Un marais n'en est une que sur une tuile qui a une source : ailleurs, c'est une lame de
 pluie posée sur l'argile, avec une terre ordinaire dessous, et elle finit par descendre.
@@ -72,6 +76,10 @@ LESSIVAGE_PLEIN_MM = 10.0             # descente qui emporte autant d'azote qu'e
 # Une dose d'arrosoir : 10 litres sur une parcelle de 50 × 50 cm (DEC-10).
 DOSE_MM = 40.0
 
+# L'air des racines (`eau_et_air`) : gros trous vides, sur l'échelle commune à toutes les
+# terres ; ils sont pleins à `HUM_CAP`.
+GROS_TROUS_VIDES = 2.0
+
 
 def etp(semaine: int) -> float:
     """Ce que l'air de Grenoble peut boire, en mm par semaine (`semaine` de l'année,
@@ -125,6 +133,23 @@ def part_reserve(eco, r: int, c: int) -> float:
     l'échelle 0 à 3."""
     bornes = bornes_haut(eco, r, c)
     return en_mm(eco.humidite.data[r][c], *bornes) / bornes[1]
+
+
+def eau_et_air(h: float, cc: float) -> float:
+    """L'eau du haut (`h`, échelle 0 à 3) vue par des racines qui RESPIRENT, sur une échelle
+    commune à toutes les terres : 2,0 = les gros trous sont vides, 3,0 = ils sont pleins.
+    `cc` = la réserve pleine de CETTE terre, sur 0 à 3.
+
+    📖 C'est par les gros trous que l'air descend aux racines. Tant que la réserve `cc` n'est
+    pas dépassée, ils sont vides et la terre respire, même pleine : une argile à 2,2 va bien.
+    Au-delà, seule compte la part des gros trous que l'eau a prise.
+
+    Sous `cc`, l'humidité telle quelle, 2,0 au plus. Une terre qui retient peu (sable,
+    `cc` = 1,3) saute donc à 2,0 en passant `cc` : sans effet, aucun lecteur ne s'en sert
+    au-dessous de `HUM_EXCES` (2,3)."""
+    if h <= cc:
+        return min(h, GROS_TROUS_VIDES)
+    return GROS_TROUS_VIDES + (h - cc) / (HUM_CAP - cc) * (HUM_CAP - GROS_TROUS_VIDES)
 
 
 @lru_cache(maxsize=None)

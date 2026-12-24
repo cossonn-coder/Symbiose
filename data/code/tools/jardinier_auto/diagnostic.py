@@ -24,8 +24,10 @@ from .perception import Perception, PerceptionSemio
 # Eau du haut (0-20 cm) en part de sa réserve pleine : 0 = vide, 1 = pleine, au-delà
 # elle est dans les gros pores. La même mesure dans toutes les terres (trois profondeurs
 # ④) : sur l'échelle 0 à 3, le même chiffre valait 33 % en argile et 58 % en sable.
-# BASSE : l'ancien repère (0,8 sur 3) valait 39 % en terre. HAUTE : là où les racines
-# manquent d'air en terre (`HUM_EXCES` y vaut 1,22) ; l'argile gorgée ne dépasse pas 1,35.
+# BASSE : l'ancien repère (0,8 sur 3) valait 39 % en terre. HAUTE : l'eau a pris une bonne
+# part des gros trous. Les racines manquent d'air un peu avant dans une terre ordinaire
+# (`HUM_EXCES` y vaut 1,18) et dans une argile (1,11, et gorgée elle ne dépasse pas 1,35), un
+# peu après dans un sable (1,30) [calculé, sans humus].
 RESERVE_BASSE = 0.4
 RESERVE_HAUTE = 1.25
 
