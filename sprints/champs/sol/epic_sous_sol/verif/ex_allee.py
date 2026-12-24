@@ -1,11 +1,9 @@
 """EX-5 et EX-6 : la terre soignée de l'autre côté de l'allée, le pot, le mur de la maison.
 
 Trois parties jumelles du banc `allee` : sans apport, compost en face du pommier, compost
-autour du pot. L'apport = le bac de la tuile (40, tout ce que le banc donne), partagé entre
-les parcelles visées, puis arrosé.
-En face, les parcelles visées sont celles où le pommier puise : l'exigence ne dit ni la dose
-ni la place, et du compost posé hors des racines ne dirait rien. LIMITE relevée le 2026-12-24 :
-le même bac étalé sur les 40 parcelles à moins de 2,5 m ne donne que +0,6 %.
+autour du pot. L'apport d'EX-5, dose et endroit, est écrit dans l'exigence depuis le
+2026-12-24 (DEC-36) : un bac de 40, à parts égales entre les parcelles d'en face où le pommier
+puise, puis arrosées. EX-6 reprend la même dose autour du pot.
 Protocole 0.6.51 : `nourriture` = {n, p, k} ou null ; `parcelles` = [[ligne, colonne], …] en
 cellules de 50 cm du MONDE, avec l'option d'init `sous_sol`.
 """
@@ -15,6 +13,7 @@ from commun import (GRAINES, Absent, exiger_cle, garder, geste, ouvrir, par_grai
 from verdict import moteur_vise, rendre
 
 SEMAINES = 30
+BAC = 40                       # la dose écrite dans EX-5
 moteur = moteur_vise()
 
 
@@ -42,12 +41,16 @@ def pommier(snapshot, tuiles):
 
 
 def soigner(pont, snap, tuile, parcelles):
-    """Le bac de la tuile, partagé entre ces parcelles (rang, colonne), puis l'arrosoir."""
+    """Le bac de la tuile, à parts égales entre ces parcelles (rang, colonne), puis l'arrosoir."""
     if not parcelles or not snap["structures"].get(tuile):
         raise Absent(f"banc `allee` : rien à épandre, ou nulle part où le faire ({tuile})")
-    dose = snap["structures"][tuile][0]["compost_mur"] / len(parcelles)
+    mur = snap["structures"][tuile][0]["compost_mur"]
+    if abs(mur - BAC) > 0.01:
+        raise Absent(f"banc `allee` : le bac de {tuile} contient {mur}, l'exigence dit {BAC}")
     for r, c in parcelles:
-        geste(pont, "epandre", {"tile": tuile, "r": r, "c": c, "structure": 0}, q=dose)
+        geste(pont, "epandre", {"tile": tuile, "r": r, "c": c, "structure": 0},
+              q=BAC / len(parcelles))
+    for r, c in parcelles:
         geste(pont, "arroser", {"tile": tuile, "x_cm": c * 50 + 25, "y_cm": r * 50 + 25})
 
 
@@ -103,7 +106,7 @@ def tout():
         gains[g] = (manque, sum(n[manque] for n in face[g]["recu"] if n) / total[manque] - 1)
     rendre("EX-5", verdict(min(x for _, x in gains.values()) >= 0.05), "part reçue en plus : "
            + ", ".join(f"{g} → {x:+.1%} ({m.upper()})" for g, (m, x) in gains.items())
-           + " [un bac de 40 sur les seules parcelles d'en face où l'arbre puise]", GRAINES)
+           + " [un bac de 40 partagé entre les parcelles d'en face où l'arbre puise]", GRAINES)
 
     deux = (42, 7)
     paires = [(a, b) for g in deux for x, y in zip(sans[g]["pots"], pot[g]["pots"])

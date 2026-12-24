@@ -64,7 +64,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 30 semaines
 - **Seuil** : part reçue du nutriment qui manque : au moins 5 % de plus avec l'apport ; aujourd'hui l'apport ne change rien
-- **État** : à tester
+- **État** : passe
 
 ### EX-6 — Personne ne puise sous la maison, et un pot garde ses racines
 - **Sert** : UC-1
