@@ -133,7 +133,8 @@ Ce que porte chacun :
 | profondeurs, correction 1 | 16 % | 25 % | 39 % | 40 % |
 | air 01 | 57 % | remise | 49 % | 50 % |
 | air 02 | 2 % | 10 % | 50 % | 51 % |
-| air 03 | 10 % | | 51 % | |
+| air 03, codeur figé | 10 % | 15 % | 51 % | 52 % |
+| air 03, reprise | 15 % | | 52 % | |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -150,6 +151,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 8 | 24/12 11:36 | 13:02 | 1 h 26 | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique, sans Nico |
 | 9 | 24/12 13:58 | 16:50 | 2 h 52 | verdict du sprint profondeurs | questions DEC-37 et DEC-38 : deux exigences qui mesurent au mauvais endroit, vues seulement une fois le jeu codé | réponse de Nico |
 | 10 | 24/12 18:58 | 22:17 | 3 h 19 | audit d'étape | l'orchestrateur attendait l'auditeur « jeu », figé de 18:32 à 21:44 : deux commandes simples rendues trois heures plus tard, cause inconnue. Rien ne prévient quand un agent se fige, et la conception du sprint suivant pouvait avancer pendant ce temps | message de Nico |
+| 11 | 24/12 23:52 | 25/12 00:15 | 23 min | air 03 | codeur figé : sa dernière commande n'a jamais démarré, cause inconnue, comme au n° 10. La surveillance neuve (`guette.sh`, un agent muet depuis 20 minutes) a réveillé l'orchestrateur ; codeur arrêté, code intact, un codeur neuf reprend | surveillance, sans Nico |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
