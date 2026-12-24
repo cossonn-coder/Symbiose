@@ -49,6 +49,10 @@ namespace Symbiose
 		/// le gel par le palier noirci (Thermique.cs).</summary>
 		public string CauseBilan { get; set; }
 
+		/// <summary>La plante a soif et la terre est sèche jusqu'au fond (`soif_fond`, pont
+		/// 0.6.52) : une phrase de plus à l'info-bulle, rien de plus au dessin. Jamais vrai en pot.</summary>
+		public bool SoifFond { get; set; }
+
 		/// <summary>Bilan de la semaine : `vitalite` (repli si le pont ne publie pas les
 		/// réserves, < 0 = absentes), `feuillage` ∈ [0,1], `reserves` ∈ [0,1].</summary>
 		public void SetBilan(float vitalite, float feuillage, float reserves)

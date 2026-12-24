@@ -18,7 +18,8 @@
 // (palette_indexee.gdshader, dont les 12 lignes de modelé sont recopiées ici).
 //
 // UV des sommets du DESSUS = coordonnées MONDE (cm, non tournées) ; celles d'un
-// FLANC = (−1 face gauche | −2 face droite, profondeur sous l'arête en px ×1).
+// FLANC = (−1 − face − 2 × (64 × rang + colonne), profondeur sous l'arête en px ×1),
+// face 0 = gauche, 1 = droite.
 // Déterministe (hash ; seule horloge : les ronds de pluie ④), purement visuel : golden non concerné.
 
 shader_type canvas_item;
@@ -42,7 +43,7 @@ uniform sampler2D mat_flanc : filter_nearest;
 
 // --- Par tuile -----------------------------------------------------------------
 uniform sampler2D mat_terre : filter_nearest;   // géométrie du type de sol
-uniform sampler2D carte_q : filter_linear, repeat_disable;   // R couv · G litière · B paillis
+uniform sampler2D carte_q : filter_linear, repeat_disable;   // R couv · G litière · B paillis · A terre mouillée
 uniform sampler2D carte_c : filter_nearest, repeat_disable;  // RG palette tapis · B tissu · A nature
 uniform vec2 origine_cm;
 uniform vec2 taille_plots = vec2(1.0);    // colonnes, lignes
@@ -50,6 +51,7 @@ uniform int pal_terre;
 uniform int pal_neige;
 uniform float neige = 0.0;                // manteau de la tuile (scalaire du snapshot)
 uniform int pal_litiere[6];               // par tissu dominant (TapisSol.Tissus)
+uniform int pal_litiere_mouillee[6];      // la même, sur une terre mouillée
 uniform int pal_paillis[5];               // par nature (TapisSol.Natures)
 
 const float SEUIL = 0.3;
@@ -78,11 +80,13 @@ void fragment() {
 	if (UV.x < 0.0) {
 		// FLANC : bande vue de face, cisaillée (profondeur sous l'arête), colonnes
 		// continues d'un plot à l'autre (abscisse écran), face droite = 2ᵉ bande.
+		int id = int(round(-UV.x)) - 1;
 		float bande = floor(flanc_taille.y * 0.5);
 		int col = int(floor(mod(v_ecran.x * z_mat, flanc_taille.x)));
-		int row = int(floor(mod(abs(UV.y) * z_mat, bande))) + (UV.x < -1.5 ? int(bande) : 0);
+		int row = int(floor(mod(abs(UV.y) * z_mat, bande))) + (id % 2 == 1 ? int(bande) : 0);
 		code = octet_code(texelFetch(mat_flanc, ivec2(col, row), 0));
-		pal = pal_terre;
+		ivec2 plot = ivec2(id / 2 % 64, id / 128);
+		pal = texelFetch(carte_q, plot, 0).a > 0.5 ? pal_mouille : pal_terre;   // fonce avec son dessus
 		decalage = -1;
 	} else {
 		vec2 monde = UV;
@@ -95,7 +99,7 @@ void fragment() {
 		pal = pal_terre;
 		float h = float((code >> 4) & 7) / 4.0;
 		vec4 e = texture(carte_e, plot / taille_plots);
-		sous_couches(e, t, code, pal, h);   // ④ : craquelé, marais, berge
+		sous_couches(e, q.a, t, code, pal, h);   // ④ : terre mouillée, craquelé, marais, berge
 		// Couvertures, bas → haut : chaque couche mord le dessous par ses bosses.
 		for (int k = 0; k < 3; k++) {
 			float qq = k == 0 ? q.r : (k == 1 ? q.g : q.b);
@@ -103,7 +107,11 @@ void fragment() {
 			vec4 m;
 			int p;
 			if (k == 0) { m = texelFetch(mat_herbe, t, 0); p = c.r + 256 * c.g; }
-			else if (k == 1) { m = texelFetch(mat_litiere, t, 0); p = pal_litiere[clamp(c.b, 0, 5)]; }
+			else if (k == 1) {
+				m = texelFetch(mat_litiere, t, 0);
+				int tis = clamp(c.b, 0, 5);
+				p = q.a > 0.5 ? pal_litiere_mouillee[tis] : pal_litiere[tis];   // fonce avec sa terre
+			}
 			else {
 				int nat = clamp(c.a, 0, 4);
 				m = nat == 1 ? texelFetch(mat_brf, t, 0) : nat == 2 ? texelFetch(mat_aiguilles, t, 0)

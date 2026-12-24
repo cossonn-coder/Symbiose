@@ -5,6 +5,9 @@
 //   · G = MARAIS  (`marais_memory`) → palette TOURBE sur la terre, creux d'abord ;
 //   · B = SEC     (plots craquelés, hystérésis DÉJÀ appliquée par TracesSolLayer) ;
 //   · A = BERGE   (plot marécageux voisin d'une mare) → palette VASE.
+// Et l'eau DANS la terre (sprint TROIS PROFONDEURS ⑥, carte `eau_haut` du pont) : canal A
+// de carte_q = plot MOUILLÉ → la même terre, assombrie. `carte_e` est pleine ; carte_q
+// avait un canal libre, déjà filtré comme il faut.
 // La MARE elle-même reste peinte par `eau_mare.gdshader` (PuddleLayer) : eau permanente,
 // au-dessus du tapis. Le ciel (nébulosité) et la pluie arrivent en uniforms partagés.
 //
@@ -17,19 +20,33 @@
 // commence au plancher, puis croît avec la quantité. Avec le seuil « creux d'abord » du
 // shader, un plancher de 0,3 remplit les tons 0-1 (≈ 24 % des pixels de terre, ①).
 // Déterministe, purement visuel : golden non concerné.
+//
+// 📖 La couleur de la terre dit quand arroser, en TROIS états et sans chiffre : sombre
+// (mouillée), claire (elle sèche), craquelée (TracesSolLayer). Un plot fonce à
+// `SeuilMouille` et ne s'éclaircit que sous `SeuilRessuye` : c'est une bascule de Schmitt,
+// comme sur une entrée bruitée. Entre les deux il garde son état → pas de clignotement.
 
 using System.Collections.Generic;
 using Godot;
+using GDict = Godot.Collections.Dictionary;
 
 namespace Symbiose
 {
 	public partial class TapisSol
 	{
 		private const float PlancherFlaque = 0.3f, PlancherMarais = 0.3f, PlancherSec = 0.35f;
-		// Tourbe : la terre de la tuile tirée vers le brun-noir du voile de marais
+		// Tourbe : la terre MOUILLÉE de la tuile tirée vers le brun-noir du voile de marais
 		// (PuddleLayer.TourbeColor) ; sol sec : la même terre éclaircie (poussière).
 		private static readonly Color Tourbe = new("241d16");
 		private const float PartTourbe = 0.55f, EclatSec = 0.18f;
+		// Terre mouillée : part de la réserve où un plot fonce, où il s'éclaircit (1 = réserve
+		// pleine). Calés sur le jeu : après une vraie pluie 0,9 à 1,05, trois semaines sèches
+		// plus tard 0,2 à 0,8 [tuile O, graine 42].
+		private const float SeuilMouille = 0.85f, SeuilRessuye = 0.7f;
+		// L'eau assombrit la terre, sa litière fine et les flancs ; la terre claire est à peine
+		// plus claire que la teinte du sol. Il faut cet écart pour que l'état se lise encore
+		// sous le voile gris de la pluie, qui éclaircit les sombres.
+		private const float OmbreMouille = 0.45f, EclatClair = 0.06f;
 
 		private bool _saleEau;
 		private float _pluie = -1f, _cielClair = -1f;
@@ -38,6 +55,7 @@ namespace Symbiose
 		private sealed partial class Tuile
 		{
 			public float[] Lame, Marais, Sec, Berge;
+			public bool[] Mouille;
 			public byte[] E;
 			public ImageTexture TexE;
 		}
@@ -47,6 +65,36 @@ namespace Symbiose
 			if (t.Lame != null) return;
 			int n = t.Rows * t.Cols;
 			t.Lame = new float[n]; t.Marais = new float[n]; t.Sec = new float[n]; t.Berge = new float[n];
+		}
+
+		/// <summary>Carte `eau_haut` du pont (0.6.52), `{tuile: grille rows × cols}` en part de
+		/// réserve. Les cartes ne sont refaites que si un plot change d'état.</summary>
+		public void SetEauHaut(GDict carte)
+		{
+			foreach (var kv in carte)
+			{
+				if (!_tuiles.TryGetValue(kv.Key.AsString(), out var t)) continue;
+				var rangs = kv.Value.AsGodotArray();
+				for (int r = 0; r < t.Rows; r++)
+				{
+					var rang = rangs[r].AsGodotArray();
+					for (int c = 0; c < t.Cols; c++)
+					{
+						int i = r * t.Cols + c;
+						bool mouille = rang[c].AsDouble() >= (t.Mouille[i] ? SeuilRessuye : SeuilMouille);
+						if (mouille == t.Mouille[i]) continue;
+						t.Mouille[i] = mouille;
+						_sale = true;
+					}
+				}
+			}
+		}
+
+		/// <summary>Nouveau monde : la terre de l'ancien ne compte plus dans l'hystérésis.</summary>
+		public void OublierMouille()
+		{
+			foreach (var t in _tuiles.Values) System.Array.Clear(t.Mouille);
+			_sale = true;
 		}
 
 		/// <summary>Plots mouillés hors mare, déjà classés par PuddleLayer : (tuile, r, c,
@@ -116,8 +164,9 @@ namespace Symbiose
 			_pluie = -1f;
 			foreach (var t in _tuiles.Values)
 			{
-				Color sol = WorldView.CouleurSol(t.Sol);
-				t.Mat.SetShaderParameter("pal_tourbe", PaletteIndexee.Palette(sol.Lerp(Tourbe, PartTourbe)));
+				Color sol = WorldView.CouleurSol(t.Sol), mouille = sol.Darkened(OmbreMouille);
+				t.Mat.SetShaderParameter("pal_mouille", PaletteIndexee.Palette(mouille));
+				t.Mat.SetShaderParameter("pal_tourbe", PaletteIndexee.Palette(mouille.Lerp(Tourbe, PartTourbe)));
 				t.Mat.SetShaderParameter("pal_sec", PaletteIndexee.Palette(sol.Lightened(EclatSec)));
 			}
 		}

@@ -1,8 +1,9 @@
 // SYMBIOSE — WorldView.SolCanvas.cs (partial de WorldView, sprint GESTES LISIBLES ③)
 // Le câblage VUE du SOL-CANVAS (conception §3) : relaie au sol ce que le snapshot dit
 // des gestes et des événements — traces de gestes (`traces_sol`), plots secs
-// (`sol_sec`) et averse (`weather`, déjà publiée par MeteoPlantes). Lecture seule
-// (pont 0.6.14) : Python reste la source de vérité, la vue n'invente aucune trace.
+// (`sol_sec`), terre mouillée (`eau_haut`, 0.6.52) et averse (`weather`, déjà publiée par
+// MeteoPlantes). Lecture seule (pont 0.6.14) : Python reste la source de vérité, la vue
+// n'invente aucune trace.
 //
 // 📖 Pédagogie — les deux couches naissent ICI, paresseusement, au premier snapshot
 // (WorldView.cs est plein : on n'y ajoute rien). Elles sont enfants du monde (comme le
@@ -28,6 +29,8 @@ namespace Symbiose
 			_tracesSol.Set(snap.ContainsKey("traces_sol") ? snap["traces_sol"].AsGodotDictionary() : null,
 				snap.ContainsKey("sol_sec") ? snap["sol_sec"].AsGodotDictionary() : null, _origins);
 			_tapisSol?.SetSec(_tracesSol.PlotsSecs());   // craquelé du tapis du sol (SOL EN SPLATS ④)
+			if (snap.ContainsKey("eau_haut"))            // terre mouillée (TROIS PROFONDEURS ⑥, 0.6.52)
+				_tapisSol?.SetEauHaut(snap["eau_haut"].AsGodotDictionary());
 			LireVolants(snap);       // ④ : un volant n'est pas une cible d'écraser
 			ApplyHabitats(snap);     // ④ : l'habitat d'auxiliaires posé se voit (0.6.15)
 		}
@@ -39,6 +42,7 @@ namespace Symbiose
 			_tracesSol?.QueueFree();
 			_eclaboussures?.QueueFree();
 			_solCanvasOrigins = _origins;
+			_tapisSol?.OublierMouille();
 			_tracesSol = new TracesSolLayer { Name = "TracesSol", ZIndex = 1 };
 			_tracesSol.Init(ReliefRiseAtPlot);
 			AddWorld(_tracesSol);

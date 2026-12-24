@@ -33,6 +33,7 @@ namespace Symbiose
 		public float Vitalite = 1f, Abri = 1f;
 		public float Reserves = -1f;   // bilan carbone (⑥, 0.6.21) ; < 0 = absent (pont ancien)
 		public string CauseBilan;      // ce qui mine la plante (stress au bilan ⑤, 0.6.24) ; null = rien
+		public bool SoifFond;          // soif, et plus d'eau en bas non plus (trois profondeurs ⑥, 0.6.52)
 		public float RacinesCoupees;   // chevelu perdu au repiquage, pas encore refait (départ ⑥, 0.6.25)
 		public bool Emitteur = true;
 		// Niche thermique (pont 0.6.18-0.6.19) : posture ∈ [−1, 1], palier (null = étalé),
@@ -89,6 +90,7 @@ namespace Symbiose
 			if (LectureSnap.A(p, "vitalite")) l.Vitalite = LectureSnap.F(p, "vitalite");
 			if (LectureSnap.A(p, "reserves")) l.Reserves = LectureSnap.F(p, "reserves");
 			l.CauseBilan = ChaineOuNull(p, "cause_bilan");
+			l.SoifFond = LectureSnap.A(p, "soif_fond") && LectureSnap.B(p, "soif_fond");
 			l.RacinesCoupees = LireRacinesCoupees(p);
 			if (LectureSnap.A(p, "support"))
 				using (var sup = LectureSnap.Dico(p, "support"))

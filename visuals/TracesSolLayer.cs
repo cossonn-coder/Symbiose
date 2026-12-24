@@ -12,8 +12,8 @@
 // pivoté / franchi le palier de détail — jamais à chaque image. Godot écarte seul
 // un nœud hors écran (son rectangle de dessin ne touche pas la caméra).
 //
-// 📖 Hystérésis du craquelé (§3.2) : le pont envoie les plots sous 0,5 (seuil où les
-// plantes sentent la sécheresse) avec leur humidité brute. La vue fait APPARAÎTRE le
+// 📖 Hystérésis du craquelé (§3.2) : le pont envoie les plots qui ont perdu la moitié de
+// leur réserve, avec la part qui en reste (pont 0.6.52). La vue fait APPARAÎTRE le
 // craquelé sous `SeuilApparition` et ne l'EFFACE qu'au-dessus du seuil du pont (le
 // plot quitte la liste) : entre les deux, un plot déjà craquelé le reste. Sans cette
 // marge, un plot qui oscille autour d'un seuil unique clignoterait chaque semaine.
@@ -31,7 +31,8 @@ namespace Symbiose
 		// Palier de détail : sous ×1 les traces (un détail de sol) se taisent.
 		private const float MinZoom = 1f;
 		// Le craquelé naît sous ce seuil (le pont exporte sous 0,5 : marge d'hystérésis).
-		private const float SeuilApparition = 0.35f;
+		// 0,45 et pas moins : l'air seul s'arrête à 0,4, une terre nue ne craquellerait jamais.
+		private const float SeuilApparition = 0.45f;
 		// Estompage par l'âge (semaines) : la vue ne connaît pas la durée de vie d'une
 		// sorte (table moteur) — elle pâlit chaque semaine, le moteur décide la fin.
 		private const float PerteParSemaine = 0.16f, OpaciteMin = 0.25f;
@@ -169,7 +170,7 @@ namespace Symbiose
 			var sig = new StringBuilder();
 			foreach (var v in arr)
 			{
-				// Format 0.6.14 : [r, c, humidite] des plots sous le seuil du pont.
+				// Format 0.6.52 : [r, c, part de réserve] des plots sous le seuil du pont.
 				var e = v.AsGodotArray();
 				var rc = (e[0].AsInt32(), e[1].AsInt32());
 				float h = (float)e[2].AsDouble();

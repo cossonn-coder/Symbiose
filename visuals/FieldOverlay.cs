@@ -57,6 +57,12 @@ namespace Symbiose
 		{
 			["temperature"]      = (new Color("3a6fd8"), new Color("d83a3a"), "froid", "chaud", -5f, 35f),
 			["humidite"]         = (new Color("c8a96e"), new Color("2f6fd0"), "sec", "humide", 0f, 3f),
+			// L'eau des trois étages (sprint TROIS PROFONDEURS ⑥, pont 0.6.52) : PART de la
+			// réserve, 1 = pleine, au-delà l'eau est dans les gros pores et l'air manque.
+			// Mêmes couleurs, mêmes bornes : on compare les étages d'un appui à l'autre.
+			["eau_haut"]         = (new Color("c8a96e"), new Color("2f6fd0"), "vide", "gorgé", 0f, 1.6f),
+			["eau_milieu"]       = (new Color("c8a96e"), new Color("2f6fd0"), "vide", "gorgé", 0f, 1.6f),
+			["eau_fond"]         = (new Color("c8a96e"), new Color("2f6fd0"), "vide", "gorgé", 0f, 1.6f),
 			["lumiere"]          = (new Color("2e2e38"), new Color("f5e36b"), "ombre", "plein soleil", 0f, 1f),
 			// Borne HAUTE recalibrée 3f→0.6f (sprint calibration réaliste ①/②) :
 			// le microbiome opère réellement en [0, ~0.5] (MICROBE_EFFECT_REF=0.6
@@ -182,6 +188,8 @@ namespace Symbiose
 		// chercher dans l'overlay — puis la périphérie qui le module. Le reste garde
 		// l'ordre du registre serveur.
 		private static readonly string[] TeteDeCycle = { "vent", "lisiere", "turbulence" };
+		// Les trois étages d'eau, du haut vers le bas, juste après les racines qui y boivent.
+		private static readonly string[] Eaux = { "eau_haut", "eau_milieu", "eau_fond" };
 
 		/// <summary>Entrée du cycle ajoutée par la VUE (sous-sol commun ⑥) : pas une grille
 		/// du serveur, les parcelles de la plante survolée (WorldView.Racines.cs).</summary>
@@ -190,11 +198,13 @@ namespace Symbiose
 		public static readonly Color CouleurRacines = new("e8a23a");
 
 		/// <summary>Registre serveur réordonné pour le cycle F6 : TeteDeCycle (si
-		/// présents), les racines, puis les autres noms dans leur ordre d'arrivée.</summary>
+		/// présents), les racines, l'eau des trois étages, puis les autres noms dans leur
+		/// ordre d'arrivée.</summary>
 		public static string[] OrdreCycle(string[] registre)
 		{
 			return TeteDeCycle.Where(registre.Contains).Append(ChampRacines)
-				.Concat(registre.Where(n => !TeteDeCycle.Contains(n))).ToArray();
+				.Concat(Eaux.Where(registre.Contains))
+				.Concat(registre.Where(n => !TeteDeCycle.Contains(n) && !Eaux.Contains(n))).ToArray();
 		}
 
 		// Champ inconnu de la table (futur champ moteur ramassé par

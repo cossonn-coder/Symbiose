@@ -53,6 +53,8 @@ namespace Symbiose
 		private readonly Dictionary<string, string> _voixBilan = new();
 		// Voix de la cause (légende `voix_cause`, stress au bilan ⑤) : desséchée / gelée…
 		private readonly Dictionary<string, string> _voixCause = new();
+		// Voix de la soif profonde (légende `voix_soif_fond`, trois profondeurs ⑥).
+		private string _voixSoifFond;
 		// Appris (snapshot `player.appris`), relus à chaque application de snapshot.
 		private readonly HashSet<string> _signesAppris = new(), _fauneApprise = new();
 		// Observations de signe déjà envoyées : "espèce|signe|saison" (dédup vue).
@@ -97,6 +99,8 @@ namespace Symbiose
 			if (lg.ContainsKey("voix_cause"))   // pont ≥ 0.6.24 ; absent → voix de la cause muette
 				foreach (var (k, v) in lg["voix_cause"].AsGodotDictionary())
 					_voixCause[k.AsString()] = v.AsString();
+			if (lg.ContainsKey("voix_soif_fond"))   // pont ≥ 0.6.52 ; absent → muette
+				_voixSoifFond = lg["voix_soif_fond"].AsString();
 			ChargerLegendeVivant(lg);   // bêtes / carpophores (WorldView.InfoBulleVivant.cs)
 		}
 
@@ -224,11 +228,13 @@ namespace Symbiose
 			}
 			string bilan = VoixBilan(plante);
 			string cause = VoixCause(plante);
+			string fond = VoixSoifFond(plante);
 			if (signe == null)
 			{
 				string voix = bilan ?? VoixSaine(plante);   // le bilan prime sur « vert franc/terne »
 				if (voix != null) Ligne(sb, voix);
 				if (cause != null) Ligne(sb, cause);
+				if (fond != null) Ligne(sb, fond);
 				return;
 			}
 			if (_legendeSignes.TryGetValue(signe, out var lg))
@@ -239,6 +245,7 @@ namespace Symbiose
 			}
 			if (bilan != null) Ligne(sb, bilan);   // le signe dit la cause vue, le bilan l'effet
 			if (cause != null) Ligne(sb, cause);   // et ce qui la mine, en mots (⑤)
+			if (fond != null) Ligne(sb, fond);     // et si arroser le dessus ne suffira pas
 		}
 
 		// Voix de la cause (stress au bilan ⑤) : ce qui mine la plante — vaisseaux rompus,
@@ -246,6 +253,11 @@ namespace Symbiose
 		// de la légende Python ; la vue ne décide rien.
 		private string VoixCause(PlantRenderer plante)
 			=> plante.CauseBilan != null && _voixCause.TryGetValue(plante.CauseBilan, out var t) ? t : null;
+
+		// Soif profonde (trois profondeurs ⑥) : dite à qui a appris le signe de la soif. Le
+		// moteur dit quand, la légende dit quoi.
+		private string VoixSoifFond(PlantRenderer plante)
+			=> plante.SoifFond && _signesAppris.Contains("secheresse") ? _voixSoifFond : null;
 
 		private static void Ligne(StringBuilder sb, string texte)
 		{
@@ -258,7 +270,7 @@ namespace Symbiose
 		// grêle) → pas de pastille.
 		private static readonly Dictionary<string, string> ChampDuSigne = new()
 		{
-			["chlorose"] = "n", ["secheresse"] = "humidite", ["asphyxie"] = "eau_surface",
+			["chlorose"] = "n", ["secheresse"] = "eau_haut", ["asphyxie"] = "eau_surface",
 			["maladie"] = "inoculum", ["ombre"] = "lumiere", ["gel"] = "temperature",
 			["rongeur_racinaire"] = "campagnol",
 		};

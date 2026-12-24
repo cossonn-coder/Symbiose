@@ -9,9 +9,10 @@
 //   · ④ eau, marais, berge, sol sec → 3ᵉ carte `carte_e` (TapisSol.Eau.cs).
 //
 // 📖 La carte = DEUX petites images d'1 texel par plot :
-//   · carte_q (filtrée) : quantités 0..1 (R couverture, G litière, B paillis). Le
-//     filtrage bilinéaire fond un plot dans l'autre → avec le seuil par hauteur du
-//     shader, les bords deviennent organiques au lieu de suivre le losange ;
+//   · carte_q (filtrée) : quantités 0..1 (R couverture, G litière, B paillis,
+//     A terre mouillée : TapisSol.Eau.cs). Le filtrage bilinéaire fond un plot dans
+//     l'autre → avec le seuil par hauteur du shader, les bords deviennent organiques
+//     au lieu de suivre le losange ;
 //   · carte_c (au plus proche) : catégories (RG n° de palette du tapis vert = teinte
 //     de l'espèce dominante comme CouvertureLayer la calcule ; B tissu ; A nature).
 // Réécrites seulement quand un bloc du snapshot arrive ET que leurs octets changent
@@ -78,7 +79,7 @@ namespace Symbiose
 			{
 				Sol = sol, Origine = origine, Rows = rows, Cols = cols, Mat = new ShaderMaterial { Shader = _shader },
 				Cov = new float[n], Pet = new float[n], Lit = new float[n], Pail = new float[n],
-				Teinte = new Color[n], Tissu = new byte[n], Nature = new byte[n],
+				Teinte = new Color[n], Tissu = new byte[n], Nature = new byte[n], Mouille = new bool[n],
 			};
 			t.Mat.SetShaderParameter("origine_cm", origine);
 			t.Mat.SetShaderParameter("taille_plots", new Vector2(cols, rows));
@@ -228,19 +229,25 @@ namespace Symbiose
 		private void PoserPalettes()
 		{
 			var lit = new int[Tissus.Length + 1];
+			var litMouillee = new int[Tissus.Length + 1];
 			for (int i = 0; i <= Tissus.Length; i++)
-				lit[i] = PaletteIndexee.Palette(LitterLayer.CouleurTissu(i < Tissus.Length ? Tissus[i] : ""));
+			{
+				Color tissu = LitterLayer.CouleurTissu(i < Tissus.Length ? Tissus[i] : "");
+				lit[i] = PaletteIndexee.Palette(tissu);
+				litMouillee[i] = PaletteIndexee.Palette(tissu.Darkened(OmbreMouille));
+			}
 			var pail = new int[Natures.Length + 1];
 			for (int i = 0; i <= Natures.Length; i++)
 				pail[i] = PaletteIndexee.Palette(MulchLayer.CouleurNature(i < Natures.Length ? Natures[i] : ""));
 			int neige = PaletteIndexee.PaletteNommee("lisiere_neige");
 			Partout("pal_litiere", lit);
+			Partout("pal_litiere_mouillee", litMouillee);
 			Partout("pal_paillis", pail);
 			Partout("pal_neige", neige);
 			foreach (var t in _tuiles.Values)
 				t.Mat.SetShaderParameter("pal_terre", t.Sol == WorldView.SolAllee
 					? PaletteIndexee.PaletteNommee("pierre")   // allées : gravier gris chaud (RETOURS F5 ③)
-					: PaletteIndexee.Palette(WorldView.CouleurSol(t.Sol)));
+					: PaletteIndexee.Palette(WorldView.CouleurSol(t.Sol).Lightened(EclatClair)));
 			PoserPalettesEau();   // ④ : sol sec, tourbe, vase, eau
 		}
 
@@ -263,7 +270,8 @@ namespace Symbiose
 					if (t.Lit[i] > 0f) nLit++;
 					if (t.Pail[i] > 0f) nPail++;
 					int pal = t.Pet[i] > 0f ? PaletteIndexee.Palette(t.Teinte[i]) : defaut;
-					q[i * 4] = Octet(cov); q[i * 4 + 1] = Octet(t.Lit[i]); q[i * 4 + 2] = Octet(t.Pail[i]); q[i * 4 + 3] = 255;
+					q[i * 4] = Octet(cov); q[i * 4 + 1] = Octet(t.Lit[i]); q[i * 4 + 2] = Octet(t.Pail[i]);
+					q[i * 4 + 3] = t.Mouille[i] ? (byte)255 : (byte)0;
 					c[i * 4] = (byte)(pal & 255); c[i * 4 + 1] = (byte)(pal >> 8); c[i * 4 + 2] = t.Tissu[i]; c[i * 4 + 3] = t.Nature[i];
 				}
 				if (t.TexQ != null && Egaux(q, t.Q) && Egaux(c, t.C)) continue;

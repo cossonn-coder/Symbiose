@@ -1,7 +1,8 @@
 // SYMBIOSE — tapis_eau.gdshaderinc (sprint SOL & MÉTÉO EN SPLATS ④)
 // L'EAU du tapis du sol, incluse par tapis_sol.gdshader (après octet_code) :
-//   · SOUS-COUCHES (sous le tapis vert) : craquelé (plots secs, sa géométrie remplace
-//     la terre), marais (palette TOURBE, creux d'abord), berge de mare (palette VASE) ;
+//   · SOUS-COUCHES (sous le tapis vert) : terre mouillée (même grain, palette plus sombre,
+//     creux d'abord), craquelé (plots secs, sa géométrie remplace la terre), marais
+//     (palette TOURBE, creux d'abord), berge de mare (palette VASE) ;
 //   · EAU (au-dessus du paillis, sous la neige) : la lame remplit les CREUX du dessus
 //     (lame mince = creux seuls, puis les creux se rejoignent) ; pixel d'eau = palette
 //     eau, plus sombre au profond, reflet du ciel dégagé (tons + traits horizontaux),
@@ -14,6 +15,7 @@
 
 uniform sampler2D mat_craquele : filter_nearest;
 uniform sampler2D carte_e : hint_default_black, filter_linear, repeat_disable;   // R flaque · G marais · B sec · A berge
+uniform int pal_mouille;
 uniform int pal_sec;
 uniform int pal_tourbe;
 uniform int pal_vase;
@@ -34,9 +36,10 @@ float hauteur(int code) { return float((code >> 4) & 7) / 4.0; }
 
 int code_plat(int ton) { return 128 | (clamp(ton, 0, 4) << 4) | 8; }
 
-// Craquelé, marais, berge : sous le tapis vert (seuil E6 du ③ pour le craquelé, creux
-// d'abord pour les sols gorgés d'eau).
-void sous_couches(vec4 e, ivec2 t, inout int code, inout int pal, inout float h) {
+// Terre mouillée, craquelé, marais, berge : sous le tapis vert (seuil E6 du ③ pour le
+// craquelé, creux d'abord pour les sols mouillés ou gorgés d'eau).
+void sous_couches(vec4 e, float mouille, ivec2 t, inout int code, inout int pal, inout float h) {
+	if (mouille > 0.004 && (mouille >= 0.98 || mouille > h)) pal = pal_mouille;
 	if (e.b > 0.004) {
 		int cs = octet_code(texelFetch(mat_craquele, t, 0));
 		float hs = hauteur(cs);

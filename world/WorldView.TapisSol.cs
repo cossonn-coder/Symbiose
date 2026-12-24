@@ -119,11 +119,13 @@ namespace Symbiose
 				Vector2 b = p.BaseScreen;
 				if (rise != 0f)
 				{
-					// UV = (face, profondeur sous l'arête du dessus) ; arête = profondeur 0.
+					// UV = (−1 − face − 2 × n° de plot, profondeur sous l'arête du dessus) ; arête = 0.
+					// Le n° de plot (64 par rang) laisse le flanc foncer avec la terre mouillée du dessus.
+					float g = -1f - 2f * (64 * p.R + p.C), d = g - 1f;   // face gauche, face droite
 					Vector2 w = b + new Vector2(-hw, 0f), s = b + new Vector2(0f, hh), e = b + new Vector2(hw, 0f);
 					Vector2 up = new(0f, -rise);
-					m.AjouterQuad(w + up, s + up, s, w, new(-1f, 0f), new(-1f, 0f), new(-1f, rise), new(-1f, rise), blanc);
-					m.AjouterQuad(s + up, e + up, e, s, new(-2f, 0f), new(-2f, 0f), new(-2f, rise), new(-2f, rise), blanc);
+					m.AjouterQuad(w + up, s + up, s, w, new(g, 0f), new(g, 0f), new(g, rise), new(g, rise), blanc);
+					m.AjouterQuad(s + up, e + up, e, s, new(d, 0f), new(d, 0f), new(d, rise), new(d, rise), blanc);
 				}
 				// Dessus : les 4 coins MONDE du plot, projetés et remontés du relief.
 				float x0 = tuile.Origine.X + p.C * PlotCm, y0 = tuile.Origine.Y + p.R * PlotCm;

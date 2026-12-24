@@ -10,7 +10,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_s
 | 03 | `03_la_soif.md` | re-figé (`5dabf913…`), annoncé ; population aussi (`28f6db08…`) | fait le 2026-12-24 |
 | 04 | `04_mare_et_arrosoir.md` | INCHANGÉ | fait le 2026-12-24 |
 | 05 | `05_pont_temps_impose_et_banc.md` | INCHANGÉ | fait le 2026-12-24 |
-| 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
+| 06 | `06_vue_godot.md` | INCHANGÉ | fait le 2026-12-24 |
 
 ## Point de départ (code de `574b93b1`, relu le 2026-12-24)
 Golden `5f4df380…`, population `898ac9cf…`, pont `0.6.51`. Le tick (`sim/engine/boucle.py`) : `_passe_milieu` sur toutes les tuiles (étapes 2 à 6, l'eau est l'étape 3, `passe_milieu.py`) → `_effets_hebdo` (7, `apports.py`, y avance
@@ -190,7 +190,34 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - **Le banc `pluie_continue`** force la pluie du tick mais garde le vent et les signes du jeu : sa fenêtre peut annoncer autre chose que sa pluie. Laissé tel quel ; `temps_impose` ferait mieux.
 - `serialize.py` est à 383 lignes de code sur 400 : la prochaine clé demande de scinder.
 
+## 06 — fait le 2026-12-24
+- **Golden** `5dabf913…`, population `28f6db08…` : inchangés. Pont Python non touché. Build C# sans avertissement.
+- **Terre, trois états** : un plot fonce quand `eau_haut` atteint 0,85 et ne s'éclaircit que sous 0,7 ; il craquelle sous 0,45 et cesse au-dessus de 0,5. Seuils et teintes : `visuals/TapisSol.Eau.cs` (`SeuilMouille`, `SeuilRessuye`, `OmbreMouille`, `EclatClair`)
+  et `visuals/TracesSolLayer.cs` (`SeuilApparition`). L'état mouillé voyage dans le canal A de `carte_q`, qui était libre : ni texture ni lecture de plus. Un nouveau monde remet les états à zéro.
+- **EX-15**, ma mesure (luminosité moyenne, images de la semaine 13 et de la semaine 16) : sol 95,9 contre 111,5, soit **13,9 % plus sombre** [6 zones à l'œil, graine 42]. Cinq zones vont de 14 à 21 % ; la sixième ne donne que 1,8 % : ses deux parcelles n'atteignent
+  que 0,81 et 0,84 après la pluie et restent claires. Le toit témoin va dans l'autre sens : la pluie l'éclaircit de 3 %.
+- **Été sec** : le craquelé apparaît bien sur une terre nue restée à 0,4, mais à moitié : des plaques claires, peu de fentes noires. Les fentes franches viennent là où les racines ont vidé le haut (sous 0,2).
+- **Port flétri** : il part la semaine d'après la pluie. Sur 47 / 42 / 63 plantes flétries en semaine 24, 5 / 7 / 4 le sont encore en semaine 25, toutes avec assez d'eau et des vaisseaux rompus (`embolie`) [graines 42, 7, 2026]. Rien à changer dans la vue.
+- **F6** : `eau_haut`, `eau_milieu`, `eau_fond` se suivent juste après les racines, mêmes couleurs, bornes 0 à 1,6. La pastille du signe `secheresse` montre `eau_haut`.
+- **Info-bulle** : « la terre est sèche jusqu'au fond » s'ajoute sous une plante qui a `soif_fond`, une fois le signe de la soif appris. Vue à l'image sur le basilic de la tuile O, semaine 21 [graine 42].
+- **Regardé à l'image** : ×1 au printemps, en été et en hiver, ×4 vue tournée, ×8. Pas de damier entre parcelles voisines.
+
+### Découvertes du 06
+- **Assombrir la terre ne suffisait pas.** Le voile gris de la pluie éclaircit les sombres : avec 28 % d'ombre, le sol mouillé n'était que 4 % plus sombre à l'écran. D'où trois choix que le kickoff ne prévoyait pas : ombre de 45 %, terre claire relevée de 6 %,
+  litière fine et flancs qui foncent avec leur terre (à ce moment-là, des brins de litière couvrent plus de la moitié des parcelles). La tourbe part maintenant de la terre mouillée, sinon elle aurait été plus claire qu'elle.
+- **Le jardin est sombre tout l'hiver** : 97 à 99 % des parcelles sont mouillées, 72 à 75 % au printemps, 5 à 23 % en été [deux ans, 3 graines]. À juger par Nico.
+- **`WorldView.Conteneurs.cs` n'a pas changé** : le pont n'envoie jamais `soif_fond` pour un pot.
+- **L'ancien sol (Maj+F11) et les allées** ne foncent pas : le premier sert aux comparaisons, les secondes ne sont pas simulées.
+- **Des plantes gardent le signe `secheresse` tout l'hiver** alors qu'elles boivent à leur faim : 16 en semaine 50, 47 en semaine 86 [graine 42]. Le moteur l'envoie dès la moindre embolie (0,01 suffit). Pas regardé à l'écran, pas changé.
+- `tools/capture_vm.sh` plante (« Abandon ») si `dotnet` n'est pas dans le PATH, ce qui arrive dans un shell non interactif : `export PATH=$HOME/.dotnet:$PATH` d'abord.
+- `WorldView.Snapshot.cs` est à 315 lignes de code (314 avant).
+
+### Ce qui reste des dettes
+- **D138 (f)**, craquelé jamais vu : il se voit maintenant **chaque été dans une partie normale**. Premier été : 80 / 81 / 48 % des parcelles, et 72 / 77 / 29 % de celles qui sont nues ; aucune l'hiver [semaines cumulées, graines 42, 7, 2026]. Plus besoin d'un banc aride pour l'observer. Reste l'œil de Nico : est-ce trop ?
+- **D44** : sol craquelé et sol assombri par la pluie, faits. Neige au sol et sprites de la faune : pas touchés ici.
+- **D108** : mouillé, clair et craquelé, faits. Restent les états qui ne parlent pas d'eau : humus, vie du sol.
+
 ## §REPRISE
-Tronçon 05 fait, golden `5dabf913…`, population `28f6db08…`, pont `0.6.52`. Prochain geste : tronçon 06 (`06_vue_godot.md`).
+Les six tronçons sont faits. Golden `5dabf913…`, population `28f6db08…`, pont `0.6.52`. Prochain geste : vérification du sprint par le testeur (EX-3, EX-9 à EX-18), puis recette (UC-3, UC-4, UC-9).
 **Tranché le 2026-12-24 (orchestrateur), rien à demander à Nico** : (a) EX-18, l'azote du banc reste au plafond : le banc compare l'eau, pas la nourriture, c'est la consigne du 05 ; que le sable du jardin s'appauvrisse sous une longue pluie est à regarder à la recette (UC-9).
 (b) EX-16 et EX-14 vont telles quelles au testeur ; si EX-16 échoue, c'est une correction ordinaire, seuil inchangé.
