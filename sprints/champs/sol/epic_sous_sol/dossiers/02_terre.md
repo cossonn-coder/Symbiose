@@ -68,3 +68,10 @@ Aujourd'hui, une terre vidée se remplit presque seule en une saison. Avec trois
 ### DEC-33 — Une terre vidée par les plantes se refait deux fois moins vite qu'aujourd'hui
 - **État** : prise le 2026-12-23
 - **Pourquoi** : c'est ce qui donne leur prix au compost, au trèfle et aux feuilles mortes.
+
+### DEC-43 — Corriger la terre du dessus : quelles racines en profitent ?
+- **État** : prise le 2026-12-24
+- **Pourquoi** : aujourd'hui l'acidité, la structure et les champignons du haut comptent pour toutes les racines. Avec trois étages de minéraux, ils ne comptent plus que pour celles du haut : 7 racines sur 10 pour une herbe, 5 sur 10 pour un arbre. Écrit dans une vieille conception, jamais dit à Nico.
+- **Options** : A, seules les racines du haut en profitent ; B, toutes les racines, comme aujourd'hui
+- **Conseil** : A. La cendre et le compost posés en surface corrigent surtout les premiers centimètres ; l'arbre garde ainsi un sous-sol qu'on ne change pas d'un geste.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.

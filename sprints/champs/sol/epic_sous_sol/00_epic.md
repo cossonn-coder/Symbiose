@@ -278,12 +278,18 @@ Découvertes triées, sprint `conforme`.
 **Nico, 2026-12-24 vers 22:15 : « je ne fais plus rien jusqu'à demain matin, dans 10 h au moins. Sois autonome d'ici là. »** Jusque vers 8:15 le 25/12, aucune question n'attend : le conseil est suivi tout de suite, écrit en `DEC-n` « suivie sans Nico,
 à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : aucun appel DeepSeek, un seul codeur à la fois, rien d'irréversible, la recette reste à lui.
 **Audit « travail » : rouges dits à Nico le 2026-12-24** (« dériver », EX-18, vent) ; il n'a pas répondu dessus.
+**Audit d'étape fini** : `audit/audit_2026-12-24.md`, quatre rouges confirmés. À DIRE à Nico au réveil : le rouge neuf (les plantes étouffent sur l'argile), les quatre décisions prises sans lui (DEC-40 à 43), et que la mémoire du sol n'était PAS une perte cachée (modèle qu'il a validé le 2026-12-22 ; je lui avais dit le contraire).
 **PROCHAIN GESTE**, dans l'ordre :
-1. Attendre les deux auditeurs (en route depuis 18:22, ne pas les relancer), contre-vérifier leurs rouges, écrire `audit/audit_2026-12-24.md`, le dire à Nico (skill `/audit-epic` §3 à §6).
-2. `/conception` de `sprint_air_qui_seche` dans l'epic (DEC-39) : exigences neuves à partir d'EX-46, kickoffs, ligne au tableau des sprints AVANT `sprint_nourriture_racines`.
-3. Le testeur écrit les tests de ces exigences sur le jeu actuel, avant le code ; puis `/sprint-auto`, `/verifier`, tri, §3 g.
-4. `sprint_nourriture_racines` : kickoffs relus et commités le 2026-12-24 (mission 3 faite). Avant de l'ouvrir, recopier golden, population et pont dans son `00_etat.md`. **À trancher avec Nico avant de coder** : son 01 fait que corriger
-   l'acidité, la structure ou les champignons n'agit plus que sur les racines du haut, 5 sur 10 pour un arbre ; voulu par `docs/champs/sol/conception_sol_ph.md`, jamais dit dans les dossiers.
+1. Figer `sprint_air_qui_seche` (`sprints/champs/sol/sprint_air_qui_seche/`), quatre tronçons : **01** la soif de l'air suit chaleur, ciel et vent, pour la terre ET les plantes ; **02** l'air des racines (DEC-42) ; **03** pont, bancs, gestes et textes (drainer, dériver) ; **04** vue Godot.
+   Exigences neuves à partir d'EX-46, ligne au tableau AVANT `sprint_nourriture_racines`, doc `docs/champs/sol/conception_air_qui_seche.md`.
+2. Le testeur écrit les tests de ces exigences sur le jeu actuel, avant le code ; puis `/sprint-auto`, `/verifier`, tri, §3 g.
+3. `sprint_nourriture_racines` : ajouter EX-18 avec la nourriture du jardin (DEC-40), l'allée pauvre qui se sent (audit jeu, 5), DEC-43 est prise ; recopier golden, population et pont dans son `00_etat.md`.
+**Essai dans la copie du moteur, 2026-12-24** (`/tmp/claude-1000/s/101894282272/scratchpad/proto_air/`, copie `v2` = la plus récente, réglages `sim/soif_air.py` et `fields/sous_sol/eau.py`) :
+- soif de la semaine = saison × tirage(T, nuages) / normale ; tirage = (T + 17,8) × (1 − 0,55 × nuages) (Hargreaves) ; normale = moyenne de trente ans de la même graine, lissée sur 5 semaines, 0,14 s une fois par partie ;
+  puis × (1 + 0,8 × vent local) sur chaque parcelle et chaque plante basse, vent plein pour une plante de plus de 80 cm. Le jardin ne reçoit que 24 à 43 % du vent [dix semaines, graines 42, 7, 2026] : normale calculée avec 0,3.
+- canicule imposée après la pluie : le haut perd en deux semaines 1,19 et 1,18 fois ce qu'il perd par beau temps [graines 42 et 7, une partie chacune].
+- air des racines : 2,0 = gros trous vides, 3,0 = pleins, pour chaque terre ; besoin d'air × 2,5^((T−18)/10), plafonné à 1. Résultat : 0 % de plantes d'argile qui étouffent sur trois ans [graine 2026]. Peut-être trop doux : l'argile doit encore punir une longue pluie (rejouer EX-18).
+- à finir : `runs/abri_*` (avec et sans abri, un an), `runs/noye_*` (trois ans), puis les tests `verif/` contre `v2` avant de figer.
 La formule d'avant existe encore, `demande_climatique` (`sim/engine/transpiration.py`) ; calcul des effets : `/tmp/claude-1000/s/101894282272/scratchpad/air.py`. La moyenne de l'année ne doit pas bouger, pour ne pas défaire EX-9 à EX-18.
 Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.

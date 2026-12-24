@@ -115,3 +115,24 @@ La pluie entre par le haut, descend, et chaque étage garde ce qu'il peut.
 - **Options** : A, le remettre maintenant, avant le sprint de la nourriture ; B, après l'epic
 - **Conseil** : A. L'orchestrateur avait d'abord conseillé B, à tort : les quatre sprints qui restent se règlent sur cette eau, il faudrait les revérifier.
 - **Réponse de Nico** : « l'eau devrait sécher en fonction du temps, chaleur et vent, je ne comprends pas pourquoi ça n'est plus le cas ». Donc A : la chaleur, le ciel et le vent de la semaine pèsent de nouveau, à l'abri d'une haie la terre sèche moins.
+
+### DEC-40 — « Le sable pardonne la pluie » : l'eau seule, ou le jardin entier ?
+- **État** : prise le 2026-12-24
+- **Pourquoi** : EX-18 est tenue sur un banc où les deux terres ont autant d'azote, bien plus que dans le jardin. Avec la nourriture du jardin, la plante du sable gagne la moitié de celle de l'argile sous un printemps pluvieux, 0,51 fois [banc, une seule mesure].
+- **Options** : A, EX-18 dit « à nourriture égale », et on remesure avec la nourriture du jardin au sprint de la nourriture ; B, le sable doit gagner aussi dans le jardin, quitte à l'enrichir ; C, on retire la phrase
+- **Conseil** : A. Dans la nature aussi, un sable lavé par la pluie perd son azote : c'est une bonne leçon, à condition de la dire.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+
+### DEC-41 — « Dériver » quand la rivière est déjà plus basse que le jardin : que fait le geste ?
+- **État** : prise le 2026-12-24
+- **Pourquoi** : depuis DEC-11 la rivière ne prend que l'eau en trop. En creux, le geste ne change rien : 1,360 sans, 1,358 avec trois gestes [rive ouest, graine 7, un an]. C'est le cas de 123 bords sur 192 [200 graines]. La fiche et le carnet disent encore que les premiers rangs s'assèchent.
+- **Options** : A, le geste reste permis, le jeu répond que l'eau coule déjà plus bas que la terre, et les textes disent « ressuie une rive gorgée » ; B, le geste est refusé ; C, seulement corriger les textes
+- **Conseil** : A. On peut tout essayer, le milieu répond (règle de Nico, 2026-11-16) ; un refus serait une béquille.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+
+### DEC-42 — Sur l'argile, les plantes étouffent : à partir de quand une terre manque-t-elle d'air ?
+- **État** : prise le 2026-12-24
+- **Pourquoi** : UC-4 promet « plus de plantes noyées sur une tuile ordinaire ». Sur l'argile, 57 à 85 % des herbes et 58 à 85 % des arbres portent le signe « étouffe » aux ans 2 à 4, contre 0 à 10 % des herbes avant l'epic [graine 2026, une partie, hors bambou ; confirmé sur trois graines par l'auditeur]. Le jeu compte l'excès d'eau à partir du même niveau pour toutes les terres, et l'argile juste pleine y touche déjà.
+- **Options** : A, une terre manque d'air quand ses gros trous sont remplis, chacune selon la sienne, et les racines ont besoin de moins d'air quand il fait froid ; B, seulement le premier point ; C, on laisse, l'argile est une terre dure
+- **Conseil** : A. Une racine respire bien moins au froid ; un arbre au repos supporte l'eau de l'hiver, pas celle du printemps (Kozlowski, 1997, à relire à la source). Une argile sous une longue pluie doit rester une punition : l'exigence le vérifie.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
