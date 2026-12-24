@@ -2,16 +2,20 @@
 
 L'eau du haut se lit dans `eau_haut`. Tant qu'il manque, EX-13 et EX-16 sont non observables ;
 leur mesure cite alors `humidite`, la réserve unique d'aujourd'hui, à titre indicatif.
+EX-16 compare chaque rive aux mêmes parcelles d'une partie jumelle ouverte avec `sans_riviere`
+(DEC-37, 2026-12-24). Une rive = les deux rangs d'une tuile le long d'un côté bordé par la rivière ;
+une tuile d'angle en a donc deux.
 """
 from collections import defaultdict
 
 from client_pont import Pont
-from commun import (AUTOMNE, GRAINES, JUIN_AOUT, Absent, garder, juger, moyenne, par_graine,
-                    verdict, vivantes)
+from commun import (AUTOMNE, GRAINES, JUIN_AOUT, SEMAINES_AN, Absent, garder, juger, moyenne,
+                    par_graine, verdict, vivantes)
 from verdict import moteur_vise, rendre
 
 SEMAINES, DEUX_ANS = 156, 104
 AVEC_RIVIERE = (7, 2026)        # EX-16 : aucune rivière ne borde le jardin de la graine 42
+COTES = ("nord", "est", "sud", "ouest")
 GORGE = 1.2
 moteur = moteur_vise()
 
@@ -31,24 +35,19 @@ def borde(tuile, cote, taille=2000):
             2: y + tuile["rows"] * 50 >= taille, 3: x == 0}[cote]
 
 
-def jouer(graine):
+def jouer(graine, duree, **options):
     with Pont(moteur) as pont:
-        tuiles = pont.init("full", graine)["world"]["tiles"]
+        tuiles = pont.init("full", graine, **options)["world"]["tiles"]
         snap = pont.snapshot()
         cotes = [c["cote"] for c in snap["ceinture"] if c["type"] == "riviere"]
         mares = [t for t, flaques in snap["eau_surface"].items() if flaques]
         champ = "eau_haut" if "eau_haut" in pont.champs() else "humidite"
         semaines = []
-        for s in range(1, SEMAINES + 1):
+        for _ in range(duree):
             snap = pont.semaine()
             eau = {t: g["values"] for t, g in pont.champ(champ).items()}
-            rives = {}
-            for t in tuiles:
-                bord = set().union(*(rive(t, c) for c in cotes if borde(t, c)))
-                if bord:
-                    v = eau[t["id"]]
-                    rives[t["id"]] = (moyenne(v[i] for i in bord),
-                                      moyenne(x for i, x in enumerate(v) if i not in bord))
+            rives = {f"{t['id']} {COTES[c]}": moyenne(eau[t["id"]][i] for i in rive(t, c))
+                     for t in tuiles for c in cotes if borde(t, c)}
             semaines.append({
                 "an": snap["year"], "semaine": snap["week_in_year"], "rives": rives,
                 "gorgees": {t: (sum(x > GORGE for x in v), len(v)) for t, v in eau.items()},
@@ -59,8 +58,12 @@ def jouer(graine):
                 "roche": [t["id"] for t in tuiles if "roche" in str(t.get("profil"))]}
 
 
+def jouer_sans_riviere(graine):
+    return jouer(graine, DEUX_ANS, sans_riviere=True)
+
+
 # ── Lecture ────────────────────────────────────────────────────────────────
-parties = par_graine(lambda g: garder(moteur, "trois_ans", jouer, g))
+parties = par_graine(lambda g: garder(moteur, "trois_ans", jouer, g, SEMAINES))
 champ = parties[42]["champ"]
 
 
@@ -85,16 +88,23 @@ def ex13():
 
 
 def ex16():
-    rapports = {}
+    jumelles = par_graine(lambda g: garder(moteur, "sans_riviere", jouer_sans_riviere, g),
+                          AVEC_RIVIERE)
+    eau = {}
     for g in AVEC_RIVIERE:
-        an2 = [s["rives"] for s in parties[g]["semaines"] if s["an"] == 2]
-        if not an2[0]:
-            raise Absent(f"graine {g} : aucune rivière au bord du jardin")
-        for t in an2[0]:
-            rapports[g, t] = moyenne(s[t][0] for s in an2) / moyenne(s[t][1] for s in an2)
-    conclure("EX-16", min(rapports.values()) >= 0.9, "rive / reste de la tuile : " + ", ".join(
-        f"{g} {t} → {r:.0%}" for (g, t), r in sorted(rapports.items(), key=lambda x: x[1])),
-        AVEC_RIVIERE)
+        avec, sans = ([s["rives"] for s in p["semaines"] if s["an"] == 2]
+                      for p in (parties[g], jumelles[g]))
+        if not avec[0] or not len(avec) == len(sans) == SEMAINES_AN:
+            raise Absent(f"graine {g} : aucune rive, ou an 2 incomplet")
+        if avec == sans:
+            raise Absent(f"graine {g} : `sans_riviere` n'a aucun effet")
+        for r in avec[0]:
+            eau[g, r] = moyenne(s[r] for s in avec), moyenne(s[r] for s in sans)
+    rapports = {cle: a / b for cle, (a, b) in eau.items()}
+    conclure("EX-16", min(rapports.values()) >= 0.9, "eau du haut avec la rivière / sans : "
+             + ", ".join(f"{g} {r} → {q:.1%} ({eau[g, r][0]:.3f}/{eau[g, r][1]:.3f})"
+                         for (g, r), q in sorted(rapports.items(), key=lambda x: x[1])),
+             AVEC_RIVIERE)
 
 
 def ex17():

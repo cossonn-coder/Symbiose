@@ -142,7 +142,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 2 semaines après la fin du sec
 - **Seuil** : au moins 80 % des herbacées flétries et vivantes ne le sont plus
-- **État** : échoue
+- **État** : passe
 
 ### EX-12 — Un arrosoir remplit le dessus, et le reste descend
 - **Sert** : UC-3
@@ -181,7 +181,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 12 semaines
 - **Seuil** : sable ≤ terre ≤ argile, et argile au moins 1 semaine après le sable
-- **État** : à tester
+- **État** : passe
 
 ### EX-15 — La terre mouillée se voit plus sombre, et s'éclaircit en séchant
 - **Sert** : UC-4
@@ -207,7 +207,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 7, 2026
 - **Durée** : 104 semaines, moyenne de l'an 2
 - **Seuil** : chaque rive garde ≥ 90 % de l'eau qu'elle a sans la rivière
-- **État** : à tester
+- **État** : passe
 
 ### EX-17 — La mare, la sphaigne et le rossolis restent
 - **Sert** : UC-4

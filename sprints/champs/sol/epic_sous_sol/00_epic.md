@@ -34,7 +34,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à vérifier, 1 | `04696ce2` |
+| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | à trier | `04696ce2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -248,7 +248,8 @@ DEC-36 prise par Nico le 2026-12-24 (« a ») : EX-5 juge les racines, un bac pa
 **Réponse de Nico le 2026-12-24 : « si je n'ai pas répondu en 30 minutes, suis tes propres recommandations. ici. 1.a 2.a 3.oui ».** Aucune question n'attend.
 DEC-37 = A et DEC-38 = A, EX-16 et EX-14 précisées. Deux règles neuves, écrites au skill `/epic` §3 : une mesure mal posée ne s'arrête plus (conseil pris, « à confirmer à la recette ») ; toute autre question attend 30 minutes, puis le conseil est suivi.
 Correction 1 faite et relue le 2026-12-24 : golden `5dabf913…`, population `28f6db08…` et vigueur inchangés, pont 0.6.53 (option `sans_riviere`).
-**PROCHAIN GESTE** : `/verifier` sur `sprint_trois_profondeurs` : le testeur refait ses tests d'EX-14 et EX-16 d'après leur nouveau texte, puis rejoue tout. Conforme → `à trier`.
+Deuxième passe conforme le 2026-12-24, seize exigences sur seize : `verif/verdicts_2026-12-24_sprint_trois_profondeurs_2.md`.
+**PROCHAIN GESTE** : tri des découvertes (scrummaster, mission 4), `conforme`, puis `sprint_nourriture_racines` (mission 3, quota, `en cours`).
 Outils de l'orchestrateur pour ces mesures, hors dépôt : `/tmp/claude-1000/s/101894282272/scratchpad/ex16/` (`rive.py`, `sable.py`).
 **Contexte bas : on ne s'arrête plus** (Nico, 2026-12-24). Mettre ce fichier à jour, commiter, continuer ; après le compactage automatique, repartir du §0 de `/epic` sans attendre.
 **À chaque arrêt, quel qu'il soit** : une ligne dans « Arrêts de l'epic » (demande de Nico, 2026-12-24), avant de rendre la main.
