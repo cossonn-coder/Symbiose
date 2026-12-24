@@ -41,6 +41,9 @@ Ce que porte chacun :
 |---|---|---|
 | hors use case | Une pomme cueillie sur un pommier de bord de tuile rend plus de Vigueur qu'avant : est-ce trop ? (Qi du pommier environ ×3 [semaine 52, 4 graines, 1 pied]) | commun 03 |
 | hors use case | Une terre nue verdit plus lentement : 12 herbes sauvages contre 30 au bout d'un an, 42 contre 54 au bout de trois, sur 36 m² [n=3 graines]. Est-ce trop vide au début ? | commun 04 |
+| UC-1 | Banc `[sous_sol] allee`, F6 puis trois fois Maj+F6, souris au pied du pommier du bord : ses parcelles passent sous l'allée et reprennent en face, rien sous la maison. | commun 06 |
+| UC-1 | `épandre` vide tout le bac sur UNE parcelle : l'arbre n'y gagne que +4,3 à +4,5 % d'azote [graines 42, 7, 2026, moyenne de 30 semaines], et ce gain ne se lit pas à l'écran. Faut-il étaler le geste, ou montrer la nourriture au dossier F2 ? | commun 05, 06 |
+| UC-2 | Banc `[sous_sol] pied_arbre`, laisser passer le printemps : ça lève autour du pommier presque comme en terre libre. | commun 05, 06 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
@@ -53,7 +56,7 @@ Ce que porte chacun :
 | commun 04, reprise, coupée à 00:15 (session passée en arrière-plan) | 0 % | 5 % | 22 % | 22 % |
 | commun 04, seconde reprise | 5 % | 17 % | 22 % | 24 % |
 | commun 05 | 17 % | 26 % | 24 % | 25 % |
-| commun 06 | 27 % | | 25 % | |
+| commun 06 | 27 % | 31 % | 25 % | 26 % |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).
