@@ -5,7 +5,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_s
 ## Tronçons
 | | Kickoff | Golden | État |
 |---|---|---|---|
-| 01 | `01_profils_et_terrain.md` | re-figé, annoncé | à faire |
+| 01 | `01_profils_et_terrain.md` | re-figé (`ae6f52ba…`), annoncé | fait le 2026-12-24 |
 | 02 | `02_eau_en_trois_etages.md` | re-figé, annoncé | à faire |
 | 03 | `03_la_soif.md` | re-figé, annoncé | à faire |
 | 04 | `04_mare_et_arrosoir.md` | re-figé si le smoke arrose ou pousse à la mare, sinon inchangé | à faire |
@@ -40,5 +40,17 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
   moins sur les TROIS terres après la pluie. Or le sable rend tout son excès dans la semaine, puis les plantes boivent : il finit vers 0,96 à 0,99 [calcul d'une parcelle, hors moteur]. Ne pas tordre le modèle pour ce test.
 - **À noter si ça gêne** : `sim/voix_etres.py` (l. 94) dit « soif » d'après `drought_memory`, donc plusieurs semaines après le port flétri. Aucune décision n'en parle : le relever ici, ne pas le changer.
 
+## 01 — fait le 2026-12-24
+- **Où lire le profil** : `eco.profil` = `(surface, milieu, fond)`, toujours rempli (uniforme sans tirage, pots compris). Fiches et tirage : `fields/sous_sol/profils.py` (`PROFILS`, `tirer_profil(surface, rang, graine)`). Personne ne le lit encore dans le tick.
+- **Graine** : `init_eco(…, graine, profil)`, `build_tile`, `build_world_full(graine=SEED)` ; `full` et `propre` donnent la leur. `graine=None` = terrain d'avant, au bit près. Le banc `pluie_continue` monte le monde complet : il passe `graine=None`.
+- **Golden** `5f4df380…` → `ae6f52ba…`, par le seul terrain : sans `graine` dans `test_golden.build_world`, l'ancien hash revient. Population et vigueur inchangées. Pont inchangé.
+- **EX-3** : relief différent sur 8 tuiles sur 8 pour chaque paire de graines (42, 7, 2026), 12 profils différents. **EX-4** : tenue.
+- **Plantes posées, première année, avant / après** : morts 99 / 99, 106 / 106, 99 / 99, dont hors fin de cycle 43 / 43, 64 / 64, 47 / 47 [graines 42, 7, 2026]. Arbres posés morts : 0, 1, 0, comme avant. Aucune mort par excès d'eau dans les causes relevées.
+- **Tests** : neuf `tests/test_profils_terrain.py`. Toutes les suites lancées : les dix rouges de D199, mêmes messages, aucun rouge neuf.
+- **Un test corrigé** (`tests/simserver/racines.py`) : il refaisait la mesure de nourriture APRÈS le tick, alors que les ligneux y ont poussé et goûtent un peu plus loin. Écart jusqu'à 0,005 déjà avant ce tronçon [graine 3, n=8 graines] ;
+  il passait par chance à la graine 7. Il compare maintenant les plantes dont les racines n'ont pas bougé : écart nul [n=4 graines].
+- **Pour le testeur** : EX-3 cite `om_active` pour l'humus ; à l'ouverture il vaut 0 partout. L'humus qui suit la graine est `om_stable`. Le seuil, lui, ne parle que du relief et des profils.
+- `container.py` est à 329 lignes de code (321 avant) : le 02 ne doit y mettre que ses deux grilles.
+
 ## §REPRISE
-Rien de codé. `sprint_sous_sol_commun` est conforme. Prochain geste : tronçon 01.
+Tronçon 01 fait, golden `ae6f52ba…`. Prochain geste : tronçon 02 (`02_eau_en_trois_etages.md`), qui commence par les bancs morts de D199.

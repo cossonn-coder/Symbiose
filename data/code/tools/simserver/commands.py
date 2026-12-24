@@ -151,7 +151,7 @@ class CommandsMixin:
             # Monde COMPLET 20×20 m (tranche 2) : fabrique de main.py (8 tuiles
             # SECTORS plantées + maison) — import, pas de copie, même principe.
             from main import build_world_full
-            tiles, ecos, _aux_tiles, house = build_world_full()
+            tiles, ecos, _aux_tiles, house = build_world_full(graine=seed)
             # Ouverture du jardin (D140 C, départ du jardin ③ ; héritier du
             # pré-vieillissement AUTOMNE VISIBLE ② et D111 ②ter) : une plante MATURE
             # de chaque espèce du catalogue à sa niche, TOUS les arbres à l'âge de leur
@@ -172,7 +172,7 @@ class CommandsMixin:
             #      en laissant lever les grains PLANTÉS.
             # "full"/"smoke"/bancs n'ont pas le flag (absent → False) → intacts.
             from main import build_world_full
-            tiles, ecos, _aux_tiles, house = build_world_full()
+            tiles, ecos, _aux_tiles, house = build_world_full(graine=seed)
             ouvrir_monde_complet(tiles, seed, start_week)
             for _eco in ecos.values():
                 _vider_seedbank_ferale(_eco.seed_bank)

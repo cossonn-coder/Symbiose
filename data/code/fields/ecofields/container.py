@@ -76,6 +76,10 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # futurs lecteurs de la chimie du sol. Défaut "terre" → compat des appels
     # historiques qui construisaient EcoFields sans le préciser (tuile terre).
     soil_type:  str = "terre"
+    # Nature du sol par étage `(surface, milieu, fond)` (trois profondeurs ①), tirée
+    # par `fields/sous_sol/profils.py`. None → la nature de surface sur toute la
+    # profondeur (pots, bancs, tests).
+    profil:     tuple[str, str, str] = None
 
     humidite:         GridField = field(default=None)
     microbiome:       GridField = field(default=None)
@@ -374,6 +378,7 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     inoculum:         InoculumField = field(default=None)
 
     def __post_init__(self):
+        if self.profil      is None: self.profil      = (self.soil_type,) * 3
         if self.humidite    is None: self.humidite    = GridField(self.rows, self.cols)
         if self.microbiome  is None: self.microbiome  = GridField(self.rows, self.cols)
         if self.lumiere     is None: self.lumiere     = LightField(self.rows, self.cols)
@@ -548,14 +553,15 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
         self._fleurs_sig = None      # idem pour la carte des colonies (`maj_fleurs_bord`)
         self._fleurs_plots = None
 
-    def _init_heterogene(self, grid: GridField, plancher: float) -> None:
+    def _init_heterogene(self, grid: GridField, plancher: float,
+                         graine: int | None = None) -> None:
         """Pose `plancher` sur `grid` avec une HÉTÉROGÉNÉITÉ spatiale déterministe
         par plot (D56, ①). Facteur ∈ [1−INIT_AMPLITUDE, 1+INIT_AMPLITUDE] tiré du
-        bruit `_hash_noise(seed_tuile, 0, r, c)` où `seed_tuile = stable_str_hash
-        (tile_id)` → motif propre à chaque tuile, REPRODUCTIBLE (zéro RNG, philo #3).
+        bruit `_hash_noise(seed_tuile, 0, r, c)` où `seed_tuile = _semis_terrain
+        (tile_id, graine)` → motif propre à chaque tuile, REPRODUCTIBLE (zéro RNG, philo #3).
         La borne ≥ 0 du GridField écrête les rares facteurs négatifs. Un plancher 0
         reste 0 (multiplication) → no-op sûr."""
-        seed_tuile = stable_str_hash(self.tile_id)
+        seed_tuile = _semis_terrain(self.tile_id, graine)
         for r in range(self.rows):
             for c in range(self.cols):
                 bruit = _hash_noise(seed_tuile, 0, r, c)       # [0,1]
@@ -563,7 +569,8 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
                 grid.set(r, c, plancher * facteur)
 
     def _init_catena(self, grid: GridField, base: float, amplitude: float,
-                     canal_suffixe: str, poids_topo: float, sens_topo: float) -> None:
+                     canal_suffixe: str, poids_topo: float, sens_topo: float,
+                     graine: int | None = None) -> None:
         """Hétérogénéise `grid` autour de `base` par une CATENA topographique
         déterministe (sprint DIVERSITÉ FONDATRICE ②). Chaque plot est multiplié par
         `1 + amplitude·(poids_topo·topo + (1−poids_topo)·bruit)` où :
@@ -575,7 +582,7 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
         Zéro RNG (philo #3). `GridField.set` borne déjà (portes pH/NPK) → facteurs
         extrêmes écrêtés. REQUIERT une altitude déjà posée (appelé APRÈS dans init_eco).
         Un `base` de 0 reste 0 (multiplication) → no-op sûr."""
-        seed_c = stable_str_hash(self.tile_id + canal_suffixe)
+        seed_c = _semis_terrain(self.tile_id + canal_suffixe, graine)
         for r in range(self.rows):
             for c in range(self.cols):
                 # Recentre l'altitude sur [−1,1] autour d'ALT_BASE (2·ALT_AMPLITUDE = pleine échelle).
@@ -672,10 +679,19 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
 # HELPERS
 # ---------------------------------------------------------------------------
 
+def _semis_terrain(canal: str, graine: int | None) -> int:
+    """Semis d'un champ de terrain : `canal` = tuile + champ. Avec la graine du monde,
+    deux jardins ont deux terrains (trois profondeurs ①) ; sans graine, le terrain ne
+    dépend que du nom de la tuile, comme avant ce sprint. La graine est DEVANT : tout
+    le reste du texte la brasse."""
+    return stable_str_hash(canal if graine is None else f"{graine}:{canal}")
+
+
 def init_eco(tile_id: str, rows: int, cols: int,
              humidite: float = 0.0, fertilite: float = None,
              microbiome: float = 0.0, soil_type: str = "terre",
-             heterogene: bool = False) -> EcoFields:
+             heterogene: bool = False, graine: int | None = None,
+             profil: tuple[str, str, str] | None = None) -> EcoFields:
     """`fertilite` est un PARAM DE COMPAT (③ : le champ unique a disparu). Si fourni,
     il initialise les trois nutriments à la MÊME valeur uniforme (n=p=k=fertilite) ;
     si None (défaut), n/p/k gardent leur héritage `soil_type` (NUTRIENT_INIT_PAR_SOL).
@@ -698,9 +714,14 @@ def init_eco(tile_id: str, rows: int, cols: int,
     d'adventice) → la germination férale part avec une variance immédiate (fin des
     clones neutres). Posé True par les seuls sites monde-réel (golden, main, pont,
     bancs) ; les tests unitaires ciblés gardent le défaut False → INTACTS. Le flag
-    portera AUSSI l'hétérogénéité des champs de sol au tronçon ②."""
-    eco = EcoFields(tile_id=tile_id, rows=rows, cols=cols, soil_type=soil_type)
-    eco._init_heterogene(eco.om_stable, OM_STABLE_INIT)
+    portera AUSSI l'hétérogénéité des champs de sol au tronçon ②.
+
+    `graine` (trois profondeurs ①) : graine du monde, dont dépendent alors l'humus, le
+    relief et la richesse de départ. `profil` : `(surface, milieu, fond)`. None pour les
+    deux = terrain du seul `tile_id`, profil uniforme."""
+    eco = EcoFields(tile_id=tile_id, rows=rows, cols=cols, soil_type=soil_type,
+                    profil=profil)
+    eco._init_heterogene(eco.om_stable, OM_STABLE_INIT, graine)
     for r in range(rows):
         for c in range(cols):
             eco.humidite.set(r, c, humidite)
@@ -719,12 +740,12 @@ def init_eco(tile_id: str, rows: int, cols: int,
             eco.epaisseur_sol.set(r, c, eco._cible_epaisseur(r, c))
     # Altitude — micro-relief topographique FIXE (sprint hydrologie & marécages ①).
     # Posée sur un canal de hash DÉCORRÉLÉ de l'humus (`_init_heterogene` sème sur
-    # `stable_str_hash(tile_id)` ; ici on sème sur `tile_id + "_alt"` → motif de relief
+    # `tile_id` ; ici on sème sur `tile_id + "_alt"` → motif de relief
     # INDÉPENDANT de la fertilité, deux terrains jamais identiques, philo #3/#7). Le
     # facteur de bruit ∈ [0,1] est recentré en [−1,1] → `ALT_BASE ± ALT_AMPLITUDE`,
     # borné ≥ 0 par le GridField. Aucun tick ne l'écrit (seuls les gestes ⑦ le
     # modifieront) → lu par PERSONNE ce tronçon → golden inchangé.
-    seed_alt = stable_str_hash(tile_id + "_alt")
+    seed_alt = _semis_terrain(tile_id + "_alt", graine)
     for r in range(rows):
         for c in range(cols):
             bruit = _hash_noise(seed_alt, 0, r, c)              # [0,1]
@@ -741,21 +762,21 @@ def init_eco(tile_id: str, rows: int, cols: int,
     # de plot hors-fenêtre catastrophique (le GridField borne en plus).
     if heterogene:
         eco._init_catena(eco.ph, eco.ph.at_plot(0, 0), PH_INIT_AMPLITUDE,
-                         "_ph", CATENA_POIDS_TOPO["ph"], CATENA_SENS_TOPO["ph"])
+                         "_ph", CATENA_POIDS_TOPO["ph"], CATENA_SENS_TOPO["ph"], graine)
         eco._init_catena(eco.n, eco.n.at_plot(0, 0), NPK_INIT_AMPLITUDE,
-                         "_n", CATENA_POIDS_TOPO["n"], CATENA_SENS_TOPO["n"])
+                         "_n", CATENA_POIDS_TOPO["n"], CATENA_SENS_TOPO["n"], graine)
         eco._init_catena(eco.p, eco.p.at_plot(0, 0), NPK_INIT_AMPLITUDE,
-                         "_p", CATENA_POIDS_TOPO["p"], CATENA_SENS_TOPO["p"])
+                         "_p", CATENA_POIDS_TOPO["p"], CATENA_SENS_TOPO["p"], graine)
         eco._init_catena(eco.k, eco.k.at_plot(0, 0), NPK_INIT_AMPLITUDE,
-                         "_k", CATENA_POIDS_TOPO["k"], CATENA_SENS_TOPO["k"])
+                         "_k", CATENA_POIDS_TOPO["k"], CATENA_SENS_TOPO["k"], graine)
         eco._init_catena(eco.structure_sol, eco.structure_sol.at_plot(0, 0),
                          STRUCTURE_INIT_AMPLITUDE, "_struct",
                          CATENA_POIDS_TOPO["structure_sol"],
-                         CATENA_SENS_TOPO["structure_sol"])
+                         CATENA_SENS_TOPO["structure_sol"], graine)
         eco._init_catena(eco.microbiome, eco.microbiome.at_plot(0, 0),
                          MICROBIOME_INIT_AMPLITUDE, "_micro",
                          CATENA_POIDS_TOPO["microbiome"],
-                         CATENA_SENS_TOPO["microbiome"])
+                         CATENA_SENS_TOPO["microbiome"], graine)
     # Banque-sol FONDATRICE (sprint DIVERSITÉ FONDATRICE ①, option A) — SOUS le flag
     # `heterogene` (posé par les sites monde-réel : golden, main, pont, bancs). Pour
     # chaque plot × chaque adventice de WEED_CATALOGUE, on ENSEMENCE le pool

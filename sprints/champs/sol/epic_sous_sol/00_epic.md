@@ -58,6 +58,7 @@ Ce que porte chacun :
 | UC-1 | Banc `[sous_sol] allee`, F6 puis trois fois Maj+F6, souris au pied du pommier du bord : ses parcelles passent sous l'allée et reprennent en face, rien sous la maison. | commun 06 |
 | UC-1 | `épandre` vide tout le bac sur UNE parcelle : l'arbre n'y gagne que +4,3 à +4,5 % d'azote [graines 42, 7, 2026, moyenne de 30 semaines], et ce gain ne se lit pas à l'écran. Étaler le geste est en dette (D198) ; faut-il aussi montrer la nourriture au dossier F2 ? | commun 05, 06 |
 | UC-2 | Banc `[sous_sol] pied_arbre`, laisser passer le printemps : ça lève autour du pommier presque comme en terre libre. | commun 05, 06 |
+| UC-9 | Ouvrir deux jardins avec deux graines de monde : le relief et les flaques ne sont plus aux mêmes endroits. | profondeurs 01 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
 
 ## Quota mesuré
@@ -71,6 +72,7 @@ Ce que porte chacun :
 | commun 04, seconde reprise | 5 % | 17 % | 22 % | 24 % |
 | commun 05 | 17 % | 26 % | 24 % | 25 % |
 | commun 06 | 27 % | 31 % | 25 % | 26 % |
+| profondeurs 01 | 19 % | 23 % | 29 % | 29 % |
 
 ## Budget de calcul : mesures du 2026-12-23
 `mesures/chrono_tick.py` et `lire_chrono.py`, détail dans `mesures/resultats/resume.txt`. Monde `full`, automate éteint, VM, 4 ans, 3 graines (42, 7, 2026).

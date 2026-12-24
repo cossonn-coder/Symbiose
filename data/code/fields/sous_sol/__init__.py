@@ -7,7 +7,8 @@ Conception : `docs/champs/sol/conception_sous_sol_commun.md`.
   - `cellules.py` — les cellules du monde et les racines d'une plante, en cellules ;
   - `service.py`  — le partage : une écriture par cellule, au prorata des demandes ;
   - `depots.py`   — l'inverse : ce que les racines donnent, une écriture par cellule ;
-  - `presence.py` — qui a des racines dans chaque cellule, pour tout le jardin.
+  - `presence.py` — qui a des racines dans chaque cellule, pour tout le jardin ;
+  - `profils.py`  — la nature de la terre sous chaque tuile, tirée de la graine du monde.
 
 Couche `fields` : n'importe jamais `sim`. Ce que CHAQUE plante demande se calcule
 dans `sim/engine/prelevement.py`.
@@ -16,4 +17,5 @@ dans `sim/engine/prelevement.py`.
 from .cellules import PH_HORS, SousSol, moyenne_racines, racines_de, sous_sol_du_monde
 from .depots import Depots, recoit, teneur
 from .presence import figer, jardin_du_monde, releve_de, relever
+from .profils import PROFILS, tirer_profil
 from .service import RESSOURCES, servir

@@ -34,6 +34,7 @@ from plants import (Tomato, Basil, Sunflower, Bean, Clover, Pepper,
                     Yarrow, Phacelia, AppleTree, PLANT_CATALOGUE)
 from plants.perennials import BirchTree, CherryTree, HornbeamTree   # caducs de démo
 from fields import init_eco
+from fields.sous_sol import tirer_profil
 from fields.ecofields.constants import PAILLAGE_DOSE   # dose du mulch de la démo paillée sud (⑧)
 from sim.engine import Engine
 from sim import actions as ACT, vigueur as VIG
@@ -67,18 +68,18 @@ CADUCS_DEMO = [("SO", BirchTree, 8, 5), ("O", CherryTree, 12, 5),
                ("SE", HornbeamTree, 8, 5)]
 
 
-def build_tile(name, soil, rows, cols, ox, oy):
+def build_tile(name, soil, rows, cols, ox, oy, graine=None, profil=None):
     tile = Tile(tile_id=name, soil_type=soil, grid_rows=rows, grid_cols=cols,
                 origin_x_cm=float(ox), origin_y_cm=float(oy))
     if soil == "sable":
         eco = init_eco(name, rows, cols, humidite=1.0, fertilite=0.6, microbiome=0.2,
-                       soil_type=soil, heterogene=True)
+                       soil_type=soil, heterogene=True, graine=graine, profil=profil)
     elif soil == "argile":
         eco = init_eco(name, rows, cols, humidite=2.0, fertilite=1.2, microbiome=0.3,
-                       soil_type=soil, heterogene=True)
+                       soil_type=soil, heterogene=True, graine=graine, profil=profil)
     else:
         eco = init_eco(name, rows, cols, humidite=1.5, fertilite=1.0, microbiome=0.3,
-                       soil_type=soil, heterogene=True)
+                       soil_type=soil, heterogene=True, graine=graine, profil=profil)
     return tile, eco
 
 
@@ -96,13 +97,19 @@ def plant_garden(tile, with_auxiliaries: bool):
         semer_fondateur(tile, Clover,   5, 4, SEED)
 
 
-def build_world_full():
+def build_world_full(graine=SEED):
     """Fabrique du monde COMPLET 20×20 m : 8 tuiles SECTORS plantées + maison.
     Retourne (tiles, ecos, aux_tiles, house) — consommée par le scénario démo
-    ci-dessous ET par tools/sim_server.py (init config="full")."""
+    ci-dessous ET par tools/sim_server.py (init config="full").
+
+    `graine` : la graine du monde. Elle donne à chaque jardin son relief, sa richesse de
+    départ et ce qu'il y a sous chaque tuile (sprint trois profondeurs ①) ; la nature de
+    surface reste celle de SECTORS. None = terrain d'avant ce sprint, profil uniforme.
+    Les gènes des plantes fondatrices et la mare gardent SEED."""
     tiles, ecos, aux_tiles = [], {}, set()
-    for name, soil, rows, cols, ox, oy, with_aux in SECTORS:
-        tile, eco = build_tile(name, soil, rows, cols, ox, oy)
+    for rang, (name, soil, rows, cols, ox, oy, with_aux) in enumerate(SECTORS):
+        profil = None if graine is None else tirer_profil(soil, rang, graine)
+        tile, eco = build_tile(name, soil, rows, cols, ox, oy, graine, profil)
         plant_garden(tile, with_aux)
         if with_aux:
             aux_tiles.add(tile.tile_id)

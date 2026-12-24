@@ -292,7 +292,7 @@ def germination_multifacteur():
 def pluie_continue():
     """Banc « pluie chaque semaine » : monde `full` sous pluie forcée (test)."""
     from main import build_world_full     # local : main est au sommet des couches
-    tiles, ecos, _aux, house = build_world_full()
+    tiles, ecos, _aux, house = build_world_full(graine=None)   # banc : terrain fixe
     return monde(tiles, ecos, house)
 
 
