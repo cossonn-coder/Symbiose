@@ -142,6 +142,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 7 | 24/12 10:56 | 11:01 | 5 min | profondeurs, entre 04 et 05 | alerte « contexte bas » : la règle demande de s'arrêter et d'attendre `/compact` | Nico : `/compact` puis `/epic` |
 | 8 | 24/12 11:36 | 13:02 | 1 h 26 | profondeurs, entre 05 et 06 | quota de 5 h à 80 %, trop peu pour lancer le codeur du 06 | réveil automatique, sans Nico |
 | 9 | 24/12 13:58 | 16:50 | 2 h 52 | verdict du sprint profondeurs | questions DEC-37 et DEC-38 : deux exigences qui mesurent au mauvais endroit, vues seulement une fois le jeu codé | réponse de Nico |
+| 10 | 24/12 18:58 | 22:17 | 3 h 19 | audit d'étape | l'orchestrateur attendait l'auditeur « jeu », figé de 18:32 à 21:44 : deux commandes simples rendues trois heures plus tard, cause inconnue. Rien ne prévient quand un agent se fige, et la conception du sprint suivant pouvait avancer pendant ce temps | message de Nico |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -274,6 +275,9 @@ Deuxième passe conforme le 2026-12-24, seize exigences sur seize : `verif/verdi
 Découvertes triées, sprint `conforme`.
 **L'epic est amendé, 2026-12-24, sur la réponse de Nico (DEC-39)** : la terre doit sécher selon la chaleur, le ciel et le vent. Un petit sprint neuf, `sprint_air_qui_seche`, passe AVANT `sprint_nourriture_racines`. Il ferme D204 et rouvre la voie à D107.
 **Demande de Nico, 2026-12-24** : « il faut un skill qui audite le travail de l'epic, sa propreté, son efficacité, sa pertinence… ce skill se lancera à la fin de l'epic ». Fait : `/audit-epic`, branché au §4 de `/epic`, avant la recette. Essai en cours sur les deux sprints finis (deux agents, missions « jeu » et « travail », rapports dans `audit/`) : lire ses rouges AVANT de coder la suite.
+**Nico, 2026-12-24 vers 22:15 : « je ne fais plus rien jusqu'à demain matin, dans 10 h au moins. Sois autonome d'ici là. »** Jusque vers 8:15 le 25/12, aucune question n'attend : le conseil est suivi tout de suite, écrit en `DEC-n` « suivie sans Nico,
+à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : aucun appel DeepSeek, un seul codeur à la fois, rien d'irréversible, la recette reste à lui.
+**Audit « travail » : rouges dits à Nico le 2026-12-24** (« dériver », EX-18, vent) ; il n'a pas répondu dessus.
 **PROCHAIN GESTE**, dans l'ordre :
 1. Attendre les deux auditeurs (en route depuis 18:22, ne pas les relancer), contre-vérifier leurs rouges, écrire `audit/audit_2026-12-24.md`, le dire à Nico (skill `/audit-epic` §3 à §6).
 2. `/conception` de `sprint_air_qui_seche` dans l'epic (DEC-39) : exigences neuves à partir d'EX-46, kickoffs, ligne au tableau des sprints AVANT `sprint_nourriture_racines`.
