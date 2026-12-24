@@ -136,6 +136,7 @@ namespace Symbiose
 			if (_infoBulle == null || !_survolSale) return;
 			var plante = _plantNodes.Count > 0 ? FindPlant(_sourisMonde, HoverRadiusCm) : null;
 			if (plante != null && !IsInstanceValid(plante)) plante = null;
+			MajRacines(plante);   // F6 « racines » : même plante survolée (WorldView.Racines.cs)
 			string signe = plante != null ? SigneDominant(plante) : null;
 			// Observer le signe = regarder, comme l'espèce : indépendant du mode
 			// d'étiquette (on observe même étiquettes coupées).

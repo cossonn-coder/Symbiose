@@ -228,7 +228,10 @@ namespace Symbiose
 						  string encycloDemarrage = null, bool? carnetAnticipe = null,
 						  bool? vigueurInfinie = null, bool panierOffert = false)
 		{
-			var msg = new GDict { ["cmd"] = "init", ["seed"] = seed, ["config"] = config };
+			// `sous_sol` (pont 0.6.51) : les parcelles racinaires de chaque plante au snapshot,
+			// lues par F6 « racines ». Se donne à l'init, donc avant que F6 soit ouvert.
+			// Poids : +4,5 % d'octets par semaine [full, graine 42, semaine 30, delta].
+			var msg = new GDict { ["cmd"] = "init", ["seed"] = seed, ["config"] = config, ["sous_sol"] = true };
 			if (encycloDemarrage != null) msg["encyclo_demarrage"] = encycloDemarrage;
 			if (carnetAnticipe.HasValue) msg["carnet_anticipe"] = carnetAnticipe.Value;
 			if (vigueurInfinie.HasValue) msg["vigueur_infinie"] = vigueurInfinie.Value;

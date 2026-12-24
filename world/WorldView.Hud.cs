@@ -396,6 +396,7 @@ namespace Symbiose
 		{
 			_overlayOn = !_overlayOn;
 			if (_fieldOverlay != null) _fieldOverlay.Visible = _overlayOn;
+			_cleVersion = -1;                      // racines : relire la plante sous la souris
 			if (_overlayOn) _fieldsStale = true;   // (re)fetch au prochain tour
 			else if (_macroLife != null)
 				_macroLife.FocusGuild = null;      // errance libre dès OFF
@@ -413,6 +414,7 @@ namespace Symbiose
 			}
 			_fieldIndex = (_fieldIndex + 1) % _fieldNames.Length;
 			_fieldsStale = true;   // la grille du nouveau champ part au prochain tour
+			_cleVersion = -1;      // racines : relire la plante sous la souris
 			UpdateFieldHud();
 			GD.Print($"[WorldView] Maj+F6 → champ : {_fieldNames[_fieldIndex]}.");
 		}
@@ -460,6 +462,7 @@ namespace Symbiose
 			}
 			else
 				bornes = "chargement…";
+			if (nom == FieldOverlay.ChampRacines) bornes = LegendeRacines();
 			_fieldLabel.Text =
 				$"heatmap (debug) — {nom} : {bornes}   ·   Maj+F6 champ suivant";
 		}

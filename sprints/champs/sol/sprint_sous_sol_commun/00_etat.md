@@ -10,7 +10,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 | 03 | `03_tout_suit_les_racines.md` | re-figé (`a2ffc92d…`), annoncé | fait le 2026-12-23 |
 | 04 | `04_place_en_surface.md` | re-figé (`5f4df380…`), annoncé | fait le 2026-12-24 |
 | 05 | `05_pont_et_bancs.md` | INCHANGÉ (`5f4df380…`) | fait le 2026-12-24 |
-| 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
+| 06 | `06_vue_godot.md` | INCHANGÉ (`5f4df380…`) | fait le 2026-12-24, regard de Nico attendu |
 
 ## Fait au 01 (2026-12-23)
 - `tick_semaine` : `_passe_milieu` sur chaque tuile (étapes 2 → 7, `sim/engine/passe_milieu.py`), PUIS `_apply_uptake` sur toutes les tuiles, PUIS `_passe_vivant` sur chaque tuile (8b → 17, `sim/engine/passe_vivant.py`). Le 02 remplace la boucle du milieu, dans `boucle.py`.
@@ -98,6 +98,30 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 - Golden, population et vigueur inchangés. 189 suites lancées (sans `test_epaisseur_500ans`), rouges = les dix d'avant, sorties identiques à celles du commit d'avant ; `test_sim_server` 436 sur 436.
 - Tailles : `serialize.py` 376 lignes de code (370 avant, vigilance, une seule responsabilité), `racines_pont.py` 20, `bancs/sous_sol.py` 88, `instance.py` 303 comme avant.
 
+## Fait au 06 (2026-12-24)
+- **F6 « racines »** : quatrième du cycle (vent, lisière, turbulence, racines), donc F6 puis trois fois Maj+F6. Les parcelles de la plante survolée, un losange cerné par cellule, sous l'allée et dans la ceinture comprises.
+  La légende donne le nom de la plante, le nombre de parcelles et combien sont hors des tuiles. Aucune requête au serveur : tout se lit dans le dernier snapshot. Code : `world/WorldView.Racines.cs` (neuf), dessin dans `visuals/FieldOverlay.cs`.
+- **Teinte unie** : le pont ne donne pas le poids des racines par parcelle, et ce tronçon ne touche pas au Python.
+- **Les losanges suivent le relief** dans les tuiles, comme le losange de survol. À plat, comme le disait le kickoff, ils seraient décalés du dessus des parcelles, jusqu'à 8 px pour un losange haut de 19,5 [calcul, altitude de 40 cm].
+- `SimBridge.Init` envoie toujours `sous_sol: true`. Vérifié : en delta, chaque plante vivante porte ses `parcelles` à chaque semaine [`full`, graine 42, 30 semaines]. Poids confirmé : +19 Ko, +4,5 % du snapshot en delta ;
+  temps de sérialisation 53 contre 54 ms, pas de différence visible [`full`, graine 42, semaine 30, VM]. Gardé tel quel.
+- **Défaut ancien corrigé au passage** (`WorldView.cs`) : la réponse d'un champ déjà quitté s'affichait à la place du champ demandé si l'on pressait Maj+F6 vite. Avec trois appuis pour arriver aux racines, on tombait dessus. Joué au clavier virtuel : trois appuis rapides, puis un quatrième, les bons champs s'affichent.
+- `tools/capture_vm.sh --f6 CHAMP` ouvre F6 sur un champ donné.
+- **Captures regardées** (`captures_06/`) : `pommier_bord_x4.png` et `pommier_bord_x8.png` (37 parcelles dont 7 sous l'allée, d'autres en face), `figuier_mur_x4.png` (les losanges s'arrêtent au mur), `chene_ceinture_x2.png` (monde `full`).
+  Aucune parcelle sous la maison dans les données non plus [`full`, graine 42, après 12 semaines]. Regardé aussi, non gardé : vue tournée d'un quart de tour après trois semaines.
+- **Info-bulle : rien à changer.** Deux pommiers adultes sur la même terre, l'un au bord, l'autre au milieu : la faim n'est jamais dite, ni avant le sprint ni maintenant [graines 42, 7, 2026, 30 semaines, 1 pied par place].
+  Le bord n'était pénalisé que dans le Qi : 0,07 contre 0,30 au milieu avant, 0,26 contre 0,30 maintenant [mêmes parties, moyenne de 30 semaines].
+- Tailles : `FieldOverlay.cs` 164, `WorldView.Racines.cs` 42. Déjà au-dessus de 300 avant ce tronçon : `SimBridge.cs` 359 (inchangé), `WorldView.cs` 333 (330 avant), `WorldView.Hud.cs` 311 (308 avant), vigilance.
+- Build C# sans erreur ni avertissement. Aucun Python touché.
+
+## Pour la recette
+- **UC-1, un pommier au bord, nourri depuis l'autre côté de l'allée.** Écran de sélection, banc `[sous_sol] allee`. F6, trois fois Maj+F6, souris au pied du pommier qui longe l'allée : ses parcelles passent dessous et reprennent en face.
+  Puis épandre : un clic sur le bac de la petite tuile, un clic sur une parcelle teintée de cette même tuile.
+  **Deux limites à connaître.** En jeu, `épandre` vide tout le bac sur UNE parcelle : l'arbre n'y gagne que +4,3 à +4,5 % d'azote reçu [graines 42, 7, 2026, moyenne de 30 semaines, mesuré au 05], sous le seuil d'EX-5. Et ce gain ne se lit nulle part à l'écran :
+  l'info-bulle ne donne pas de chiffre, le dossier F2 ne montre pas `nourriture`.
+- **UC-2, semer au pied d'un arbre.** Banc `[sous_sol] pied_arbre` : soixante graines de plantain attendent déjà autour du pommier, soixante autour d'un point nu. Laisser passer le printemps et comparer les deux ronds : ça lève des deux côtés [regardé, graine 42, semaine 13].
+  Dans le monde complet : semer soi-même contre le tronc d'un arbre.
+
 ## Vérifié au code le 2026-12-23
 - `sim/engine/boucle.py` (AVANT le 01) : une tuile après l'autre ; les tuiles ne se lisent pas entre elles pendant la boucle (merle, caches, mulot passent après). Étape 8 = `_apply_uptake`.
 - Le golden hache le JOURNAL ligne à ligne et l'état final (`tests/test_golden.py`). Autres empreintes : `tests/population_hash.txt`, `tests/vigueur_hash.txt`.
@@ -132,6 +156,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 - **Trouvé au 05, pour EX-8** (`sprint_nourriture_racines`) : aujourd'hui les plantains vivent MIEUX sous l'arbre, 100 % de survie contre 63, 34 et 67 % en terre libre [graines 42, 7, 2026, 30 semaines]. En terre libre, la grêle tue 16 et 23 pieds
   aux graines 42 et 7, aucun à la 2026 (soif et bêtes) ; sous la couronne, la grêle n'en tue aucun à ces trois graines. La nourriture seule devra donc peser plus que cet abri, ou l'exigence se relire.
 - **Trouvé au 05** : une gelée tardive de semaine 3 tue net consoude et figuier adultes, collet compris, aux graines 1 et 5 [banc `allee`]. C'est le sujet d'EX-38 (les vivaces repartent de leur souche).
+- **Trouvé au 06** : le geste `épandre` de la vue n'envoie pas de quantité, tout le bac tombe sur une parcelle. UC-1 joué à la main reste donc sous le seuil d'EX-5 (voir « Pour la recette »).
 - `docs/vegetal/catalogue/conception_competition_intraplot.md` (§ des portes) et `conception_trefle_dominant.md` citent encore `occupied_roots`, `root_density` et la pression 0,30 : à reprendre à la clôture.
 - `docs/meta/architecture.md` décrit encore les racines bornées à la tuile (parts égales) : à reprendre à la clôture.
 
@@ -139,5 +164,5 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `d
 Monde `full`, automate éteint, graines 42, 7, 2026, lancées ENSEMBLE et en arrière-plan ; charge de la machine par `uptime` seul. Jamais `test_epaisseur_500ans`.
 
 ## §REPRISE
-05 fait, golden inchangé `5f4df380…`, population `898ac9cf…`. Prochain geste : tronçon 06 (`06_vue_godot.md`), qui donne `sous_sol: true` à l'`init` et lit `parcelles`. Pour la vérification d'EX-5 : épandre sur les parcelles qui bordent l'allée et
-dire si l'on juge la moyenne des 30 semaines ou la dernière, le résultat change de côté du seuil à la graine 7.
+06 fait, golden inchangé `5f4df380…`. Les six tronçons sont codés. Prochain geste : vérification de l'epic (EX-1, EX-4 à EX-7), puis clôture (découvertes à trier, docs à reprendre, `DETTE.md`, `BACKLOG.md`, journal). Pour EX-5 : épandre sur les parcelles
+qui bordent l'allée et dire si l'on juge la moyenne des 30 semaines ou la dernière, le résultat change de côté du seuil à la graine 7. À décider par Nico : montrer ou non `nourriture` au dossier F2.

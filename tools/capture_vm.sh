@@ -43,6 +43,7 @@
 #     -O  ombres portées coupées (touche O) — CASSÉ À L'ÉCRAN ① (masque des sprites)
 #     -H  maison + lisière transparentes (touche H) au montage — CASSÉ À L'ÉCRAN ②
 #     -6  heatmap F6 ouverte au montage (1er champ du cycle) — CASSÉ À L'ÉCRAN ②
+#     --f6 CHAMP  la même, sur ce champ ; `racines` suit la plante sous -s — SOUS-SOL COMMUN ⑥
 #     -j  angle horaire du soleil imposé en degrés (−90 matin, 0 midi, 90 soir) ;
 #         le journal donne l'angle ÉCRAN pour mesure_da.py --soleil — CASSÉ À L'ÉCRAN ③
 #     -L  palette indexée coupée (F11) : la capture « avant » de ③
@@ -177,6 +178,7 @@ while [ $# -gt 0 ]; do
     -O) OMBRES=1; shift ;;
     -H) MAISON=1; shift ;;
     -6) F6=1; shift ;;
+    --f6) F6="$2"; shift 2 ;;
     -j) HEURE="$2"; shift 2 ;;
     -L) SANSLUT=1; shift ;;
     -K) FAUNE=1; shift ;;
@@ -251,7 +253,7 @@ ARGS=(--capture-banc="$BANC")
 [ -n "$PALETTE" ] && ARGS+=(--capture-palette=1)
 [ -n "$OMBRES" ] && ARGS+=(--capture-ombres=0)
 [ -n "$MAISON" ] && ARGS+=(--capture-maison=1)
-[ -n "$F6" ] && ARGS+=(--capture-f6=1)
+[ -n "$F6" ] && ARGS+=(--capture-f6="$F6")
 [ -n "$HEURE" ] && ARGS+=(--capture-heure="$HEURE")
 [ -n "$SANSLUT" ] && ARGS+=(--capture-lut=0)
 [ -n "$FAUNE" ] && ARGS+=(--capture-faune=1)

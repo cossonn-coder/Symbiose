@@ -647,10 +647,15 @@ namespace Symbiose
 					for (int i = 0; i < arr.Count; i++)
 						_fieldNames[i] = arr[i].AsString();
 					_fieldNames = FieldOverlay.OrdreCycle(_fieldNames);   // vent en tête (D112 ②)
+					// Capture VM `--f6 CHAMP` : ce champ-là d'emblée ; sinon le premier.
+					_fieldIndex = Mathf.Max(0, System.Array.IndexOf(_fieldNames, CaptureF6));
+					_cleVersion = -1;
 					GD.Print($"[WorldView] fields : {_fieldNames.Length} champs au registre.");
 					// la grille du champ courant part au prochain tour (stale).
 				}
-				else
+				// Grille d'un champ déjà quitté (Maj+F6 pressé pendant la requête) : on la
+				// laisse, `_fieldsStale` reste vrai et le champ courant part au prochain tour.
+				else if (f.Result["field"].AsString() == _fieldNames[_fieldIndex])
 				{
 					_fieldOverlay.SetGrid(f.Result["field"].AsString(),
 										  f.Result["tiles"].AsGodotDictionary(),
@@ -676,6 +681,7 @@ namespace Symbiose
 			{
 				if (_fieldNames == null)
 					_pendingFields = Task.Run(() => _bridge.Fields());
+				else if (ModeRacines) _fieldsStale = false;   // lu dans le snapshot, rien à demander
 				else if (_fieldsStale && _fieldNames.Length > 0)
 				{
 					string nom = _fieldNames[_fieldIndex];

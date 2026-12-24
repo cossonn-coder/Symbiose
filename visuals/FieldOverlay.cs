@@ -28,6 +28,7 @@ namespace Symbiose
 		// Semi-transparent : la heatmap se lit PAR-DESSUS le terrain sans
 		// l'effacer (l'œil garde les plantes et la maison pour se repérer).
 		private const float Alpha = 0.7f;
+		private const float AlphaRacines = 0.4f;   // plus léger : le contour dit la parcelle
 
 		// Palette PAR CHAMP (correctif t6·C2, demande Nico F5) : un dégradé
 		// unique bleu→rouge mentirait — « chaud » n'a pas de sens pour de
@@ -182,11 +183,17 @@ namespace Symbiose
 		// l'ordre du registre serveur.
 		private static readonly string[] TeteDeCycle = { "vent", "lisiere", "turbulence" };
 
+		/// <summary>Entrée du cycle ajoutée par la VUE (sous-sol commun ⑥) : pas une grille
+		/// du serveur, les parcelles de la plante survolée (WorldView.Racines.cs).</summary>
+		public const string ChampRacines = "racines";
+		/// <summary>Teinte unie des parcelles racinaires (losanges et légende).</summary>
+		public static readonly Color CouleurRacines = new("e8a23a");
+
 		/// <summary>Registre serveur réordonné pour le cycle F6 : TeteDeCycle (si
-		/// présents) puis les autres noms dans leur ordre d'arrivée.</summary>
+		/// présents), les racines, puis les autres noms dans leur ordre d'arrivée.</summary>
 		public static string[] OrdreCycle(string[] registre)
 		{
-			return TeteDeCycle.Where(registre.Contains)
+			return TeteDeCycle.Where(registre.Contains).Append(ChampRacines)
 				.Concat(registre.Where(n => !TeteDeCycle.Contains(n))).ToArray();
 		}
 
@@ -223,6 +230,18 @@ namespace Symbiose
 		// Dernière réponse `fields` du serveur (grilles par tuile) + origins.
 		private GDict _tiles;
 		private System.Collections.Generic.Dictionary<string, Vector2> _origins;
+		// Mode « racines » : centres écran des parcelles, déjà projetés ; null = mode grille.
+		private Vector2[] _racines;
+
+		/// <summary>Remplace la grille par les parcelles d'une plante (vide = aucune
+		/// plante survolée). WorldView les recalcule à chaque rotation.</summary>
+		public void SetRacines(Vector2[] centres)
+		{
+			FieldName = ChampRacines;
+			_racines = centres;
+			_tiles = null;
+			QueueRedraw();
+		}
 
 		/// <summary>
 		/// Nouvelle grille reçue : mémorise, choisit la normalisation
@@ -235,6 +254,7 @@ namespace Symbiose
 		{
 			FieldName = fieldName;
 			_tiles = tiles;
+			_racines = null;
 			_origins = origins;
 			float mn = float.MaxValue, mx = float.MinValue;
 			foreach (var kv in tiles)
@@ -257,13 +277,24 @@ namespace Symbiose
 
 		public override void _Draw()
 		{
-			if (!Visible || _tiles == null) return;
+			if (!Visible || (_tiles == null && _racines == null)) return;
 			// Le losange d'un plot, en offsets écran constants (la projection
 			// iso d'un carré de 50 cm — mêmes cotes que MakeLozenge du sol).
 			Vector2 n = new(0f, -WorldView.TileHPx / 2f);
 			Vector2 e = new(WorldView.TileWPx / 2f, 0f);
 			Vector2 s = new(0f, WorldView.TileHPx / 2f);
 			Vector2 o = new(-WorldView.TileWPx / 2f, 0f);
+			if (_racines != null)
+			{
+				Color fond = new(CouleurRacines, AlphaRacines);
+				foreach (Vector2 ctr in _racines)
+				{
+					DrawColoredPolygon(new[] { ctr + n, ctr + e, ctr + s, ctr + o }, fond);
+					// Teinte unie : sans contour, les parcelles voisines feraient une seule tache.
+					DrawPolyline(new[] { ctr + n, ctr + e, ctr + s, ctr + o, ctr + n }, CouleurRacines, -1f);
+				}
+				return;
+			}
 			float span = Max - Min;
 			var (low, high, _, _, _, _) = PaletteOf(FieldName);
 			foreach (var kv in _tiles)

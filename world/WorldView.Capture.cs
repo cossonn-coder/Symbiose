@@ -68,7 +68,8 @@
 //   --capture-zoom-balayage=<s>  balayage ×0,5 → ×32 → ×0,5, s s par palier, rapport
 //                            des à-coups de zoom imprimé puis sortie (WorldView.ZoomJournal.cs)
 //   --capture-maison=1 / --capture-f6=1  maison + lisière transparentes (touche H) /
-//                            heatmap F6 ouverte (1er champ du cycle) — CASSÉ À L'ÉCRAN ②
+//                            heatmap F6 ouverte (1er champ du cycle) — CASSÉ À L'ÉCRAN ② ;
+//                            --capture-f6=<champ> : ce champ-là (ex. racines) — SOUS-SOL COMMUN ⑥
 //   --capture-lut=0          palette indexée coupée (comme F11) : capture « avant » ③
 //   --capture-heure=<deg>    angle horaire du soleil imposé (−90 matin, 0 midi, +90 soir,
 //                            borné au lever/coucher) — CASSÉ À L'ÉCRAN ③ (WorldView.Soleil.cs)
@@ -147,7 +148,8 @@ namespace Symbiose
 		private static readonly bool CaptureTechnique = ArgCapture("technique") == "1";
 		// CASSÉ À L'ÉCRAN ② : touche H et heatmap F6 au montage (vérif (n) et (d)).
 		private static readonly bool CaptureMaison = ArgCapture("maison") == "1";
-		private static readonly bool CaptureF6 = ArgCapture("f6") == "1";
+		// « 1 » = le premier champ du cycle ; un nom de champ = celui-là (racines ⑥).
+		private static readonly string CaptureF6 = ArgCapture("f6");
 		// CASSÉ À L'ÉCRAN ⑤ : planche de la faune par-dessus le monde (fond uni).
 		private static readonly bool CaptureFaune = ArgCapture("faune") == "1";
 		// ICÔNES & CURSEUR ① : planche des icônes de gestes par-dessus le monde.
@@ -307,7 +309,7 @@ namespace Symbiose
 			if (CapturePalier3) DebugMaitrise("palier3");   // info-bulle apprise (⑦)
 			if (CaptureTechnique) ToggleInfoTechnique();    // info-bulle technique (⑦)
 			if (CaptureMaison) ToggleHouseGhost();          // maison + lisière (D112 ②)
-			if (CaptureF6) ToggleFieldOverlay();            // heatmap, champ de tête (D112 ②)
+			if (CaptureF6 != null) ToggleFieldOverlay();    // heatmap, champ de tête (D112 ②) ou nommé
 			AppliquerCaptureBanc();   // ombres / banc d'étalonnage (WorldView.Etalonnage.cs)
 			LancerBancSeuil();        // seuil de visibilité des signes (WorldView.BancSeuil.cs)
 			LancerBancCueillette();   // manger au clic sur un fruit de port (WorldView.BancCueillette.cs)
