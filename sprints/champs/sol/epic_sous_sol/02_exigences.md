@@ -58,7 +58,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_sous_sol_commun`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : nourriture reçue par un pommier adulte à moins de 50 cm du bord, terre pauvre chez lui, avec et sans apport sur la tuile d'en face
+- **Observer** : nourriture reçue par un pommier adulte à moins de 50 cm du bord, terre pauvre chez lui, avec et sans un bac de compost (40) partagé à parts égales entre les parcelles d'en face où il puise, puis arrosées (DEC-36)
 - **Où** : `plants[].nourriture` (part reçue, N, P, K), à ajouter au pont par `sprint_sous_sol_commun` ; banc `allee`, à ajouter par `sprint_sous_sol_commun`
 - **Monde** : banc `allee`
 - **Graines** : 42, 7, 2026
