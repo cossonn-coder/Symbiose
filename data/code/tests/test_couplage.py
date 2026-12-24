@@ -226,13 +226,13 @@ def test_determinisme_couplage():
 # --------------------------------------------------------------------------- NON-RÉGRESSION
 def test_tick_hydrology_retour_ne_change_rien_aux_tuiles():
     """Le RETOUR de `tick_hydrology` (perte de drainage, ajouté en ⑤) est IGNORÉ
-    par les tuiles → l'humidité reste BIT-IDENTIQUE à l'appel historique."""
+    par les tuiles → l'humidité est la même qu'on le lise ou non."""
     a = _tuile(); b = _tuile()
     for eco in (a, b):
         _hydrate(eco, 1.2)
         eco.soil_memory.set(0, 0, 0.5)
-    a.tick_hydrology("terre")                 # appel historique (retour jeté)
-    pertes = b.tick_hydrology("terre")        # même appel, on lit le retour
+    a.tick_hydrology()                        # retour jeté
+    pertes = b.tick_hydrology()               # même appel, on lit le retour
     assert isinstance(pertes, list) and len(pertes) == 4
     for r in range(2):
         for c in range(2):

@@ -22,6 +22,8 @@ MICROBE_INERTIA   = 0.92   # plus diffusif pour aura basilic
 # que comme aléa ; désormais les ÉPISODES de pluie (toutes saisons) portent l'essentiel
 # de l'eau (`PLUIE_APPORT`), la bruine de fond n'en garde qu'un reliquat.
 BASE_RAIN      = 0.006
+# Depuis trois profondeurs ② (2026-12-24), évaporation, drainage et rétention d'ici ne
+# servent plus qu'aux POTS ; l'eau d'une tuile est dans `fields/sous_sol/eau.py`.
 EVAPORATION    = 0.997
 DRAINAGE       = 0.993   # drainage de référence (terre) — conservé comme fallback
 SOIL_RETENTION = 0.010

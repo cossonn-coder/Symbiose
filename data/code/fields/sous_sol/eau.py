@@ -1,0 +1,237 @@
+"""
+SYMBIOSE — fields/sous_sol/eau.py
+L'EAU d'une tuile sur trois étages de terre : le haut (0-20 cm), le milieu (20-60) et le
+fond (60-200). Conception : `docs/champs/sol/conception_trois_profondeurs.md`.
+
+📖 Pédagogie — une terre n'est pas un seau. Elle a deux sortes de trous :
+  - les PETITS gardent l'eau contre son poids : c'est la RÉSERVE, ce que les racines
+    boivent. Pleine, la terre est « à sa capacité au champ » ;
+  - les GROS ne la retiennent pas : l'eau y passe, puis descend à l'étage du dessous.
+    Tant qu'ils sont pleins, la terre est gorgée et l'air n'y entre plus.
+La pluie entre par le haut, l'air ne vide que le haut, l'excès descend et sort par le
+fond. L'été vide donc la terre par le dessus, l'hiver la remplit jusqu'en bas.
+
+DEUX UNITÉS. Le calcul se fait en millimètres d'eau. Le haut reste rangé dans
+`eco.humidite`, sur l'échelle 0 à 3 que tout le moteur lit : 0,1 = réserve vide,
+`capacite_champ` = réserve pleine, 3 = gros pores pleins. `en_mm` et `en_h` passent de
+l'une à l'autre, par une droite en deux morceaux. Le milieu et le fond sont rangés en
+mm (`eco.mm_milieu`, `eco.mm_fond`).
+
+NAPPE : mare, source, rive poussée. L'eau y affleure, le dessous est plein et le reste.
+
+Les pots n'ont qu'un étage et gardent leur calcul (`fields/ecofields/hydrologie.py`).
+"""
+
+from __future__ import annotations
+from functools import lru_cache
+from math import cos, fsum, pi
+
+from fields.ecofields.constants import (ALT_AMPLITUDE, ALT_BASE, BASE_RAIN,
+                                        DRAINAGE_PERTE_REF, EPAISSEUR_NORM_REF, HUM_CAP,
+                                        PLUIE_APPORT, RELIEF_APPORT_COEF)
+
+# Le SEUL réglage de vitesse (DEC-9) : la pluie et l'air vont à la moitié du rythme réel.
+RYTHME = 0.5
+
+# --- La terre ----------------------------------------------------------------------
+EPAISSEUR_CM = (20, 40, 140)          # haut, milieu, fond
+# Réserve utile, en mm d'eau par cm de terre [table AFES, sous 10 cm ; roche supposée].
+MM_PAR_CM = {"terre": 1.40, "argile": 1.24, "sable": 0.88, "roche": 0.10}
+# Part de l'excès qui descend en une semaine [supposé].
+PART = {"terre": 0.8, "argile": 0.5, "sable": 1.0, "roche": 0.5}
+# Gros pores, en part de la réserve [supposé].
+TROUS = {"terre": 0.6, "argile": 0.35, "sable": 1.0, "roche": 1.0}
+# Réserve pleine du haut, sur l'échelle 0 à 3 [supposé, essayé dix ans].
+CAPACITE_CHAMP = {"terre": 1.9, "argile": 2.2, "sable": 1.3, "roche": 1.5}
+CC_HUMUS, CC_EPAISSEUR = 0.2, 0.1     # ce que l'humus et l'épaisseur y ajoutent, au plus
+OM_PLEIN = 5.0                        # humus qui donne tout `CC_HUMUS`
+HUM_VIDE = 0.1                        # réserve vide, sur l'échelle 0 à 3
+
+# --- Le ciel (mm par semaine, à la vitesse réelle) -----------------------------------
+PLUIE_FOND_MM = 7.0                   # toute semaine, sauf sécheresse
+PLUIE_AVERSE_MM = 28.0                # en plus, les semaines d'averse
+# Sur le NOM : Tempête et Grêle ont un petit apport dans `PLUIE_APPORT`, la Neige aucun.
+AVERSES = frozenset(("Pluie prolongée", "Orage", "Neige"))
+SANS_PLUIE = "Sécheresse"
+# L'égout d'un toit arrive dans l'ancienne unité (`sim/atelier_milieu.egout`) : la même
+# semaine de pluie y vaut 0,146.
+MM_PAR_LAME = ((PLUIE_FOND_MM + PLUIE_AVERSE_MM)
+               / (BASE_RAIN + PLUIE_APPORT["Pluie prolongée"]))
+
+# --- L'air ---------------------------------------------------------------------------
+AIR_FERME = 0.15                      # part de la demande qui atteint un sol couvert ou à l'ombre
+FREIN_PAILLIS = 0.7                   # frein d'un paillis plein (× sa nature)
+AIR_FREIN = 0.5                       # sous cette part de réserve, l'air tire de moins en moins
+AIR_PLANCHER = 0.4                    # … et plus rien sous celle-ci
+
+LESSIVAGE_PLEIN_MM = 10.0             # descente qui emporte autant d'azote qu'elle le peut
+
+
+def etp(semaine: int) -> float:
+    """Ce que l'air de Grenoble peut boire, en mm par semaine (`semaine` de l'année,
+    1 = équinoxe de printemps) : 1,3 en plein hiver, 28,5 en plein été, vitesse réelle."""
+    return 16.9 - 13.6 * cos(2.0 * pi * (semaine - 43) / 52.0) - 2.0
+
+
+# --- Conversions et réserves ---------------------------------------------------------
+def capacite_champ(eco, r: int, c: int) -> float:
+    """Réserve pleine du haut d'une parcelle, sur l'échelle 0 à 3. L'humus et une terre
+    épaisse l'agrandissent."""
+    return (CAPACITE_CHAMP[eco.soil_type]
+            + CC_HUMUS * min(1.0, eco.om_stable.data[r][c] / OM_PLEIN)
+            + CC_EPAISSEUR * min(1.0, eco.epaisseur_sol.data[r][c] / EPAISSEUR_NORM_REF))
+
+
+def bornes_haut(eco, r: int, c: int) -> tuple[float, float, float]:
+    """(capacité au champ sur 0-3, réserve en mm, gros pores en mm) du haut."""
+    sol = eco.soil_type
+    cc = capacite_champ(eco, r, c)
+    reserve = EPAISSEUR_CM[0] * MM_PAR_CM[sol] * cc / CAPACITE_CHAMP[sol]
+    return cc, reserve, reserve * TROUS[sol]
+
+
+def en_mm(h: float, cc: float, reserve: float, trous: float) -> float:
+    """Échelle 0 à 3 → mm d'eau dans le haut."""
+    if h <= HUM_VIDE:
+        return 0.0
+    if h <= cc:
+        return (h - HUM_VIDE) / (cc - HUM_VIDE) * reserve
+    return reserve + (h - cc) / (HUM_CAP - cc) * trous
+
+
+def en_h(w: float, cc: float, reserve: float, trous: float) -> float:
+    """mm d'eau dans le haut → échelle 0 à 3."""
+    if w <= reserve:
+        return HUM_VIDE + w / reserve * (cc - HUM_VIDE)
+    return min(HUM_CAP, cc + (w - reserve) / trous * (HUM_CAP - cc))
+
+
+@lru_cache(maxsize=None)
+def etages_dessous(profil: tuple) -> tuple[float, ...]:
+    """(K1, K2, M1, M2, v0, v1, v2) d'un profil : réserve et plafond (réserve + gros
+    pores) du milieu et du fond, en mm ; part de l'excès qui quitte en une semaine le
+    haut, le milieu et le fond. L'eau passe à la vitesse du plus lent des deux étages."""
+    haut, milieu, fond = profil
+    k1 = MM_PAR_CM[milieu] * EPAISSEUR_CM[1]
+    k2 = MM_PAR_CM[fond] * EPAISSEUR_CM[2]
+    return (k1, k2, k1 * (1.0 + TROUS[milieu]), k2 * (1.0 + TROUS[fond]),
+            min(PART[haut], PART[milieu]), min(PART[milieu], PART[fond]), PART[fond])
+
+
+# --- Une semaine ---------------------------------------------------------------------
+def semaine_parcelle(eau: tuple, pluie: float, air: float, reserve: float, trous: float,
+                     dessous: tuple, nappe: bool) -> tuple[tuple, tuple]:
+    """Une semaine d'eau sur UNE parcelle, tout en mm. `eau` = (haut, milieu, fond),
+    `air` = ce que l'air demande quand le haut est bien pourvu.
+    Rend l'eau de la semaine suivante et les flux (bu par l'air, descendu du haut, sorti
+    par le fond, débordé en surface, amené par la nappe) : rien ne se perd en route."""
+    w, w1, w2 = eau
+    k1, k2, m1, m2, v0, v1, v2 = dessous
+    w += pluie
+    bu = min(air * min(1.0, w / (AIR_FREIN * reserve)),
+             max(0.0, w - AIR_PLANCHER * reserve))
+    w -= bu
+    descendu = sorti = amene = 0.0
+    if nappe:
+        amene = (m1 - w1) + (m2 - w2)
+        w1, w2 = m1, m2
+    else:                      # de bas en haut : chaque étage fait d'abord sa place
+        sorti = max(0.0, w2 - k2) * v2
+        w2 -= sorti
+        passe = min(max(0.0, w1 - k1) * v1, m2 - w2)
+        w1 -= passe
+        w2 += passe
+        descendu = min(max(0.0, w - reserve) * v0, m1 - w1)
+        w -= descendu
+        w1 += descendu
+    deborde = max(0.0, w - reserve - trous)
+    if deborde:
+        w = reserve + trous
+    return (w, w1, w2), (bu, descendu, sorti, deborde, amene)
+
+
+def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
+                  apport_plots: dict | None = None) -> list:
+    """Une semaine d'eau sur toute une tuile : écrit `humidite`, `mm_milieu`, `mm_fond`,
+    `eau_surface` (ce qui ne tient plus dans le haut) et `drainage_last` (ce qui descend
+    du haut, lu par le lessivage). Rend `drainage_last` en liste `[(r, c, perte)]`.
+
+    `semaine` (de l'année) donne la soif de l'air, `evenement` la pluie. Sous un toit
+    (`plots_secs`) il ne pleut pas ; son égout (`apport_plots`, ancienne unité) s'ajoute."""
+    fond_mm = 0.0 if evenement == SANS_PLUIE else PLUIE_FOND_MM * RYTHME
+    averse_mm = PLUIE_AVERSE_MM * RYTHME if evenement in AVERSES else 0.0
+    soif_air = etp(semaine) * RYTHME
+    dessous = etages_dessous(eco.profil)
+    nappe = {(r, c) for r, c, _ in eco.sources or ()} | eco.nappe_berge
+    pertes = []
+    for r in range(eco.rows):
+        hum, milieu, fond = eco.humidite.data[r], eco.mm_milieu[r], eco.mm_fond[r]
+        lumiere, couvert = eco.lumiere.data[r], eco.couverture_sol.data[r]
+        paillis, structure = eco.paillage.data[r], eco.structure_sol.data[r]
+        altitude, marais = eco.altitude.data[r], eco.marais_etat[r]
+        for c in range(eco.cols):
+            cc, reserve, trous = bornes_haut(eco, r, c)
+            if plots_secs and (r, c) in plots_secs:
+                pluie = 0.0
+            else:
+                pluie = fond_mm
+                if averse_mm:
+                    # L'averse court des bosses vers les creux ; un sol battu en perd.
+                    topo = (altitude[c] - ALT_BASE) / ALT_AMPLITUDE
+                    pluie += (averse_mm * (1.0 - RELIEF_APPORT_COEF * topo)
+                              * (0.5 + 0.5 * structure[c]))
+            if apport_plots:
+                pluie += apport_plots.get((r, c), 0.0) * MM_PAR_LAME * RYTHME
+            air = soif_air * (AIR_FERME + (1.0 - AIR_FERME) * (1.0 - couvert[c]) * lumiere[c])
+            if paillis[c] > 0.0:
+                air *= 1.0 - FREIN_PAILLIS * paillis[c] * eco.nature_at(r, c)["humidite_w"]
+            (w, milieu[c], fond[c]), (_, descendu, _, deborde, _) = semaine_parcelle(
+                (en_mm(hum[c], cc, reserve, trous), milieu[c], fond[c]), pluie, air,
+                reserve, trous, dessous, marais[c] or (r, c) in nappe)
+            if deborde:
+                eco.eau_surface.add(r, c, deborde / trous * (HUM_CAP - cc))
+            hum[c] = en_h(w, cc, reserve, trous)
+            perte = descendu / LESSIVAGE_PLEIN_MM * DRAINAGE_PERTE_REF
+            eco.drainage_last.data[r][c] = perte
+            pertes.append((r, c, perte))
+    return pertes
+
+
+# --- L'ouverture d'un jardin, et la terre hors des tuiles ----------------------------
+def ouvrir_haut(eco) -> None:
+    """Le haut d'une tuile à l'ouverture d'un jardin, fin du printemps : réserve pleine.
+    La tuile de la mare garde l'eau posée par `poser_mare`, sans dépasser cette réserve
+    hors du marais."""
+    for r in range(eco.rows):
+        for c in range(eco.cols):
+            if eco.marais_etat[r][c]:
+                continue
+            cc = capacite_champ(eco, r, c)
+            eco.humidite.set(r, c, min(eco.humidite.data[r][c], cc) if eco.sources else cc)
+
+
+def parts_moyennes(ecos) -> tuple[float, float, float]:
+    """Part de réserve (1 = pleine) de chaque étage, en moyenne sur ces tuiles. Sommes
+    exactes : l'ordre des tuiles ne décide rien."""
+    parts = ([], [], [])
+    for eco in ecos:
+        k1, k2 = etages_dessous(eco.profil)[:2]
+        for r in range(eco.rows):
+            for c in range(eco.cols):
+                bornes = bornes_haut(eco, r, c)
+                parts[0].append(en_mm(eco.humidite.data[r][c], *bornes) / bornes[1])
+                parts[1].append(eco.mm_milieu[r][c] / k1)
+                parts[2].append(eco.mm_fond[r][c] / k2)
+    return tuple(fsum(p) / len(p) if p else 0.0 for p in parts)
+
+
+def eau_hors_tuile(parts: tuple, facteur: float) -> dict:
+    """L'eau d'une cellule hors tuile (terre ordinaire, sans humus compté) : celle des
+    tuiles (`parts_moyennes`) × `facteur` en haut. Dessous, l'écart est moitié moindre.
+    `eau` sur l'échelle 0 à 3, `mm_milieu` et `mm_fond` en mm."""
+    cc, trous = CAPACITE_CHAMP["terre"], TROUS["terre"]
+    haut, milieu, fond = (min(1.0 + trous, part * f) for part, f in
+                          zip(parts, (facteur, (1.0 + facteur) / 2.0, (1.0 + facteur) / 2.0)))
+    r0, r1, r2 = (cm * MM_PAR_CM["terre"] for cm in EPAISSEUR_CM)
+    return {"eau": en_h(haut * r0, cc, r0, r0 * trous),
+            "mm_milieu": milieu * r1, "mm_fond": fond * r2}

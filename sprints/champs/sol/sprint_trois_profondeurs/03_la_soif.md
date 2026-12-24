@@ -4,6 +4,13 @@
 - EX-11 : après ce sec, deux semaines de pluie : au moins 80 % des herbacées flétries et vivantes ne le sont plus.
 - EX-18, banc du 05 : sucres gagnés par neuf plantains, sable ≥ 1,1 × argile au printemps très pluvieux, argile ≥ 1,1 × sable l'été sans pluie.
 
+## D'abord : trois restes du 02
+1. **Marais d'argile** : dans `fields/sous_sol/eau.py` (`semaine_tuile`), un marais ne compte dans la nappe que si la tuile a une source (`eco.sources`). Reprendre `test_eau_etages` (l. 170). Mesurer les parcelles en marais hors tuile de la mare, avant et après, trois graines, trois ans.
+   Relever aussi, sans rien régler : une cuvette creusée par le joueur (`creuser`) dans l'argile, loin de la mare, garde-t-elle son eau l'été ?
+2. **Scène `HYDRAULIQUE`** de `test_banc_stress_au_bilan`, rouge depuis le 02 : le chêne sensible doit mourir de dessèchement, or une pluie ordinaire remouille le sable. Changer la mise en scène (étages secs, temps sec), jamais l'attente.
+3. **Argile pleine et « excès d'eau »** : sa réserve pleine vaut 2,2 à 2,5, `HUM_EXCES` 2,3. Regarder ce que faisait l'essai (`epic_sous_sol/mesures/proto_sol.py`, `essai_moteur.md`). Il gardait ce seuil : ne rien changer, le noter. Il le déplaçait : faire pareil.
+   Ni l'un ni l'autre : mesurer si des plantes en souffrent vraiment sur l'argile, le noter, et ne pas régler.
+
 ## À faire
 1. **Racines par étage** : attribut de classe `racines_etages` (trois parts, somme 1) dans `plants/`, avec sa source en commentaire (la recopier de `docs/champs/sol/etude_sous_sol_racines_mycelium.md` §6, seul endroit à ouvrir). En % :
    ```

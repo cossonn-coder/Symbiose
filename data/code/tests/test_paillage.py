@@ -146,8 +146,8 @@ def test_evaporation_freinee():
     eco_nu = init_eco("A", 2, 2, humidite=2.0)
     eco_mu = init_eco("A", 2, 2, humidite=2.0)   # même tile_id → sol identique
     eco_mu.paillage.fill(1.0)
-    eco_nu.tick_hydrology("terre")
-    eco_mu.tick_hydrology("terre")
+    eco_nu.tick_hydrology()
+    eco_mu.tick_hydrology()
     h_nu = eco_nu.humidite.at_plot(0, 0)
     h_mu = eco_mu.humidite.at_plot(0, 0)
     check("le sol mulché retient plus d'humidité que le sol nu", h_mu > h_nu,
@@ -190,8 +190,8 @@ def test_invariant_repos():
     # évaporation : deux tuiles identiques, paillage nul → humidité identique
     a = init_eco("Z", 2, 2, humidite=2.0)
     b = init_eco("Z", 2, 2, humidite=2.0)
-    a.tick_hydrology("terre")
-    b.tick_hydrology("terre")
+    a.tick_hydrology()
+    b.tick_hydrology()
     check("évaporation à paillage nul == bit-identique",
           a.humidite.at_plot(0, 0) == b.humidite.at_plot(0, 0))
     # tick_paillage sur champ nul → om_stable inchangé

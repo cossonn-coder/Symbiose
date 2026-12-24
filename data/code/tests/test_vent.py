@@ -11,10 +11,9 @@ Vérifie que `sim/wind.py` est :
   C. SAISONNIER    — la force moyenne de l'HIVER > celle de l'ÉTÉ (automne/hiver
                      plus venteux, §2.1) ;
   D. RÉACTIF À LA MÉTÉO — une Tempête force une force HAUTE ;
-  E. CÂBLÉ (tronçon ②) — la boucle lit `wind_at` et injecte la masse d'air dans
-                     l'évaporation enrichie (`tick_hydrology`). Au ① ce test
-                     vérifiait l'ISOLEMENT (module non câblé, golden neutre) ; le ②
-                     câble le vent → re-figeage golden LARGE annoncé.
+  E. CÂBLÉ (tronçon ②) — la boucle lit `wind_at` et la masse d'air entre dans le
+                     champ d'abri `eco.vent`. Elle ne pèse plus sur l'évaporation des
+                     tuiles : `etp` porte la saison (trois profondeurs ②).
 
 Déterminisme total (fonctions pures, aucun RNG live).
 Usage (depuis data/code/) :
@@ -115,15 +114,15 @@ def test_evenement_venteux():
 def test_cable_evapotranspiration():
     # Au tronçon ① le module était GOLDEN-NEUTRE (preuve d'isolement : la boucle
     # n'importait pas sim.wind). Le tronçon ② le CÂBLE : la masse d'air pilote
-    # désormais l'évaporation enrichie (§3) → ce test bascule de « non câblé » à
-    # « câblé » (le golden re-fige LARGE, annoncé). On vérifie que la boucle lit
-    # bien la force de masse d'air et l'injecte dans l'hydrologie.
+    # le champ d'abri, lu par la physiologie. Elle pilotait aussi l'évaporation du sol ;
+    # depuis trois profondeurs ②, `etp` y porte la saison (moyenne de la région, vent
+    # compris) et l'eau des tuiles ne lit plus le vent : l'attente suit l'abri.
     import sim.engine.boucle as boucle
-    import sim.engine.passe_milieu as passe_milieu   # y vit l'étape 3 (hydrologie)
+    import sim.engine.passe_milieu as passe_milieu   # y vit l'étape 2a (abri)
     src_b = open(boucle.__file__).read()
     check("boucle.py câble wind_at (masse d'air)", "wind_at" in src_b)
-    check("passe_milieu.py passe vent_masse_air à tick_hydrology",
-          "vent_masse_air=vent_force" in open(passe_milieu.__file__).read())
+    check("passe_milieu.py passe la force du vent au champ d'abri",
+          "eco.tick_abri(tile.plants, vent_dir, vent_force" in open(passe_milieu.__file__).read())
 
 
 # --- F. Champ d'abri spatial (tronçon ③) -----------------------------------

@@ -27,12 +27,13 @@ from itertools import count
 from math import fsum, sqrt
 
 from constants import PLOT_CM
-from fields.ecofields.constants import HUM_CAP, PH_PAR_SOL, STRUCTURE_INIT_PAR_SOL
+from fields.ecofields.constants import PH_PAR_SOL, STRUCTURE_INIT_PAR_SOL
 from fields.ecofields.nutriments import dispo, equilibre_roche, recharge
 from fields.ecofields.uptake import FacteursSol, facteur_asphyxie
 from fields.peripherie import NORD, EST, SUD, OUEST
+from .eau import eau_hors_tuile, parts_moyennes
 
-# Terre hors tuile : (part d'eau, part de minéraux) de l'équilibre de la terre
+# Terre hors tuile : (part de l'eau des tuiles, part de l'équilibre de la terre en minéraux)
 # [facteurs supposés, essayés dix ans, n=3 graines] (conception, point 2). Une allée
 # tassée est sèche et maigre ; un sol de forêt est riche ; une berge est humide.
 ALLEE = "allee"
@@ -170,7 +171,7 @@ class SousSol:
         part_eau, part_min = self.terre_hors(cote)
         n, p, k = (e * part_min for e in _EQUILIBRE)
         return self._ajouter({"ligne": ligne, "colonne": colonne, "cote": cote,
-                              "eau": min(HUM_CAP, self._eau * part_eau),
+                              **eau_hors_tuile(self._eau, part_eau),
                               "n": n, "p": p, "k": k})
 
     def _ajouter(self, h: dict) -> int:
@@ -188,9 +189,7 @@ class SousSol:
 
     def _suivre(self, ceinture) -> None:
         self.border(ceinture)
-        eaux = [v for f in self.fenetres if not f.isolee
-                for ligne in f.eco.humidite.data for v in ligne]
-        self._eau = fsum(eaux) / len(eaux) if eaux else 0.0
+        self._eau = parts_moyennes(f.eco for f in self.fenetres if not f.isolee)
 
     def terre_hors(self, cote: int | None) -> tuple[float, float]:
         """(part d'eau, part de minéraux) d'une allée ou d'un côté de la ceinture. Sans
@@ -202,12 +201,12 @@ class SousSol:
         return ALLEE if cote is None else self._types.get(cote, "prairie")
 
     def avancer_semaine(self, ceinture) -> None:
-        """Une semaine passe sur la terre hors tuile : son eau suit la moyenne des
-        tuiles, ses minéraux remontent lentement vers l'équilibre de leur côté."""
+        """Une semaine passe sur la terre hors tuile : son eau suit celle des tuiles, étage
+        par étage, ses minéraux remontent lentement vers l'équilibre de leur côté."""
         self._suivre(ceinture)
         for h in self.hors:
             part_eau, part_min = self.terre_hors(h["cote"])
-            h["eau"] = min(HUM_CAP, self._eau * part_eau)
+            h.update(eau_hors_tuile(self._eau, part_eau))
             for nut, eq in zip("npk", _EQUILIBRE):
                 h[nut] = recharge(h[nut], eq * part_min, RECHARGE_HORS)
 

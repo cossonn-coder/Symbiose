@@ -34,7 +34,9 @@ def test_asphyxie_argile():
     """Basilic sur argile gorgée d'eau : le signe `asphyxie` apparaît et persiste
     (l'argile retient l'excès). Tranche D47-C2 : le moteur SAIT émettre le signe
     quand l'excès d'eau est SOUTENU."""
-    game_state, _ = run_banc("asphyxie_argile", semaines=6)
+    # Départ en semaine 10 : à la semaine 1 (équinoxe), le basilic meurt de froid en
+    # semaine 3, avant toute lecture (D199).
+    game_state, _ = run_banc("asphyxie_argile", semaines=6, week_depart=10)
     plante = premiere_plante(game_state)
     signes = signes_du_plot(game_state, plante)
     check("asphyxie — plante vivante", plante.is_alive, f"alive={plante.is_alive}")
@@ -46,7 +48,8 @@ def test_carence_npk():
     """Deux tournesols jumeaux ; le carencé (n=p=k≈0.05) reste sur un sol pauvre et
     croît MOINS que le témoin riche. Tranche D47-C6 : NPK uniformément pauvres =
     symptôme normal d'un sol épuisé, pas un bug de la carte. PAS de mort (D41)."""
-    game_state, _ = run_banc("carence_npk", semaines=12)
+    # Départ en semaine 10 : hors du froid de l'équinoxe (D199).
+    game_state, _ = run_banc("carence_npk", semaines=12, week_depart=10)
     tiles = game_state["tiles"]
     carence, temoin = tiles[0], tiles[1]
     plante_c, plante_t = carence.plants[0], temoin.plants[0]

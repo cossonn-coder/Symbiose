@@ -144,12 +144,9 @@ class PasseMilieuMixin:
         if batis_vent:
             from sim import atelier_milieu
             egout = atelier_milieu.egout(self.game_state, tile, pluie_event)
-        # 3. Hydrologie : évaporation → pluie de fond → rétention → drainage
-        #    (le drainage dépend du type de sol de la tuile, §2.3 a). L'apport
-        #    météo `pluie_event` (①, §2.2) y est infiltré ∝ structure du sol.
-        eco.tick_hydrology(tile.soil_type, pluie_event=pluie_event,
-                           nebulosite=nebul, vent_masse_air=vent_force,
-                           vent_field=eco.vent,
+        # 3. L'eau sur trois étages (trois profondeurs ②) : pluie → air → descente. La
+        #    pluie se décide sur le NOM de l'événement, la soif de l'air sur la semaine.
+        eco.tick_hydrology(semaine=week_in_year, evenement=event.kind,
                            plots_secs=tile.plots_couverts,   # sous l'Atelier : pas de pluie
                            apport_plots=egout)   # égout du toit
         # 3b. Ruissellement latéral (sprint hydrologie & marécages ②) : la lame

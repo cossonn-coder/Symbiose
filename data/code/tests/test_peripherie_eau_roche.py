@@ -12,7 +12,7 @@ demandait d'étendre `test_peripherie.py` — écart assumé, même motif qu'au 
 Six suites, une par point du kickoff :
   S. GATING       — `endiguer` sans avoir creusé / `entailler` sans pioche → False,
                     **aucune Vigueur débitée**, secteur intact ; puis le geste passe ;
-  T. DÉPLACEMENT  — endiguer gorge le bord (marécage ÉMERGENT), dériver l'assèche.
+  T. DÉPLACEMENT  — endiguer gorge le bord (marécage ÉMERGENT), dériver le ressuie.
                     Le joueur DÉPLACE l'eau, il n'en crée pas ;
   U. RUPTURE      — un ouvrage non entretenu rompt vers 8 ans, la ligne d'eau revient
                     à sa valeur NATURELLE, l'événement est au ledger ; refaire le
@@ -33,6 +33,7 @@ from types import SimpleNamespace
 from fields.ecofields import init_eco
 from fields.ecofields.bordure import MARQUEUR_EBOULIS
 from fields.light import LightField
+from fields.sous_sol.eau import capacite_champ
 from fields.peripherie import (
     COTES, NORD, SUD, secteur_neutre, couper_secteur, tick_repousse,
     tick_ouvrages, RESTES_DUREE_ANS, erosion_secteur, entailler_secteur, creuser_secteur,
@@ -155,17 +156,18 @@ def test_gating():
 
 
 # --- T. Déplacer l'eau, pas en créer (§3.4) --------------------------------
-def _cycle(eco, ceinture, ticks):
+def _cycle(eco, ceinture, ticks, **meteo):
     """Circuit hydrique COMPLET (berge → hydro → ruissellement → marais), comme
-    `boucle.py` : aucune ligne de physique n'est court-circuitée."""
+    `boucle.py` : aucune ligne de physique n'est court-circuitée. `meteo` : semaine et
+    événement de `tick_hydrology`, beau temps par défaut."""
     for _ in range(ticks):
         eco.tick_berge(ceinture)
-        eco.tick_hydrology("terre")
+        eco.tick_hydrology(**meteo)
         eco.tick_ruissellement()
         eco.tick_marais()
 
 
-def _apres_gestes(sens, n, ticks=90):
+def _apres_gestes(sens, n, ticks=90, **meteo):
     """Une tuile-monde après `n` endiguements (sens +1) ou dérivations (−1) au NORD."""
     eco = init_eco("b", COTE_PLOTS, COTE_PLOTS)
     for r in range(COTE_PLOTS):
@@ -174,12 +176,12 @@ def _apres_gestes(sens, n, ticks=90):
     ceinture = _ceinture(NORD, type="riviere", ligne_eau=0.0)
     for _ in range(n):
         deplacer_ligne_eau(ceinture[NORD], sens)
-    _cycle(eco, ceinture, ticks)
+    _cycle(eco, ceinture, ticks, **meteo)
     return eco, ceinture
 
 
 def test_deplacement():
-    print("\n[T] Déplacement — endiguer gorge, dériver assèche, le marais ÉMERGE")
+    print("\n[T] Déplacement — endiguer gorge, dériver ressuie, le marais ÉMERGE")
     c = COTE_PLOTS // 2
     haut, ch = _apres_gestes(+1, 3)          # +90 cm
     bas, _ = _apres_gestes(-1, 3)            # −90 cm
@@ -191,8 +193,14 @@ def test_deplacement():
     check("endiguer ⇒ le bord AMONT se gorge",
           haut.humidite.at_plot(0, c) > 2.0 * temoin.humidite.at_plot(0, c),
           f"{haut.humidite.at_plot(0, c):.3f} contre {temoin.humidite.at_plot(0, c):.3f}")
-    check("dériver ⇒ le bord s'assèche",
-          bas.humidite.at_plot(0, c) < 0.5 * temoin.humidite.at_plot(0, c),
+    # Trois profondeurs ② (DEC-11) : le lit ne prend plus que l'eau EN TROP. Dériver
+    # ressuie une rive gorgée ; il ne la vide plus à moins de la moitié du témoin.
+    pluie = dict(semaine=40, evenement="Pluie prolongée")
+    ressuye, gorge = (_apres_gestes(-1, n, **pluie)[0].humidite.at_plot(0, c) for n in (3, 0))
+    check("dériver, hiver pluvieux ⇒ le bord se ressuie, sans passer sous sa réserve",
+          capacite_champ(bas, 0, c) < ressuye < gorge, f"{ressuye:.3f} contre {gorge:.3f}")
+    check("dériver, temps sec ⇒ le bord garde son eau",
+          abs(bas.humidite.at_plot(0, c) / temoin.humidite.at_plot(0, c) - 1.0) < 0.01,
           f"{bas.humidite.at_plot(0, c):.3f}")
     check("MARÉCAGE émergent près du bord après endiguement (aucun script)",
           haut.est_marais(0, c) and not haut.est_marais(10, c))
@@ -462,8 +470,8 @@ def test_neutralite():
     for _ in range(20):
         a.tick_erosion(None)
         a.tick_berge(None)
-        a.tick_hydrology("terre")
-        b.tick_hydrology("terre")
+        a.tick_hydrology()
+        b.tick_hydrology()
     check("tick_erosion(None)/tick_berge(None) : champs bit-identiques",
           a.structure_sol.data == b.structure_sol.data
           and a.om_stable.data == b.om_stable.data

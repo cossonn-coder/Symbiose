@@ -8,7 +8,7 @@ Couvre (critères Session B) :
   1. arroser : le champ monte (+DOSE, cap 3.0, cumulatif), coût MODÉRÉ, × urgence
      en saison, refus si Vigueur insuffisante (binaire).
   2. arroser → tick : l'apport REDESCEND (évaporation × drainage).
-  3. drainage par sol : terre (0.993) vs argile (0.997, retient) — contraste.
+  3. drainage par sol : l'argile retient plus que la terre, la terre que le sable.
   4. asphyxie palier 1 (uptake) : au-dessus de HUM_EXCES l'uptake baisse ∝ excès,
      RÉVERSIBLE (assèchement → uptake restauré), inerte sous le seuil.
   5. asphyxie palier 2 (santé) : asphyxie_memory soutenue → santé ↓ ; un
@@ -25,8 +25,7 @@ import sys
 
 from world import Tile
 from plants import Tomato
-from fields import (init_eco, DRAINAGE, DRAINAGE_PAR_SOL,
-                    HUM_EXCES, HUM_NOYE, ASPHYXIE_UPTAKE_FLOOR)
+from fields import init_eco, HUM_EXCES, HUM_NOYE, ASPHYXIE_UPTAKE_FLOOR
 from sim import actions as ACT
 from sim import vigueur as V
 
@@ -41,7 +40,8 @@ def check(name, cond, detail=""):
 
 def _state(soil="terre", humidite=1.5):
     tile = Tile(tile_id="T0", soil_type=soil)
-    eco = init_eco("T0", 4, 4, humidite=humidite, fertilite=1.0, microbiome=0.3)
+    eco = init_eco("T0", 4, 4, humidite=humidite, fertilite=1.0, microbiome=0.3,
+                   soil_type=soil)
     eco.lumiere.fill(1.0)
     gs = {
         "tiles": [tile], "eco": {"T0": eco}, "scores": {},
@@ -100,7 +100,7 @@ def test_arroser_transitoire():
     gs, tile, eco = _state(humidite=1.0)
     ACT.arroser(gs, "joueur_1", eco, 1, 1)
     pic = eco.humidite.at_plot(1, 1)
-    eco.tick_hydrology(tile.soil_type)
+    eco.tick_hydrology()
     apres = eco.humidite.at_plot(1, 1)
     check("après le tick, l'humidité a baissé (évaporation × drainage)", apres < pic,
           f"pic={pic:.3f} → après tick={apres:.3f}")
@@ -111,27 +111,20 @@ def test_arroser_transitoire():
 # ---------------------------------------------------------------------------
 def test_drainage_par_sol():
     print("\n[3] drainage par sol : argile retient plus que terre")
-    # même humidité de départ, on désactive la rétention soil_memory pour isoler
-    # le seul effet du coefficient de drainage.
-    def hum_apres_tick(soil):
-        gs, tile, eco = _state(soil=soil, humidite=2.0)
-        eco.soil_memory.fill(0.0)
-        eco.temperature.fill(11.0)   # pas de surplus d'évaporation (= EVAP_TEMP_REF)
-        eco.tick_hydrology(soil)
-        return eco.humidite.at_plot(1, 1)
+    # Trois profondeurs ② : le drainage n'est plus un coefficient par sol
+    # (`DRAINAGE_PAR_SOL`, gardé pour mémoire) mais la vitesse à laquelle l'eau en trop
+    # descend. La nature vient de la tuile (`eco.profil`) : plus de sol « inconnu ».
+    def apres_tick(soil, humidite):
+        gs, tile, eco = _state(soil=soil, humidite=humidite)
+        eco.tick_hydrology()
+        return eco.humidite.at_plot(1, 1), eco.drainage_last.at_plot(1, 1)
 
-    h_terre = hum_apres_tick("terre")
-    h_argile = hum_apres_tick("argile")
-    check("terre utilise bien le drainage de référence (0.993)",
-          DRAINAGE_PAR_SOL["terre"] == DRAINAGE)
-    check("argile retient PLUS que terre (humidité plus haute après tick)",
+    h_terre, h_argile = (apres_tick(s, 3.0)[0] for s in ("terre", "argile"))
+    check("gorgés, argile retient PLUS que terre (humidité plus haute après tick)",
           h_argile > h_terre, f"terre={h_terre:.4f} argile={h_argile:.4f}")
-    # défaut/inconnu → terre
-    gs, tile, eco = _state(soil="terre", humidite=2.0)
-    eco.soil_memory.fill(0.0); eco.temperature.fill(11.0)
-    eco.tick_hydrology("sol_inexistant")
-    check("soil_type inconnu → drainage de référence (fallback terre)",
-          abs(eco.humidite.at_plot(1, 1) - h_terre) < 1e-9)
+    argile, terre, sable = (apres_tick(s, 3.0)[1] for s in ("argile", "terre", "sable"))
+    check("gorgés, l'argile rend le moins d'eau, le sable le plus", argile < terre < sable,
+          f"argile={argile:.4f} terre={terre:.4f} sable={sable:.4f}")
 
 
 # ---------------------------------------------------------------------------
@@ -170,7 +163,10 @@ def test_asphyxie_uptake():
 def test_asphyxie_sante():
     print("\n[5] asphyxie palier 2 : santé ↓ si engorgement SOUTENU, réversible")
     from sim.engine import Engine
-    gs, tile, eco = _state(humidite=2.95)     # engorgement net et constant
+    # Sur ARGILE et sous la pluie : en trois profondeurs ②, une terre franche rend son eau
+    # en trop dans la semaine, et l'air d'été la boirait avant que les racines la lisent.
+    gs, tile, eco = _state(soil="argile", humidite=2.95)   # engorgement net et constant
+    gs["pluie_forcee"] = True
     plant = tile.add_plant(Tomato, 1, 1)
     plant.vitalite = 1.0
     eng = Engine(gs)
@@ -194,6 +190,7 @@ def test_asphyxie_sante():
           f"vitalité={plant.vitalite:.3f}/{sante_initiale:.3f} mem={plant.asphyxie_memory:.3f}")
 
     # réversibilité de la mémoire : assécher la fait retomber
+    gs["pluie_forcee"] = False
     if plant.is_alive:
         for w in range(60, 90):
             gs["week"] = w

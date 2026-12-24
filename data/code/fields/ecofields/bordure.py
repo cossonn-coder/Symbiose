@@ -17,7 +17,8 @@ qui passent par les obstacles de `light`/`abri`) : ils s'écrivent directement d
 les champs, sur la bande de plots que `peripherie.plots_de_bord` délimite. Aucune
 grille n'est balayée en entier (réflexe D32).
 
-Mixin de comportement de `EcoFields`. Aucun état propre : opère sur `self`.
+Mixin de comportement de `EcoFields`. Seul état propre : `nappe_berge`, les parcelles où
+la nappe a poussé cette semaine (lu par `fields/sous_sol/eau.py`). Le reste opère sur `self`.
 No-op strict sans ceinture (`None`) ⇒ champs bit-identiques ⇒ golden INTACT.
 """
 
@@ -27,6 +28,7 @@ from fields.fleurs_lisiere import fleurs_actives, plots_nourris
 from fields.grids import GridField
 from fields.peripherie import (plots_de_bord, DENSITE_FORET, NOMS_COTES,
                                erosion_secteur)
+from fields.sous_sol.eau import capacite_champ
 from .constants import (HUM_CAP, BERGE_PORTEE_CM, BERGE_FLUX_PAR_CM,
                         LISIERE_PORTEE_CM, INTENSITE_LISIERE,
                         LISIERE_TYPES_LIGNEUX, LISIERE_SOCLE,
@@ -68,6 +70,8 @@ def intensite_lisiere(secteur: dict) -> float:
 class BordureMixin:
     """Conditions aux limites de la périphérie : nappe de berge + champ de lisière."""
 
+    nappe_berge = frozenset()      # {(r, c)} poussées par la rive, refait par `tick_berge`
+
     # --- Nappe de berge : condition aux limites hydrique (§3.4) -------------
 
     def tick_berge(self, ceinture, tile_origin: tuple = (0.0, 0.0)) -> None:
@@ -79,8 +83,10 @@ class BordureMixin:
         n'est nulle part scripté (philo #2).
 
         Signe de `ligne_eau` : positif = nappe au-dessus du terrain (elle pousse),
-        négatif = lit en creux (il draine). Un drainage n'assèche jamais au-delà du
-        sec (le `GridField` borne à 0).
+        négatif = lit en creux (il draine). Il ne prend que l'eau EN TROP, au-dessus de la
+        réserve pleine (DEC-11) : le reste, la terre le retient, une rive n'est pas à sec.
+        Là où elle pousse, la parcelle est notée dans `nappe_berge` : sous elle, le milieu
+        et le fond sont pleins (`fields/sous_sol/eau.py`).
 
         ⚠️ Quand les pores sont PLEINS, l'excédent part en LAME DE SURFACE — on ne
         peut PAS se contenter de `humidite.add`, qui écrête silencieusement à
@@ -96,6 +102,7 @@ class BordureMixin:
 
         No-op strict si la ceinture est absente ou ne porte aucune ligne d'eau non
         nulle. Zéro RNG (philo #3)."""
+        self.nappe_berge = nappe = set()
         for secteur in ceinture or ():
             ligne = secteur["ligne_eau"]
             if ligne == 0.0:
@@ -106,8 +113,11 @@ class BordureMixin:
                                              tile_origin, BERGE_PORTEE_CM):
                 delta = flux * poids
                 if delta < 0.0:                  # lit en creux : la nappe appelle l'eau
-                    self.humidite.add(r, c, delta)
+                    en_trop = max(0.0, self.humidite.data[r][c]
+                                  - capacite_champ(self, r, c))
+                    self.humidite.add(r, c, -min(-delta, en_trop))
                     continue
+                nappe.add((r, c))
                 place = HUM_CAP - self.humidite.data[r][c]
                 if delta <= place:
                     self.humidite.add(r, c, delta)

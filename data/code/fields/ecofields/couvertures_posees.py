@@ -92,8 +92,8 @@ class CouverturePoseeMixin:
         """ATTÉNUE `eco.lumiere` (lumière-sol) par `ombre_pose` — à appeler dans la
         boucle JUSTE APRÈS `tick_light` (qui recalcule la lumière de zéro) et AVANT
         ses lecteurs thermique/hydrologie. Un plot sous ombrière reçoit moins de gain
-        solaire → `tick_thermique` chauffe moins le sol → `tick_hydrology` évapore
-        moins : la sécheresse/canicule sont mitigées PAR LE MILIEU, sans toucher la
+        solaire → `tick_thermique` chauffe moins le sol et l'air y boit moins d'eau
+        (`tick_hydrology`) : la sécheresse/canicule sont mitigées PAR LE MILIEU, sans toucher la
         plante (philo #1/#2). No-op STRICT au repos (`ombre_pose is None`) → la
         lumière-sol reste bit-identique → golden NEUTRE."""
         f = self.ombre_pose

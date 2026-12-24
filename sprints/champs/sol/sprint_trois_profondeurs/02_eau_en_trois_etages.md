@@ -41,7 +41,7 @@ Fenêtres étroites : 39 à 41 pour `secheresse_sable`, 41 seule pour `acclimata
 4. **`drainage_last`** = `q0/10·DRAINAGE_PERTE_REF` (10 mm = lessivage plein) : `matiere_organique.py` la lit sans changement. L'azote emporté reste perdu jusqu'au sprint suivant.
 5. **Bornes à changer** :
    - `tick_berge` (`fields/ecofields/bordure.py`) : quand la rivière tire (`delta < 0`), elle ne prend que l'eau au-dessus de `cc` (DEC-11). Quand elle pousse, noter la parcelle dans `eco.nappe_berge` (vidé à chaque passage).
-   - Nappe = `eco.sources`, `eco.nappe_berge`, `eco.marais_etat`.
+   - Nappe = `eco.sources`, `eco.nappe_berge`, et `eco.marais_etat` SEULEMENT sur une tuile qui a une source (corrigé le 2026-12-24 : la conception ne cite que mare, source et rive ; ailleurs un marais n'est qu'une terre trop pleine, elle se vide).
    - `BASE_RAIN` et `PLUIE_APPORT` alimentent encore la tonne (`sim/tonne.py`) et l'égout (`sim/atelier_milieu.py`) : garder leurs unités, convertir à l'entrée du sol.
 6. **Milieu et fond** : deux grilles par tuile, en mm, pleines (`K`) à l'ouverture. Des listes simples, PAS des `GridField` : `cmd_fields` expose d'office tout `GridField` sous son nom, en mm, alors que le pont doit rendre une part de réserve.
    À l'ouverture de `full` et `propre`, le haut part à `cc` ; tuile de la mare : l'eau d'aujourd'hui, plafonnée à `cc` hors marais. Golden et bancs gardent l'eau qu'ils demandent.

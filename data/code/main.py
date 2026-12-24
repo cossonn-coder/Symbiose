@@ -34,7 +34,7 @@ from plants import (Tomato, Basil, Sunflower, Bean, Clover, Pepper,
                     Yarrow, Phacelia, AppleTree, PLANT_CATALOGUE)
 from plants.perennials import BirchTree, CherryTree, HornbeamTree   # caducs de démo
 from fields import init_eco
-from fields.sous_sol import tirer_profil
+from fields.sous_sol import ouvrir_haut, tirer_profil
 from fields.ecofields.constants import PAILLAGE_DOSE   # dose du mulch de la démo paillée sud (⑧)
 from sim.engine import Engine
 from sim import actions as ACT, vigueur as VIG
@@ -143,6 +143,9 @@ def build_world_full(graine=SEED):
     # déjà remplie et peuplée (aulne, sphaigne, rossolis, moustique, libellule) dans
     # le coin libre de la tuile NE (sable ; plant_garden n'occupe que 0..6).
     poser_mare(tiles_by_id["NE"], ecos["NE"], SEED)
+    if graine is not None:      # sans graine (banc `pluie_continue`) : l'eau de `build_tile`
+        for eco in ecos.values():
+            ouvrir_haut(eco)
 
     house = House()   # défauts : centrée (1000,1000), 8×8×6 m, calcaire 0.35
     return tiles, ecos, aux_tiles, house

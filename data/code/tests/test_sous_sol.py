@@ -20,6 +20,7 @@ from fields import init_eco
 from fields.ecofields.nutriments import equilibre_roche
 from fields.sous_sol import RESSOURCES, racines_de, servir, sous_sol_du_monde
 from fields.sous_sol.cellules import TERRE_HORS_TUILE
+from fields.sous_sol.eau import en_mm, parts_moyennes
 from plants import AppleTree, Clover, Sunflower, Tomato
 from sim.engine import Engine
 from sim.engine.prelevement import Partage
@@ -157,9 +158,15 @@ def test_hors_tuile():
                    (6, 2): "falaise", (2, -1): "friche"}.items():
         h = sol.hors[sol.cellule(*q) - len(sol.lieux)]
         eau, mineraux = TERRE_HORS_TUILE[nom]
-        moyenne = sum(e.humidite.average() for e in eng.game_state["eco"].values()) / 2
+        # Trois profondeurs ② : c'est la PART DE RÉSERVE des tuiles qui se transmet, étage
+        # par étage (l'échelle 0-3 n'est pas linéaire) ; dessous, l'écart est moitié moindre.
+        parts = parts_moyennes(eng.game_state["eco"].values())
+        attendu = [min(1.6, part * f) for part, f in
+                   zip(parts, (eau, (1 + eau) / 2, (1 + eau) / 2))]
+        lu = (en_mm(h["eau"], 1.9, 28.0, 16.8) / 28.0, h["mm_milieu"] / 56.0, h["mm_fond"] / 196.0)
         check(f"{nom} en {q}", abs(h["n"] - equilibre_roche("terre")[0] * mineraux) < 1e-12
-              and abs(h["eau"] - min(3.0, moyenne * eau)) < 1e-9, f"eau {h['eau']:.2f} N {h['n']:.2f}")
+              and all(abs(a - b) < 1e-9 for a, b in zip(lu, attendu)),
+              "eau " + " / ".join(f"{x:.2f}" for x in lu) + f" N {h['n']:.2f}")
     h = sol.hors[0]
     eq, h["n"] = h["n"], 0.0
     sol.avancer_semaine(ceinture)

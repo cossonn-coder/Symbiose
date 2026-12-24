@@ -184,8 +184,8 @@ def test_chantier_et_masque():
     e1, e2 = copy.deepcopy(eco), copy.deepcopy(eco)
     for e in (e1, e2):
         e.humidite.set(r, c, 0.5)
-    e1.tick_hydrology(t.soil_type, pluie_event=0.3)
-    e2.tick_hydrology(t.soil_type, pluie_event=0.3, plots_secs=t.plots_couverts)
+    e1.tick_hydrology(evenement="Pluie prolongée")
+    e2.tick_hydrology(evenement="Pluie prolongée", plots_secs=t.plots_couverts)
     check("pas de pluie sous le toit", e2.humidite.at_plot(r, c) < e1.humidite.at_plot(r, c))
     r2, c2 = next((i, j) for i in range(t.grid_rows) for j in range(t.grid_cols)
                   if (i, j) not in plots)

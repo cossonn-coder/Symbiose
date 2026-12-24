@@ -32,6 +32,7 @@ from fields.seedbank import SeedBank, FOUNDER_POOL_DENSITY
 from fields.population import (PopulationField, build_population_specs,
                                build_pollinator_specs, build_lifecycle_bridges)
 from fields.lifecycle import larval_field_names
+from fields.sous_sol.eau import etages_dessous
 from .constants import *          # constantes de calibration écologique
 from .litiere import Parcelle     # parcelle de litière (couche fraîche, __post_init__)
 
@@ -82,6 +83,12 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     profil:     tuple[str, str, str] = None
 
     humidite:         GridField = field(default=None)
+    # Eau du milieu (20-60 cm) et du fond (60-200 cm), en mm, une valeur par parcelle
+    # (trois profondeurs ②, `fields/sous_sol/eau.py`). `humidite` est l'eau du HAUT. Des
+    # listes, PAS des `GridField` : le pont expose tout `GridField` sous son nom, or la vue
+    # lira une part de réserve, pas des mm. Pleines à la naissance ; un pot ne les lit pas.
+    mm_milieu:        list = field(default=None)
+    mm_fond:          list = field(default=None)
     microbiome:       GridField = field(default=None)
     lumiere:          LightField = field(default=None)
     soil_memory:      GridField = field(default=None)   # mémoire effective (composite)
@@ -380,6 +387,9 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     def __post_init__(self):
         if self.profil      is None: self.profil      = (self.soil_type,) * 3
         if self.humidite    is None: self.humidite    = GridField(self.rows, self.cols)
+        milieu, fond = etages_dessous(self.profil)[:2]
+        if self.mm_milieu is None: self.mm_milieu = [[milieu] * self.cols for _ in range(self.rows)]
+        if self.mm_fond   is None: self.mm_fond   = [[fond] * self.cols for _ in range(self.rows)]
         if self.microbiome  is None: self.microbiome  = GridField(self.rows, self.cols)
         if self.lumiere     is None: self.lumiere     = LightField(self.rows, self.cols)
         if self.soil_memory is None:

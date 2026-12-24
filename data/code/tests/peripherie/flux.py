@@ -21,6 +21,7 @@ garantit qu'on ne balaie jamais la grille entière pour un effet de bord.
 """
 from fields.seedbank import SeedBank
 from fields.ecofields import init_eco
+from fields.sous_sol.eau import capacite_champ
 from fields.population import PopulationField, build_population_specs
 from fields.population.registry import build_pollinator_specs
 from fields.population.spec import TrophicSpec
@@ -102,9 +103,10 @@ def _apport_nul(secteur):
 
 
 # --- J. Nappe de berge (§3.4) ---------------------------------------------
-def _berge(ligne_eau, ticks=80):
+def _berge(ligne_eau, ticks=80, **meteo):
     """Une tuile-monde soumise à une rivière au NORD, après N ticks d'hydrologie
-    complète (berge → hydro → ruissellement → marais), sol de départ mi-humide."""
+    complète (berge → hydro → ruissellement → marais), sol de départ mi-humide.
+    `meteo` : la semaine et l'événement de `tick_hydrology`, beau temps par défaut."""
     eco = init_eco("b", COTE_PLOTS, COTE_PLOTS)
     for r in range(COTE_PLOTS):
         for c in range(COTE_PLOTS):
@@ -112,7 +114,7 @@ def _berge(ligne_eau, ticks=80):
     ceinture = _secteur(NORD, type="riviere", ligne_eau=ligne_eau)
     for _ in range(ticks):
         eco.tick_berge(ceinture)
-        eco.tick_hydrology("terre")
+        eco.tick_hydrology(**meteo)
         eco.tick_ruissellement()
         eco.tick_marais()
     return eco
@@ -128,9 +130,17 @@ def test_berge():
     check("ligne d'eau HAUTE ⇒ le bord se gorge",
           haute.humidite.at_plot(0, c) > 3.0 * loin,
           f"bord {haute.humidite.at_plot(0, c):.3f} contre {loin:.3f} à 5 m")
-    check("ligne d'eau BASSE ⇒ le bord s'assèche (le lit appelle l'eau)",
-          basse.humidite.at_plot(0, c) < 0.2 * loin,
+    # Trois profondeurs ② (DEC-11) : le lit ne prend plus que l'eau EN TROP. L'ancienne
+    # attente (bord sous 0,2 fois le reste de la tuile) disait une rive morte de soif.
+    check("ligne d'eau BASSE, temps sec ⇒ le bord garde son eau",
+          abs(basse.humidite.at_plot(0, c) - loin) < 0.01 * loin,
           f"bord {basse.humidite.at_plot(0, c):.3f} contre {loin:.3f} à 5 m")
+    pluie = dict(semaine=40, evenement="Pluie prolongée")
+    draine, temoin = (_berge(ligne, **pluie).humidite.at_plot(0, c) for ligne in (-40.0, 0.0))
+    check("ligne d'eau BASSE, hiver pluvieux ⇒ le lit prend l'eau en trop, elle seule",
+          capacite_champ(basse, 0, c) < draine < temoin,
+          f"bord {draine:.3f} contre {temoin:.3f} sans rivière, réserve pleine à "
+          f"{capacite_champ(basse, 0, c):.3f}")
     check("pores saturés ⇒ l'eau AFFLEURE en lame de surface",
           haute.eau_surface.at_plot(0, c) > 0.0,
           f"lame {haute.eau_surface.at_plot(0, c):.3f}")
@@ -143,10 +153,10 @@ def test_berge():
     # MÊME `tile_id` : le sol d'init dépend de l'identité de la tuile.
     eco_a, eco_b = init_eco("neutre", 12, 12), init_eco("neutre", 12, 12)
     for _ in range(10):
-        eco_a.tick_hydrology("terre")
+        eco_a.tick_hydrology()
         eco_b.tick_berge(None)
         eco_b.tick_berge(_neutre())               # 4 prairies : aucune rivière
-        eco_b.tick_hydrology("terre")
+        eco_b.tick_hydrology()
     check("sans ceinture / sans rivière ⇒ humidité bit-identique",
           eco_a.humidite.data == eco_b.humidite.data
           and eco_a.eau_surface.data == eco_b.eau_surface.data)

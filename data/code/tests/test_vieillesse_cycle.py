@@ -26,6 +26,7 @@ from sim.bilan import semaine_bilan
 from sim.tempo import onset_senescence
 from sim.evenements import evenements
 from sim.weather import CALME
+import sim.effects.perturbations as _pert
 import sim.engine.boucle as _boucle
 import sim.wind as _wind
 import sim.champignon_role as _champ_role
@@ -92,7 +93,12 @@ def _longevite(cle):
 
 def test_longevites():
     print("\n[longévité] mort de vieillesse par le bilan, ±20 % de l'ancien âge")
-    sauve = (_boucle.weather_state, _wind.weather_at, _champ_role.weather_state)
+    sauve = (_boucle.weather_state, _wind.weather_at, _champ_role.weather_state,
+             _pert.herbivorie_atteinte)
+    # ISOLÉS des ravageurs aussi : épuisée par l'âge, la lavande n'a plus que 0,04 de
+    # réserves la dernière semaine, et une morsure peut les prendre avant le bilan. Le
+    # jardin dit alors « herbivorie ». Vu avec l'eau neuve (trois profondeurs ②).
+    _pert.herbivorie_atteinte = lambda *a, **k: []
     _boucle.weather_state = _labo_sen._meteo_labo
     _wind.weather_at = lambda seed, week: CALME
     _champ_role.weather_state = _labo_sen._meteo_labo
@@ -105,7 +111,8 @@ def test_longevites():
             check(f"{cle} longévité ±20 %", abs(age / ref - 1.0) <= 0.20,
                   f"âge {age:.1f} / réf {ref:.1f} (L {L:.0f})")
     finally:
-        _boucle.weather_state, _wind.weather_at, _champ_role.weather_state = sauve
+        (_boucle.weather_state, _wind.weather_at, _champ_role.weather_state,
+         _pert.herbivorie_atteinte) = sauve
 
 
 def _fin_de_cycle(reserves):

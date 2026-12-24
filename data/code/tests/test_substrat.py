@@ -81,30 +81,30 @@ except KeyError:
 
 
 # --- E. drainage_override change bien le drainage (EcoFields jouet) ---
-# Deux mini-sols identiques, humidité de départ élevée pour voir le drainage agir.
-# L'un sans override (drainage historique terre), l'autre avec un override plus
-# DRAINANT (0.90 << 0.993) → l'humidité finale doit être PLUS BASSE avec override.
+# Deux mini-sols identiques, humidité de départ élevée pour voir le drainage agir :
+# l'un au drainage de la terre (0.993), l'autre plus DRAINANT (0.90) → l'humidité
+# finale doit être PLUS BASSE. MÊME tile_id : l'humus de fond est HÉTÉROGÈNE par
+# `tile_id` (D56), et la rétention d'épaisseur le LIT.
 HUM0 = 2.0
-eco_def = init_eco("jouet_def", 1, 1, humidite=HUM0)
-eco_ovr = init_eco("jouet_ovr", 1, 1, humidite=HUM0)
-eco_def.tick_hydrology()                          # défaut : override=None
+eco_ref = init_eco("jouet", 1, 1, humidite=HUM0)
+eco_ovr = init_eco("jouet", 1, 1, humidite=HUM0)
+eco_ref.tick_hydrology(drainage_override=DRAINAGE)
 eco_ovr.tick_hydrology(drainage_override=0.90)    # substrat plus drainant
-h_def = eco_def.humidite.data[0][0]
+h_ref = eco_ref.humidite.data[0][0]
 h_ovr = eco_ovr.humidite.data[0][0]
-check("override 0.90 assèche davantage que le défaut", h_ovr < h_def,
-      detail=f"h_def={h_def:.4f} h_ovr={h_ovr:.4f}")
+check("override 0.90 assèche davantage que le drainage de la terre", h_ovr < h_ref,
+      detail=f"h_ref={h_ref:.4f} h_ovr={h_ovr:.4f}")
 
-# Et l'override None reproduit EXACTEMENT le drainage terre historique : un 3e
-# mini-sol avec override=DRAINAGE explicite doit coïncider avec le défaut. MÊME
-# tile_id que `eco_def` : depuis ①a l'`om_stable`/`epaisseur_sol` de fond est
-# HÉTÉROGÈNE par `tile_id` (D56, hash), et depuis ①b la rétention d'épaisseur les
-# LIT (`tick_hydrology` step 3b) — deux tuiles de tile_id ≠ ne sont donc plus bit-
-# identiques. Ce test isole la SEULE variable drainage_override → même tile_id.
-eco_eq = init_eco("jouet_def", 1, 1, humidite=HUM0)
-eco_eq.tick_hydrology(drainage_override=DRAINAGE)
-check("override=DRAINAGE ≡ défaut (rétrocompat)",
-      eco_eq.humidite.data[0][0] == h_def,
-      detail=f"{eco_eq.humidite.data[0][0]:.6f} vs {h_def:.6f}")
+# L'override choisit aussi le CALCUL. L'ancienne attente (« override=DRAINAGE ≡ défaut »)
+# est tombée avec trois profondeurs ② : sans override c'est une TUILE, dont l'excès
+# descend dans l'étage du dessous ; un pot n'en a qu'un et n'y touche pas.
+eco_tuile = init_eco("jouet", 1, 1, humidite=HUM0)
+plein = eco_tuile.mm_milieu[0][0]
+eco_tuile.tick_hydrology(semaine=40)              # hiver : l'air ne boit presque rien
+check("sans override (tuile) : l'eau en trop descend dans le milieu",
+      eco_tuile.mm_milieu[0][0] > plein, detail=f"{plein:.2f} → {eco_tuile.mm_milieu[0][0]:.2f} mm")
+check("avec override (pot) : un seul étage, le dessous ne bouge pas",
+      eco_ref.mm_milieu[0][0] == eco_ovr.mm_milieu[0][0] == plein)
 
 
 # --- Bilan ---

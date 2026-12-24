@@ -91,8 +91,8 @@ def test_egout():
     check("toit = 24 plots", n_toit == 24)
     a = EcoFields(tile_id="E", rows=N, cols=N)
     b = EcoFields(tile_id="E", rows=N, cols=N)
-    a.tick_hydrology("terre", pluie_event=0.02)
-    b.tick_hydrology("terre", pluie_event=0.02, apport_plots={(12, 9): 0.08})
+    a.tick_hydrology(evenement="Orage")
+    b.tick_hydrology(evenement="Orage", apport_plots={(12, 9): 0.08})
     check("plus d'eau au pied de l'égout", b.humidite.at_plot(12, 9) > a.humidite.at_plot(12, 9))
     check("témoin voisin inchangé", b.humidite.at_plot(15, 9) == a.humidite.at_plot(15, 9))
 

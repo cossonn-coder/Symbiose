@@ -31,7 +31,9 @@ def test_secheresse_sable():
     # 6 semaines : le signe est présent dès la sem. 1 (drought_memory pré-chargé) ;
     # on en simule plusieurs pour vérifier qu'il PERSISTE (le sol drainant maintient
     # le déficit), pas un flash d'init. Banc rapide à observer au F5 (< 15 sem).
-    game_state, _ = run_banc("secheresse_sable", semaines=6)
+    # Départ en semaine 40 : à la semaine 1 (équinoxe), le basilic meurt de froid en
+    # semaine 3, avant toute lecture (D199). Fenêtre étroite : 39 à 41.
+    game_state, _ = run_banc("secheresse_sable", semaines=6, week_depart=40)
     plante = premiere_plante(game_state)
     signes = signes_du_plot(game_state, plante)
     check("plante vivante", plante.is_alive, f"alive={plante.is_alive}")
@@ -45,7 +47,8 @@ def test_acclimatation():
     présent ET seul — aucun signe de dégât concurrent ne le masque."""
     # D122 ③ : semaine climatique figée (−11, règle de ②) — ex-départ s1 (hiver de
     # l'ancien calendrier) ; s1 est désormais l'équinoxe, faune déjà éveillée.
-    game_state, _ = run_banc("acclimatation", semaines=6, week_depart=42)
+    # D199 : semaine 41 (seule qui convienne) ; à 42, le basilic meurt avant la lecture.
+    game_state, _ = run_banc("acclimatation", semaines=6, week_depart=41)
     plante = premiere_plante(game_state)
     signes = signes_du_plot(game_state, plante)
     check("acclimatation — plante vivante", plante.is_alive, f"alive={plante.is_alive}")
@@ -59,7 +62,8 @@ def test_ombre_dense():
     """Basilic héliophile sous l'ombre INSTALLÉE d'une maison haute : étiolement →
     signe `ombre`. ⚠️ Rendu C# manquant (dette 0.5.2) : oracle vert + écran muet au
     F5 = bug RENDU confirmé (cas-école du tri D47, à rappeler au bilan ⑤)."""
-    game_state, _ = run_banc("ombre_dense", semaines=6)
+    # Départ en semaine 10 : hors du froid de l'équinoxe (D199).
+    game_state, _ = run_banc("ombre_dense", semaines=6, week_depart=10)
     plante = premiere_plante(game_state)
     signes = signes_du_plot(game_state, plante)
     check("ombre — plante vivante", plante.is_alive, f"alive={plante.is_alive}")
@@ -98,9 +102,12 @@ def test_pluie_thermique():
           pluie["temperature_sol"] < avant["temperature_sol"],
           f"avant={avant['temperature_sol']:.2f} pluie={pluie['temperature_sol']:.2f}")
     # 3. Apport d'eau : le DELTA d'humidité du tick de pluie (signé, current − prev) est
-    #    plus ÉLEVÉ (moins négatif) que celui du tick calme précédent — l'averse compense
+    #    plus ÉLEVÉ (moins négatif) que celui d'un tick calme — l'averse compense
     #    en partie le drainage estival qui, lui, fait baisser chaque semaine calme.
-    dhum_calme = avant["humidite"] - par_sem[W_PLUIE - 2]["humidite"]
+    #    La semaine calme est la SUIVANTE (34, beau temps) : la précédente (32) est une
+    #    averse elle aussi, ce que l'ancienne eau, trop lente, ne laissait pas voir.
+    assert weather_at(SEED, W_PLUIE + 1).kind == "Beau temps"
+    dhum_calme = apres["humidite"] - pluie["humidite"]
     dhum_pluie = pluie["humidite"] - avant["humidite"]
     check("pluie — l'averse FREINE la baisse d'humidité",
           dhum_pluie > dhum_calme,

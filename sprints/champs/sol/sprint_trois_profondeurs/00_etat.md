@@ -6,7 +6,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_s
 | | Kickoff | Golden | État |
 |---|---|---|---|
 | 01 | `01_profils_et_terrain.md` | re-figé (`ae6f52ba…`), annoncé | fait le 2026-12-24 |
-| 02 | `02_eau_en_trois_etages.md` | re-figé, annoncé | à faire |
+| 02 | `02_eau_en_trois_etages.md` | re-figé (`99374e6b…`), annoncé ; population aussi (`5fc2501c…`) | fait le 2026-12-24 |
 | 03 | `03_la_soif.md` | re-figé, annoncé | à faire |
 | 04 | `04_mare_et_arrosoir.md` | re-figé si le smoke arrose ou pousse à la mare, sinon inchangé | à faire |
 | 05 | `05_pont_temps_impose_et_banc.md` | INCHANGÉ | à faire |
@@ -50,7 +50,32 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - **Un test corrigé** (`tests/simserver/racines.py`) : il refaisait la mesure de nourriture APRÈS le tick, alors que les ligneux y ont poussé et goûtent un peu plus loin. Écart jusqu'à 0,005 déjà avant ce tronçon [graine 3, n=8 graines] ;
   il passait par chance à la graine 7. Il compare maintenant les plantes dont les racines n'ont pas bougé : écart nul [n=4 graines].
 - **Pour le testeur** : EX-3 cite `om_active` pour l'humus ; à l'ouverture il vaut 0 partout. L'humus qui suit la graine est `om_stable`. Le seuil, lui, ne parle que du relief et des profils.
-- `container.py` est à 329 lignes de code (321 avant) : le 02 ne doit y mettre que ses deux grilles.
+- `container.py` est à 329 lignes de code (321 avant) : le 02 ne doit y mettre que ses deux grilles (335 après le 02).
+
+## 02 — fait le 2026-12-24
+- **Où lire et écrire l'eau** : `fields/sous_sol/eau.py`. `bornes_haut(eco, r, c)` = (capacité au champ, réserve, gros pores) du haut ; `en_mm` / `en_h` passent des mm à l'échelle 0-3 ; `etages_dessous(profil)` =
+  (K1, K2, M1, M2, v0, v1, v2) ; `etp(semaine)` et `RYTHME`. Milieu et fond : `eco.mm_milieu[r][c]`, `eco.mm_fond[r][c]`, en mm. Hors tuile : `h["eau"]` (0-3), `h["mm_milieu"]`, `h["mm_fond"]`.
+- **Signature neuve** : `tick_hydrology(*, semaine=1, evenement="Beau temps", plots_secs=None, apport_plots=None, drainage_override=None)`, tout par nom. Les pots gardent l'ancien calcul, au bit près [1 200 semaines tirées au sort, ancien et neuf comparés].
+- **D199, avant de toucher à l'eau** : `test_climatique` 20/20, `test_edaphique` 6/7 (`carence_npk`, n = 0,36). **Avec l'eau neuve** : 20/20 et 6/7 (n = 0,44) ; `secheresse_sable` et `acclimatation` tiennent.
+- **Golden** `ae6f52ba…` → `99374e6b…`, population `898ac9cf…` → `5fc2501c…`, vigueur inchangée. Eau moyenne en fin de run, avant / après : golden 1,43 / 2,16 (terre) et 2,13 / 2,91 [fin d'hiver] ; population 2,49 / 1,23 et 2,87 / 1,20.
+- **Bilan** : pire écart 1e-13 mm par parcelle [64 profils, deux ans]. Calcul d'eau : 0,95 ms [n=1 machine] par tuile de 144 parcelles, contre 0,92 [idem].
+- **En jeu**, `full`, automate éteint, 60 semaines, avant / après [graines 42, 7, 2026] : eau du haut 1,53 / 1,89, 1,01 / 1,75, 1,45 / 1,98. Milieu et fond ne passent jamais sous la réserve pleine : les plantes n'y boivent pas encore (03).
+  Plantes posées mortes la première année, hors fin de cycle : 43 / 36, 64 / 33, 47 / 32. Aucun arbre posé mort (1 avant, graine 7), aucune mort par excès d'eau.
+- **À titre indicatif** [trois ans, n=3 graines] : EX-13, 2 à 5 % de parcelles gorgées l'été pour 10 permis. EX-16, rive à 90-96 % du reste de la tuile ; tuile de la mare (2026) : 71 %, car le reste compte la mare, 89 % sans les parcelles gorgées.
+  Semaines par an où le haut d'une tuile dépasse 1,2 en moyenne : argile 4 à 24, terre sur argile dès 20 cm 4 à 18, terre sur roche 0 à 9, terre ou sable plus profonds 0 à 2.
+- **Tests** : neuf `tests/test_eau_etages.py`. Attentes changées, raison écrite dans chaque test : rive basse (`peripherie/flux.py`, `test_peripherie_eau_roche`, DEC-11), `test_substrat`, `test_eau`, `test_vent`, `test_sous_sol`.
+  Mise en scène corrigée : `test_climatique` (la semaine « calme » de référence était une averse), `test_vieillesse_cycle` (une morsure prenait les 0,04 dernières réserves de la lavande avant l'âge).
+- **Toutes les suites** lancées : neuf des dix rouges de D199, mêmes messages (`bancs.test_climatique` est redevenu vert), et un rouge neuf.
+- **Un rouge neuf, à remettre en scène au 03 avec `secheresse_sable`** : `test_banc_stress_au_bilan`, scène `HYDRAULIQUE`. Le chêne sensible doit mourir de dessèchement sous 0,15 d'eau ; une pluie ordinaire remonte maintenant un sable vide à 0,3. Rien n'a été recalibré.
+
+### Découvertes du 02
+- **L'argile fabrique des marais loin de la mare.** Un hiver humide y pose une lame d'eau, donc `marais_etat` : 57 et 64 parcelles après 60 semaines [graines 42 et 2026 ; 0 graine 7], 0 avant. Comme le kickoff compte `marais_etat` dans la nappe, rien n'y descend plus et ils
+  durent : tuile E, 26 parcelles sur 176, encore 24 deux ans plus tard [graine 2026] ; sans les compter dans la nappe, 0 à 2 la troisième année. La conception (§6) ne cite que mare, source et rive. **TRANCHÉ le 2026-12-24 (orchestrateur)** : la conception accordée par Nico fait foi, « nappe (mare, source, rive) ». Un marais ne compte dans la nappe que sur une tuile qui a une source (`eco.sources`). Premier pas du 03.
+- **Une argile simplement pleine compte déjà en « excès d'eau »** : sa capacité au champ vaut 2,2 à 2,5, `HUM_EXCES` 2,3. 43 à 74 % des parcelles d'argile y sont en moyenne [60 semaines, n=3 graines], contre 4 % au plus avant. Rien recalibré ; à regarder au 03.
+- **Paillis** : la formule du kickoff oubliait la nature du paillis (`humidite_w`) ; gardée, la paille retient mieux que le BRF.
+- **Ne pèsent plus sur l'eau des tuiles** : vent, ciel clair, canicule, `soil_memory`. `DRAINAGE_PAR_SOL` et ses voisines ne servent plus qu'aux pots.
+- Un pot percé verse encore sa perte dans l'échelle 0-3 de la tuile (`world/container.py`), sans passer par les mm.
+- `bancs.base.sans_herbivorie` ne coupe plus les morsures (`sim/effects/herbivorie.py` lit les champs en direct) : les bancs qui s'en servent ne sont pas isolés. Déjà vrai avant ce tronçon.
 
 ## §REPRISE
-Tronçon 01 fait, golden `ae6f52ba…`. Prochain geste : tronçon 02 (`02_eau_en_trois_etages.md`), qui commence par les bancs morts de D199.
+Tronçon 02 fait, golden `99374e6b…`, population `5fc2501c…`. Prochain geste : tronçon 03 (`03_la_soif.md`), avec la scène `HYDRAULIQUE` à remettre en scène, et la nappe des marais à corriger d'abord (tranché, voir ci-dessus).
