@@ -186,6 +186,7 @@ class SousSol:
         """Retient ce qui borde le jardin. Relu à chaque accès à l'index : un banc pose sa
         ceinture APRÈS le moteur, et une cellule naît avec la terre de son côté."""
         self._types = {s["cote"]: s["type"] for s in ceinture or ()}
+        self._sans_eau = {s["cote"] for s in ceinture or () if s.get("eau_coupee")}
 
     def _suivre(self, ceinture) -> None:
         self.border(ceinture)
@@ -193,8 +194,10 @@ class SousSol:
 
     def terre_hors(self, cote: int | None) -> tuple[float, float]:
         """(part d'eau, part de minéraux) d'une allée ou d'un côté de la ceinture. Sans
-        ceinture (golden, bancs), le jardin est entouré de prairie."""
-        return TERRE_HORS_TUILE[self.type_hors(cote)]
+        ceinture (golden, bancs), le jardin est entouré de prairie. Berge d'une rivière dont
+        l'eau est coupée (`peripherie.couper_eau_rivieres`) : l'eau d'une terre ordinaire."""
+        part_eau, part_min = TERRE_HORS_TUILE[self.type_hors(cote)]
+        return (1.0 if cote in self._sans_eau else part_eau), part_min
 
     def type_hors(self, cote: int | None) -> str:
         """Clé de `TERRE_HORS_TUILE` d'une allée (`cote` nul) ou d'un côté de la ceinture."""

@@ -53,9 +53,9 @@ from sim.effects.perturbations import (DROUGHT_DAMAGE_THRESHOLD, HERBIVORY_GAIN,
 # d'acclimatation rampe de EXPR_MIN (génotype nu, pas d'endurcissement) à
 # EXPR_MAX (durcissement maximal) — DRY, pas de nombre dupliqué.
 from plants.genetics import ADAPTOGENIC_GENES, EXPR_MIN, EXPR_MAX
-# Défaillance hydraulique (stress au bilan ①) : le dessèchement se lit jusqu'au seuil
-# même où la plante meurt (DRY : la constante de la mécanique, pas une copie).
-from sim.embolie import SEUIL_EMBOLIE
+# Défaillance hydraulique (stress au bilan ①) : la part des vaisseaux qui conduisent, celle
+# que lit le bilan, et le seuil où la plante meurt (DRY : la mécanique, pas une copie).
+from sim.embolie import SEUIL_EMBOLIE, conduction
 
 # Densité locale `ravageur + chenille` sous laquelle `herbivory_pressure` ne fait
 # RIEN (son garde-fou `if pressure < 0.005`, avec pression = densité·HERBIVORY_GAIN).
@@ -71,7 +71,7 @@ RAVAGEURS_FLOOR = 0.005 / HERBIVORY_GAIN   # ≈ 0.025
 # perception PROPRE au signe. Valeur INCHANGÉE (0.05) → sémiologie bit-identique.
 RONGEUR_RACINAIRE_FLOOR = 0.05
 
-# Part d'eau MANQUANTE (1 − `eau_recue`) où le port commence à tomber, et où il est au plus
+# Part d'eau MANQUANTE aux feuilles où le port commence à tomber, et où il est au plus
 # bas. Mêmes bornes que la photosynthèse d'une plante de tolérance ordinaire
 # (`sim/bilan.f_eau` : pleine à 0,6 d'eau reçue, nulle à 0,3).
 SOIF_VISIBLE = 0.4
@@ -112,26 +112,27 @@ def chlorose(plant, eco, saison) -> float:
 
 
 def secheresse(plant, eco, saison) -> float:
-    """SOIF : turgescence perdue → feuilles flétries, désaturées. Le port lit l'EAU REÇUE
-    cette semaine (trois profondeurs ③, `sim/engine/boire.py`) : il tombe avec la soif et
-    se relève à la première vraie pluie, comme au jardin.
+    """SOIF : turgescence perdue → feuilles flétries, désaturées. Le port lit l'eau qui
+    ARRIVE AUX FEUILLES cette semaine : l'eau reçue par les racines (trois profondeurs ③,
+    `sim/engine/boire.py`) × la part des vaisseaux qui conduisent encore. Il tombe avec la
+    soif et se relève à la première vraie pluie, comme au jardin.
 
-    Une plante que le sous-sol ne sert pas (pot) garde l'ancienne lecture, miroir de
-    `drought_stress_damage` : la mémoire lente `drought_memory`, au-delà de
-    DROUGHT_DAMAGE_THRESHOLD, pleine à mémoire saturée.
+    📖 Pourquoi un PRODUIT : une sécheresse extrême rompt des vaisseaux (EMBOLIE,
+    `sim/embolie.py`), et seul du bois neuf les remplace, en mois. Mais une plante en a plus
+    qu'il ne lui en faut : quelques-uns de perdus ne coûtent rien en terre fraîche, ses
+    feuilles se regonflent. C'est ce que calcule la photosynthèse (`sim/bilan.f_eau`, même
+    produit, mêmes bornes) : le signe ne peut pas dire « soif » d'une feuille qui travaille
+    à plein. Au-delà de quatre vaisseaux perdus sur dix (`SOIF_VISIBLE`), l'eau n'arrive
+    plus assez même après l'averse : la plante RESTE flétrie, et l'on voit une défaillance
+    hydraulique.
 
-    DESSÈCHEMENT (stress au bilan ⑤) : depuis ①, la sécheresse extrême tue par
-    EMBOLIE (`sim/embolie.py`) et non plus par `drought_stress_damage` (supplanté).
-    Le signe prend donc le MAX des deux lectures : la soif (le tissu manque d'eau
-    maintenant) et l'embolie (vaisseaux rompus), en rampe de 0 au seuil de mort
-    `SEUIL_EMBOLIE`. L'embolie ne se répare pas à la pluie (seul le bois neuf la
-    dilue) : la plante embolisée RESTE flétrie après l'averse — c'est ce qu'on voit
-    d'une défaillance hydraulique (posture et teinte du signe `secheresse`, vue)."""
+    Une plante que le sous-sol ne sert pas (pot) garde l'ancienne lecture : la mémoire
+    lente `drought_memory`, au-delà de DROUGHT_DAMAGE_THRESHOLD, ou l'embolie, en rampe de
+    0 au seuil de mort `SEUIL_EMBOLIE`."""
     if plant.eau_recue is None:
-        soif = _ramp(plant.drought_memory, DROUGHT_DAMAGE_THRESHOLD, 1.0)
-    else:
-        soif = _ramp(1.0 - plant.eau_recue, SOIF_VISIBLE, SOIF_PLEINE)
-    return max(soif, _ramp(plant.embolie, 0.0, SEUIL_EMBOLIE))
+        return max(_ramp(plant.drought_memory, DROUGHT_DAMAGE_THRESHOLD, 1.0),
+                   _ramp(plant.embolie, 0.0, SEUIL_EMBOLIE))
+    return _ramp(1.0 - plant.eau_recue * conduction(plant), SOIF_VISIBLE, SOIF_PLEINE)
 
 
 def ombre(plant, eco, saison) -> float:

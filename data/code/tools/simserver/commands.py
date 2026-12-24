@@ -26,7 +26,7 @@ from fields.grids import GridField
 # Ceinture périphérique (PÉRIPHÉRIE ⑦, D73) : génération déterministe des 4 secteurs
 # depuis le seed du terrain — posée dans `game_state` pour les mondes de JEU (voir
 # `cmd_init`). C'est ce branchement qui fait de la vue une CONSOMMATRICE (D92).
-from fields.peripherie import generer_ceinture
+from fields.peripherie import couper_eau_rivieres, generer_ceinture
 from sim.bois_initial import poser_bois_initial   # D111 ②bis : bois mort dès la semaine 0
 # Ouverture du monde de jeu (D140 C, départ du jardin ③) : 52 espèces mûres, arbres à
 # l'âge de leur 1ʳᵉ fructification, graines semées, départ semaine 10.
@@ -134,6 +134,10 @@ class CommandsMixin:
         if not isinstance(seed, int):
             return {"ok": False, "error": f"seed doit être un entier (reçu {seed!r})"}
         temps = lire_temps_impose(msg.get("temps_impose"))   # mal écrit → `ok: false`, rien ne bouge
+        sans_riviere = msg.get("sans_riviere")               # idem
+        if not (sans_riviere is None or isinstance(sans_riviere, bool)):
+            return {"ok": False,
+                    "error": f"sans_riviere doit être true ou false (reçu {sans_riviere!r})"}
         banque = None   # renseignée par une fabrique de banc ; sinon helper plus bas
         # Semaine de départ : `week=1` par défaut (début printemps, smoke). Les mondes
         # de jeu `full`/`propre` ouvrent en SEMAINE_OUVERTURE (10, juste après les
@@ -319,6 +323,11 @@ class CommandsMixin:
         post = BANC_POST_INIT.get(config)
         if post is not None:
             post(game_state, game_state["current_player"])
+        # Option d'init « sans_riviere » (trois profondeurs, 0.6.53) : le même jardin sans
+        # l'eau de ses rivières, pour mesurer ce qu'elles font aux rives. APRÈS le hook :
+        # un banc pose sa ceinture là. Absente ou fausse → aucune clé, rien ne change.
+        if sans_riviere:
+            couper_eau_rivieres(game_state.get("ceinture"))
         # Option d'init « encyclopédie de démarrage » (T2). APRÈS l'opt-in Vigueur
         # et le hook de banc, comme `BANC_POST_INIT` : l'état maîtrise est prêt.
         # Champ OPTIONNEL : absent → pas d'amorçage (encyclo vierge, comportement

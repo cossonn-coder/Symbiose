@@ -217,7 +217,37 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - **D44** : sol craquelé et sol assombri par la pluie, faits. Neige au sol et sprites de la faune : pas touchés ici.
 - **D108** : mouillé, clair et craquelé, faits. Restent les états qui ne parlent pas d'eau : humus, vie du sol.
 
+## Correction 1 — faite le 2026-12-24 (EX-11, EX-16)
+- **Golden** `5dabf913…`, population `28f6db08…`, vigueur 137/137 : inchangés. Pont **0.6.53**. Aucun C# touché. Hors du signe `secheresse`, les snapshots sont identiques au bit près à ceux d'avant
+  [`full` graines 42, 7, 2026 et `pluie_continue`, 60 semaines ; `smoke`, 104 ; `peripherie`, 40].
+- **Cause d'EX-11** : le signe `secheresse` s'allumait à la moindre trace d'embolie. Les dix plantes restées flétries [graines 42, 7, 2026] buvaient à 95-100 % et regagnaient des sucres, avec 2 à 40 % de vaisseaux rompus.
+  Or le bilan (`f_eau`) dit que cela ne coûte rien en terre fraîche. Le signe disait donc « soif » d'une plante qui n'en a pas.
+- **Le signe lit maintenant l'eau qui arrive aux feuilles**, `eau_recue × conduction` (`sim/semiologie.secheresse`), avec les seuils déjà en place : le produit même que lit la photosynthèse. Au-delà de quatre vaisseaux perdus
+  sur dix, la plante reste flétrie après la pluie. Rien d'autre ne change : ni la soif, ni l'embolie, ni la mort.
+- **Écart au kickoff 03**, qui gardait l'embolie « dans le maximum » : la conception (point 10) dit que le flétrissement « part avec la pluie ».
+
+| | graine 42 | graine 7 | graine 2026 |
+|---|---|---|---|
+| EX-11, redressées deux semaines après, avant | 28 sur 29 | 22 sur 28 | 37 sur 40 |
+| EX-11, après | 29 sur 29 | 27 sur 28 | 40 sur 40 |
+| EX-10, courtes / arbres / consoude, avant | 15 / 18 / jamais | 16 / 20 / 22 | 19 / 23 / jamais |
+| EX-10, après | identique | identique | identique |
+
+  Six autres graines (1, 3, 5, 11, 12, 99) : 89 à 95 % avant, 100 % après ; EX-10 y est identique avant et après.
+- **EX-16, option `sans_riviere`** (`true` ou `false`) de `init` : marque les rivières (`fields/peripherie.couper_eau_rivieres`). Deux lecteurs : `tick_berge` (la nappe) et `SousSol.terre_hors` (la berge, 1,3 fois plus humide, où boivent les racines
+  qui sortent du jardin). Le reste s'ouvre identique, bloc `ceinture` compris ; une mare creusée sur un autre bord garde son eau. Autre chose qu'un booléen → `ok: false`.
+  Eau de chaque rive, avec / sans [an 2, une partie par graine] : NO 95 %, N 99 %, NE 96 % [graine 2026] ; NO 96 %, O 99 %, SO 100 %, S 96 %, SE 95 % [graine 7]. Couper la nappe seule donne la même chose, à 0,002 près.
+- **EX-14** ne demande aucun code. Sous 0,7 en moyenne : sable 1 semaine, terre 2, argile 2 [banc `deux_terres`, graines 42, 7, 2026].
+- **Tests** : neuf `tests/test_sans_riviere.py` (13) ; trois vérifications de plus dans `test_soif`, qui échouent toutes les trois sur l'ancien code. Version dans cinq fichiers de `tests/simserver/`.
+- **Toutes les suites** lancées : neuf rouges, ceux de D199, sorties identiques à celles d'avant. Aucun rouge neuf.
+
+### Découvertes de la correction 1
+- **La moitié des plantes flétries à l'écran ne l'étaient pas** : sur deux ans, 1 878 / 1 009 / 1 022 plantes-semaines sur 3 826 / 2 002 / 1 763 buvaient à 95 % ou plus [graines 42, 7, 2026]. Il en reste 100 / 0 / 0, aux vaisseaux vraiment rompus.
+  Les plantes flétries tout l'hiver (découverte du 06) venaient de là : 16 / 14 / 12 en semaine 50, plus aucune maintenant.
+- **EX-10 ne tiendrait pas en graine 5** : la consoude y flétrit en semaine 16, avant les arbres (19) [graine hors exigence, déjà vrai avant la correction]. Pas regardé plus loin.
+- **En pot, le signe garde l'ancienne lecture** : une trace d'embolie y fait encore flétrir. Laissé tel quel, `test_causes_bilan` l'attend ainsi.
+
 ## §REPRISE
-Les six tronçons sont faits. Golden `5dabf913…`, population `28f6db08…`, pont `0.6.52`. Prochain geste : vérification du sprint par le testeur (EX-3, EX-9 à EX-18), puis recette (UC-3, UC-4, UC-9).
+Les six tronçons et la correction 1 sont faits (correction non commitée). Golden `5dabf913…`, population `28f6db08…`, pont `0.6.53`. Prochain geste : le testeur rejoue EX-11, EX-14 et EX-16 (reformulées, DEC-37 et DEC-38), puis recette (UC-3, UC-4, UC-9).
 **Tranché le 2026-12-24 (orchestrateur), rien à demander à Nico** : (a) EX-18, l'azote du banc reste au plafond : le banc compare l'eau, pas la nourriture, c'est la consigne du 05 ; que le sable du jardin s'appauvrisse sous une longue pluie est à regarder à la recette (UC-9).
-(b) EX-16 et EX-14 vont telles quelles au testeur ; si EX-16 échoue, c'est une correction ordinaire, seuil inchangé.
+(b) EX-16 et EX-14 : reformulées depuis par Nico (DEC-37, DEC-38).

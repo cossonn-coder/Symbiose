@@ -105,7 +105,7 @@ class BordureMixin:
         self.nappe_berge = nappe = set()
         for secteur in ceinture or ():
             ligne = secteur["ligne_eau"]
-            if ligne == 0.0:
+            if ligne == 0.0 or secteur.get("eau_coupee"):   # `peripherie.couper_eau_rivieres`
                 continue
             flux = BERGE_FLUX_PAR_CM * ligne
             for r, c, poids in plots_de_bord(secteur["cote"],

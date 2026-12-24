@@ -10,9 +10,10 @@ Conception : `docs/champs/sol/conception_trois_profondeurs.md`, points 8 à 10.
                 manque ; ni l'ordre des plantes ni celui des tuiles ne décide rien ;
   4. AIR      — deux couronnes au coude à coude se partagent l'air ; un caduc nu ne boit pas ;
   5. LECTEURS — `eau_percue` et le port flétri lisent l'eau reçue ; un pot, et une plante
-                pas encore servie, gardent l'ancienne lecture ;
+                pas encore servie, gardent l'ancienne lecture ; des vaisseaux rompus ne
+                font flétrir que s'ils freinent les feuilles ;
   6. SOIF     — le haut sec, l'herbe à racines courtes a soif, l'arbre non ; elle se
-                redresse à la première pluie.
+                redresse à la première pluie, même si quelques vaisseaux ont cédé.
 
 Lancement (depuis data/code/) :  python3 -m tests.test_soif
 """
@@ -27,6 +28,8 @@ from plants import (PERENNIAL_CATALOGUE, PLANT_CATALOGUE, AppleTree, Clover, Oak
 from plants.catalogue import WEED_CATALOGUE
 from plants.perennials.rives import Alder
 from sim.actions.conteneurs import repiquer
+from sim.bilan import f_eau
+from sim.embolie import maj_embolie
 from sim.engine.boire import boire, racines_possibles
 from sim.engine.racines import HUM_SERVIE, eau_percue
 from sim.semiologie import secheresse
@@ -201,7 +204,20 @@ def test_lecteurs():
     p.eau_recue = 0.3
     check("30 % d'eau reçue : port au plus bas", abs(secheresse(p, eco, "ete") - 1.0) < 1e-9)
     p.eau_recue, p.embolie = 1.0, 0.45
-    check("l'embolie reste visible après la pluie", secheresse(p, eco, "ete") > 0.0)
+    check("près de la moitié des vaisseaux rompus : flétrie même après la pluie",
+          secheresse(p, eco, "ete") > 0.0)
+    p.embolie = 0.15
+    check("quelques vaisseaux rompus, et de l'eau : plus rien ne se voit",
+          secheresse(p, eco, "ete") == 0.0)
+    # Le signe ne ment pas : flétrie si et seulement si l'eau freine la photosynthèse.
+    p.genes["tolerance_secheresse"] = 1.0
+    accord = True
+    for recue in range(21):
+        for rompus in range(19):
+            p.eau_recue, p.embolie = recue / 20, rompus / 20
+            frein = 1.0 - f_eau(p, eau_percue(p, eco, 1.0), 1.0)
+            accord &= abs(secheresse(p, eco, "ete") - frein) < 1e-9
+    check("tolérance ordinaire : flétrie autant que ses feuilles sont freinées", accord)
     # Racines perdues : moins d'eau reçue, comptées une seule fois.
     _remplir(eco, 0.2, 0.2, 0.2)
     p.embolie = 0.0
@@ -242,6 +258,22 @@ def test_soif():
     _remplir(eco, 0.6, 1.0, 1.0)
     _boire(eng)
     check("après une vraie pluie, elle se redresse", secheresse(herbe, eco, "ete") == 0.0)
+
+    # Tout le jardin sec trop longtemps : des vaisseaux cèdent, puis l'averse.
+    eng, (herbe,) = _monde([(0, 0)], [(0, Yarrow, 2, 2)])
+    eco = eng.game_state["eco"]["T0"]
+    for _ in range(12):
+        if herbe.embolie >= 0.1:
+            break
+        _remplir(eco, 0.02, 0.02, 0.02)
+        _boire(eng)
+        maj_embolie(herbe, eau_percue(herbe, eco, 0.0), 1.0, None)
+    au_sec = secheresse(herbe, eco, "ete")
+    _remplir(eco, 1.0, 0.5, 0.5)
+    _boire(eng)
+    check("une sécheresse qui a rompu des vaisseaux : redressée aussi, ils restent rompus",
+          au_sec == 1.0 and secheresse(herbe, eco, "ete") == 0.0 and herbe.embolie >= 0.1,
+          f"{herbe.embolie:.2f} de vaisseaux rompus")
 
 
 def main() -> int:

@@ -1166,7 +1166,14 @@ from __future__ import annotations
 #       ("12" s'applique à sa semaine 11, "1" à sa semaine 52). `sec` = « Sécheresse », pas
 #       une goutte ; `pluie` = « Pluie prolongée » ; `gel` = « Gelée tardive ». Tout le pont
 #       suit : `weather`, vent, `signs`, `ciel`. Mal écrite → `ok: false`. Golden neutre.
-ENGINE_VERSION = "0.6.52"
+# 0.6.53 (TROIS PROFONDEURS, correction 1) : option d'init NEUVE `sans_riviere` = true | false :
+#       le même jardin, dont les rivières ne prennent ni ne donnent d'eau à leurs bords (ni
+#       nappe, ni berge plus humide). Le reste est identique, bloc `ceinture` compris.
+#       Absente, null ou false : rien ne change. Tout autre non-booléen → `ok: false`.
+#       Le signe `secheresse` d'une plante de pleine terre lit l'eau qui ARRIVE AUX FEUILLES,
+#       `eau_recue` × (1 − embolie) : naît sous 0,6, plein à 0,3. Quelques vaisseaux rompus ne
+#       le montrent plus une fois la terre mouillée. En pot : inchangé. Golden neutre.
+ENGINE_VERSION = "0.6.53"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

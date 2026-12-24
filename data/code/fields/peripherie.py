@@ -607,6 +607,17 @@ def porte_riviere(ceinture) -> bool:
     return any(s["type"] == "riviere" for s in ceinture or ())
 
 
+def couper_eau_rivieres(ceinture) -> None:
+    """Le même jardin SANS l'effet de ses rivières (option d'`init` `sans_riviere`, un
+    instrument de mesure, absent du jeu ordinaire) : la nappe ne pousse ni ne draine
+    (`bordure.tick_berge`), et la terre de la berge n'est pas plus humide qu'une autre
+    (`sous_sol/cellules.terre_hors`). Le secteur garde son type, sa ligne d'eau, sa
+    lisière, ses fleurs ; une mare creusée sur un autre bord garde son eau."""
+    for secteur in ceinture or ():
+        if secteur["type"] == "riviere":
+            secteur["eau_coupee"] = True
+
+
 def deplacer_ligne_eau(secteur: dict, sens: int) -> float:
     """Endigue (`sens = +1`) ou dérive (`sens = -1`) : décale la ligne d'eau d'un pas
     et (re)pose l'OUVRAGE. Renvoie la nouvelle ligne d'eau.
