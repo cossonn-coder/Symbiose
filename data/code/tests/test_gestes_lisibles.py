@@ -200,12 +200,15 @@ def test_export():
     gs = srv.engine.game_state
     t = _tuile(srv)
     eco = gs["eco"][t.tile_id]
-    eco.humidite.data[0][0] = 0.1
+    eco.humidite.data[0][0] = 0.1   # sous le point de flétrissement : plus rien à boire
     snap = srv._snapshot()
     sec = snap["sol_sec"]
     check("sol_sec : une entrée par tuile", set(sec) == {x.tile_id for x in gs["tiles"]})
-    check("sol_sec : le plot asséché y figure, valeur brute arrondie",
-          [0, 0, 0.1] in sec[t.tile_id], sec[t.tile_id][:3])
+    check("sol_sec : le plot asséché y figure, en part de réserve",
+          [0, 0, 0.0] in sec[t.tile_id], sec[t.tile_id][:3])
+    check("sol_sec : les plots sous la moitié de `eau_haut`, ni plus ni moins",
+          sec == {i: [[r, c, v] for r, rang in enumerate(g) for c, v in enumerate(rang)
+                      if v < 0.5] for i, g in snap["eau_haut"].items()})
     check("volants : abeille, merle, libellule ; pas le puceron ni le lombric",
           {"abeille", "merle", "libellule"} <= set(snap["volants"])
           and not {"puceron", "lombric"} & set(snap["volants"]), snap["volants"])

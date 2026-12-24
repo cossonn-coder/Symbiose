@@ -34,6 +34,7 @@ from fields.ecofields.structure import racine_pivot
 from fields.population.resources import appetence_racinaire
 from fields.sous_sol import figer, sous_sol_du_monde   # racines de tout le jardin
 from fields.peripherie import tick_repousse, tick_ouvrages  # ceinture : repousse (④) + ouvrages d'eau (⑤)
+from sim.temps_impose import temps_force, temps_impose
 from sim.weather import weather_state, K_PEST, TEMP_DRIVEN, patch_local, humidite_air
 from sim.wind import wind_at, gust_profile
 from sim.vigueur import tick_player_vigueur, refill_saison
@@ -105,15 +106,15 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
         # dérivent. T_air = normale saisonnière + delta transitoire ; nébulosité ④.
         # `pluie_forcee` : banc de TEST `pluie_continue` SEULEMENT (D111 ①e) — clé
         # absente en jeu/golden → False → météo pure inchangée.
-        pluie_forcee  = self.game_state.get("pluie_forcee", False)
-        event, temp_now, nebul = weather_state(seed, week, pluie_forcee)
+        # Même porte pour le temps imposé à une partie (`sim/temps_impose.py`).
+        event, temp_now, nebul = weather_state(seed, week, temps_force(self.game_state, week))
         # Vent de MASSE D'AIR de la semaine (sprint VENT & ÉVAPOTRANSPIRATION ①/②/③).
         # Scalaire uniforme sur le monde (comme T_air/nébulosité), fonction PURE O(1).
         # `force` pilote l'évaporation (②) ; `direction` oriente le sillage d'abri (③).
         # Au ③ le champ d'abri `eco.vent` SPATIALISE cette masse d'air par plot (sillage
         # sous le vent des obstacles, venturi) → l'évaporation et le wind chill lisent
         # désormais `eco.vent[r,c]` au lieu du scalaire uniforme.
-        wind          = wind_at(seed, week)
+        wind          = wind_at(seed, week, temps_impose(self.game_state, week))
         vent_force    = wind.force
         vent_dir      = wind.direction
         # Pic de RISÉE intra-journalière (④, §5.2) : la rafale qui CASSE le tissu

@@ -21,7 +21,7 @@ def test_emission_pont():
     print("[émission du step — rapport des gels ①, 0.6.34]")
     s = ServerProc()
     init = s.send(cmd="init", seed=42)
-    check("engine_version 0.6.51", init.get("engine_version") == "0.6.51",
+    check("engine_version 0.6.52", init.get("engine_version") == "0.6.52",
           init.get("engine_version"))
 
     ligne1 = s.send_raw(json.dumps({"cmd": "step_week"}))

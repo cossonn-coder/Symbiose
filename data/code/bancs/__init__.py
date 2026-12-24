@@ -44,6 +44,7 @@ from . import plante_vivante as _plante_vivante
 from . import stress_au_bilan as _stress_au_bilan
 from . import depart_jardin as _depart_jardin
 from . import sous_sol as _sous_sol
+from . import deux_terres as _deux_terres
 
 BANCS = {
     "secheresse_sable": secheresse_sable,
@@ -112,6 +113,8 @@ BANCS = {
     # sous-sol commun ⑤ : le pommier du bord et la terre d'en face ; semer au pied d'un arbre.
     "allee": _sous_sol.allee,
     "pied_arbre": _sous_sol.pied_arbre,
+    # trois profondeurs ⑤ : neuf plantains sur sable, sur terre, sur argile.
+    "deux_terres": _deux_terres.deux_terres,
 }
 
 # Hook POST-INIT par banc (palette de gestes ⑤) : callback OPTIONNEL `(game_state,
@@ -164,7 +167,9 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   # sous-sol commun ⑤ : ni l'un ni l'autre n'a d'herbes sauvages ; le pot et
                   # `epandre` de `allee`, les deux ronds de graines de `pied_arbre`.
                   "allee": _sous_sol.post_init_allee,
-                  "pied_arbre": _sous_sol.post_init_pied_arbre}
+                  "pied_arbre": _sous_sol.post_init_pied_arbre,
+                  # trois profondeurs ⑤ : pas d'herbes sauvages.
+                  "deux_terres": _deux_terres.post_init}
 
 # PLAN DE TEST par banc (gestes lisibles ⑤, `plan_test.py`) : liste ordonnée
 # `(verbe, cible[, cible2])` que la vue déroule comme des clics du joueur (touche B).
@@ -257,7 +262,9 @@ BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
                # `depart_jardin` (⑥) : la vue ouvre AVANT la gelée — on voit geler.
                "depart_jardin": 0,
                # sous-sol commun ⑤ : on épand avant que rien ne bouge, on voit lever.
-               "allee": 0, "pied_arbre": 0}
+               "allee": 0, "pied_arbre": 0,
+               # trois profondeurs ⑤ : les trois terres pleines, avant la première pluie.
+               "deux_terres": 0}
 
 
 def banc_categorie(nom: str) -> str:

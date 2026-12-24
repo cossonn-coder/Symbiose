@@ -67,7 +67,7 @@ SIGNE_COMPOSE: tuple[str, ...] = (
 NOM_COMPOSE = "l'hiver de tous les dangers"
 
 
-def convergence(seed: int, week: int, horizon: int = HORIZON_COMPOSE) -> float:
+def convergence(seed: int, week: int, horizon: int = HORIZON_COMPOSE, impose=None) -> float:
     """
     Niveau de CONVERGENCE à la semaine `week` : densité de danger météo à venir.
 
@@ -78,7 +78,7 @@ def convergence(seed: int, week: int, horizon: int = HORIZON_COMPOSE) -> float:
     déterministe, sans état, sans RNG (philo #3). Ce n'est PAS un nouvel événement.
     """
     total = 0.0
-    for ev in forecast(seed, week, horizon):
+    for ev in forecast(seed, week, horizon, impose):
         if ev.kind != CALME.kind and ev.intensity >= SEUIL_SEVERE:
             total += ev.intensity
     return round(total, 3)
@@ -108,7 +108,7 @@ class CielSemaine:
 
 
 def ciel_semaine(seed: int, week: int, palier_climat: int = 0,
-                 horizon: int = 2) -> CielSemaine:
+                 horizon: int = 2, impose=None) -> CielSemaine:
     """
     « Ciel de la semaine » : agrège, pour la semaine courante, tout ce que le joueur
     peut LIRE du ciel (§3.c). PURE, read-only sur la simulation.
@@ -128,10 +128,13 @@ def ciel_semaine(seed: int, week: int, palier_climat: int = 0,
 
     Le filtrage fin des `signes` selon le palier reste à la charge de l'appelant
     (couche UI / D12), comme pour `weather_signs`.
+
+    `impose` (`sim/temps_impose.annonce`) : le temps imposé à la partie, s'il y en a un —
+    la fenêtre n'annonce pas autre chose que ce qui tombera.
     """
-    event, _t_air, nebul = weather_state(seed, week)
-    signes = tuple(weather_signs(seed, week, horizon))
-    conv = convergence(seed, week)
+    event, _t_air, nebul = weather_state(seed, week, (impose and impose(week)) or False)
+    signes = tuple(weather_signs(seed, week, horizon, impose))
+    conv = convergence(seed, week, impose=impose)
     compose = conv >= COMPOSE_SEUIL
 
     signe_compose = SIGNE_COMPOSE if compose else ()

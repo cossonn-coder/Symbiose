@@ -27,6 +27,7 @@ from __future__ import annotations
 from fields.peripherie import porte_riviere
 from sim import puits, vigueur
 from sim.outils_usure import CLE, SEUIL_ROUILLE, _dispense
+from sim.temps_impose import temps_force
 from sim.weather import weather_state
 
 ARROSOIR = "arrosoir"
@@ -77,8 +78,7 @@ def riviere_gelee(game_state: dict) -> bool:
     semaine = game_state["week"] - 1
     if semaine < 1:
         return False
-    t_air = weather_state(game_state["seed"], semaine,
-                          game_state.get("pluie_forcee", False))[1]
+    t_air = weather_state(game_state["seed"], semaine, temps_force(game_state, semaine))[1]
     return round(t_air, 2) < T_GEL_RIVIERE
 
 

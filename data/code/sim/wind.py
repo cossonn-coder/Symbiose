@@ -116,7 +116,7 @@ def _direction_at(seed: int, week: int) -> float:
     return angle % (2.0 * math.pi)
 
 
-def wind_at(seed: int, week: int) -> WindState:
+def wind_at(seed: int, week: int, event=None) -> WindState:
     """
     Vent de la MASSE D'AIR pour la semaine `week`, PUR et déterministe (§2.1).
 
@@ -124,6 +124,7 @@ def wind_at(seed: int, week: int) -> WindState:
     l'événement météo de la semaine impose une force (Tempête/Orage la forcent
     haute, Beau temps laisse la brise de fond). `week` est ABSOLUE (le vent varie
     d'une année sur l'autre) ; `week_in_year` ne sert qu'à la saisonnalité.
+    `event` fourni (temps imposé, `sim/temps_impose.py`) → remplace `weather_at`.
     """
     wiy = wiy_de(week)
 
@@ -136,7 +137,8 @@ def wind_at(seed: int, week: int) -> WindState:
     force = max(0.0, base + saison)
 
     # Un événement venteux écrase la force de fond (on continuise le dégât ponctuel).
-    event = weather_at(seed, week)
+    if event is None:
+        event = weather_at(seed, week)
     imposed = WIND_EVENT_FORCE.get(event.kind, 0.0)
     if imposed is not None and imposed > force:
         # intensity (en σ) module l'événement, comme temperature_delta côté météo.
@@ -174,7 +176,7 @@ def gust_profile(seed: int, week: int) -> tuple[float, ...]:
     return tuple(profile)
 
 
-def nebulosite_dynamique(seed: int, week: int, event=None) -> float:
+def nebulosite_dynamique(seed: int, week: int, event=None, impose=None) -> float:
     """
     Nébulosité DYNAMIQUE pilotée par le vent (§2.3) — remplace, à terme, la lecture
     figée `NEBULOSITE[kind]` de `weather_state`. ICI elle est seulement CALCULÉE,
@@ -183,12 +185,13 @@ def nebulosite_dynamique(seed: int, week: int, event=None) -> float:
     Modèle sobre : on part de la valeur figée (couverture « de référence » de
     l'événement) et le vent la CHASSE — un vent fort disperse la couche nuageuse.
     Vent nul → couverture figée inchangée (stagnation). PURE et déterministe.
-    `event` fourni (banc de pluie forcée, D111 ①e) → remplace `weather_at`.
+    `event` fourni (banc de pluie forcée, D111 ①e) → remplace `weather_at`. `impose`
+    (temps imposé, `sim/temps_impose.py`) commande aussi le vent ; le banc garde le sien.
     """
     if event is None:
         event = weather_at(seed, week)
     base = NEBULOSITE.get(event.kind, 0.10 if event.kind == CALME.kind else 0.10)
-    force = wind_at(seed, week).force
+    force = wind_at(seed, week, impose).force
     # Un vent à force 1 chasse jusqu'à NEBUL_WIND_CLEAR de la couverture ; borné.
     cleared = base * (1.0 - NEBUL_WIND_CLEAR * min(1.0, force))
     return round(max(0.0, min(1.0, cleared)), 4)

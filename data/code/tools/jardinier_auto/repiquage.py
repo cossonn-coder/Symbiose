@@ -28,6 +28,7 @@
 from __future__ import annotations
 from typing import NamedTuple
 
+from sim.temps_impose import temps_force
 from sim.weather import weather_state, fenetre_evenement
 from sim.engine.calendrier import wiy_de
 from fields.ecofields.thermique import t_min_nuit_at
@@ -80,10 +81,10 @@ def hors_gelees_tardives(week: int) -> bool:
 def nuit_min(gs: dict, week: int, eco, r: int, c: int) -> float:
     """Nuit la plus froide, au plot `(r, c)`, sur les semaines lues. `week` = la
     semaine que le prochain tick simulera (l'automate joue APRÈS le tick)."""
-    seed, forcee = gs.get("seed", 42), gs.get("pluie_forcee", False)
+    seed = gs.get("seed", 42)
     nuits = []
     for w in range(week - NUITS_RECENTES, week + HORIZON_NUITS):
-        _ev, t_air, nebul = weather_state(seed, w, forcee)
+        _ev, t_air, nebul = weather_state(seed, w, temps_force(gs, w))
         nuits.append(t_min_nuit_at(eco, r, c, t_air, nebul))
     return min(nuits)
 

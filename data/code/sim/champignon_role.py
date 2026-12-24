@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from fields.ecofields.constants import PLUIE_APPORT
 from fields.sous_sol import jardin_du_monde, relever, sous_sol_du_monde
+from sim.temps_impose import temps_force
 from sim.weather import weather_state
 
 ROLE_BOIS = "b"
@@ -94,7 +95,7 @@ def semaine_pluvieuse(gs, semaine: int) -> bool:
     la pluie). Météo PURE recalculée → golden NEUTRE. Semaine < 1 → non."""
     if semaine < 1:
         return False
-    ev = weather_state(gs["seed"], semaine, gs.get("pluie_forcee", False))[0]
+    ev = weather_state(gs["seed"], semaine, temps_force(gs, semaine))[0]
     return PLUIE_APPORT.get(ev.kind, 0.0) >= PLUIE_FRUCTIFIANTE
 
 

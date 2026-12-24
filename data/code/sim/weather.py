@@ -286,7 +286,8 @@ PLUIE_FORCEE = WeatherEvent("Pluie prolongée", 0.5, 1, "global")
 
 
 def weather_state(seed: int, week: int,
-                  pluie_forcee: bool = False) -> tuple[WeatherEvent, float, float]:
+                  pluie_forcee: WeatherEvent | bool = False
+                  ) -> tuple[WeatherEvent, float, float]:
     """
     État météo COMPLET de la semaine `week` : `(événement, T_air °C, nébulosité)`.
     Point de vérité UNIQUE du calcul que l'engine (boucle.py étape 1) et le
@@ -310,15 +311,18 @@ def weather_state(seed: int, week: int,
 
     `pluie_forcee` (banc de TEST `pluie_continue`, D111 ①e) : l'événement de la
     semaine devient `PLUIE_FORCEE` ; T_air et nébulosité en découlent. Défaut False
-    → comportement de jeu inchangé.
+    → comportement de jeu inchangé. Un ÉVÉNEMENT à la place du drapeau = le temps imposé
+    à une partie (`sim/temps_impose.py`) : il commande aussi le vent, donc les nuages.
     """
     from sim.wind import nebulosite_dynamique   # local : évite le cycle weather↔wind
     week_in_year  = ((week - 1) % 52) + 1
-    event         = PLUIE_FORCEE if pluie_forcee else weather_at(seed, week)
+    impose        = pluie_forcee if isinstance(pluie_forcee, WeatherEvent) else None
+    event         = impose or (PLUIE_FORCEE if pluie_forcee else weather_at(seed, week))
     year_fraction = (week - 1) / 52.0
     phase         = (seed & 0xFFFF) / 0xFFFF * 2.0 * math.pi
     t_air         = temp_norm(week_in_year, year_fraction, phase) + temperature_delta(event)
-    nebul         = nebulosite_dynamique(seed, week, event if pluie_forcee else None)
+    nebul         = nebulosite_dynamique(seed, week, event if pluie_forcee else None,
+                                         impose)
     return event, t_air, nebul
 
 
@@ -354,14 +358,20 @@ def humidite_air(seed: int, week: int, event: WeatherEvent | None = None) -> flo
     return round(max(0.0, min(1.0, base)), 4)
 
 
-def forecast(seed: int, week: int, horizon: int = 2) -> list[WeatherEvent]:
+def _evenement(seed: int, week: int, impose) -> WeatherEvent:
+    """L'événement de la semaine : celui qu'une partie impose (`impose(week)`, cf.
+    `sim/temps_impose.annonce`), sinon celui du ciel."""
+    return (impose and impose(week)) or weather_at(seed, week)
+
+
+def forecast(seed: int, week: int, horizon: int = 2, impose=None) -> list[WeatherEvent]:
     """
     Prévision (D16) — « cadeau de la fonction pure » : prévoir = évaluer
     `weather_at` en avance. La semaine venue, l'engine calcule LA MÊME fonction →
     prévision == réalité, par construction. (Les signes du sous-sprint 04 liront
-    ceci ; l'engine ne s'en sert pas encore.)
+    ceci ; l'engine ne s'en sert pas encore.) `impose` : temps imposé à la partie.
     """
-    return [weather_at(seed, week + k) for k in range(1, horizon + 1)]
+    return [_evenement(seed, week + k, impose) for k in range(1, horizon + 1)]
 
 
 # --- Signes diégétiques (Z2, docs/champs/climat/conception_meteo.md §4) ------------------------
@@ -450,7 +460,7 @@ class WeatherSign:
     signed: bool               # émet-il un signe ? (~80 %, §4.3)
 
 
-def weather_signs(seed: int, week: int, horizon: int = 2) -> list[WeatherSign]:
+def weather_signs(seed: int, week: int, horizon: int = 2, impose=None) -> list[WeatherSign]:
     """
     Signes diégétiques visibles à la semaine `week` parce qu'un événement météo
     arrive dans 1..`horizon` semaines (§4). PURE, sans état, sans RNG live : on
@@ -459,11 +469,11 @@ def weather_signs(seed: int, week: int, horizon: int = 2) -> list[WeatherSign]:
 
     Renvoie la structure COMPLÈTE (tous les événements à venir, calme exclu),
     chacun avec son flag `signed` (décision actée 04). Le filtrage selon le
-    palier de maîtrise (D12) est à la charge de l'appelant.
+    palier de maîtrise (D12) est à la charge de l'appelant. `impose` : temps imposé.
     """
     out: list[WeatherSign] = []
     for k in range(1, horizon + 1):
-        ev = weather_at(seed, week + k)
+        ev = _evenement(seed, week + k, impose)
         if ev.kind == CALME.kind:        # temps calme : aucun signe
             continue
         out.append(WeatherSign(

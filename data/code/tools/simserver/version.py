@@ -1147,7 +1147,26 @@ from __future__ import annotations
 #       `sous_sol` = [[ligne, colonne, type], …], les cellules hors tuile où va une racine
 #       (`allee` | `foret` | `riviere` | `falaise` | `prairie` | `friche`). Sans l'option,
 #       ces deux clés sont ABSENTES. Bancs neufs `allee` et `pied_arbre`. Golden neutre.
-ENGINE_VERSION = "0.6.51"
+# 0.6.52 (TROIS PROFONDEURS ⑤) : l'eau du sol en PART DE LA RÉSERVE (0 = vide, 1 = pleine,
+#       au-delà = gorgée). Champs `eau_haut`, `eau_milieu`, `eau_fond` de `fields` (au
+#       registre, calculés à la demande, 4 décimales) ; clé neuve `eau_haut` du snapshot =
+#       {tuile: grille dense rows×cols}, 2 décimales. `sol_sec` CHANGE D'UNITÉ : [r, c, part]
+#       des plots sous 0,5 de `eau_haut` (c'était l'humidité brute, 0 à 3).
+#       `world.tiles[].profil` = [surface, milieu, fond], natures de sol. `plants[].eau_recue`
+#       = part de sa demande d'eau reçue dans la semaine, 0 à 1, 3 décimales, null avant le
+#       premier service et en pot ; `plants[].bilan` = sucres gagnés dans la semaine, en
+#       semaines d'entretien (négatif : elle vit sur ses réserves), 4 décimales, pots
+#       compris ; `plants[].soif_fond` = true si elle a soif (`eau_recue` < 0,6) alors que le
+#       dernier étage de terre sous ses racines offre moins de la moitié, ABSENT sinon.
+#       `legende.voix_soif_fond` = la phrase à montrer alors. Banc neuf `deux_terres`.
+#       Option d'init NEUVE `temps_impose` = {"12": "sec", "25": "pluie", "3": "gel"} : le
+#       temps de certaines semaines de l'année, tous les ans ; les autres gardent la météo du
+#       jeu. QUELLE SEMAINE : la clé est le `week_in_year` du snapshot qui MONTRE ce temps
+#       dans son bloc `weather`, donc le temps de la semaine que le moteur vient de simuler
+#       ("12" s'applique à sa semaine 11, "1" à sa semaine 52). `sec` = « Sécheresse », pas
+#       une goutte ; `pluie` = « Pluie prolongée » ; `gel` = « Gelée tardive ». Tout le pont
+#       suit : `weather`, vent, `signs`, `ciel`. Mal écrite → `ok: false`. Golden neutre.
+ENGINE_VERSION = "0.6.52"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

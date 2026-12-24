@@ -2,7 +2,7 @@
 SYMBIOSE — tools/simserver/cartes_sol_pont.py
 Les CARTES DE SOL d'une tuile au snapshot : litière, alarme, température,
 condensation, épaisseur, altitude, eau de surface, marais, couverture, paillage,
-allélopathie, inoculum, couvertures posées. Extrait tel quel de `serialize.py`
+allélopathie, inoculum, couvertures posées, eau du haut. Extrait tel quel de `serialize.py`
 (passe /refactor du 2026-11-13, découpage pur) : une carte = une clé du snapshot,
 indexée ensuite par tuile. Lecture seule de champs déjà tickés → golden NEUTRE.
 """
@@ -11,11 +11,12 @@ from __future__ import annotations
 # Seuil de perception d'une flaque (sprint hydrologie & marécages ②) : la liste
 # creuse `eau_surface` ne consigne que les plots dont la lame le dépasse.
 from fields.ecofields.constants import SEUIL_FLAQUE, COUVERTURE_RENDU_SEUIL, MARAIS_OFF, ALLELO_FLOOR
+from .eau_pont import carte_eau
 
 # Clés produites par `cartes_sol`, dans l'ordre du snapshot.
 CLES_CARTES_SOL = ("litiere", "alarme", "temperature", "condensation", "epaisseur",
                    "altitude", "eau_surface", "marais", "couverture", "paillage",
-                   "allelopathie", "inoculum", "couvert_pose", "ombre_pose")
+                   "allelopathie", "inoculum", "couvert_pose", "ombre_pose", "eau_haut")
 
 
 def cartes_sol(eco) -> dict:
@@ -266,5 +267,8 @@ def cartes_sol(eco) -> dict:
         [r, c, round(omp.data[r][c], 3)]
         for r in range(eco.rows) for c in range(eco.cols)
         if omp is not None and omp.data[r][c] > 0.0]
+    # EAU DU HAUT (trois profondeurs ⑤, 0.6.52) : grille dense rows×cols, part de la réserve
+    # (1 = pleine, au-delà = gorgée). La vue en tire la couleur de la terre, mouillée ou sèche.
+    out["eau_haut"] = carte_eau(eco, "eau_haut", 2)
     return out
 

@@ -22,16 +22,17 @@ from __future__ import annotations
 from sim.wind import wind_at, gust_profile, SUBTICKS
 
 
-def wind_block(seed: int, last: int) -> dict:
+def wind_block(seed: int, last: int, event=None) -> dict:
     """Masse d'air de la semaine `last` (dernière simulée). `direction` (rad) =
     D'OÙ VIENT le vent (convention `WindState`) ; `gusts` = les SUBTICKS facteurs
-    intra-journaliers (risées) — la vue s'en sert pour moduler les fronts d'onde."""
+    intra-journaliers (risées) — la vue s'en sert pour moduler les fronts d'onde.
+    `event` = temps imposé à la partie cette semaine-là, None sinon."""
     if last < 1:
         # Rien simulé : calme (cohérent avec `weather` = CALME à l'init). La
         # direction reste celle de la semaine 1 (le terrain a déjà son secteur).
         return {"force": 0.0, "direction": wind_at(seed, 1).direction,
                 "gusts": [1.0] * SUBTICKS}
-    w = wind_at(seed, last)
+    w = wind_at(seed, last, event)
     return {"force": w.force, "direction": w.direction,
             "gusts": list(gust_profile(seed, last))}
 

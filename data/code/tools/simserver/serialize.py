@@ -19,6 +19,7 @@ from sim.weather import weather_state, weather_signs, CALME, T_MOY
 # le SÉRIALISE tel quel (④) — la couche d'affichage (encart Godot) rend, ne
 # calcule rien. Zéro RNG, aucun champ de sim touché → golden NEUTRE.
 from sim.ciel import ciel_semaine
+from sim.temps_impose import annonce, temps_force   # option d'init `temps_impose` (0.6.52)
 # Palier de maîtrise « météo/climat » (D12) : c'est le MASQUE DE NOMMAGE de
 # l'encart (§4.2). Le pont le lit côté serveur et le passe à `ciel_semaine`
 # → le nom du composé n'est joint que si le palier suffit. Lecture pure d'un
@@ -101,6 +102,7 @@ from .vent_pont import wind_block, abri_facteur
 from .quatre_feuilles_pont import marquer_quatre_feuilles
 from .taille_pont import marquer_taille
 from .accroche_pont import marquer_accroche
+from .eau_pont import marquer_eau, marquer_eau_pot   # trois profondeurs ⑤ (0.6.52)
 from .racines_pont import bloc_sous_sol, marquer_racines, nourriture_pot, veut_sous_sol   # 0.6.51
 from .genes_pont import TABLE_CARACTERES   # D139 ④ : unités des caractères + seuils de F
 from .genes_pont import plage_thermique   # D139 ⑤ : plage vivable en °C (survol G)
@@ -131,6 +133,8 @@ class SerializeMixin:
         return {
             "tiles": [
                 {"id": t.tile_id, "soil": t.soil_type,
+                 # Trois profondeurs ⑤ (0.6.52) : la terre du haut, du milieu et du fond.
+                 "profil": list(gs["eco"][t.tile_id].profil),
                  "rows": t.grid_rows, "cols": t.grid_cols,
                  "origin_x_cm": t.origin_x_cm, "origin_y_cm": t.origin_y_cm}
                 for t in gs["tiles"]
@@ -391,6 +395,7 @@ class SerializeMixin:
                 # Part de N, P, K trouvée par les racines, et leurs parcelles sur option
                 # (sous-sol commun ⑤, 0.6.51), cf. `racines_pont.py`. Lecture pure.
                 marquer_racines(base, p, eco, sous_sol)
+                marquer_eau(base, p, eco)   # eau reçue, gain de la semaine (0.6.52)
                 plants.append(base)
         # Vie macro (tranche 6·B, kickoff §4) : sprites échantillonnés depuis
         # les champs de population — PURE lecture (sample_sprites ne modifie
@@ -502,12 +507,15 @@ class SerializeMixin:
         # des événements à venir (1-2 sem, philo #5) ; on expose le flag `signed`,
         # le filtrage par palier de maîtrise (D12) reste à la charge de la VUE.
         # À l'init (rien simulé, `last < 1`) : temps calme, normale, pas de signe.
+        # Temps imposé à la partie (`sim/temps_impose.py`) : la même porte pour la semaine
+        # montrée, son vent et les semaines annoncées.
         last = gs["week"] - 1
+        impose = annonce(gs)
         if last >= 1:
             # `pluie_forcee` : banc de test `pluie_continue` (D111 ①e) — même météo
             # que le tick l'a vécue ; absent en jeu → False.
-            ev, t_air, nebul = weather_state(gs["seed"], last, gs.get("pluie_forcee", False))
-            signs = weather_signs(gs["seed"], last, horizon=2)
+            ev, t_air, nebul = weather_state(gs["seed"], last, temps_force(gs, last))
+            signs = weather_signs(gs["seed"], last, horizon=2, impose=impose)
         else:
             ev, t_air, nebul, signs = CALME, T_MOY, 0.10, []
         weather = {
@@ -523,7 +531,7 @@ class SerializeMixin:
             ],
             # Masse d'air (JARDIN VIVANT T3, 0.5.44) : {force, direction, gusts},
             # même semaine `last` ; la vue en tire l'onde de vent sur les plantes.
-            "wind": wind_block(gs["seed"], last),
+            "wind": wind_block(gs["seed"], last, impose(last)),
         }
         # « Ciel de la semaine » (effondrement météo ②→④, sim/ciel.py) : agrégat
         # PUR de tout ce que le joueur peut LIRE du ciel — état de fond, signes
@@ -543,7 +551,7 @@ class SerializeMixin:
         # on évalue en semaine 1 (le ciel du tout début).
         palier_meteo = M.palier(gs, gs["current_player"], "météo")
         cs = ciel_semaine(gs["seed"], last if last >= 1 else 1,
-                          palier_climat=palier_meteo)
+                          palier_climat=palier_meteo, impose=impose)
         ciel = {
             "evenement_courant": cs.evenement_courant,
             "nebulosite": round(cs.nebulosite, 3),
@@ -669,10 +677,11 @@ class SerializeMixin:
                 "paillage": cartes["paillage"],
                 "allelopathie": cartes["allelopathie"],
                 "inoculum": cartes["inoculum"],
+                "eau_haut": cartes["eau_haut"],   # couleur de la terre (0.6.52)
                 "couvert_pose": cartes["couvert_pose"],
                 "ombre_pose": cartes["ombre_pose"],
                 "ciel": ciel,
-                "traces_sol": traces_par_tuile(gs), "sol_sec": sol_sec_par_tuile(gs),
+                "traces_sol": traces_par_tuile(gs), "sol_sec": sol_sec_par_tuile(cartes["eau_haut"]),
                 "volants": volants(gs), "habitats_auxiliaires": habitats_auxiliaires(gs),
                 "containers": self._containers_snapshot(gs, saison)}
         # OVERDOSE (sol qui respire ⑥) : les phrases de TOUS les êtres, à chaque
@@ -734,6 +743,7 @@ class SerializeMixin:
                     pd["reserves"] = round(p.reserves, 3)
                     pd["cause_bilan"] = voix_cause(p)   # stress au bilan ⑤ (0.6.24)
                     pd["nourriture"] = nourriture_pot(p, eco)   # sous-sol commun ⑤ (0.6.51)
+                    marquer_eau_pot(pd, p)   # trois profondeurs ⑤ (0.6.52)
                     pd["leaf_symptoms"] = semiologie.leaf_symptoms(p, eco, saison)
                     pd["posture_thermique"], pd["palier_thermique"] = etat_thermique(p, eco)
                     pd["plage_thermique"] = plage_thermique(p)   # survol G (debug, ⑤)

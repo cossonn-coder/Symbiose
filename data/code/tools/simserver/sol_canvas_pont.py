@@ -19,12 +19,13 @@ Trois responsabilités de pont, toutes HORS tick (golden neutre) :
 from __future__ import annotations
 
 from constants import PLOT_CM
+from fields.sous_sol.service import PART_FACILE
 from sim.traces_sol import SORTE_DU_VERBE, ecrire_trace
 
-# Seuil du sol SEC (craquelé, §3.2) : l'humidité sous laquelle le moteur commence à
-# compter un stress hydrique (`drought_stress` naît à `hum < 0.5`, sim/engine/
-# croissance.py). La vue ne dessine pas une sécheresse que les plantes ne sentent pas.
-SEUIL_SOL_SEC = 0.5
+# Seuil du sol SEC (craquelé, §3.2) : la part de réserve sous laquelle le haut n'offre plus
+# aux racines tout ce qu'elles demandent (`PART_FACILE`, là où la soif commence). La vue ne
+# dessine pas une sécheresse que les plantes ne sentent pas.
+SEUIL_SOL_SEC = PART_FACILE
 
 
 def _entier(v) -> bool:
@@ -59,17 +60,13 @@ def noter_trace_geste(gs: dict, verb: str, target: dict, plot_at) -> None:
     ecrire_trace(gs, tile.tile_id, r, c, x, y, sorte)
 
 
-def sol_sec_par_tuile(gs: dict) -> dict:
-    """`{tuile: [[r, c, humidite], …]}` des plots sous `SEUIL_SOL_SEC` (valeur brute
-    arrondie, la vue applique son hystérésis). Toutes les tuiles présentes, listes
-    vides comprises (patron `paillage`). Lecture pure."""
-    out = {}
-    for tile in gs["tiles"]:
-        hum = gs["eco"][tile.tile_id].humidite
-        out[tile.tile_id] = [[r, c, round(hum.data[r][c], 3)]
-                             for r in range(hum.rows) for c in range(hum.cols)
-                             if hum.data[r][c] < SEUIL_SOL_SEC]
-    return out
+def sol_sec_par_tuile(eau_haut: dict) -> dict:
+    """`{tuile: [[r, c, part], …]}` des plots sous `SEUIL_SOL_SEC` : les plus secs de la
+    carte `eau_haut` du snapshot, `{tuile: grille}` (part de réserve ; la vue applique son
+    hystérésis). Toutes les tuiles présentes, listes vides comprises (patron `paillage`)."""
+    return {tuile: [[r, c, part] for r, rang in enumerate(grille)
+                    for c, part in enumerate(rang) if part < SEUIL_SOL_SEC]
+            for tuile, grille in eau_haut.items()}
 
 
 def volants(gs: dict) -> list:

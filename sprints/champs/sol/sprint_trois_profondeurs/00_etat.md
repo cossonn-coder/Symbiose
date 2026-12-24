@@ -9,7 +9,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_s
 | 02 | `02_eau_en_trois_etages.md` | re-figé (`99374e6b…`), annoncé ; population aussi (`5fc2501c…`) | fait le 2026-12-24 |
 | 03 | `03_la_soif.md` | re-figé (`5dabf913…`), annoncé ; population aussi (`28f6db08…`) | fait le 2026-12-24 |
 | 04 | `04_mare_et_arrosoir.md` | INCHANGÉ | fait le 2026-12-24 |
-| 05 | `05_pont_temps_impose_et_banc.md` | INCHANGÉ | à faire |
+| 05 | `05_pont_temps_impose_et_banc.md` | INCHANGÉ | fait le 2026-12-24 |
 | 06 | `06_vue_godot.md` | INCHANGÉ | à faire |
 
 ## Point de départ (code de `574b93b1`, relu le 2026-12-24)
@@ -150,5 +150,47 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - **Aucun chemin n'arrose un pot** : `arroser` ne reçoit que la terre d'une tuile (D148 (3), déjà en dette). « Pot : ancienne dose » n'a donc demandé aucun code.
 - `sauvages.py` est à 391 lignes de code sur 400 : la prochaine espèce demande de scinder.
 
+## 05 — fait le 2026-12-24
+- **Golden** `5dabf913…`, population `28f6db08…`, vigueur : inchangés. Le snapshot d'avant et celui d'après sont identiques, clés neuves et `sol_sec` mis à part [`full` graines 42 et 7 et `pluie_continue`, 60 semaines ; `smoke`, 104].
+- **Où lire** : pont **0.6.52**, tout est dit dans l'en-tête de `version.py`. L'eau au pont : `tools/simserver/eau_pont.py`. Le temps imposé : `sim/temps_impose.py`. Le banc : `bancs/deux_terres.py`.
+- **Ce que le 06 doit savoir** :
+  - snapshot `eau_haut` = `{tuile: grille rows × cols}`, part de la réserve, 2 décimales ; à part 6 ko sur 794, et 4 ms de calcul sur un snapshot de 81 [n=1 machine, graine 42] ;
+  - `sol_sec` a **changé d'unité** : `[r, c, part]` sous 0,5 de cette même carte. `TracesSolLayer.cs` naît encore à 0,35, réglé sur l'ancienne humidité : d'ici au 06, la terre craquelle plus souvent à l'écran ;
+  - la phrase est `legende.voix_soif_fond`, « la terre est sèche jusqu'au fond » ; le fait est `plants[].soif_fond` (absent = non). « Le fond » = le dernier étage de terre sous chaque racine : sur roche, c'est ce qu'il y a au-dessus d'elle.
+    Un fond gorgé n'est pas sec, même si les racines ordinaires n'y prennent rien. En semaine 24 d'un été sans pluie : 6 / 12 / 2 plantes sur 47 / 42 / 63 assoiffées [graines 42, 7, 2026].
+- **Temps imposé** : la clé est la semaine AFFICHÉE ; `"12"` agit sur la semaine 11 du moteur, `"1"` sur la 52. `lire_option` fait le décalage une fois, tout le reste compte en semaines du moteur. Mal écrit → `ok: false`.
+  `weather_state` garde sa signature : son troisième argument accepte aussi un événement. Le gel descend sous zéro la nuit, sur terre nue, jusqu'à la semaine 9 du moteur au moins ; le jour, l'air reste au-dessus de zéro à partir de la semaine 4.
+- **Tests** : neufs `tests/test_temps_impose.py` (34), `tests/bancs/test_deux_terres.py` (13), section 33 de `test_sim_server` (`simserver/eau.py`, 17). Chaque lecteur de la météo débranché à tour de rôle dans une copie : le test le voit [16 essais].
+  Attentes changées : `test_gestes_lisibles` (`sol_sec` en part), `test_infobulle_vivant` (une clé de plus à la légende), version dans cinq fichiers.
+- **Toutes les suites** lancées : neuf rouges, ceux de D199, mêmes messages. Aucun rouge neuf.
+
+**Exigences jouées par le pont** [graines 42 / 7 / 2026, scripts à moi, hors dépôt]
+
+| | Mesure | Seuil | |
+|---|---|---|---|
+| EX-3 | relief différent sur 8 tuiles sur 8 ; 12 profils en tout | 6 ; 5 | tenue |
+| EX-9 | haut sous 0,3 en semaine 14 / 14 / 15, milieu sous 0,6 en 17 / 18 / 20 ; fond 0,90 / 0,95 / 0,94 | haut d'abord ; > 0,7 | tenue |
+| EX-10 | racines courtes en 15 / 16 / 19, arbres en 18 / 20 / 23, consoude jamais / 22 / jamais | 2 semaines d'écart | tenue |
+| EX-11 | redressées en une semaine : 27 sur 28 / 22 sur 27 / 36 sur 39 | 80 % | tenue, **juste en graine 7 (81 %)** |
+| EX-12 | haut à 1,0 ; milieu 0,56 contre 0,36 / 1,07 contre 1,00 [graines 42, 7] | 0,9 ; plus haut | tenue |
+| EX-13 | parcelles gorgées l'été, pire semaine : 0,6 / 2,9 / 0,8 % | 10 % | tenue |
+| EX-14 | semaines de sec avant de repasser sous 1 : sable 0, terre 1, argile 1, les trois graines | argile ≥ sable + 1 | **tenue seulement si on compte 0 pour le sable** |
+| EX-15 | image : attend le 06 | | non mesurée |
+| EX-16 | rives ensemble : 101 % / 106 % du reste [graines 7, 2026, hors mare] ; **tuile par tuile, 80 % (SO, sud) et 84 % (SE, sud) en graine 7**, les autres 92 à 124 %, la mare 60 % (2026) | 90 % | **manquée sur deux tuiles** |
+| EX-17 | à 104 semaines : 3 sphaignes, 2 rossolis, la mare en eau, les trois graines | 1 et 1 | tenue |
+| EX-18 | printemps, sable / argile : 1,40 / 1,40 / 1,37 ; été, argile / sable : 1,20 / 1,20 / 1,19 | 1,1 | tenue, **avec l'azote du banc au plafond** (voir dessous) |
+
+### Découvertes du 05
+- **EX-18 tient à l'azote de départ.** Avec 1,1 partout (l'équilibre d'une terre riche), le sable PERD au printemps : 0,82 / 0,82 / 0,81 fois l'argile. La pluie lui emporte son azote, de 1,1 à 0,33 en dix semaines, et les plantains y ont faim.
+  Le kickoff veut que le banc mesure l'eau, pas la nourriture : l'azote y part donc au plafond du champ (3,0). Contre-épreuve : la faim neutralisée partout donne les mêmes sommes. **Mais au jardin, sous une longue pluie, un sable ordinaire ne gagnera pas** : à Nico de dire si UC-9 parle de l'eau seule.
+- **EX-14** : le sable est déjà à 0,99 quand la pluie s'arrête, l'argile à 1,27 ; une semaine de sec ramène l'argile à 0,95. L'ordre est bon, l'écart tient à une semaine et à la façon de compter. Rien n'a été tordu.
+- **EX-16** : ni le 05 (monde identique) ni la rivière n'y sont pour quelque chose. Au sud de SO et SE, c'est toute la moitié extérieure qui est plus sèche, sur 5 rangs et non 2. Le bord y est plus au soleil (0,71 contre 0,3 à 0,4 en SO) ; cause probable, non démontrée.
+  Le 02 mesurait 90 à 96 %, avant que les racines ne boivent (03).
+- **Kickoff incomplet** : `vent_pont.wind_block` lit aussi la météo, il n'était pas dans la liste.
+- **Le banc `pluie_continue`** force la pluie du tick mais garde le vent et les signes du jeu : sa fenêtre peut annoncer autre chose que sa pluie. Laissé tel quel ; `temps_impose` ferait mieux.
+- `serialize.py` est à 383 lignes de code sur 400 : la prochaine clé demande de scinder.
+
 ## §REPRISE
-Tronçon 04 fait, golden `5dabf913…`, population `28f6db08…`. Prochain geste : tronçon 05 (`05_pont_temps_impose_et_banc.md`).
+Tronçon 05 fait, golden `5dabf913…`, population `28f6db08…`, pont `0.6.52`. Prochain geste : tronçon 06 (`06_vue_godot.md`).
+**Tranché le 2026-12-24 (orchestrateur), rien à demander à Nico** : (a) EX-18, l'azote du banc reste au plafond : le banc compare l'eau, pas la nourriture, c'est la consigne du 05 ; que le sable du jardin s'appauvrisse sous une longue pluie est à regarder à la recette (UC-9).
+(b) EX-16 et EX-14 vont telles quelles au testeur ; si EX-16 échoue, c'est une correction ordinaire, seuil inchangé.

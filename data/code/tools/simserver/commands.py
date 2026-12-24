@@ -37,6 +37,7 @@ from sim.appentis import etat as appentis_etat     # appentis des bois (outils i
 from sim.catalogue import etat as boite_etat       # boîte aux lettres (outils incarnés ④)
 from sim.appentis_lieu import poser as poser_appentis   # appentis au pignon (D153 §3)
 from sim import abri_lieu   # abri de jardin au pignon opposé + pierre (D185, 0.6.44)
+from sim.temps_impose import lire_option as lire_temps_impose   # trois profondeurs ⑤ (0.6.52)
 from sim import boite_aux_lettres as BAL, puits   # le puits, à l'écart de la boîte (eau de l'arrosoir ①)
 # Registre des bancs d'essai (sprint dédié) : mondes paramétrés montés par
 # `init config="<banc>"` pour forcer/observer un signe. Import au niveau module
@@ -45,6 +46,7 @@ from bancs import (BANCS, BANC_WEEK_DEPART, BANC_SEED, BANC_POST_INIT, BANC_WARM
                    banc_categorie)
 
 from .version import ENGINE_VERSION
+from .eau_pont import CHAMPS_EAU, carte_eau   # l'eau en part de réserve (0.6.52)
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .gc_pont import regler_gc       # ramasse-miettes du serveur (PARTAGE ①)
 from .maitrise_pont import observer_apres_tick  # chaîne de maîtrise après tick (voix ①)
@@ -131,6 +133,7 @@ class CommandsMixin:
         seed = msg.get("seed", BANC_SEED.get(config, 0x5AB1057E))
         if not isinstance(seed, int):
             return {"ok": False, "error": f"seed doit être un entier (reçu {seed!r})"}
+        temps = lire_temps_impose(msg.get("temps_impose"))   # mal écrit → `ok: false`, rien ne bouge
         banque = None   # renseignée par une fabrique de banc ; sinon helper plus bas
         # Semaine de départ : `week=1` par défaut (début printemps, smoke). Les mondes
         # de jeu `full`/`propre` ouvrent en SEMAINE_OUVERTURE (10, juste après les
@@ -246,6 +249,10 @@ class CommandsMixin:
             player = game_state["current_player"]
             game_state.setdefault("options", {}).setdefault(player, {})[
                 "vigueur_infinie"] = bool(vigueur_infinie)
+        # Option d'init « temps_impose » (trois profondeurs ⑤, 0.6.52) : le temps qu'il fait
+        # certaines semaines de l'année (`sim/temps_impose.py`). Absente → aucune clé.
+        if temps:
+            game_state["temps_impose"] = temps
         # Option d'init « sous_sol » (sous-sol commun ⑤, 0.6.51) : même patron. Le
         # snapshot porte alors les parcelles des racines, trop lourdes pour tous les jours.
         if msg.get("sous_sol"):
@@ -472,7 +479,8 @@ class CommandsMixin:
             # "inoculum" : idem (charge pathogène SPARSE par plot indexée par
             # famille, pas un GridField dense) — on matérialise `inoculum.total`
             # à la demande (mémoire d'inoculum ④) pour la heatmap F6.
-            extra = ["vitalite"]
+            # `eau_haut`, `eau_milieu`, `eau_fond` : idem, calculés en part de réserve (0.6.52).
+            extra = ["vitalite", *CHAMPS_EAU]
             if getattr(eco0, "inoculum", None) is not None:
                 extra.append("inoculum")
             # D112 ② (+ D99) : vent/lisière/turbulence TOUJOURS au registre, même
@@ -491,6 +499,13 @@ class CommandsMixin:
                     "values": [round(eco.vitalite(r, c), 4)
                                for r in range(eco.rows)
                                for c in range(eco.cols)]}
+                continue
+            if field in CHAMPS_EAU:
+                # Cas spécial (trois profondeurs ⑤) : le moteur tient des mm, le pont rend
+                # une part de réserve (`eau_pont.py`). PURE lecture.
+                tiles_out[tile.tile_id] = {
+                    "rows": eco.rows, "cols": eco.cols,
+                    "values": [v for rang in carte_eau(eco, field, 4) for v in rang]}
                 continue
             if field == "inoculum":
                 # Cas spécial (mémoire d'inoculum ④) : charge pathogène TOTALE

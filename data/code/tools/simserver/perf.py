@@ -22,6 +22,7 @@ import platform
 import sys
 
 from sim.engine import saison_de
+from sim.temps_impose import temps_force
 from sim.weather import weather_state
 
 # `resource` est POSIX-only. La VM (Debian) et la cible de jeu (le F5 de Nico)
@@ -197,7 +198,7 @@ def diagnostic(engine, ms_tick: float, mesure: dict | None = None) -> dict:
         par_tuile[tile.tile_id] = {"plants": tp, "segments": ts}
         n_plants += tp
         n_segments += ts
-    event, temp, _ = weather_state(gs.get("seed", 42), week)
+    event, temp, _ = weather_state(gs.get("seed", 42), week, temps_force(gs, week))
     return {
         "ms_tick": round(ms_tick, 1),
         "week": week, "year": (week - 1) // 52 + 1,

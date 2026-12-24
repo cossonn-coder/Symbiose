@@ -32,6 +32,7 @@ from fields.sous_sol import DOSE_MM, verser
 from sim import appentis_lieu, tonne_murs
 from sim.atelier_batiment import _log, _payer_vigueur
 from sim.engine.calendrier import saison_de
+from sim.temps_impose import temps_force
 from sim.weather import weather_state
 
 CLE = "tonnes"
@@ -188,8 +189,7 @@ def puiser(game_state: dict, player: str, doses: int, ident=None) -> int:
 def tick_tonnes(game_state: dict) -> None:
     """HOOK hebdomadaire (boucle, gardé par la clé `tonnes`) : pluie, évaporation, gel."""
     week = game_state["week"]
-    event, t_air, _ = weather_state(game_state["seed"], week,
-                                    game_state.get("pluie_forcee", False))
+    event, t_air, _ = weather_state(game_state["seed"], week, temps_force(game_state, week))
     lame = max(0.0, BASE_RAIN + PLUIE_APPORT.get(event.kind, 0.0))
     ete = saison_de((week - 1) % 52 + 1) == "ete"
     gel = round(t_air, 2) < 0.0            # arrondi du pont : ce que la vue montre

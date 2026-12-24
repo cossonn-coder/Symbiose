@@ -305,6 +305,10 @@ VOIX_CAUSE: dict[str, str] = {
     "age":       "à bout d'âge",
 }
 
+# Voix de la SOIF PROFONDE (trois profondeurs ⑤) : ajoutée au signe `secheresse` quand la
+# terre n'a plus d'eau en bas non plus. Le fait vient du pont (`plants[].soif_fond`).
+VOIX_SOIF_FOND = "la terre est sèche jusqu'au fond"
+
 # ABONDANCE d'une bête = nombre d'individus de l'espèce VUS dans le plot (peintre
 # `peindre_presence` : jusqu'à 6 en grappe pour les coloniales). Bornes : 1 → seule ;
 # 2-3 → quelques-unes ; ≥ 4 → nombreuses.
