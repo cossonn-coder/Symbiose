@@ -91,3 +91,9 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 ### DEC-24 — La profondeur des racines se transmet aux graines, et des racines profondes coûtent des sucres
 - **État** : prise le 2026-12-23
 - **Pourquoi** : au fil des générations, une lignée née sur du sable descend plus bas, une autre sur roche mince s'étale ; chaque jardin devient unique.
+
+### DEC-36 — Le compost de l'autre côté de l'allée : combien, et où, pour dire que le pommier en profite ?
+- **État** : à prendre
+- **Pourquoi** : EX-5 demande 5 % de nourriture en plus sans dire comment on nourrit la terre d'en face. Le même bac donne +17 % sur les parcelles où l'arbre puise, +0,6 % étalé trop large, +4,3 à +4,5 % vidé sur une seule parcelle comme le fait le geste du jeu [30 semaines, graines 42, 7, 2026].
+- **Options** : A, on juge les racines : un bac partagé sur les parcelles d'en face où l'arbre puise ; B, on juge le geste actuel, un clic sur une parcelle, et on baisse le seuil à 3 % ; C, on change d'abord le geste, qui étale le bac autour du clic
+- **Conseil** : A. L'exigence parle des racines, et elles font leur travail. Le geste qui étale irait en dette, à part.
