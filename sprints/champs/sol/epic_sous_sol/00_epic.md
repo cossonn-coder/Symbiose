@@ -13,6 +13,7 @@
 
 ## Dettes liées
 Tableau fait après coup, le 2026-12-24 (règle de Nico : un epic commence par lire les dettes du sujet). Au cadrage, huit étaient citées ; D44, D102, D107, D108, D115, D138, D148, D158, D159 et D194 avaient été manquées. Rien n'est ajouté aux sprints figés.
+Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut donc y entrer, avec son accord, entre deux sprints.
 
 | Dette | Dans l'epic ? | Pourquoi |
 |---|---|---|
