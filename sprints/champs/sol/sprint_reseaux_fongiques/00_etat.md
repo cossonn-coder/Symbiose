@@ -2,6 +2,65 @@
 Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_nourriture_racines`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
 **Exigences** : EX-23 à EX-31, EX-45 ; EX-20 à rejouer (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
+## Correction 1 (2026-12-25, après la vérification) : EX-23 tenue, EX-29 à moitié
+Golden `4babb180…` et population `3540e405…` INCHANGÉS, pont inchangé, aucun C#.
+
+**EX-23, la cause** : la bêche coupait les fils mais laissait leur réserve pleine. Sur une terre riche en humus, le réseau revient à 0,08 à 0,7 dès l'automne, et il montrait aussitôt des champignons. **Le changement** : la bêche vide aussi la réserve de la parcelle qu'elle coupe (`eco.coupes`), qui la refait au même rythme qu'après une sortie. Aucun chiffre nouveau.
+- Champignons de l'humus sur les moitiés bêchées, au premier automne : 0 dans 20 cas sur 20 [graines 42, 7, 2026, 1, 99 × 4 moitiés, les 8 tuiles bêchées ensemble en mars de l'an 2, une partie chacune], contre 8 cas sur 12 en montrant avant [42, 7, 2026]. Aucune tuile qui en montrait sur sa moitié intacte ne les perd.
+- **Sans bêche, le jardin est le même, au champignon près** : 442 / 633 / 646 / 764 champignons × semaines, mêmes places, avant et après [graines 42, 7, 2026, 314, ouverture normale, 145 semaines]. Avec la bêche, réseaux et réserves des plantes sont identiques aussi [42, 7, 2026, 40 semaines] : EX-20, 24, 25, 27, 31 et 45 ne pouvaient pas bouger.
+- **Vu en passant, pas corrigé** : en graine 314, aucun champignon de l'humus dans tout le jardin au deuxième automne, même sans bêcher et déjà avant cette correction. Ils étaient sortis au printemps. « Au moins un sur la moitié intacte » n'y est donc pas tenu.
+
+**EX-29, la cause, en deux couches.**
+1. *La scène* : partie avec tout son azote, la terre ouvrait l'an 2 juste au seuil où un plantain commence à en manquer. Et une gelée de mars tuait toute la moutarde à 4 graines sur 12. Corrigé dans `bancs/reseaux.py` : terre usée (ni azote, ni phosphore dans le dessus, trois quarts du phosphore dessous), pas de gelée tardive.
+2. *Le moteur, NON corrigé* : un réseau plein multiplie la prise de phosphore par 2,5 même pour une plante qui n'en manque pas. Dix-huit plantains serrés vident ainsi le dessus dans l'été, et ceux d'après blé manquent de phosphore à leur tour.
+
+| Sucres du plantain après moutarde | 42 | 7 | 2026 | graines jamais vues pendant le réglage |
+|---|---|---|---|---|
+| neuf pieds | −22 % | −33 % | −21 % | 9 sur 9 à −10 % ou mieux, pire −16 % |
+| dix-huit en damier | −20 % | −34 % | −21 % | 16 sur 17, pire −7 % |
+| dix-huit au hasard | −15 % | −33 % | −18 % | 7 sur 9, pire −4 % |
+| dix-huit groupés au centre | −11 % | −33 % | −13 % | 3 sur 9, pire −1 % |
+| dix-huit coude à coude | −11 % | −36 % | −11 % | **7 sur 17, pire +3 %** |
+
+[une partie par case ; avant, en damier : −3 / −23 / −8 %]. Les pourpres sont plus nombreux après la moutarde dans les 70 parties, sans exception. Le réglage a été choisi parmi quinze terres sur dix graines, où 118 semis sur 120 tenaient : ce compte était flatté, d'où la dernière colonne.
+**Aucune des quinze terres ne tient les deux moitiés d'EX-29 en semis serré** : plus de phosphore sauve les sucres et efface le pourpre, moins fait l'inverse.
+
+**À TRANCHER, parce que cela re-figerait golden et population** : que le réseau n'apporte que le phosphore qui manque encore à la plante (prise × (1 + 1,5 × réseau × part manquante)). Trois lignes dans `sim/engine/prelevement.py`, aucun chiffre nouveau. La plante règle déjà sa PAIE sur son besoin (DEC-20) ; la livraison, elle, ne se règle sur rien.
+- Essayé dans une copie, avec la nouvelle scène : 34 parties sur 34 tenues, pire −12,5 %, dont 16 sur 8 graines jamais vues, pire −16,5 % ; pourpres mieux séparés (0 à 91 après blé, au lieu de 152 à 271, dans les 16 mêmes parties). Avec l'ancienne scène, la graine 9999 échoue encore (−4 à −7 %) : il faut les deux.
+- Golden `b15789df…`, population `cd64e005…` dans la copie. `test_echange` passe ; les autres suites, l'effet au jardin et EX-20 n'y ont PAS été rejoués. DEC-50 (« rien à régler ») serait à rouvrir.
+
+Le changement essayé :
+```diff
+--- a/data/code/sim/engine/prelevement.py
++++ b/data/code/sim/engine/prelevement.py
+@@ -75,6 +75,9 @@
+         vie = UPTAKE["microbiome"].get(stade, 0.0)
+         n, p, k = (BESOIN[nut].get(stade, 0.0) for nut in ("N", "P", "K"))
+         gene = gene_du_reseau(plant)
++        # Le réseau n'apporte que le phosphore qui manque encore (mesure de la semaine d'avant).
++        parts = plant.nutrition_sentie and plant.nutrition_sentie[2]
++        manque = 1.0 - parts[1] if parts else 1.0
+         ronge = plant.root_herbivory_memory
+         tolerance = plant.plant_class.root_loss_tolerance_base
+         possibles = etages_de(plant)
+@@ -88,7 +91,7 @@
+             g0, g1, g2 = possibles[etages]
+             haut, milieu, fond = poids * g0 * asphyxie, poids * g1, poids * g2
+             demande = (haut * vie, haut * n * sol_n,
+-                       haut * p * sol_p * (1.0 + MYCO_P_BONUS * myco), haut * k * sol_k,
++                       haut * p * sol_p * (1.0 + MYCO_P_BONUS * myco * manque), haut * k * sol_k,
+                        milieu * n, milieu * p, milieu * k, fond * n, fond * p, fond * k)
+             recues.append(demande)
+             demandes.append(demande)
+```
+
+**D'où viennent les sucres perdus : la phrase du tronçon 04 est à corriger.** Ce n'est pas surtout l'azote que la moutarde a pris. Azote rendu égal à la fin des deux cultures (semaine 29), l'écart reste à −20 / −35 / −20 %. Même litière et même matière à demi digérée des deux côtés à cette date : il tombe à −9 / −11 / −5 %. C'est la **paille du blé**, trois à quatre fois plus abondante, qui rend son azote tout l'automne [neuf pieds, graines 42, 7, 2026]. Dans l'ancienne scène aussi : −9 / −20 / −15 % et −8 / −7 / −6 %. À dire dans DEC-50 et dans l'encyclopédie.
+
+**Contrôles ajoutés** : `test_sorties` (4, 47/47) et `test_moutarde_ble` (semis serré à chaque graine, graine 5 qui gèle, ciel de 40 graines ; 42/42). Joués sur l'ancien code, 3 et 5 échouent. Le semis serré y passe de peu (−11 % pour −10 exigés, graines 42 et 2026) ; à la graine 99, il échoue.
+**Suites** : vigueur, réseaux 38/38, échange 37/37, mycélium 33/33, parasite 26/26, fongique 28/28, vision 38/38, souches 20/20, pont 34 sections 496/496.
+
+**Ce que le joueur perd** : une parcelle bêchée ne montre plus de champignons de l'humus pendant 90 semaines, ni ceux des arbres (cèpes, amanites) pendant 104, au lieu de quelques mois. Bêchée en mars, elle n'en remontre donc que dans la troisième année, à partir des semaines 112 à 130 [graines 42, 7, 2026, deux moitiés chacune] ; avant, dès la semaine 82 à 84 pour l'humus. Le banc de la moutarde n'est plus une bonne terre, et le pourpre y est un peu plus pâle qu'aux captures du 05, pas refaites.
+
 ## À DIRE À NICO (tronçon 05)
 1. **Les fils blancs se voient bien** quand on bêche, dès le palier ×2, et la différence entre une terre ordinaire et une terre pleine de réseau saute aux yeux. Une terre déjà bêchée n'en montre aucun. À toi de dire si deux secondes suffisent.
 2. **Après la moutarde, regarde tôt : de la mi-mai à la mi-juin** (semaines 59 à 64 depuis l'ouverture), pas jusqu'à la mi-juillet. En semaine 69 le jeu compte encore 9 plantains pourpres sur 9 et l'info-bulle le dit, mais à l'écran la plupart sont redevenus presque tout verts [graine 42, une partie].
@@ -12,6 +71,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_n
 1. **Après la moutarde, ce n'est pas l'absence de champignons qui fait perdre des sucres au plantain, c'est l'azote que la moutarde a pris.** Le plantain gagne bien 12 / 25 / 18 % de sucres en moins qu'après le blé (EX-29 tenue). Mais si on rend le réseau égal des deux côtés au printemps, l'écart ne bouge pas : 12 / 24 / 18 %.
    Si on rend l'azote égal, il tombe à 5 / 5 / 4 % [banc, graines 42, 7, 2026, une partie chacune]. Le test du 02 (terre tenue) dit la même chose. Ce que les champignons changent, c'est la **couleur** : 207 / 203 / 199 plantains pourpres × semaines après la moutarde contre 71 / 70 / 73 après le blé.
    Raison : une plante sans réseau reçoit moins de phosphore, mais ne lui paie rien non plus. La leçon « la moutarde affame la culture d'après » est donc vraie, pour une autre cause que celle qu'UC-6 raconte. **Rien n'a été réglé.** L'encyclopédie devra dire les deux (sprint « lire sous terre »).
+   ⚠ Chiffres et cause revus à la correction 1 (en haut) : l'azote en plus vient surtout de la paille du blé.
 2. **La souche déjà prise ne se défend bien que si elle l'est à fond.** Occupée à 1, le parasite y prend 0,37 à 0,38 de ce qu'il prend sur l'autre (EX-24 tenue) ; à 0,8, 0,45 ou 0,46 ; à 0,6, 0,55 ou 0,56, et l'exigence ne tiendrait plus [104 semaines, graines 42, 7, 2026, une partie chacune].
    Or au jardin les champignons du bois ne dépassent pas 0,45 / 0,44 / 0,53 la première année [mêmes graines, bois à 1 ou plus]. La protection y sera donc plus faible qu'au banc.
 
@@ -161,7 +221,7 @@ Champignons mis à part, le pont envoie exactement la même chose qu'avant penda
 
 - **EX-31** : 4 tuiles au plus, aussi sur six autres graines (1, 2, 3, 99, 314, 12345), contre 6 à 8 avant sur cinq d'entre elles [deux ans]. Calendriers distincts : à l'automne 2 de la graine 42, humus en semaines 83, 85, 86, bois de 84 à 88, racines en 83 et 84.
 - **Le jardin ne se vide pas** : des champignons 34 semaines sur 105 contre 20 [moyenne, neuf graines]. Vigueur à cueillir en deux ans : 511 contre 469 [même moyenne]. L'hiver, un peu moins de champignons du bois : 729 contre 882 [neuf graines ensemble]. Le polypore ne sort pas, ni avant ni après [mêmes parties].
-- **EX-23**, vraie bêche sur la moitié de chaque tuile, chaque moitié à son tour : aucun champignon de l'humus sur la moitié bêchée, 12 essais sur 12 ; au moins un sur l'autre moitié d'une tuile, 11 sur 12 [42, 7, 2026, bêche semaine 1 ou 11]. L'échec : graine 42, moitié droite, semaine 11.
+- **EX-23**, vraie bêche sur la moitié de chaque tuile, chaque moitié à son tour : aucun champignon de l'humus sur la moitié bêchée, 12 essais sur 12 ; au moins un sur l'autre moitié d'une tuile, 11 sur 12 [42, 7, 2026, bêche semaine 1 ou 11]. L'échec : graine 42, moitié droite, semaine 11. ⚠ Faux quand on bêche après un an de jeu : voir la correction 1.
 - **EX-25** : 0,0 juste après. Rang du bord à la moitié du côté intact en 12 à 36 semaines, avant le troisième rang : **47 tuiles sur 48** en bêchant semaine 1, 37 sur 48 en bêchant semaine 11 (S jamais, SE une fois sur deux) [trois graines, deux moitiés, 40 semaines].
 - **EX-27** : aucune baisse, quatre réseaux, toutes les parcelles [42, 7, 2026].
 - **Temps d'une semaine** : 888 / 920 / 950 ms contre 900 / 916 / 934 avant ; les sorties seules, 4 à 6 ms, 0,4 à 0,6 % [80 semaines, graines 42 / 7 / 2026, une partie chacune, les six lancées ensemble].
@@ -194,7 +254,7 @@ Le jardin est le même : mêmes snapshots semaine par semaine que sur une copie 
 
 ## Écarts au kickoff 04
 - **La terre de `moutarde_ble` ne part pas à 0,5 de phosphore, elle y arrive.** Aucun banc n'agit en cours de partie, et tenir le phosphore seul aurait demandé de toucher au moteur. Partie à 0,5, la roche la recharge pendant l'an 1, et c'est le plantain d'après BLÉ qui rougit le plus : 66 / 68 / 70 contre 61 / 11 / 46 [pieds × semaines, graines 42, 7, 2026].
-  Partie à 0,1 en haut et la moitié dessous, elle ouvre l'an 2 à 0,65 (blé) et 0,56 (moutarde) de l'équilibre [graine 42].
+  Partie à 0,1 en haut et la moitié dessous, elle ouvre l'an 2 à 0,65 (blé) et 0,56 (moutarde) de l'équilibre [graine 42]. ⚠ Terre changée à la correction 1.
 - **Les deux cultures sont semées en plein** (49 pieds). À 9 pieds par carré, le réseau d'après blé ne monte qu'à 0,18 / 0,18 / 0,20, et l'écart de sucres passe à 4 / 15 / 8 % : EX-29 ne tiendrait pas aux graines 42 et 2026. Le couvert aussi : à 9 pieds, 9 / 8 / 10 % d'azote en moins au milieu, au lieu de 47 / 47 / 48 [mêmes graines, une partie chacune].
 - **La souche occupée l'est à 1** : point 2 d'« À DIRE À NICO ». Une souche deux fois plus petite se laisse prendre plus vite : 0,76 / 0,77 / 0,74 au lieu de 0,56 / 0,56 / 0,55 [les deux occupées à 0,6].
 - **Parasite des pommiers à 0,3, pas à 0,6** : à 0,6, le pommier affaibli de la graine 7 meurt, et n'a plus de réserves à lire. Le banc ouvre en juin : ouvert en mars, l'arbre affaibli meurt aux trois graines [une partie chacune].
@@ -205,7 +265,7 @@ Le jardin est le même : mêmes snapshots semaine par semaine que sur une copie 
 |---|---|---|---|---|
 | EX-24, parasite sur la souche occupée, part de l'autre | 0,38 / 0,38 / 0,37 | 0,38 / 0,41 / 0,37 | ≤ 0,5 | tenue |
 | EX-28, réseau après moutarde, après blé | 0,07 / 0,07 / 0,08 contre 0,56 / 0,57 / 0,64 | pareil | ≤ la moitié | tenue |
-| EX-29, sucres du plantain | −12 / −25 / −18 % | −12 / −27 / −20 % | −10 % | tenue |
+| EX-29, sucres du plantain [neuf pieds, terre d'avant la correction 1] | −12 / −25 / −18 % | −12 / −27 / −20 % | −10 % | tenue à neuf pieds, pas à dix-huit |
 | EX-29, plantains pourpres × semaines, sur 207 / 206 / 206 | 207 / 203 / 199 contre 71 / 70 / 73 | 207 / 205 / 201 contre 69 / 70 / 70 | plus | tenue |
 | EX-30, azote du milieu sous la moutarde | −47 / −47 / −48 % (fond −31 / −27 / −35) | −46 / −47 / −48 % | −20 % | tenue |
 | EX-45, affaibli, réserves sans puis avec parasite | 0,631 → 0,273 ; 0,634 → 0,112 ; 0,602 → 0,241 | 0,615 → 0,285 ; 0,625 → 0,123 ; 0,594 → 0,252 | −5 % | tenue |
@@ -213,7 +273,7 @@ Le jardin est le même : mêmes snapshots semaine par semaine que sur une copie 
 
 - **EX-29, les premières semaines** (1 à 3 de l'an 2, où le froid rougit tout) sont hors du compte. L'été seul (semaines 14 à 26) : 117 / 115 / 111 pourpres contre 57 / 70 / 66. Entre les deux, de mai à la mi-juillet (semaines 7 à 17), aucun plantain d'après blé n'est pourpre, et tous ou presque le sont après la moutarde, aux trois graines : c'est là qu'il faut regarder.
 - **EX-20** : terre riche verte dès la semaine 4, terre pauvre pourpre sur 9 pieds sur 9 en semaine 20 [trois graines, à peu près une seule mesure].
-- **EX-23** : aucun champignon de l'humus sur la moitié bêchée, 6 essais sur 6 ; au moins un sur l'autre moitié, 6 sur 6 en tuile O. Graine 42, moitié droite : O est la seule tuile à en montrer.
+- **EX-23** : aucun champignon de l'humus sur la moitié bêchée, 6 essais sur 6 ; au moins un sur l'autre moitié, 6 sur 6 en tuile O. Graine 42, moitié droite : O est la seule tuile à en montrer. ⚠ Même remarque : correction 1.
 - **EX-25** : 0,0 juste après ; rang du bord revenu en 16 à 34 semaines, avant le troisième, sur 47 tuiles sur 48 (SE de la graine 7, moitié gauche, ne revient pas).
 - **EX-27** : baisse 0 %, 1000 parcelles, aussi en graine 2026.
 - **EX-31** : 3 / 3 / 4 tuiles sur 8 au plus la même semaine d'automne ; aucun réseau n'a le calendrier d'un autre.
@@ -327,6 +387,7 @@ Le détail est dans `02_echange_et_parasite.md`. Le 02 est le dernier tronçon q
 4. **Moins de trèfle et de bambou, et plus de feuilles pourpres visibles l'été** (02) : points 1 et 2 d'« À DIRE À NICO ».
 5. **L'armillaire, et la nourriture qu'il donnait** (03) : point 2 d'« À DIRE À NICO ». Un champignon d'un réseau clairsemé est plus petit et nourrit moins ; il y en a davantage, et la récolte totale tient.
 6. **Un même coin ne montre plus ses champignons à chaque pluie** (03) : humus et arbres se reposent près de deux ans.
+7. **Une parcelle bêchée non plus** (correction 1) : même repos, compté depuis le coup de bêche.
 
 ## §REPRISE
-05 relu et commité le 2026-12-25. Golden `4babb180…` et population `3540e405…` inchangés, pont `0.6.56`. C'était le dernier tronçon du sprint. **Prochain geste : la vérification du sprint**, puis le tri des découvertes (EX-23 à EX-31, EX-45, EX-20 rejouée ; EX-26 est à jouer par Nico).
+Correction 1, première moitié relue et commitée le 2026-12-25 (DEC-52). EX-23 tenue. EX-29 tenue aux graines 42, 7 et 2026, de peu en semis serré, et pas à toutes les graines. **Prochain geste : trancher la piste du moteur** (« Correction 1 », « À TRANCHER »), qui re-figerait golden et population ; puis vérifier de nouveau le sprint et trier les découvertes. EX-26 est à jouer par Nico.

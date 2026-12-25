@@ -88,7 +88,15 @@ def part_coupee(eco, r: int, c: int) -> float:
 def couper(eco, r: int, c: int) -> None:
     """La bêche : elle retourne la terre, et plus aucun fil n'y tient, parasite compris. Reste ce
     qu'ils mangeaient : le bois mort, la souche (`HOTES`), l'humus. Ils reviendront donc, depuis
-    le bord intact."""
+    le bord intact.
+
+    📖 La réserve qui fait les champignons est DANS les fils : coupés, ils la perdent. On note
+    donc quand la bêche est passée (`coupes`), et `sorties.py` fait attendre la parcelle comme
+    après une sortie. Sans cela, sur une terre riche en humus, le réseau tout juste revenu
+    montrait un champignon dès le premier automne."""
+    if eco.coupes is None:
+        eco.coupes = [[None] * eco.cols for _ in range(eco.rows)]
+    eco.coupes[r][c] = 0
     for fiche in FICHES.values():
         if fiche.champ is None:
             eco.reseaux[fiche.nom][r][c] = 0.0

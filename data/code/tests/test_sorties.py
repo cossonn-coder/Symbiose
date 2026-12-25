@@ -10,7 +10,8 @@ conception_reseaux_fongiques.md`, points 7 et 8.
                   le tick regarde les trois pluies d'avant, et n'écrit rien au journal.
   D. Espèces    : chaque espèce montre SON réseau, et peut sortir un jour de l'année.
   E. Lecture    : regarder deux fois ne change rien ; l'état passe au JSON.
-  F. Bêche      : elle vide les quatre réseaux, la grelinette aucun.
+  F. Bêche      : elle vide les quatre réseaux, la grelinette aucun ; et leur réserve : un
+                  réseau revenu ne montre rien avant de l'avoir refaite (EX-23).
 
 Lancement (depuis data/code/) :  python3 -m tests.test_sorties
 """
@@ -44,6 +45,7 @@ def _terrain(rows=COIN, cols=COIN, humus=0.5, eau=2.0, nom="coin"):
         for c in range(cols):
             couper(eco, r, c)
             eco.reseaux["humus"][r][c] = humus
+    eco.coupes = None                    # vidé par le test, pas par une bêche
     eco.om_active.fill(1.0)
     return eco
 
@@ -307,10 +309,36 @@ def test_beche():
           and eco.reseau_au_plot(3, 3, "racines") == 0.7)
 
 
+def test_reserve_coupee():
+    """EX-23 : sur une terre riche, le réseau est revenu dans la parcelle bêchée bien avant sa
+    réserve. Il y est ici plus dense qu'à côté : sans la règle, c'est lui qui sortirait."""
+    print("\n[F] la réserve coupée")
+
+    def bechee(cols):
+        eco = _terrain()
+        for r in range(COIN):
+            for c in range(cols):
+                couper(eco, r, c)
+                eco.reseaux["humus"][r][c] = 0.9
+        return eco
+    sortis = _une(bechee(COIN // 2))
+    check("coin bêché à moitié : la moitié intacte sort, et elle seule",
+          len(sortis) == PARCELLES and all(c >= COIN // 2 for _, c, _ in sortis), sortis)
+    eco, repos = bechee(COIN), FICHES["humus"].sortie.repos
+    attente = next((n for n in range(1, 2 * repos) if _une(eco)), None)
+    check("coin bêché en entier : rien, puis il ressort après le repos d'une sortie",
+          attente == repos, attente)
+    check("la mémoire de la bêche passe au JSON",
+          json.loads(json.dumps(eco.coupes)) == eco.coupes == [[repos] * COIN] * COIN)
+    couper(eco, 0, 0)
+    check("rebêchée : le repos repart de zéro, là seulement",
+          eco.coupes[0][0] == 0 and eco.coupes[0][1] == repos)
+
+
 def main() -> int:
     print("=== test_sorties ===")
     for essai in (test_conditions, test_reserve, test_coins, test_jardin, test_tick,
-                  test_especes, test_lecture, test_beche):
+                  test_especes, test_lecture, test_beche, test_reserve_coupee):
         essai()
     rates = [n for n, ok in base._results if not ok]
     print(f"\n=== test_sorties : {len(base._results) - len(rates)}/{len(base._results)} OK ===")

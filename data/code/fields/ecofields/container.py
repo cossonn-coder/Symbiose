@@ -103,6 +103,9 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # de 3 m. Écrits par le tick, lus par la perception ; rien d'autre n'en dépend.
     sorties:          list = field(default_factory=list)
     reserves:         dict = field(default=None)
+    # Semaines passées depuis que la bêche a coupé les réseaux d'une parcelle, `[r][c]` ; None là
+    # où elle n'est jamais venue. Écrit par `reseaux.couper`, vieilli et lu par les sorties.
+    coupes:           list = field(default=None)
     microbiome:       GridField = field(default=None)
     lumiere:          LightField = field(default=None)
     soil_memory:      GridField = field(default=None)   # mémoire effective (composite)

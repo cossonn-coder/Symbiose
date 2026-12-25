@@ -62,9 +62,10 @@ RACINES = FicheReseau("racines", (("sucres", 1.0),), ouverture=0.3,
 # Au froid, et souvent : le bois mort est presque seul à montrer quelque chose l'hiver.
 BOIS = FicheReseau("bois", (("bois", 1.0),), champ="mycelium",
                    sortie=Sortie(0.12, (-5.0, 7.0), eau=0.5, repos=4))
-# Seuil entre deux mesures du premier automne : 0,09 à 0,9 en terre intacte, 0,02 au plus là où
-# l'on a bêché en mars [trois graines]. À l'ouverture du jardin, sa réserve est pleine : il n'a
-# encore rien montré.
+# Seuil sous les densités du premier automne en terre intacte, 0,09 à 0,9 [trois graines]. Il ne
+# suffit pas à faire taire une parcelle bêchée : sur une terre riche, le réseau y est revenu à
+# 0,08 à 0,7 dès l'automne. C'est sa réserve, coupée avec lui, qui la fait attendre (`coupes`).
+# À l'ouverture du jardin, cette réserve est pleine : il n'a encore rien montré.
 HUMUS = FicheReseau("humus", (("humus", 1.0),), ouverture=0.2,
                     sortie=Sortie(0.08, (4.0, 18.0), eau=0.4, repos=90, pleine=True))
 # Une souche le nourrit moins bien qu'un arbre à prendre (0,4) [essai]. Les champignons du

@@ -18,7 +18,15 @@ comptent en `step_week` joués depuis l'ouverture.
        signe `pourpre` dans `plants[].leaf_symptoms` (EX-29).
   📖 La moutarde ne s'associe pas aux champignons des racines : un an sans hôte, et leur
   réseau dépérit. Le plantain d'après démarre sans eux, et il rougit, faute de phosphore.
-  Les SUCRES qu'il perd viennent d'ailleurs : la moutarde a pris plus d'azote que le blé.
+  Les SUCRES qu'il perd viennent surtout d'ailleurs : le blé laisse trois à quatre fois plus
+  de paille [semaine 28, trois graines], qui rend son azote tout l'automne. Un plantain ne le
+  sent que si l'azote lui manque. D'où une terre USÉE, qui n'a plus ni azote, ni phosphore dans
+  le dessus. Partie avec tout son azote, elle ouvrait l'an 2 juste au seuil où un plantain
+  commence à en manquer : la pluie de la graine et le nombre de pieds décidaient du résultat.
+  ⚠ Dix-huit pieds serrés les uns contre les autres : à certaines graines, l'écart de sucres
+  se referme. Le réseau plein vide le phosphore du dessus, même pour des plantains qui n'en
+  manquent pas, et ceux d'après blé en manquent à leur tour en été. Aucune terre de départ n'y
+  change rien sans effacer le pourpre (quinze essayées) : c'est le moteur, pas la scène.
 
 `moutarde_ble_couvert` — à quoi sert une terre couverte l'hiver ?
   Usage : `init config="moutarde_ble_couvert"` (semaine 24, septembre), 28 semaines sans
@@ -42,12 +50,15 @@ Ce que ces mondes ont de FORCÉ, à dire quand on les compare au jardin :
   |-----------------------------------------|-------------------------------------------------|
   | deux terres jumelles, posées en miroir  | chaque tuile a son humus, sa structure et son   |
   | de part et d'autre du milieu du monde   | dessous                                         |
-  | `moutarde_ble` : un dixième du phosphore| 1,0 au départ, 0 à 0,4 par endroits après deux  |
-  | en haut, la moitié dessous. La roche en | ans                                             |
-  | rend : l'an 2 s'ouvre vers 0,6 de       |                                                 |
+  | `moutarde_ble` : ni azote, ni phosphore | phosphore du haut : 1,0 au départ, 0 à 0,4 par  |
+  | dans le dessus ; dessous, les trois     | endroits après deux ans                         |
+  | quarts du phosphore. La roche en rend : |                                                 |
+  | l'an 2 s'ouvre entre 0,5 et 0,6 de      |                                                 |
   | l'équilibre, là où le réseau fait la    |                                                 |
   | différence entre une feuille verte et   |                                                 |
   | une pourpre                             |                                                 |
+  | `moutarde_ble` : pas de gelée tardive,  | elles tombent, et tuent des semis de mars : ici |
+  | le reste du ciel est celui de la graine | la moutarde entière, et la question avec elle   |
   | `souches` : bois occupé à 1, le plein   | 0,35 à 0,53 au mieux sur le bois mort, la       |
   |                                         | première année [graines 42, 7, 2026]. À 0,6, le |
   |                                         | parasite prendrait 0,55 de l'autre, et non 0,38 |
@@ -61,12 +72,12 @@ from __future__ import annotations
 
 from constants import PLOT_CM
 from fields.ecofields.constants import ALT_BASE, OM_STABLE_INIT, STRUCTURE_INIT_PAR_SOL
-from fields.ecofields.nutriments import equilibre_roche
 from fields.sous_sol import ouvrir_haut
 from plants import AppleTree, Mustard, Wheat
 from plants.genetics import GENE_NAMES, neutre
 from plants.species import PlantainLanceole
 from sim.seeds import PlayerSeedBank, Seed
+from sim.weather import fenetre_evenement, weather_at
 from .base import build_banc_tile, monde
 from .racines import JARDIN, post_init  # noqa: F401  (pas d'herbes sauvages, comme là-bas)
 from .sous_sol import AGE_ARBRES_DEMO, _installee
@@ -78,7 +89,8 @@ OY = 1550.0                              # au sud, loin de l'ombre de la maison
 TOUT = [(r, c) for r in range(COTE) for c in range(COTE)]
 PLANTAINS = [(r, c) for r in (1, 3, 5) for c in (1, 3, 5)]
 
-PHOSPHORE_HAUT, PHOSPHORE_DESSOUS = 0.1, 0.5   # part de ce que cette terre a d'ordinaire
+PHOSPHORE_DESSOUS = 0.75                 # part de ce que cette terre a d'ordinaire
+GELEE = "Gelée tardive"
 SEMAINE_COUVERT = 24                     # septembre
 
 SOUCHE = [(r, c) for r in (2, 3, 4) for c in (2, 3, 4)]
@@ -129,13 +141,26 @@ def _plantains_pareils(combien: int) -> PlayerSeedBank:
 
 
 def moutarde_ble(ordre=("MOUTARDE", "BLE")):
-    tuiles = _deux_carres(ordre, p=PHOSPHORE_HAUT * equilibre_roche("terre")[1])
+    tuiles = _deux_carres(ordre, n=0.0, p=0.0)
     for nom, (tile, eco) in tuiles.items():
-        for etage in eco.mineraux:                       # le milieu, puis le fond
-            etage[1][:] = [[p * PHOSPHORE_DESSOUS for p in ligne] for ligne in etage[1]]
+        for azote, phosphore, _ in eco.mineraux:         # ceux du milieu, puis du fond
+            azote[:] = [[0.0] * COTE for _ in range(COTE)]
+            phosphore[:] = [[p * PHOSPHORE_DESSOUS for p in ligne] for ligne in phosphore]
         for place in TOUT:
             tile.add_plant({"MOUTARDE": Mustard, "BLE": Wheat}[nom], *place)
     return _monde(tuiles, _plantains_pareils(4 * len(PLANTAINS)))
+
+
+def post_init_moutarde_ble(game_state: dict, player: str) -> None:
+    """Pas d'herbes sauvages, et du beau temps à la place des gelées tardives, les deux
+    printemps. Une gelée de mars tue tout le semis de moutarde : on comparerait alors une
+    terre nue à du blé. Ce qu'impose l'`init` passe devant."""
+    post_init(game_state, player)
+    debut, fin = fenetre_evenement(GELEE)
+    sans_gelee = {semaine: "beau" for semaine in range(debut, fin + 1)
+                  if any(weather_at(game_state["seed"], semaine + an).kind == GELEE
+                         for an in (0, 52))}
+    game_state["temps_impose"] = {**sans_gelee, **game_state.get("temps_impose", {})}
 
 
 def moutarde_ble_couvert(ordre=("MOUTARDE", "NUE")):

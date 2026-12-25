@@ -187,8 +187,8 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "lignees_racines": _racines.post_init,
                   "phosphore": _racines.post_init,
                   "arrosages": _racines.post_init,
-                  # réseaux de champignons ④ : pas d'herbes sauvages.
-                  "moutarde_ble": _reseaux.post_init,
+                  # réseaux de champignons ④ : pas d'herbes sauvages ; ni gelée tardive, au premier.
+                  "moutarde_ble": _reseaux.post_init_moutarde_ble,
                   "moutarde_ble_couvert": _reseaux.post_init,
                   "souches": _reseaux.post_init,
                   "souches_arbres": _reseaux.post_init}

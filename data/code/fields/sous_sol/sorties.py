@@ -10,7 +10,9 @@ tombent la même semaine, et chaque réseau a sa façon de les demander (`Sortie
   - la CHALEUR de sa terre ;
   - assez d'EAU encore dans le haut du sol ;
   - une RÉSERVE pleine. Une sortie la vide, et il faut des semaines, ou des mois, pour la
-    refaire : le réseau se repose. Elle se compte par coin de 3 m.
+    refaire : le réseau se repose. Elle se compte par coin de 3 m. La BÊCHE la vide aussi,
+    là où elle passe et là seulement : la réserve est dans les fils qu'elle coupe. Le reste
+    du coin, lui, peut sortir.
 
 LE CÔTÉ. Après la même pluie, un jardin ne sort pas partout à la fois. Celui-ci a trois côtés,
 vus de son centre, et chacun sort une semaine sur trois, si une pluie est tombée depuis la
@@ -88,6 +90,8 @@ def sortir(eco, seed: int, semaine: int, plu: bool, racines, origine: tuple) -> 
     if eco.reserves is None:
         eco.reserves = _ouvrir(eco, seed)
     eco.sorties = []
+    if eco.coupes is not None:
+        eco.coupes = [[None if n is None else n + 1 for n in rang] for rang in eco.coupes]
     saison = especes_de_saison(wiy_de(semaine))
     for nom, fiche in FICHES.items():
         especes = tuple(k for k in saison if REGISTRE_FONGIQUE[k].reseau == nom)
@@ -103,6 +107,12 @@ def sortir(eco, seed: int, semaine: int, plu: bool, racines, origine: tuple) -> 
                 repos[i] = quand.repos
 
 
+def _se_refait(eco, r: int, c: int, quand) -> bool:
+    """La bêche est passée ici, et ce réseau n'a pas encore refait sa réserve."""
+    depuis = eco.coupes[r][c] if eco.coupes is not None else None
+    return depuis is not None and depuis < quand.repos
+
+
 def _parcelles(eco, seed, nom, quand, coin, especes, racines) -> list:
     """[[r, c, espèce]] : les parcelles les plus denses du coin où le réseau `nom` a de quoi
     sortir, et où une de ses espèces de saison trouve sa niche."""
@@ -112,7 +122,7 @@ def _parcelles(eco, seed, nom, quand, coin, especes, racines) -> list:
     for r in range(coin[0], min(coin[0] + COIN, eco.rows)):
         for c in range(coin[1], min(coin[1] + COIN, eco.cols)):
             densite = eco.reseau_au_plot(r, c, nom)
-            if (densite < quand.densite or (r, c) in pris
+            if (densite < quand.densite or (r, c) in pris or _se_refait(eco, r, c, quand)
                     or not quand.chaleur[0] <= eco.temperature_sol.data[r][c] <= quand.chaleur[1]
                     or part_reserve(eco, r, c) < quand.eau):
                 continue
