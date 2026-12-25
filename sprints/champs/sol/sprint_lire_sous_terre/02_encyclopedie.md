@@ -6,6 +6,7 @@
 2. Une fiche de concept « les profondeurs de la terre ».
 3. Une phrase « racines » par espèce, dans la fiche de chaque plante, au niveau 2. Fabriquée depuis les trois parts, le trait des touffes qui courent et la famille : quelques tournures, pas une par espèce ; une espèce remarquable peut avoir la
    sienne. Une phrase que le calcul contredit doit faire échouer un test.
+   Lire les parts de l'ESPÈCE (`racines_possibles`, `fields/sous_sol/racines_vivantes.py`), pas celles d'une plante (`etages_de`) : depuis le sprint de la nourriture, celles-ci bougent chaque semaine et selon la lignée.
 4. Sources : celles des dossiers 04 et 05 de l'epic ; ne rien affirmer de plus.
 5. EX-42 se lit dès l'ouverture : vérifier par quelle commande du pont le testeur voit toutes les fiches sans jouer (raccourci de débogage ou réglage « encyclopédie fournie ») et l'écrire dans `00_etat.md`.
 ## Preuve

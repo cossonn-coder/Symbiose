@@ -12,6 +12,8 @@
    **Le bambou, lui, a explosé au sprint 2** : 97, 118 et 101 pieds à cinq ans, contre 68, 13 et 0 au départ de ce sprint [graines 42, 7, 2026, 1 partie chacune] ; EX-35 en permet 100. Beaucoup ont soif : 64 sur 96 [graine 42, an 4].
    En soif à la mi-juillet, tout le jardin : 20, 14 et 7 % des plantes en moyenne, 1 à 29 % selon l'année [cinq ans, mêmes graines], pour 2 à 6 % dans l'essai [cinq ans, n=3 graines], qui freinait déjà bambou et trèfle. Lien probable, pas isolé :
    relever pieds et soif avant et après ce tronçon.
+   **Depuis le sprint de la nourriture** (tri du 2026-12-25, EX-35) : 630, 481 et 528 plantes à cinq ans [graines 42, 7, 2026, une partie chacune]. Au deuxième hiver, 466, 521 et 501 en feuilles contre 448, 480 et 424 si la terre froide ne
+   retenait pas son phosphore, surtout du trèfle [mêmes graines], cause non cherchée. Tous les comptes ci-dessus sont d'avant : les refaire avant de régler.
 6. `clonal_mode` et `clonal_interval` sont lus ailleurs (`plants/base/instance.py` 419, outils) : les passer en revue avant de retirer quoi que ce soit. Le figuier garde ses rejets de souche.
 ## Golden
 Annoncé re-figé si une traçante vit dans le smoke ; sinon inchangé.

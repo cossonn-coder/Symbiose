@@ -15,5 +15,13 @@
 4. **Alerte du sprint 2, à tenir ici (EX-2, DEC-3)** : sur cinq ans, le tick coûte +14, +29 et +28 % de plus qu'à la fin du sprint 1 [graines 42, 7, 2026, lancés ensemble avec `574b93b1`]. Boire en prend 4 % [semaine 60, graine 7] ; le reste vient des
    plantes, 374, 326 et 244 contre 350, 192 et 140 [à cinq ans, mêmes graines], bambou en tête : le tronçon 02 doit déjà en rendre une part. EX-2 compare au départ de l'EPIC, sur dix ans : jamais mesuré avec l'eau neuve. Mesurer avant ET après la faune.
    **Coût** au-dessus de +20 % après la faune : le dire avec la répartition par phase. L'ordre prévu : regrouper les étages en une passe, puis la question de DEC-17 à Nico.
+5. **À relever aussi, tri du sprint de la nourriture (2026-12-25)** [graines 42, 7, 2026, une partie chacune, sauf mention] :
+   - **EX-33** : avant toute relève, 30, 27 et 29 vivaces de l'ouverture sur 36 restent à cinq ans [relevé du tronçon 01 de la nourriture].
+   - **EX-33, la nourriture sur dix ans** : l'azote s'amasse sous les racines, 1,3 à 2,0 fois l'équilibre du haut au milieu du sable et de la terre à cinq ans, et le fond monte encore ; le phosphore du milieu baisse, de 0,6 à 0,44-0,63.
+     Relever N, P et K des trois étages.
+   - **EX-2** : 630, 481 et 528 plantes à cinq ans, contre 374, 326 et 244 au sprint des trois profondeurs [mêmes graines, mesurés à part, écart non isolé]. Le temps de ce sprint n'est mesuré que sur 36 semaines, −2 à +11 %, médiane +1,5 % [bruit plus
+     grand que l'écart] ; les racines vivantes seules y prennent 2,2 à 2,8 %, pour 3 % permis.
+   - **EX-20 (DEC-45)** : une fois le trèfle freiné, refaire le relevé du pourpre, part des plantes qui le portent au deuxième été et part qui le montre en début de printemps. Chiffres de départ dans `sprint_reseaux_fongiques/00_etat.md`.
+   - **EX-19 (DEC-46)** : gène `profondeur_racines` moyen par terre à dix ans. En cinq ans, les plantes du sable ne descendent pas : 1,07 à 1,04, 1,04 à 0,99, 1,10 à 1,04.
 ## À ne pas faire
 Lancer `test_epaisseur_500ans`. Changer une exigence ou un seuil.
