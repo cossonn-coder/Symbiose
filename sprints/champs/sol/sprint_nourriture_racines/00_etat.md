@@ -15,7 +15,7 @@ Strictement en série : chacun lit le précédent. L'empreinte de `test_populati
 
 ## Point de départ (code de `fc5655c8`, relu le 2026-12-24)
 Golden `5dabf913…`, population `28f6db08…`, vigueur 137/137, pont `0.6.53`.
-**`sprint_air_qui_seche` passe avant et changera ces valeurs** : relire les siennes dans son `00_etat.md` et les recopier ici avant le 01. Numéros de ligne et mesures ci-dessous datent d'avant lui.
+**Depuis `sprint_air_qui_seche`** : golden `2ec91ffb…`, population `db6b2784…`, vigueur 137/137, pont `0.6.54`. Numéros de ligne et mesures ci-dessous datent d'avant lui.
 
 Ordre du tick (`sim/engine/boucle.py`) : `_passe_milieu` sur toutes les tuiles (thermique, `tick_hydrology` qui écrit `drainage_last`, puis `tick_decomposition` = lessivage et recharge) → `_effets_hebdo` (y avance la terre hors tuile,
 `avancer_semaine`) → `_prelever` (demandes de minéraux, `boire`, `servir`, puis `nutrition_sentie` et `terre_sentie` lues sur le sol servi) → `_exsuder` → `_passe_vivant` (`_update_physiology`, bilan des sucres).
@@ -44,6 +44,15 @@ Ordre du tick (`sim/engine/boucle.py`) : `_passe_milieu` sur toutes les tuiles (
 - **DEC-40** : mesurer aussi EX-18 avec la nourriture du jardin (azote d'ouverture : sable 0,6, argile 1,2) et la donner dans le carnet, 04. Aujourd'hui 0,51 fois au printemps [une mesure].
 - **DEC-43 = A** : corriger la terre du dessus ne sert qu'aux racines du haut. Tranché, sans Nico, à confirmer à la recette.
 - **L'allée pauvre ne se sent pas** (DEC-14) : `richesse` (`fields/sous_sol/cellules.py` l. 244) divise la terre hors tuile par l'équilibre de l'allée elle-même, donc elle paraît pleine à 99 %. La rapporter à une terre ordinaire, au 01 ; vérifier que les pommiers du bord n'en sont pas affamés (EX-5).
+
+## Ajouts du tri de `sprint_air_qui_seche`, 2026-12-25 (à intégrer aux kickoffs à la prochaine relecture)
+- **Le banc `deux_terres` a changé (EX-18), le 04 dit encore l'inverse.** Il ne part plus seulement au plafond : N, P et K du HAUT y sont remis chaque semaine à leur valeur d'ouverture (`game_state["richesse_tenue"]`, posé par `bancs/deux_terres.py`, lu par `sim/engine/boucle.py`).
+  Avec trois étages, ce haut toujours plein verserait chaque semaine son azote au milieu, plus sur le sable que sur l'argile : la nourriture n'y serait plus égale, comme DEC-40 le veut. À vérifier dès le 01, et tenir aussi le milieu et le fond s'il le faut.
+- **Mesure avec la nourriture du jardin (DEC-40)** : sans `richesse_tenue`, sinon elle ne mesure rien. Y mettre aussi l'acidité du jardin : 6,8 au banc, environ 5,6 à 5,8 sur le sable du jardin [audit]. Le chiffre 0,51 date d'avant l'air qui sèche.
+- **Une longue pluie lave plus qu'avant**, l'air gris boit moins : le sable du banc, sans nourriture tenue, finit le printemps à 0,29 à 0,34 d'azote au lieu de 0,72 à 0,73 [treize semaines de pluie imposée, graines 42, 7, 2026]. Au jardin, l'azote n'a pas bougé [104 semaines, mêmes graines].
+- **EX-10 n'a plus de marge en graine 42** : 2 semaines entre les herbes et les arbres, pour 2 exigées [verdict du 2026-12-25]. EX-11 en a repris : 23 sur 23, 27 sur 28, 36 sur 36 [graines 42, 7, 2026].
+- **L'allée pauvre qui ne se sent pas** : même calcul pour la forêt, notée plus riche (`TERRE_HORS_TUILE`, 1,2) ; elle ne se sent pas non plus [lu au code, pas mesuré]. À corriger ensemble.
+- **Suites rouges** : huit, plus neuf. `bancs.test_nucleation` passe, 7/7 [1 graine].
 
 ## Relu au code le 2026-12-24
 Rien du sprint n'était déjà fait. Aucune décision contredite. Les pistes marquées « non essayée » dans les kickoffs sont à vérifier avant de bâtir dessus.

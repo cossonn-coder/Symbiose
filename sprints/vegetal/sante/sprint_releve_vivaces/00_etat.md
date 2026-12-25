@@ -21,6 +21,12 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 6, après `sprint_r
 - Gel : `sim/engine/reponse_thermique._marge_bourgeons`. Morsure : `sim/effects/herbivorie.py`, `facteur_gout` (119) et `herbivorie_atteinte` (162).
 - Ouverture : `PLACEMENTS` dans `sim/monde_complet.py` ; un test garde qu'aucun plot n'est pris deux fois.
 
+## Ajouts du tri de `sprint_air_qui_seche`, 2026-12-25 (à intégrer aux kickoffs à la prochaine relecture)
+- **04, l'argile (EX-33)** : la note « pleine, elle vaut 2,2 à 2,5, et `HUM_EXCES` est à 2,3 » ne vaut plus. L'excès se compte sur les gros trous de chaque terre (`eau_et_air`), et pèse moins au froid (DEC-42). Hors de la mare, plus une plante ne porte le signe `asphyxie` [trois ans, graines 42, 7, 2026].
+  Au-delà de trois ans, pas regardé, et le jeu d'avant l'epic étouffait surtout ses arbres d'argile à partir de l'an 4 [audit] : relever ce signe chaque année sur les dix ans.
+- **Le jardin part plus sec et moins peuplé (EX-33, EX-35)** : 374, 412 et 195 plantes à deux ans, contre 402, 429 et 222 avant ; soif du deuxième été 35, 17 et 15 % des plantes, contre 32, 15 et 12 % [graines 42, 7, 2026, une partie chacune]. Les comptes de bambou, de trèfle et de soif du 02 datent d'avant : les refaire avant de régler.
+- **EX-2** : le tick n'a pas bougé à vue, mais sur 20 à 40 semaines seulement [graine 7, n=2]. L'alerte du 04 (+14, +29, +28 %) tient toujours.
+
 ## Mesurer
 Dix ans, trois graines : `releve_vraie_vitesse.py` donne la forme des relevés. Lancer les trois ensemble, en arrière-plan, avec la référence quand on compare des temps. Un essai de deux ans d'abord.
 

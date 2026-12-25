@@ -22,13 +22,14 @@ Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut do
 | D108, D138 (f), D44 : la terre mouillée, claire, craquelée se voit | en partie | trois profondeurs 06 fait ces trois états ; litière, neige et banc aride restent en dette |
 | D115 prairie qui remplace les pionnières | en partie | son banc est à rejouer à la clôture, puis à fermer s'il tient |
 | D102 acidité et structure qui bougent à peine | dehors | à remesurer après `sprint_nourriture_racines`, qui change les minéraux |
-| D107 canicule sans effet | dehors | mais la soif ne passe plus par la mémoire lente : son constat (2) est à réécrire à la clôture |
+| D107 canicule sans effet | dehors | relue le 2026-12-25 : elle vide de nouveau la terre, mais ne se voit presque pas ; elle peut se concevoir |
+| D94 haies qui coupent le vent | dehors | l'abri garde de nouveau l'eau, mais ne se voit pas l'été : noté là |
 | D30 tassement de la terre | dehors | cahier des charges ; rejoint D202, l'argile tassée qui se ferme |
 | D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
 | D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
 | D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
 | D197, D198, D200, D201, D202 | dehors | nées pendant l'epic |
-| D204 vent, chaleur et ciel qui ne sèchent plus la terre | dans | amendement de Nico, 2026-12-24 (DEC-39) : `sprint_air_qui_seche` |
+| D204 vent, chaleur et ciel qui ne sèchent plus la terre | dans, faite | amendement de Nico, 2026-12-24 (DEC-39) : `sprint_air_qui_seche`, close côté code le 2026-12-25 |
 
 ## Sprints, dans l'ordre
 Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sprint_trois_profondeurs` trop gros. Coupé en deux, comme `uptake.py` sépare déjà l'eau des minéraux.
@@ -37,7 +38,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 |---|---|---|---|
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | conforme | `04696ce2` |
-| `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | à trier | `e615d0e2` |
+| `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
@@ -89,6 +90,24 @@ Ce que porte chacun :
 | profondeurs 06 : la terre mouillée, claire et craquelée se voit | `DETTE.md`, D44, D108 et D138 mises à jour, F5 à la recette |
 | Marais d'argile, scène `HYDRAULIQUE`, plantes flétries tout l'hiver, rives, sable à égalité, arroser un pot | réglés au 03, à la correction 1 et par DEC-37 et DEC-38 ; arroser un pot : D148 (3), existait |
 | EX-3 cite `om_active` pour l'humus, qui vaut 0 partout à l'ouverture (`om_stable` suit la graine) | rien à faire : son seuil ne lit que le relief et les profils |
+| **air 02 : ce que le joueur voit moins.** Hors de la mare, plus une plante ne montre qu'elle étouffe dans une partie ordinaire ; trop arroser ne le montre guère non plus | à la recette, UC-4 (existait, complétée) ; dans l'epic, EX-33 : `sprint_releve_vivaces` 04, le signe au-delà de trois ans |
+| **air 04 : ce que le joueur voit mal.** Une canicule du jeu ressemble à un beau temps | `DETTE.md`, D107 (existait, relue) ; à la recette, UC-3 |
+| **air 04 : ce que le joueur voit mal.** L'été, un coin abrité ne se distingue pas | `DETTE.md`, D94 (existait) ; à la recette, UC-3 |
+| air 03 et 04 : drainer ne change pas le sol à l'écran, ne dure pas l'hiver, et ne se mesure guère sur une parcelle à peine gorgée | à la recette, UC-4 (existait) ; EX-50 passe, rien à régler |
+| air 04 : `drainer` parle d'un marais là où il n'y en a pas | `DETTE.md`, D201 (e) ; phrase d'avant l'epic |
+| air 01 : le jardin est plus sec, 4 à 12 % de plantes en moins à deux ans [graines 42, 7, 2026, une partie chacune] | dans l'epic, EX-33 et EX-35 : `sprint_releve_vivaces` 02 et 04 ; à la recette, UC-3 |
+| air 02 : une argile pleine ne compte plus en excès d'eau, la consigne de la relève est périmée | dans l'epic, EX-33 : `sprint_releve_vivaces` 04 |
+| air 01 et 03 : le banc `deux_terres` tient sa nourriture chaque semaine, dans le haut seulement ; une longue pluie lave plus l'azote | dans l'epic, EX-18 : `sprint_nourriture_racines` 01 et 04 |
+| verdict : EX-10 sans marge en graine 42 | dans l'epic, EX-10 : `sprint_nourriture_racines` 04 |
+| air 02 : le chiffre « deux à trois fois moins d'air tous les dix degrés » n'a pas de source lue | `DETTE.md`, D201 (a) (existait) |
+| air 04 : cartes F6 dans un seul sens, info-bulle technique sans fond ; mots sans accent | `DETTE.md`, D45 et D191 (existaient) |
+| air 01 à 03 : `bancs.test_nucleation` passe, huit suites rouges au lieu de neuf | `DETTE.md`, D199 (existait) |
+| D204 : vent, chaleur et ciel sèchent de nouveau terre et plantes, relu au code | close côté code ; restes en D107, D94, D201 (d) et D202 |
+| Test rouge de `deux_terres`, banc `gestes_lisibles`, textes de `drainer`, `deriver` et `asphyxie`, vérification du vent | réglés au 01, au 03 et au 04 |
+| Audit, jaunes : la soif commence au quart de la réserve, la conception accordée disait la moitié | phrase corrigée au 01 ; à la recette, UC-3 : Nico ne le savait pas |
+| Audit, jaunes : allée pauvre et forêt riche qui ne se sentent pas ; acidité du banc | dans l'epic, EX-5 et EX-18 : `sprint_nourriture_racines` 01 et 04 |
+| Audit, jaunes : relire les tests réécrits, recette trop longue ; verdict : exigences jugées sur un temps imposé, ou sur 3 plantes | `DETTE.md`, D203 (k) (existait) |
+| Audit, les autres jaunes (drainer, dériver, plantes économes, commentaires faux, craquelé, bambou) | réglés au 01, au 03 et au 04, ou déjà à la recette |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -100,10 +119,10 @@ Ce que porte chacun :
 | UC-2 | Banc `[sous_sol] pied_arbre`, laisser passer le printemps : ça lève autour du pommier presque comme en terre libre. | commun 05, 06 |
 | UC-9 | Ouvrir deux jardins avec deux graines de monde : le relief et les flaques ne sont plus aux mêmes endroits. | profondeurs 01 |
 | UC-4 | L'argile se gorge l'hiver et des flaques y apparaissent, même loin de la mare : est-ce lisible, est-ce trop ? | profondeurs 02 |
-| UC-3 | L'été, l'herbe se fane avant les arbres et se redresse après la pluie. Trop de plantes fanées ? 1 à 29 % à la mi-juillet selon l'année [cinq ans, n=3 graines], surtout bambou et trèfle, que `sprint_releve_vivaces` doit freiner. | profondeurs 03 |
+| UC-3 | L'été, l'herbe se fane avant les arbres et se redresse après la pluie. Trop de plantes fanées ? 1 à 29 % à la mi-juillet selon l'année [cinq ans, n=3 graines], surtout bambou et trèfle, que `sprint_releve_vivaces` doit freiner. Depuis que l'air sèche selon le temps, 3 points de soif de plus le deuxième été, et 4 à 12 % de plantes en moins à deux ans [graines 42, 7, 2026, une partie chacune]. À savoir aussi : une plante a soif quand il reste le quart de l'eau que la terre peut garder, pas la moitié comme l'écrivait la conception accordée. Est-ce trop tard ? | profondeurs 03, air 01, audit |
 | hors use case | La mare baisse l'été et se remplit l'hiver, sans jamais sécher [cinq ans, graines 42, 7, 2026]. Les aulnes sont passés au nord de la mare, la sphaigne et le rossolis au sud, au soleil (DEC-11). La mare garde-t-elle bien l'air vrai l'été ? | profondeurs 04 |
 | hors use case | L'arrosoir verse ses 10 litres : le haut se remplit d'un coup, le reste descend. L'automate arrose-t-il assez (seuil 0,4 de la réserve, 0,5 essayé) ? | profondeurs 04 |
-| UC-9 | Banc `deux_terres`, ou un jardin avec sable et argile : sous une longue pluie, le sable garde de l'air mais perd son azote. À nourriture égale il gagne (1,4 fois l'argile) ; avec une terre ordinaire il perd (0,8 fois) [banc, n=3 graines]. Est-ce l'histoire que tu veux voir ? | profondeurs 05 |
+| UC-9 | Banc `deux_terres`, ou un jardin avec sable et argile : sous une longue pluie, le sable garde de l'air mais perd son azote. À nourriture égale il gagne, 1,5 à 1,8 fois l'argile [banc, graines 42, 7, 2026] ; avec la nourriture du jardin il perd, la moitié de l'argile [banc, une seule mesure, à refaire au sprint de la nourriture]. Est-ce l'histoire que tu veux voir ? (DEC-40, à confirmer) | profondeurs 05, audit |
 | UC-7 | Le bambou prend toute la tuile NO : 84 à 146 pieds à six ans, 1 ou 2 autres plantes [graines 42, 7, 2026]. Le freiner est l'affaire de `sprint_releve_vivaces` : à regarder après lui. | audit |
 | UC-3 | La terre craquelle l'été sur 46 à 82 % des parcelles la première année, 60 à 91 % la deuxième, alors que 2 à 22 % des plantes seulement manquent d'eau [graines 42, 7, 2026] : elles boivent dessous. Le signe crie-t-il trop ? | audit |
 | UC-3 | La terre dit quand arroser : sombre quand elle est mouillée, claire quand elle sèche, craquelée quand elle a perdu plus de la moitié de son eau. Le premier été, 48 à 81 % des parcelles craquellent [graines 42, 7, 2026] : est-ce trop ? | profondeurs 06 |
@@ -111,12 +130,12 @@ Ce que porte chacun :
 | UC-3 | Moins de plantes fanées qu'avant la correction : la moitié de celles qu'on voyait fanées buvaient à leur faim [deux ans, graines 42, 7, 2026]. Une plante qui a perdu plus de quatre vaisseaux sur dix reste fanée après la pluie. La soif se voit-elle encore assez ? | profondeurs, correction 1 |
 | UC-3 | Survoler une plante qui a soif, une fois ce signe appris : l'info-bulle dit si la terre est sèche jusqu'au fond (vu sur le basilic de la tuile O, semaine 21 [graine 42]). | profondeurs 06 |
 | hors use case | Le trèfle recule, 193 → 117 pieds en l'an 5 [n=6 graines, 1 partie chacune] : en reste-t-il assez à l'œil ? | commun 04 |
-| hors use case | Le vent, la chaleur et le ciel sèchent de nouveau la terre (DEC-39) : une semaine de canicule la vide plus vite, un coin derrière une haie garde son eau plus longtemps. Est-ce assez net à l'œil ? | tri du sprint profondeurs |
 | UC-3 | **Une semaine de canicule.** Monde complet, graine 2, sans jardiner, tuile sud, devant la porte de la maison. Été de l'an 1 : la terre est sombre à la semaine 10, claire et plus craquelée à la semaine 11. Mais un simple beau temps aurait fait presque pareil : 45 % de la tuile craquelle au lieu de 51 % [graine 2, une partie]. La canicule doit-elle frapper plus fort ? | air 04 |
 | UC-3 | **Un coin abrité.** Monde complet, graine 42, sans jardiner, tuile sud, automne de l'an 1, semaine 13. F6 montre le vent ; quatre fois Maj+F6 montre l'eau du haut. Devant la maison : pas de vent, terre bleue, mouillée. Vers les deux bords : du vent, terre brune, sèche. L'été, on ne voit pas de différence : la terre nue est déjà sèche partout. Est-ce assez ? | air 04 |
-| UC-4 | **Drainer une argile gorgée.** Monde complet, graine 42, hiver de l'an 1, semaine 12, bêche en main (elle attend sur la tuile ouest). Ouvrir l'eau du haut (F6, puis quatre fois Maj+F6) et drainer une parcelle de la tuile sud-est : elle passe du bleu au gris, et une phrase dit que l'air revient. Sans F6, la terre reste aussi sombre qu'avant, et la première pluie la regorge. Faut-il que le geste se voie au sol ? | air 04 |
-| UC-4 | **Dériver une rivière déjà basse.** Monde complet, graine 7, bêche en main (elle attend sur la tuile sud). Creuser une parcelle, ce qui ouvre le geste, puis dériver en cliquant la rivière au sud : un petit canal bordé de branches tressées apparaît, et une phrase dit que les premiers rangs ne sècheront pas davantage. Comprend-on que le geste n'a presque rien changé pour la terre ? | air 04 |
-| UC-4 | **Une plante qui étouffe.** Monde complet, graine 42, printemps de l'an 2, semaine 9, au bord de la mare : Maj+F3, puis survoler un rossolis. La ligne « asphyxie » porte un petit carré du même bleu que la carte de l'eau du haut. Dans une partie ordinaire, ce signe ne se montre plus qu'à la mare [trois ans, graines 42, 7, 2026] : est-ce trop rare pour apprendre que trop d'eau étouffe ? | air 04 |
+| hors use case | **Corriger l'acidité.** Au sprint de la nourriture, chaulage et autres corrections de la terre du dessus n'aideront plus que les racines du haut ; un arbre aux racines profondes n'en profitera presque pas. D'accord ? (DEC-43, à confirmer) | audit |
+| UC-4 | **Drainer une argile gorgée.** Monde complet, graine 42, hiver de l'an 1, semaine 12, bêche en main (elle attend sur la tuile ouest). Ouvrir l'eau du haut (F6, puis quatre fois Maj+F6) et drainer une parcelle de la tuile sud-est : elle passe du bleu au gris, et une phrase dit que l'air revient. Sans F6, la terre reste aussi sombre qu'avant, et la première pluie la regorge. Faut-il que le geste se voie au sol ? (Là où un peu d'eau traîne, la phrase parle d'un marais qui n'existe pas : c'est noté, D201.) | air 04 |
+| UC-4 | **Dériver une rivière déjà basse.** Monde complet, graine 7, bêche en main (elle attend sur la tuile sud). Creuser une parcelle, ce qui ouvre le geste, puis dériver en cliquant la rivière au sud : un petit canal bordé de branches tressées apparaît, et une phrase dit que les premiers rangs ne sècheront pas davantage. Comprend-on que le geste n'a presque rien changé pour la terre ? (DEC-41, à confirmer) | air 04 |
+| UC-4 | **Une plante qui étouffe.** Monde complet, graine 42, printemps de l'an 2, semaine 9, au bord de la mare : Maj+F3, puis survoler un rossolis. La ligne « asphyxie » porte un petit carré du même bleu que la carte de l'eau du haut. Dans une partie ordinaire, ce signe ne se montre plus qu'à la mare [trois ans, graines 42, 7, 2026] : est-ce trop rare pour apprendre que trop d'eau étouffe ? Trop arroser ne le montre guère non plus : 0 ou 1 plante d'argile après un été à un arrosoir par parcelle et par semaine [semaine 26, mêmes graines]. (DEC-42, à confirmer) | air 02, 04 |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -296,9 +315,10 @@ Découvertes triées, sprint `conforme`.
 **Audit d'étape fini** : `audit/audit_2026-12-24.md`, quatre rouges confirmés. À DIRE à Nico au réveil : le rouge neuf (les plantes étouffent sur l'argile), les quatre décisions prises sans lui (DEC-40 à 43), et que la mémoire du sol n'était PAS une perte cachée (modèle qu'il a validé le 2026-12-22 ; je lui avais dit le contraire).
 **PROCHAIN GESTE**, dans l'ordre :
 1. FAIT : `sprint_air_qui_seche` figé (quatre tronçons, EX-46 à EX-50, doc `docs/champs/sol/conception_air_qui_seche.md`).
-2. FAIT : tests d'EX-46 à EX-50 écrits avant le code (`verif/verdicts_2026-12-24_base_air_qui_seche.md`), consignes relues. 01 fait (golden `f82ef1b9…`, population `db6b2784…`). 02 fait (golden `2ec91ffb…`, population inchangée). 03 fait (pont 0.6.54, golden inchangé). 04 fait. Vérifié : 21 exigences sur 21 (`verif/verdicts_2026-12-25_sprint_air_qui_seche.md`) ; §3 g fait, rien de perdu en silence. **En cours : tri (scrummaster, mission 4)**.
+2. FAIT : tests d'EX-46 à EX-50 écrits avant le code (`verif/verdicts_2026-12-24_base_air_qui_seche.md`), consignes relues. 01 fait (golden `f82ef1b9…`, population `db6b2784…`). 02 fait (golden `2ec91ffb…`, population inchangée). 03 fait (pont 0.6.54, golden inchangé). 04 fait. Vérifié : 21 exigences sur 21 (`verif/verdicts_2026-12-25_sprint_air_qui_seche.md`) ; §3 g fait, rien de perdu en silence. Trié, sprint `conforme`.
    À DIRE à Nico aussi : les plantes de plus de 80 cm demandent 13 à 14 % d'eau de plus sur l'année, elles sont en plein vent [calcul hors jeu, 3 graines] ; au froid, une argile gorgée abîme bien moins les racines (DEC-42) ; le jardin est un peu plus sec, 4 à 12 % de plantes en moins au bout de deux ans, soif du deuxième été +3 points [graines 42, 7, 2026, une partie chacune]. Hors de la mare, le signe « étouffe » ne se montre plus dans une partie ordinaire, seulement après une très longue pluie [trois ans, mêmes graines] ; avant l'epic il touchait 0 à 1 % des herbes d'argile. Dit à Nico le 2026-12-24. Une canicule du jeu ne se distingue presque pas d'un beau temps à l'œil (51 % de terre craquelée contre 45 %) [graine 2, une partie], et l'abri ne se voit pas l'été.
-3. `sprint_nourriture_racines` : ajouter EX-18 avec la nourriture du jardin (DEC-40), l'allée pauvre qui se sent (audit jeu, 5), DEC-43 est prise ; recopier golden, population et pont dans son `00_etat.md`.
+3. **En cours : `sprint_nourriture_racines`**, relecture des consignes (scrummaster, mission 3), qui y intègre les ajouts de l'audit et du tri ; puis commit de départ, `/sprint-auto`, `/verifier`, tri, §3 g.
+   À DIRE à Nico : la soif commence au quart de la réserve, la conception accordée disait la moitié (phrase corrigée, calcul inchangé).
 **Essai dans la copie du moteur, 2026-12-24** (`/tmp/claude-1000/s/101894282272/scratchpad/proto_air/`, copie `v2` = la plus récente, réglages `sim/soif_air.py` et `fields/sous_sol/eau.py`) :
 - soif de la semaine = saison × tirage(T, nuages) / normale ; tirage = (T + 17,8) × (1 − 0,55 × nuages) (Hargreaves) ; normale = moyenne de trente ans de la même graine, lissée sur 5 semaines, 0,14 s une fois par partie ;
   puis × (1 + 0,8 × vent local) sur chaque parcelle et chaque plante basse, vent plein pour une plante de plus de 80 cm. Le jardin ne reçoit que 24 à 43 % du vent [dix semaines, graines 42, 7, 2026] : normale calculée avec 0,3.
