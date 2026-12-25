@@ -1,19 +1,24 @@
-# 04 — Dix ans, et une faune plus légère
+# 04 — Dix ans, et une faune plus légère (golden INCHANGÉ par la faune ; re-figé seulement si un réglage change)
 **But** : EX-2, EX-32 à EX-35. C'est le tronçon qui juge les cinq sprints ensemble.
 ## À faire
 0. **À tenir** : cinq vivaces posées sur six encore là (EX-33) ; un pied de moins de trois ans chez la moitié des vivaces basses posées (EX-34, `age_years`) ; à la fin de CHAQUE année, 100 pieds et un tiers des plantes au plus par espèce (EX-35).
-1. **Dix ans, trois graines, automate éteint**, contre le commit de départ de l'epic (noté dans `00_epic.md`), lancés ensemble. Relever : vivaces présentes, âges, pieds par espèce, réseau du parasite, arbres morts et leur cause,
+1. **Dix ans, trois graines, automate éteint**, avec le script rapide du 02, contre le départ de l'epic (`23e635f8`), lancés ensemble. En arrière-plan ; régler sur deux ou trois ans, confirmer sur dix. Relever : vivaces présentes, âges, pieds par espèce, réseau du parasite, arbres morts et leur cause,
    temps de la semaine sur dix ans et sur la dernière année.
-   Regarder à part les vivaces mortes d'excès d'eau sur l'argile (EX-33) : pleine, elle vaut 2,2 à 2,5, et `HUM_EXCES` est à 2,3 ; 43 à 74 % de ses parcelles le dépassent en moyenne [60 semaines, n=3 graines]. Aucune mort de ce genre la première
-   année [n=3 graines] ; au-delà, pas regardé.
-   Deux outils de `epic_sous_sol/mesures/` à adapter d'abord : depuis le sprint 1 le tick est coupé en `passe_milieu.py` et `passe_vivant.py`. `chrono_tick.py` ne voit plus que de grosses étapes ; `releve_vraie_vitesse.py` remplace
+   **L'argile (EX-33)** : relever chaque année, sur les dix ans, les plantes qui portent le signe `asphyxie`. Hors de la mare il n'y en a plus une [trois ans, graines 42, 7, 2026] : l'excès se compte sur les gros trous de chaque terre
+   (`eau_et_air`) et pèse moins au froid (DEC-42). Au-delà de trois ans, pas regardé ; le jeu d'avant l'epic étouffait surtout ses arbres d'argile à partir de l'an 4 [audit].
+   **Le jardin part plus sec et moins peuplé depuis l'air qui sèche (EX-33, EX-35)** : 374, 412 et 195 plantes à deux ans contre 402, 429 et 222 avant ; soif du deuxième été 35, 17 et 15 % des plantes contre 32, 15 et 12 % [graines 42, 7, 2026, une
+   partie chacune, avant les champignons]. Si une vivace manque, regarder d'abord la soif.
+   **Les arbres** : compter les levées avant et après le 01, les graines d'herbes partagent leurs trois places par parcelle (`GRAINS_SAUVAGES_MAX_PLOT`).
+   Deux outils de `epic_sous_sol/mesures/` à adapter s'ils servent encore : depuis le sprint 1 le tick est coupé en `passe_milieu.py` et `passe_vivant.py`. `chrono_tick.py` ne voit plus que de grosses étapes ; `releve_vraie_vitesse.py` remplace
    `emettre_ramets` dans `boucle`, où cela ne fait plus rien, sans erreur : viser `sim.engine.passe_vivant`.
 2. **Faune, sans changer un résultat** : une espèce endormie (`phenology` nulle) n'a pas besoin de sa nourriture ni de son habitat, sauf ce que relisent `activite()` et `faim()`. Les calculer seulement si on les lit. Puis les lectures
-   communes à plusieurs espèces : une fois par semaine et par tuile. Outil : `epic_sous_sol/mesures/part_faune.py`. Preuve : golden, population et vigueur INCHANGÉS.
+   communes à plusieurs espèces : une fois par semaine et par tuile. Tout est dans `PopulationField.tick` (`fields/population/field.py`).
+   **Piège** : `faim()` se calcule avec la nourriture de la semaine d'AVANT (`_cap_prec`), et `activite()` sert au pont, à la voix et à la vigueur du jardin. La dernière semaine de sommeil doit donc rester calculée.
+   Outil : `epic_sous_sol/mesures/part_faune.py`, il marche encore. Preuve : golden, population et vigueur INCHANGÉS, et la même image du pont semaine par semaine sur un an, le golden ne voyant ni la voix ni le pont.
 3. **Si une exigence manque** : ne toucher qu'aux valeurs marquées « supposé » dans les fiches et les conceptions, une à la fois, avec la mesure avant et après. Jamais de plafond d'espèce ni de repousse forcée : la place, la lumière,
    la terre et les ravageurs décident. Au plus trois tours de dix ans ; ensuite écrire dans `00_etat.md` ce qui manque et ce qui a été essayé, et s'arrêter là.
 4. **Alerte du sprint 2, à tenir ici (EX-2, DEC-3)** : sur cinq ans, le tick coûte +14, +29 et +28 % de plus qu'à la fin du sprint 1 [graines 42, 7, 2026, lancés ensemble avec `574b93b1`]. Boire en prend 4 % [semaine 60, graine 7] ; le reste vient des
-   plantes, 374, 326 et 244 contre 350, 192 et 140 [à cinq ans, mêmes graines], bambou en tête : le tronçon 02 doit déjà en rendre une part. EX-2 compare au départ de l'EPIC, sur dix ans : jamais mesuré avec l'eau neuve. Mesurer avant ET après la faune.
+   plantes, 374, 326 et 244 contre 350, 192 et 140 [à cinq ans, mêmes graines], bambou en tête : le tronçon 02 doit déjà en rendre une part. EX-2 compare au départ de l'EPIC, sur dix ans : jamais mesuré avec l'eau neuve. Mesurer avant ET après la faune. L'air qui sèche n'a rien ajouté de visible, mais sur 20 à 40 semaines seulement [graine 7, n=2].
    **Coût** au-dessus de +20 % après la faune : le dire avec la répartition par phase. L'ordre prévu : regrouper les étages en une passe, puis la question de DEC-17 à Nico.
 5. **À relever aussi, tri du sprint de la nourriture (2026-12-25)** [graines 42, 7, 2026, une partie chacune, sauf mention] :
    - **EX-33** : avant toute relève, 30, 27 et 29 vivaces de l'ouverture sur 36 restent à cinq ans [relevé du tronçon 01 de la nourriture].
@@ -29,5 +34,9 @@
    - **EX-32** : à cinq ans, 4, 61 et 32 parcelles à plus de 0,2 de parasite [mêmes graines, avant DEC-53]. Sans forêt (42) il ne s'éteint plus, contre ce que dit le dossier, mais n'attaque aucun arbre après l'an 2.
    - **DEC-51, à remesurer ici** : part du bois mort prise par les champignons du bois, et par le parasite, chaque année. À l'an 1 elle plafonne à 0,44-0,53, et la protection n'est bonne qu'au-dessus de 0,8 environ [banc `souches`].
    - **EX-2** : une semaine de l'an 3 coûte 1,83, 2,00 et 1,61 s contre 1,71, 1,81 et 1,42 avant DEC-53 [graines 42, 7, 2026, six parties ensemble], par les plantes plus nombreuses. Les réseaux prennent 1,1 à 1,7 % du tick, les sorties 0,4 à 0,6 %.
+7. **Ce que rend une feuille ou un fruit mangé** (ajout du 2026-12-25) a baissé au sprint de la nourriture, environ 16 % le premier été [estimé par `qi_local`, graines 42, 7, 2026], sans que personne l'ait demandé.
+   Remesurer contre le jeu d'avant l'epic. Au-delà de 10 % d'écart, recaler, ou dire pourquoi non.
+   **Recaler au geste** (`sim/actions/gestes.py`, vers 115-122, feuille et fruit), pas sur `FIELD_NORM` (`sim/vigueur_plante.py`) : cette échelle porte aussi le seuil des boutures (`sim/actions/bouture.py`) et celui des rejets, à ne pas bouger.
+   Le golden n'y passe pas : INCHANGÉ. `test_nourriture` vert.
 ## À ne pas faire
 Lancer `test_epaisseur_500ans`. Changer une exigence ou un seuil.

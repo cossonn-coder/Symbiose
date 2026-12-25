@@ -1,18 +1,32 @@
-# 01 — De vraies graines, et les bonnes places (golden re-figé, annoncé)
+# 01 — De vraies graines, et les bonnes places (joué APRÈS le 02 ; golden re-figé, annoncé)
 **But** : EX-40, et la moitié d'EX-33 et EX-34. Conception, points 1 à 3, 8 et 9.
 ## À faire
-1. **Traits neufs des fiches** (`plants/`), avec leur source en commentaire ou « supposé » : âge des premières graines (en années, lu sur `age_years`), lumière qu'il faut au sol à la graine, phosphore qu'il lui faut. Neutres par défaut.
-   Ordre de grandeur : violette, menthe et armoise la deuxième année ; plantain et minette dans l'année.
-   `plants/species/cultivees.py` (394) et `sauvages.py` (391) sont au ras des 400 lignes de code : les scinder d'abord.
-2. **Semer** : dans `_reproduction`, une vivace herbacée sans archétype dépose ses graines une fois par an à la place de la recrue directe. Modèle : `rep` dans `releve_vraie_vitesse.py`. Hérédité par `heredite` et `child_expression`,
-   comme aujourd'hui. Une graine peut tomber sur l'allée (perdue) ou chez la voisine (elle y lève).
-3. **Le clair au sol** : une moyenne par parcelle de la lumière d'avril à octobre, la saison passée comptant pour un tiers. Une lecture par semaine, déjà en mémoire (`eco.lumiere`).
-4. **Terre lasse** : trait `lasse_adulte` faux pour thym, lavande, menthe et armoise : passé un an, `f_allelo` vaut 1 pour elles.
-   Depuis le sprint 1 la terre se lasse un peu plus, +3 à +18 % [huit graines, 1 partie chacune, 3 ou 5 ans], sans doute parce que l'émettrice retenue est la plus dense et non plus la première [cause non mesurée]. À relever avant et après (EX-33).
-5. **Ouverture** : trois pieds des sept vivaces, et les places au clair (`NV` avec `places`, et `pieds`, dans l'essai). Vérifier plot par plot : le sprint de l'eau a changé le relief.
-6. `mortalite.py` et `succession.py` sont proches de 300 lignes : sortir la relève dans un fichier à elle (`sim/releve.py`).
+1. **Un trait neuf des fiches**, avec sa source ou « supposé » : l'âge des premières graines, en années, lu sur `age_years`. Neutre par défaut. La lumière et le phosphore qu'il faut à la graine existent depuis le 02 : les relire, ne pas les refaire.
+   - Violette, menthe et armoise : la deuxième année, donc **un an ou plus au moment de semer** (une plante levée au printemps a environ 0,7 an au premier automne).
+   - Les plantes de l'ouverture ont déjà 1 an en semaine 10 (3 pour les lianes), donc 1,56 au premier automne : elles sèment dès le premier an, ce que l'essai ne faisait pas. Surveiller violette et menthe, montées à 140 et 174 pieds
+     quand elles semaient trop tôt [essai, dix ans, au pire de n=3 graines].
+   - **Plantain et minette ne passent pas par ici** : ils ont un archétype et lèvent par la succession. Leur « dans l'année » est déjà vrai ; ne rien leur ajouter.
+2. **Semer** : dans `_reproduction` (déjà une fois par an, en semaine 39), les vivaces concernées déposent leurs graines à la place de la recrue directe. Modèle : `rep` et `cible` dans `releve_vraie_vitesse.py`.
+   Hérédité par `heredite` et `child_expression`, comme aujourd'hui.
+   - Qui : vivace, sans courbe d'âge, sans archétype, graine fertile, pas de fruits semeurs. Quinze espèces : trèfle, achillée, thym, lavande, menthe, consoude, ortie, myrtille, bambou, violette, lierre, jasmin, armoise, sphaigne, rossolis.
+     Ne pas trier sur « herbacée » : thym, lavande, myrtille, lierre et jasmin sont ligneux dans leur fiche. Écrire la condition, pas la liste.
+   - Nombre : 60 par pied et par an dans l'essai, avant le taux de l'espèce et la fécondation, à 1,5 m au plus. Violette : au moins la moitié sans insecte.
+   - Une graine peut tomber sur l'allée (perdue) ou chez la voisine (elle y lève) : par le **tampon du monde** (`00_etat.md`). L'essai perdait celles de la voisine.
+   - **Le besoin de lumière compte deux fois**, à la chute (le clair du 02) puis à la levée (la lumière du moment, déjà dans la niche). Comptée une seule fois, l'achillée envahit : 63 à 113 pieds en cinq ans [essai, n=3 graines].
+   - **Au plus trois graines sauvages par parcelle** (`GRAINS_SAUVAGES_MAX_PLOT`), partagées avec celles des arbres (chute, merle, geai) : les herbes peuvent prendre leur place. Compter les levées d'arbres avant et après. Le mulot mange aussi ces
+     graines, et sa faim est bornée (`A_SATIATION`) : il en laissera davantage aux arbres, ou moins, à regarder.
+   - `grain_sauvage` recherche la clé du catalogue à chaque appel : la garder en mémoire, sinon un à-coup en semaine 39 (EX-2).
+3. **Terre lasse** : trait `lasse_adulte` faux pour thym, lavande, menthe et armoise. Passé un an, elles ne sentent plus la fatigue laissée par **leur propre espèce**.
+   - **Ne pas mettre `f_allelo` à 1** : cela effacerait aussi la gêne du noyer et des voisines, voulue par la conception de l'allélopathie, et que personne n'a demandé de retirer.
+   - Où : `allelopathie_sentie` (`fields/ecofields/allelopathie.py` 52), qui lit `eco.allelo_effectif` : y prendre `eco.allelopathie.at_plot`, sans la part `autotox`. La croissance et la voix lisent la même valeur, elles restent d'accord.
+   - Ce qui reste : une plante sent encore ce qu'elle émet elle-même, mêlé au reste dans ce champ. Mesurer si cela suffit (EX-33) ; sinon l'écrire dans `00_etat.md`, sans débrancher le noyer.
+   - Depuis le sprint commun la terre se lasse un peu plus, +3 à +18 % [huit graines, 1 partie chacune, 3 ou 5 ans, cause non mesurée]. À relever avant et après.
+4. **Ouverture** : trois pieds des sept vivaces, et les places au clair (`NV` avec `places`, et `pieds`, dans l'essai).
+   Vérifié le 2026-12-25 : ces 25 places existent, sont libres et sans eau sur les trois graines, **sauf une prise deux fois** : myrtille et troisième armoise, SO (7,0). Déplacer l'armoise sur une parcelle claire voisine.
+5. **Fichier à part** : les graines dans `sim/releve.py`, avec les touffes si elles y sont. `succession.py` est à 295 lignes ; `mortalite.py` à 235, il a de la marge.
 ## Golden
-Il BOUGE si une vivace concernée vit dans le smoke ; sinon il reste. Dire lequel des deux.
+**Re-figé, certain** : 9 recrues directes de trèfle et 1 d'achillée dans le smoke deviennent des graines. Population : possible, par l'achillée.
 ## Preuve
-Test neuf : une armoise de six mois ne sème pas, une de deux ans si ; une graine de thym ne lève pas à l'ombre. `test_monde_full_complet`, `test_levee_graines`, `test_heredite`, `test_flore_spontanee` verts.
-Deux ans, trois graines : pas d'emballement (nombre de graines en attente et de plantes).
+Test neuf : une armoise de six mois ne sème pas, une de deux ans si ; une graine de thym ne lève pas à l'ombre ; un thym adulte sent encore le noyer. `test_monde_full_complet`, `test_levee_graines` (il dit qu'une vivace ne lève jamais depuis la
+réserve du sol : toujours vrai, nos graines attendent à part), `test_heredite`, `test_flore_spontanee`, `test_grain_sauvage`, `test_mulot`, `test_chute_seme` verts.
+Trois ans, trois graines : pas d'emballement (graines en attente et plantes), et le frein du 02 tient toujours.
