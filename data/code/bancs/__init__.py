@@ -46,6 +46,7 @@ from . import depart_jardin as _depart_jardin
 from . import sous_sol as _sous_sol
 from . import deux_terres as _deux_terres
 from . import racines as _racines
+from . import reseaux as _reseaux
 
 BANCS = {
     "secheresse_sable": secheresse_sable,
@@ -121,6 +122,12 @@ BANCS = {
     "lignees_racines": _racines.lignees_racines,
     "phosphore": _racines.phosphore,
     "arrosages": _racines.arrosages,
+    # réseaux de champignons ④ : ce que laisse la moutarde ; la terre couverte l'hiver ;
+    # la souche déjà prise ; le parasite et quatre pommiers.
+    "moutarde_ble": _reseaux.moutarde_ble,
+    "moutarde_ble_couvert": _reseaux.moutarde_ble_couvert,
+    "souches": _reseaux.souches,
+    "souches_arbres": _reseaux.souches_arbres,
 }
 
 # Hook POST-INIT par banc (palette de gestes ⑤) : callback OPTIONNEL `(game_state,
@@ -179,7 +186,12 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   # nourriture et racines ④ : pas d'herbes sauvages.
                   "lignees_racines": _racines.post_init,
                   "phosphore": _racines.post_init,
-                  "arrosages": _racines.post_init}
+                  "arrosages": _racines.post_init,
+                  # réseaux de champignons ④ : pas d'herbes sauvages.
+                  "moutarde_ble": _reseaux.post_init,
+                  "moutarde_ble_couvert": _reseaux.post_init,
+                  "souches": _reseaux.post_init,
+                  "souches_arbres": _reseaux.post_init}
 
 # PLAN DE TEST par banc (gestes lisibles ⑤, `plan_test.py`) : liste ordonnée
 # `(verbe, cible[, cible2])` que la vue déroule comme des clics du joueur (touche B).
@@ -261,7 +273,11 @@ BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
                     "depart_jardin": _depart_jardin.SEMAINE_OUVERTURE,
                     # `arrosages` (nourriture et racines ④) : mai, vingt semaines devant lui
                     # avant la fin de l'été. Les deux autres bancs partent en semaine 1.
-                    "arrosages": _racines.SEMAINE_ARROSAGES}
+                    "arrosages": _racines.SEMAINE_ARROSAGES,
+                    # réseaux de champignons ④ : la moutarde d'hiver se sème en septembre ;
+                    # l'arbre affaibli entre dans l'été. Les deux autres partent en semaine 1.
+                    "moutarde_ble_couvert": _reseaux.SEMAINE_COUVERT,
+                    "souches_arbres": _reseaux.SEMAINE_ARBRES}
 
 # WARMUP F5 par banc (niche thermique ⑤) : semaines que la vue simule avant le premier
 # dessin, à la place de son défaut (`WorldView.WarmupWeeks`, 12). Le pont le renvoie à
@@ -279,7 +295,10 @@ BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
                # trois profondeurs ⑤ : les trois terres pleines, avant la première pluie.
                "deux_terres": 0,
                # nourriture et racines ④ : le jour où l'on commence à compter.
-               "lignees_racines": 0, "phosphore": 0, "arrosages": 0}
+               "lignees_racines": 0, "phosphore": 0, "arrosages": 0,
+               # réseaux de champignons ④ : semaines comptées depuis l'ouverture.
+               "moutarde_ble": 0, "moutarde_ble_couvert": 0, "souches": 0,
+               "souches_arbres": 0}
 
 
 def banc_categorie(nom: str) -> str:

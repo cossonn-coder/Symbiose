@@ -1196,7 +1196,15 @@ from __future__ import annotations
 #       fiche, le gène `profondeur_racines` (1 = l'espèce) dans `plants[].genes`, et son
 #       libellé « profondeur des racines », groupe « sol », que le survol G affiche déjà.
 #       Bancs neufs `lignees_racines`, `phosphore`, `arrosages`. Golden neutre.
-ENGINE_VERSION = "0.6.55"
+# 0.6.56 (RÉSEAUX FONGIQUES ④) : quatre réseaux de champignons vivent sous terre, le pont les
+#       montre. Champs `reseau_racines`, `reseau_bois`, `reseau_humus`, `reseau_parasite` de
+#       `fields` (au registre, 0 à 1, 4 décimales) ; `reseau_bois` est l'ancien `mycelium`,
+#       qui reste. `carpophores` : un 9ᵉ champ, la clé du réseau dont sort le champignon
+#       (`racines` | `bois` | `humus` | `parasite`), les huit premiers inchangés. Réponse de
+#       `becher` : `reseau_coupe` ∈ [0,1], la part de fils blancs que la bêche vient de
+#       trancher (le parasite n'y compte pas), 0 sur un refus. Bancs neufs `moutarde_ble`,
+#       `moutarde_ble_couvert`, `souches`, `souches_arbres`. Golden neutre.
+ENGINE_VERSION = "0.6.56"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

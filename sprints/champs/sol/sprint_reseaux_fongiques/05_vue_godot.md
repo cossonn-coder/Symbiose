@@ -14,3 +14,9 @@
 Un jardin complet en automne au palier ×2 : les champignons ne sortent pas partout à la fois.
 ## Pour la recette
 UC-5 (bêcher une moitié, regarder l'automne), UC-6 (moutarde puis plantain).
+
+## Ajout du 2026-12-25 (relevé du 03 et du 04)
+- Le rôle d'un champignon (6ᵉ champ) est celui de son réseau, avec un quatrième code, `p` « ronge les arbres affaiblis », déjà envoyé par la légende. Vérifier qu'il s'affiche.
+- `reseau_coupe` vaut 0,3 partout à l'ouverture de `full` : c'est le cas ordinaire du premier coup de bêche. Les fils doivent s'y voir, et bien plus à 0,9.
+- Champignons au palier ×2 : par côté du jardin, 3 ou 4 tuiles au plus la même semaine (DEC-48). Aucun avant la première semaine jouée.
+- UC-6 : au banc `moutarde_ble`, regarder les semaines 59 à 69 depuis l'ouverture, plantains pourpres d'un côté, verts de l'autre. Une capture.

@@ -11,6 +11,7 @@ foi (carpophore encore visible ? comestibilité, Vigueur, vision).
 """
 from __future__ import annotations
 
+from fields.fongique import REGISTRE_FONGIQUE
 from sim.champignon_manger import manger_carpophore, carpophores_tuile
 from sim.champignon_role import role_carpophore
 
@@ -19,10 +20,13 @@ from .mots import repas_en_mots   # la façade dit le goût, le pont dit la forc
 
 def carpophores_compacts(gs: dict, tile) -> list:
     """Bloc `carpophores` d'une tuile au format COMPACT du snapshot :
-    `[r, c, x_frac, y_frac, densite, rôle, espèce, slot]` (cf. serialize.py). Source
-    unique : le snapshot ET la réponse du geste debug `carpophore` (D112 ②)."""
+    `[r, c, x_frac, y_frac, densite, rôle, espèce, slot, réseau]` (cf. serialize.py). Source
+    unique : le snapshot ET la réponse du geste debug `carpophore` (D112 ②).
+    `réseau` (0.6.56) = `racines`, `bois`, `humus` ou `parasite`, celui dont il sort ; ajouté
+    en dernier, car la vue lit les huit premiers par leur rang."""
     return [[k.row, k.col, round(k.x_frac, 3), round(k.y_frac, 3),
-             round(k.densite, 3), role_carpophore(k.espece), k.espece, k.slot]
+             round(k.densite, 3), role_carpophore(k.espece), k.espece, k.slot,
+             REGISTRE_FONGIQUE[k.espece].reseau]
             for k in carpophores_tuile(gs, tile)]
 
 

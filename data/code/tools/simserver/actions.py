@@ -33,6 +33,7 @@ from .main_pont import verbe_effectif   # GESTES DE MAIN ② : `tirer` → verbe
 from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
 from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots, drainage_en_mots   # dit en mots, pas en chiffres (0.6.14)
+from .reseaux_pont import coupe_a_venir   # réseaux fongiques ④ (0.6.56)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
 from .maitrise_pont import (
@@ -68,6 +69,8 @@ class ActionsMixin:
         if verb != "tirer":
             self._noter_geste_maitrise(verb, target)
         result = self._do_action(verb, target, params)
+        if verb == "becher":                       # refus : rien de tranché (0.6.56)
+            result.setdefault("reseau_coupe", 0.0)
         if verb == "tirer":
             verb = verbe_effectif(verb, result)
             if verb is not None:
@@ -336,10 +339,14 @@ class ActionsMixin:
                              + (" [urgence]" if urgence else "") if ok
                              else "Vigueur insuffisante — rien écrasé")
             cost = A.cout_action(gs, player, "becher", A.OBJETS_TOUCHES["becher"])
+            coupe = coupe_a_venir(eco, r, c)
             ok = A.becher(gs, player, eco, r, c)
-            return bilan(ok, cost, 0.0,
-                         "bêché, la terre est retournée" if ok
-                         else "Vigueur insuffisante — rien bêché")
+            b = bilan(ok, cost, 0.0,
+                      "bêché, la terre est retournée" if ok
+                      else "Vigueur insuffisante — rien bêché")
+            if ok:
+                b["reseau_coupe"] = coupe
+            return b
 
         if verb == "favoriser_auxiliaire":
             tile, _eco = tile_cible()

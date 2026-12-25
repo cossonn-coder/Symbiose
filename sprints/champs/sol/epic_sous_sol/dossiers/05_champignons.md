@@ -116,3 +116,17 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - **Options** : A, garder ; B, allonger le repos du réseau des arbres pour en voir moins ; C, garder les cèpes et rendre les amanites plus rares
 - **Conseil** : A. Avant, un cèpe demandait du bois mort, ce qui n'avait pas de sens. Un sous-bois plein de cèpes et d'amanites mêlés apprend à les distinguer avant de manger. Changer d'avis plus tard ne coûte qu'un chiffre.
 - **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
+
+### DEC-50 — Après la moutarde, c'est surtout l'azote pris qui freine le plantain, pas les champignons absents : on corrige ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : le plantain gagne bien moins de sucres après la moutarde qu'après le blé, −12, −25 et −18 %. Mais avec le réseau rendu égal des deux côtés, l'écart reste le même ; avec l'azote rendu égal, il tombe à −5, −5 et −4 %. Les champignons absents se voient, eux, sur la couleur : 207, 203 et 199 plantains pourpres contre 71, 70 et 73 après le blé [pieds × semaines ; banc, graines 42, 7, 2026, une partie chacune]. Une plante sans réseau reçoit moins de phosphore, mais ne paie rien non plus.
+- **Options** : A, garder, et dire les deux causes dans l'encyclopédie ; B, faire rendre plus de phosphore au réseau pour qu'il pèse aussi sur les sucres
+- **Conseil** : A. La leçon du jardin reste vraie, et chaque cause a son signe : la moutarde prend l'azote, et son sol sans champignons fait rougir la culture d'après. B avantagerait tout le jardin et viderait plus vite le phosphore du haut, qui baisse déjà.
+- **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
+
+### DEC-51 — Les champignons du bois protègent bien une souche au banc, moins bien au jardin : on corrige ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : sur une souche entièrement occupée, le parasite prend 0,38 de ce qu'il prend sur une souche libre ; occupée à 0,6, il en prend 0,55 [banc, deux ans, graines 42, 7, 2026, une partie chacune]. EX-24 demande 0,5 au plus : elle tient au banc parce que la souche y est occupée à fond. Au jardin, le bois mort n'est occupé qu'à 0,44 à 0,53 au mieux la première année [mêmes graines].
+- **Options** : A, garder : la protection grandit avec l'occupation ; B, renforcer les champignons du bois pour que la protection soit forte dès la première année
+- **Conseil** : A. Une souche à moitié prise à moitié protégée est juste, et le joueur peut encourager les champignons du bois en laissant du bois mort. À remesurer sur dix ans au sprint de la relève.
+- **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.

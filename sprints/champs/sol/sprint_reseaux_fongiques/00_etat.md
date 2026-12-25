@@ -2,6 +2,13 @@
 Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_nourriture_racines`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
 **Exigences** : EX-23 à EX-31, EX-45 ; EX-20 à rejouer (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
+## À DIRE À NICO (tronçon 04)
+1. **Après la moutarde, ce n'est pas l'absence de champignons qui fait perdre des sucres au plantain, c'est l'azote que la moutarde a pris.** Le plantain gagne bien 12 / 25 / 18 % de sucres en moins qu'après le blé (EX-29 tenue). Mais si on rend le réseau égal des deux côtés au printemps, l'écart ne bouge pas : 12 / 24 / 18 %.
+   Si on rend l'azote égal, il tombe à 5 / 5 / 4 % [banc, graines 42, 7, 2026, une partie chacune]. Le test du 02 (terre tenue) dit la même chose. Ce que les champignons changent, c'est la **couleur** : 207 / 203 / 199 plantains pourpres × semaines après la moutarde contre 71 / 70 / 73 après le blé.
+   Raison : une plante sans réseau reçoit moins de phosphore, mais ne lui paie rien non plus. La leçon « la moutarde affame la culture d'après » est donc vraie, pour une autre cause que celle qu'UC-6 raconte. **Rien n'a été réglé.** L'encyclopédie devra dire les deux (sprint « lire sous terre »).
+2. **La souche déjà prise ne se défend bien que si elle l'est à fond.** Occupée à 1, le parasite y prend 0,37 à 0,38 de ce qu'il prend sur l'autre (EX-24 tenue) ; à 0,8, 0,45 ou 0,46 ; à 0,6, 0,55 ou 0,56, et l'exigence ne tiendrait plus [104 semaines, graines 42, 7, 2026, une partie chacune].
+   Or au jardin les champignons du bois ne dépassent pas 0,45 / 0,44 / 0,53 la première année [mêmes graines, bois à 1 ou plus]. La protection y sera donc plus faible qu'au banc.
+
 ## À DIRE À NICO (tronçon 03)
 1. **Bien plus de cèpes et d'amanites.** Champignons des arbres : 900 contre 85 avant ; dedans, 273 amanites phalloïdes (mortelles) contre 26, et 327 tue-mouches (vision) contre 16 [champignons × semaines, neuf graines, deux ans, une partie chacune].
    Leur réseau est plein presque partout, donc trois champignons par parcelle au lieu d'un. Chaque coin de 3 m n'en montre pourtant qu'une fois tous les deux ans. Pour en voir moins : allonger `repos` dans la fiche `RACINES`.
@@ -25,7 +32,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_n
 | 01 | `01_quatre_reseaux.md` | INCHANGÉ `895fbf92…` | fait |
 | 02 | `02_echange_et_parasite.md` | re-figé `4babb180…`, le SEUL du sprint | fait |
 | 03 | `03_beche_et_sorties.md` | INCHANGÉ `4babb180…` | fait |
-| 04 | `04_pont_et_bancs.md` | INCHANGÉ, pont `0.6.56` | à faire |
+| 04 | `04_pont_et_bancs.md` | INCHANGÉ `4babb180…`, pont `0.6.56` | fait |
 | 05 | `05_vue_godot.md` | INCHANGÉ | à faire |
 
 Strictement en série. L'empreinte de `test_population` bougera sans doute avec le golden au 02 : la re-figer avec sa raison, et la donner ici.
@@ -157,6 +164,66 @@ Champignons mis à part, le pont envoie exactement la même chose qu'avant penda
 - **Contrôles adaptés, aucun seuil déplacé** : `test_mycelium` (M, N) et `test_fongique` (F) passent par la sortie du tick ; pluie, chaleur, eau, densité et saison sont dans `test_sorties`. `test_vision`, `test_nourriture`, `test_corps`, `test_infobulle_vivant` suivent les nouvelles signatures et le rôle `p`.
 - **Tailles** (code pur) : `sorties.py` 61, `test_sorties.py` 263, `sim/engine/reseaux.py` 54, `perception.py` 124. En vigilance, déjà avant : `container.py` 344 (342), `gestes.py` 327, `serialize.py` 382 (385).
 
+## Valeurs après le 04
+**Golden `4babb180…`, population `3540e405…`, vigueur 137/137 : inchangés. Pont `0.6.56`.** Aucun fichier C# touché, aucun fichier du moteur (`plants`, `fields`, `sim`) non plus.
+Le jardin est le même : mêmes snapshots semaine par semaine que sur une copie du départ, 9ᵉ champ et version mis à part [`full` 40 semaines, graines 42, 7, 2026 ; bancs `allee`, `deux_terres`, `pied_arbre` 26 semaines, `phosphore` 20, graine 42].
+
+## Ce que le 04 a posé (à lire avant le 05)
+**Clés du pont**
+- `fields` : `reseau_racines`, `reseau_bois`, `reseau_humus`, `reseau_parasite`, de 0 à 1, par parcelle de tuile, 4 décimales (`tools/simserver/reseaux_pont.py`). `reseau_bois` = `mycelium`, qui reste. **`FieldOverlay.cs` n'a pas encore de couleurs pour eux.**
+- `carpophores[tuile]` : 9ᵉ champ, `racines` | `bois` | `humus` | `parasite`. Les huit premiers n'ont pas bougé.
+- Réponse de `becher` : `reseau_coupe`, de 0 à 1, lu avant le geste ; 0 sur tout refus. Le parasite n'y compte pas. À l'ouverture de `full`, 0,3 partout.
+
+**Bancs** (`bancs/reseaux.py`, catégorie « reseaux », sans herbes sauvages ni attente à l'ouverture). Semaines comptées en `step_week` depuis l'ouverture ; places dans la tuile : `x_cm = 50 c + 25`, `y_cm = 50 r + 25`. Aucun n'a besoin de `vigueur_infinie`.
+| Banc | Ouvre | Tuiles | Quoi faire | Quoi lire |
+|---|---|---|---|---|
+| `moutarde_ble` | semaine 1 | `MOUTARDE`, `BLE`, 7 × 7, un pied par parcelle | 52 semaines ; `deraciner` ce qui vit encore (rien, aux trois graines) ; `planter` `plantain` pour r et c = 1, 3, 5, des deux côtés (18 graines, la banque en a 36) ; continuer | EX-28 : `reseau_racines`, moyenne de la tuile, après la 56ᵉ. EX-29 : `plants[].bilan` et signe `pourpre`, de la 56ᵉ à la 78ᵉ |
+| `moutarde_ble_couvert` | semaine 24 | `MOUTARDE`, `NUE` | rien, 28 semaines | EX-30 : `n_milieu`, `n_fond`, moyenne de la tuile |
+| `souches` | semaine 1 | `OCCUPEE`, `LIBRE`, souche sur r et c = 2, 3, 4 | rien, 104 semaines | EX-24 : `reseau_parasite`, `reseau_bois`, moyenne des neuf parcelles de la souche |
+| `souches_arbres` | semaine 14 | `SAIN`, `SAIN_PARASITE`, `AFFAIBLI`, `AFFAIBLI_PARASITE` | rien, 26 semaines | EX-45 : `plants[].reserves` (la clé manque sur un arbre mort) |
+
+- **Carrés échangés** : `python3 -m tests.bancs.test_moutarde_ble echange mesure`, de même `test_souches`. Sans `echange`, mêmes chiffres à l'endroit.
+- **EX-27 par le pont** : la grelinette ne s'a pas à l'ouverture. `commander_objet` `grelinette`, une semaine, `prendre_colis`, `saisir_outil`. Son manche casse après 1000 coups.
+- **EX-23 et EX-25** : `init` avec `week: 1`, `vigueur_infinie`, `saisir_outil` `beche`, puis `becher` parcelle par parcelle.
+
+## Écarts au kickoff 04
+- **La terre de `moutarde_ble` ne part pas à 0,5 de phosphore, elle y arrive.** Aucun banc n'agit en cours de partie, et tenir le phosphore seul aurait demandé de toucher au moteur. Partie à 0,5, la roche la recharge pendant l'an 1, et c'est le plantain d'après BLÉ qui rougit le plus : 66 / 68 / 70 contre 61 / 11 / 46 [pieds × semaines, graines 42, 7, 2026].
+  Partie à 0,1 en haut et la moitié dessous, elle ouvre l'an 2 à 0,65 (blé) et 0,56 (moutarde) de l'équilibre [graine 42].
+- **Les deux cultures sont semées en plein** (49 pieds). À 9 pieds par carré, le réseau d'après blé ne monte qu'à 0,18 / 0,18 / 0,20, et l'écart de sucres passe à 4 / 15 / 8 % : EX-29 ne tiendrait pas aux graines 42 et 2026. Le couvert aussi : à 9 pieds, 9 / 8 / 10 % d'azote en moins au milieu, au lieu de 47 / 47 / 48 [mêmes graines, une partie chacune].
+- **La souche occupée l'est à 1** : point 2 d'« À DIRE À NICO ». Une souche deux fois plus petite se laisse prendre plus vite : 0,76 / 0,77 / 0,74 au lieu de 0,56 / 0,56 / 0,55 [les deux occupées à 0,6].
+- **Parasite des pommiers à 0,3, pas à 0,6** : à 0,6, le pommier affaibli de la graine 7 meurt, et n'a plus de réserves à lire. Le banc ouvre en juin : ouvert en mars, l'arbre affaibli meurt aux trois graines [une partie chacune].
+- Humus, structure et foyers du parasite se tirent du NOM de la tuile : les bancs les posent, sinon deux carrés « jumeaux » n'en sont pas. Avec deux blés, l'écart de sucres est alors de 0 % [graine 42].
+
+## Mesures du 04 [par le pont, graines 42 / 7 / 2026, une partie chacune ; la graine change le ciel, donc trois mesures]
+| Exigence | À l'endroit | Tuiles échangées | Seuil | |
+|---|---|---|---|---|
+| EX-24, parasite sur la souche occupée, part de l'autre | 0,38 / 0,38 / 0,37 | 0,38 / 0,41 / 0,37 | ≤ 0,5 | tenue |
+| EX-28, réseau après moutarde, après blé | 0,07 / 0,07 / 0,08 contre 0,56 / 0,57 / 0,64 | pareil | ≤ la moitié | tenue |
+| EX-29, sucres du plantain | −12 / −25 / −18 % | −12 / −27 / −20 % | −10 % | tenue |
+| EX-29, plantains pourpres × semaines, sur 207 / 206 / 206 | 207 / 203 / 199 contre 71 / 70 / 73 | 207 / 205 / 201 contre 69 / 70 / 70 | plus | tenue |
+| EX-30, azote du milieu sous la moutarde | −47 / −47 / −48 % (fond −31 / −27 / −35) | −46 / −47 / −48 % | −20 % | tenue |
+| EX-45, affaibli, réserves sans puis avec parasite | 0,631 → 0,273 ; 0,634 → 0,112 ; 0,602 → 0,241 | 0,615 → 0,285 ; 0,625 → 0,123 ; 0,594 → 0,252 | −5 % | tenue |
+| EX-45, sain | aucun écart | aucun écart | < 0,001 | tenue |
+
+- **EX-29, les premières semaines** (1 à 3 de l'an 2, où le froid rougit tout) sont hors du compte. L'été seul (semaines 14 à 26) : 117 / 115 / 111 pourpres contre 57 / 70 / 66. Entre les deux, de mai à la mi-juillet (semaines 7 à 17), aucun plantain d'après blé n'est pourpre, et tous ou presque le sont après la moutarde, aux trois graines : c'est là qu'il faut regarder.
+- **EX-20** : terre riche verte dès la semaine 4, terre pauvre pourpre sur 9 pieds sur 9 en semaine 20 [trois graines, à peu près une seule mesure].
+- **EX-23** : aucun champignon de l'humus sur la moitié bêchée, 6 essais sur 6 ; au moins un sur l'autre moitié, 6 sur 6 en tuile O. Graine 42, moitié droite : O est la seule tuile à en montrer.
+- **EX-25** : 0,0 juste après ; rang du bord revenu en 16 à 34 semaines, avant le troisième, sur 47 tuiles sur 48 (SE de la graine 7, moitié gauche, ne revient pas).
+- **EX-27** : baisse 0 %, 1000 parcelles, aussi en graine 2026.
+- **EX-31** : 3 / 3 / 4 tuiles sur 8 au plus la même semaine d'automne ; aucun réseau n'a le calendrier d'un autre.
+- **Rejouées** : EX-5 +12,4 / +12,8 / +13,3 % d'azote (5 exigés) ; EX-6 écart 0,0000, aucune parcelle sous la maison ; EX-7 94 / 110 / 85 % (60 exigés) ; EX-8 70 / 48 / 71 % sous l'arbre contre 98 / 98 / 100 ; EX-10 herbes en semaine 15 / 16 / 18, arbres en 19 / 19 / 22, soit 4 / 3 / 4 semaines (2 exigées), consoude jamais / 21 / jamais ;
+  EX-19 la courte gagne 11,1 / 11,8 / 10,8 % de plus en terre arrosée (5 exigés), la profonde tient mieux le sable sec aux trois ; EX-22 0,346 contre 0,320, +8 % [une seule mesure].
+- **D'où viennent les sucres et le pourpre d'EX-29** [au printemps de l'an 2, on rend une chose égale des deux côtés] : azote, −5 / −5 / −4 % de sucres, pourpre inchangé ; phosphore, sucres inchangés, pourpres 107 / 93 / 103 ; réseau, sucres −12 / −24 / −18 %, pourpres 135 / 104 / 124 ; phosphore et réseau, pourpres 48 / 54 / 55, moins qu'après le blé.
+- **Suites** : toutes jouées sauf `test_epaisseur_500ans`. Sept rouges, les mêmes qu'au 03 : `test_infobulle_vivant` (même ligne que sur la copie du départ), `test_peripherie`, et dans `bancs` `test_biotique`, `test_liane_relais`, `test_verger_mur`, `test_acces_gestes`, `test_nucleation`. Les 34 sections du pont sont vertes.
+  Neuves : `tests/simserver/reseaux.py` (section 36, 11/11), `tests/bancs/test_moutarde_ble.py` (12 contrôles par graine seule), `tests/bancs/test_souches.py` (10). Sept fautes mises exprès dans une copie, toutes attrapées.
+- **Contrôle adapté, aucun seuil déplacé** : `test_vision` attend 9 champs par champignon au lieu de 8.
+- **Tailles** (code pur) : `bancs/reseaux.py` 84, `reseaux_pont.py` 10, `commands.py` 282, `serialize.py` 382 (pas touché), `actions.py` **333**, en vigilance, déjà avant (326).
+
+## Découvertes du 04, à placer
+- **UC-6 raconte une cause qui n'est pas la bonne pour les sucres** : point 1 d'« À DIRE À NICO ». Pour l'encyclopédie et le carnet (sprint « lire sous terre »).
+- **Pour la vérification** : EX-24 et EX-29 tiennent dans les mondes décrits plus haut, pas dans tous (« Écarts au kickoff 04 »).
+- **Pour le 05** : `moutarde_ble`, de mai à la mi-juillet de l'an 2 (semaines 59 à 69 depuis l'ouverture), montre les deux couleurs côte à côte ; `souches` se lit surtout avec les calques de F6.
+
 ## Découvertes du 03, à placer
 - **EX-23 et EX-25, pour le 04 et la vérification** : bêcher en mars, c'est ouvrir `full` avec `week: 1`. Par défaut le jeu ouvre semaine 10, fin mai, et S ne revient plus. Pour EX-23, la tuile O est la plus sûre : 6 essais sur 6 en bêchant semaine 1.
 - **`creuser` ne coupe aucun réseau.** Non touché, hors du kickoff.
@@ -210,4 +277,4 @@ Le détail est dans `02_echange_et_parasite.md`. Le 02 est le dernier tronçon q
 6. **Un même coin ne montre plus ses champignons à chaque pluie** (03) : humus et arbres se reposent près de deux ans.
 
 ## §REPRISE
-03 relu et commité le 2026-12-25 (DEC-48 : trois côtés ; DEC-49 : champignons des arbres). **Prochain geste : tronçon 04** (`04_pont_et_bancs.md`), golden `4babb180…` INCHANGÉ. Lire d'abord « Ce que le 03 a posé » et « Découvertes du 03 ».
+04 relu et commité le 2026-12-25 (DEC-50 : l'azote de la moutarde ; DEC-51 : la souche à moitié protégée). Golden `4babb180…` inchangé, pont `0.6.56`. **Prochain geste : tronçon 05** (`05_vue_godot.md`), golden INCHANGÉ. Lire d'abord « Ce que le 04 a posé » et les deux « À DIRE À NICO » des tronçons 03 et 04.

@@ -14,3 +14,8 @@ Golden inchangé. Toutes les espèces du catalogue ont leur phrase ; quatre fich
 
 ## Ajout du 2026-12-25 : arroser selon sa terre (DEC-47)
 Une des fiches de la terre le dit : un gros arrosage rare fait descendre les racines, sauf sur un fond d'argile. L'eau n'y passe pas, elle prend la place de l'air, et les racines remontent. Sur l'argile, moins d'eau à la fois.
+
+## Ajout du 2026-12-25 (relevé des réseaux 04, DEC-50)
+- **La moutarde a deux effets, à ne pas confondre** : elle prend beaucoup d'azote, ce qui freine la culture d'après ; et elle laisse une terre sans champignons des racines, ce qui la fait rougir faute de phosphore. Mesuré : azote rendu égal, l'écart de sucres du plantain tombe de 12 à 25 % à 4 ou 5 % ; réseau rendu égal, il ne bouge pas [banc, graines 42, 7, 2026, une partie chacune].
+  Ne pas écrire que l'absence de champignons lui fait perdre des sucres.
+- **La même moutarde semée en septembre garde l'azote** que l'hiver laverait : 47 à 48 % de moins descendu au milieu [mêmes graines].
