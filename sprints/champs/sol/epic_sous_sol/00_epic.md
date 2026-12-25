@@ -39,7 +39,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | conforme | `04696ce2` |
 | `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
-| `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | en cours | `70a42251` |
+| `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à vérifier | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
 | `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |

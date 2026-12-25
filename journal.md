@@ -306,6 +306,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-24 — sprint **SOUS-SOL COMMUN codé** (epic sous-sol, 1 sur 6) : les racines passent sous les allées et se partagent la terre, une graine lève au pied d'un arbre, F6 « racines » ; golden re-figé `5f4df380…`, annoncé ; vérification à venir](journal/261_2026-12-24_sprint-sous-sol-commun-CODE.md)
 - [2026-12-24 — sprint **TROIS PROFONDEURS codé** (epic sous-sol, 2 sur 6) : l'eau vit sur trois étages, l'herbe a soif avant l'arbre, chaque graine de monde a son sous-sol, la terre se voit mouillée, claire ou craquelée ; golden re-figé `5dabf913…`, annoncé ; vérification à venir](journal/262_2026-12-24_sprint-trois-profondeurs-CODE.md)
 - [2026-12-25 — sprint **L'AIR QUI SÈCHE codé** (epic sous-sol, 3 sur 7) : chaleur, ciel et vent sèchent de nouveau la terre et les plantes, l'argile n'étouffe plus en temps ordinaire, `drainer` rend l'air aux racines ; golden re-figé `2ec91ffb…`, annoncé ; pont 0.6.54 ; vérification à venir](journal/263_2026-12-25_sprint-air-qui-seche-CODE.md)
+- [2026-12-25 — sprint **NOURRITURE ET RACINES codé** (epic sous-sol, 4 sur 7) : N, P, K à trois profondeurs, feuilles pourpres dans la terre froide, racines qui glissent, lignées courtes ou profondes ; golden re-figé `895fbf92…`, annoncé ; pont 0.6.55 ; vérification à venir](journal/264_2026-12-25_sprint-nourriture-racines-CODE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
