@@ -135,10 +135,12 @@ FICHES_CONCEPT: dict[str, dict[int, str]] = {
            "sa réserve de différences, et si le climat ou le sol changent, rien en "
            "elle ne peut s'ajuster. Une lignée mêlée, au contraire, offre au milieu "
            "de quoi trier : chaque année le sol, le froid et les butineurs gardent "
-           "un peu plus les pieds qui leur conviennent. Chez les plantes qui se "
-           "croisent, trop de consanguinité affaiblit la descendance ; un pollen "
-           "venu d'ailleurs lui rend sa vigueur. Garder ses graines, c'est choisir "
-           "entre la constance et l'adaptation.",
+           "un peu plus les pieds qui leur conviennent. Dans un sable qui sèche "
+           "restent ceux dont les racines plongent ; là où l'eau vient souvent, "
+           "ceux qui les gardent sous la surface, à moindres frais. Chez les "
+           "plantes qui se croisent, trop de consanguinité affaiblit la "
+           "descendance ; un pollen venu d'ailleurs lui rend sa vigueur. Garder ses "
+           "graines, c'est choisir entre la constance et l'adaptation.",
     },
 
     # Comestibilité, « goût et défense » (D139 caractères vivants ②/⑤) : l'amertume

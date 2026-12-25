@@ -10,7 +10,8 @@ produit. Chaque semaine, en semaines d'entretien de la plante elle-même :
     E   = Q10^((T − 15)/10) × (DORMANCE si elle dort)          # respiration d'entretien
     X   = K_EXSUD × P × mycorhization                           # part racinaire (sucres
                                                                 #  donnés au sol/champignons)
-    net = P − E − X
+    D   = COUT_PROFONDEUR × P × (profondeur_racines − 1)        # racines qui descendent
+    net = P − E − X − D
 
 Si `net ≥ 0` la plante remplit ses réserves ; sinon elle y puise. Une plante qui a
 perdu des feuilles les refait en saison, payées sur ses réserves. Ici, les facteurs
@@ -48,6 +49,9 @@ SEC_RAMPE = 2.0        # P plein à SEC_RAMPE × seuil sec (`0,15/tolerance_sech
 HUM_SATURE = 3.0       # sol saturé (borne haute du champ d'humidité)
 # --- Part racinaire et refeuillaison ------------------------------------------
 K_EXSUD = 0.10         # ~10 % de la production part en exsudats + paiement mycorhizien
+# Une lignée à racines profondes creuse plus loin : part de la production dépensée par unité
+# de gène `profondeur_racines` au-dessus de 1, épargnée en dessous (DEC-24) [supposé, essayé].
+COUT_PROFONDEUR = 0.10
 REFEUIL_MAX = 0.15     # part du feuillage refaite au plus par semaine (× gène `repousse`)
 # Au plus cette part des réserves COURANTES engagée par semaine dans la refeuillaison
 # (②) : une plante ne se tue pas à refaire ses feuilles. Mesuré au ② : sans borne, une
@@ -167,14 +171,21 @@ def part_racinaire(plant, p: float) -> float:
     return K_EXSUD * p * plant.gene("mycorhization")
 
 
+def cout_profondeur(plant, p) -> float:
+    """D = sucres mis à bâtir des racines profondes, au-delà de ce que fait l'espèce ; négatif
+    chez une lignée à racines courtes, qui garde ces sucres. À part de X : ils deviennent du
+    bois et des radicelles, pas des exsudats que la terre recevrait. PUR."""
+    return COUT_PROFONDEUR * (plant.gene("profondeur_racines") - 1.0) * p
+
+
 def bilan(plant, presence: float, f_l: float, f_e: float, f_t: float,
           f_nut: float, f_allelo: float, t_air: float, dormante: bool,
           vieillesse: float = 0.0) -> float:
-    """Solde net P − E − X de la semaine (semaines d'entretien). PUR.
+    """Solde net P − E − X − D de la semaine (semaines d'entretien). PUR.
     `vieillesse` (④) = `declin_senescent` : P rabotée, entretien majoré."""
     p = production(plant, presence, f_l, f_e, f_t, f_nut, f_allelo, vieillesse)
     e = entretien(t_air, dormante, presence) * (1.0 + VIEIL_ENTRETIEN * vieillesse)
-    return p - e - part_racinaire(plant, p)
+    return p - e - part_racinaire(plant, p) - cout_profondeur(plant, p)
 
 
 def maj_bilan(plant, net: float, en_vegetation: bool) -> float:
@@ -241,7 +252,7 @@ def semaine_bilan(plant, *, saison: str, presence: float, light_eff: float,
     # Part racinaire mémorisée (④) : le dépôt d'exsudats du tick suivant la lit.
     plant.part_racinaire = part_racinaire(plant, p)
     net = (p - entretien(t_air, dormante, presence) * (1.0 + VIEIL_ENTRETIEN * vieillesse)
-           - plant.part_racinaire)
+           - plant.part_racinaire - cout_profondeur(plant, p))
     # Choc de repiquage (départ du jardin ④, `sim/repiquage.py`) : le chevelu laissé
     # dans le pot se refait sur le bilan tant que la plante est active — moins de
     # surplus, croissance ralentie. Rien à refaire (cas normal) → net inchangé.

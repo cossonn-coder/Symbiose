@@ -22,7 +22,7 @@ from math import fsum
 
 import tests.test_sous_sol as base
 from fields.sous_sol import lire_eau, servir_eau, sous_sol_du_monde
-from fields.sous_sol import eau as E
+from fields.sous_sol import eau as E, racines_possibles
 from plants import (PERENNIAL_CATALOGUE, PLANT_CATALOGUE, AppleTree, Clover, OakTree,
                     Sunflower, Tomato, Yarrow)
 from plants.catalogue import WEED_CATALOGUE
@@ -30,7 +30,7 @@ from plants.perennials.rives import Alder
 from sim.actions.conteneurs import repiquer
 from sim.bilan import f_eau
 from sim.embolie import maj_embolie
-from sim.engine.boire import boire, racines_possibles
+from sim.engine.boire import boire
 from sim.engine.racines import HUM_SERVIE, eau_percue
 from sim.semiologie import secheresse
 from tests.test_sous_sol import PLANTES, _monde, _pommier, check

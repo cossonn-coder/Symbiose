@@ -80,6 +80,13 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 - **Conseil** : A. Le calcul du phosphore change encore dans un sprint, le régler deux fois ne sert à rien. Attendre ne coûte rien : personne ne joue d'ici là. Un pommier qui manque un peu et profite du compost posé en face est l'histoire d'UC-1, un pommier affamé non.
 - **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
 
+### DEC-46 — Par temps ordinaire, la lignée à racines courtes gagne partout, même sur le sable : on corrige ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : la conception promettait qu'aucune des deux ne gagne partout, le terrain trie. Mesuré : sous le ciel ordinaire, la courte gagne 12 à 16 % de sucres de plus, sable compris ; un été sans pluie renverse tout, la profonde gagne nettement sur le sable [banc, 24 plantains de chaque, graines 42, 7, 2026, une partie chacune]. Au jardin, en cinq ans, les plantes du sable ne descendent pas leurs racines d'une génération à l'autre [mêmes graines].
+- **Options** : A, garder : ce sont les étés secs qui trient, pas le terrain seul ; B, baisser le prix des racines profondes (10 % de la production) ; C, rendre les étés secs plus fréquents
+- **Conseil** : A. Le prix ne peut pas baisser sans casser EX-19, qui veut que la courte gagne au moins 5 % en terre arrosée et n'a pas de marge. Les étés sont le sujet de la canicule (D107), à concevoir à part ; ils donneront sa valeur à ce gène.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+
 ### DEC-15 — Trois profondeurs, 0-20, 20-60 et 60-200 cm, avec des données réalistes et sourcées
 - **État** : prise le 2026-12-23
 

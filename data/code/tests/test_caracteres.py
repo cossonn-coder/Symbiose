@@ -65,6 +65,8 @@ _FLORAUX = {
     "fixation_azote":    ("facteur", 1.0, 0.15, (GENE_HARD_MIN, GENE_HARD_MAX)),
     "allelopathie":      ("facteur", 1.0, 0.15, (GENE_HARD_MIN, GENE_HARD_MAX)),
     "mycorhization":     ("facteur", 1.0, 0.15, (GENE_HARD_MIN, GENE_HARD_MAX)),
+    # Nourriture et racines ③ : la profondeur des racines, payée au bilan.
+    "profondeur_racines": ("facteur", 1.0, 0.15, (GENE_HARD_MIN, GENE_HARD_MAX)),
 }
 
 

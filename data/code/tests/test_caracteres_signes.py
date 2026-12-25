@@ -9,7 +9,7 @@ Vérifié :
       espèce et par an, cause vent / insectes → événement → carnet (pollinisation) ;
   [3] goût : la note du carnet n'est écrite qu'à la PREMIÈRE bouchée amère ;
       concept « comestibilité » à l'encyclopédie, découvert puis crédité ;
-  [4] table du pont : libellé pour les 32 caractères, groupes couvrant chacun une fois ;
+  [4] table du pont : libellé pour les 33 caractères, groupes couvrant chacun une fois ;
   [5] aucune clé de signe dans le digest du golden.
 
 Usage (depuis data/code/) :
@@ -157,7 +157,7 @@ def test_gout():
 def test_pont():
     print("[4] table du pont")
     u = TABLE_CARACTERES["unites"]
-    check("32 caractères, tous libellés", len(u) == len(CARACTERES) == 32
+    check("33 caractères, tous libellés", len(u) == len(CARACTERES) == 33
           and set(_LIBELLES) == set(CARACTERES), str(set(CARACTERES) - set(_LIBELLES)))
     noms = [n for _, ns in TABLE_CARACTERES["groupes"] for n in ns]
     check("groupes : chaque caractère une fois", sorted(noms) == sorted(CARACTERES))

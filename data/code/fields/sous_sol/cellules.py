@@ -23,7 +23,6 @@ que `(plante, eco)` trouve les mêmes racines que le tick.
 """
 
 from __future__ import annotations
-from functools import lru_cache
 from itertools import count
 from math import fsum, sqrt
 
@@ -228,7 +227,7 @@ class SousSol:
 
     def etages(self, cellule: int) -> int:
         """Combien d'étages y portent des racines, de 1 à 3 : la roche les arrête. Un pot
-        n'en a qu'un. C'est l'indice de `racines_possibles`."""
+        n'en a qu'un. C'est l'indice de `racines_vivantes.etages_de`."""
         if cellule >= len(self.lieux):
             return 3
         eco = self.lieux[cellule][0]
@@ -333,16 +332,6 @@ def racines_de(plante, eco) -> list[tuple[int, float]]:
     if plante._racines is None or plante._racines[0] != cle:
         plante._racines = (cle, _explorer(plante, fen, rayon))
     return plante._racines[1]
-
-
-@lru_cache(maxsize=None)
-def racines_possibles(parts: tuple) -> tuple:
-    """Les parts de racines (haut, milieu, fond) d'une espèce selon le nombre d'étages où
-    elles peuvent aller : `[1]` sur la roche dès 20 cm, `[2]` dès 60, `[3]` partout. Ce
-    qui ne peut pas descendre s'étale au-dessus : la somme fait toujours 1."""
-    haut, milieu, _ = parts
-    return (None, (1.0, 0.0, 0.0), (haut / (haut + milieu), milieu / (haut + milieu), 0.0),
-            tuple(p / sum(parts) for p in parts))
 
 
 def _explorer(plante, fen: Fenetre, rayon: float) -> list[tuple[int, float]]:

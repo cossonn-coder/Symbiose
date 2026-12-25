@@ -25,6 +25,9 @@ cellule × leur part à cet étage de terre, haut, milieu ou fond, comme pour l'
     que les racines du haut, 7 sur 10 pour une herbe, 5 sur 10 pour un arbre.
 Des racines rongées prennent moins aux trois étages.
 
+En dernier, les racines GLISSENT vers l'étage qui a le plus donné (`_faire_glisser`, DEC-17) :
+la semaine d'après, et elle seule, lit la nouvelle répartition.
+
 `PrelevementMixin` est hérité par l'`Engine` (boucle.py).
 """
 
@@ -34,9 +37,9 @@ from math import fsum
 from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import BESOIN, MYCO_P_BONUS, UPTAKE
 from fields.ecofields.uptake import facteur_racinaire, myco_effectif
-from fields.sous_sol import (RESSOURCES, racines_de, racines_possibles, servir,
+from fields.sous_sol import (RESSOURCES, etages_de, glisser, racines_de, servir,
                              sous_sol_du_monde)
-from sim.nutrition_plante import nutrition_plante
+from sim.nutrition_plante import nutriment_des_etages, nutrition_plante
 from .boire import boire
 from .racines import pression_parasite
 from .transpiration import feuillage_present
@@ -73,7 +76,7 @@ class Partage:
         gene = plant.gene("mycorhization")
         ronge = plant.root_herbivory_memory
         tolerance = plant.plant_class.root_loss_tolerance_base
-        possibles = racines_possibles(plant.plant_class.racines_etages)
+        possibles = etages_de(plant)
         demandes = []
         for cellule, poids in racines_de(plant, eco):
             asphyxie, sol_n, sol_p, sol_k, reseau, etages, recues = (
@@ -128,12 +131,27 @@ class PrelevementMixin:
                                bus.get(id(plant), 0.0))
                 if ligne:
                     tampon.append(ligne)
+                _faire_glisser(plant, eco, releve)
 
     def _apply_uptake(self, tile, eco, partage) -> list:
         """Premier temps, pour UNE tuile : ce que ses plantes demandent de minéraux, sans
         rien prendre encore. Rend [(plante, demandes)]."""
         return [(plant, partage.demander(plant, eco))
                 for plant in tile.plants if plant.is_alive]
+
+
+def _faire_glisser(plant, eco, releve: dict) -> None:
+    """Les racines de `plant` vont vers l'étage qui donne : l'eau qu'il offrait cette semaine
+    × ce qu'on y trouve du minéral qui manque le plus. Si rien ne manque, l'eau seule.
+
+    📖 Pourquoi multiplier : une racine ne tire que ce qui est dissous. Un étage riche mais
+    sec, ou humide mais vidé, ne nourrit pas. Le minéral est celui de la mesure qu'on vient
+    de faire, et l'eau celle d'avant que les plantes ne boivent."""
+    offres, limitant = plant.eau_etages, plant.nutrition_sentie[1]
+    if limitant is not None:
+        offres = tuple(None if eau is None else eau * nut for eau, nut in
+                       zip(offres, nutriment_des_etages(plant, eco, limitant, releve)))
+    glisser(plant, offres)
 
 
 def retenir_phosphore(plant, saison: str, semaine: int) -> None:

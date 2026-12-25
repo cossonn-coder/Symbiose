@@ -44,8 +44,9 @@ NOMS = ["vigueur_clonale", "portee_graine", "fixation_azote", "allelopathie",
 
 
 def test_registre():
-    print("\n[0] cinq caractères en queue du registre")
-    noms = list(CARACTERES)[-5:]
+    print("\n[0] cinq caractères en queue du registre (suivis de la profondeur des racines)")
+    tous = list(CARACTERES)
+    noms = tous[tous.index(NOMS[0]):][:5]
     check("ordre en queue", noms == NOMS, str(noms))
     p = PlantInstance(plant_class=Clover, position=(0, 0))
     p.genes = {}

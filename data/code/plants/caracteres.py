@@ -299,6 +299,13 @@ CARACTERES = {
     "allelopathie":      Caractere(sigma_a=0.15, cout=K_FLEUR,
                                    exprime=_emet_allelochimiques),
     "mycorhization":     Caractere(sigma_a=0.15, cout=K_FLEUR),
+    # Nourriture et racines ③ (DEC-24) — PROFONDEUR DES RACINES, EN QUEUE. Déplace la part
+    # de racines vers le milieu et le fond de la terre, par rapport à l'espèce
+    # (`fields/sous_sol/racines_vivantes.etages_de`) : une lignée née sur du sable descend
+    # chercher l'eau, une autre, sur roche mince ou en terre arrosée, s'étale. Descendre se
+    # paie en SUCRES, dans le bilan (`sim/bilan.cout_profondeur`) → pas de `cout` ici, il
+    # ferait payer deux fois.
+    "profondeur_racines": Caractere(sigma_a=0.15),
 }
 
 # Caractères qui ont un coût d'excès (`cout` > 0), dans l'ordre du registre : seuls

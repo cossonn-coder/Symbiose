@@ -34,7 +34,7 @@ from fields.ecofields import (UPTAKE_MICRO_BONUS, MYCO_P_BONUS, bell,
                              CHLOROSE_PH, SEUIL_ACIDOPHILE, CHLOROSE_MALUS,
                              MICROBE_EFFECT_REF)
 from fields.ecofields.uptake import myco_effectif
-from fields.sous_sol import racines_de, racines_possibles
+from fields.sous_sol import etages_de, racines_de
 
 FIELD_NORM = 3.0   # normalisation canonique des champs fertilite/microbiome (cf. EcoFields)
 
@@ -86,7 +86,7 @@ def qi_local(plant, eco) -> float:
     carnivore = getattr(plant.plant_class, "carnivore", False)
     gm = plant.gene("mycorhization")
     racines = racines_de(plant, eco)
-    possibles = racines_possibles(plant.plant_class.racines_etages)
+    possibles = etages_de(plant)
     sol = eco.sous_sol.sous_sol
     for cellule, poids in racines:
         vie, reseau, ph = sol.chimie(cellule)

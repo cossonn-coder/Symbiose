@@ -229,6 +229,14 @@ class PlantInstance:
     # `sim/engine/boire.py`, lue par `eau_percue` et par le signe de soif. None = jamais
     # servie par le sous-sol (pot, plante née ce tick) → lecture au pied. Hors `_PLANT_ATTRS`.
     eau_recue: float | None = field(default=None, init=False, compare=False, repr=False)
+    # RACINES VIVANTES (nourriture et racines ③) : ce que pèse chaque étage de terre (haut,
+    # milieu, fond) à côté de ce que veulent l'espèce et la lignée ; un tuple neuf à chaque
+    # semaine où il bouge. None = rien n'a encore bougé. Écrit et lu par `fields/sous_sol/racines_vivantes.py` seul, avec
+    # `_etages`, les parts qui en sortent : (clé, parts). `eau_etages` = l'eau que chaque
+    # étage offrait cette semaine, posée par `boire.py`. Hors `_PLANT_ATTRS`.
+    racines_vivantes: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    _etages: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    eau_etages: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # État post-mortem (décompo·compost ②, phase B). Defaults → plante vivante
     # strictement inchangée (golden de structure intact). À la mort, le sujet n'est
     # plus retiré : `sim.effects.deposer_mort` le marque squelette, puis

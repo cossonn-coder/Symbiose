@@ -5,6 +5,7 @@ pas au bord d'une tuile ; elles passent sous l'allée, chez la voisine, dans la 
 Conception : `docs/champs/sol/conception_sous_sol_commun.md`.
 
   - `cellules.py` — les cellules du monde et les racines d'une plante, en cellules ;
+  - `racines_vivantes.py` — la part de chaque étage, qui glisse vers celui qui nourrit ;
   - `service.py`  — le partage : une écriture par cellule, au prorata des demandes ;
   - `depots.py`   — l'inverse : ce que les racines donnent, une écriture par cellule ;
   - `presence.py` — qui a des racines dans chaque cellule, pour tout le jardin ;
@@ -16,10 +17,10 @@ Couche `fields` : n'importe jamais `sim`. Ce que CHAQUE plante demande se calcul
 dans `sim/engine/` : `prelevement.py` (minéraux), `boire.py` (eau).
 """
 
-from .cellules import (PH_HORS, SousSol, moyenne_racines, racines_de, racines_possibles,
-                       sous_sol_du_monde)
+from .cellules import PH_HORS, SousSol, moyenne_racines, racines_de, sous_sol_du_monde
 from .depots import Depots, recoit, teneur
 from .eau import DOSE_MM, eau_en_trop, ouvrir_haut, part_reserve, ressuyer, verser
 from .presence import figer, jardin_du_monde, releve_de, relever
 from .profils import PROFILS, tirer_profil
+from .racines_vivantes import etages_de, glisser, racines_possibles
 from .service import RESSOURCES, lire_eau, servir, servir_eau

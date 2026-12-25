@@ -339,6 +339,8 @@ def test_jardin():
     check("la terre soignée d'en face le nourrit", recu[True][0] > recu[False][0],
           f"{recu[False]} → {recu[True]}")
     # La croissance lit la nourriture GARDÉE, pas le sol d'après (la voisine a pu bouger).
+    # Ses racines ont glissé juste après cette mesure : on la refait avec celles d'avant.
+    p.racines_vivantes = None
     check("nourriture gardée = mesure sur le sol juste servi",
           p.nutrition_sentie == nutrition_plante(p, eng.game_state["eco"]["T0"]))
 

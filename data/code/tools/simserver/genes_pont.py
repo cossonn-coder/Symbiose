@@ -61,6 +61,7 @@ _LIBELLES = {
     "fixation_azote":        ("fixation d'azote", 1),
     "allelopathie":          ("allélopathie", 1),
     "mycorhization":         ("mycorhization", 1),
+    "profondeur_racines":    ("profondeur des racines", 1),
 }
 
 # GROUPES du survol G (kickoff ⑤ §2) : la vue range les caractères sous ces titres,
@@ -74,7 +75,7 @@ _GROUPES = (
                  "dominance_apicale", "vigueur", "resistance_pathogene")),
     ("gestes", ("repousse", "aptitude_bouture")),
     ("sol", ("vigueur_clonale", "portee_graine", "dormance_graine", "fixation_azote",
-             "allelopathie", "mycorhization", "tolerance_secheresse",
+             "allelopathie", "mycorhization", "profondeur_racines", "tolerance_secheresse",
              "tolerance_asphyxie", "tolerance_ombre")),
     ("chaleur et froid", ("rusticite_froid", "limite_froid", "limite_chaud",
                           "germination_thermique")),

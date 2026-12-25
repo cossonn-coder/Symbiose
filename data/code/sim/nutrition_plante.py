@@ -53,7 +53,7 @@ from __future__ import annotations
 from fields.ecofields import MYCO_P_BONUS
 from fields.ecofields.constants import BESOIN
 from fields.ecofields.uptake import myco_effectif
-from fields.sous_sol import racines_de, racines_possibles
+from fields.sous_sol import etages_de, racines_de
 
 # Rampe de nutrition — PLACEHOLDERS (calibrage mesuré au ②, cf. 00_etat.md).
 # PLANCHER : une plante affamée pousse encore (lentement) — jamais de croissance
@@ -88,7 +88,7 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
     releve = {} if releve is None else releve
     n_tot = p_tot = k_tot = p_retenu = 0.0
     gm = plant.gene("mycorhization")
-    possibles = racines_possibles(plant.plant_class.racines_etages)
+    possibles = etages_de(plant)
     for cellule, poids in racines_de(plant, eco):
         terre = releve.get(cellule)
         if terre is None:
@@ -113,6 +113,26 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
     if rampe >= 1.0:
         return 1.0, None, parts, terre_douce
     return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant, parts, terre_douce
+
+
+def nutriment_des_etages(plant, eco, nutriment: str, releve: dict) -> tuple:
+    """Ce qu'une racine de `plant` trouve de ce nutriment (« N », « P » ou « K ») en haut, au
+    milieu et au fond, dans l'unité des `parts` ci-dessus, sans plafond ; None où elle n'a pas
+    de racine. C'est ce qui la fera descendre ou monter (`fields/sous_sol/racines_vivantes`).
+    `releve` = celui que `nutrition_plante` vient de compléter pour elle."""
+    i, phosphore = _NUTRIMENTS.index(nutriment), nutriment == "P"
+    gm, possibles = plant.gene("mycorhization"), etages_de(plant)
+    t0 = t1 = t2 = r0 = r1 = r2 = 0.0            # trouvé et racines, étage par étage
+    for cellule, poids in racines_de(plant, eco):
+        haut, milieu, fond, reseau, etages, froid = releve[cellule]
+        g0, g1, g2 = possibles[etages]
+        x0 = haut[i]
+        if phosphore:
+            x0 *= (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)) * froid
+        g0, g1, g2 = poids * g0, poids * g1, poids * g2
+        t0, t1, t2 = t0 + g0 * x0, t1 + g1 * milieu[i], t2 + g2 * fond[i]
+        r0, r1, r2 = r0 + g0, r1 + g1, r2 + g2
+    return t0 / r0, t1 / r1 if r1 else None, t2 / r2 if r2 else None
 
 
 def facteur_nutrition(plant, eco) -> float:

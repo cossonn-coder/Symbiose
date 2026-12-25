@@ -20,6 +20,8 @@ plus vide la terre, et c'est la terre vide qui donne soif, les semaines d'après
 
 L'EAU REÇUE (`plant.eau_recue`, 0 à 1) est la part de sa demande que la plante a eue. Le
 port flétri, la photosynthèse, la chaleur de la feuille et la cavitation la lisent.
+L'EAU DES ÉTAGES (`plant.eau_etages`) est ce que chacun offrait à ses racines : c'est elle,
+avec la nourriture, qui les fera glisser d'un étage à l'autre (`racines_vivantes.py`).
 
 Comme pour les minéraux (`prelevement.py`) : toutes les demandes sur un sol figé, puis un
 seul service par cellule. Ni l'ordre des plantes ni celui des tuiles ne décide rien.
@@ -32,8 +34,7 @@ from math import fsum, pi
 from constants import PLOT_CM
 from fields.ecofields.constants import ABRI_HAUTEUR_MIN_CM
 from fields.ecofields.uptake import facteur_racinaire, frein_secheresse, myco_effectif
-from fields.sous_sol import (lire_eau, moyenne_racines, racines_de, racines_possibles,
-                             servir_eau)
+from fields.sous_sol import etages_de, lire_eau, moyenne_racines, racines_de, servir_eau
 from fields.sous_sol.eau import RYTHME, etp, vent_seche
 from .transpiration import facteur_transpiration
 
@@ -99,8 +100,8 @@ def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int,
           soif: float | None = None, vent_force: float = 0.0,
           sans_abri: bool = False) -> dict[int, float]:
     """Toutes les plantes de `jardin` = [(eco, plantes vivantes)] boivent une fois. Pose
-    `eau_recue` sur chacune, vide la terre, rend {id(plante): mm bus} (en mm sur une
-    parcelle). `semaine` = semaine de l'année. `soif` = ce que l'air de la semaine peut
+    `eau_recue` et `eau_etages` sur chacune, vide la terre, rend {id(plante): mm bus} (en mm
+    sur une parcelle). `semaine` = semaine de l'année. `soif` = ce que l'air de la semaine peut
     boire, en mm sans vent, et `vent_force` le vent de la masse d'air ; sans `soif`, l'air
     boit la moyenne de la semaine et le vent ne compte pas. `sans_abri` (option d'`init`) :
     toutes prennent le vent plein, comme si rien ne l'arrêtait."""
@@ -111,19 +112,24 @@ def boire(sous_sol, jardin: list[tuple], saison: str, semaine: int,
     prises = []
     for (plant, eco), (actif, _), part in zip(buveuses, couronnes, _part_d_air(couronnes)):
         cls = plant.plant_class
-        possibles = racines_possibles(cls.racines_etages)
+        possibles = etages_de(plant)
         tolere = (cls.asphyxie_tolerance_base * plant.gene("tolerance_asphyxie")
                   >= TOLERE_GORGE)
         offre, acces = 0.0, []
+        t0 = t1 = t2 = r0 = r1 = r2 = 0.0   # offre et racines de chaque étage
         for cellule, poids in racines_de(plant, eco):
             terre = cellules.get(cellule)
             if terre is None:
                 terre = cellules[cellule] = lire_eau(sous_sol, cellule)
             o0, o1, o2 = terre[tolere]
             g0, g1, g2 = possibles[terre[2]]
-            x0, x1, x2 = poids * g0 * o0, poids * g1 * o1, poids * g2 * o2
+            g0, g1, g2 = poids * g0, poids * g1, poids * g2
+            x0, x1, x2 = g0 * o0, g1 * o1, g2 * o2
             offre += x0 + x1 + x2
+            t0, t1, t2 = t0 + x0, t1 + x1, t2 + x2
+            r0, r1, r2 = r0 + g0, r1 + g1, r2 + g2
             acces.append((cellule, x0, x1, x2))
+        plant.eau_etages = (t0 / r0, t1 / r1 if r1 else None, t2 / r2 if r2 else None)
         plant.eau_recue = min(1.0, offre * _racines_restantes(plant, eco) / OFFRE_SUFFISANTE)
         bu = soif_air * actif * part * plant.eau_recue * frein_secheresse(plant.drought_memory)
         if soif is not None:
