@@ -17,8 +17,9 @@ Disposition (tuile 10×10 plots = 5×5 m, coin sud-est du monde, devant la maiso
     volant : le pied ne l'attrape pas, refus attendu). Pas l'abeille : les butineurs
     sont des agents des fleurs (`ForagerLayer`), pas des sprites de plot que la vue
     désigne sous le pied ;
-  • (8, 7)    — un plot HAUT (creuser) et un plot détrempé (drainer) ; le coin (9, 0)
-    est SEC (craquelé) ;
+  • (8, 7)    — un plot HAUT (creuser) ; (8, 9), un plot GORGÉ : l'eau y remplit les gros
+    trous du haut et du milieu, `drainer` a donc de quoi vider ; le coin (9, 0) est SEC
+    (craquelé) ;
   • (5, 8)    — un POT de terreau ; une banque de graines pour `planter`.
 
 Gestes gatés (couper, tailler, bouturer, pailler, composter…) : OUVERTS par forçage de
@@ -28,7 +29,9 @@ smoke/full). Capture : `tools/capture_vm.sh -b gestes_lisibles -w 0 -z 2 -c 1700
 """
 from __future__ import annotations
 
+from fields.ecofields.constants import HUM_CAP
 from fields.ecofields.litiere import Parcelle, Structure
+from fields.sous_sol.eau import etages_dessous
 from plants import AppleTree, Lavender, Sunflower
 from sim import vigueur as V
 from sim import maitrise as M
@@ -115,7 +118,12 @@ def gestes_lisibles():
     eco.structures.append(Structure(kind="ruche", plot=RUCHE, essaim=1.0, miel=3.0))
     for (r, c), h in SEC.items():
         eco.humidite.set(r, c, h)
-    eco.humidite.set(*DETREMPE, 1.0)
+    # 📖 Gorger une terre, c'est dépasser sa RÉSERVE, pas « mettre beaucoup d'eau » : sur
+    # l'échelle 0 à 3, 1,0 est une terre à moitié sèche. Le haut va à `HUM_CAP`, le milieu à
+    # son plafond, réserve et gros trous pleins.
+    r, c = DETREMPE
+    eco.humidite.set(r, c, HUM_CAP)
+    eco.mm_milieu[r][c] = etages_dessous(eco.profil)[2]
     for espece in ("limace", "moustique"):
         force_faune(eco, espece, 0.0)
     eco.populations["limace"].set(*LIMACES, 0.6)

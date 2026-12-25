@@ -8,7 +8,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs
 | 01 | `01_la_soif_de_l_air.md` | re-figé (`f82ef1b9…`), annoncé ; population aussi (`db6b2784…`) | fait |
 | 02 | `02_l_air_des_racines.md` | re-figé (`2ec91ffb…`), annoncé ; population inchangée | fait |
 | 03 | `03_pont_gestes_et_textes.md` | INCHANGÉ (`2ec91ffb…`) | fait |
-| 04 | `04_vue_godot.md` | INCHANGÉ | à faire |
+| 04 | `04_vue_godot.md` | INCHANGÉ (`2ec91ffb…`) | fait |
 
 En série. Les empreintes de `test_population` et `test_vigueur` peuvent bouger avec le golden aux 01 et 02 : re-figer avec la raison, et noter les valeurs ici.
 
@@ -139,5 +139,31 @@ Laissé : « ce qui se gorge ici manque en aval » (`endiguer`, carnet, terrasse
 - **Pour le 04** : le commentaire de `drainer` dans `world/WorldView.Actions.cs` (l. 59) ne cite que la flaque et le marais.
 - **Ce que le joueur ne lit plus** : « drainé : le sol s'assèche » (faux, rien ne séchait) et la promesse que dériver assèche les premiers rangs (faux depuis DEC-11). Aucun geste ni effet retiré.
 
+## 04 — codé le 2026-12-25
+- **Golden** `2ec91ffb…` inchangé. `dotnet build` vert, aucun avertissement, avant comme après.
+- **Touché** : la pastille d'`asphyxie` (`world/WorldView.InfoBulle.cs`), lue à l'image, `2f6fd0`, le bleu d'`eau_haut` ; le commentaire de `drainer` (`world/WorldView.Actions.cs`) ; la parcelle gorgée du banc `gestes_lisibles`, haut et milieu à leur plafond : `drainer` y répond « l'eau en trop s'en va, l'air revient ».
+- **Suites** : `test_gestes_lisibles` 37/37, l'oracle du banc (`bancs.test_gestes_lisibles`) 26/26, `test_automate_visible`, `bancs.test_deux_terres` 13/13, `test_eau`, `test_eau_etages`, `test_air_racines`, `test_sans_abri` : vertes, aucune vérification touchée. Pas toutes les suites : le moteur n'a pas changé.
+- **Messages de `drainer` et `deriver`** : entiers, sur une ligne. Le plus long s'arrête à 1 660 pixels sur 1 904 [Vigueur à trois chiffres, « affamé, rouillé, reposé »].
+
+### Captures (`captures/`), regardées une à une
+| Fichier | Ce qu'on y voit | Défauts |
+|---|---|---|
+| `argile_semaine_60_x8` | tuile E, graine 42 : terre brune, flaques, info-bulle technique d'une achillée | aucune ligne `asphyxie` (EX-48 le veut) ; texte sans fond, peu lisible ; le curseur cache un mot |
+| `pastille_etouffe_mare_x8` | un rossolis de la mare, ligne `asphyxie`, carré bleu | la pastille fait 4 pixels |
+| `f6_vent_automne_13`, `f6_eau_haut_automne_13` | tuile S : calme et mouillé devant la maison, venté et sec sur les bords | la maison cache une partie du jardin |
+| `canicule_avant`, `canicule_apres` | graine 2, étés 10 et 11 : la terre passe de sombre à claire, craquelée par endroits | rien ne dit que c'est la canicule |
+| `drainer_argile_f6_hiver` | la parcelle drainée, grise au milieu du bleu, et la phrase | sans F6, le sol ne change pas |
+| `deriver_riviere_en_creux` | graine 7 : le canal et ses fascines, la phrase entière | « deriver » sans accent |
+
+Les deux captures de gestes au monde `full` viennent d'une copie du dépôt où les outils sont donnés d'office et « creuser » déjà fait ; le reste est identique.
+
+### Découvertes du 04
+- **Le vent et l'eau se comparent en F6, mais pas en été.** Quatre appuis de `vent` à `eau_haut`, 59 pour revenir (le cycle n'avance que dans un sens, 63 cartes). Automne 13, graine 42, tuile S, terre claire : 0,81 de réserve à l'abri (0,69 sans abri), 0,50 en plein vent.
+  L'été, la terre nue est au plancher de l'air (`AIR_PLANCHER`, 0,40) ou dessous : le vent n'y change plus rien [0,30 à 0,43 à l'abri, 0,34 à 0,41 au vent, semaines d'été sans averse, graines 42, 7, 2026]. Là où il y a des plantes, l'abri est même souvent plus SEC, elles y boivent [graine 42].
+- **La canicule du jeu ne se distingue pas d'un beau temps à l'œil** : 51 % de la tuile S craquelle, 45 % si la même semaine est au beau, 0,43 contre 0,47 de réserve [graine 2, une partie]. EX-46 se mesure sur une canicule imposée, plus forte que celles du jeu. Rien réglé.
+- **Drainer l'hiver ne dure pas** : une semaine sèche plus tard, 1,00 à 1,03 contre 1,07 à 1,08 sans le geste ; après la première pluie, 0,01 à 0,02 d'écart [graine 42, 3 parcelles, drainées en semaine 50].
+- **« La flaque s'écoule, le marais recule » se lit sans marais**, dès qu'un fond d'eau traîne : 21 à 40 % des parcelles d'argile à drainer, de la semaine 27 à la 62 [graines 42, 7, 2026]. La phrase neuve se lit sur les autres. À trier.
+- **Anciens, vus au passage, pas touchés** : le pont écrit les verbes bruts, sans accent (« deriver au bord sud », « pas l'outil sur toi (beche) »), et l'horloge « ete ».
+
 ## §REPRISE
-01, 02 et 03 commités. Prochain geste : tronçon 04, qui prend aussi le banc `gestes_lisibles` (son point 6).
+Les quatre tronçons sont commités. Le sprint est fini côté code : reste la vérification du testeur (EX-46 à EX-50, EX-9 à EX-18), puis `sprint_nourriture_racines`. À trier avant la recette : les découvertes du 04.

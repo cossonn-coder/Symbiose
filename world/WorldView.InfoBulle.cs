@@ -267,10 +267,12 @@ namespace Symbiose
 
 		// Champ F6 qui CAUSE le signe (pastille de la jauge = couleur de sa heatmap).
 		// Signe sans champ d'origine lisible (sénescence, acclimatation, ravageurs,
-		// grêle) → pas de pastille.
+		// grêle) → pas de pastille. La soif et l'étouffement lisent la MÊME carte : l'eau du
+		// haut de la TERRE, vide d'un côté, gorgée de l'autre. Une flaque n'étouffe rien par
+		// elle-même, c'est la terre pleine dessous qui n'a plus d'air (air qui sèche ④).
 		private static readonly Dictionary<string, string> ChampDuSigne = new()
 		{
-			["chlorose"] = "n", ["secheresse"] = "eau_haut", ["asphyxie"] = "eau_surface",
+			["chlorose"] = "n", ["secheresse"] = "eau_haut", ["asphyxie"] = "eau_haut",
 			["maladie"] = "inoculum", ["ombre"] = "lumiere", ["gel"] = "temperature",
 			["rongeur_racinaire"] = "campagnol",
 		};

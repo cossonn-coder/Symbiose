@@ -56,7 +56,8 @@ namespace Symbiose
 			// poser_bac/glaner) : le serveur route les verbes au plot cliqué et répond
 			// un message diagnostic (avant/après) qu'on relaie tel quel (ACK générique).
 			//  · creuser = abaisse `altitude` d'un cran → cuvette qui capte l'eau ② ;
-			//  · drainer = vide `eau_surface` + fait reculer `marais_memory` (assèche).
+			//  · drainer = vide `eau_surface` ET l'eau en trop de la terre (les gros trous du
+			//    haut et du milieu ; la réserve reste) + fait reculer `marais_memory`.
 			// `creuser` a DEUX cibles pour UN verbe (périphérie ⑤/⑦) : un plot du
 			// jardin (cuvette) si le clic tombe sur une tuile, un SECTEUR de
 			// périphérie (mare de bordure) s'il tombe dans le décor. Le kind reste
