@@ -13,7 +13,7 @@
 - Trèfle et bambou de moitié à cinq ans, les autres espèces un peu plus nombreuses.
 - Champignons des arbres dix fois plus nombreux, armillaires presque deux fois moins [neuf graines, deux ans] (DEC-49).
 - Bêché en mars, le réseau revient sur 47 essais sur 48 ; fin mai, sur 37.
-- Après la moutarde, le plantain perd 12 à 25 % de sucres, à cause de l'azote pris ; l'absence de champignons le rend pourpre (DEC-50).
+- Après la moutarde, le plantain perd 12 à 25 % de sucres, à cause de l'azote pris (⚠ faux, corrigé le même jour : surtout la paille du blé, qui rend le sien tout l'automne) ; l'absence de champignons le rend pourpre (DEC-50).
 - Une souche occupée à fond laisse au parasite 0,38 de sa place, 0,55 si elle l'est à 0,6 ; le jardin plafonne vers 0,5 la première année (DEC-51).
 
 ## Appris
