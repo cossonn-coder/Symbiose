@@ -139,8 +139,9 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
 
 ### DEC-53 — Le réseau ne donne à une plante que le phosphore qui lui manque : on change le moteur ?
-- **État** : à prendre
+- **État** : prise le 2026-12-25
 - **Pourquoi** : aujourd'hui, un réseau plein multiplie par 2,5 la prise de phosphore de toute plante, même rassasiée. Dix-huit plantains serrés vident ainsi la terre, et ceux d'après le blé perdent leur avantage : EX-29 tombe sous 10 % dans 10 essais sur 17 hors des graines de l'exigence [banc, une partie chacune]. Aucune des quinze terres de départ essayées n'y change rien.
 - **Mesuré au jardin, dans une copie** [`full`, sans jardiner, troisième été, graines 42 / 7 / 2026, une partie chacune], aujourd'hui puis avec le changement : phosphore du haut 0,73 / 0,71 / 0,77 puis 0,83 / 0,79 / 0,83 ; plantes pourpres l'été 48 / 70 / 59 % puis 39 / 60 / 49 % ; plantes 468 / 473 / 299 puis 526 / 576 / 380 ; bambou 93 / 138 / 130 puis 130 / 220 / 195. Au banc, EX-29 tient dans 34 essais sur 34, au pire −12,5 %.
 - **Options** : A, changer le moteur, ce qui re-fige le golden une fois de plus ; B, garder le moteur, et EX-29 ne tient que quand les plantains sont espacés ; C, abandonner la partie « sucres » d'EX-29 et ne garder que les feuilles pourpres
 - **Conseil** : A. Une plante rassasiée qui continue de vider la terre n'a pas de sens, et le changement répare aussi deux défauts déjà dits : le phosphore qui baisse chaque année et le rouge d'été. Son prix est un bambou plus envahissant, que le sprint de la relève doit freiner juste après. Il se défait en trois lignes.
+- **Réponse de Nico** : question posée le 25/12 à 13:29, pas de réponse à 13:59 ; conseil A suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
