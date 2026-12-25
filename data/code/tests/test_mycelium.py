@@ -248,73 +248,60 @@ check("FAUNE FONGIVORE : mycélium nul ⇒ lombric = repos (signal ×0)",
 
 # --- M. CARPOPHORES (④) : perception PURE échantillonnée du champ `mycelium`. ----
 from fields import sample_carpophores
-from fields.population import (CARPO_MYCEL_MIN, CARPO_HUMIDE_MIN)
 
-# D111 ③ : la fructification suit la PLUIE (pas l'automne seul) et l'espèce vient
-# de la niche. Sol riche (om_active) = niche humus du coprin, fenêtre sem. 8-37 (D122 ③).
-_WIY_AUTOMNE = 30                              # coprin en fenêtre
-_WIY_ETE = 50                                  # hors fenêtre du coprin (hiver)
+# Réseaux fongiques ③ : QUI sort et QUAND se décide dans le tick — pluie, chaleur, eau, seuil de
+# densité, saison et niche se vérifient dans `tests/test_sorties.py`. Ici, la perception seule :
+# elle montre ce que le tick a rangé dans `eco.sorties`.
 _SEED_C = 0x5AB1057E
 
 
-def _eco_carpo(mycel, humidite):
-    e = init_eco("carpo", 4, 4, humidite=humidite)
-    e.mycelium.fill(mycel)
-    e.om_active.fill(1.0)                      # humus riche → niche du coprin
+def _eco_carpo(humus):
+    e = init_eco("carpo", 4, 4, humidite=2.5)
+    e.reseaux["humus"] = [[humus] * 4 for _ in range(4)]
+    e.sorties = [[r, c, "coprin"] for r in range(4) for c in range(4)]
     return e
 
 
-# Réseau dense + sol humide + automne → carpophores PRÉSENTS.
-e_dense = _eco_carpo(0.8, 2.5)
-carpos = sample_carpophores(e_dense, _SEED_C, _WIY_AUTOMNE, True)
-check("CARPOPHORES : présents (réseau dense + humide + automne)",
-      len(carpos) > 0, detail=f"{len(carpos)} carpophores")
+def _pos(carpos):
+    return {(k.row, k.col, k.slot): (k.x_frac, k.y_frac) for k in carpos}
+
+
+# Réseau dense → carpophores PRÉSENTS.
+e_dense = _eco_carpo(0.8)
+carpos = sample_carpophores(e_dense, _SEED_C)
+check("CARPOPHORES : présents là où le tick en a fait sortir (réseau dense)",
+      len(carpos) == 48, detail=f"{len(carpos)} carpophores")
 check("CARPOPHORES : positions ∈ [0,1] (frac dans le plot)",
       all(0.0 <= k.x_frac <= 1.0 and 0.0 <= k.y_frac <= 1.0 for k in carpos))
-
-# Déterminisme : deux échantillonnages du MÊME état → identiques (zéro RNG).
-c1 = sample_carpophores(e_dense, _SEED_C, _WIY_AUTOMNE, True)
-c2 = sample_carpophores(e_dense, _SEED_C, _WIY_AUTOMNE, True)
-check("CARPOPHORES : déterministes (h1 == h2, mêmes positions)",
-      [(k.row, k.col, k.slot, k.x_frac, k.y_frac) for k in c1]
-      == [(k.row, k.col, k.slot, k.x_frac, k.y_frac) for k in c2])
-
-# Mycélium NUL → liste VIDE (golden/pont neutres).
-check("CARPOPHORES : VIDE si mycélium nul",
-      sample_carpophores(_eco_carpo(0.0, 2.5), _SEED_C, _WIY_AUTOMNE, True) == [])
-# Sous le seuil de densité → VIDE.
-check("CARPOPHORES : VIDE si réseau trop ténu (< seuil)",
-      sample_carpophores(_eco_carpo(CARPO_MYCEL_MIN - 0.05, 2.5),
-                         _SEED_C, _WIY_AUTOMNE, True) == [])
-# Sol sec → VIDE (pas de fructification sans pluie).
-check("CARPOPHORES : VIDE si sol sec (< seuil humidité)",
-      sample_carpophores(_eco_carpo(0.8, CARPO_HUMIDE_MIN - 0.2),
-                         _SEED_C, _WIY_AUTOMNE, True) == [])
-# Hors fenêtre de l'espèce → VIDE ; pas de pluie la semaine d'avant → VIDE.
-check("CARPOPHORES : VIDE hors fenêtre de l'espèce de la niche",
-      sample_carpophores(e_dense, _SEED_C, _WIY_ETE, True) == [])
-check("CARPOPHORES : VIDE si la semaine précédente n'a pas plu",
-      sample_carpophores(e_dense, _SEED_C, _WIY_AUTOMNE, False) == [])
-check("CARPOPHORES : espèce de la niche humus = coprin",
+check("CARPOPHORES : l'espèce est celle que le tick a choisie",
       {k.espece for k in carpos} == {"coprin"}, str({k.espece for k in carpos}))
 
-# Indépendance position/semaine : un slot occupe le MÊME point quel que soit
-# `week_in_year` (positions par hash de seed/position/slot, pas de la semaine).
-e_dense2 = _eco_carpo(0.8, 2.5)
-pos_a = {(k.row, k.col, k.slot): (k.x_frac, k.y_frac)
-         for k in sample_carpophores(e_dense2, _SEED_C, _WIY_AUTOMNE, True)}
-pos_b = {(k.row, k.col, k.slot): (k.x_frac, k.y_frac)
-         for k in sample_carpophores(e_dense2, _SEED_C, 36, True)}   # D122 ③ : 40 hors fenêtre coprin (8-37)
-check("CARPOPHORES : positions indépendantes de la semaine (slot stable)",
-      pos_a == pos_b)
+# Déterminisme : deux échantillonnages du MÊME état → identiques (zéro RNG).
+check("CARPOPHORES : déterministes (h1 == h2, mêmes positions)",
+      sample_carpophores(e_dense, _SEED_C) == carpos)
+
+# Réseau NUL depuis le tick (bêche) → liste VIDE ; rien de sorti → VIDE.
+check("CARPOPHORES : VIDE si le réseau de l'espèce a disparu",
+      sample_carpophores(_eco_carpo(0.0), _SEED_C) == [])
+e_calme = _eco_carpo(0.8)
+e_calme.sorties = []
+check("CARPOPHORES : VIDE si le tick n'a rien fait sortir",
+      sample_carpophores(e_calme, _SEED_C) == [])
+
+# Indépendance position/densité : un slot occupe le MÊME point quand le réseau s'éclaircit
+# (positions par hash de seed/position/slot).
+pos_dense, pos_clair = _pos(carpos), _pos(sample_carpophores(_eco_carpo(0.3), _SEED_C))
+check("CARPOPHORES : positions stables (slot), moins nombreuses si le réseau s'éclaircit",
+      0 < len(pos_clair) < len(pos_dense)
+      and all(pos_dense[k] == p for k, p in pos_clair.items()))
 
 
-# --- N. BÊCHAGE EVENT-DRIVEN (⑤ §1.2) : `becher` casse le réseau (retire un quantum
-#        `mycelium`), `grelinette` le PRÉSERVE (ne le touche pas). Miroir EXACT des
-#        autres malus de `becher` ; jamais via le champ `disturbance`. ----
+# --- N. BÊCHAGE EVENT-DRIVEN (⑤ §1.2) : `becher` VIDE le réseau du plot (réseaux
+#        fongiques ③ ; avant, il en retirait BECHAGE_MYCELIUM_MALUS), `grelinette` le
+#        PRÉSERVE (ne le touche pas). Jamais via le champ `disturbance`. Les quatre
+#        réseaux ensemble : `tests/test_sorties.py`. ----
 from sim import actions as ACT
 from sim import vigueur as V
-from fields.ecofields import BECHAGE_MYCELIUM_MALUS
 
 
 def _gs_plein():
@@ -323,15 +310,16 @@ def _gs_plein():
     return gs
 
 
-# Bêcher RETIRE BECHAGE_MYCELIUM_MALUS au plot bêché (réseau préexistant 0.7).
+# Bêcher VIDE le plot bêché (réseau préexistant 0.7 ; voisin aussi, pour voir qu'il reste).
 e_b = init_eco("becher", 3, 3)
 e_b.mycelium.set(1, 1, 0.7)
+e_b.mycelium.set(0, 0, 0.7)
 ACT.becher(_gs_plein(), "joueur_1", e_b, 1, 1)
-check("BÊCHAGE : `becher` RETIRE un quantum de mycélium au plot",
-      abs(e_b.mycelium.at_plot(1, 1) - (0.7 - BECHAGE_MYCELIUM_MALUS)) < 1e-9,
+check("BÊCHAGE : `becher` VIDE le plot de son mycélium",
+      e_b.mycelium.at_plot(1, 1) == 0.0,
       f"{e_b.mycelium.at_plot(1, 1):.4f}")
 check("BÊCHAGE : `becher` ne touche QUE le plot ciblé (voisin intact)",
-      e_b.mycelium.at_plot(0, 0) == 0.0)
+      e_b.mycelium.at_plot(0, 0) == 0.7)
 
 # Bêcher sur réseau NUL → clampé à 0, pas de plantage (piège kickoff).
 e_b0 = init_eco("becher0", 2, 2)

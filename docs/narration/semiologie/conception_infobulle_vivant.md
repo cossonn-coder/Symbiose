@@ -39,6 +39,8 @@ Retour F5 du 2026-10-20 et arbitrages du 2026-10-21 :
 4. **Champignon = rôle lu sur place** : bois frais au plot (`eco.bois_fresh_at`) →
    « décompose le bois mort » ; sinon racines vivantes au plot → « relie les racines » ;
    sinon « lie l'humus ». État = densité du réseau (déjà au snapshot du carpophore).
+   *Changé le 2026-12-25 (réseaux fongiques ③)* : le rôle est celui du réseau que montre l'espèce, avec un
+   quatrième, « ronge les arbres affaiblis » (`sim/champignon_role.py`).
 5. **Seuil de visibilité mesuré, pas choisi** : un signe colorant n'est « visible » qu'à
    partir de l'intensité qui change réellement un pixel au rendu (mesure par capture VM) ;
    une marque fine (ravageurs/gel/grêle) qu'à partir de l'intensité qui dessine au moins

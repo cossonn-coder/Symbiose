@@ -100,7 +100,7 @@ def mesurer_smoke(n_ans: int) -> dict:
         an_c, _wc, saison_c = _semaine(gs)
         if an_c <= n_ans:
             for tile in tiles:
-                for k in carpophores_tuile(gs, tile)[0]:
+                for k in carpophores_tuile(gs, tile):
                     sai[(an_c, saison_c)]["carpo"][k.espece] += 1
     return {"an": an_, "sai": sai, "seed": gs["seed"]}
 

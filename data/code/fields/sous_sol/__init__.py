@@ -13,6 +13,7 @@ Conception : `docs/champs/sol/conception_sous_sol_commun.md`.
   - `mineraux.py` — N, P et K sous le haut : ce que l'eau y descend, ce que la roche rend ;
   - `reseaux.py`  — les champignons, qui avancent de proche en proche ; `fiches_reseaux.py`
     dit ce que mange chacun, `voisinage.py` quelles cellules se touchent ;
+  - `sorties.py`  — quelle semaine, et où, chacun montre ses champignons ;
   - `profils.py`  — la nature de la terre sous chaque tuile, tirée de la graine du monde.
 
 Couche `fields` : n'importe jamais `sim`. Ce que CHAQUE plante demande se calcule

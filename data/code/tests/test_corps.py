@@ -190,7 +190,7 @@ def test_effort():
 
         def champignon():
             CM.pousser_debug(gs, tile.tile_id, 0, 0, esp)
-            k = next(k for k in CM.carpophores_tuile(gs, tile)[0] if k.espece == esp)
+            k = next(k for k in CM.carpophores_tuile(gs, tile) if k.espece == esp)
             assert CM.manger_carpophore(gs, J, tile, k.row, k.col, k.slot)["applied"]
         sans_effort(f"champignon {tag}", champignon)
 

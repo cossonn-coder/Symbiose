@@ -38,10 +38,9 @@ def check(name, cond, detail=""):
 
 def _forcer(espece):
     """Un seul carpophore visible, de l'espèce voulue, au plot (2, 3) slot 0."""
-    CM.sample_carpophores = lambda eco, seed, wiy, pluie, racines=None: [
+    CM.sample_carpophores = lambda eco, seed: [
         Carpophore(row=2, col=3, slot=0, x_frac=0.5, y_frac=0.5, densite=0.7,
                    espece=espece)]
-    CM.pluie_semaine_precedente = lambda gs: True
 
 
 def _serveur(infinie=None):
@@ -269,7 +268,7 @@ def test_reste():
 
 
 if __name__ == "__main__":
-    _orig = (CM.sample_carpophores, CM.pluie_semaine_precedente)
+    _orig = CM.sample_carpophores
     try:
         test_comestibilite()
         test_disparition_et_nom()
@@ -279,7 +278,7 @@ if __name__ == "__main__":
         test_overdose()
         test_reste()
     finally:
-        CM.sample_carpophores, CM.pluie_semaine_precedente = _orig
+        CM.sample_carpophores = _orig
     ok = sum(1 for _, c in _results if c)
     print(f"\n{ok}/{len(_results)} vérifications OK")
     raise SystemExit(0 if ok == len(_results) else 1)

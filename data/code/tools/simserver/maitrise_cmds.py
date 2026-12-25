@@ -91,7 +91,7 @@ class MaitriseCmdsMixin:
         ferrique : … ») — l'info-bulle ne l'affiche qu'une fois le signe APPRIS.
 
         INFO-BULLE DU VIVANT ① (clés AJOUTÉES, rétro-compatible) : `faune_role`
-        {bête: rôle}, `champignon {vu, roles{b,r,h}}`, `voix_saine {franc, automne,
+        {bête: rôle}, `champignon {vu, roles{b,r,h,p}}`, `voix_saine {franc, automne,
         terne}`, `abondance {libelles, quelques, nombreuses}` (bornes en nombre de
         bêtes vues dans le plot), `nourriture {libelles, suffisante, abondante}`
         (bornes MESURÉES sur `activite`), `reseau {libelles, dense}` (densité).

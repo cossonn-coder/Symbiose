@@ -1,32 +1,31 @@
 """
 SYMBIOSE — sim/champignon_role.py
-RÔLE LOCAL d'un carpophore (INFO-BULLE DU VIVANT ①, D110 b).
-Spec : `docs/narration/semiologie/conception_infobulle_vivant.md` §2 décision 4.
+Le RÔLE d'un champignon visible, les RACINES d'hôtes et les PLUIES dont dépend sa sortie.
+Spec : `docs/narration/semiologie/conception_infobulle_vivant.md` §2 décision 4 (D110 b) ;
+quatre réseaux : `docs/champs/sol/conception_reseaux_fongiques.md`, point 8.
 
-Le réseau mycélien a 3 rôles au moteur (sprint mycélium) : saprophyte du bois mort,
-mycorhize des racines (boost P de `fields/ecofields/uptake.py`, lu sous les racines
-des plantes vivantes), liant de l'humus stable. Un carpophore ne dit
-QUE ce qui se passe SOUS LUI, dans cet ordre de priorité :
-  1. bois frais au plot (`eco.bois_fresh_at > 0`)        → `b` « décompose le bois mort » ;
-  2. sinon racines vivantes exploitant le plot          → `r` « relie les racines » ;
-  3. sinon                                              → `h` « lie l'humus ».
+Un champignon dit ce que fait LE RÉSEAU qu'il montre (réseaux fongiques ③, DEC-19) :
+  - bois     → `b` « décompose le bois mort » ;
+  - racines  → `r` « relie les racines » ;
+  - humus    → `h` « lie l'humus » ;
+  - parasite → `p` « ronge les arbres affaiblis ».
+Avant, il disait ce qu'on trouvait sous lui (du bois ? des racines ? sinon l'humus) : un cèpe
+posé près d'une branche morte se disait mangeur de bois.
 Codes courts = clés de `signes_corpus.CHAMPIGNON_ROLE` (texte côté corpus).
 
-LECTURE PURE, hors tick (appelé par le snapshot) → golden NEUTRE. Les plots racinés
-se construisent UNE fois par snapshot pour tout le jardin (`racines_du_jardin`), jamais
-par carpophore. `eco` et les plantes sont lus par duck-typing ; la météo (pure) sert
-au gate « après la pluie » de la fructification (D111 ③).
+Lectures PURES. Le tick s'en sert pour décider des sorties (`sim/engine/reseaux.py`) : les
+racines se relèvent UNE fois pour tout le jardin (`racines_du_jardin`). Les plantes sont lues
+par duck-typing ; la météo est recalculée, jamais gardée.
 """
 from __future__ import annotations
 
 from fields.ecofields.constants import PLUIE_APPORT
+from fields.fongique import REGISTRE_FONGIQUE
 from fields.sous_sol import jardin_du_monde, relever, sous_sol_du_monde
 from sim.temps_impose import temps_force
 from sim.weather import weather_state
 
-ROLE_BOIS = "b"
-ROLE_RACINES = "r"
-ROLE_HUMUS = "h"
+ROLES = {"bois": "b", "racines": "r", "humus": "h", "parasite": "p"}
 
 
 def plots_racines(plants) -> set:
@@ -72,14 +71,9 @@ def racines_du_jardin(game_state: dict) -> dict:
             for tile, fen in zip(game_state["tiles"], fenetres)}
 
 
-def role_carpophore(eco, racines: set, r: int, c: int) -> str:
-    """Code du rôle local du réseau au plot `(r, c)` (priorité bois > racines >
-    humus). `racines` = les plots racinés de la tuile (lu par `in`)."""
-    if eco.bois_fresh_at(r, c) > 0:
-        return ROLE_BOIS
-    if (r, c) in racines:
-        return ROLE_RACINES
-    return ROLE_HUMUS
+def role_carpophore(espece: str) -> str:
+    """Code du rôle du réseau que montre l'espèce (clé de `REGISTRE_FONGIQUE`)."""
+    return ROLES[REGISTRE_FONGIQUE[espece].reseau]
 
 
 # Pluie qui fait sortir les carpophores (SOL QUI RESPIRE ③, D111) : un épisode dont
@@ -90,18 +84,10 @@ PLUIE_FRUCTIFIANTE = 0.05
 
 def semaine_pluvieuse(gs, semaine: int) -> bool:
     """La semaine `semaine` a-t-elle été une VRAIE pluie (pluie ordinaire D111 ou
-    aléa `Pluie prolongée`/`Orage`) ? Même prédicat que les carpophores, sorti ici
-    pour être partagé (FENÊTRE MÉTÉO ③ : le palier 1 `météo` se mérite en observant
+    aléa `Pluie prolongée`/`Orage`) ? Même prédicat que la sortie des champignons, sorti
+    ici pour être partagé (FENÊTRE MÉTÉO ③ : le palier 1 `météo` se mérite en observant
     la pluie). Météo PURE recalculée → golden NEUTRE. Semaine < 1 → non."""
     if semaine < 1:
         return False
     ev = weather_state(gs["seed"], semaine, temps_force(gs, semaine))[0]
     return PLUIE_APPORT.get(ev.kind, 0.0) >= PLUIE_FRUCTIFIANTE
-
-
-def pluie_semaine_precedente(gs) -> bool:
-    """La semaine AVANT la dernière simulée a-t-elle été pluvieuse ? Le snapshot
-    montre l'état après la semaine `week − 1` ; un carpophore perce ~3 jours après
-    la pluie → visible la semaine qui SUIT l'épisode (`week − 2`). Météo PURE
-    recalculée (rien de stocké) → golden NEUTRE. Banc `pluie_forcee` : toujours."""
-    return semaine_pluvieuse(gs, gs["week"] - 2)

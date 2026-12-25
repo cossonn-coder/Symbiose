@@ -3,14 +3,16 @@ SYMBIOSE — fields/fongique.py
 Registre DATA-DRIVEN du règne fongique (sprint « le sol qui respire » ③, D111 §3.1-3.2)
 et choix de l'ESPÈCE d'un carpophore depuis la NICHE locale du plot.
 
-📖 Pédagogie — une fonction, treize visages. Le moteur garde UN seul champ
-`mycelium` (la fonction écologique : décomposeur, liant, mycorhize — coût de tick
-inchangé). L'ESPÈCE qui fructifie n'est pas un état : elle se DÉDUIT, au moment de
-l'échantillonnage (perception, hors tick), de ce que le plot offre :
+📖 Pédagogie — quatre réseaux, treize visages. Chaque espèce est le fruit d'UN réseau
+(`reseau`, réseaux fongiques ③, DEC-19) : elle ne sort que là où il est assez dense, et elle
+le montre. Quand il sort, c'est `fields/sous_sol/sorties.py` qui le dit. Laquelle de ses
+espèces sort se DÉDUIT de ce que le plot offre :
   - `bois`   : bois mort frais au sol (`eco.bois_fresh_at > 0`) ;
   - `humus`  : sol riche (`om_active` ≥ HUMUS_OM_MIN) ou tas de compost/bois posé ;
   - `racines`: racines VIVANTES d'un hôte listé (famille OU nom d'espèce) qui
                exploitent le plot — mycorhize, prairie de graminées, verger.
+`reseau` et niche sont deux questions : le rosé des prés veut des graminées, mais ses fils
+vivent dans l'humus.
 Ajouter une espèce = ajouter une entrée ici ; AUCUN hôte n'est codé ailleurs.
 
 Les SOSIES partagent réellement leurs niches (même bois pour pleurote / hypholome /
@@ -24,7 +26,8 @@ AFFAIBLI (D-parasite-faiblesse, Q8) — l'appelant marque ces plots d'un label
 le tronçon ④ ; ici on ne fait que la rendre visible.
 
 Couche `fields` : données pures + fonction pure, zéro RNG (hash spatial `_hash_noise`),
-aucun import de `sim` → golden NEUTRE (personne dans le tick ne lit ce module).
+aucun import de `sim`. Le tick le lit pour décider des sorties, dont rien ne dépend dans la
+terre ni dans les plantes → golden NEUTRE.
 """
 from __future__ import annotations
 
@@ -53,6 +56,7 @@ class EspeceFongique:
     cle: str
     nom: str
     groupe: str                 # bois / humus / prairie / verger / mycorhize / parasite
+    reseau: str                 # celui qu'elle montre (clé de `sous_sol/fiches_reseaux.FICHES`)
     substrats: tuple            # niches acceptées ⊂ {BOIS, HUMUS, RACINES}
     hotes: tuple = ()           # familles OU noms d'espèce (niche RACINES)
     fenetres: tuple = ()        # ((sem_debut, sem_fin), …) inclusives, semaine dans l'année
@@ -70,44 +74,44 @@ class EspeceFongique:
 # pleurote jusqu'en février (sem. 48).
 REGISTRE_FONGIQUE: dict[str, EspeceFongique] = {e.cle: e for e in (
     # --- Bois mort (saprophytes) : les trois sosies + le pleurote ---------------
-    EspeceFongique("pleurote", "Pleurote en huître", "bois", (BOIS,),
+    EspeceFongique("pleurote", "Pleurote en huître", "bois", "bois", (BOIS,),
                    fenetres=((29, 48),), comestibilite=(COMESTIBLE,)),
-    EspeceFongique("hypholome", "Hypholome en touffes", "bois", (BOIS,),
+    EspeceFongique("hypholome", "Hypholome en touffes", "bois", "bois", (BOIS,),
                    fenetres=((20, 41),), comestibilite=(VENENEUX,)),
-    EspeceFongique("collybie", "Collybie à pied velouté", "bois", (BOIS,),
+    EspeceFongique("collybie", "Collybie à pied velouté", "bois", "bois", (BOIS,),
                    fenetres=((34, 52), (1, 2)), comestibilite=(COMESTIBLE,)),
     # --- Humus : répond aux gestes (compost, sol riche) -------------------------
-    EspeceFongique("coprin", "Coprin chevelu", "humus", (HUMUS,),
+    EspeceFongique("coprin", "Coprin chevelu", "humus", "humus", (HUMUS,),
                    fenetres=((8, 37),), comestibilite=(COMESTIBLE,)),
     # --- Prairie : graminées vivantes (laisser l'herbe) -------------------------
-    EspeceFongique("rose_des_pres", "Rosé des prés", "prairie", (RACINES,),
+    EspeceFongique("rose_des_pres", "Rosé des prés", "prairie", "humus", (RACINES,),
                    hotes=("Poaceae",), fenetres=((20, 33),),
                    comestibilite=(COMESTIBLE,)),
-    EspeceFongique("clitocybe", "Clitocybe blanchâtre", "prairie", (RACINES,),
+    EspeceFongique("clitocybe", "Clitocybe blanchâtre", "prairie", "humus", (RACINES,),
                    hotes=("Poaceae",), fenetres=((16, 37),),
                    comestibilite=(MORTEL,)),
-    EspeceFongique("psilocybe", "Psilocybe lancéolé", "prairie", (RACINES,),
+    EspeceFongique("psilocybe", "Psilocybe lancéolé", "prairie", "humus", (RACINES,),
                    hotes=("Poaceae",), fenetres=((25, 37),),
                    comestibilite=(PSYCHEDELIQUE,)),
     # --- Verger : seul champignon de printemps ---------------------------------
-    EspeceFongique("morille", "Morille", "verger", (RACINES,),
+    EspeceFongique("morille", "Morille", "verger", "racines", (RACINES,),
                    hotes=("Pommier", "Cerisier"), fenetres=((3, 10),),
                    comestibilite=(COMESTIBLE,)),
     # --- Mycorhiziens : hôtes vivants ------------------------------------------
-    EspeceFongique("cepe", "Cèpe", "mycorhize", (RACINES,),
+    EspeceFongique("cepe", "Cèpe", "mycorhize", "racines", (RACINES,),
                    hotes=("Fagaceae",), fenetres=((16, 33),),
                    comestibilite=(COMESTIBLE,)),
-    EspeceFongique("amanite_phalloide", "Amanite phalloïde", "mycorhize", (RACINES,),
+    EspeceFongique("amanite_phalloide", "Amanite phalloïde", "mycorhize", "racines", (RACINES,),
                    hotes=("Fagaceae",), fenetres=((16, 33),),
                    comestibilite=(MORTEL,)),
-    EspeceFongique("amanite_tue_mouches", "Amanite tue-mouches", "mycorhize",
+    EspeceFongique("amanite_tue_mouches", "Amanite tue-mouches", "mycorhize", "racines",
                    (RACINES,), hotes=("Bouleau", "Pinaceae"), fenetres=((20, 37),),
                    comestibilite=(PSYCHEDELIQUE, VENENEUX)),
     # --- Parasites : hôte affaibli (racines) puis souche (bois) ----------------
-    EspeceFongique("armillaire", "Armillaire couleur de miel", "parasite",
+    EspeceFongique("armillaire", "Armillaire couleur de miel", "parasite", "parasite",
                    (BOIS, RACINES), hotes=("Pommier", "Cerisier", "Fagaceae"),
                    fenetres=((25, 37),), comestibilite=(COMESTIBLE,), parasite=True),
-    EspeceFongique("polypore_bouleau", "Polypore du bouleau", "parasite", (RACINES,),
+    EspeceFongique("polypore_bouleau", "Polypore du bouleau", "parasite", "parasite", (RACINES,),
                    hotes=("Bouleau",), fenetres=((20, 37),),
                    comestibilite=(IMMANGEABLE,), parasite=True),
 )}

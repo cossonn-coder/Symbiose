@@ -8,7 +8,7 @@ INFO-BULLE DU VIVANT, tronçon ① (Python). Spec :
   B. Crédit saisonnier (pont `observer_espece`) : 1er survol = palier 1 ; même
      saison = rien ; 2ᵉ saison = 2 ; 3ᵉ = 3 et `appris` ; 4ᵉ = reste 3 ; plante =
      aucun crédit ; champignon idem (3 automnes) ; option anticipée nommée au 1er.
-  C. Rôle carpophore : bois / racines / humus.
+  C. Rôle carpophore : celui du réseau que montre l'espèce.
   D. Légende : nouvelles clés, anciennes intactes.
   E. (③, pont 0.5.48) `observer` d'une bête renvoie `appris` (nom révélé tout de
      suite côté vue) ; d'une plante, non.
@@ -18,7 +18,8 @@ Usage (depuis data/code/) : python3 -m tests.test_infobulle_vivant
 from sim import maitrise
 from sim import signes as SG
 from sim import signes_corpus as SC
-from sim.champignon_role import plots_racines, role_carpophore
+from sim import voix_etres_corpus as VC
+from sim.champignon_role import ROLES, plots_racines, role_carpophore
 from tools.simserver.maitrise_pont import observer_espece, _CLE_DE_NOM
 from tools.simserver.server import SimServer
 
@@ -38,8 +39,8 @@ def test_corpus():
     longs = {k: v for k, v in SC.FAUNE_ROLE.items()
              if len(v.replace(";", " ").replace(",", " ").split()) > 6}
     check("rôles ≤ 6 mots", not longs, longs)
-    check("champignon : vu + 3 rôles b/r/h",
-          SC.CHAMPIGNON_VU and set(SC.CHAMPIGNON_ROLE) == {"b", "r", "h"})
+    check("champignon : vu + 4 rôles b/r/h/p",
+          SC.CHAMPIGNON_VU and set(SC.CHAMPIGNON_ROLE) == {"b", "r", "h", "p"})
     check("voix saine : franc / automne / terne",
           set(SC.VOIX_SAINE) == {"franc", "automne", "terne"})
     check("bornes nourriture mesurées et ordonnées",
@@ -99,14 +100,6 @@ def test_credit():
           and gs3["maitrise"][P]["_saisons_vues"] == {"osmie": 1})
 
 
-class _Eco:
-    def __init__(self, bois):
-        self._bois = bois
-
-    def bois_fresh_at(self, r, c):
-        return self._bois.get((r, c), 0.0)
-
-
 class _Plante:
     def __init__(self, plots, vivante=True):
         self.root_plots = plots
@@ -114,14 +107,15 @@ class _Plante:
 
 
 def test_role_carpophore():
-    print("\n[C] rôle local du carpophore")
-    eco = _Eco({(0, 0): 1.2})
-    racines = plots_racines([_Plante([(0, 0), (1, 1)]), _Plante([(2, 2)], vivante=False)])
-    check("bois frais au plot → b (prioritaire sur les racines)",
-          role_carpophore(eco, racines, 0, 0) == "b")
-    check("racines vivantes → r", role_carpophore(eco, racines, 1, 1) == "r")
-    check("racines d'une plante morte ignorées → h", role_carpophore(eco, racines, 2, 2) == "h")
-    check("rien → h", role_carpophore(eco, racines, 3, 3) == "h")
+    print("\n[C] rôle du carpophore : celui de son réseau")
+    for espece, role in (("pleurote", "b"), ("cepe", "r"), ("coprin", "h"),
+                         ("rose_des_pres", "h"), ("armillaire", "p")):
+        check(f"{espece} → {role}", role_carpophore(espece) == role)
+    check("chaque rôle a son texte et sa voix",
+          set(ROLES.values()) == set(SC.CHAMPIGNON_ROLE) == set(VC.CHAMPIGNON))
+    check("plots_racines : les racines d'une plante morte ne comptent pas",
+          plots_racines([_Plante([(0, 0), (1, 1)]), _Plante([(2, 2)], vivante=False)])
+          == {(0, 0), (1, 1)})
 
 
 def test_legende():
@@ -135,7 +129,7 @@ def test_legende():
           rep["nourriture"]["suffisante"] == SC.NOURRITURE_SUFFISANTE
           and rep["nourriture"]["abondante"] == SC.NOURRITURE_ABONDANTE)
     check("champignon : vu + rôles", rep["champignon"]["vu"] == SC.CHAMPIGNON_VU
-          and set(rep["champignon"]["roles"]) == {"b", "r", "h"})
+          and set(rep["champignon"]["roles"]) == {"b", "r", "h", "p"})
     check("réseau dense = plot plein (CARPO_DENS_REF)", rep["reseau"]["dense"] == 0.70)
 
 

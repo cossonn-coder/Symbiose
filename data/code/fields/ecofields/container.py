@@ -98,6 +98,11 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # affaiblis (`fields/sous_sol/reseaux.py`) : `reseaux[nom][r][c]`, de 0 à 1. Des listes,
     # comme `mineraux`. Celui du bois est `mycelium`. Un pot n'en a pas l'usage.
     reseaux:          dict = field(default=None)
+    # Ce que ces réseaux montrent (`fields/sous_sol/sorties.py`) : les champignons sortis cette
+    # semaine, `[[r, c, espèce]]`, et par réseau les semaines de repos qui restent à chaque coin
+    # de 3 m. Écrits par le tick, lus par la perception ; rien d'autre n'en dépend.
+    sorties:          list = field(default_factory=list)
+    reserves:         dict = field(default=None)
     microbiome:       GridField = field(default=None)
     lumiere:          LightField = field(default=None)
     soil_memory:      GridField = field(default=None)   # mémoire effective (composite)

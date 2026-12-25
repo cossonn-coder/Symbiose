@@ -26,4 +26,5 @@ Golden inchangé, `test_sim_server` vert, un test par banc. Le pont ne change pa
 
 ## Ajout du 2026-12-25 (relevé du 02)
 - **EX-29** : terre à 0,5 de l'équilibre en phosphore. À 0,35 les deux carrés restent pourpres jusqu'au bout, à 1 aucun ne l'est [graine 42].
-- **EX-25** : la tuile bêchée décide. N revient en 12 à 14 semaines, au ras du plancher de 12 ; S et SE jamais en 40 [graines 42, 7, 2026, une partie chacune]. Le relever tuile par tuile avec le vrai geste.
+- **EX-23 et EX-25** (corrigé après le 03) : bêcher en mars, c'est ouvrir `full` avec `week: 1`. Par défaut le jeu ouvre semaine 10, fin mai. Bêché semaine 1, le réseau revient sur 47 essais sur 48 ; semaine 11, sur 37, et jamais sur S [40 semaines, graines 42, 7, 2026, deux moitiés par tuile].
+- Lire dans `00_etat.md` « Ce que le 03 a posé » : `part_coupee` se lit AVANT `becher` ; le réseau d'un champignon est `REGISTRE_FONGIQUE[espèce].reseau`.

@@ -3,7 +3,7 @@ SYMBIOSE — tests/test_fongique.py
 Règne fongique (sprint « le sol qui respire » ③, D111 §3.1-3.2) : registre
 data-driven des 13 espèces, niche du plot → espèce candidate, sosies qui partagent
 leurs niches, parasites seulement sur hôte affaibli, fructification après la pluie,
-déterminisme. Perception pure → hors golden.
+déterminisme. Les sorties elles-mêmes : `tests/test_sorties.py`.
 
 Usage (depuis data/code/) :
   python3 -m tests.test_fongique
@@ -15,6 +15,8 @@ from fields import init_eco, sample_carpophores
 from fields.fongique import (REGISTRE_FONGIQUE, BOIS, HUMUS, RACINES, en_saison,
                              especes_de_saison, candidates_du_plot, choisir_espece)
 from fields.ecofields.litiere import Parcelle
+from fields.sous_sol.fiches_reseaux import FICHES
+from fields.sous_sol.sorties import COTES, sortir
 from sim.champignon_role import racines_par_plot
 
 _results = []
@@ -115,19 +117,33 @@ check("racines_par_plot : familles + noms, `!` pour l'affaibli, morts ignorés",
       rp == {(0, 0): {"Fagaceae", "Chêne", "Betulaceae", "Bouleau", "!Betulaceae", "!Bouleau"},
              (1, 0): {"Betulaceae", "Bouleau", "!Betulaceae", "!Bouleau"}}, str(rp))
 
-# --- F. Fructification : pluie + mycélium + humidité + niche -------------------
-e = init_eco("carpo", 3, 3, humidite=2.5)
-e.mycelium.fill(0.8)
-e.litiere[0][0].append(Parcelle("bois", 1.0))
-k_pluie = sample_carpophores(e, SEED, 34, True, {(2, 2): {"Poaceae"}})
+# --- F. Sortie : pluie + réseau de l'espèce + niche (conditions : `test_sorties`) -----
+def _sortir(pluie, racines=None):
+    """Réserves pleines, trois semaines pour que chaque côté ait son tour, à deux chaleurs."""
+    e = init_eco("carpo", 3, 3, humidite=2.5)
+    e.mycelium.fill(0.8)
+    e.reseaux["humus"] = [[0.8] * 3 for _ in range(3)]
+    e.litiere[0][0].append(Parcelle("bois", 1.0))
+    carpos = []
+    for t in (2, 12):
+        e.temperature_sol.fill(t)
+        for semaine in range(33, 33 + COTES):
+            e.reserves = {nom: [0] for nom in FICHES}
+            sortir(e, SEED, semaine, pluie, lambda: racines or {}, (-75, -75))
+            carpos += sample_carpophores(e, SEED)
+    return carpos
+
+
+k_pluie = _sortir(True, {(2, 2): {"Poaceae"}})
 check("après pluie : carpophores SEULEMENT sur les plots à niche",
       {(k.row, k.col) for k in k_pluie} == {(0, 0), (2, 2)},
       str({(k.row, k.col, k.espece) for k in k_pluie}))
-check("espèce du bois ∈ {pleurote, hypholome, armillaire}",
-      all(k.espece in cand_bois for k in k_pluie if (k.row, k.col) == (0, 0)))
-check("sans pluie la semaine d'avant : rien", sample_carpophores(e, SEED, 34, False) == [])
+check("espèce du bois ∈ {pleurote, hypholome, collybie} (l'armillaire a son réseau)",
+      {k.espece for k in k_pluie if (k.row, k.col) == (0, 0)}
+      <= {"pleurote", "hypholome", "collybie"})
+check("sans pluie depuis trois semaines : rien", _sortir(False) == [])
 check("déterministe (deux appels identiques)",
-      sample_carpophores(e, SEED, 34, True, {(2, 2): {"Poaceae"}}) == k_pluie)
+      _sortir(True, {(2, 2): {"Poaceae"}}) == k_pluie)
 
 fails = [n for n, ok in _results if not ok]
 if fails:

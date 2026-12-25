@@ -23,7 +23,8 @@ lui en rend. La moutarde ne le nourrit pas. La bêche le coupe, et il revient de
 5. **Moutarde et toute sa famille** : ne versent rien au réseau, n'en reçoivent rien (DEC-21).
 6. **Le parasite** ne mord qu'un hôte affaibli. La forêt de la ceinture le garde toujours. Les champignons du bois lui prennent jusqu'à 70 % des souches (DEC-22).
 7. **Sorties** (DEC-30) : chaque fiche dit la chaleur, l'eau, le délai après la pluie et la réserve qu'il faut. Une sortie vide la réserve. Le délai varie d'un coin à l'autre du jardin, par hash de la graine.
-   Ce point n'a PAS été essayé dans le moteur : les constantes se règlent au tronçon 03.
+   **Réglé au tronçon 03** (`fields/sous_sol/sorties.py`) : le jardin a trois côtés, vus de son centre ; chacun sort une semaine sur trois, s'il a plu depuis la dernière fois, soit 0 à 2 semaines de délai. C'est donc l'endroit qui a son délai, pas la fiche. La réserve se compte par réseau et par coin de 3 m.
+   Un délai tiré au sort coin par coin ne suffisait pas : après trois semaines de pluie, tout sortait ensemble.
 8. **Qui montre quoi** : pleurote, hypholome, collybie = bois ; coprin, rosé des prés, clitocybe, psilocybe = humus ; cèpe, amanites, morille = racines des arbres ; armillaire, polypore = parasite. Le réseau des herbes ne se voit jamais.
 
 ## Coût

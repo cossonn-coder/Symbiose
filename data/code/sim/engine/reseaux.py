@@ -1,7 +1,8 @@
 """
 SYMBIOSE — sim/engine/reseaux.py
-Ce que les PLANTES apportent aux réseaux de champignons, puis leur semaine d'avancée
-(`fields/sous_sol/reseaux.py`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
+Ce que les PLANTES apportent aux réseaux de champignons, leur semaine d'avancée
+(`fields/sous_sol/reseaux.py`), puis les champignons qu'ils montrent (`sorties.py`). Conception :
+`docs/champs/sol/conception_reseaux_fongiques.md`.
 
 📖 Pédagogie — deux choses passent des plantes aux champignons, par les racines :
   - les SUCRES : le réseau des racines vit de ce que les plantes mettent à sa portée, plus
@@ -17,13 +18,16 @@ encore changé les plantes. `ReseauxMixin` est hérité par l'`Engine` (boucle.p
 """
 
 from __future__ import annotations
+from functools import cache
 from math import pi
 
 from constants import PLOT_CM
 from fields.sous_sol import racines_de, sous_sol_du_monde
 from fields.sous_sol.reseaux import avancer
+from fields.sous_sol.sorties import COTES, sortir
 from plants.physiologie import parametres_bilan
 from sim.bilan import K_EXSUD, PART_RESEAU
+from sim.champignon_role import racines_du_jardin, semaine_pluvieuse
 from .racines import est_hote, faiblesse
 
 # Une parcelle de feuillage en pleine production nourrit à plein le réseau de trois parcelles
@@ -43,6 +47,13 @@ def sucres_verses(plant) -> float:
     cls = plant.plant_class
     regime = offert / (PART_RESEAU * K_EXSUD * parametres_bilan(cls)["photo_max"])
     return PARCELLES_NOURRIES * regime * pi * (cls.canopy_radius_at(plant) / PLOT_CM) ** 2
+
+
+def _centre(tiles) -> tuple:
+    """Le milieu du jardin (x, y en cm)."""
+    xs = [x for t in tiles for x in (t.origin_x_cm, t.origin_x_cm + t.grid_cols * PLOT_CM)]
+    ys = [y for t in tiles for y in (t.origin_y_cm, t.origin_y_cm + t.grid_rows * PLOT_CM)]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 
 
 class ReseauxMixin:
@@ -68,3 +79,15 @@ class ReseauxMixin:
                     if offert > 0.0:
                         affaiblis.setdefault(cellule, []).append(offert * poids)
         avancer(sous_sol_du_monde(self.game_state), sucres, affaiblis)
+
+    def _sortir_champignons(self, seed: int, week: int) -> None:
+        """Les champignons que le joueur verra après cette semaine. Ils percent quelques jours
+        après une pluie : la plus récente qui compte est celle de la semaine d'avant."""
+        if not self.tiles:
+            return
+        plu = any(semaine_pluvieuse(self.game_state, week - 1 - d) for d in range(COTES))
+        racines = cache(lambda: racines_du_jardin(self.game_state))   # un relevé, si besoin
+        x, y = _centre(self.tiles)
+        for tile in self.tiles:
+            sortir(self._eco(tile), seed, week + 1, plu, lambda tid=tile.tile_id: racines()[tid],
+                   (tile.origin_x_cm - x, tile.origin_y_cm - y))

@@ -37,7 +37,6 @@ from fields.population import Carpophore
 from fields.population.perception import CARPO_DENS_REF, CARPO_PAR_PLOT
 from fields.fongique import (REGISTRE_FONGIQUE, COMESTIBLE, VENENEUX, MORTEL,
                              PSYCHEDELIQUE, IMMANGEABLE)
-from sim.champignon_role import racines_du_jardin, pluie_semaine_precedente
 from sim.champignon_voix import champignons_nommes
 from sim.vigueur import spend, nourrir, vigueur_max
 from sim import nourriture, vision
@@ -59,26 +58,15 @@ def _manges(game_state: dict, tile_id) -> set:
     return {(r, c, s) for t, r, c, s in mem["cles"] if t == tile_id}
 
 
-def carpophores_tuile(game_state: dict, tile, pluie_prec: bool | None = None,
-                      racines: dict | None = None):
-    """(carpophores VISIBLES non mangés, racines par plot) d'une tuile — exactement
-    l'échantillonnage du snapshot (semaine de l'horloge moteur, pluie de la semaine
-    d'avant, niches d'hôtes), moins ce que le jardinier a mangé cette semaine.
-    `racines` = `racines_du_jardin(…)`, partagé par un balayage de tuiles ; None → relevé."""
-    if pluie_prec is None:
-        pluie_prec = pluie_semaine_precedente(game_state)
-    eco = game_state["eco"][tile.tile_id]
-    if not pluie_prec:
-        racines = {}
-    else:
-        racines = (racines or racines_du_jardin(game_state))[tile.tile_id]
-    week_in_year = ((game_state["week"] - 1) % 52) + 1
-    carpos = sample_carpophores(eco, game_state["seed"], week_in_year, pluie_prec, racines)
+def carpophores_tuile(game_state: dict, tile) -> list:
+    """Carpophores VISIBLES et non mangés d'une tuile : ce que le tick a fait sortir
+    (`fields/sous_sol/sorties.py`), moins ce que le jardinier a mangé cette semaine."""
+    carpos = sample_carpophores(game_state["eco"][tile.tile_id], game_state["seed"])
     carpos += _debug_tuile(game_state, tile.tile_id)
     manges = _manges(game_state, tile.tile_id)
     if manges:
         carpos = [k for k in carpos if (k.row, k.col, k.slot) not in manges]
-    return carpos, racines
+    return carpos
 
 
 def _debug_tuile(game_state: dict, tile_id) -> list:
@@ -117,7 +105,7 @@ def manger_carpophore(game_state: dict, player: str, tile, r: int, c: int,
     `{applied, gain, perte, vision, espece_nommee, message}` — `vision` ∈ {None,
     "vision", "overdose"} ; `espece_nommee` = clé si le joueur la connaît, sinon None
     (la vue ne doit pas apprendre le nom par le geste)."""
-    carpos, _ = carpophores_tuile(game_state, tile)
+    carpos = carpophores_tuile(game_state, tile)
     k = next((k for k in carpos if (k.row, k.col, k.slot) == (r, c, slot)), None)
     if k is None:
         return {"applied": False, "gain": 0.0, "perte": 0.0, "vision": None,

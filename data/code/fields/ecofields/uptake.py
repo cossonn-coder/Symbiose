@@ -81,9 +81,11 @@ class UptakeMixin:
 
     def reseau_au_plot(self, r: int, c: int, nom: str = "racines") -> float:
         """Densité (0 à 1) d'un réseau de champignons au plot. Le SEUL endroit qui choisit :
-        en pleine terre, le réseau demandé (`fields/sous_sol/reseaux.py`) ; dans un pot, où
-        aucun n'avance, le `mycelium` de son substrat, comme avant."""
-        return self.mycelium.data[r][c] if self.en_pot else self.reseaux[nom][r][c]
+        en pleine terre, le réseau demandé (`fields/sous_sol/reseaux.py`), celui du bois étant
+        `mycelium` ; dans un pot, où aucun n'avance, le `mycelium` de son substrat, comme avant."""
+        if self.en_pot or nom == "bois":
+            return self.mycelium.data[r][c]
+        return self.reseaux[nom][r][c]
 
     @property
     def bonus_phosphore(self) -> float:

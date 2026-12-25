@@ -102,3 +102,17 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 ### DEC-30 — Les réseaux ne fructifient pas tous ensemble : chacun son moment, chaque coin aussi
 - **État** : prise le 2026-12-23
 - **Pourquoi** : demandé par Nico ; aujourd'hui, tout sort la même semaine.
+
+### DEC-48 — Les champignons sortent par côté du jardin, un côté par semaine : on garde ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : DEC-30 voulait un délai tiré au sort pour chaque coin. Mesuré : après trois semaines de pluie, tous les délais sont passés et presque tout le jardin sort à la fois, ce que DEC-30 voulait éviter. Le jardin est donc coupé en trois côtés, vus de son centre ; chacun a son tour une semaine sur trois, s'il a plu depuis le précédent. Résultat : 3 ou 4 tuiles au plus sur 8 la même semaine [deux ans, graines 42, 7, 2026, une partie chacune].
+- **Options** : A, garder les trois côtés ; B, revenir au tirage par coin, et accepter que tout sorte ensemble après une longue pluie
+- **Conseil** : A. C'est le seul essai qui tient ta demande quelle que soit la graine du monde. Le risque est que le tour de rôle se remarque : à regarder en jeu.
+- **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
+
+### DEC-49 — Dix fois plus de cèpes et d'amanites, et bien moins d'armillaires : on garde ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : les champignons des arbres suivent maintenant le réseau des racines, plein presque partout, au lieu du réseau du bois. On en compte 900 contre 85, dont 273 amanites phalloïdes, mortelles, contre 26 ; l'armillaire tombe à 140 contre 262 et nourrit moins [champignons × semaines, neuf graines ensemble, deux ans, une partie chacune]. Chaque coin de 3 m n'en montre pourtant qu'une fois en deux ans.
+- **Options** : A, garder ; B, allonger le repos du réseau des arbres pour en voir moins ; C, garder les cèpes et rendre les amanites plus rares
+- **Conseil** : A. Avant, un cèpe demandait du bois mort, ce qui n'avait pas de sens. Un sous-bois plein de cèpes et d'amanites mêlés apprend à les distinguer avant de manger. Changer d'avis plus tard ne coûte qu'un chiffre.
+- **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.

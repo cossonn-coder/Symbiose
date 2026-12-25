@@ -31,7 +31,8 @@ from fields.ecofields import BOIS_PAR_CM, ECRASER_FRAG_BOOST   # litière `bois`
 from fields.ecofields.litiere import diam_pondere, BOIS_DIAM_DEFAUT   # grosseur du bois déposé (⑦bis)
 from fields.ecofields import VITALITE_STEP   # pas d'érosion de vitalité (écimage NET, sprint santé ①)
 from fields.ecofields import BECHAGE_MALUS, GRELINETTE_GAIN   # deltas structure du sol des gestes (physico-chimie ⑧)
-from fields.ecofields import BECHAGE_MYCELIUM_MALUS   # quantum de réseau fongique cassé par le bêchage (mycélium ⑤, event-driven)
+# from fields.ecofields import BECHAGE_MYCELIUM_MALUS   # quantum de réseau cassé par le bêchage (mycélium ⑤), remplacé par `couper`
+from fields.sous_sol.reseaux import couper   # la bêche vide les quatre réseaux de champignons (réseaux ③)
 from fields.ecofields import PAILLAGE_DOSE   # dose de mulch d'un geste `pailler` (équilibre invasion ③)
 from fields.ecofields.constants import DOSE_ARROSAGE   # ce qu'un arrosage pose sur le FEUILLAGE (réf. de normalisation de l'aspersion ③) — bas de couche, évite le cycle engine→actions
 from fields.sous_sol import DOSE_MM, verser   # ce qu'il verse dans la TERRE, en mm (trois profondeurs ④)
@@ -687,16 +688,17 @@ def becher(game_state: dict, player: str, eco, r: int, c: int) -> bool:
     """Biner / bêcher — retourner la terre (spec §3.2). Action BINAIRE, coût FAIBLE
     (geste rapide, « fausse bonne idée »). Effet : tue la faune du sol → retire un
     quantum de `lombric` (④d ; ex-`vers_de_terre`), abaisse le `microbiome` local de
-    `BECHAGE_MICROBIOME_MALUS`, tasse la `structure_sol` ET **casse le réseau
-    fongique** → retire un quantum `BECHAGE_MYCELIUM_MALUS` de `mycelium` (mycélium ⑤,
-    §1.2, EVENT-DRIVEN). Tout-ou-rien : appliqué seulement si payé.
+    `BECHAGE_MICROBIOME_MALUS`, tasse la `structure_sol` ET **coupe les quatre réseaux
+    de champignons** de la parcelle (`fields/sous_sol/reseaux.couper`), qui reviendront
+    depuis le bord intact. Ce qu'elle tranche se lit AVANT le geste, par `part_coupee`.
+    Tout-ou-rien : appliqué seulement si payé.
 
     Pédagogie « visuel AVANT santé » (CONCEPTION_VIE_MACRO §5) : la chute de
     `lombric` fait DISPARAÎTRE des sprites de vers — feedback viscéral immédiat —
     *avant* la dette différée `microbiome ↓ → uptake ↓ → vigueur ↓` des plantes. Le
-    réseau cassé enlève AUSSI le boost saprophyte/mycorhize/liant (les carpophores
-    régressent) → DOUBLE peine pédagogique vs `grelinette` qui, lui, PRÉSERVE
-    `mycelium` (réseau intact). Le mycélium est EVENT-DRIVEN ici, jamais via le champ
+    réseau cassé enlève AUSSI le boost saprophyte/mycorhize/liant (les champignons
+    visibles disparaissent avec lui) → DOUBLE peine pédagogique vs `grelinette` qui, lui,
+    ne touche à aucun réseau. La coupe est EVENT-DRIVEN ici, jamais via le champ
     `disturbance` (bruit de succession environnemental, ≠ travail joueur, §1.2). Le
     joueur découvre le bon outil par la conséquence (philo #1/#6, sans sermon).
     Renvoie True si le geste a été pleinement payé (et donc appliqué)."""
@@ -706,7 +708,10 @@ def becher(game_state: dict, player: str, eco, r: int, c: int) -> bool:
     eco.populations["lombric"].add(r, c, -DENSITE_PAR_SPRITE)
     eco.microbiome.add(r, c, -BECHAGE_MICROBIOME_MALUS)
     eco.structure_sol.add(r, c, -BECHAGE_MALUS)   # semelle de tassement (⑧, version sobre §2.2)
-    eco.mycelium.add(r, c, -BECHAGE_MYCELIUM_MALUS)   # casse le réseau fongique (⑤, miroir des malus ci-dessus)
+    # Réseaux fongiques ③ : un quantum de 0,5 laissait 0,2 d'un réseau à 0,7. Une terre
+    # retournée ne garde aucun fil (DEC-23). Avant :
+    # eco.mycelium.add(r, c, -BECHAGE_MYCELIUM_MALUS)
+    couper(eco, r, c)
     return True
 
 

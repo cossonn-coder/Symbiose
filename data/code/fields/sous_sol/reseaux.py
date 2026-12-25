@@ -78,6 +78,24 @@ def reseaux_hors_tuile() -> dict:
     return {"reseaux": dict.fromkeys(_ETATS, 0.0)}
 
 
+def part_coupee(eco, r: int, c: int) -> float:
+    """Ce que la bêche trancherait dans cette parcelle, de 0 à 1 : le plus dense des trois
+    réseaux à fils blancs. À lire AVANT le geste. Le parasite n'y compte pas : ses cordons sont
+    noirs, et ce n'est pas lui qu'on perd en bêchant."""
+    return max(eco.reseau_au_plot(r, c, nom) for nom in ("racines", "humus", "bois"))
+
+
+def couper(eco, r: int, c: int) -> None:
+    """La bêche : elle retourne la terre, et plus aucun fil n'y tient, parasite compris. Reste ce
+    qu'ils mangeaient : le bois mort, la souche (`HOTES`), l'humus. Ils reviendront donc, depuis
+    le bord intact."""
+    for fiche in FICHES.values():
+        if fiche.champ is None:
+            eco.reseaux[fiche.nom][r][c] = 0.0
+        else:
+            eco.get_field(fiche.champ).set(r, c, 0.0)
+
+
 def avancer(sous_sol, sucres: dict, affaiblis: dict) -> None:
     """Une semaine pour tous les réseaux du jardin. `sucres` et `affaiblis` :
     `{cellule: [apports]}`, ce que versent les plantes hôtes et ce qu'offrent les racines des

@@ -1031,6 +1031,8 @@ COLONISATION_SEED    = 0.05   # part de colonisation ensemencée dans `mycelium`
 # casse aussi le réseau fongique (double peine pédagogique), là où `grelinette`
 # PRÉSERVE (ne touche pas `mycelium`). Add d'un négatif clampé à 0 par le GridField →
 # no-op si le réseau est déjà nul. PLACEHOLDER, calibrage post-test (§1.2).
+# Gardé pour mémoire : depuis les réseaux fongiques ③, la bêche vide les quatre réseaux
+# (`fields/sous_sol/reseaux.couper`). Personne ne le lit plus.
 BECHAGE_MYCELIUM_MALUS = 0.5
 
 # --- Conditions initiales riches & hétérogènes (D56, sprint bugs d'émergence ①) ---

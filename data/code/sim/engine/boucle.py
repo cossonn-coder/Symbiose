@@ -22,7 +22,7 @@ mixins frères (croissance.py / mortalite.py / decompo.py).
 Depuis le sprint SOUS-SOL COMMUN, la partie « par tuile » se fait en deux passes :
 `passe_milieu.py` (étapes 2 → 6) puis `passe_vivant.py` (9 → 17). Entre les deux, les
 racines de TOUTES les tuiles donnent et prennent ensemble : effets hebdo (7) et exsudats
-(8b) dans `apports.py`, prélèvement (8) dans `prelevement.py`, champignons (8c) dans
+(8b) dans `apports.py`, prélèvement (8) dans `prelevement.py`, champignons (8c, 8d) dans
 `reseaux.py`.
 """
 
@@ -269,6 +269,9 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, ReseauxMixin, Mort
         # 8c. Les réseaux de champignons avancent d'une semaine, de proche en proche. Ce que
         #     les racines y ont trouvé cette semaine a été lu en 8, sur leur état d'avant.
         self._avancer_reseaux()
+        # 8d. Les champignons qui sortent. Ici, où les racines n'ont plus bougé depuis leur
+        #     relevé : chercher les hôtes n'ouvre aucune cellule de terre neuve. Rien au journal.
+        self._sortir_champignons(seed, week)
         # Racines vues par le campagnol (13b) et, en fin de saison, par la mémoire du sol
         # (17) et la terre lassée (17a).
         self._figer_racines(appetence_racinaire,

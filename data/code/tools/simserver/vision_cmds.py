@@ -20,7 +20,7 @@ from __future__ import annotations
 from sim import vision
 from sim import voix_etres as VE
 from sim.engine import saison_de
-from sim.champignon_role import racines_du_jardin, role_carpophore
+from sim.champignon_role import role_carpophore
 from fields.fongique import REGISTRE_FONGIQUE
 from fields.sous_sol import jardin_du_monde
 from .maitrise_pont import _CLE_DE_NOM
@@ -61,8 +61,8 @@ class VisionCmdsMixin:
                 and 0 <= r < eco.rows and 0 <= c < eco.cols):
             return {"ok": False, "error": f"plot invalide : ({r!r}, {c!r})"}
         if espece in REGISTRE_FONGIQUE:
-            role = role_carpophore(eco, racines_du_jardin(gs)[tile.tile_id], r, c)
-            phrases = VE.phrases_champignon(role, tile, r, c, gs["seed"], week)
+            phrases = VE.phrases_champignon(role_carpophore(espece), tile, r, c, gs["seed"],
+                                            week)
         elif espece in (eco.populations or {}):
             phrases = VE.phrases_bete(espece, tile, eco, r, c, gs["seed"], week)
         else:

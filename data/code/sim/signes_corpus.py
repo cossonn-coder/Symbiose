@@ -281,14 +281,15 @@ FAUNE_ROLE: dict[str, str] = {
     "osmie":      "butine les premiers fruitiers",
 }
 
-# Le carpophore AVANT apprentissage (sans le nom « champignon »), et son rôle LOCAL
-# une fois appris. Codes = ceux du snapshot (`sim/champignon_role.py`) : `b` bois
-# frais au plot, `r` racines vivantes au plot, `h` sinon (l'humus).
+# Le carpophore AVANT apprentissage (sans le nom « champignon »), et ce que fait le RÉSEAU
+# qu'il montre, une fois appris. Codes = ceux du snapshot (`sim/champignon_role.py`) : bois,
+# racines, humus, parasite.
 CHAMPIGNON_VU = "petit chapeau pâle sorti de la litière humide"
 CHAMPIGNON_ROLE: dict[str, str] = {
     "b": "décompose le bois mort",
     "r": "relie les racines",
     "h": "lie l'humus",
+    "p": "ronge les arbres affaiblis",
 }
 
 # Voix « plante saine » (§2.6) : sans signe VISIBLE, l'info-bulle décrit tout de même
@@ -360,7 +361,7 @@ NOURRITURE: dict[str, str] = {
     "abondante":  "nourriture abondante",
 }
 
-# RÉSEAU d'un carpophore = densité mycélienne du plot (déjà au snapshot) : « dense »
+# RÉSEAU d'un carpophore = densité de SON réseau au plot (déjà au snapshot) : « dense »
 # dès que le plot est PLEIN (`fields.population.perception.CARPO_DENS_REF`, borne
 # émise par `cmd_legende` — pas recopiée ici, ce corpus n'importe rien).
 RESEAU: dict[str, str] = {

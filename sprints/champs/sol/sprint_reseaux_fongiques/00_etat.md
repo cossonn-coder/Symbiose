@@ -2,6 +2,12 @@
 Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_nourriture_racines`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
 **Exigences** : EX-23 à EX-31, EX-45 ; EX-20 à rejouer (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
+## À DIRE À NICO (tronçon 03)
+1. **Bien plus de cèpes et d'amanites.** Champignons des arbres : 900 contre 85 avant ; dedans, 273 amanites phalloïdes (mortelles) contre 26, et 327 tue-mouches (vision) contre 16 [champignons × semaines, neuf graines, deux ans, une partie chacune].
+   Leur réseau est plein presque partout, donc trois champignons par parcelle au lieu d'un. Chaque coin de 3 m n'en montre pourtant qu'une fois tous les deux ans. Pour en voir moins : allonger `repos` dans la fiche `RACINES`.
+2. **L'armillaire se fait rare et petit** : 140 contre 262, et 0,5 de Vigueur par champignon contre 2,6 [mêmes parties]. Il ne sort plus sur tout bois mort, seulement là où vit le parasite. Sans forêt (graine 42) : aucun en deux ans, contre 1 avant.
+3. **Les champignons sortent par côté du jardin**, un côté par semaine. C'est ce qui empêche tout de sortir ensemble. À regarder en jeu : est-ce que ça paraît naturel ?
+
 ## À DIRE À NICO (tronçon 02)
 1. **Moins de trèfle et de bambou.** À cinq ans, 192 / 128 / 222 pieds des deux contre 412 / 267 / 439 avant ; les autres espèces, elles, gagnent : 221 / 205 / 159 pieds contre 182 / 188 / 139 [graines 42, 7, 2026, une partie chacune].
    Un réseau plein multiplie par 2,5 la prise de phosphore de tout le monde, et le haut du sol se vide : 0,67 / 0,68 / 0,69 à cinq ans contre 0,92 / 0,86 / 0,90. Avec l'ancien bonus (0,4), près des deux tiers du recul du trèfle disparaissent [semaine 104, mêmes graines].
@@ -10,6 +16,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_n
    (sans trèfle ni bambou, 10 / 8 / 11 % contre 8 / 7 / 12). Et l'été elle se VOIT davantage : 9 / 11 / 19 % l'an 3 contre 4 / 5 / 6 [semaines 14 à 26, graines 42, 7, 2026, une partie chacune]. DEC-45 dit de ne rien régler.
 3. **Après la bêche de mars, le réseau ne revient pas en 40 semaines sur les tuiles S et SE**, aux trois graines, alors qu'elles sont plantées. S : 2 à 4 des 11 parcelles du bord n'ont pas de plante, et le rang n'offre au réseau que 0,45 de ce qu'il lui faut ; SE : presque tout est planté, mais le rang offre 0,6 sur une terre assez
    sèche [moyennes de 26 semaines, trois graines]. Exigence EX-25 laissée telle quelle : la tuile bêchée décide du résultat.
+   **Corrigé au 03** : ces mesures bêchaient semaine 11, fin mai. Bêchées en vrai mars (semaine 1), S revient 6 fois sur 6 et SE 5 sur 6 [42, 7, 2026, deux moitiés, vraie bêche]. Rien à trancher.
 4. **Le pommier de la tuile S reste juste sous 0,6 de nourriture à la graine 42** (0,585), malgré le réseau et l'allée enrichie. Aux deux autres : 0,608 et 0,618.
 
 ## Tronçons
@@ -17,7 +24,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_n
 |---|---|---|---|
 | 01 | `01_quatre_reseaux.md` | INCHANGÉ `895fbf92…` | fait |
 | 02 | `02_echange_et_parasite.md` | re-figé `4babb180…`, le SEUL du sprint | fait |
-| 03 | `03_beche_et_sorties.md` | INCHANGÉ (gestes et perception) | à faire |
+| 03 | `03_beche_et_sorties.md` | INCHANGÉ `4babb180…` | fait |
 | 04 | `04_pont_et_bancs.md` | INCHANGÉ, pont `0.6.56` | à faire |
 | 05 | `05_vue_godot.md` | INCHANGÉ | à faire |
 
@@ -106,10 +113,59 @@ microbiome 0,138 contre 0,113, 80 plantes contre 108 [monde du golden, une grain
 - **Contrôles adaptés, aucun seuil déplacé** : ceux qui imposaient `mycelium` aux racines ou au parasite imposent le bon réseau (`test_parasite`, `test_caracteres_sol`, `test_campagnol_uptake`, `test_racines_donnent`, `test_mineraux`, `test_sous_sol`, `test_mycelium` en pot). `test_pourpre` C part sans réseau, comme avant lui.
   Au pont, `cause_pourpre` se compte fin novembre et non mi-novembre : au premier automne, 22 / 19 / 30 % de plantes pourpres au lieu de 37 / 35 / 48 [graines 42, 7, 2026, une partie chacune]. L'allée dans `test_mineraux` : 0,6 au lieu de 0,4, sa nouvelle valeur.
 
+## Valeurs après le 03
+**Golden `4babb180…`, population `3540e405…`, vigueur 137/137 : inchangés.** Pont `0.6.55` inchangé, aucun fichier C# touché.
+Champignons mis à part, le pont envoie exactement la même chose qu'avant pendant 80 semaines [`full`, graines 42, 7, 2026, une partie chacune, `perf` écarté].
+
+## Ce que le 03 a posé (à lire avant le 04)
+- **Bêche** : `fields/sous_sol/reseaux.couper` met les quatre réseaux de la parcelle à 0 ; le bois mort, la souche et l'humus restent. **`part_coupee(eco, r, c)`**, de 0 à 1, se lit AVANT `becher` : c'est ce que le 04 envoie. Le parasite n'y compte pas, ses cordons sont noirs.
+- **Sorties** : `fields/sous_sol/sorties.py` décide, étape 8d du tick ; `eco.sorties` = `[[r, c, espèce]]`, `eco.reserves[réseau]` = semaines de repos par coin de 3 m. La perception ne fait que lire. Les conditions de chaque réseau sont dans sa fiche (`Sortie`).
+- **Trois côtés** : le jardin est coupé en trois, vu de son centre ; chacun sort une semaine sur trois, s'il a plu depuis la dernière fois, soit 0 à 2 semaines après la pluie. Un côté ne touche jamais plus de 4 tuiles sur 8 [100 graines, test].
+- **Pour le 04** : le réseau d'un champignon = `REGISTRE_FONGIQUE[espèce].reseau`. Le 6ᵉ champ a un quatrième code, `p` « ronge les arbres affaiblis » ; la légende l'envoie déjà, la vue le lit sans changement. `reseau_au_plot(r, c, "bois")` marche maintenant en pleine terre.
+
+| Fiche | densité | terre, °C | eau | repos | à l'ouverture |
+|---|---|---|---|---|---|
+| racines | 0,9 | 8 à 18 | 0,5 | 104 semaines | au hasard |
+| bois | 0,12 | −5 à 7 | 0,5 | 4 | au hasard |
+| humus | 0,08 | 4 à 18 | 0,4 | 90 | pleine |
+| parasite | 0,03 | 3 à 18 | 0,4 | 13 | au hasard |
+
+## Écarts au kickoff 03
+- **Le délai n'est pas tiré au sort par coin de 3 m, et n'est pas dans la fiche : il vient du côté du jardin.** Tiré au sort, il ne tenait pas EX-31 : après trois semaines de pluie, tous les délais tombent. Un premier réglage, bon sur les trois graines hors moteur, tenait par chance : 5, 3 et 5 tuiles au vrai moteur, et trop de tuiles dans 21 parties
+  sur 36 avec d'autres tirages. Le meilleur réglage cherché sur six tirages en ratait encore 25 sur 108 sur des tirages neufs. Avec les trois côtés : 0 sur 108 [hors moteur, neuf graines, 12 tirages neufs].
+- Un quatrième rôle, `p` : aucun des trois ne disait vrai pour l'armillaire. Il a son texte et ses deux phrases sous vision.
+- Une parcelle qui sort montre au moins un champignon : avec l'ancien calcul, un réseau à moins de 0,23 en montrait zéro.
+- Retirés, leur travail étant passé au tick : `pluie_semaine_precedente` et l'ancien `role_carpophore` (ce qu'on trouve sous le champignon). `CARPO_MYCEL_MIN`, `CARPO_HUMIDE_MIN` et `BECHAGE_MYCELIUM_MALUS` restent pour mémoire. `carpophores_tuile` rend une liste, plus un couple.
+
+## Mesures du 03 [`full`, automate éteint, une partie par graine]
+| Champignons × semaines, semaines 27 à 39 (humus / bois / racines / parasite) | 42 | 7 | 2026 |
+|---|---|---|---|
+| An 1, avant (jeu du 02, ancienne règle) | 0 / 1 / 1 / 1 | 1 / 3 / 0 / 1 | 0 / 16 / 0 / 9 |
+| An 1, après | 2 / 2 / 0 / 0 | 19 / 17 / 12 / 9 | 9 / 18 / 0 / 3 |
+| An 2, avant | 6 / 6 / 2 / 0 | 24 / 20 / 1 / 23 | 33 / 33 / 12 / 33 |
+| An 2, après | 30 / 18 / 96 / 0 | 14 / 32 / 54 / 29 | 15 / 42 / 24 / 5 |
+| Tuiles qui sortent la même semaine, au plus, avant puis après | 4 puis 3 | 7 puis 3 | 8 puis 4 |
+
+- **EX-31** : 4 tuiles au plus, aussi sur six autres graines (1, 2, 3, 99, 314, 12345), contre 6 à 8 avant sur cinq d'entre elles [deux ans]. Calendriers distincts : à l'automne 2 de la graine 42, humus en semaines 83, 85, 86, bois de 84 à 88, racines en 83 et 84.
+- **Le jardin ne se vide pas** : des champignons 34 semaines sur 105 contre 20 [moyenne, neuf graines]. Vigueur à cueillir en deux ans : 511 contre 469 [même moyenne]. L'hiver, un peu moins de champignons du bois : 729 contre 882 [neuf graines ensemble]. Le polypore ne sort pas, ni avant ni après [mêmes parties].
+- **EX-23**, vraie bêche sur la moitié de chaque tuile, chaque moitié à son tour : aucun champignon de l'humus sur la moitié bêchée, 12 essais sur 12 ; au moins un sur l'autre moitié d'une tuile, 11 sur 12 [42, 7, 2026, bêche semaine 1 ou 11]. L'échec : graine 42, moitié droite, semaine 11.
+- **EX-25** : 0,0 juste après. Rang du bord à la moitié du côté intact en 12 à 36 semaines, avant le troisième rang : **47 tuiles sur 48** en bêchant semaine 1, 37 sur 48 en bêchant semaine 11 (S jamais, SE une fois sur deux) [trois graines, deux moitiés, 40 semaines].
+- **EX-27** : aucune baisse, quatre réseaux, toutes les parcelles [42, 7, 2026].
+- **Temps d'une semaine** : 888 / 920 / 950 ms contre 900 / 916 / 934 avant ; les sorties seules, 4 à 6 ms, 0,4 à 0,6 % [80 semaines, graines 42 / 7 / 2026, une partie chacune, les six lancées ensemble].
+- **Suites** : toutes jouées sauf `test_epaisseur_500ans`. Sept rouges, les mêmes qu'au départ avec les mêmes messages : `test_infobulle_vivant` (son bloc des rôles est vert), `test_peripherie`, et dans `bancs` `test_biotique`, `test_liane_relais`, `test_verger_mur`, `test_acces_gestes`, `test_nucleation`. `test_sim_server` 484/484.
+  Neuve : `test_sorties` 43/43 ; dix-neuf fautes mises exprès dans une copie, toutes attrapées.
+- **Contrôles adaptés, aucun seuil déplacé** : `test_mycelium` (M, N) et `test_fongique` (F) passent par la sortie du tick ; pluie, chaleur, eau, densité et saison sont dans `test_sorties`. `test_vision`, `test_nourriture`, `test_corps`, `test_infobulle_vivant` suivent les nouvelles signatures et le rôle `p`.
+- **Tailles** (code pur) : `sorties.py` 61, `test_sorties.py` 263, `sim/engine/reseaux.py` 54, `perception.py` 124. En vigilance, déjà avant : `container.py` 344 (342), `gestes.py` 327, `serialize.py` 382 (385).
+
+## Découvertes du 03, à placer
+- **EX-23 et EX-25, pour le 04 et la vérification** : bêcher en mars, c'est ouvrir `full` avec `week: 1`. Par défaut le jeu ouvre semaine 10, fin mai, et S ne revient plus. Pour EX-23, la tuile O est la plus sûre : 6 essais sur 6 en bêchant semaine 1.
+- **`creuser` ne coupe aucun réseau.** Non touché, hors du kickoff.
+- **Un jardin qu'on vient d'ouvrir n'a aucun champignon avant la première semaine jouée** : la sortie se décide dans le tick.
+
 ## Découvertes du 02, à placer
 - **Le phosphore du haut baisse d'année en année**, avant comme après, et plus vite maintenant (point 1 d'À DIRE À NICO). Il ralentit sans s'arrêter à cinq ans : 0,82, 0,72, 0,71, 0,67 en fin d'an 2 à 5 [graine 42]. Pour `sprint_releve_vivaces`.
 - **EX-29 au 04** : terre à 0,5 de l'équilibre en phosphore. À 0,35, les deux carrés restent pourpres jusqu'au bout ; à 1, aucun [graine 42].
-- **EX-25 au 03 et au 04** : choisir la tuile bêchée ou le dire. N revient en 12 à 14 semaines, au ras du plancher de 12 ; S et SE jamais en 40.
+- **EX-25 au 03 et au 04** (mesuré au 03, vraie bêche) : choisir la tuile bêchée ou le dire. N revient en 12 à 14 semaines, au ras du plancher de 12 ; S et SE jamais en 40.
 - **EX-23 au 03** : au premier automne, 19 / 13 / 9 parcelles d'humus à plus de 0,2 contre 13 / 5 / 3 avant le réglage de l'eau [semaine 39].
 
 ## Découvertes du 01, à placer
@@ -148,8 +204,10 @@ Le détail est dans `02_echange_et_parasite.md`. Le 02 est le dernier tronçon q
 ## Ce que le joueur perdrait (à garder sous les yeux)
 1. **La vie du sol** : réglé au 02. `EXSUD_REGIME_REF` recalé, écart de 1 % au plus à deux ans, de −4 à +11 % à cinq ans [graines 42, 7, 2026, une partie chacune].
 2. **Le bois mort, le BRF et le compost n'aident plus les racines voisines à prendre leur phosphore.** C'était voulu par `conception_mycelium_interconnexions.md` ; DEC-19 donne ce rôle au réseau des racines. Le bois garde ses autres effets.
-3. **Sans forêt au bord du monde, le parasite se fait rare** : le pourridié et l'armillaire (D111) aussi. La graine 42 n'a pas de forêt ; 7 et 2026 en ont. Mesuré au 01 : il ne s'éteint pas, mais ne tient que 2 parcelles sur 1188 après cinq ans [graine 42, une partie, plus de 0,2]. Au 02 : 4 parcelles, aucun arbre attaqué après l'an 2 [même graine]. À remesurer au 03.
+3. **Sans forêt au bord du monde, le parasite se fait rare** : le pourridié et l'armillaire (D111) aussi. La graine 42 n'a pas de forêt ; 7 et 2026 en ont. Mesuré au 01 : il ne s'éteint pas, mais ne tient que 2 parcelles sur 1188 après cinq ans [graine 42, une partie, plus de 0,2]. Au 02 : 4 parcelles, aucun arbre attaqué après l'an 2 [même graine]. Au 03 : aucun armillaire en deux ans [même graine].
 4. **Moins de trèfle et de bambou, et plus de feuilles pourpres visibles l'été** (02) : points 1 et 2 d'« À DIRE À NICO ».
+5. **L'armillaire, et la nourriture qu'il donnait** (03) : point 2 d'« À DIRE À NICO ». Un champignon d'un réseau clairsemé est plus petit et nourrit moins ; il y en a davantage, et la récolte totale tient.
+6. **Un même coin ne montre plus ses champignons à chaque pluie** (03) : humus et arbres se reposent près de deux ans.
 
 ## §REPRISE
-02 relu et commité le 2026-12-25. **Prochain geste : tronçon 03** (`03_beche_et_sorties.md`), golden `4babb180…` INCHANGÉ. Lire d'abord « Ce que le 02 a posé » et « Découvertes du 02 ».
+03 relu et commité le 2026-12-25 (DEC-48 : trois côtés ; DEC-49 : champignons des arbres). **Prochain geste : tronçon 04** (`04_pont_et_bancs.md`), golden `4babb180…` INCHANGÉ. Lire d'abord « Ce que le 03 a posé » et « Découvertes du 03 ».

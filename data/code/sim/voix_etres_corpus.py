@@ -68,7 +68,7 @@ BETE: dict[str, tuple[str, ...]] = {
              "Ce coin de jardin me convient."),
 }
 
-# --- Champignons (rôle local du réseau, codes de `sim/champignon_role`) ----------
+# --- Champignons (rôle du réseau qu'ils montrent, codes de `sim/champignon_role`) --
 CHAMPIGNON: dict[str, tuple[str, ...]] = {
     "b": ("Je défais ce bois mort, fibre à fibre. Rendez-moi encore du bois.",
           "Je mange ce qui est tombé, et je le rends au sol."),
@@ -76,6 +76,8 @@ CHAMPIGNON: dict[str, tuple[str, ...]] = {
           "Je parle aux racines ; elles me paient en sucre."),
     "h": ("Je colle les grains de terre ensemble. Ne me retournez pas.",
           "Je vis dans l'humus ; chaque coup de bêche me déchire."),
+    "p": ("J'attends qu'un arbre faiblisse. Ses racines d'abord, la souche ensuite.",
+          "Un arbre qui va bien ne me laisse pas entrer."),
 }
 
 # Noms d'affichage des éléments nutritifs (thème `faim`).

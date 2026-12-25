@@ -9,7 +9,7 @@ import heapq
 from dataclasses import dataclass
 
 from fields.noise import _hash_noise
-from fields.fongique import especes_de_saison, candidates_du_plot, choisir_espece
+from fields.fongique import REGISTRE_FONGIQUE
 from fields.population.field import PopulationField
 
 
@@ -211,29 +211,22 @@ def peindre_presence(field: PopulationField, seed: int) -> list[SpriteSample]:
 # ---------------------------------------------------------------------------
 # PERCEPTION — carpophores échantillonnés (sprint mycélium ④ ; espèces : D111 ③)
 # ---------------------------------------------------------------------------
-# Les carpophores (champignons VISIBLES) sont de la PERCEPTION PURE, dérivée du
-# champ `mycelium` — AUCUN état propre, recalculés à chaque snapshot (comme la vie
-# macro). Zéro RNG (hash spatial déterministe), zéro retour sur la simulation →
-# golden-NEUTRES (le CHAMP fait tout, le carpophore ne nourrit ni ne décompose).
+# Les carpophores (champignons VISIBLES) sont le fruit d'un réseau de champignons du sol. QUI
+# sort, OÙ et QUAND se décide dans le tick, une fois par semaine (`fields/sous_sol/sorties.py`,
+# réseaux fongiques ③) : la pluie, la chaleur, l'eau et la réserve de chaque réseau y sont
+# lues. Ici on ne fait que MONTRER `eco.sorties` — lecture pure, zéro RNG, rappelée autant de
+# fois qu'on veut dans la semaine (snapshot, manger, vision) sans rien changer.
 #
-# 📖 D111 ③ — « après la pluie », et plus seulement l'automne. Un carpophore est
-# l'organe reproducteur d'un réseau qui attend un signal d'eau : il perce ~3 jours
-# après une bonne pluie. Au pas hebdomadaire : il est visible la semaine qui SUIT
-# une semaine de pluie (l'appelant, couche `sim`/pont, sait lire la météo — la
-# couche `fields` ne l'importe pas, règle de couches). La SAISON n'est plus un gate
-# global : chaque espèce a sa fenêtre (`fields/fongique.py`), et l'ESPÈCE est
-# déduite de la niche du plot (bois, humus, racines d'hôte).
+# La densité, elle, se lit maintenant : une parcelle bêchée depuis le tick n'a plus de fils,
+# donc plus de champignon.
 
 _SALT_CARPOPHORE = 0x2AF001       # canal _hash_noise dédié (décorrélé des guildes)
-# Seuils recalibrés au ③ (D111) sur le monde `full` APRÈS le bilan hydrique ① et
-# le bois mort ② [3 graines × 156 sem., 1 run chacune] : le réseau plafonne vers
-# 0,45 (médiane ~0,002) → 0,30 ne laissait fructifier qu'une poignée de plots, et
-# une année sèche (graine 7, humidité médiane ~0,9) presque rien. 0,20 / 1,2 :
-# un réseau franc sur un sol encore frais la semaine qui suit la pluie.
-CARPO_MYCEL_MIN  = 0.20           # seuil de densité mycélienne sous lequel rien ne fructifie
-CARPO_HUMIDE_MIN = 1.2            # humidité (échelle [0,3]) sous laquelle pas de fructification
+# Seuils d'avant les quatre réseaux (D111 ③), quand un seul champ les portait tous, pour
+# mémoire : chaque fiche a les siens (`fields/sous_sol/fiches_reseaux.Sortie`).
+# CARPO_MYCEL_MIN  = 0.20         # seuil de densité mycélienne sous lequel rien ne fructifie
+# CARPO_HUMIDE_MIN = 1.2          # humidité (échelle [0,3]) sous laquelle pas de fructification
 CARPO_PAR_PLOT   = 3              # nb max de carpophores par plot (saturation visuelle)
-CARPO_DENS_REF   = 0.70           # densité mycélienne au-delà de laquelle le plot est plein
+CARPO_DENS_REF   = 0.70           # densité du réseau au-delà de laquelle le plot est plein
 
 
 @dataclass(frozen=True)
@@ -244,53 +237,28 @@ class Carpophore:
     slot: int          # index dans le plot (0..n-1)
     x_frac: float      # position dans le plot ∈ [0,1], INDÉPENDANTE de la semaine
     y_frac: float
-    densite: float     # densité mycélienne locale [0,1] (pilote la taille du sprite)
+    densite: float     # densité de SON réseau au plot [0,1] (pilote la taille du sprite)
     espece: str = ""   # clé de `fields.fongique.REGISTRE_FONGIQUE` (D111 ③)
 
 
-def sample_carpophores(eco, seed: int, week_in_year: int, pluie_prec: bool,
-                       racines: dict | None = None) -> list[Carpophore]:
+def sample_carpophores(eco, seed: int) -> list[Carpophore]:
     """
-    Échantillonne les carpophores VISIBLES du champ `mycelium`. PURE & déterministe :
-    lecture seule, positions par hash spatial indépendant de la semaine → golden-NEUTRE.
+    Les carpophores VISIBLES de la tuile : ce que le tick a fait sortir (`eco.sorties`), là où
+    le réseau de l'espèce tient toujours. PURE & déterministe, positions par hash spatial
+    indépendant de la semaine → golden-NEUTRE.
 
-      pluie_prec : la semaine PRÉCÉDENTE a été pluvieuse (calculé par l'appelant) ;
-      racines    : plot `(r, c)` → labels (familles/noms) des racines vivantes qui
-                   l'exploitent, `"!"`-préfixés si l'hôte est affaibli
-                   (`sim.champignon_role.racines_par_plot`). None = aucune racine.
-
-    Conditions, par plot : pluie la semaine d'avant ; mycelium ≥ CARPO_MYCEL_MIN ;
-    humidite ≥ CARPO_HUMIDE_MIN ; au moins une espèce EN SAISON dont la niche est
-    offerte au plot (sinon rien : un réseau sans niche ne fructifie pas). Espèce =
-    départage par hash spatial entre les candidates.
-    Nombre = floor(CARPO_PAR_PLOT × min(1, mycelium / CARPO_DENS_REF)).
+    Nombre = CARPO_PAR_PLOT × min(1, densité / CARPO_DENS_REF), au moins un : l'humus d'un jeune
+    jardin est clairsemé, et une sortie qui ne montrerait rien viderait une réserve pour rien.
     """
-    mycel = getattr(eco, "mycelium", None)
-    if mycel is None or not pluie_prec:
-        return []
-    cles = especes_de_saison(week_in_year)
-    if not cles:
-        return []
-    racines = racines or {}
-    tas = frozenset(s.plot for s in (getattr(eco, "structures", None) or []))
-    vide = frozenset()
     carpos: list[Carpophore] = []
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            d = mycel.at_plot(r, c)
-            if d < CARPO_MYCEL_MIN:
-                continue
-            if eco.humidite.at_plot(r, c) < CARPO_HUMIDE_MIN:
-                continue
-            esp = choisir_espece(
-                candidates_du_plot(eco, r, c, racines.get((r, c), vide), cles, tas),
-                seed, r, c)
-            if esp is None:
-                continue
-            n = int(CARPO_PAR_PLOT * min(1.0, d / CARPO_DENS_REF))
-            for slot in range(n):
-                x = _hash_noise(seed, _SALT_CARPOPHORE + slot, r, c)
-                y = _hash_noise(seed, _SALT_CARPOPHORE + _SLOT_Y_OFFSET + slot, r, c)
-                carpos.append(Carpophore(
-                    row=r, col=c, slot=slot, x_frac=x, y_frac=y, densite=d, espece=esp))
+    for r, c, espece in eco.sorties:
+        d = eco.reseau_au_plot(r, c, REGISTRE_FONGIQUE[espece].reseau)
+        if d <= 0.0:
+            continue
+        n = max(1, int(CARPO_PAR_PLOT * min(1.0, d / CARPO_DENS_REF)))
+        for slot in range(n):
+            x = _hash_noise(seed, _SALT_CARPOPHORE + slot, r, c)
+            y = _hash_noise(seed, _SALT_CARPOPHORE + _SLOT_Y_OFFSET + slot, r, c)
+            carpos.append(Carpophore(
+                row=r, col=c, slot=slot, x_frac=x, y_frac=y, densite=d, espece=espece))
     return carpos

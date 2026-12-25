@@ -110,7 +110,7 @@ def _carpophore(gs, tag):
     tile = gs["tiles"][0]
     esp = next(k for k, v in REGISTRE_FONGIQUE.items() if v.comestibilite == (tag,))
     CM.pousser_debug(gs, tile.tile_id, 0, 0, esp)
-    k = next(k for k in CM.carpophores_tuile(gs, tile)[0] if k.espece == esp)
+    k = next(k for k in CM.carpophores_tuile(gs, tile) if k.espece == esp)
     return tile, k
 
 

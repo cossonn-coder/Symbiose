@@ -222,6 +222,6 @@ def phrases_bete(cle: str, tile, eco, r: int, c: int, seed: int, week: int,
 
 
 def phrases_champignon(role: str, tile, r: int, c: int, seed: int, week: int) -> list[str]:
-    """Un champignon dit son rôle local (`sim/champignon_role`, b/r/h)."""
+    """Un champignon dit ce que fait son réseau (`sim/champignon_role`, b/r/h/p)."""
     variantes = CHAMPIGNON.get(role, CHAMPIGNON["h"])
     return [_variante(variantes, seed, week, f"{tile.tile_id}|champi|{r}|{c}", role)]
