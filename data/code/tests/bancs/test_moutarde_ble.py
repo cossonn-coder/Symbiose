@@ -13,8 +13,9 @@ EX-29 et EX-30), joués par le pont, gestes compris.
 42, 7, 2026, une partie chacune]. Au printemps de l'an 2, réseau rendu égal des deux côtés,
 l'écart ne bouge pas ; azote rendu égal, il tombe à 8 / 16 / 7 %. Cet azote ne vient pas de ce
 que la moutarde aurait pris : rendu égal à la fin des deux cultures, il laisse l'écart à 20 / 35 /
-20 %. Il vient de la paille du blé : la même litière des deux côtés, et il tombe à 9 / 11 / 5 %.
-Le pourpre, lui, vient du réseau et du phosphore : les deux rendus égaux, l'écart disparaît.
+20 %. Il vient de la paille du blé : la même litière des deux côtés, et il tombe à 8 / 14 / 4 %.
+Le pourpre, lui, vient du réseau : rendu égal au printemps, il passe de 112 / 101 / 112 pieds ×
+semaines à 21 / 2 / 29.
 
 Lancement (depuis data/code/) :  python3 -m tests.bancs.test_moutarde_ble [graine …]
 (les trois graines des exigences par défaut : 42 7 2026 ; `echange` en premier argument joue
@@ -32,11 +33,12 @@ from tools.simserver import SimServer
 
 DU, AU = 56, 78                    # EX-29 : semaines 4 à 26 de l'an 2
 SEUIL_EX28, SEUIL_EX29, SEUIL_EX30 = 0.5, 0.9, 0.8
-# Toutes les graines de la banque, coude à coude : le pire des douze semis essayés. Serrés, les
-# plantains d'après blé vident le phosphore du haut dans l'été, et l'écart se referme : 11 / 36 /
-# 11 % [graines 42, 7, 2026], mais sous 10 % à 10 des 17 graines jamais vues pendant le réglage,
-# et du mauvais côté à la 11. En damier, 16 sur 17 tiennent ; à neuf pieds, 9 sur 9.
+# Toutes les graines de la banque, coude à coude : le pire des douze semis essayés. Le réseau
+# livrait alors du phosphore même aux plantes rassasiées ; serrés, les plantains d'après blé
+# vidaient le haut dans l'été, et l'écart de sucres se refermait : sous 10 % à 10 graines sur 17,
+# du mauvais côté à la 11. Depuis qu'il ne livre que ce qui manque (DEC-53), il tient partout.
 SERRES = TOUT[:2 * len(PLANTAINS)]
+GRAINE_SERREE = 11                 # la pire en semis serré, avant comme après DEC-53
 GRAINE_GEL = 5                     # son ciel gèle fort en semaine 3 : tout le semis y passerait
 _results = []
 
@@ -205,6 +207,7 @@ def main(args) -> int:
         test_couvert(graine)
     if len(graines) > 1:
         test_rotation(GRAINE_GEL)
+        test_rotation(GRAINE_SERREE, SERRES)
     n_ok = sum(ok for _, ok in _results)
     print(f"\n[test_moutarde_ble] {n_ok}/{len(_results)} OK")
     return 0 if n_ok == len(_results) else 1

@@ -119,9 +119,9 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 
 ### DEC-50 — Après la moutarde, pourquoi le plantain démarre-t-il moins bien ?
 - **État** : prise le 2026-12-25
-- **Pourquoi** : deux causes, et la première écrite ici était fausse. **Les sucres** : le blé laisse trois à quatre fois plus de paille que la moutarde, et cette paille rend son azote tout l'automne ; paille et humus rendus égaux, l'écart tombe de −22, −33 et −21 % à −9, −11 et −5 %. Ce n'est donc pas surtout l'azote que la moutarde a pris. **La couleur** : sans champignons des racines, le plantain rougit faute de phosphore, dans 70 essais sur 70 [banc, graines 42, 7, 2026 et d'autres, une partie chacune].
+- **Pourquoi** : deux causes, et la première écrite ici était fausse. **Les sucres** : le blé laisse trois à quatre fois plus de paille que la moutarde, et cette paille rend son azote tout l'automne ; paille et humus rendus égaux, l'écart tombe de −22, −33 et −21 % à −8, −14 et −4 %. Ce n'est donc pas surtout l'azote que la moutarde a pris. **La couleur** : sans champignons des racines, le plantain rougit faute de phosphore, dans 66 essais sur 66 [banc, 22 graines, une partie chacune, après DEC-53].
 - **Options** : A, dire les deux causes dans l'encyclopédie ; B, faire peser aussi le réseau sur les sucres
-- **Conseil** : A pour l'explication. Reste un défaut du jeu, traité à part : dix-huit plantains serrés effacent l'écart (DEC-53).
+- **Conseil** : A pour l'explication. Le défaut du jeu qui effaçait l'écart quand dix-huit plantains sont serrés est réglé à part (DEC-53).
 - **Réponse de Nico** : pas encore vue ; conseil suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
 
 ### DEC-51 — Les champignons du bois protègent bien une souche au banc, moins bien au jardin : on corrige ?
@@ -145,3 +145,11 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - **Options** : A, changer le moteur, ce qui re-fige le golden une fois de plus ; B, garder le moteur, et EX-29 ne tient que quand les plantains sont espacés ; C, abandonner la partie « sucres » d'EX-29 et ne garder que les feuilles pourpres
 - **Conseil** : A. Une plante rassasiée qui continue de vider la terre n'a pas de sens, et le changement répare aussi deux défauts déjà dits : le phosphore qui baisse chaque année et le rouge d'été. Son prix est un bambou plus envahissant, que le sprint de la relève doit freiner juste après. Il se défait en trois lignes.
 - **Réponse de Nico** : question posée le 25/12 à 13:29, pas de réponse à 13:59 ; conseil A suivi (sa règle du 2026-12-24, 30 minutes sans réponse), **à confirmer à la recette**.
+- **Fait et mesuré le 2026-12-25** : EX-29 tient dans 66 parties sur 66 [22 graines], au pire −12,5 %. **À savoir avant de confirmer** : le phosphore épargné va au bambou et au trèfle, pas aux autres plantes (117, 124 et 82 pieds d'autres espèces avant, 114, 124 et 77 après), et le plantain, déjà rare, manque au troisième été dans 2 parties sur 6 [sans jardiner, une partie par graine]. Le premier automne rougit deux à trois semaines plus tard.
+
+### DEC-54 — Une suite de tests du trèfle ne tenait qu'à un seul pied : on la reprend ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : elle veut que la colonie de trèfle survive au premier pied, mort vers deux ans, mais elle regardait à six ans, dans un seul monde sans levée de graines. À cet âge, la colonie tient 8 fois sur 12 avant DEC-53 et 7 fois sur 12 après [une partie par graine] : le hasard décidait. À quatre ans, elle est là 12 fois sur 12, avant comme après.
+- **Options** : A, regarder à quatre ans, dans trois mondes ; B, garder six ans et chercher un moteur qui y tienne
+- **Conseil** : A. C'est ce que la suite voulait vérifier, et rien ne change dans le jeu. Aucune exigence de l'epic n'est touchée.
+- **Réponse de Nico** : pas encore vue ; prise par défaut le 2026-12-25 (règle « mesure mal posée »), **à confirmer à la recette**.

@@ -23,10 +23,10 @@ comptent en `step_week` joués depuis l'ouverture.
   sent que si l'azote lui manque. D'où une terre USÉE, qui n'a plus ni azote, ni phosphore dans
   le dessus. Partie avec tout son azote, elle ouvrait l'an 2 juste au seuil où un plantain
   commence à en manquer : la pluie de la graine et le nombre de pieds décidaient du résultat.
-  ⚠ Dix-huit pieds serrés les uns contre les autres : à certaines graines, l'écart de sucres
-  se referme. Le réseau plein vide le phosphore du dessus, même pour des plantains qui n'en
-  manquent pas, et ceux d'après blé en manquent à leur tour en été. Aucune terre de départ n'y
-  change rien sans effacer le pourpre (quinze essayées) : c'est le moteur, pas la scène.
+  Neuf pieds ou dix-huit, espacés ou serrés : la réponse est la même, parce qu'un réseau ne livre
+  que le phosphore qui manque (DEC-53). Quand il en livrait aussi aux plantes rassasiées, dix-huit
+  pieds serrés vidaient le dessus en un été, même après le blé, et l'écart de sucres se refermait
+  à certaines graines. Aucune terre de départ n'y changeait rien (quinze essayées).
 
 `moutarde_ble_couvert` — à quoi sert une terre couverte l'hiver ?
   Usage : `init config="moutarde_ble_couvert"` (semaine 24, septembre), 28 semaines sans

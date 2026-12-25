@@ -50,7 +50,8 @@ réseau de ses sucres selon le phosphore que la terre SEULE lui donne. La part c
 peut pas le dire : elle compte déjà ce que le réseau apporte (la plante cesserait de payer
 dès qu'il la sert, et le perdrait), et elle est plafonnée à 1 (une terre très riche ne se
 distinguerait pas d'une terre juste bonne). D'où une seconde somme, sans l'un ni l'autre,
-faite dans la même lecture des racines.
+faite dans la même lecture des racines. La part ci-dessus règle, elle, la LIVRAISON de la
+semaine d'après : le réseau ne donne que ce qui manque encore (DEC-53, `prelevement.py`).
 
 Lecture PURE (aucune mutation, zéro RNG — philo #3). Relue par la voix « faim » (③) :
 `nutrition_plante` rend aussi le nutriment limitant. Couche `sim` (lit `fields`).

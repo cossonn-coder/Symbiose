@@ -7,7 +7,7 @@ dans `tests/test_reseaux.py`.
   A. Paie     : pleine en terre pauvre, un dixième en terre riche, rien sans réseau.
   B. Compte   : ce que le réseau prend, la vie du sol ne le reçoit pas.
   C. Retour   : le réseau des racines donne du phosphore, le champignon du bois non ; un pot
-                garde l'ancien calcul ; l'allée compte.
+                garde l'ancien calcul ; l'allée compte. Il ne livre que ce qui manque (DEC-53).
   D. Moutarde : elle n'offre rien et ne reçoit rien.
   E. Bois     : il gagne la parcelle d'à côté, tuile voisine comprise, s'il y a du bois mort.
   F. Un an de moutarde ou de blé, puis du plantain (EX-28, EX-29), trois graines.
@@ -28,6 +28,7 @@ from plants.physiologie import parametres_bilan
 from plants.species import PlantainLanceole
 from sim.bilan import K_EXSUD, sucres_sous_terre
 from sim.engine import Engine
+from sim.engine.prelevement import Partage
 from sim.engine.racines import pression_parasite
 from sim.nutrition_plante import nourriture_et_echange, nutrition_plante
 from sim.semiologie import pourpre
@@ -141,6 +142,48 @@ def test_retour():
         lus.append((reseau_sous_racines(p, eco), nutrition_plante(p, eco)[2][1]))
     check("sous l'allée aussi, le réseau nourrit l'arbre du bord",
           lus[0][0] == 0.0 < lus[1][0] and lus[1][1] > lus[0][1], lus)
+
+
+def test_livraison():
+    print("\n[C] il ne livre que le phosphore qui manque (DEC-53)")
+    _, equilibre, _ = equilibre_roche("terre")
+    def terre(part, reseau):
+        """Un trèfle dans une terre douce à `part` de l'équilibre aux trois étages."""
+        eng, (p,) = _monde([(0, 0)], [(0, Clover, 3, 3)])
+        eco = _eco(eng)
+        eco.temperature_sol.fill(20.0)
+        _poser(eco, "racines", reseau)
+        eco.p.fill(part * equilibre)
+        for etage in eco.mineraux:
+            etage[1][:] = [[part * equilibre] * eco.cols for _ in range(eco.rows)]
+        return eng, eco, p
+    def demande(part, reseau, mesuree=True):
+        """Le phosphore du haut qu'il demande, la semaine d'après sa mesure (ou jamais mesuré)."""
+        eng, eco, p = terre(part, reseau)
+        if mesuree:
+            p.nutrition_sentie, _ = nourriture_et_echange(p, eco, {})
+        return sum(d[2] for d in Partage(sous_sol_du_monde(eng.game_state)).demander(p, eco))
+    check("rassasiée par la terre : pas un gramme de plus avec un réseau plein",
+          demande(2.0, 1.0) == demande(2.0, 0.0) > 0.0)
+    check("rassasiée grâce au réseau : son besoin, rien de plus",
+          demande(0.8, 1.0) == demande(0.8, 0.0) > 0.0)
+    vide, avant = demande(0.0, 1.0), demande(0.0, 1.0, mesuree=False)
+    check("affamée : autant qu'avant DEC-53, deux fois et demie son besoin",
+          vide == avant and abs(vide / demande(0.0, 0.0) - 1.0 - MYCO_P_BONUS) < 1e-9,
+          f"× {vide / demande(0.0, 0.0):.2f}")
+    lus = [demande(part, 0.5) / demande(part, 0.0) for part in (0.0, 0.2, 0.4, 0.6, 1.0)]
+    check("entre les deux, de moins en moins", lus == sorted(lus, reverse=True)
+          and len(set(lus)) == 5 and lus[-1] == 1.0, " ".join(f"{x:.2f}" for x in lus))
+    # Et dans le tick, étape 8 entière : la terre riche se vide aussi lentement avec que sans.
+    pris = []
+    for reseau in (0.0, 1.0):
+        eng, eco, _ = terre(2.0, reseau)
+        eng._prelever([[]], "ete", 14)                   # la première semaine le mesure
+        avant = sum(map(sum, eco.p.data))
+        eng._prelever([[]], "ete", 15)
+        pris.append(avant - sum(map(sum, eco.p.data)))
+    check("en jouant : une terre riche ne se vide pas plus vite sous un réseau plein",
+          abs(pris[1] / pris[0] - 1.0) < 1e-9, f"{pris[1]:.4f} contre {pris[0]:.4f}")
 
 
 def test_moutarde():
@@ -293,8 +336,8 @@ def test_parasite():
 
 def main() -> int:
     print("=== test_echange ===")
-    for test in (test_paie, test_compte, test_retour, test_moutarde, test_bois, test_rotation,
-                 test_parasite):
+    for test in (test_paie, test_compte, test_retour, test_livraison, test_moutarde, test_bois,
+                 test_rotation, test_parasite):
         test()
     rates = [n for n, ok in base._results if not ok]
     print(f"\n=== test_echange : {len(base._results) - len(rates)}/{len(base._results)} OK ===")

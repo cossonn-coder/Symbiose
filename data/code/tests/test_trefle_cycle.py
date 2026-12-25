@@ -62,7 +62,7 @@ def _meteo_labo(seed, week, pluie_forcee=False):
     return CALME, 15.0, 0.1
 
 
-def _colonie(annees: int):
+def _colonie(annees: int, graine: int):
     """Un trèfle fondateur en climat de laboratoire, sans germination spontanée.
     Renvoie (âge du fondateur à sa mort ou None, photo de la tuile à chaque fin d'année)."""
     _boucle.weather_state = _meteo_labo
@@ -77,7 +77,7 @@ def _colonie(annees: int):
     eco.seed_bank.germination_candidates = lambda *a, **k: []
     fondateur = tile.add_plant(Clover, 3, 3)
     engine = Engine({"tiles": [tile], "eco": {"T0": eco}, "scores": {},
-                     "current_player": "joueur_1", "week": 1, "log": []})
+                     "current_player": "joueur_1", "week": 1, "log": [], "seed": graine})
     age_mort, photos = None, []
     for sem in range(1, annees * 52 + 1):
         # D140 G ② : le labo n'a JAMAIS de pluie ; la colonie assèche le sol et, sans
@@ -95,15 +95,23 @@ def _colonie(annees: int):
 
 
 def test_pied_meurt_colonie_survit_deterministe():
-    annees = 6
-    age_mort, photos = _colonie(annees)
-    assert age_mort is not None, f"fondateur encore vivant après {annees} ans"
-    assert age_mort > Clover.longevity() * 0.7, f"mort trop tôt pour la vieillesse : {age_mort:.2f} ans"
-    trefles = [x for x in photos[-1] if x[0] == Clover.name]
-    assert trefles, "la colonie n'a pas survécu au fondateur"
-    assert _colonie(annees) == (age_mort, photos), "deux runs identiques divergent"
-    print(f"[trefle_cycle] fondateur mort à {age_mort:.2f} ans, "
-          f"{len(trefles)} pieds après {annees} ans")
+    """Le pied meurt vers deux ans ; quatre ans après le semis, la colonie est toujours là.
+
+    Pour mémoire, on la regardait à six ans, sur une seule graine. Sans levée de graines, rien ne
+    la renouvelle, et à cet âge elle tient ou non au hasard du monde : 8 fois sur 12 avant que le
+    réseau ne livre que le phosphore qui manque (DEC-53), 7 sur 12 après. Le contrôle ne tenait
+    qu'à un seul pied. À quatre ans, elle est là 12 fois sur 12, avant comme après."""
+    annees = 4
+    vues = {graine: _colonie(annees, graine) for graine in (42, 7, 2026)}
+    for graine, (age_mort, photos) in vues.items():
+        assert age_mort is not None, f"graine {graine} : fondateur vivant après {annees} ans"
+        assert age_mort > Clover.longevity() * 0.7, \
+            f"graine {graine} : mort trop tôt pour la vieillesse : {age_mort:.2f} ans"
+        trefles = [x for x in photos[-1] if x[0] == Clover.name]
+        assert trefles, f"graine {graine} : la colonie n'a pas survécu au fondateur"
+        print(f"[trefle_cycle] graine {graine} : fondateur mort à {age_mort:.2f} ans, "
+              f"{len(trefles)} pieds après {annees} ans")
+    assert _colonie(annees, 42) == vues[42], "deux runs identiques divergent"
 
 
 if __name__ == "__main__":

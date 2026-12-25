@@ -218,7 +218,8 @@ class PlantInstance:
     # Nourriture RESSENTIE (sous-sol commun ②) : (facteur de croissance, nutriment limitant,
     # parts N/P/K trouvées, phosphore de la même terre une fois douce), mesurée pour tout le
     # jardin juste après le prélèvement de la semaine (`sim/engine/prelevement.py`). Le
-    # facteur est lu plus tard dans le tick par la croissance, les parts par le pont (⑤).
+    # facteur est lu plus tard dans le tick par la croissance, les parts par le pont (⑤), et la
+    # semaine d'APRÈS par ce que le réseau des racines livre (DEC-53) : à sauver avec la plante.
     # None = jamais prélevé (plante née ce tick, plante en pot). Hors `_PLANT_ATTRS`.
     nutrition_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # L'ÉCHANGE avec le réseau des racines (réseaux fongiques ②), mesuré au même moment :

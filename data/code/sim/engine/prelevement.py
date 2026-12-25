@@ -20,8 +20,9 @@ La demande de minéraux d'une plante = son besoin (stade) × le poids de ses rac
 cellule × leur part à cet étage de terre, haut, milieu ou fond, comme pour l'eau.
   - En HAUT s'ajoute ce que la terre laisse prendre : acidité, air, structure, vie du sol,
     épaisseur, champignons des racines. Facteurs du sol et de la plante sont ceux de
-    `EcoFields.plant_uptake`, qui reste le calcul des pots. Une terre froide freine en plus
-    la prise du phosphore (DEC-28), en pleine terre seulement.
+    `EcoFields.plant_uptake`, qui reste le calcul des pots. En pleine terre seulement, le
+    froid freine la prise du phosphore (DEC-28), et les champignons n'en livrent que ce qui
+    manque encore (DEC-53).
   - DESSOUS, rien de tout cela (DEC-43) : chauler, aérer ou nourrir la vie du dessus n'aide
     que les racines du haut, 7 sur 10 pour une herbe, 5 sur 10 pour un arbre.
 Des racines rongées prennent moins aux trois étages.
@@ -75,6 +76,18 @@ class Partage:
         vie = UPTAKE["microbiome"].get(stade, 0.0)
         n, p, k = (BESOIN[nut].get(stade, 0.0) for nut in ("N", "P", "K"))
         gene = gene_du_reseau(plant)
+        # 📖 Le réseau ne LIVRE que ce qui manque encore (DEC-53) : la part de phosphore que la
+        # plante n'a pas trouvée la semaine d'avant, réseau compris. Rassasiée, elle prend son
+        # besoin et rien de plus ; à demi servie, la moitié de l'aide ; les mains vides, toute
+        # l'aide. Avant, un réseau plein lui faisait prendre deux fois et demie son besoin, faim
+        # ou pas : dix-huit plantains serrés vidaient la terre en un été.
+        # Elle PAIE sur autre chose, ce que la terre SEULE lui donne (`sucres_sous_terre`) : si
+        # elle comptait l'aide, elle cesserait de payer dès qu'on la sert, et perdrait son
+        # réseau. Les deux s'accordent quand même : s'il lui manque quoi que ce soit, la terre
+        # seule ne suffit pas, et elle offre au moins quatre dixièmes de la paie pleine.
+        # Jamais mesurée (elle vient de naître, ou de quitter son pot) : toute l'aide.
+        trouve = plant.nutrition_sentie and plant.nutrition_sentie[2]
+        manque = 1.0 - trouve[1] if trouve else 1.0
         ronge = plant.root_herbivory_memory
         tolerance = plant.plant_class.root_loss_tolerance_base
         possibles = etages_de(plant)
@@ -87,8 +100,9 @@ class Partage:
                 poids *= facteur_racinaire(ronge, tolerance, myco)
             g0, g1, g2 = possibles[etages]
             haut, milieu, fond = poids * g0 * asphyxie, poids * g1, poids * g2
+            # Pour mémoire, livraison d'avant : haut * p * sol_p * (1.0 + MYCO_P_BONUS * myco)
             demande = (haut * vie, haut * n * sol_n,
-                       haut * p * sol_p * (1.0 + MYCO_P_BONUS * myco), haut * k * sol_k,
+                       haut * p * sol_p * (1.0 + MYCO_P_BONUS * myco * manque), haut * k * sol_k,
                        milieu * n, milieu * p, milieu * k, fond * n, fond * p, fond * k)
             recues.append(demande)
             demandes.append(demande)

@@ -983,7 +983,9 @@ LIANT_K            = 0.0005 # apport glomaline à `om_stable`/sem à mycelium=1 
 # doit compter. À 0,4, l'échange ne lui rapportait presque rien [essai du sous-sol, graines
 # 42, 7, 2026, `epic_sous_sol/dossiers/05_champignons.md`]. Un pot n'a pas ce réseau :
 # le `mycelium` de son substrat garde l'ancien réglage (patron `UPTAKE_MICRO_BONUS`).
-MYCO_P_BONUS       = 1.50   # pleine terre : prise de P jusqu'à × 2,5 sous un réseau plein
+# En pleine terre, le réseau ne livre que ce qui manque encore à la plante (DEC-53) :
+# `(1 + bonus·réseau·manque)`, dans `sim/engine/prelevement.py`. Un pot ne règle rien.
+MYCO_P_BONUS       = 1.50   # pleine terre : jusqu'à × 2,5, réseau plein et plante affamée
 MYCO_P_BONUS_POT   = 0.40   # pot : jusqu'à × 1,4 dans un substrat colonisé
 
 # --- Herbivorie RACINAIRE du campagnol → perte d'UPTAKE (sprint santé & résilience ③, §3) ---
