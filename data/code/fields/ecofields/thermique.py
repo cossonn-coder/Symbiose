@@ -74,9 +74,11 @@ def tick_thermique(eco, saison: str, nebulosite: float = 0.0) -> None:
 
 
 def _couvert_nuit(eco, r: int, c: int) -> float:
-    """Couvert nocturne du plot ∈ [0,1] : litière + neige + écran posé (cf. ci-dessous)."""
+    """Couvert nocturne du plot ∈ [0,1] : litière + neige + écran posé + PAILLE (cf.
+    ci-dessous). La paille est le geste `pailler` (`eco.paillage`, 0,6 par dose, relève des
+    vivaces ③, EX-39) : la notice de `t_min_nuit_at` la promettait, elle n'y était pas."""
     return min(1.0, eco.om_fresh_at(r, c) / LITIERE_REF + eco.snow
-               + eco.couvert_at(r, c))
+               + eco.couvert_at(r, c) + eco.paillage.at_plot(r, c))
 
 
 def t_min_nuit_at(eco, r: int, c: int, t_air: float, nebulosite: float) -> float:
@@ -125,8 +127,9 @@ def t_min_nuit_type_at(eco, r: int, c: int, t_air: float, nebulosite: float) -> 
         T_min_nuit = T_air − RAYONNEMENT_NOCTURNE · (1 − couvert) · (1 − nébulosité)
 
     - `couvert` = litière locale normalisée `min(1, om_fresh_at/LITIERE_REF)` PLUS
-      le manteau neigeux `eco.snow` (⑦) PLUS l'écran POSÉ `eco.couvert_at` (voile/
-      cloche, effondrement météo ③) : un sol nu rayonne à plein, un sol paillé,
+      la paille posée (`eco.paillage`, geste `pailler`) PLUS le manteau neigeux
+      `eco.snow` (⑦) PLUS l'écran POSÉ `eco.couvert_at` (voile/cloche,
+      effondrement météo ③) : un sol nu rayonne à plein, un sol paillé,
       enneigé OU voilé garde sa chaleur. Sous un bon manteau/voile (couvert→1) il
       sature à 1 → `T_min_nuit → T_air` : neige et voile PROTÈGENT du gel (effet
       igloo). `couvert_at` = 0.0 tant qu'aucune couverture n'est posée → terme neutre,

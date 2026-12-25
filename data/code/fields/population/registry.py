@@ -17,7 +17,8 @@ from plants.caracteres import FAMILLES_ANTHERES_PORICIDES
 from plants.couleurs import (preferences, preference_couleur,
                              BLEU, VIOLET, JAUNE, ROSE, ROUGE, ORANGE, BLANC)
 from fields.population.resources import (
-    _foliage_grid, _monoculture_grid, _limace_food_grid, _rosee_humide_litiere_grid,
+    _feuillage_puceron, _feuillage_chenille,
+    _monoculture_grid, _limace_food_grid, _rosee_humide_litiere_grid,
     _foliage_solanaceae_grid, _solanaceae_grid, _soil_food_grid, _undisturbed_grid,
     _mycelium_signal, _litter_grid, _rav_fruit_signal, _espece_grid, _stability_grid,
     _auxiliaire_habitat_grid, _undisturbed_structure_grid, _merle_food_grid,
@@ -95,7 +96,7 @@ def build_population_specs() -> list[TrophicSpec]:
     return [
         TrophicSpec(
             name="puceron", category="ravageur", salt=_SALT_PUCERON,
-            resource_fn=_foliage_grid, habitat_fn=_monoculture_grid,
+            resource_fn=_feuillage_puceron, habitat_fn=_monoculture_grid,
             # Prédateurs nommés (④c) + syrphe_larve (pont ⑤, déjà résolu).
             predators=("coccinelle", "chrysope", "syrphe_larve"),
             daylen_min=10.0, daylen_full=13.0,   # fenêtre estivale
@@ -482,13 +483,14 @@ _FORAGER_BOURDON  = ForagerParams(n_max=8,  substeps=6, perception=2, deposit=0.
 _FORAGER_OSMIE    = ForagerParams(n_max=5,  substeps=4, perception=2, deposit=0.6, recharge=0.5)
 
 # Ponts de cycle de vie PAR TYPE (§D, tronçon ⑤). La chenille (→ papillon) mange le
-# FEUILLAGE (`_foliage_grid`, même ressource que le ravageur — elle s'ajoute à la
-# pression d'herbivorie) ; la syrphe_larve (→ syrphe) prédate le RAVAGEUR
+# FEUILLAGE des plantes de son menu (`_feuillage_chenille` : ortie, choux, arbres des bois),
+# donc le papillon pond là où elle trouvera à manger ; elle s'ajoute à la pression
+# d'herbivorie. La syrphe_larve (→ syrphe) prédate le RAVAGEUR
 # (`_ravageur_grid` — elle est le symétrique bénéfique). Fenêtres de PONTE estivales
 # (placeholders §D.5). L'abeille n'a pas de pont (nid hors sol).
 _BRIDGE_PAPILLON = LifeCycleBridge(
     larva="chenille", larva_nourrie="chenille_nourrie", adult="papillon",
-    resource_fn=_foliage_grid, daylen_min=11.0, daylen_full=13.0)
+    resource_fn=_feuillage_chenille, daylen_min=11.0, daylen_full=13.0)
 _BRIDGE_SYRPHE = LifeCycleBridge(
     larva="syrphe_larve", larva_nourrie="syrphe_larve_nourrie", adult="syrphe",
     resource_fn=_ravageur_grid, daylen_min=10.5, daylen_full=12.5)

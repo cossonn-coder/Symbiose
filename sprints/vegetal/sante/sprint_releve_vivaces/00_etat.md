@@ -7,7 +7,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | Ordre | Kickoff | Golden | État |
 |---|---|---|---|
 | 1 | `02_touffes.md` | **re-figé** `b15789df…` → `1d723f99…` ; population et vigueur INCHANGÉES | fait (2026-12-25) |
-| 2 | `03_gel_et_menu.md` | **re-figé, certain**, population aussi : les morsures changent | à faire |
+| 2 | `03_gel_et_menu.md` | **re-figé** `1d723f99…` → `de264f49…`, population `cd64e005…` → `f2bbf3db…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 3 | `01_graines_et_places.md` | **re-figé, certain** : 9 recrues de trèfle et 1 d'achillée dans le smoke. Population : possible | à faire |
 | 4 | `04_dix_ans_et_faune.md` | INCHANGÉ par la faune ; re-figé seulement si un réglage change | à faire |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
@@ -102,5 +102,87 @@ tapis planté), `mineraux_pont` (deuxième automne : au premier hiver, 4 pourpre
 - **Il gagne** : le trèfle et le bambou n'avalent plus le jardin ; le bambou, l'ortie, la menthe et le framboisier passent sous l'allée ; un coup de bêche au bord, une fois l'an, les arrête ; moins de plantes rouges ou assoiffées l'été ; une terre qui se vide moins vite.
 - **Il perd** : deux à quatre fois moins de plantes à la fin de l'an 1, près de moitié moins à la fin de l'an 5 ; les tapis de trèfle ; un gel tardif peut faire disparaître trèfle et bambou, jusqu'au 03 ; l'ombre n'arrête plus fraisier, violette et framboisier ; la rougeur « terre pauvre » ne se voit plus avant la troisième ou la quatrième année.
 
+## Tronçon 03 : fait (2026-12-25)
+**Où** : `fields/population/menu.py` (neuf, la table et sa lecture), `resources.py` et `registry.py` (la nourriture suit le menu), `sim/effects/herbivorie.py` (la bouchée, `facteur_gout`), `plants/base/familles.py` (`marge_souche_gel`,
+`marge_souche()`), `sim/engine/reponse_thermique.py` (`_marge_mort`), `fields/ecofields/thermique.py` (la paille dans `_couvert_nuit`), `sim/temps_impose.py` (gel imposé à 1,6). Textes rendus faux : signes `gel` et `effondre`, voix « gelée au
+cœur », goût des feuilles, geste `pailler`, fiches de la limace et du papillon.
+**Empreintes** : golden `1d723f99f419cbcf3b55f8b8ef7fa8682dc46546e10c2338f7bfa505331b2f32` → `de264f491327c2beaf1f4511cd798545c4524eece631800e8edca3e6eecd0155` ; population `cd64e0052f27d5882f4bf10a1cd1c675fa498a1929f7b40a99d562e6e492c461` →
+`f2bbf3dbd3783ec71d19ebee42a5daa5f51e4f67bf4c73156adeb0159e62fe50`. Raison : les ravageurs mordent et se nourrissent selon leur menu, plus selon notre goût. Preuve : l'ancien goût et l'ancien menu (toutes parts à 1) remis en mémoire dans le
+moteur d'aujourd'hui redonnent `1d723f99…` et `cd64e005…` au bit près, marge de souche et paille neuves comprises. Le gel n'y touche donc pas du tout.
+
+**Avant et après, trois ans, sans jardiner** [une partie par graine, 42, 7, 2026, avant et après lancés ensemble] :
+| À la fin de l'année | An 1 | An 2 | An 3 |
+|---|---|---|---|
+| Plantes | 77, 58, 61 → 78, 61, 64 | 125, 133, 105 → 130, 141, 112 | 194, 224, 108 → 210, 242, 138 |
+| Espèces | 38, 36, 38 → 39, 36, 38 | 34, 35, 35 → 37, 37, 36 | 32, 34, 31 → 35, 36, 34 |
+| Trèfle | 6, 7, 4 → 6, 7, 5 | 10, 10, 9 → 11, 14, 11 | 20, 12, **0** → 22, 24, **14** |
+| Bambou | 2, 2, 2 → 2, 2, 2 | 3, 3, 3 → 3, 5, 3 | 6, 5, **0** → 6, 6, **4** |
+| Fraisier | 0, 2, 3 → 1, 4, 4 | 0, 0, 2 → 4, 6, 7 | 0, 0, 2 → 7, 14, 6 |
+| Violette | 2, 2, 1 → 2, 2, 1 | 1, 1, 0 → 2, 1, 1 | 0, 1, 0 → 2, 1, 2 |
+| Menthe | 2, 1, 2 → 2, 2, 2 | 0, 0, 0 → 1, 1, 0 | 0, 0, 0 → 0, 1, 0 |
+| Thym | 1, 1, 1 → 1, 1, 1 | 1, 0, 0 → 1, 0, 1 | 0, 0, 0 → 0, 0, 0 |
+| Lavande | 1, 1, 1 → 1, 1, 1 | 1, 1, 1 → 1, 1, 1 | 0, 1, 1 → 1, 1, 1 |
+| Morts de gel | 0, 3, 1 → 0, 3, 0 | 0, 1, 2 → 0, 0, 2 | 7, 0, 49 → 7, 0, 33 |
+| Morts d'herbivorie | 3, 4, 1 → 2, 2, 3 | 4, 11, 3 → 3, 3, 3 | 6, 4, 5 → 8, 1, 5 |
+
+- **Vivaces d'ouverture perdues au bout de trois ans** : 6, 5, 7 avant ; 3, 1, 4 après. Restent perdues : le thym partout, la menthe et la myrtille (42 et 2026), le framboisier (2026).
+- **La faune tient** : puceron, limace, papillon et tous les auxiliaires à 4 % près, chaque été et chaque automne. **La chenille baisse** : 24, 18, 24 → 6, 4, 6 le premier automne, puis 35, 35, 22 → 26, 28, 15 le troisième [somme des
+  densités du jardin entier] : elle ne vit plus que de ses plantes, et l'ortie est rare à l'ouverture. **Le doryphore** passe de 9, 11, 10 à 6, 7, 6 ; il disparaît après l'an 1 avec les Solanacées, avant comme après.
+- **Temps** moyen d'une semaine : 832, 875, 765 ms avant ; 830, 893, 770 après [six parties ensemble sur la VM].
+- **Banc `allee`**, graines 1 et 5, nuit à −17 °C en semaine 3 : la consoude perd tout et vit, réserves intactes ; un an après elle a 96 % de ses feuilles. Avant, elle mourait. Le figuier meurt toujours (D131).
+
+**Les exigences**, mesurées par `mesures/gel_et_menu.py` [graines 42, 7, 2026, un essai chacune] :
+- **EX-37** tenue. Feuillage mangé en 26 semaines : la chenille prend 0,78 à l'ortie pour 0,13 au thym et 0,08 à la lavande (6 et 10 fois plus) ; la limace 0,65 au basilic pour 0,13 au thym (5 fois). Avant : 0,49 à l'ortie pour 1,82 au thym.
+  **Marge mince si l'on compte le feuillage qui MANQUE plutôt que celui qui est mangé** : 3,8 fois au lieu de 6 pour la chenille graine 42, le thym y perd aussi des feuilles d'autre chose [seuil 4]. À regarder au 05 en montant le banc.
+- **EX-38**, gel imposé, an 2, pieds du jeu (fraisier, menthe, bambou) ; entre parenthèses, le jardin témoin sans gel :
+  | Semaine affichée | Feuillage perdu | Vivants 8 semaines après |
+  |---|---|---|
+  | 1 | 88, 75, 88 % | 20/20, 22/23, 23/25 (20/20, 22/23, 24/25) |
+  | 2 | 82, 75, 86 % | 20/20, 21/23, 23/25 (20/20, 22/23, 24/25) |
+  | 3 | 75, 72, 80 % | 20/20, 21/23, **22/25** (20/20, 22/23, 24/25) |
+
+  Tenue semaines 1 et 2, au pire 91 % [marge 1 point]. **Pas tenue semaine 3 graine 2026** : 88 %.
+- **EX-39** tenue en moyenne : 39, 46, 52 points de feuilles sauvées semaine 1 ; 56 à 63 semaine 2 ; 59 à 68 semaine 3 [7 ou 8 paires de voisins par graine, posées à l'ouverture]. **Par paire, pas toujours** : 3 paires sur 22 ne montrent rien, ou
+  l'inverse. Graine 7, le pied « nu » de deux d'entre elles pousse sous une litière épaisse (1,9 et 2,9), qui protège mieux qu'une dose de paille sur terre claire.
+
+**Pour le testeur** (`verif/ex_gel.py` joue la semaine 3) : prendre la semaine affichée 2, ou la 1 en tenant compte de la boucle (voir 05, point 5) ; pour EX-39, deux voisins à la même litière, sur terre claire.
+
+### Ce qui n'est pas tenu : EX-29, d'un sprint précédent, a perdu sa marge
+**Deux suites vertes avant sont rouges, laissées telles quelles, seuils et menu non retouchés** : `test_echange` (3 contrôles) et `tests.bancs.test_moutarde_ble` (2 contrôles, semis serrés de 18 plantains, graines 42 et 11). Toutes disent « le
+plantain gagne au moins 10 % de sucres en moins après la moutarde ».
+| Sucres du plantain après la moutarde [une partie par graine, 42, 7, 2026] | Avant | Après | Sans aucune chenille, ancien moteur et neuf |
+|---|---|---|---|
+| Banc `moutarde_ble`, 9 plantains (l'exigence EX-29) | −22, −33, −21 % | **−11, −15, −15 %** | −14, −17, −13 % |
+| `test_echange`, terre tenue pauvre | −13, −18, −15 % | **−4, −8, −8 %** | −4, −8, −7 % |
+
+- **Cause prouvée** : la moutarde attire le papillon, ses chenilles restent sur le carré l'an 2 et mangeaient le plantain ; côté blé, il n'y en a aucune. Le réseau de champignons, lui, fait le même effet qu'avant. L'écart d'EX-29 était donc en
+  bonne part une affaire de chenilles, pas de réseau, et personne ne l'avait vu.
+- **EX-29 passe encore** telle qu'elle est écrite, mais de justesse graine 42 [marge 1 point].
+- **À trancher par l'orchestrateur**, pas ici : (a) accepter l'effet du réseau tel qu'il est et revoir ces cinq contrôles ; (b) le renforcer, sprint des champignons ; (c) mettre le plantain au menu de la chenille : c'est vrai dans la nature
+  (les mélitées y pondent), et à 1 le banc remonte à −17, −24, −26 %, mais l'exigence jugerait de nouveau des chenilles, et le semis serré de la graine 11 reste à −4 %.
+
+**Suites** : 206 suites et les 34 sections du pont, toutes sauf `test_epaisseur_500ans`. Rouges : les deux ci-dessus, et six déjà connues avec les mêmes échecs qu'avant. La septième, `test_biotique` (`bancs`), plantait faute de plante hôte ; elle passe maintenant, 12/12 [cause non cherchée]. `tests.diag_morts_field` ne démarre pas, avant non plus : un outil resté à
+l'ancienne signature de la météo. Contrôles adaptés sans toucher à un seuil : `test_herbivorie_atteinte` mesure la chenille sur la moutarde, plus sur le haricot, qui n'est pas à son menu. `test_faune_dediee` perd un import mort.
+`test_temps_impose` gagne deux contrôles sur le gel. Neuf : `test_gel_et_menu`, 37 contrôles.
+
+### Réglé autrement que prévu
+- **Le gel imposé est à la force 1,6 (−14 °C), pas 2 (−18 °C)** : à 2, le pied paillé perd tout comme le pied nu, l'écart tombe entre −5 et 0 point semaines 1 et 2, et EX-39 ne peut pas tenir. Une dose de paille gagne au mieux 4,8 °C, et une
+  feuille passe de tout à rien en 4 °C.
+- **Tomate et poivron ajoutés au menu.** Retirer le goût de l'espèce leur ôtait leur défense : la tomate mourait d'herbivorie 9, 7 et 8 fois l'an 1 (2, 3, 1 avant), et 0, 7 et 4 pieds sur 16 portaient des fruits (7, 13, 11 avant). La limace n'y prend
+  plus que 0,4, le doryphore 0,4 aussi (sa plante est la pomme de terre, absente du catalogue). Revenu à 11, 14 et 12 pieds avec fruits.
+- **Thym et lavande à 0,1 pour la chenille aussi** : la table de l'essai les laissait à la part par défaut, 0,15.
+
+### Découvertes
+- **L'essai de dix ans nourrissait mal les arbres** : sa table ne lisait que le catalogue des herbacées, donc pommier, chêne ou bouleau y prenaient la part par défaut (0,15) au lieu du 1 écrit. Le jeu applique la valeur écrite : les chiffres de
+  chenille de l'essai ne se recopient pas.
+- **La litière compte autant que la paille** contre le gel : elle le faisait déjà. Un sol couvert de feuilles mortes vaut un sol paillé.
+
+### À DIRE À NICO
+- **Il gagne** : les vivaces repartent après un gel de printemps, trèfle et bambou ne disparaissent plus ; deux fois moins de vivaces posées perdues en trois ans ; pailler avant une nuit de gel sauve vraiment des feuilles ; chaque ravageur a ses
+  plantes, et ses fiches le disent ; fraisiers et violettes tiennent.
+- **Il perd** : quatre fois moins de chenilles le premier automne, un quart de moins le troisième ; l'ortie est plus broutée qu'avant ; la moutarde nuit moins au plantain d'après (un tiers à moitié moins) ; un gel laisse des vivaces nues, noires, plusieurs semaines, là où elles disparaissaient ; le goût d'une
+  plante pour nous ne dit plus rien de ses ravageurs, sauf entre pieds d'une même espèce.
+
 ## §REPRISE
-Tronçon 02 relu et commité le 2026-12-25 : 48 suites et sections rejouées, plus 12 suites du tronçon. Prochain geste : **`03_gel_et_menu.md`**, puis 01, 04, 05, 06. Script : `mesures/releve_vivaces.py` ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`.
+Tronçons 02 et 03 faits, relus et commités le 2026-12-25. **EX-29 tranchée : DEC-55, option A** (les cinq contrôles internes disent les sucres sans les juger ; l'exigence, elle, ne bouge pas et tient d'un point). Prochain geste : **`01_graines_et_places.md`**, puis 04, 05, 06.
+Scripts : `mesures/releve_vivaces.py` (relève et faune sur des années ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).

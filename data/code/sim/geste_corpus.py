@@ -137,7 +137,9 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
            "des plantes. La terre nue disparaît sous un tapis protecteur.",
         2: "Le paillage couvre le sol : les graines d'adventices, privées de lumière "
            "et de terre nue, lèvent beaucoup moins, et l'eau s'évapore plus lentement "
-           "sous le tapis qui coupe le soleil et le vent. La couche se décompose peu à "
+           "sous le tapis qui coupe le soleil et le vent. Par une nuit claire, la terre "
+           "couverte garde sa chaleur : au même gel, un pied paillé perd moins de feuilles "
+           "que son voisin nu. La couche se décompose peu à "
            "peu et nourrit l'humus — ce qui protège finit par enrichir.",
         3: "Le paillage est le levier discret de la permaculture contre l'invasion : "
            "il n'arrache aucune adventice, il rend leur levée impossible et ÉPUISE peu "

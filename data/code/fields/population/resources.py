@@ -12,6 +12,7 @@ from typing import Callable
 from fields.population.constants import (
     _zero_grid, _clamp01, FOLIAGE_REF, FLOWER_REF, OM_REF, MONO_REF,
 )
+from fields.population.menu import part
 
 
 # ---------------------------------------------------------------------------
@@ -250,20 +251,50 @@ PILE_HABITAT_W     = 0.40  # bump d'habitat des structures `pile` (carabe/héris
 MERLE_BASE_HABITAT = 0.20  # plancher d'habitat ubiquiste du merle (oiseau résident)
 
 
-def _foliage_grid(eco, tile, plants) -> list[list[float]]:
-    """Feuillage hôte local (ressource du ravageur) — santé × couverture canopée."""
-    g = _zero_grid(eco.rows, eco.cols)
-    for p in plants:
-        if not p.is_alive or p.current_stage < 1:
-            continue
-        w = p.vitalite
-        for (r, c) in p.foliar_plots:
-            if 0 <= r < eco.rows and 0 <= c < eco.cols:
-                g[r][c] += w
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = min(1.0, g[r][c] / FOLIAGE_REF)
-    return g
+# Avant la relève des vivaces ③, une seule grille pour tous les brouteurs, sans regarder l'espèce
+# (pour mémoire) :
+# def _foliage_grid(eco, tile, plants) -> list[list[float]]:
+#     """Feuillage hôte local (ressource du ravageur) — santé × couverture canopée."""
+#     g = _zero_grid(eco.rows, eco.cols)
+#     for p in plants:
+#         if not p.is_alive or p.current_stage < 1:
+#             continue
+#         w = p.vitalite
+#         for (r, c) in p.foliar_plots:
+#             if 0 <= r < eco.rows and 0 <= c < eco.cols:
+#                 g[r][c] += w
+#     for r in range(eco.rows):
+#         for c in range(eco.cols):
+#             g[r][c] = min(1.0, g[r][c] / FOLIAGE_REF)
+#     return g
+
+
+def _feuillage_pour(ravageur: str) -> Callable:
+    """Fabrique la grille du feuillage QUI NOURRIT `ravageur` : santé × part de son menu
+    (`fields/population/menu.py`), sur les parcelles couvertes. La même part règle sa bouchée
+    (`sim/effects/herbivorie.py`) : ce qu'il ne mange pas ne le fait pas vivre."""
+    def _grid(eco, tile, plants) -> list[list[float]]:
+        g = _zero_grid(eco.rows, eco.cols)
+        for p in plants:
+            if not p.is_alive or p.current_stage < 1:
+                continue
+            w = p.vitalite * part(ravageur, p.plant_class)
+            if w <= 0.0:                        # jamais à son menu
+                continue
+            for (r, c) in p.foliar_plots:
+                if 0 <= r < eco.rows and 0 <= c < eco.cols:
+                    g[r][c] += w
+        for r in range(eco.rows):
+            for c in range(eco.cols):
+                g[r][c] = min(1.0, g[r][c] / FOLIAGE_REF)
+        return g
+    return _grid
+
+
+_feuillage_puceron = _feuillage_pour("puceron")
+_feuillage_limace = _feuillage_pour("limace")
+_feuillage_chenille = _feuillage_pour("chenille")
+_foliage_solanaceae_grid = _feuillage_pour("doryphore")   # les seules Solanacées (④b)
 
 
 def _monoculture_grid(eco, tile, plants) -> list[list[float]]:
@@ -362,7 +393,7 @@ def _racine_grid(eco, tile, plants) -> list[list[float]]:
     """Ressource du campagnol (herbivore vertébré, ①) = biomasse racinaire perçue
     sous l'empreinte SOUTERRAINE des plantes vivantes, celles des tuiles voisines
     comprises, plus dense au pied (`appetence_racinaire` × densité), normalisée par
-    ROOT_REF. Distincte du feuillage (`_foliage_grid`) : le rongeur creuse là où il y
+    ROOT_REF. Distincte du feuillage (`_feuillage_pour`) : le rongeur creuse là où il y
     a des racines charnues/bulbes/écorce, pas là où il y a des feuilles."""
     # Import paresseux : `fields.sous_sol` lit `fields.ecofields`, qui importe ce paquet.
     from fields.sous_sol import releve_de
@@ -394,7 +425,7 @@ def _limace_food_grid(eco, tile, plants) -> list[list[float]]:
     pilote la POPULATION (ce qui la nourrit), la catégorie `ravageur` pilote le
     DÉGÂT (ce qu'elle abîme, C1) — deux choses séparées (doc §2 « Cas limace »)."""
     litter = _litter_grid(eco, tile, plants)
-    foliage = _foliage_grid(eco, tile, plants)
+    foliage = _feuillage_limace(eco, tile, plants)      # sur SON menu (relève des vivaces ③)
     g = _zero_grid(eco.rows, eco.cols)
     for r in range(eco.rows):
         for c in range(eco.cols):
@@ -436,24 +467,26 @@ def _rosee_humide_litiere_grid(eco, tile, plants) -> list[list[float]]:
     return g
 
 
-def _foliage_solanaceae_grid(eco, tile, plants) -> list[list[float]]:
-    """Feuillage des seules Solanaceae (ressource du doryphore, ④b) — `_foliage_grid`
-    filtré par famille : la pression doryphore est NULLE là où aucune Solanaceae ne
-    pousse (interconnexion plante-hôte ↔ ravageur spécialiste)."""
-    g = _zero_grid(eco.rows, eco.cols)
-    for p in plants:
-        if not p.is_alive or p.current_stage < 1:
-            continue
-        if p.plant_class.family != "Solanaceae":
-            continue
-        w = p.vitalite
-        for (r, c) in p.foliar_plots:
-            if 0 <= r < eco.rows and 0 <= c < eco.cols:
-                g[r][c] += w
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = min(1.0, g[r][c] / FOLIAGE_REF)
-    return g
+# `_foliage_solanaceae_grid` (ressource du doryphore, ④b) se fabrique plus haut, sur son menu.
+# Avant (pour mémoire, même résultat) :
+# def _foliage_solanaceae_grid(eco, tile, plants) -> list[list[float]]:
+#     """Feuillage des seules Solanaceae (ressource du doryphore, ④b) — `_foliage_grid`
+#     filtré par famille : la pression doryphore est NULLE là où aucune Solanaceae ne
+#     pousse (interconnexion plante-hôte ↔ ravageur spécialiste)."""
+#     g = _zero_grid(eco.rows, eco.cols)
+#     for p in plants:
+#         if not p.is_alive or p.current_stage < 1:
+#             continue
+#         if p.plant_class.family != "Solanaceae":
+#             continue
+#         w = p.vitalite
+#         for (r, c) in p.foliar_plots:
+#             if 0 <= r < eco.rows and 0 <= c < eco.cols:
+#                 g[r][c] += w
+#     for r in range(eco.rows):
+#         for c in range(eco.cols):
+#             g[r][c] = min(1.0, g[r][c] / FOLIAGE_REF)
+#     return g
 
 
 def _solanaceae_grid(eco, tile, plants) -> list[list[float]]:

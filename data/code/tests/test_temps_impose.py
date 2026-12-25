@@ -237,6 +237,13 @@ def test_effets():
             froid[g, w] = t_min_nuit_at(nue, 1, 1, t_air, nebul)
     check("gel : sous zéro la nuit sur terre nue, semaines 1 à 9 du moteur [3 graines]",
           max(froid.values()) < 0.0, max(froid.items(), key=lambda x: x[1]))
+    # Relève des vivaces ③ : la force est passée de 1,0 à 1,6 pour que les feuilles brûlent.
+    check("gel : une terre nue descend sous −12 °C, semaines 1 et 2 affichées [3 graines]",
+          max(t_min_nuit_at(nue, 1, 1, *weather.weather_state(g, w, GENRES["gel"])[1:])
+              for g in GRAINES for w in (52, 53)) < -12.0)
+    check("une gelée seule n'annonce pas un hiver terrible", not ciel.ciel_semaine(
+        42, 13, impose=annonce({"temps_impose": {w: "gel" if w == 14 else "beau"
+                                                 for w in range(1, 53)}})).signe_compose)
     check("sec : pas une goutte, la bruine de fond est tarie",
           BASE_RAIN + PLUIE_APPORT[GENRES["sec"].kind] <= 0.0)
     check("sec, pluie, vent et beau temps n'annoncent pas un hiver terrible",

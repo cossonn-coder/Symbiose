@@ -23,6 +23,9 @@ from abc import ABC
 from .empreintes import STRATE_DEFAULTS, STRATE_SHADE_TOLERANCE, STRATE_SILHOUETTE
 from .stades import GrowthStage
 
+# Marge de gel de la souche d'une vivace basse (`PlantBase.marge_souche`), en °C.
+MARGE_SOUCHE_BASSE = 12.0
+
 # ---------------------------------------------------------------------------
 # HIÉRARCHIE DES PLANTES — Niveau 1 : PlantBase (abstrait)
 # ---------------------------------------------------------------------------
@@ -242,6 +245,12 @@ class PlantBase(ABC):
     endurcissement_max: float = 10.0
     t_chaud_stress: float = 32.0
     t_brulure: float = 45.0
+    # LA SOUCHE AU GEL (relève des vivaces ③, DEC-31, EX-38) : de combien de °C la nuit doit
+    # passer sous la limite des FEUILLES (`lim_gel`) pour tuer aussi le collet et les bourgeons.
+    # Ceux d'une vivace basse sont au ras de la terre ou dessous : elle perd tout son feuillage
+    # et repart de ses réserves. None = la règle de l'espèce, `marge_souche` ; une fiche
+    # qui a sa propre source écrit son chiffre ici.
+    marge_souche_gel: float | None = None
     # Fenêtre pH d'espèce (sprint physico-chimie, tronçon ⑤). Cloche d'acidité
     # `bell(ph, ph_opt, ph_tol)` lue en germination/succession (porte) ET en
     # croissance/vigueur (façade `vigueur_plante`). DÉFAUT NEUTRE : `ph_tol` LARGE
@@ -549,6 +558,20 @@ class PlantBase(ABC):
             return cls.silhouette
         strate = cls.growth_stages[-1].strate if cls.growth_stages else "moyenne"
         return STRATE_SILHOUETTE.get(strate, "touffe")
+
+    @classmethod
+    def marge_souche(cls) -> float | None:
+        """°C sous la limite des feuilles où le gel tue la SOUCHE. `marge_souche_gel` si la
+        fiche l'écrit ; sinon 12 °C pour une vivace basse (vivace, sans courbe d'âge ni
+        squelette d'arbre). Source : fraisier des bois classé H6 par la RHS, −15 à −20 °C
+        [lu par extrait], pour une feuille qui gèle à −6 °C ; étendu aux autres [supposé].
+        None = pas de souche à part (annuelle, arbre, liane) : la marge des bourgeons décide
+        (`sim/engine/reponse_thermique.py`)."""
+        if cls.marge_souche_gel is not None:
+            return cls.marge_souche_gel
+        basse = (cls.life_cycle == "perennial" and not hasattr(cls, "age_curve")
+                 and not cls.procedural_growth)
+        return MARGE_SOUCHE_BASSE if basse else None
 
     @classmethod
     def longevity(cls) -> float:

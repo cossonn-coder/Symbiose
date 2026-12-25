@@ -26,8 +26,10 @@ from sim.weather import WeatherEvent
 
 # Sec, pluie et vent restent sous le seuil des coups durs (`sim/ciel.SEUIL_SEVERE`, 0,8) : un
 # mois de pluie imposée n'annonce pas « l'hiver de tous les dangers ». Le gel et la canicule
-# sont AU-DESSUS, exprès : le gel doit geler (à cette intensité une terre nue passe sous zéro
-# la nuit, de la semaine 1 à la 11 du moteur), la canicule doit chauffer (7 °C de plus que la
+# sont AU-DESSUS, exprès : le gel doit geler les feuilles (relève des vivaces ③ ; à 1,0 avant,
+# soit −9 °C, il ne brûlait presque rien). À 1,6, soit −14 °C, un fraisier sur terre claire perd
+# tout et son voisin paillé garde une bonne part des siennes ; à 2,0 l'un et l'autre perdent
+# tout, on ne voit plus ce que vaut la paille. La canicule doit chauffer (7 °C de plus que la
 # normale ; celles du jeu en donnent 5,7 en moyenne [132 canicules, 6 graines]). Conséquence :
 # deux semaines de suite de l'un ou de l'autre passent le seuil du grand danger
 # (`sim/ciel.COMPOSE_SEUIL`, 1,8), et le ciel l'annonce en se plombant. Le beau temps n'a ni
@@ -36,7 +38,7 @@ from sim.weather import WeatherEvent
 GENRES = {
     "sec":      WeatherEvent("Sécheresse", 0.5, 1, "global"),
     "pluie":    WeatherEvent("Pluie prolongée", 0.5, 1, "global"),
-    "gel":      WeatherEvent("Gelée tardive", 1.0, 1, "global"),
+    "gel":      WeatherEvent("Gelée tardive", 1.6, 1, "global"),
     "beau":     WeatherEvent("Beau temps", 0.0, 1, "global"),
     "canicule": WeatherEvent("Canicule", 1.0, 1, "global"),
     "vent":     WeatherEvent("Tempête", 0.5, 1, "global"),

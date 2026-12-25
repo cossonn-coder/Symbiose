@@ -10,17 +10,22 @@ feuilles (ou pompe des sucres), et seulement celles qu'il ATTEINT.
   - le puceron pique les pousses tendres de toute plante en saison, et vole
     surtout des SUCRES (la sève élaborée) — il défolie peu ;
   - le doryphore ne mange que les Solanacées (pomme de terre, tomate…) ;
-  - la chenille (larve du papillon) mange du feuillage, comme avant.
+  - la chenille (larve du papillon) mange du feuillage, comme avant ;
+  - et chacun a son MENU (relève des vivaces ③, `fields/population/menu.py`) : la chenille va
+    d'abord à l'ortie et aux choux, la limace laisse le thym et la lavande.
 
 Sur un plot, les ravageurs d'une densité `d` mangent une QUANTITÉ fixe de
 feuilles, `Q = K_HERB × d`, partagée entre les feuillages présents au prorata de
-leur poids (`w = feuillage × atteinte × masse_foliaire`, patron `_foliage_grid`).
+leur poids (`w = feuillage × atteinte × masse_foliaire`, patron `_feuillage_pour`).
 Ce que la plante perd se rapporte à SA quantité de feuilles sur ce plot :
 
     perte(plot) = atteinte × min(1, Q / S)          S = Σ des poids du plot
 
-    Δfeuillage = feuillage × moyenne_plots(perte) × parfum × appétence / coriacité
-                 (× 2 si foyer non régulé sur sol mort)
+    Δfeuillage = feuillage × moyenne_plots(perte) × part du menu × parfum × goût de la
+                 lignée / coriacité (× 2 si foyer non régulé sur sol mort)
+
+Le menu MULTIPLIE la bouchée, il ne la reporte pas : une limace devant un carré de thym mange
+moins, elle ne mange pas deux fois plus du basilic d'à côté.
 
 Un semis seul (peu de feuilles, S petit) peut tout perdre ; un chêne (feuilles en
 couches épaisses sur des dizaines de plots, S grand) perd quelques pour mille.
@@ -42,8 +47,10 @@ from __future__ import annotations
 
 from typing import Callable, NamedTuple
 
+from plants.caracteres import neutre
 from plants.physiologie import capacite_reserve
 from fields.ecofields import MICROBE_RHYTHM_REF
+from fields.population.menu import part as part_menu
 from .mutations import PerteTissus
 
 # --- Constantes (calibrées par `tests/test_herbivorie_atteinte.py`) ----------
@@ -62,10 +69,11 @@ PERTE_MIN = 0.002        # en dessous : rien de visible, pas de mutation (ni de 
 # ⇒ facteur ∈ [0,7 ; 1,3] : borné par construction, jamais une immunité. Une plante
 # peu parfumée (< 1) est un peu PLUS broutée — symétrique, pas un bonus gratuit.
 K_PARFUM_REPULSIF      = 0.5
-# Goût du feuillage (D139 caractères vivants ②, conception §2.2) : un feuillage
-# savoureux (`appetence_feuille` > 0, basilic, mâche) attire les ravageurs, un
-# feuillage amer ou toxique (tomate, lierre) les détourne. facteur =
-# max(PLANCHER, 1 + appetence_feuille) ∈ [0,2 ; 2] : jamais une immunité.
+# Goût du feuillage (D139 caractères vivants ②, conception §2.2). Depuis la relève des
+# vivaces ③, `appetence_feuille` compte pour le jardinier (`sim/gout.py`) ; de lui, les
+# ravageurs ne lisent plus que l'ÉCART DE LA LIGNÉE au goût moyen de son espèce : la lignée la
+# plus douce reste la plus broutée. L'espèce, elle, est affaire de menu. facteur =
+# max(PLANCHER, 1 + gène − neutre de l'espèce) : jamais une immunité.
 APPETENCE_PLANCHER     = 0.2
 # Coriacité (D139 caractères vivants ③) : une feuille dure se mâche mal → perte
 # ÷ `coriacite_feuille`, bornée par les bornes du caractère [0,4 ; 1,6] ⇒ × [0,63 ; 2,5].
@@ -88,8 +96,10 @@ def atteinte_limace(plant) -> float:
     return 1.0 if h <= LIMACE_HAUTEUR_CM else LIMACE_HAUTEUR_CM / h
 
 
-def _atteinte_solanacees(plant) -> float:
-    return 1.0 if plant.plant_class.family == "Solanaceae" else 0.0
+# Avant la relève des vivaces ③ ; les Solanacées du doryphore sont maintenant son menu
+# (part 0 ailleurs) :
+# def _atteinte_solanacees(plant) -> float:
+#     return 1.0 if plant.plant_class.family == "Solanaceae" else 0.0
 
 
 class Ravageur(NamedTuple):
@@ -105,7 +115,7 @@ class Ravageur(NamedTuple):
 RAVAGEURS: tuple[Ravageur, ...] = (
     Ravageur("puceron",   False, _atteinte_tout,        PUCERON_FEUILLE, K_SUCRES, True),
     Ravageur("limace",    False, atteinte_limace,       1.0, 0.0, False),
-    Ravageur("doryphore", False, _atteinte_solanacees,  1.0, 0.0, False),
+    Ravageur("doryphore", False, _atteinte_tout,        1.0, 0.0, False),
     Ravageur("chenille",  True,  _atteinte_tout,        1.0, 0.0, False),
 )
 
@@ -117,9 +127,12 @@ def masse_foliaire(plant) -> float:
 
 
 def facteur_gout(plant) -> float:
-    """Parfum × appétence / coriacité (D139 caractères ①②③), conservés tels quels."""
+    """Parfum × goût de la lignée / coriacité (D139 caractères ①②③) : ce qui distingue une
+    plante des autres de son espèce. Avant la relève des vivaces ③, le goût de l'espèce y
+    comptait aussi : `max(APPETENCE_PLANCHER, 1.0 + plant.gene("appetence_feuille"))`."""
+    ecart = plant.gene("appetence_feuille") - neutre("appetence_feuille", plant.plant_class)
     return ((1.0 - K_PARFUM_REPULSIF * (plant.gene("parfum") - 1.0))
-            * max(APPETENCE_PLANCHER, 1.0 + plant.gene("appetence_feuille"))
+            * max(APPETENCE_PLANCHER, 1.0 + ecart)
             / plant.gene("coriacite_feuille"))
 
 
@@ -148,7 +161,7 @@ def sommes_feuillage(tile, eco, saison: str) -> dict[str, dict[tuple, float]]:
             continue
         base = p.feuillage * masse_foliaire(p)
         for rav in actifs:
-            if not _actif(rav, p, saison):
+            if not _actif(rav, p, saison) or part_menu(rav.nom, p.plant_class) <= 0.0:
                 continue
             w = base * rav.atteinte(p)
             if w <= 0.0:
@@ -183,7 +196,7 @@ def herbivorie_atteinte(plant, eco, sommes: dict, saison: str) -> list:
             s = g.get((r, c), 0.0)
             if d > 0.0 and s > 0.0:
                 acc += min(1.0, K_HERB * d / s)
-        part = att * acc / len(plots)
+        part = att * acc / len(plots) * part_menu(rav.nom, plant.plant_class)
         defol += rav.feuille * part
         sucres += rav.sucres * part
     if defol <= 0.0 and sucres <= 0.0:

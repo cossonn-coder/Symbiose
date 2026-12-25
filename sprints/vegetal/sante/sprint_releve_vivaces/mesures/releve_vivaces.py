@@ -9,6 +9,9 @@ fiche) ou `sim.releve:PAS_CM=50` (constante d'un module).
 Une ligne est écrite et vidée à chaque relevé, donc un essai coupé laisse ce qu'il a vu :
   mi-avril, mi-juillet, mi-octobre, fin d'année (semaine 52), et chaque anniversaire de
   l'ouverture (elle est en semaine 10, donc après la semaine 9).
+`faune` : ce que le jardin entier porte de chaque bête, somme des densités de toutes les parcelles,
+moyenne des semaines écoulées depuis le relevé d'avant. Les causes de mort sont dans la dernière
+ligne, année par année.
 Lecture seule : le moteur tourne en direct, sans l'image envoyée à Godot. Les temps ne se comparent
 qu'avec une référence lancée EN MÊME TEMPS.
 """
@@ -63,6 +66,15 @@ def terre(gs):
             for sol, liste in sols.items()}
 
 
+def faune(gs):
+    """Total du jardin pour chaque bête : somme des densités de toutes les parcelles."""
+    total = Counter()
+    for e in gs["eco"].values():
+        for nom, champ in (*e.populations.items(), ("chenille", e.larvae["chenille"])):
+            total[nom] += sum(map(sum, champ.data))
+    return total
+
+
 def photo(gs, ms):
     vus = [(p, gs["eco"][t.tile_id]) for t in gs["tiles"] for p in t.plants if p.is_alive]
     saison = None
@@ -86,7 +98,7 @@ def main():
     assert serveur.cmd_init({"config": "full", "seed": graine})["ok"]
     moteur, gs, suivi = serveur.engine, serveur.engine.game_state, Chronique()
     posees = {_cle(p) for t in gs["tiles"] for p in t.plants if p.plant_class.life_cycle == "perennial"}
-    ms, passages, pousses = [], Counter(), Counter()
+    ms, passages, pousses, betes = [], Counter(), Counter(), Counter()
     with open(sortie, "w") as f:
         def ecrire(**d):
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
@@ -106,12 +118,14 @@ def main():
                     pousses[m[2]] += 1
                     passages[m[2]] += "sous l'allée" in ligne
             gs["log"].clear()
+            betes.update(faune(gs))
             quand = QUAND.get(wiy_de(semaine))
             if quand or i == n:
                 p = photo(gs, ms)
                 ecrire(quand=quand or "fin", sem=i, pousses=dict(pousses), passages=dict(+passages),
-                       perdues=sorted(posees - set(p["especes"])), **p)
-                ms, pousses = [], Counter()
+                       perdues=sorted(posees - set(p["especes"])),
+                       faune={k: round(v / len(ms), 2) for k, v in betes.items()}, **p)
+                ms, pousses, betes = [], Counter(), Counter()
         ecrire(quand="chronique", **suivi.brut())
 
 

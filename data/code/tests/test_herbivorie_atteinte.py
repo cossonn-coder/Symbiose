@@ -9,11 +9,14 @@ seule sur ses plots. On mesure la perte de feuillage d'UNE semaine, appliquée p
 la vraie résolution (`apply_mutations`) :
   (a) semis seul sur un plot à limace 0,10 : perd 10-25 %/sem ; sans refaire ses
       feuilles, il est nu en quelques semaines (il mourra alors par le bilan) ;
-  (b) basilic et haricot mûrs, ravageurs 0,10 : feuillage entamé, vivants ;
+  (b) basilic et moutarde mûrs, ravageurs 0,10 : feuillage entamé, vivants ;
   (c) chêne de 25 ans, ravageurs 0,15 partout : perte < 2 %/sem, ne meurt pas ;
   (d) la limace n'entame pas un feuillage au-dessus de 40 cm (part bornée) ;
   (e) le puceron vole des sucres (réserves), le doryphore ne mange que les
       Solanacées, la bascule létale double, l'appétence/la coriacité modulent.
+
+La chenille se mesure sur la MOUTARDE depuis la relève des vivaces ③ : les choux sont à son menu
+(`fields/population/menu.py`), elle ne fait plus que goûter au haricot. Mêmes seuils qu'avant.
 
 Lancement (depuis data/code/) : python3 -m tests.test_herbivorie_atteinte
 """
@@ -106,7 +109,7 @@ def test_semis():
 
 def test_herbacees_mures():
     print("\n[b] herbacées mûres, ravageurs 0,10")
-    for cle in ("basilic", "haricot"):
+    for cle in ("basilic", "moutarde"):     # avant le menu : "haricot"
         p = _herbacee(cle)
         perte, _ = _semaine(p, _Eco(puceron=0.10, limace=0.10, chenille=0.10))
         check(f"{cle} : feuillage entamé mais pas rasé", 0.01 < perte < 0.25,
@@ -146,13 +149,13 @@ def test_effets():
           _semaine(_herbacee("haricot"), _Eco(doryphore=0.3))[0] == 0.0)
     check("doryphore : mange la tomate",
           _semaine(_herbacee("tomate"), _Eco(doryphore=0.3))[0] > 0.0)
-    normal = _semaine(_herbacee("haricot"), _Eco(chenille=0.1))[0]
-    letal = _semaine(_herbacee("haricot"), _Eco(chenille=0.1, aux=0.0, micro=0.0))[0]
-    check("bascule létale : consommation × 2", abs(letal - 2 * normal) < 1e-9,
+    normal = _semaine(_herbacee("moutarde"), _Eco(chenille=0.1))[0]
+    letal = _semaine(_herbacee("moutarde"), _Eco(chenille=0.1, aux=0.0, micro=0.0))[0]
+    check("bascule létale : consommation × 2", normal > 0.0 and abs(letal - 2 * normal) < 1e-9,
           f"{letal:.4f} = 2 × {normal:.4f}")
 
     def perte_gene(**genes):
-        q = _herbacee("haricot")
+        q = _herbacee("moutarde")
         q.genes = dict(genes)
         return _semaine(q, _Eco(chenille=0.1))[0]
     check("appétence : un feuillage savoureux est plus mangé",
@@ -163,9 +166,9 @@ def test_effets():
 
 def test_partage():
     print("\n[f] la consommation se partage entre les feuillages du plot")
-    seul = _herbacee("haricot")
+    seul = _herbacee("moutarde")
     perte_seul = _semaine(seul, _Eco(chenille=0.1))[0]
-    a, b = _herbacee("haricot"), _herbacee("haricot")
+    a, b = _herbacee("moutarde"), _herbacee("moutarde")
     eco = _Eco(chenille=0.1)
     sommes = sommes_feuillage(_Tuile(a, b), eco, "ete")
     apply_mutations(herbivorie_atteinte(a, eco, sommes, "ete"), {"tiles": [], "eco": {}})

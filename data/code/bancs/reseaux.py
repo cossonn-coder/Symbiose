@@ -23,8 +23,9 @@ comptent en `step_week` joués depuis l'ouverture.
   sent que si l'azote lui manque. D'où une terre USÉE, qui n'a plus ni azote, ni phosphore dans
   le dessus. Partie avec tout son azote, elle ouvrait l'an 2 juste au seuil où un plantain
   commence à en manquer : la pluie de la graine et le nombre de pieds décidaient du résultat.
-  Neuf pieds ou dix-huit, espacés ou serrés : la réponse est la même, parce qu'un réseau ne livre
-  que le phosphore qui manque (DEC-53). Quand il en livrait aussi aux plantes rassasiées, dix-huit
+  Neuf pieds ou dix-huit, espacés ou serrés : la COULEUR répond pareil. Les sucres, eux, ne se
+  jugent qu'à neuf pieds : serrés, l'écart va de −16 à +5 % selon la graine (DEC-55). Un réseau ne
+  livre que le phosphore qui manque (DEC-53). Quand il en livrait aussi aux plantes rassasiées, dix-huit
   pieds serrés vidaient le dessus en un été, même après le blé, et l'écart de sucres se refermait
   à certaines graines. Aucune terre de départ n'y changeait rien (quinze essayées).
 

@@ -36,3 +36,4 @@ Trois ans, trois graines : pas d'emballement (graines en attente et plantes), et
 - Le monde est sombre : 18 à 36 % des parcelles dépassent 0,35 de clair, 5 à 10 % dépassent 0,7 [n=3 graines]. Choisir les places d'après `eco.clair`.
 - La menthe s'éteint l'an 2 sur les trois graines, avant le frein comme après, par l'ombre : c'est ici que cela se règle.
 - Une mère court à trois quarts d'an (`AGE_MIN` dans `sim/clonal.py`), pas à un an.
+- **Après le 03** (gel et menu) : vivaces d'ouverture perdues en trois ans, 3, 1 et 4 au lieu de 6, 5 et 7. Restent perdues le thym partout, la menthe et la myrtille (42 et 2026), le framboisier (2026) [une partie par graine]. C'est ici, par les places et les graines, qu'elles doivent tenir.

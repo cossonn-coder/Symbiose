@@ -257,9 +257,11 @@ CARACTERES = {
     #                   jardinier). Neutre D'ESPÈCE (tomate : feuille −0,6, fruit +0,7 ;
     #                   surcharges `genetique` des espèces) ; défauts feuille 0, fruit
     #                   +0,3 (un fruit est fait pour être mangé). Lus par `manger`
-    #                   (`sim/gout.py`) et, pour la feuille, par la pression des
-    #                   ravageurs (`herbivory_pressure`). Le prix d'être savoureux est
-    #                   écologique (plus brouté, plus mangé), pas un `cout`.
+    #                   (`sim/gout.py`). Les ravageurs, eux, ont leur menu par espèce
+    #                   (`fields/population/menu.py`) et ne lisent ici que l'ÉCART d'une
+    #                   lignée au neutre de son espèce (`herbivorie.facteur_gout`, relève
+    #                   des vivaces ③) : la lignée la plus douce est la plus broutée, prix
+    #                   écologique d'être savoureuse, pas un `cout`.
     "taille_fruit":      Caractere(sigma_a=0.15),
     "appetence_fruit":   Caractere(unite="goût", neutre=0.3, sigma_a=0.10,
                                    bornes=(-1.0, 1.0)),

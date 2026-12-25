@@ -199,7 +199,7 @@ SIGNES: dict[str, dict] = {
         },
         "fiche": {
             1: "Le bord des feuilles noircit en un liseré brun-noir, net, après une nuit froide.",
-            2: "Dégât de gel : l'eau des tissus gèle, les cristaux crèvent les cellules ; les marges, plus exposées, meurent les premières. Au-delà de sa rusticité, la plante y passe.",
+            2: "Dégât de gel : l'eau des tissus gèle, les cristaux crèvent les cellules ; les marges, plus exposées, meurent les premières. Bien au-delà de sa rusticité, une annuelle y passe ; une vivace basse, fraisier, menthe ou consoude, perd toutes ses feuilles et repart de sa souche.",
             3: "On tempère le froid par le milieu : voile ou cloche avant la nuit annoncée, paillage profond, abri d'un mur ou d'une haie. Lire les signes du ciel donne le temps de préparer.",
         },
     },
@@ -326,7 +326,7 @@ VOIX_BILAN: dict[str, str] = {
 # la mine : vaisseaux, bourgeons gelés, racines, âge) ; la vue ne fait que l'afficher.
 VOIX_CAUSE: dict[str, str] = {
     "dessechee": "desséchée, ses vaisseaux ne montent plus l'eau",
-    "gelee":     "gelée au cœur, ses jeunes pousses ont noirci",
+    "gelee":     "gelée, ses feuilles et ses jeunes pousses ont noirci",
     "racines":   "racines pourries, elle boit mal",
     "age":       "à bout d'âge",
 }

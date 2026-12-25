@@ -64,7 +64,7 @@ from sim.engine.transpiration import feuillage_visible
 # par la liste `leaf_symptoms`. Recalcul pur côté serveur (moteur = source de
 # vérité, zéro recalcul C#) → golden NEUTRE.
 from sim import semiologie
-from sim.causes_bilan import voix_cause   # « desséchée », « gelée au cœur »… (stress au bilan ⑤)
+from sim.causes_bilan import voix_cause   # « desséchée », « gelée »… (stress au bilan ⑤)
 # Posture thermique par paliers (niche thermique ④, D139) : froid → confort → chaud,
 # lue sur les limites et pentes de dégât du moteur. Lecture pure → golden NEUTRE.
 from sim.engine.posture_thermique import etat_thermique

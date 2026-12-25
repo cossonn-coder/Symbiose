@@ -16,8 +16,10 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
    **Réglé au code (tronçon 02)** : « un an » était de trop. Un trèfle né en semaine 10 et tiré en semaine 8 a 50 semaines à son premier rendez-vous : refusé, puis mort de vieillesse avant le suivant, et l'espèce s'éteignait. Trois
    quarts d'an veulent dire : une belle saison et un hiver derrière elle, jamais le printemps de sa naissance. Les touffes avancent des semaines 5 à 13 ; avant, violette et menthe n'ont pas refait leurs feuilles.
 5. **Le rossolis** fait des rosettes filles, 15 cm par an [supposé].
-6. **Le menu** : chaque ravageur a ses plantes préférées (table `MENU` [parts supposées]). Le goût d'une plante pour Nico ne compte plus pour eux ; le parfum et les feuilles coriaces, si.
+6. **Le menu** : chaque ravageur a ses plantes préférées (`fields/population/menu.py` [parts supposées]), et ne vit que d'elles. Le goût d'une plante pour Nico ne compte plus pour eux ; le parfum, les feuilles coriaces et l'écart de la lignée
+   au goût de son espèce, si. La tomate et le poivron ont leur part à eux (0,4 pour le doryphore, 0,4 aussi pour la limace sur la tomate) : sans l'ancien goût, ils étaient rasés avant leurs fruits [réglé au 03, 2026-12-25].
 7. **Le gel de printemps** brûle les feuilles d'une vivace basse ; la souche ne meurt que 12 °C sous la limite de ses feuilles [d'après le fraisier des bois, −15 à −20 °C].
+   La paille compte dans le froid de la nuit, comme la litière : jusqu'à 4,8 °C pour une dose. Pour le voir, le gel imposé des mesures est à −14 °C, pas −18 °C, où tout brûle [réglé au 03].
 8. **Terre lasse** : une plante en place depuis un an ne souffre plus de sa propre espèce (thym, lavande, menthe, armoise).
 9. **À l'ouverture** : trois pieds de thym, lavande, armoise, menthe, consoude, violette et fraisier ; ces vivaces posées au clair, pas à l'ombre.
 

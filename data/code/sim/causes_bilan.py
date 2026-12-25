@@ -17,7 +17,7 @@ racines perdues, embolie, facteur limitant du bilan, âge) pour nommer ce qui l'
   - `affiner(evs, morts, ecos)` : remplace la cause `famine` des événements
     `mort` par cette cause amont (carnet, chronique) ;
   - `voix_cause(plant)` : la clé de `signes_corpus.VOIX_CAUSE` pour l'info-bulle
-    d'une plante VIVANTE (« desséchée », « gelée au cœur », « racines pourries »,
+    d'une plante VIVANTE (« desséchée », « gelée », « racines pourries »,
     « à bout d'âge »), None sinon.
 
 GOLDEN NEUTRE : le log du tick entre dans le golden — on ne le réécrit pas. Tout se

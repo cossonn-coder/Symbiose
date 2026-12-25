@@ -21,9 +21,11 @@ Le moteur ne tue pas, la plante meurt (décision T1). Depuis le sprint STRESS AU
 symptôme `gel`/`froid`/`brulure` pour la sémiologie) — plus l'adaptateur `erode` :
   - froid sans gel et brûlure : des FEUILLES perdues ∝ l'écart. La plante vit si ses
     réserves paient la refeuillaison ; sinon elle meurt de faim (bilan) ;
-  - gel : feuilles gelées ∝ l'écart sous `lim_gel` ; plus bas encore (marge
-    `MARGE_BOURGEONS`, plus large chez les ligneux aux bourgeons écailleux et au bois
-    dur), les BOURGEONS et le COLLET gèlent → destruction (cause `gel`) ;
+  - gel : feuilles gelées ∝ l'écart sous `lim_gel`, toutes à la marge `MARGE_BOURGEONS`
+    (plus large chez les ligneux aux bourgeons écailleux et au bois dur). À cette marge les
+    BOURGEONS et le COLLET d'une annuelle ou d'un arbre gèlent → destruction (cause `gel`).
+    Ceux d'une VIVACE BASSE sont au ras de la terre : nue, elle repart de ses réserves, et sa
+    souche ne meurt que bien plus bas (`plant_class.marge_souche()`, relève des vivaces ③) ;
   - ligneux : chaque semaine de gel-dégel embolise un peu les vaisseaux
     (`sim/embolie.maj_gel_degel`, défaillance hydraulique lue par la physiologie).
 Les signes par paliers (④) se lisent dans `posture_thermique.py`, sur les MÊMES
@@ -76,12 +78,21 @@ def _marge_bourgeons(plant) -> float:
             else MARGE_BOURGEONS)
 
 
+def _marge_mort(plant) -> float:
+    """°C sous `lim_gel` où le gel tue la plante : la marge de sa souche si elle en a une
+    (vivace basse), sinon celle des bourgeons. Les FEUILLES, elles, brûlent toujours sur
+    `_marge_bourgeons` : une vivace noircit autant qu'avant, elle ne meurt plus."""
+    return plant.plant_class.marge_souche() or _marge_bourgeons(plant)
+
+
 def _gel_tissus(plant, effectif: float) -> list:
     """Réponse au GEL (passée à `_mediated_damage`) : `effectif` = sévérité médiée
     (paillage), en unités de `FROST_SEVERITY_REF` → écart effectif en °C sous `lim_gel`.
-    Feuilles gelées ∝ l'écart ; au-delà de la marge des bourgeons, destruction."""
+    Feuilles gelées ∝ l'écart ; au-delà de la marge de la souche, destruction."""
     ecart = effectif * FROST_SEVERITY_REF
-    if ecart >= _marge_bourgeons(plant):
+    # Avant la relève des vivaces ③, une seule marge pour les feuilles et pour la mort :
+    # if ecart >= _marge_bourgeons(plant):
+    if ecart >= _marge_mort(plant):
         return [PerteTissus(plant, plant.feuillage, reason="gel (bourgeons et collet gelés)",
                             cause="gel", destruction=True)]
     return [PerteTissus(plant, min(plant.feuillage, ecart / _marge_bourgeons(plant)),

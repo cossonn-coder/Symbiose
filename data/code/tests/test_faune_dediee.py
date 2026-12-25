@@ -43,7 +43,7 @@ from fields import init_eco, build_population_specs, Structure
 from fields.lifecycle import larval_field_names
 from fields.population import (
     _foliage_solanaceae_grid, _solanaceae_grid,
-    _limace_food_grid, _litter_grid, _foliage_grid,
+    _limace_food_grid, _litter_grid,
     _espece_grid, _undisturbed_structure_grid, _pile_grid, _undisturbed_grid,
     _base_habitat_grid, _merle_food_grid, _osmie_habitat_grid,
     _pollinisateur_habitat_grid, _proies_grid,

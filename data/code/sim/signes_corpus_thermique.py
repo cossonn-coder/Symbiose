@@ -72,12 +72,12 @@ SIGNES_THERMIQUES: dict[str, dict] = {
         "concept": "météo",
         "carnet": {
             _D: "{e} {l} s'est affaissée, noircie, semaine {s}.",
-            _I: "Le gel a eu raison de {e} {l} : ses tissus éclatés ne la portent plus, elle s'effondre — sa matière retournera au sol.",
+            _I: "Le gel a eu raison de {e} {l} : ses tissus éclatés ne la portent plus, elle s'effondre. Si sa souche a tenu, elle repartira ; sinon sa matière retournera au sol.",
         },
         "fiche": {
             1: "Après une nuit de gel, la plante noircie s'affaisse, tiges molles, feuilles collées.",
-            2: "Effondrement : le gel a crevé trop de cellules ; la plante ne tient plus sa forme. Il lui reste peu de vigueur, un gel de plus l'emporte.",
-            3: "On ne la relève pas : on la laisse au sol nourrir la litière, et la prochaine fois on choisit une lignée plus rustique, ou l'on prépare la nuit (voile, paillage) avant le gel annoncé.",
+            2: "Effondrement : le gel a crevé trop de cellules ; la plante ne tient plus sa forme. Il lui reste peu de vigueur : un gel de plus emporte une annuelle, une vivace basse vit sur les réserves de sa souche.",
+            3: "On ne la relève pas. Avant d'arracher une vivace, on attend de voir si sa souche repart ; une annuelle reste au sol nourrir la litière. La prochaine fois on choisit une lignée plus rustique, ou l'on prépare la nuit (voile, paillage) avant le gel annoncé.",
         },
     },
     # ─────────────────────────────── chaud ───────────────────────────────

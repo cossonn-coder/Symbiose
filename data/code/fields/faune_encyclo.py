@@ -37,7 +37,8 @@ FAUNE_ENCYCLO: dict[str, tuple[str, tuple[str, ...]]] = {
     ),
     "limace": (
         "Brouteuse nocturne des matières molles et de la litière humide ; on la "
-        "trouve d'abord dans le paillis, parfois sur un semis tendre.",
+        "trouve d'abord dans le paillis, parfois sur un semis tendre. Le thym et "
+        "la lavande la rebutent.",
         ("carabe", "herisson", "cloporte", "couleuvre"),
     ),
     "doryphore": (
@@ -172,7 +173,8 @@ FAUNE_ENCYCLO: dict[str, tuple[str, tuple[str, ...]]] = {
     ),
     "papillon": (
         "Visiteur diurne aux ailes larges butinant de fleur en fleur ; on "
-        "l'admire sans songer que sa chenille, plus tôt, a brouté le feuillage.",
+        "l'admire sans songer que sa chenille, plus tôt, a brouté l'ortie ou le "
+        "chou où il avait pondu.",
         ("chenille", "fruit"),
     ),
     "bourdon": (

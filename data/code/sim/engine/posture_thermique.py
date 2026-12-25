@@ -49,7 +49,8 @@ from .reponse_thermique import FROID_LESION_K, BRULURE_K
 MARGE_ANNONCE = 3.0
 
 # Vitalité sous laquelle une plante GELÉE s'effondre : il ne lui reste qu'un « point »
-# de `ReduceHealth` (VITALITE_STEP = 1/3) — un gel de plus l'emporte.
+# de `ReduceHealth` (VITALITE_STEP = 1/3) : un gel de plus emporte une annuelle,
+# une vivace basse repart de sa souche (`marge_souche`, relève des vivaces ③).
 VITALITE_EFFONDRE = VITALITE_STEP + 1e-9
 
 # Paliers dans l'ordre de gravité (rang = départage à valeur égale).

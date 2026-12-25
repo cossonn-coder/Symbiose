@@ -13,7 +13,8 @@
    - Il lit tout le feuillage perdu, quelle qu'en soit la cause : ouvrir au printemps, terre riche et humide, pour que le ravageur soit la seule.
 4. EX-38 et EX-39 se jouent sur `full` avec `temps_impose` et la tranche `gel` : vérifier que la semaine imposée gèle vraiment les feuilles, sur les trois graines.
    Constat du sprint 2 (`sim/temps_impose.py`) : la clé est la semaine AFFICHÉE, le moteur vit la précédente.
-5. **Il ne gèle pas assez** : à la force 1 (−9 °C), aucune semaine de printemps ne brûle la moitié des feuilles (table au 03). Porter `GENRES["gel"]` à la **force 2** (−18 °C) : le jeu ordinaire monte jusque-là de lui-même, et l'instrument
+5. **FAIT au 03 (2026-12-25), à la force 1,6 et non 2** : à 2, la paille ne se voit plus (EX-39). Notice et `test_temps_impose` à jour ; semaine affichée 2 conseillée au testeur, pertes remesurées dans `00_etat.md`. Reste pour ce tronçon : la
+   remarque sur la semaine 1, en fin de point. Texte d'origine : **il ne gèle pas assez** : à la force 1 (−9 °C), aucune semaine de printemps ne brûle la moitié des feuilles (table au 03). Porter `GENRES["gel"]` à la **force 2** (−18 °C) : le jeu ordinaire monte jusque-là de lui-même, et l'instrument
    n'existe pas dans une partie normale. Mettre à jour la notice du fichier et `test_temps_impose`.
    Même ainsi, la semaine 3 ne suffit pas sur la graine 7 (32 %) et la 2 est au bord (48 %) ; **la semaine 1 passe partout** (69 % au moins) [un essai par graine, avant ce sprint]. Or `verif/ex_gel.py` joue la semaine 3 : c'est au testeur
    de la changer, on ne touche pas à `verif/`. L'écrire dans `00_etat.md` pour lui, avec les pertes remesurées.

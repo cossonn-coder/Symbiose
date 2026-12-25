@@ -290,8 +290,11 @@ def test_rotation():
         (r_ble, net_ble, p_ble), (r_mou, net_mou, p_mou) = lus["BLE"], lus["MOUTARDE"]
         check(f"graine {graine} : réseau au plus à la moitié après la moutarde",
               r_mou <= r_ble / 2, f"{r_mou:.2f} contre {r_ble:.2f}")
-        check("… le plantain y gagne au moins 10 % de sucres en moins",
-              net_mou <= 0.9 * net_ble, f"{100 * (net_mou / net_ble - 1):+.0f} %")
+        # Dit, non vérifié (DEC-55) : dans cette terre tenue pauvre, les 10 % venaient des chenilles
+        # que la moutarde attire. EX-29 se juge au banc `moutarde_ble`. Pour mémoire :
+        # check("… le plantain y gagne au moins 10 % de sucres en moins",
+        #       net_mou <= 0.9 * net_ble, f"{100 * (net_mou / net_ble - 1):+.0f} %")
+        print(f"  (dit, non vérifié) sucres {100 * (net_mou / net_ble - 1):+.0f} %")
         check("… et y est plus souvent pourpre", p_mou > p_ble,
               f"{p_mou:.1f} contre {p_ble:.1f} pieds sur 9")
 
