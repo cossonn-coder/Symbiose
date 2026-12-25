@@ -58,10 +58,14 @@ class Mint(Lamiaceae):
     # gate lumière IGNORÉ (rhizome → réserve souterraine, tolère l'ombre, cf.
     # sim/clonal.py) → la colonie court vite et loin, y compris sous canopée. C'est
     # de là qu'émerge le caractère envahissant, pas d'un flag. Cf. table D65 §2.2.
+    # Pour mémoire : portée et cadence viennent maintenant de `vitesse_touffe_cm`.
     clonal_mode = "rhizome"
-    clonal_radius_cm = 90.0        # porte loin (défaut 60) — le rhizome file
-    clonal_interval = 3            # cadence soutenue (défaut 4) — colonise vite
+    clonal_radius_cm = 90.0        # pour mémoire : porte loin (défaut 60) — le rhizome file
+    clonal_interval = 3            # pour mémoire : cadence soutenue (défaut 4) — colonise vite
     bouturable = True              # bouture en eau proverbiale : un brin repart tout seul (palette ②)
+    # Touffe qui court (`sim/clonal.py`) : rhizomes à fleur de terre, sous l'allée aussi [supposé].
+    vitesse_touffe_cm = 50.0
+    passe_sous_allee = True
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -120,6 +124,8 @@ class Thyme(Lamiaceae):
     longevity_years = 8
     reproduction_rate = 0.10
     fungal_susceptibility = 0.2    # aromatique — peu sensible
+    vitesse_touffe_cm = 15.0     # tiges couchées qui s'enracinent (`sim/clonal.py`) [supposé]
+    clair_requis = (0.4, 0.8)    # plante de plein soleil [seuils supposés]
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -177,6 +183,7 @@ class Lavender(Lamiaceae):
     reproduction_rate = 0.08
     fungal_susceptibility = 0.2
     bouturable = True              # bouture d'aoûtement classique du jardinier (palette ②)
+    clair_requis = (0.4, 0.8)    # plante de plein soleil [seuils supposés] ; elle ne court pas
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",

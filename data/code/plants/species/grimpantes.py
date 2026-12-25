@@ -86,6 +86,7 @@ class Ivy(PlantBase):
     girth_max_cm      = 6.0              # tige âgée qui grossit encore (défaut 1,5 : tige d'herbacée)
     foliage_halfwidth = 20.0
     organ_site        = "lateral"
+    vitesse_touffe_cm = 50.0     # tiges rampantes qui s'enracinent (`sim/clonal.py`) [supposé]
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",

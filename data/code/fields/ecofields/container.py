@@ -108,6 +108,10 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     coupes:           list = field(default=None)
     microbiome:       GridField = field(default=None)
     lumiere:          LightField = field(default=None)
+    # Lumière au sol moyenne d'avril à octobre, `[r][c]`, et les semaines qu'elle résume
+    # (`fields/clair.py`). Une liste : le pont expose tout `GridField` sous son nom.
+    clair:            list = field(default=None)
+    clair_poids:      float = 0.0
     soil_memory:      GridField = field(default=None)   # mémoire effective (composite)
     soil_memory_fast: GridField = field(default=None)   # annuelle (lerp 0.15)
     soil_memory_deep: GridField = field(default=None)   # décennale (lerp 0.02)

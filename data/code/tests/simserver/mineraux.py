@@ -91,8 +91,14 @@ def test_mineraux_pont():
     # Jusqu'à fin décembre, la terre est froide. Fin novembre suffisait quand le réseau livrait
     # aussi aux plantes rassasiées ; depuis (DEC-53), le premier automne rougit deux à trois
     # semaines plus tard : 10 pourpres sur 156 fin novembre [graine 7, une partie].
-    for _ in range(30):
-        snap = srv.cmd_step_week({})["snapshot"]
+    # Pour mémoire, trente semaines. Depuis que les touffes avancent à leur vraie vitesse, le
+    # trèfle et le bambou ne vident plus la terre : 4 pourpres sur 73 à cette date, toutes de
+    # froid. Il faut le deuxième automne : 53 sur 134 en semaine 87 [graine 7, une partie].
+    # Le moteur seul jusqu'à la veille, puis une semaine par le pont.
+    for _ in range(86):
+        srv.engine.tick_semaine()
+        gs["log"].clear()
+    snap = srv.cmd_step_week({})["snapshot"]
     _verifie_champs(srv, gs)
 
     moteur = {(t.tile_id, p.plant_class.__name__, p.x_cm, p.y_cm): (p, gs["eco"][t.tile_id])

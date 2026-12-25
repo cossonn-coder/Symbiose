@@ -284,9 +284,24 @@ class PlantBase(ABC):
     # + tolérance ombre), pas d'un flag. DÉFAUTS NEUTRES (`none`) ⇒ aucune espèce non
     # marquée n'émet → golden inchangé hors trèfle stolonifère. Couche `plants` la plus
     # basse : littéraux seuls, aucun import de `fields`/`sim` (règle de couches).
+    # Depuis la relève des vivaces, ce mode ne règle plus ni portée, ni lumière, ni cadence.
     clonal_mode: str = "none"            # "none" | "stolon" | "rhizome" | "drageon"
     clonal_radius_cm: float = 60.0       # portée d'un ramet (offset ≤ ce rayon)
     clonal_interval: int = 4             # cadence : 1 chance d'émission toutes N semaines
+    # LES TOUFFES QUI COURENT (relève des vivaces, EX-36). Une vivace installée avance par son
+    # bord une fois l'an, au printemps, à sa vraie vitesse (`sim/clonal.py`). `vitesse_touffe_cm`
+    # remplace `clonal_radius_cm` et `clonal_interval`, qui restent pour mémoire. C'est un trait à
+    # part, pas `clonal_mode` : l'ortie court et son mode est "none", or ce mode règle aussi les
+    # graines, un signe et une clé du pont.
+    # 0 = ne court pas (défaut). Chaque fiche dit d'où vient son chiffre, ou « supposé ».
+    vitesse_touffe_cm: float = 0.0       # avancée du bord, cm par an
+    stolons_par_an: int = 1              # pousses lancées par pied et par an
+    passe_sous_allee: bool = False       # ressort sur la tuile d'en face (rhizomes, drageons)
+    # CE QU'IL FAUT À UNE JEUNE POUSSE pour prendre, touffe ou graine : (rien en dessous, à tout
+    # coup au-dessus). None = sans besoin. Clair au sol d'avril à octobre (`fields/clair.py`), et
+    # phosphore du haut de la terre (`eco.p`).
+    clair_requis: tuple | None = None
+    phosphore_requis: tuple | None = None
     # REJET DE SOUCHE (sprint frein_rejets_figuier ②, D130) — capacité d'un LIGNEUX à
     # faire repartir des bourgeons dormants de sa souche QUAND sa partie aérienne est
     # perdue (mort, puis perte de couronne au ③). ≠ `clonal_mode` (émission de fond

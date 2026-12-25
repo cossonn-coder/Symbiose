@@ -16,6 +16,7 @@ clé du déterminisme (golden) : ne pas le changer.
 
 from __future__ import annotations
 from fields import PRECIP_NORM
+from fields.clair import relever_clair
 
 
 class PasseMilieuMixin:
@@ -49,6 +50,9 @@ class PasseMilieuMixin:
         #     sans ombrière posée (`ombre_pose is None`) → lumière-sol bit-identique
         #     → golden NEUTRE.
         eco.appliquer_ombrieres()
+        # 2-ter. Le clair au sol, moyenne de belle saison (relève des vivaces ①) : lu au
+        #     printemps par les touffes (9e). Ne rend rien à la lumière.
+        relever_clair(eco, week_in_year)
 
         # 2a. Champ d'abri spatial (sprint VENT & ÉVAPOTRANSPIRATION ③, §4) —
         #     APRÈS la lumière (les obstacles/hauteurs sont à jour), AVANT la

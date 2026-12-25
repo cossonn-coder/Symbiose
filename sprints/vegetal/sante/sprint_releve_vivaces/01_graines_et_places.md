@@ -30,3 +30,9 @@
 Test neuf : une armoise de six mois ne sème pas, une de deux ans si ; une graine de thym ne lève pas à l'ombre ; un thym adulte sent encore le noyer. `test_monde_full_complet`, `test_levee_graines` (il dit qu'une vivace ne lève jamais depuis la
 réserve du sol : toujours vrai, nos graines attendent à part), `test_heredite`, `test_flore_spontanee`, `test_grain_sauvage`, `test_mulot`, `test_chute_seme` verts.
 Trois ans, trois graines : pas d'emballement (graines en attente et plantes), et le frein du 02 tient toujours.
+
+## Ajout du 2026-12-25 (découvertes du 02 ; ce tronçon se joue maintenant après le 03)
+- **Quatre des cinq trèfles de l'ouverture ont 0 an, pas 1**, et ils sont à l'ombre : 0,15 à 0,31 de clair autour d'eux [graines 3 et 123], pour 0,35 au moins. Les déplacer au clair, comme les sept autres vivaces (point 4). Sur neuf graines et trois ans, le trèfle s'éteint 4 fois ; deux de ces quatre jardins le perdent encore avec le gel corrigé, de vieillesse, sans descendance.
+- Le monde est sombre : 18 à 36 % des parcelles dépassent 0,35 de clair, 5 à 10 % dépassent 0,7 [n=3 graines]. Choisir les places d'après `eco.clair`.
+- La menthe s'éteint l'an 2 sur les trois graines, avant le frein comme après, par l'ombre : c'est ici que cela se règle.
+- Une mère court à trois quarts d'an (`AGE_MIN` dans `sim/clonal.py`), pas à un an.

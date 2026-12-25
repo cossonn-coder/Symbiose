@@ -47,6 +47,9 @@ class Yarrow(Asteraceae):
     longevity_years = 6
     reproduction_rate = 0.30   # ressemis (M7) — vivace sans archétype
     fungal_susceptibility = 0.3
+    # Touffe qui court (`sim/clonal.py`) : le rhizome avance de 7 à 20 cm par an (Garden Organic).
+    vitesse_touffe_cm = 20.0
+    clair_requis = (0.35, 0.7)   # deux fois plus de levées à la lumière (thèse de 1978) [seuils supposés]
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=2, strate="sol",

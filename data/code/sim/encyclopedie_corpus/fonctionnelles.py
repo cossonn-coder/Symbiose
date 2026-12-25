@@ -20,15 +20,16 @@ FICHES_FONCTIONNELLES: dict[str, dict[int, str]] = {
            "fleurs blanches puis framboises rouges.",
         2: "Sous-arbrisseau vivace qui s'étend par DRAGEONS : de courts rejets "
            "percent le sol tout près de la souche mère et forment peu à peu un "
-           "fourré serré. Le rejet ne prend qu'à la lumière du sol — la touffe "
-           "s'épaissit sur place sans coloniser tout le terrain. Fleurs mellifères, "
+           "fourré serré. La touffe avance d'un pas chaque printemps, et passe parfois "
+           "sous une allée pour ressortir en face. Fleurs mellifères, "
            "fruits fondants appréciés de la faune.",
-        3: "Fourré nourricier qui se densifie de lui-même par drageonnage tant que "
-           "la lumière atteint son pied : un massif fruitier qui s'entretient seul, "
+        3: "Fourré nourricier qui s'élargit de lui-même par drageonnage, par son bord "
+           "plus que par son milieu : un massif fruitier qui s'entretient seul, "
            "resserré autour de la mère (≠ le rhizome qui file loin). Ses fleurs "
            "nourrissent les butineurs, ses framboises oiseaux et petits mammifères "
            "qui dispersent ses graines. Bon brise-vue caduc en lisière ; à contenir "
-           "en bordure pour l'empêcher de gagner la planche voisine.",
+           "d'un coup de bêche au bord, chaque année, pour l'empêcher de gagner la "
+           "planche voisine.",
     },
     "bambou": {
         1: "Chaumes verts dressés et cannelés en bosquet dense, feuillage léger "
@@ -39,26 +40,24 @@ FICHES_FONCTIONNELLES: dict[str, dict[int, str]] = {
            "réserve. Il ne fait presque jamais de graine : tout se joue sous la "
            "surface. C'est le champion de l'expansion clonale.",
         3: "Brise-vent et écran persistants remarquables, mais colonisateur "
-           "REDOUTABLE : ses rhizomes traversent une planche en une saison, sous "
-           "l'ombre comme au soleil, là où les autres traçantes caleraient. Rien ne "
-           "l'arrête sinon la place elle-même — un sol déjà couvert le freine. À "
-           "cloisonner absolument (barrière anti-rhizome enterrée, bac) sous peine de "
-           "voir le bosquet avaler le jardin. Ses racines fibreuses assèchent le sol "
+           "REDOUTABLE : ses rhizomes gagnent un grand pas chaque printemps, sous "
+           "l'ombre comme au soleil, et passent sous les allées. Un sol déjà couvert le "
+           "freine ; la bêche l'arrête, si elle tranche tout le bord chaque année. "
+           "Oublié, il avale peu à peu le jardin. Ses racines fibreuses assèchent le sol "
            "au voisinage (compétition hydrique des graminées).",
     },
     "violette": {
         1: "Tapis ras de petites feuilles en cœur, fleurs violettes parfumées "
            "portées bas, très précoces au printemps.",
         2: "Couvre-sol vivace de sous-bois, SCIAPHILE — elle prospère à l'ombre où "
-           "les héliophiles calent. Elle tapisse par courts STOLONS, mais le stolon "
-           "réclame un peu de lumière au sol pour enraciner sa fille : elle garnit "
-           "surtout les clairières et lisières, moins le cœur le plus sombre. "
+           "les héliophiles calent. Elle tapisse par courts STOLONS, sans se presser : "
+           "la touffe met deux ou trois ans à gagner un pas. "
            "Floraison mellifère parmi les toutes premières de l'année.",
         3: "Tapis d'ombre précieux : il habille le pied des arbres et des haies, "
            "limite le sol nu là où peu de plantes tiennent, et offre l'une des "
            "premières tables de nectar au sortir de l'hiver (bourdons fondateurs, "
-           "abeilles précoces). Son tapissage stolonifère s'auto-limite aux zones "
-           "assez claires — un couvre-sol discret qui ne verrouille jamais tout. "
+           "abeilles précoces). Son tapis avance si lentement qu'il ne verrouille "
+           "jamais tout. "
            "Comestible et médicinale (fleurs).",
     },
 

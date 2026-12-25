@@ -11,8 +11,10 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 2. **L'âge** : chaque fiche dit à quel âge l'espèce sème pour la première fois, avec sa source.
 3. **Le besoin de la graine**, pour une graine comme pour une pousse : achillée, armoise, thym, lavande et trèfle veulent du clair au sol, lu sur la belle saison ; l'ortie veut une terre riche en phosphore (rien sous 0,6 de la
    réserve, plein à 1,1) [seuils supposés].
-4. **Les touffes** avancent par leur bord, une fois par an, au printemps, à leur vraie vitesse : table `VITESSE` (15 à 100 cm par an) ; une pousse de moins d'un an n'en fait pas ; aucune là où la même espèce est déjà.
+4. **Les touffes** avancent par leur bord, une fois par an, au printemps, à leur vraie vitesse : table `VITESSE` (15 à 100 cm par an) ; une pousse de moins de trois quarts d'an n'en fait pas ; aucune là où la même espèce est déjà.
    Fraisier et trèfle font trois et quatre stolons. Bambou, ortie, menthe et framboisier passent sous l'allée ; la bêche au bord les coupe.
+   **Réglé au code (tronçon 02)** : « un an » était de trop. Un trèfle né en semaine 10 et tiré en semaine 8 a 50 semaines à son premier rendez-vous : refusé, puis mort de vieillesse avant le suivant, et l'espèce s'éteignait. Trois
+   quarts d'an veulent dire : une belle saison et un hiver derrière elle, jamais le printemps de sa naissance. Les touffes avancent des semaines 5 à 13 ; avant, violette et menthe n'ont pas refait leurs feuilles.
 5. **Le rossolis** fait des rosettes filles, 15 cm par an [supposé].
 6. **Le menu** : chaque ravageur a ses plantes préférées (table `MENU` [parts supposées]). Le goût d'une plante pour Nico ne compte plus pour eux ; le parfum et les feuilles coriaces, si.
 7. **Le gel de printemps** brûle les feuilles d'une vivace basse ; la souche ne meurt que 12 °C sous la limite de ses feuilles [d'après le fraisier des bois, −15 à −20 °C].

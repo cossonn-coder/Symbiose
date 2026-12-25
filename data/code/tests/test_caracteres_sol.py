@@ -56,19 +56,23 @@ def test_registre():
 # --- 1. vigueur_clonale --------------------------------------------------------
 
 def _ramets(g):
-    """Ramets d'un framboisier mûr sur deux étés, gène `vigueur_clonale` = g :
+    """Ramets d'un framboisier mûr sur huit printemps, gène `vigueur_clonale` = g :
     (nombre, distance moyenne en cm, dernier ramet)."""
     tile = Tile(tile_id="T0", soil_type="terre", grid_rows=20, grid_cols=20)
     eco = init_eco("T0", 20, 20, humidite=1.0, fertilite=1.0, microbiome=0.3)
     mere = tile.add_plant(Raspberry, 10, 10)
     mere.current_stage = len(Raspberry.growth_stages) - 1
+    mere.age_years = 3.0                 # installée : une pousse de l'année ne court pas
     mere.genes = {"vigueur_clonale": g, "hauteur": 1.1}
     mere.F = 0.25
     eco.lumiere.at_plot = lambda r, c: 0.9
     eco.couverture_sol.at_plot = lambda r, c: 0.0
     x0, y0 = mere.x_cm, mere.y_cm
     dist, dernier = [], None
-    for wk in list(range(14, 39)) + list(range(66, 91)):
+    # Pour mémoire, deux étés, quand une clonale essayait toutes les quatre semaines :
+    # for wk in list(range(14, 39)) + list(range(66, 91)):
+    # Elle avance maintenant une fois l'an, au printemps (`sim/clonal.py`).
+    for wk in range(1, 52 * 8 + 1):
         avant = set(map(id, tile.plants))
         emettre_ramets(tile, eco, 42, wk)
         for p in tile.plants:

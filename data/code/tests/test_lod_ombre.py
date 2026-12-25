@@ -26,6 +26,7 @@ Lancement (depuis data/code/) : python3 -m tests.test_lod_ombre
 import sys
 
 from fields import light
+from plants import Clover
 from world import House
 from tests.test_golden import build_world, TILE_ORIGINS
 from sim.engine import Engine
@@ -37,7 +38,14 @@ def _scene():
     gs = {"tiles": tiles, "eco": ecos, "scores": {}, "current_player": "j",
           "week": 1, "log": [], "house": House()}
     engine = Engine(gs)
-    for _ in range(30):
+    for semaine in range(30):
+        # Un petit tapis de trèfle, où les pieds se font de l'ombre entre eux. Il venait tout
+        # seul quand un trèfle faisait des stolons toutes les quatre semaines ; il avance
+        # maintenant une fois l'an (`sim/clonal.py`), donc on le plante.
+        if semaine in (15, 22):
+            for r in (3, 4, 5):
+                for c in (3, 4, 5):
+                    tiles[0].add_plant(Clover, r, c)
         engine.tick_semaine()
     return tiles, ecos, gs["house"]
 

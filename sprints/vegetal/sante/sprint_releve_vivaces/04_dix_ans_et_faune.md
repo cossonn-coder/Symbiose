@@ -40,3 +40,7 @@
    Le golden n'y passe pas : INCHANGÉ. `test_nourriture` vert.
 ## À ne pas faire
 Lancer `test_epaisseur_500ans`. Changer une exigence ou un seuil.
+
+## Ajout du 2026-12-25 (relecture du 02) : le jardin s'est vidé, à surveiller
+Le frein laisse 77, 58 et 61 plantes à la fin de l'an 1 contre 193, 144 et 256, et 237, 231 et 168 à la fin de l'an 5 contre 447, 383 et 420 [sans jardiner, graines 42, 7, 2026, une partie chacune]. L'essai de la conception, graines comprises, en gardait 379, 436 et 301 à dix ans.
+Nico a voulu un jardin qui se remplit et se superpose (D65) ET qu'aucune espèce n'envahisse (DEC-34) : les deux ensemble. Relever chaque année le nombre de plantes, d'espèces, et la part du sol couverte. Si le jardin reste nettement plus vide que l'essai une fois les graines posées (01), le dire à `/epic` avec des options, ne pas l'accepter en silence.

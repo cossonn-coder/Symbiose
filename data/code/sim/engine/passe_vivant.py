@@ -24,7 +24,7 @@ from sim.seeds import Seed
 from sim.succession import succession
 from sim.growth import grow_plant
 from sim.grimpe import chercher_support, relais_appui
-from sim.clonal import emettre_ramets
+from sim.clonal import TAMPON as TOUFFES, emettre_ramets
 from sim.souche import emettre_rejets_souche   # rejets à la mort (frein_rejets_figuier ②)
 from sim.zoochorie import merle_prend   # le merle cueille (zoochorie ④)
 from sim.caches import caches_prennent   # geai/écureuil cachent (⑤)
@@ -127,13 +127,13 @@ class PasseVivantMixin:
         # ci-dessous, étape 10, reste en place jusqu'à la reconnexion ②/③).
         self._tick_floraison(tile, eco, week_in_year)
 
-        # 9e. Densification clonale (D65 §2.2, tronçon ②) — APRÈS croissance/
-        # vigueur/sénescence (maturité et santé du tick à jour) et le recalcul
-        # du champ `couverture_sol` (étape 2d). Une clonale mature émet un ramet
-        # (clone génétique) borné par le gate de couverture (auto-limitation +
-        # cap perf) et le gate de lumière au sol (stolon/drageon). Déterministe.
-        # NEUTRE hors trèfle stolonifère du smoke → golden RE-FIGÉ maîtrisé.
-        log += emettre_ramets(tile, eco, seed, week)
+        # 9e. Les touffes avancent (relève des vivaces ①) — APRÈS croissance/sénescence
+        # (maturité et feuillage du tick à jour) et le recalcul de `couverture_sol`
+        # (étape 2d) : une fois l'an, au printemps, à la vraie vitesse de l'espèce.
+        # Une pousse qui passe sous l'allée attend dans le tampon du monde et sort
+        # après la boucle des tuiles (`boucle.py`).
+        log += emettre_ramets(tile, eco, seed, week,
+                              self.game_state.setdefault(TOUFFES, []))
 
         # 9f. Rejets de souche (frein_rejets_figuier ②) : un arbre mort dont la
         # souche est restée vivante fait partir quelques clones au pied, une fois,

@@ -53,7 +53,8 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
     "trefle": {
         1: "Tapis bas de feuilles à trois folioles, fleurs en pompons.",
         2: "Légumineuse fixatrice d'azote, vivace ou annuelle ; couvre-sol dense, "
-           "fleurs très mellifères.",
+           "fleurs très mellifères. Un pied vit peu, mais ses stolons repartent en étoile "
+           "chaque printemps, là où il fait clair.",
         3: "Engrais vert et paillis vivant par excellence : enrichit en azote, protège "
            "le sol nu, nourrit abeilles et bourdons. Base d'une prairie fertile. Il arrive "
            "qu'un pied porte quatre folioles au lieu de trois : un seul dans le tapis, "
@@ -118,8 +119,9 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
            "pousses-filles : elle gagne du terrain sans faire de graine, et tolère "
            "l'ombre — d'où sa réputation d'envahissante.",
         3: "Couvre-sol mellifère mais accapareur : ses rhizomes courent vite et loin, "
-           "y compris sous une canopée où d'autres couvre-sols caleraient. À contenir "
-           "(bordure enterrée, bac) sous peine de coloniser toute une planche. Ses "
+           "y compris sous une canopée où d'autres couvre-sols caleraient, et même sous "
+           "une allée. À contenir (la bêche au bord chaque année, ou un bac) sous peine "
+           "de coloniser toute une planche. Ses "
            "fleurs nourrissent abeilles et syrphes ; son parfum déroute certains "
            "ravageurs au voisinage (répulsion familiale des Lamiacées).",
     },
@@ -173,11 +175,11 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
            "puis fruits rouges parfumés.",
         2: "Couvre-sol vivace qui se multiplie par STOLONS : de longs coulants rampent "
            "au sol et s'enracinent au bout en une plante-fille identique à la mère. "
-           "Mais le stolon n'ancre sa fille qu'à la lumière du sol — sous une canopée "
-           "fermée, il ne prend pas. Fleurs mellifères, fruits appréciés de la faune.",
-        3: "Tapis vivant qui protège le sol nu et se densifie de lui-même par ses "
-           "coulants, tant que la lumière parvient au sol — un couvre-sol qui "
-           "s'auto-limite là où l'ombre gagne. Ses fleurs nourrissent les butineurs, "
+           "Il faut à la fille une place nue, un peu à l'écart des autres pieds. "
+           "Fleurs mellifères, fruits appréciés de la faune.",
+        3: "Tapis vivant qui protège le sol nu et s'élargit de lui-même par ses "
+           "coulants, chaque printemps : un tapis plein ne s'épaissit plus, il avance "
+           "par son bord. Ses fleurs nourrissent les butineurs, "
            "ses fraises attirent oiseaux et petits mammifères qui dispersent ses "
            "graines. Bonne compagne de la bourrache, qui appelle ses pollinisateurs.",
     },
@@ -195,7 +197,9 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
     "ortie": {
         1: "Tige carrée, feuilles dentées urticantes, fleurs verdâtres en grappes.",
         2: "Vivace traçante, indicatrice de sol riche en azote et en vie ; accumulatrice "
-           "de fer et d'azote.",
+           "de fer et d'azote. Ses rhizomes jaunes gagnent un pas par an, sous une allée "
+           "s'il le faut, tant que la terre est riche en phosphore ; en terre pauvre, "
+           "la colonie s'arrête.",
         3: "Plante-hôte de nombreux papillons ; purin fertilisant et stimulant ; "
            "réservoir d'auxiliaires en lisière. Sa présence raconte la fertilité du "
            "lieu.",

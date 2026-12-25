@@ -72,6 +72,7 @@ CONCEPT_DE: dict[tuple[str, str | None], str] = {
     ("ramet", "stolon"):             "reproduction",
     ("ramet", "rhizome"):            "reproduction",
     ("ramet", "drageon"):            "reproduction",
+    ("ramet", "touffe"):             "reproduction",   # celles qui courent sans être « clonales »
     # Bouture PAR LE JOUEUR (sprint PALETTE DE GESTES ②) : multiplication végétative
     # DÉLIBÉRÉE — le greffon prélevé est un clone, comme le ramet spontané, mais
     # l'acte est volontaire. Même concept « reproduction » → le carnet bascule en
@@ -280,6 +281,8 @@ GABARIT: dict[tuple[str, str | None, str], str] = {
     ("ramet", "drageon", _I): "{e} drageonne {l} : la souche relance des clones à ses pieds, la touffe s'épaissit.",
     ("ramet", "rhizome", _D): "{e} {l} a ressurgi un peu plus loin, hors de la touffe mère.",
     ("ramet", "rhizome", _I): "{e} court {l} par ses rhizomes — un clone loin de la mère, même à l'ombre : à surveiller, la colonie gagne vite.",
+    ("ramet", "touffe", _D): "La touffe de {e} s'est élargie {l} : une jeune pousse sort au bord.",
+    ("ramet", "touffe", _I): "{e} avance {l} par son bord, un peu chaque printemps : la même plante, qui marche.",
 
     # Greffe PAR LE JOUEUR (sprint PALETTE DE GESTES ③) : soudure aérien/racinaire.
     # Descriptif = ce qu'on VOIT (la reprise, philo #5) ; interprétatif = le découplage

@@ -32,6 +32,8 @@ def _ramets(en_hiver: bool) -> int:
     eco = init_eco("T0", 20, 20, humidite=1.0, fertilite=1.0, microbiome=0.3)
     fram = tile.add_plant(Raspberry, 10, 10)
     fram.current_stage = len(Raspberry.growth_stages) - 1   # dernier stade = mûr
+    # Une pousse de l'année ne court pas (relève des vivaces ①) : ce pied est installé.
+    fram.age_years = 3.0
     eco.lumiere.at_plot = lambda r, c: 0.9
     n = 0
     for wk in range(1, 52 * ANNEES + 1):

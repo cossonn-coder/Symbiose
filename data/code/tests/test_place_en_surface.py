@@ -89,7 +89,9 @@ def test_tapis():
     print("\n[B] sous un vrai tapis de trèfle")
     for graine in (42, 7, 2026):
         n = {}
-        for pieds in (0, 2):                    # trèfles adultes par parcelle
+        # Trèfles adultes par parcelle. Pour mémoire, deux : ils finissaient de fermer le tapis
+        # tout seuls en cinq semaines. Une touffe n'avance plus qu'une fois l'an.
+        for pieds in (0, 3):
             tile, eco, eng = _moteur(graine=graine)
             for r in range(8):
                 for c in range(8):
@@ -102,7 +104,7 @@ def test_tapis():
                 eng.tick_semaine()
             n[pieds] = _semees(eng.game_state["log"])
         check(f"graine {graine} : presque aucune graine ne lève", n[0] >= 20
-              and n[2] <= 0.10 * n[0], f"{n[2]} levées contre {n[0]} en terre nue")
+              and n[3] <= 0.10 * n[0], f"{n[3]} levées contre {n[0]} en terre nue")
 
     nu, dense = _levees(0.0, sauvages=True), _levees(0.95, sauvages=True)
     check("aucune herbe sauvage n'y lève", nu > 0 and dense == 0, f"{dense} contre {nu}")

@@ -10,7 +10,8 @@ ré-export en bloc de `plants/__init__.py`) marchent sans changement.
 
 Orientation :
   - `adventices.py`   — 4 archétypes de succession (pioneer/N₂/grass/competitor)
-  - `cultivees.py`    — légumes du potager (Solanacées, Légumineuses, Astéracées…)
+  - `cultivees.py`    — légumes du potager (Solanacées, Astéracées, Lamiacées)
+  - `legumineuses.py` — légumineuses semées (Haricot, Trèfle)
   - `compagnes.py`    — attire-auxiliaires + mellifères + engrais verts (Achillée,
                         Phacélie, Bourrache, Consoude, Moutarde)
   - `aromatiques.py`  — Lamiacées aromatiques persistantes/evergreen (Thym, Lavande)
@@ -22,6 +23,7 @@ Orientation :
                         Myrtille/Ericaceae acidophile) + trio clonal luxuriance ⑤
                         (Framboisier/Rosaceae drageon, Bambou traçant/Poaceae
                         rhizome, Violette odorante/Violaceae stolon d'ombre)
+  - `tourbiere.py`    — plantes de tourbière (Sphaigne, Rossolis)
   - `grimpantes.py`   — grimpantes à familles NEUVES (Lierre/Araliaceae crampon,
                         Jasmin/Oleaceae sarmenteux — sprint Grimpantes ⑤)
   - `mulch_sources.py`— sources de mulch annuelles (Blé/Poaceae, Chanvre/Cannabaceae
@@ -31,12 +33,14 @@ Orientation :
 """
 
 from .adventices import BursaPastoris, MedicagoLupulina, PoaAnnua, Taraxacum, Molene
-from .cultivees import Tomato, Pepper, Bean, Clover, Sunflower, Basil
+from .cultivees import Tomato, Pepper, Sunflower, Basil
+from .legumineuses import Bean, Clover
 from .compagnes import Yarrow, Phacelia, Borage, Comfrey, Mustard, Garlic
 from .aromatiques import Thyme, Lavender, Mint
 from .potageres import Carrot, Zucchini, CornSalad, Strawberry
 from .sauvages import (Nettle, Vaccinium, Raspberry, RunningBamboo, SweetViolet,
-                       Mugwort, Sphagnum, Drosera)
+                       Mugwort)
+from .tourbiere import Sphagnum, Drosera
 from .grimpantes import Ivy, Jasmine
 from .mulch_sources import Wheat, Hemp, Rye
 from .prairie import Dactyle, FetuqueRouge, PlantainLanceole
