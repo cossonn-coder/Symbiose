@@ -141,15 +141,16 @@ namespace Symbiose
 		// Commun aux ports à axes (tige, chaume, buisson) : `_feuillesPort` triées, `_axesTige`.
 		private void PeindreFeuillesEtAxes(FichePort f, Color col, Color tige)
 		{
+			var (bas, etendue) = HauteursFeuilles();   // âge des feuilles, pour le pourpre (Pourpre.cs)
 			// Fond d'abord : ce qui part vers le nord de l'écran est derrière la tige.
 			foreach (var (_, fe) in _feuillesPort)
-				if (WorldView.WorldToScreenOffset(fe.U.X, fe.U.Y).Y < 0f) PoserFeuilleTige(f, fe, col);
+				if (WorldView.WorldToScreenOffset(fe.U.X, fe.U.Y).Y < 0f) PoserFeuilleTige(f, fe, FeuillePourpre(col, (fe.BaseZ - bas) / etendue));
 			foreach (var (a, b, large) in _axesTige) PoserAxe(a, b, large, tige);
 			int devant = 0;
 			foreach (var (_, fe) in _feuillesPort)
 			{
 				if (WorldView.WorldToScreenOffset(fe.U.X, fe.U.Y).Y < 0f) continue;
-				PoserFeuilleTige(f, fe, col);
+				PoserFeuilleTige(f, fe, FeuillePourpre(col, (fe.BaseZ - bas) / etendue));
 				// Quelques sites suffisent à neige et symptômes, sans répéter sur toute la tige.
 				if (devant++ % 3 == 0)
 					_sitesPrairie.Add((PointFeuille(fe, 0.6f, 0f), Mathf.Max(fe.Large * 0.8f, 1.2f) * WorldView.PxPerCmX, fe.K, fe.BaseZ));

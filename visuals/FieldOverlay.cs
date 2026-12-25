@@ -76,6 +76,16 @@ namespace Symbiose
 			["n"]                = (new Color("d8cfa8"), new Color("2f8f4f"), "pauvre", "riche N", 0f, 3f),
 			["p"]                = (new Color("d8cfa8"), new Color("8f6f2f"), "pauvre", "riche P", 0f, 3f),
 			["k"]                = (new Color("d8cfa8"), new Color("8f2f6f"), "pauvre", "riche K", 0f, 3f),
+			// Le milieu (20-60 cm) et le fond (60-200 cm), sprint NOURRITURE ET RACINES ⑤, pont
+			// 0.6.55. Même unité, mêmes couleurs et mêmes bornes que le haut : d'un appui à
+			// l'autre on descend dans la terre, et l'œil compare. Un milieu plus riche que le
+			// haut = la pluie est passée par là.
+			["n_milieu"]         = (new Color("d8cfa8"), new Color("2f8f4f"), "pauvre", "riche N", 0f, 3f),
+			["n_fond"]           = (new Color("d8cfa8"), new Color("2f8f4f"), "pauvre", "riche N", 0f, 3f),
+			["p_milieu"]         = (new Color("d8cfa8"), new Color("8f6f2f"), "pauvre", "riche P", 0f, 3f),
+			["p_fond"]           = (new Color("d8cfa8"), new Color("8f6f2f"), "pauvre", "riche P", 0f, 3f),
+			["k_milieu"]         = (new Color("d8cfa8"), new Color("8f2f6f"), "pauvre", "riche K", 0f, 3f),
+			["k_fond"]           = (new Color("d8cfa8"), new Color("8f2f6f"), "pauvre", "riche K", 0f, 3f),
 			["structure_sol"]    = (new Color("a8744a"), new Color("4f8f4f"), "compacté", "grumeleux", 0f, 1f),
 			// Micro-relief topographique (hydrologie ①, catena ②) : lire l'altitude
 			// est la CLÉ de lecture de la catena (sprint DIVERSITÉ FONDATRICE ③) — le
@@ -190,6 +200,9 @@ namespace Symbiose
 		private static readonly string[] TeteDeCycle = { "vent", "lisiere", "turbulence" };
 		// Les trois étages d'eau, du haut vers le bas, juste après les racines qui y boivent.
 		private static readonly string[] Eaux = { "eau_haut", "eau_milieu", "eau_fond" };
+		// Puis ce que cette eau porte, un minéral après l'autre, chacun du haut vers le bas.
+		private static readonly string[] Mineraux =
+			{ "n", "n_milieu", "n_fond", "p", "p_milieu", "p_fond", "k", "k_milieu", "k_fond" };
 
 		/// <summary>Entrée du cycle ajoutée par la VUE (sous-sol commun ⑥) : pas une grille
 		/// du serveur, les parcelles de la plante survolée (WorldView.Racines.cs).</summary>
@@ -198,13 +211,14 @@ namespace Symbiose
 		public static readonly Color CouleurRacines = new("e8a23a");
 
 		/// <summary>Registre serveur réordonné pour le cycle F6 : TeteDeCycle (si
-		/// présents), les racines, l'eau des trois étages, puis les autres noms dans leur
-		/// ordre d'arrivée.</summary>
+		/// présents), les racines, l'eau puis les minéraux des trois étages, puis les autres
+		/// noms dans leur ordre d'arrivée.</summary>
 		public static string[] OrdreCycle(string[] registre)
 		{
 			return TeteDeCycle.Where(registre.Contains).Append(ChampRacines)
-				.Concat(Eaux.Where(registre.Contains))
-				.Concat(registre.Where(n => !TeteDeCycle.Contains(n) && !Eaux.Contains(n))).ToArray();
+				.Concat(Eaux.Concat(Mineraux).Where(registre.Contains))
+				.Concat(registre.Where(n => !TeteDeCycle.Contains(n) && !Eaux.Contains(n)
+					&& !Mineraux.Contains(n))).ToArray();
 		}
 
 		// Champ inconnu de la table (futur champ moteur ramassé par

@@ -39,7 +39,7 @@ namespace Symbiose
 			for (int i = 0; i < _feuillesPort.Count; i++)
 			{
 				FeuillePosee fe = _feuillesPort[i].F;
-				PoserFeuilleTapis(f, fe, col);
+				PoserFeuilleTapis(f, fe, FeuillePourpre(col, AgeEpars(fe.K)));
 				if (i >= _feuillesPort.Count * 2 / 3)
 					_sitesPrairie.Add((PointFeuille(fe, 0.5f, 0f), fe.Long * 0.7f * WorldView.PxPerCmX, fe.K, fe.BaseZ));
 			}

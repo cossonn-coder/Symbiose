@@ -55,6 +55,8 @@ namespace Symbiose
 		private readonly Dictionary<string, string> _voixCause = new();
 		// Voix de la soif profonde (légende `voix_soif_fond`, trois profondeurs ⑥).
 		private string _voixSoifFond;
+		// Voix du pourpre (légende `voix_pourpre`, nourriture et racines ⑤) : froid / pauvre.
+		private readonly Dictionary<string, string> _voixPourpre = new();
 		// Appris (snapshot `player.appris`), relus à chaque application de snapshot.
 		private readonly HashSet<string> _signesAppris = new(), _fauneApprise = new();
 		// Observations de signe déjà envoyées : "espèce|signe|saison" (dédup vue).
@@ -101,6 +103,9 @@ namespace Symbiose
 					_voixCause[k.AsString()] = v.AsString();
 			if (lg.ContainsKey("voix_soif_fond"))   // pont ≥ 0.6.52 ; absent → muette
 				_voixSoifFond = lg["voix_soif_fond"].AsString();
+			if (lg.ContainsKey("voix_pourpre"))   // pont ≥ 0.6.55 ; absent → muette
+				foreach (var (k, v) in lg["voix_pourpre"].AsGodotDictionary())
+					_voixPourpre[k.AsString()] = v.AsString();
 			ChargerLegendeVivant(lg);   // bêtes / carpophores (WorldView.InfoBulleVivant.cs)
 		}
 
@@ -167,11 +172,13 @@ namespace Symbiose
 		}
 
 		// Le signe le plus intense VISIBLE au palier courant ET au-dessus de son seuil
-		// mesuré (liste déjà triée par le moteur), null si aucun ne se voit.
+		// mesuré (liste déjà triée par le moteur), null si aucun ne se voit. Un pourpre qui
+		// laisse sa place au dessin la laisse ici aussi : on ne dit pas ce qu'on ne montre pas.
 		private static string SigneDominant(PlantRenderer plante)
 		{
 			foreach (var (cause, it) in plante.Symptomes)
-				if (PlantRenderer.SigneVisible(cause, it, CurrentZoom)) return cause;
+				if (PlantRenderer.SigneVisible(cause, it, CurrentZoom)
+					&& !(plante.PourpreCede && cause == "pourpre")) return cause;
 			return null;
 		}
 
@@ -221,20 +228,24 @@ namespace Symbiose
 					// Pourquoi il se tait ici : trop faible à tout palier, ou palier trop bas.
 					if (!PlantRenderer.SigneVisible(c, it, CurrentZoom))
 						sb.Append(PlantRenderer.SigneVisible(c, it, 32f) ? " (hors palier)" : " (sous seuil)");
+					else if (plante.PourpreCede && c == "pourpre") sb.Append(" (cède la place)");
 				}
 				if (signe != null) Ligne(sb, $"visible ici : {signe}");
 				if (plante.CauseBilan != null) Ligne(sb, $"cause_bilan : {plante.CauseBilan}");
+				if (plante.CausePourpre != null) Ligne(sb, $"cause_pourpre : {plante.CausePourpre}");
 				return;
 			}
 			string bilan = VoixBilan(plante);
 			string cause = VoixCause(plante);
 			string fond = VoixSoifFond(plante);
+			string pourpre = VoixPourpre(plante);
 			if (signe == null)
 			{
 				string voix = bilan ?? VoixSaine(plante);   // le bilan prime sur « vert franc/terne »
 				if (voix != null) Ligne(sb, voix);
 				if (cause != null) Ligne(sb, cause);
 				if (fond != null) Ligne(sb, fond);
+				if (pourpre != null) Ligne(sb, pourpre);
 				return;
 			}
 			if (_legendeSignes.TryGetValue(signe, out var lg))
@@ -246,6 +257,7 @@ namespace Symbiose
 			if (bilan != null) Ligne(sb, bilan);   // le signe dit la cause vue, le bilan l'effet
 			if (cause != null) Ligne(sb, cause);   // et ce qui la mine, en mots (⑤)
 			if (fond != null) Ligne(sb, fond);     // et si arroser le dessus ne suffira pas
+			if (pourpre != null) Ligne(sb, pourpre);   // terre froide ou terre pauvre (DEC-28)
 		}
 
 		// Voix de la cause (stress au bilan ⑤) : ce qui mine la plante — vaisseaux rompus,
@@ -258,6 +270,12 @@ namespace Symbiose
 		// moteur dit quand, la légende dit quoi.
 		private string VoixSoifFond(PlantRenderer plante)
 			=> plante.SoifFond && _signesAppris.Contains("secheresse") ? _voixSoifFond : null;
+
+		// Cause du pourpre (nourriture et racines ⑤) : dite à qui a appris le signe, MÊME si la
+		// couleur montre autre chose (Pourpre.cs). C'est là que se lit alors le manque de phosphore.
+		private string VoixPourpre(PlantRenderer plante)
+			=> plante.CausePourpre != null && _signesAppris.Contains("pourpre")
+				&& _voixPourpre.TryGetValue(plante.CausePourpre, out var t) ? t : null;
 
 		private static void Ligne(StringBuilder sb, string texte)
 		{
@@ -272,7 +290,7 @@ namespace Symbiose
 		// elle-même, c'est la terre pleine dessous qui n'a plus d'air (air qui sèche ④).
 		private static readonly Dictionary<string, string> ChampDuSigne = new()
 		{
-			["chlorose"] = "n", ["secheresse"] = "eau_haut", ["asphyxie"] = "eau_haut",
+			["chlorose"] = "n", ["pourpre"] = "p", ["secheresse"] = "eau_haut", ["asphyxie"] = "eau_haut",
 			["maladie"] = "inoculum", ["ombre"] = "lumiere", ["gel"] = "temperature",
 			["rongeur_racinaire"] = "campagnol",
 		};

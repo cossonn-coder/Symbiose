@@ -190,7 +190,7 @@ namespace Symbiose
 				{
 					e.Lues = new PlanteLue[e.Plantes.Count];
 					for (int i = 0; i < e.Plantes.Count; i++)
-						using (var p = LectureSnap.Dico(e.Plantes, i)) e.Lues[i] = PlanteLue.Lire(p);
+						using (var p = LectureSnap.Dico(e.Plantes, i)) e.Lues[i] = PlanteLue.Lire(p, e.Saison);
 				}
 				e.Ordre = new List<int>(e.Plantes.Count);
 				var dist = new float[e.Plantes.Count];

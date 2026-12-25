@@ -228,11 +228,12 @@ namespace Symbiose
 				// Quatre folioles : calées en X. En + les deux horizontales, écrasées par
 				// l'iso, se confondraient. Un petit écart garde le pied naturel.
 				float az = folioles == 4 ? Mathf.Pi * 0.25f + (a0 - Mathf.Pi) * 0.04f : a0;
-				if (PoserTrefleSplat(p, taille, folioles, az, col, k)) { }   // RELIQUATS ④ (SplatsHerbes.cs)
-				else if (zoom < PaliersHautsMinZoom) PoserTacheFeuille(p, taille * 1.05f, col, ton);
+				Color cf = FeuillePourpre(col, AgeEpars(k));
+				if (PoserTrefleSplat(p, taille, folioles, az, cf, k)) { }   // RELIQUATS ④ (SplatsHerbes.cs)
+				else if (zoom < PaliersHautsMinZoom) PoserTacheFeuille(p, taille * 1.05f, cf, ton);
 				// Une seule face par FEUILLE (`teinte`) : le soleil réel l'éclaire entière. Une face
 				// par foliole n'en allumait qu'une, et la feuille se lisait comme un cœur isolé.
-				else PoserFeuille(p, taille, folioles, az, col, Ton(col, ton, (int)(a0 / Mathf.Tau * 8f) & 7));
+				else PoserFeuille(p, taille, folioles, az, cf, Ton(cf, ton, (int)(a0 / Mathf.Tau * 8f) & 7));
 				if (f >= feuilles.Count * 2 / 3)
 					_sitesPrairie.Add((Iso(p.X, p.Y, p.Z), taille * 0.7f * WorldView.PxPerCmX, k, p.Z));
 			}

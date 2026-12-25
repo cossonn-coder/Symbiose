@@ -34,6 +34,8 @@ namespace Symbiose
 		public float Reserves = -1f;   // bilan carbone (⑥, 0.6.21) ; < 0 = absent (pont ancien)
 		public string CauseBilan;      // ce qui mine la plante (stress au bilan ⑤, 0.6.24) ; null = rien
 		public bool SoifFond;          // soif, et plus d'eau en bas non plus (trois profondeurs ⑥, 0.6.52)
+		public string CausePourpre;    // « froid » ou « pauvre » (nourriture et racines ⑤, 0.6.55) ; null = pas pourpre
+		public bool SaisonFroide;      // lue en automne ou en hiver : le pourpre cède à l'endurcissement
 		public float RacinesCoupees;   // chevelu perdu au repiquage, pas encore refait (départ ⑥, 0.6.25)
 		public bool Emitteur = true;
 		// Niche thermique (pont 0.6.18-0.6.19) : posture ∈ [−1, 1], palier (null = étalé),
@@ -56,15 +58,17 @@ namespace Symbiose
 		public static string Cle(string tile, string species, double x, double y) =>
 			string.Create(CultureInfo.InvariantCulture, $"{tile}|{species}|{x:F1}|{y:F1}");
 
-		/// <summary>Lit la plante `p` (lecture seule, aucun nœud touché). Une plante
-		/// sans segments (germination) ne lit que l'identité : rien à dessiner.</summary>
-		public static PlanteLue Lire(GDict p)
+		/// <summary>Lit la plante `p` (lecture seule, aucun nœud touché), `saison` = celle de
+		/// son snapshot. Une plante sans segments (germination) ne lit que l'identité : rien
+		/// à dessiner.</summary>
+		public static PlanteLue Lire(GDict p, string saison)
 		{
 			var l = new PlanteLue
 			{
 				Tile = LectureSnap.S(p, "tile"),
 				Species = LectureSnap.S(p, "species"),
 				Name = LectureSnap.S(p, "name"),
+				SaisonFroide = saison is "automne" or "hiver",
 			};
 			double x = LectureSnap.D(p, "x_cm"), y = LectureSnap.D(p, "y_cm");
 			l.X = (float)x;
@@ -91,6 +95,7 @@ namespace Symbiose
 			if (LectureSnap.A(p, "reserves")) l.Reserves = LectureSnap.F(p, "reserves");
 			l.CauseBilan = ChaineOuNull(p, "cause_bilan");
 			l.SoifFond = LectureSnap.A(p, "soif_fond") && LectureSnap.B(p, "soif_fond");
+			l.CausePourpre = ChaineOuNull(p, "cause_pourpre");
 			l.RacinesCoupees = LireRacinesCoupees(p);
 			if (LectureSnap.A(p, "support"))
 				using (var sup = LectureSnap.Dico(p, "support"))
@@ -189,8 +194,9 @@ namespace Symbiose
 				using (var arr = LectureSnap.Tab(snap, "plants"))
 				{
 					r.Plantes = new PlanteLue[arr.Count];
+					string saison = LectureSnap.S(snap, "season");
 					for (int i = 0; i < arr.Count; i++)
-						using (var p = LectureSnap.Dico(arr, i)) r.Plantes[i] = PlanteLue.Lire(p);
+						using (var p = LectureSnap.Dico(arr, i)) r.Plantes[i] = PlanteLue.Lire(p, saison);
 				}
 			r.LectureMs = System.Diagnostics.Stopwatch.GetElapsedTime(t0).TotalMilliseconds;
 			return r;

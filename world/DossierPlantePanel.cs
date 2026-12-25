@@ -100,6 +100,14 @@ namespace Symbiose
 			if (p.ContainsKey("reserves"))
 				sb.Append($"réserves : {p["reserves"].AsDouble():F2} · feuillage porté : "
 						  + $"{p["feuillage_bilan"].AsDouble():F2}\n");
+			// Où sont ses racines cette semaine (nourriture et racines ⑤, 0.6.55) : 0-20 cm, 20-60,
+			// 60-200. Elles glissent vers l'étage qui donne. En pot, pas d'étages : pas de ligne.
+			if (p.ContainsKey("racines_etages"))
+			{
+				var r = p["racines_etages"].AsGodotArray();
+				sb.Append($"racines : haut {r[0].AsDouble():P0} · milieu {r[1].AsDouble():P0} · "
+						  + $"fond {r[2].AsDouble():P0}\n");
+			}
 
 			AppendSymptomes(sb, p);
 			AppendMemoires(sb, p);

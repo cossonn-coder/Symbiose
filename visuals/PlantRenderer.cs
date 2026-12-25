@@ -77,6 +77,7 @@ namespace Symbiose
 		private static readonly Dictionary<string, Color> ColorantTints = new()
 		{
 			["chlorose"]   = Palette16.SymChlorose,   // jaune inter-nervaire (carence ferrique)
+			["pourpre"]    = Palette16.SymPourpre,    // vert sombre à reflets pourpres (phosphore) ; cède la place : Pourpre.cs
 			["asphyxie"]   = Palette16.SymAsphyxie,   // brun-vert terne (anoxie racinaire)
 			["secheresse"] = Palette16.SymSecheresse, // beige désaturé, flétri
 			["senescence"] = Palette16.SymSenescence, // jaune-rouge de fin de vie
@@ -129,6 +130,7 @@ namespace Symbiose
 		private static readonly Dictionary<string, float> SeuilTeinte = new()
 		{
 			["chlorose"] = 0.03f,           // max ×4 palette ON
+			["pourpre"] = 0.005f,           // ×2 à ×8, palette ON et OFF : une feuille entière [plantain]
 			["asphyxie"] = 0.075f,          // ×2 et ×4 palette ON
 			["secheresse"] = 0.01f,         // ×2 palette ON
 			["senescence"] = 0.1f,          // ×4 palette ON
@@ -293,9 +295,9 @@ namespace Symbiose
 		private static readonly List<(string, float)> _lusTmp = new();
 
 		// FLUIDITÉ AN 2 ④ : symptômes déjà LUS hors fil principal (core/PlanteLue.cs).
-		public void SetSymptoms(IReadOnlyList<(string Cause, float Intensite)> symptoms)
+		public void SetSymptoms(IReadOnlyList<(string Cause, float Intensite)> symptoms, bool saisonFroide = false)
 		{
-			if (MemesSymptomes(symptoms)) return;   // rien de neuf : pas de cuisson (Ports.cs)
+			if (!MajPourpre(symptoms, saisonFroide) && MemesSymptomes(symptoms)) return;   // rien de neuf : pas de cuisson (Ports.cs)
 			_colorTint = default;
 			_colorAmount = 0f;
 			_ravageurs = _gel = _grele = _drought = _ombre = _maladie = 0f;
@@ -309,7 +311,7 @@ namespace Symbiose
 					// COULEUR : on garde le colorant de plus forte intensité (pas de
 					// mélange). On compare l'intensité brute (SymptomTintMax constant).
 					if (ColorantTints.TryGetValue(cause, out var tint)
-						&& it * SymptomTintMax > _colorAmount)
+						&& it * SymptomTintMax > _colorAmount && !(PourpreCede && cause == "pourpre"))
 					{
 						_colorTint = tint;
 						_colorAmount = it * SymptomTintMax;
@@ -370,7 +372,7 @@ namespace Symbiose
 		{
 			Color bg = ApplyVitality(tissue);
 			// Palier thermique PAR-DESSUS (niche thermique ⑤) : identité au confort.
-			return TeinteThermique(_colorAmount > 0f ? bg.Lerp(_colorTint, _colorAmount) : bg);
+			return TeinteThermique(_colorAmount > 0f ? bg.Lerp(_colorTint, DoseTeinte) : bg);
 		}
 
 		// Silhouette d'espèce (luxuriance ⑥, descripteur data du moteur ③ : tapis/

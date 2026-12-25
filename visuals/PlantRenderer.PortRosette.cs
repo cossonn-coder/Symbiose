@@ -106,7 +106,7 @@ namespace Symbiose
 			for (int i = 0; i < _feuillesPort.Count; i++)
 			{
 				FeuillePosee fe = _feuillesPort[i].F;
-				PoserFeuillePort(f, fe, col);
+				PoserFeuillePort(f, fe, FeuillePourpre(col, fe.K / (float)n));
 				if (i >= _feuillesPort.Count * 2 / 3)   // devant : où posent neige et symptômes
 				{
 					Vector2 s = PointFeuille(fe, 0.6f, 0f);

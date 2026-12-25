@@ -181,7 +181,7 @@ namespace Symbiose
 		{
 			DrawTigesAssemblees(WorldView.ZoomDensite);
 			DrawPetitBois();
-			DrawGerbes(new[] { c }, Mathf.Clamp(_structure.DensiteVisible, 0f, 1f));
+			DrawGerbes(TonsPourpres(c), Mathf.Clamp(_structure.DensiteVisible, 0f, 1f));
 			DrawFleuronsHouppier();
 			DrawFruitsHouppier();
 		}
@@ -199,9 +199,9 @@ namespace Symbiose
 		/// <summary>Palier ×4 : gerbes (bois seul si l'arbre est nu), avec tons d'automne et santé.</summary>
 		private void DrawGerbesPalierMasses(OrganPalette pal, float automne, float density)
 		{
-			var tons = new Color[automne > 0f ? 3 : 1];
+			var tons = new Color[NbTonsArbre(automne)];
 			for (int t = 0; t < tons.Length; t++)
-				tons[t] = Frosted(SymptomTint(LeafColor(pal, automne, (t + 0.5f) / tons.Length)));
+				tons[t] = FeuillePourpre(Frosted(SymptomTint(LeafColor(pal, automne, (t + 0.5f) / tons.Length))), t / (float)tons.Length);
 			DrawGerbes(tons, density);
 		}
 
@@ -216,10 +216,10 @@ namespace Symbiose
 		{
 			RecetteRameaux r = RecettesRameaux[_structure.SpeciesName];
 			FichePort fiche = FicheLimbe(r);
-			var tons = new Color[automne > 0f ? 3 : 1];
+			var tons = new Color[NbTonsArbre(automne)];
 			for (int t = 0; t < tons.Length; t++)
 			{
-				tons[t] = Frosted(SymptomTint(LeafColor(pal, automne, (t + 0.5f) / tons.Length)));
+				tons[t] = FeuillePourpre(Frosted(SymptomTint(LeafColor(pal, automne, (t + 0.5f) / tons.Length))), t / (float)tons.Length);
 				tons[t].A = 1f;
 			}
 			_lotPrairie ??= new LotTriangles();

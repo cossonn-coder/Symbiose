@@ -1,4 +1,11 @@
 # Sprint NOURRITURE ET RACINES — état
+> **À DIRE À NICO (trouvé au 05, rien n'a été réglé) : l'été, on ne voit presque jamais le pourpre.** Au deuxième été, 47, 39 et 54 % des plantes ont les feuilles pourpres, et la vue n'en montre que 0,5, 0,3 et 0,8 % [`full`, automate éteint, graines 42, 7, 2026, une partie chacune, plantes-semaines].
+> - **C'est la règle de DEC-45 qui le fait** : le pourpre cède au pied rongé, et le campagnol ronge visiblement 98, 98 et 94 % des plantes pourpres de cet été-là. Dans 67, 62 et 66 % de ces cas, le pourpre est pourtant deux fois plus fort que la morsure [mêmes parties].
+> - DEC-45 disait que « le pourpre d'été désigne juste » le trèfle qui a vidé la terre. À l'œil, on ne le lira donc pas. Seule l'info-bulle le dit, à qui a appris le signe.
+> - **Autre choix possible** : l'été, laisser gagner le plus fort. Le pourpre se verrait sur 36, 32 et 41 % des plantes et cacherait le pied rongé sur 24, 22 et 25 % d'entre elles, la soif sur 5, 5 et 3 % [mêmes parties].
+>
+> **À DIRE À NICO (05) : au printemps, le jardin rougit.** Le pourpre se voit sur 38, 33 et 54 % des plantes au deuxième printemps, 86, 83 et 84 % au troisième, presque toujours à la place du voile cireux de l'endurcissement [mêmes parties]. En semaine 5, le tapis de trèfle de la tuile S n'est qu'une nappe lie-de-vin ; le bambou et le pommier le sont à moitié. C'est beaucoup. À juger sur `captures/jardin_an2_semaine_5_trefle_x4.png`, `…_pommier_x4.png` et `…_bambou_x4.png`. En hiver, rien ne rougit : `jardin_semaine_45_trefle_x4.png`.
+>
 > **À DIRE À NICO (trouvé au 04, rien n'a été réglé) : sur un fond d'argile, un gros arrosage rare fait REMONTER les racines.** Le banc `arrosages` montre le contraire (+8 %, EX-22 tenue) parce que sa terre est la même jusqu'au fond. Au jardin, la tuile S repose sur l'argile dans les trois graines.
 > - **Sans pluie, au jardin** : −5,1, −5,3 et −2,9 % de racines au milieu et au fond avec le gros arrosage rare, contre un petit chaque semaine [`full`, tuile S vidée de ses autres plantes, 9 plantains par carré, 20 semaines, graines 42, 7, 2026, une partie chacune] ; avec ses voisines, −1,4, −3,3 et −0,1 %.
 > - **Sous le ciel du jardin** : +17,9, +0,7 et +17,0 % [mêmes parties, avec ses voisines, 8 et 10 plantains]. En graine 7, l'exigence n'y serait pas tenue.
@@ -35,9 +42,12 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs
 | 02 | `02_froid_et_pourpre.md` | re-figé `b154a118…` | fait |
 | 03 | `03_racines_vivantes_et_gene.md` | re-figé `895fbf92…` | fait |
 | 04 | `04_pont_et_bancs.md` | INCHANGÉ `895fbf92…` | fait |
-| 05 | `05_vue_godot.md` | INCHANGÉ | à faire |
+| 05 | `05_vue_godot.md` | INCHANGÉ `895fbf92…` | fait |
 
 Strictement en série : chacun lit le précédent. L'empreinte de `test_population` bougera sans doute avec le golden aux 01, 02 et 03, comme au sprint d'avant : la re-figer avec sa raison, et la donner ici.
+
+## Valeurs après le 05
+**Golden `895fbf92…`, population `143a9e17…`, vigueur 137/137 : inchangés**, pont `0.6.55` inchangé. Aucun fichier Python touché. Build C# : 0 erreur, 0 avertissement.
 
 ## Valeurs après le 04
 **Golden `895fbf92…`, population `143a9e17…`, vigueur 137/137 : inchangés.** Pont **`0.6.55`** (était `0.6.54`).
@@ -95,6 +105,49 @@ Ordre du tick (`sim/engine/boucle.py`) : la nourriture tenue d'un banc (`richess
 - **Pour la capture du 05** : banc `phosphore`, semaine 2, toutes les plantes sont pourpres, à 0,72 d'intensité au plus. La même terre riche est verte dès la semaine 7 (graine 42) ou 6 (7 et 2026).
 - **Bancs** (`bancs/racines.py`, catégorie « racines ») : `lignees_racines` (tuiles SABLE et TERRE, damier 0,7 / 1,3), `phosphore` (RICHE et PAUVRE), `arrosages` (OUEST et EST, semaine 7). Le docstring a le tableau de ce qui diffère du jardin.
 - Tests : `tests/simserver/mineraux.py` (section 35, 13/13), `tests/bancs/test_lignees_racines.py` (14/14), `test_phosphore.py` (22/22), `test_arrosages.py` (12/12).
+
+## Ce que le 05 a posé
+- **`visuals/PlantRenderer.Pourpre.cs`**, neuf : tout ce qui est propre au pourpre. `MajPourpre` = la règle de DEC-45, à ce seul endroit ; `FeuillePourpre(col, âge)` = la couleur d'une feuille. Teinte `Palette16.SymPourpre` (`7a1650`), seuil 0,005.
+- **Info-bulle** : « feuilles pourpres, bien dressées », puis « manque de phosphore » et la cause, terre froide ou terre pauvre, une fois le signe appris. Maj+F3 liste tous les signes, avec « (cède la place) ».
+- **F6** : six champs de plus, rangés du haut vers le fond sous chaque minéral, même échelle que `n`, `p`, `k`. **F2** : « racines : haut … · milieu … · fond … », absente en pot.
+- La saison voyage dans `PlanteLue` (`SaisonFroide`), pour que la règle joue aussi sur les plantes posées en différé.
+
+## Écarts au kickoff 05
+- **« Présent » se lit « visible »** (DEC-45) : le pourpre ne cède qu'à un dégât au-dessus de son seuil de visibilité. À la lettre, une morsure qu'on ne voit pas (0,03 à 0,13 en valeur médiane) l'effacerait et la plante aurait l'air saine : il ne resterait que 8, 12 et 18 % de plantes pourpres au deuxième printemps au lieu de 38, 33 et 54 [mêmes parties].
+- **La teinte se pose feuille par feuille, les vieilles d'abord**, et non sur le pied entier. Mélangés à moitié, le vert et le pourpre donnent un kaki terne : à la première capture, l'info-bulle disait « feuilles pourpres » sur un plantain gris. L'intensité règle maintenant le NOMBRE de feuilles pourpres, et le pied reverdit feuille après feuille. Une à quatre lignes changées dans chacun des onze fichiers de ports et d'arbres ; `PlantRenderer.cs` n'a pris que ses deux lignes. Les autres signes gardent leur mélange.
+- **Un signe masqué ne se décrit pas dans l'info-bulle ordinaire**, qui n'a jamais dit qu'un signe à la fois. Sa cause est dite à qui l'a appris ; tous les signes sont en Maj+F3.
+
+## Mesures du 05
+**Quelle couleur change par rapport à avant le sprint** [`full`, automate éteint, graines 42 / 7 / 2026, une partie chacune, plantes-semaines ; règle rejouée en Python sur les snapshots, pas comptée à l'écran] :
+| | portent le pourpre | le montrent | à la place de l'endurcissement |
+|---|---|---|---|
+| premier automne | 28 / 25 / 37 % | 0,2 / 0,5 / 2,2 | 0 |
+| premier hiver | 89 / 88 / 93 % | 0,9 / 2,3 / 1,8 | 0 |
+| deuxième printemps | 64 / 55 / 79 % | 38 / 33 / 54 | 37 / 33 / 54 |
+| deuxième été | 47 / 39 / 54 % | 0,5 / 0,3 / 0,8 | 0,4 / 0,3 / 0,7 |
+| deuxième automne | 68 / 66 / 78 % | 0,7 / 0,0 / 0,6 | 0 |
+| deuxième hiver | 95 / 95 / 95 % | 0,9 / 0,6 / 0,6 | 0 |
+| troisième printemps, semaines 1 à 9 | 94 / 93 / 90 % | 86 / 83 / 84 | 85 / 82 / 82 |
+
+- **Pied rongé et soif cachés : aucune plante. L'hiver, aucune endurcie ne vire au pourpre** : les rares pourpres d'automne et d'hiver étaient vertes avant.
+- Le pourpre cache aussi la sénescence, au printemps seulement : 0,2 à 1,8 % des plantes.
+- **Seuil de visibilité** : 0,005 à ×2, ×4 et ×8, avec ou sans palette 16 bits [un plantain du banc `phosphore`, plus petite valeur essayée].
+- **Suites** : `test_sim_server` 484/484, `test_pourpre` 30/30, `bancs.test_phosphore` 22/22, `test_signes_legende` 43/43, `test_squelette_herbacees` 42/42, les deux `test_gestes_lisibles` et `bancs.test_planche_especes` vertes ; `test_infobulle_vivant` rouge, déjà connue. Les autres n'ont pas été rejouées : aucun fichier Python n'a changé.
+
+**Ce qu'on voit sur les captures** (`captures/`, regardées une à une) :
+- Banc, semaine 2 : lie-de-vin franc, il saute aux yeux à ×4 comme à ×8. Semaine 3 : la moitié des feuilles a reverdi. Semaine 20 : le carré riche est vert, le pauvre tout pourpre ; UC-6 se lit d'un regard. Sur la terre sèche de l'été, le contraste est plus faible à ×4.
+- Même plantain pourpre, automne, endurci, pied rongé : lie-de-vin, jaune d'or, vert bleuté, olive. Pas de confusion.
+- Jardin, semaine 45 : aucun pourpre, l'endurcissement se lit comme avant. Semaine 5 de l'an 2 : le tapis de trèfle est tout entier lie-de-vin, bambous et pommier à moitié ; chez le bambou, les feuilles du bas d'abord.
+- Jardin, deuxième été, semaine 11 : le même tapis de trèfle est beige et olive, soif et pied rongé ; aucun pourpre à l'image (`jardin_an2_ete_trefle_x4.png`).
+- **Ce qui se voit mal** : sous la pluie, l'image pâlit et le pourpre tire vers le violet éteint. Dans le tapis de trèfle, on ne distingue plus les pieds ni les vieilles feuilles des jeunes : c'est une nappe. F6 sur `p_milieu` est presque uni : le jardin va de 0,14 à 0,54 sur une échelle de 0 à 3.
+- **Pas vu à l'écran** : la ligne de F2 (aucun outil ne l'ouvre sur la VM), le pourpre à côté du vrai violet du froid (le basilic gelé du banc `niche_thermique` se montre gris-vert, pas violet, avant ce sprint déjà) et un feuillage d'automne rouge.
+
+**Ce que le joueur perd** : au printemps, le voile cireux de l'endurcissement, caché sous le pourpre sur 33 à 54 % des plantes du deuxième, 82 à 85 % du troisième. La sénescence aussi, sur 0,2 à 1,8 %. L'été, l'endurcissement sur 0,3 à 0,7 %. L'automne et l'hiver, rien.
+
+**Pour la recette** :
+- UC-6, première moitié : banc `phosphore`, semaines 2, 3 et 20. Le pourpre saute-t-il aux yeux ? Le reverdissement feuille à feuille se lit-il ?
+- Le printemps du jardin est-il trop rouge ? Et le pourpre d'été, doit-il se montrer (tête du fichier) ?
+- UC-9 avec les deux lignées : banc `lignees_racines`, F2 sur une plante de chaque, ligne « racines ».
 
 ## Écarts au kickoff 04
 - **Libellé et groupe du gène** : déjà faits au 03, seulement notés dans `version.py`.
@@ -272,6 +325,7 @@ Réserves après cinq ans, N / P / K, 1 = l'équilibre du haut [moyenne de toute
 - `tests/test_sous_sol.py` 314 (305 avant le 01) : une seule responsabilité, le service de la terre. Les minéraux ont leur suite, `tests/test_mineraux.py` 221, le pourpre la sienne, `tests/test_pourpre.py` 186.
 - De la place : `racines_vivantes.py` 32, `mineraux.py` 51, `matiere_organique.py` 173, `cellules.py` 241, `eau.py` 189, `prelevement.py` 106, `boire.py` 94, `nutrition_plante.py` 59, `bilan.py` 109, `semiologie.py` 104, `signes_corpus.py` 271, `caracteres.py` 119, `racines_pont.py` 20, `eau_pont.py` 32, `bancs/sous_sol.py` 88.
 - Neufs au 04 : `mineraux_pont.py` 11, `bancs/racines.py` 41, `tests/simserver/mineraux.py` 85. `serialize.py` est à **385** (deux lignes : l'import et l'appel), `racines_pont.py` 31, `commands.py` 276.
+- Au 05 : `PlantRenderer.Pourpre.cs` 53 (neuf), `PlantRenderer.cs` **312** (+2), `WorldView.Snapshot.cs` **316** (+1), `PlantRenderer.Prairie.cs` **305** (+1), `PlantRenderer.Organs.cs` 322 (inchangé), `WorldView.InfoBulle.cs` 218, `PlanteLue.cs` 153.
 
 ## Le jardin à l'ouverture (pour les mesures « avec les valeurs du jardin », 03 et 04)
 | Terre du haut | N, P et K (même nombre) | Acidité | Vie du sol |
@@ -302,4 +356,4 @@ Rien du sprint n'est déjà fait. Aucune décision contredite. Les pistes marqu�
 - **L'hiver, presque tout ce qui garde ses feuilles serait pourpre**, ce qui peut cacher les autres couleurs. Détail au 02 et au 05.
 
 ## §REPRISE
-01, 02 et 03 relus et commités, **04 relu et commité**. **Prochain geste : tronçon 05**, `05_vue_godot.md`, à partir du golden `895fbf92…` et du pont `0.6.55` ; lire « Ce que le 04 a posé » ; la règle d'affichage du pourpre est DEC-45.
+01 à 05 relus et commités. Reste ensuite le tri des découvertes et `/verifier` sur EX-8 et EX-19 à EX-22. Deux questions pour Nico en tête du fichier : le pourpre d'été qu'on ne voit pas, le printemps rouge.

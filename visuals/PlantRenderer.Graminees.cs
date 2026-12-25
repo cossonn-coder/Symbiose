@@ -108,7 +108,7 @@ namespace Symbiose
 				float arc = k / (float)n;
 				int ton = arc < 0.35f ? 1 : arc < 0.8f ? PaletteIndexee.TonBase : 3;
 				int face = Orientation(WorldView.WorldToScreenOffset(ux, uy));
-				PoserBrin(ux * d, uy * d, ux, uy, rayon * Mathf.Lerp(0.5f, 1f, 1f - arc), hb, LargeurDactyleCm, col, ton, face);
+				PoserBrin(ux * d, uy * d, ux, uy, rayon * Mathf.Lerp(0.5f, 1f, 1f - arc), hb, LargeurDactyleCm, FeuillePourpre(col, AgeEpars(k)), ton, face);
 				if (k % 3 == 0)
 					_sitesPrairie.Add((Iso(ux * rayon * 0.5f, uy * rayon * 0.5f, hb * 0.8f),
 						LargeurDactyleCm * 2f * WorldView.PxPerCmX, k, hb));
@@ -167,7 +167,7 @@ namespace Symbiose
 				float d = rayon * 0.55f * Mathf.Sqrt(Hash01(243, ig, k));
 				float hb = h * Mathf.Lerp(0.55f, 1f, Hash01(245, ig, k));
 				int ton = PaletteIndexee.TonBase + (Hash01(247, ig, k) < 0.35f ? 1 : Hash01(247, ig, k) > 0.75f ? -1 : 0);
-				PoserBrin(ux * d, uy * d, ux, uy, rayon * 0.45f, hb, LargeurFetuqueCm, col, ton);
+				PoserBrin(ux * d, uy * d, ux, uy, rayon * 0.45f, hb, LargeurFetuqueCm, FeuillePourpre(col, AgeEpars(k)), ton);
 				if (k % 5 == 0)
 					_sitesPrairie.Add((Iso(ux * d, uy * d, hb * 0.7f), 1.2f * WorldView.PxPerCmX, k, hb));
 			}
@@ -210,8 +210,9 @@ namespace Symbiose
 				var u = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
 				float l = rayon * Mathf.Lerp(1f, 0.6f, k / (float)n) * Mathf.Lerp(0.85f, 1f, Hash01(263, ig, k));
 				int ton = k < n / 3 ? 1 : k < n * 3 / 4 ? PaletteIndexee.TonBase : 3;
-				if (!PoserPlantainSplat(u, l, col, k))   // PRÉCUISSON SPLATS ④bis
-					PoserFeuillePlantain(u, l, col, ton);
+				Color cf = FeuillePourpre(col, k / (float)n);   // les vieilles d'abord (Pourpre.cs)
+				if (!PoserPlantainSplat(u, l, cf, k))   // PRÉCUISSON SPLATS ④bis
+					PoserFeuillePlantain(u, l, cf, ton);
 				if (k >= n / 2)
 					_sitesPrairie.Add((Iso(u.X * l * 0.6f, u.Y * l * 0.6f, 2f), l * 0.2f * WorldView.PxPerCmX, k, 2f));
 			}

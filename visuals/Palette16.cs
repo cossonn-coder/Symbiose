@@ -50,6 +50,7 @@ namespace Symbiose
 		// === SYMPTÔMES COLORANTS (canal couleur, sémiologie D33) ==============
 		// Une teinte par cause ; le moteur ne pose qu'un colorant dominant à la fois.
 		public static readonly Color SymChlorose    = new Color("d8d24a"); // jaune inter-nervaire (carence ferrique)
+		public static readonly Color SymPourpre     = new Color("7a1650"); // pourpre sombre, tirant sur le rouge (manque de phosphore)
 		public static readonly Color SymAsphyxie    = new Color("6e6a4a"); // brun-vert terne (anoxie racinaire)
 		public static readonly Color SymSecheresse  = new Color("b9a87a"); // beige désaturé, flétri
 		public static readonly Color SymSenescence  = new Color("c4702a"); // jaune-rouge de fin de vie

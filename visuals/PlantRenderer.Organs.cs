@@ -331,7 +331,7 @@ namespace Symbiose
 						if (Hash01(17, i, j) >= density) continue;
 						Vector2 c = PlaceFeuille(s, i, j, n, perp, collet, leafGrowth,
 												 out Vector3 p, out Vector2 insert);
-						Color col = Frosted(SymptomTint(LeafColor(pal, automne, Hash01(13, i, j))));
+						Color col = FeuillePourpre(Frosted(SymptomTint(LeafColor(pal, automne, Hash01(13, i, j)))), Hash01(13, i, j));
 						col.A = 0.92f;
 						// ⑤ Le rayon du limbe est MULTIPLIÉ par leafGrowth : sous le
 						// plancher (§1) à l'émergence (1 valeur nue, pas de nervure),
