@@ -1,13 +1,17 @@
 """EX-24, 28, 29, 30 et 45 : les réseaux, sur les bancs `souches` et `moutarde_ble`.
 
-SUPPOSÉ, à caler sur l'en-tête du protocole : les variantes s'appellent `souches_arbres` et
-`moutarde_ble_couvert` ; une souche par tuile, l'occupée étant celle où `reseau_bois` est le
+Vérifié au pont 0.6.56 : une souche par tuile, l'occupée étant celle où `reseau_bois` est le
 plus fort à l'ouverture ; un carré = les parcelles qui portent la culture à l'ouverture.
+Le banc `moutarde_ble` ne plante pas le plantain : il en donne 36 graines, que le test sème par
+moitié sur chaque carré, aux mêmes places, la première semaine de l'an 2 (UC-6 : c'est Nico qui
+met le plantain).
 """
 from client_pont import Pont
-from commun import (GRAINES, Absent, exiger_champs, exiger_cle, garder, juger, moyenne, ouvrir,
-                    par_graine, signes, sous, verdict, vivantes)
+from commun import (GRAINES, Absent, exiger_champs, exiger_cle, garder, geste, juger, moyenne,
+                    ouvrir, par_graine, signes, sous, verdict, vivantes)
 from verdict import moteur_vise, rendre
+
+SEMIS = [(r, c) for r in range(6) for c in (1, 3, 5)]      # 18 places, trois rangs à un mètre
 
 moteur = moteur_vise()
 
@@ -55,7 +59,7 @@ def arbres(graine):
 def rotation(graine):
     """An 1 de moutarde ou de blé ; an 2, le plantain sur les deux carrés."""
     with Pont(moteur) as pont:
-        ouvrir(pont, "moutarde_ble", graine)
+        ouvrir(pont, "moutarde_ble", graine, vigueur_infinie=True)
         exiger_champs(pont, "reseau_racines")
         ouverture = pont.snapshot()
         carres = {n: sorted({parcelle(p) for p in vivantes(ouverture, n)}) for n in ("Moutarde", "Blé")}
@@ -64,6 +68,11 @@ def rotation(graine):
         res = {n: {"sucres": 0.0, "pourpres": 0} for n in carres}
         for s in range(1, 79):
             snap = pont.semaine()
+            if s == 52:
+                for t in sorted({t for carre in carres.values() for t, _, _ in carre}):
+                    for r, c in SEMIS:
+                        geste(pont, "planter", {"tile": t, "x_cm": c * 50 + 25,
+                                                "y_cm": r * 50 + 25}, species="plantain")
             if s == 56:
                 for n, carre in carres.items():
                     res[n]["reseau"] = au_carre(pont, "reseau_racines", carre)

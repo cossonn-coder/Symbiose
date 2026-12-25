@@ -3,8 +3,9 @@
 `full` s'ouvre fin mai : on attend mars (43 semaines), on bêche toute la moitié gauche d'une
 tuile, puis on suit 40 semaines, donc le premier automne. Une partie jumelle sans geste dit où
 les champignons de l'humus seraient sortis : la tuile bêchée pour EX-23 est celle où il y en a
-des deux côtés. Pour EX-25, c'est celle où le réseau des racines est le plus
-fort en mars. EX-21 se lit à l'ouverture (durée : 0 semaine).
+des deux côtés. Si aucune tuile n'en a à gauche et à droite, on coupe dans l'autre sens
+(graine 7 : tous à gauche, la moitié intacte ne dirait rien). Pour EX-25, c'est celle où le
+réseau des racines est le plus fort en mars. EX-21 se lit à l'ouverture (0 semaine).
 """
 from client_pont import Pont
 from commun import (AUTOMNE, GRAINES, MARS, Absent, commander, exiger_champs, garder, geste,
@@ -12,6 +13,7 @@ from commun import (AUTOMNE, GRAINES, MARS, Absent, commander, exiger_champs, ga
 from verdict import moteur_vise, rendre
 
 ATTENTE, SUITE = 43, 40
+COUPES = {"gauche": lambda r, c, R, C: c < C // 2, "haut": lambda r, c, R, C: r < R // 2}
 PROFONDS = ("eau_milieu", "eau_fond", "n_milieu", "n_fond")
 moteur = moteur_vise()
 
@@ -32,8 +34,9 @@ def moitie(grille):
     return [[r * C + c for r in range(grille["rows"])] for c in range(m - 1, -1, -1)]
 
 
-def partie(graine, tuile_humus):
-    """`tuile_humus` None = la partie jumelle, sans aucun geste au sol."""
+def partie(graine, tuile_humus, coupe="gauche"):
+    """`tuile_humus` None = la partie jumelle, sans aucun geste au sol. `coupe` = la moitié
+    bêchée de la tuile d'EX-23 ; la tuile d'EX-25 est toujours bêchée à gauche."""
     with Pont(moteur) as pont:
         pont.init("full", graine, vigueur_infinie=True)
         commander(pont, "grelinette")          # les deux jumelles commandent : même départ
@@ -48,11 +51,13 @@ def partie(graine, tuile_humus):
                      for t, g in avant.items()}
             res["tuile_reseau"] = t0 = max(force, key=force.get)
             res["force"] = force[t0]
-            for t in {t0, tuile_humus} - {""}:
-                g = avant[t]
-                for i in (i for rang in moitie(g) for i in rang):
-                    geste(pont, "becher", {"tile": t, "r": i // g["cols"], "c": i % g["cols"]},
-                          "beche")
+            for t in sorted({t0, tuile_humus} - {""}):
+                R, C = avant[t]["rows"], avant[t]["cols"]
+                for i in range(R * C):
+                    r, c = divmod(i, C)
+                    if t == t0 and COUPES["gauche"](r, c, R, C) \
+                            or t == tuile_humus and COUPES[coupe](r, c, R, C):
+                        geste(pont, "becher", {"tile": t, "r": r, "c": c}, "beche")
             apres = pont.champ(nom)
             res["juste_apres"] = max(apres[t0]["values"][i]
                                      for rang in moitie(apres[t0]) for i in rang)
@@ -72,7 +77,7 @@ def partie(graine, tuile_humus):
                 intact = set(range(len(g["values"]))) - {i for rang in gauche for i in rang}
                 res["rangs"].append([moyenne(g["values"][i] for i in rang) for rang in gauche[:3]]
                                     + [moyenne(g["values"][i] for i in intact)])
-        res["cols"] = {t: g["cols"] for t, g in avant.items()}
+        res["taille"] = {t: (g["rows"], g["cols"]) for t, g in avant.items()}
         return res
 
 
@@ -80,11 +85,15 @@ def jumelles(graine):
     temoin = partie(graine, None)
     # Champignons de chaque moitié, sans geste : une tuile qui n'en a que d'un côté ne
     # départagerait rien (l'exigence en veut au moins un du côté intact).
-    moities = {t: [sum((c < cols // 2) == gauche for s in temoin["sorties"] for _, c in s[t])
-                   for gauche in (True, False)] for t, cols in temoin["cols"].items()}
-    tuile = max(moities, key=lambda t: (min(moities[t]), moities[t][0]))
-    return {"sans_beche": moities[tuile],
-            "beche": partie(graine, tuile if moities[tuile][0] else "")}
+    for coupe, dedans in COUPES.items():
+        moities = {t: [sum(dedans(r, c, R, C) == beche
+                           for s in temoin["sorties"] for r, c in s[t])
+                       for beche in (True, False)] for t, (R, C) in temoin["taille"].items()}
+        tuile = max(moities, key=lambda t: (min(moities[t]), moities[t][0]))
+        if min(moities[tuile]):
+            break
+    return {"sans_beche": moities[tuile], "coupe": coupe,
+            "beche": partie(graine, tuile if moities[tuile][0] else "", coupe)}
 
 
 # ── Lecture ────────────────────────────────────────────────────────────────
@@ -118,11 +127,12 @@ def ex23():
             tenu = False
             mesures.append(f"{g} → aucun champignon de l'humus à l'automne, même sans bêcher")
             continue
-        m = p["beche"]["cols"][t] // 2
-        sortis = [c for s in p["beche"]["sorties"] for _, c in s[t]]
-        beches, intacts = sum(c < m for c in sortis), sum(c >= m for c in sortis)
+        R, C = p["beche"]["taille"][t]
+        cotes = [COUPES[p["coupe"]](r, c, R, C) for s in p["beche"]["sorties"] for r, c in s[t]]
+        beches, intacts = sum(cotes), len(cotes) - sum(cotes)
         tenu &= beches == 0 and intacts > 0
-        mesures.append(f"{g} {t} → {beches} sur la moitié bêchée ({p['sans_beche'][0]} sans "
+        mesures.append(f"{g} {t} {p['coupe']} → {beches} sur la moitié bêchée "
+                       f"({p['sans_beche'][0]} sans "
                        f"bêcher), {intacts} sur l'intacte ({p['sans_beche'][1]})")
     rendre("EX-23", verdict(tenu), "champignons-semaines d'automne : " + " ; ".join(mesures),
            GRAINES)

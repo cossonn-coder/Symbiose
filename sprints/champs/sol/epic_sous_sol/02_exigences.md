@@ -298,7 +298,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 40 semaines, geste en mars
 - **Seuil** : aucun champignon de l'humus sur la moitié bêchée ; au moins un sur la moitié intacte
-- **État** : à tester
+- **État** : échoue
 
 ### EX-24 — Là où vivent les champignons du bois, le parasite prend moins de place
 - **Sert** : UC-5
@@ -311,7 +311,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 104 semaines
 - **Seuil** : sur la souche occupée, au plus la moitié de ce qu'il prend sur l'autre
-- **État** : à tester
+- **État** : passe
 
 ### EX-25 — La bêche efface le réseau, qui revient depuis le bord intact
 - **Sert** : UC-5
@@ -324,7 +324,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 40 semaines
 - **Seuil** : moins de 0,1 juste après ; le rang du bord revient à la moitié du côté intact entre 12 et 36 semaines, et avant le troisième rang
-- **État** : à tester
+- **État** : passe
 
 ### EX-26 — Bêcher montre des fils blancs, un instant
 - **Sert** : UC-5
@@ -350,7 +350,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7
 - **Durée** : 0 semaine
 - **Seuil** : baisse < 5 %
-- **État** : à tester
+- **État** : passe
 
 ### EX-28 — Après un an de moutarde, le réseau est bien plus faible qu'après le blé
 - **Sert** : UC-6
@@ -363,7 +363,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 56 semaines
 - **Seuil** : après moutarde ≤ la moitié d'après blé
-- **État** : à tester
+- **État** : passe
 
 ### EX-29 — Le plantain démarre moins bien après la moutarde
 - **Sert** : UC-6
@@ -376,7 +376,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
 - **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
-- **État** : à tester
+- **État** : échoue
 
 ### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6
@@ -389,7 +389,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : de la semaine 24 à la semaine 52
 - **Seuil** : au moins 20 % d'azote en moins au milieu sous la moutarde
-- **État** : à tester
+- **État** : passe
 
 ### EX-31 — Les champignons ne sortent pas tous la même semaine
 - **Sert** : UC-5
@@ -402,7 +402,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 104 semaines
 - **Seuil** : sur les semaines d'automne où il en sort : au plus la moitié des tuiles sortent la même semaine, et deux réseaux n'ont pas le même calendrier
-- **État** : à tester
+- **État** : passe
 
 ### EX-32 — Le parasite tient là où la forêt borde le jardin, sans tuer un arbre sain
 - **Sert** : UC-7
@@ -584,7 +584,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 26 semaines
 - **Seuil** : affaibli : au moins 5 % de réserves en moins avec le parasite ; sain : écart < 0,001
-- **État** : à tester
+- **État** : passe
 
 ### EX-46 — Une canicule vide la terre plus vite qu'un beau temps ordinaire
 - **Sert** : UC-3
