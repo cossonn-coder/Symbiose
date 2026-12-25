@@ -103,7 +103,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 30 semaines
 - **Seuil** : survie sous l'arbre < survie en terre libre, et ≥ 25 %, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-9 — Sans pluie, le dessus sèche d'abord, puis le milieu, puis le fond
 - **Sert** : UC-3
@@ -246,7 +246,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 26 semaines
 - **Seuil** : été sec sur sable : la profonde a au moins autant de survivantes et plus de sucres ; été arrosé : la courte gagne au moins 5 % de plus
-- **État** : à tester
+- **État** : passe
 
 ### EX-20 — Au printemps froid, les feuilles sont pourpres puis reverdissent ; en terre pauvre, elles le restent
 - **Sert** : UC-6
@@ -259,7 +259,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : de la semaine 1 à la semaine 20
 - **Seuil** : terre riche : pourpre avant la semaine 8, plus aucun en semaine 20 ; terre pauvre : pourpre encore en semaine 20
-- **État** : à tester
+- **État** : passe
 
 ### EX-21 — Bêcher ne touche que le dessus
 - **Sert** : UC-5
@@ -272,7 +272,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7
 - **Durée** : 0 semaine
 - **Seuil** : écart < 0,001
-- **État** : à tester
+- **État** : passe
 
 ### EX-22 — Arrosée peu souvent mais beaucoup, une plante descend ses racines
 - **Sert** : UC-3
@@ -285,7 +285,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 20 semaines, à partir de mai, sans pluie
 - **Seuil** : part du milieu et du fond au moins 5 % plus grande avec le gros arrosage rare
-- **État** : à tester
+- **État** : passe
 
 ### EX-23 — Après la bêche, plus de champignons visibles sur la partie bêchée
 - **Sert** : UC-5
