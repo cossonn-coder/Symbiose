@@ -11,7 +11,8 @@ ESCOMPTE la cible du `growth_factor` — exactement le patron de l'allélopathie
 
 Modèle, par nutriment i ∈ {N, P, K}, sur les racines de la plante :
 
-    ratio_i  = min(1, Σ_cellules poids · stock_i / équilibre_i)   (relatif au SOL)
+    ratio_i  = min(1, Σ_cellules poids · Σ_étages part · stock_i / équilibre_i)
+                                                               (relatif au SOL)
     poids_i  = BESOIN[i][stade] / max_j BESOIN[j][stade]       (ce que le stade réclame)
     sat_i    = 1 − poids_i · (1 − ratio_i)                     (satisfaction ∈ [0,1])
     s        = min_i sat_i                                     (loi de Liebig)
@@ -31,8 +32,15 @@ rapportée à l'équilibre de SA terre. Un pommier sur sable qui étend une raci
 l'argile d'en face goûte donc l'argile comme une argile. Le tick la mesure pour tout le
 jardin juste après le prélèvement et la garde sur la plante (`nutrition_sentie`).
 
+Depuis « nourriture et racines » ①, les racines puisent à trois étages (`part` = celle de
+l'espèce en haut, au milieu et au fond ; dans un pot, tout est en haut). Chaque étage se
+rapporte à l'équilibre du HAUT : au repos, le milieu porte la moitié de l'azote du haut et
+le fond le quart, donc un arbre trouve un peu moins qu'une herbe dans une terre neuve, et
+bien plus dans une terre dont le dessus est vidé. Hors tuile, chaque étage se rapporte à
+une terre ordinaire : la pauvreté d'une allée se sent.
+
 Carnivore : N ignoré (son azote vient des proies, miroir de `qi_local`). Mycorhize :
-le P effectivement prélevable est amplifié (miroir de `plant_uptake`/`qi_local`).
+le P effectivement prélevable en haut est amplifié (miroir de `plant_uptake`/`qi_local`).
 
 Lecture PURE (aucune mutation, zéro RNG — philo #3). Relue par la voix « faim » (③) :
 `nutrition_plante` rend aussi le nutriment limitant. Couche `sim` (lit `fields`).
@@ -42,7 +50,7 @@ from __future__ import annotations
 from fields.ecofields import MYCO_P_BONUS
 from fields.ecofields.constants import BESOIN
 from fields.ecofields.uptake import myco_effectif
-from fields.sous_sol import racines_de
+from fields.sous_sol import racines_de, racines_possibles
 
 # Rampe de nutrition — PLACEHOLDERS (calibrage mesuré au ②, cf. 00_etat.md).
 # PLANCHER : une plante affamée pousse encore (lentement) — jamais de croissance
@@ -74,14 +82,17 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
     releve = {} if releve is None else releve
     n_tot = p_tot = k_tot = 0.0
     gm = plant.gene("mycorhization")
+    possibles = racines_possibles(plant.plant_class.racines_etages)
     for cellule, poids in racines_de(plant, eco):
         terre = releve.get(cellule)
         if terre is None:
             terre = releve[cellule] = eco.sous_sol.sous_sol.richesse(cellule)
-        n, p, k, reseau = terre
-        n_tot += poids * n
-        p_tot += poids * p * (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm))
-        k_tot += poids * k                             # × gène mycorhization (D139 ④)
+        (n0, p0, k0), (n1, p1, k1), (n2, p2, k2), reseau, etages = terre
+        g0, g1, g2 = possibles[etages]
+        p0 *= 1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)  # × gène mycorhization (D139 ④)
+        n_tot += poids * (g0 * n0 + g1 * n1 + g2 * n2)
+        p_tot += poids * (g0 * p0 + g1 * p1 + g2 * p2)
+        k_tot += poids * (g0 * k0 + g1 * k1 + g2 * k2)
     parts = min(1.0, n_tot), min(1.0, p_tot), min(1.0, k_tot)
     s, limitant = 1.0, None
     for nut, ratio in zip(_NUTRIMENTS, parts):

@@ -34,7 +34,7 @@ from fields.ecofields import (UPTAKE_MICRO_BONUS, MYCO_P_BONUS, bell,
                              CHLOROSE_PH, SEUIL_ACIDOPHILE, CHLOROSE_MALUS,
                              MICROBE_EFFECT_REF)
 from fields.ecofields.uptake import myco_effectif
-from fields.sous_sol import racines_de
+from fields.sous_sol import racines_de, racines_possibles
 
 FIELD_NORM = 3.0   # normalisation canonique des champs fertilite/microbiome (cf. EcoFields)
 
@@ -58,8 +58,9 @@ def maturite(plant) -> float:
 def qi_local(plant, eco) -> float:
     """Qi territorial sous l'empreinte racinaire ∈ [0, 1] (spec §4) — « puiser ».
     Lit la nutrition (loi de Liebig : le MINIMUM de N/P/K, ③) et `microbiome` sur
-    chaque cellule où vont les racines, en MIROIR du prélèvement
-    (microbiome riche → meilleure assimilation, bonus borné `UPTAKE_MICRO_BONUS`).
+    chaque cellule où vont les racines, en MIROIR du prélèvement : aux trois étages de la
+    terre, selon la part de racines de chacun. En haut seulement, un microbiome riche aide
+    à assimiler (bonus borné `UPTAKE_MICRO_BONUS`) et le réseau fongique relaie le P.
     Moyenne pondérée par les racines, denses au pied, clampée [0, 1] : tuile voisine et
     terre hors tuile comprises (`fields/sous_sol`, D195).
     Read-only : aucun `add`, donc aucun prélèvement réel — c'est une
@@ -85,18 +86,21 @@ def qi_local(plant, eco) -> float:
     carnivore = getattr(plant.plant_class, "carnivore", False)
     gm = plant.gene("mycorhization")
     racines = racines_de(plant, eco)
+    possibles = racines_possibles(plant.plant_class.racines_etages)
     sol = eco.sous_sol.sous_sol
     for cellule, poids in racines:
-        n, p, k, vie, reseau, ph = sol.chimie(cellule)
+        vie, reseau, ph = sol.chimie(cellule)
+        (n0, p0, k0), milieu, fond = sol.mineraux(cellule)
+        g0, g1, g2 = possibles[sol.etages(cellule)]
         # ③ MYCORHIZE (miroir de `plant_uptake`) : là où le réseau touche la racine,
         # le P EFFECTIVEMENT prélevable est amplifié (P SEULEMENT). La façade doit
         # suivre l'uptake réel sinon la vigueur perçue ment — mais c'est une LECTURE,
         # aucune mutation de champ (read-only, cf. en-tête module).
-        p_eff = p * (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm))   # × gène
-        nutri = min(p_eff, k) if carnivore else min(n, p_eff, k)  # mycorhization (D139 ④)
-        fert = min(1.0, nutri / FIELD_NORM)
-        micro = min(1.0, vie / MICROBE_EFFECT_REF)
-        total += poids * fert * (1.0 + micro * UPTAKE_MICRO_BONUS)
+        p0 *= 1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)   # × gène mycorhization (D139 ④)
+        haut = g0 * (1.0 + min(1.0, vie / MICROBE_EFFECT_REF) * UPTAKE_MICRO_BONUS)
+        n, p, k = (haut * x0 + g1 * x1 + g2 * x2
+                   for x0, x1, x2 in zip((n0, p0, k0), milieu, fond))
+        total += poids * (min(p, k) if carnivore else min(n, p, k)) / FIELD_NORM
         ph_local += poids * ph
     fenetre = bell(ph_local, plant.plant_class.ph_opt, plant.plant_class.ph_tol)
     chlorose = (CHLOROSE_MALUS

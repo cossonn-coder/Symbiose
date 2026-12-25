@@ -10,8 +10,8 @@ demande suit les racines, celle qui a le plus de racines sur place reçoit le pl
 
 Aucun ordre de passage, donc : ni celui des plantes, ni celui des tuiles.
 
-Deux services : `servir`, la vie du sol et les minéraux, pris dans le haut seulement ;
-`servir_eau`, l'eau, prise en mm aux trois étages de la terre (`eau.py`).
+Deux services, tous deux aux trois étages de la terre : `servir`, la vie du sol (en haut
+seulement) et les minéraux (`mineraux.py`) ; `servir_eau`, l'eau, en mm (`eau.py`).
 """
 
 from __future__ import annotations
@@ -20,8 +20,9 @@ from math import fsum
 from .eau import (CAPACITE_CHAMP, EPAISSEUR_CM, MM_PAR_CM, TROUS, bornes_haut, en_h, en_mm,
                   etages_dessous)
 
-# Ordre des grandeurs dans toutes les listes de demandes. `microbiome` : la petite part
-# de vie du sol que les racines consomment ; elle n'existe que dans les tuiles.
+# Ordre des grandeurs du HAUT dans toutes les listes de demandes. `microbiome` : la petite
+# part de vie du sol que les racines consomment ; elle n'existe que dans les tuiles. Une
+# demande porte ensuite N, P, K du milieu, puis N, P, K du fond : dix nombres.
 RESSOURCES = ("microbiome", "n", "p", "k")
 
 # Au-dessus de la MOITIÉ de sa réserve, un étage offre tout ce qu'on lui demande ; en
@@ -43,7 +44,8 @@ def servir(sous_sol, demandes: dict) -> dict[int, tuple]:
     for cellule, demande in demandes.items():
         if cellule < n_parcelles:
             eco, r, c = sous_sol.lieux[cellule]
-            lignes = (eco.microbiome.data[r], eco.n.data[r], eco.p.data[r], eco.k.data[r])
+            lignes = (eco.microbiome.data[r], eco.n.data[r], eco.p.data[r], eco.k.data[r],
+                      *[grille[r] for etage in eco.mineraux for grille in etage])
             stocks = [ligne[c] for ligne in lignes]
             stocks[1] = eco.azote_libre(r, c)     # l'azote pris par le bois frais ne se sert pas
             court = False
@@ -55,10 +57,11 @@ def servir(sous_sol, demandes: dict) -> dict[int, tuple]:
                     ligne[c] -= d
         else:
             h = sous_sol.hors[cellule - n_parcelles]
-            stocks = [0.0, h["n"], h["p"], h["k"]]             # pas de vie comptée là
-            for cle, d, stock in zip((None, "n", "p", "k"), demande, stocks):
-                if cle:
-                    h[cle] = stock - min(d, stock)
+            milieu, fond = h["npk_milieu"], h["npk_fond"]
+            stocks = [0.0, h["n"], h["p"], h["k"], *milieu, *fond]   # pas de vie comptée là
+            restes = [stock - min(d, stock) for d, stock in zip(demande, stocks)]
+            h["n"], h["p"], h["k"] = restes[1:4]
+            milieu[:], fond[:] = restes[4:7], restes[7:]
             court = any(d > stock for d, stock in zip(demande, stocks))
         if court:
             manques[cellule] = tuple(stock / d if d > stock else 1.0
@@ -79,8 +82,7 @@ def lire_eau(sous_sol, cellule: int) -> tuple:
 
     OFFRE d'un étage, de 0 à 1 : pleine tant qu'il garde la moitié de sa réserve. Au
     milieu et au fond, une terre GORGÉE (gros pores à moitié pleins) n'a plus d'air : les
-    racines ordinaires n'y prennent rien. En haut, l'excès d'eau a ses propres lecteurs.
-    Ni la roche ni ce qui est dessous ne porte de racines."""
+    racines ordinaires n'y prennent rien. En haut, l'excès d'eau a ses propres lecteurs."""
     if cellule < len(sous_sol.lieux):
         eco, r, c = sous_sol.lieux[cellule]
         profil, bornes = eco.profil, bornes_haut(eco, r, c)
@@ -96,8 +98,7 @@ def lire_eau(sous_sol, cellule: int) -> tuple:
     fond = min(1.0, w2 / (PART_FACILE * k2))
     ordinaire = (haut, 0.0 if w1 > (k1 + m1) / 2.0 else milieu,
                  0.0 if w2 > (k2 + m2) / 2.0 else fond)
-    etages = 1 if profil[1] == "roche" else 2 if profil[2] == "roche" else 3
-    return ordinaire, (haut, milieu, fond), etages, eau, bornes, []
+    return ordinaire, (haut, milieu, fond), sous_sol.etages(cellule), eau, bornes, []
 
 
 def servir_eau(sous_sol, cellules: dict) -> dict[int, tuple]:

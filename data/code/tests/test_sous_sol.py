@@ -13,6 +13,7 @@ Conception : `docs/champs/sol/conception_sous_sol_commun.md`, points 1 à 4.
      nourrit pas.
 
 L'eau a son propre service depuis le sprint trois profondeurs ③ : `tests/test_soif.py`.
+Ce que l'eau et la roche font des minéraux du milieu et du fond : `tests/test_mineraux.py`.
 
 Lancement (depuis data/code/) :  python3 -m tests.test_sous_sol
 """
@@ -31,6 +32,8 @@ from sim.nutrition_plante import nutrition_plante
 from world import House, Tile
 from world.container import make_container, planter_dans
 
+# Les dix nombres d'une demande : le haut, puis le milieu et le fond.
+PLACES = (*RESSOURCES, *(f"{nom} {etage}" for etage in ("milieu", "fond") for nom in "npk"))
 _results = []
 
 
@@ -178,7 +181,12 @@ def test_hors_tuile():
     eng, _ = _monde([(0, 0)])
     sol = sous_sol_du_monde(eng.game_state)
     n = sol.cellule(2, -1)
-    check("sans ceinture : prairie", sol.richesse(n) == (1.0, 1.0, 1.0, 0.0)
+    # Nourriture et racines ① : trois étages, chacun rapporté à l'équilibre du haut.
+    *etages, reseau, n_etages = sol.richesse(n)
+    lu = [x for etage in etages for x in etage]
+    check("sans ceinture : prairie, une terre ordinaire à ses trois étages",
+          (reseau, n_etages) == (0.0, 3)
+          and all(abs(x - y) < 1e-12 for x, y in zip(lu, (1, 1, 1, .5, .6, 1, .25, .4, 1.2)))
           and sol.terre_hors(sol.hors[-1]["cote"]) == TERRE_HORS_TUILE["prairie"])
     _pommier(eng, 0, 3, 3)
     for _ in range(3):
@@ -207,7 +215,7 @@ def _demandes(eng, ordre=1):
     recu = {}
     for p, eco, demandes in dem:
         recu[(p.name, eco.tile_id, p.position)] = [
-            tuple(x * y for x, y in zip(d, manques.get(n, (1.0,) * len(RESSOURCES))))
+            tuple(x * y for x, y in zip(d, manques.get(n, (1.0,) * len(PLACES))))
             for (n, _), d in zip(racines_de(p, eco), demandes)]
     return recu, par_cellule, manques, sol
 
@@ -221,9 +229,14 @@ def _racines_en(eng, tid, pos):
     return racines_de(p, eng.game_state["eco"][tid])
 
 
+def _grilles(eco):
+    """Les dix grilles où l'on puise, dans l'ordre de `PLACES`."""
+    return [eco.get_field(nom).data for nom in RESSOURCES] + [
+        grille for etage in eco.mineraux for grille in etage]
+
+
 def _sols(eng):
-    return [[eco.get_field(nom).data for nom in RESSOURCES]
-            for eco in eng.game_state["eco"].values()]
+    return [_grilles(eco) for eco in eng.game_state["eco"].values()]
 
 
 def test_service():
@@ -233,13 +246,13 @@ def test_service():
         eng, _ = _monde([(0, 0), (350, 0)], PLANTES)
         _pommier(eng, 0, 4, 4)
         for eco in eng.game_state["eco"].values():      # terre presque vide : il en manque
-            for nom in ("n", "p"):
-                for ligne in eco.get_field(nom).data:
+            for grille in (eco.n.data, eco.p.data, *eco.mineraux[0], *eco.mineraux[1]):
+                for ligne in grille:
                     ligne[:] = [v * 0.01 for v in ligne]
         avant = [[[l[:] for l in d] for d in t] for t in _sols(eng)]
         recu, par_cellule, manques, sol = _demandes(eng, ordre)
-        hors = sorted((h["ligne"], h["colonne"], h["eau"], h["n"], h["p"], h["k"])
-                      for h in sol.hors)
+        hors = sorted((h["ligne"], h["colonne"], h["eau"], h["n"], h["p"], h["k"],
+                       *h["npk_milieu"], *h["npk_fond"]) for h in sol.hors)
         mondes.append((recu, par_cellule, _sols(eng), hors))
     check("plantes prises à l'envers : même service, au bit près", mondes[0] == mondes[1],
           f"{len(manques)} cellules où il manque")
@@ -249,7 +262,7 @@ def test_service():
           and all(v >= 0.0 for h in hors for v in h[2:]))
     # Ce que les plantes reçoivent sur les tuiles = ce que les tuiles ont perdu.
     n_parcelles = len(sol.lieux)
-    for k, nom in enumerate(RESSOURCES):
+    for k, nom in enumerate(PLACES):
         perdu = sum(x - y for ta, tb in zip(avant, apres)
                     for la, lb in zip(ta[k], tb[k]) for x, y in zip(la, lb))
         donne = sum(d[k] for (_, tid, pos), l in recu.items()
@@ -280,7 +293,7 @@ def test_service():
 def _etat(eng):
     return {t.tile_id: ([(p.name, p.position, p.reserves, p.growth_factor, p.feuillage,
                           p.nutrition_sentie) for p in t.plants],
-                        [eng._eco(t).get_field(nom).data for nom in RESSOURCES])
+                        _grilles(eng._eco(t)))
             for t in eng.tiles}
 
 
@@ -338,6 +351,7 @@ def test_pots():
     t.current_stage, t.shade_memory, t.drought_memory = 0, 0.4, 0.3
     t.root_herbivory_memory = 0.5
     eco = eng.game_state["eco"]["T0"]
+    eco.profil = ("terre", "roche", "roche")      # un seul étage à racines, comme un pot
     eco.mycelium.set(2, 2, 0.4)
     eco.humidite.set(2, 2, 2.6)
     avant = [eco.get_field(nom).at_plot(2, 2) for nom in RESSOURCES]
@@ -350,7 +364,7 @@ def test_pots():
                      root_loss_tolerance=Tomato.root_loss_tolerance_base,
                      mycorhization=t.gene("mycorhization"))
     pot = [a - eco.get_field(nom).at_plot(2, 2) for a, nom in zip(avant, RESSOURCES)]
-    check("une plante seule prend ce que prend `plant_uptake`",
+    check("sur la roche dès 20 cm, une plante seule prend ce que prend `plant_uptake`",
           all(abs(x - y) < 1e-12 for x, y in zip(jardin, pot))
           and jardin[RESSOURCES.index("n")] > 0.0,
           " ".join(f"{x:.5f}" for x in jardin))

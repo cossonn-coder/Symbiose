@@ -33,6 +33,7 @@ from fields.ecofields.sol import signature_microbiome
 from fields.ecofields.structure import racine_pivot
 from fields.population.resources import appetence_racinaire
 from fields.sous_sol import figer, sous_sol_du_monde   # racines de tout le jardin
+from fields.sous_sol.mineraux import remplir
 from fields.peripherie import tick_repousse, tick_ouvrages  # ceinture : repousse (④) + ouvrages d'eau (⑤)
 from sim.soif_air import soif_de_lair
 from sim.temps_impose import temps_force, temps_impose
@@ -142,9 +143,13 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
             # Accumule si Neige, fond sinon (∝ température). Scalaire par tuile.
             eco.tick_snow(temp_now, is_neige)
             # Banc `deux_terres` SEUL (il pose la clé, absente partout ailleurs) : N, P et K
-            # remis chaque semaine à leur valeur d'ouverture, pour ne comparer que l'eau.
-            for nom, valeur in self.game_state.get("richesse_tenue", {}).items():
-                eco.get_field(nom).fill(valeur)
+            # remis chaque semaine à leur valeur d'ouverture, aux trois étages, pour ne
+            # comparer que l'eau.
+            tenue = self.game_state.get("richesse_tenue")
+            if tenue:
+                for nom, valeur in tenue.items():
+                    eco.get_field(nom).fill(valeur)
+                remplir(eco.mineraux, **tenue)
 
         # Nuit la plus froide : GEL et FROID SANS GEL (D139 niche thermique ③,
         # `reponse_thermique.py`). Piloté par le MILIEU (température), pas par le nom

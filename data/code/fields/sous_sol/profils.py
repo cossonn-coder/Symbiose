@@ -47,6 +47,11 @@ _PAS_R = 7_919
 _PAS_C = 104_729
 
 
+def etages_a_racines(profil: tuple[str, str, str]) -> int:
+    """Combien d'étages portent des racines : ni la roche ni ce qui est dessous."""
+    return 1 if profil[1] == "roche" else 2 if profil[2] == "roche" else 3
+
+
 def tirer_profil(surface: str, rang: int, graine: int) -> tuple[str, str, str]:
     """Profil `(surface, milieu, fond)` de la tuile de rang `rang` dans le monde de
     graine `graine` : la première fiche dont la part cumulée dépasse le tirage."""

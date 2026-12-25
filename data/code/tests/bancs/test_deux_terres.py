@@ -38,6 +38,15 @@ def _moyenne(srv, champ: str) -> dict:
     return {t: sum(lu[t]["values"]) / len(lu[t]["values"]) for t in TERRES}
 
 
+def _richesses(gs) -> set:
+    """Tous les (N, P, K) qu'on lit sur les trois tuiles, à leurs trois étages."""
+    lus = set()
+    for eco in (gs["eco"][t] for t in TERRES):
+        for n, p, k in ((eco.n.data, eco.p.data, eco.k.data), *eco.mineraux):
+            lus |= {npk for rangs in zip(n, p, k) for npk in zip(*rangs)}
+    return lus
+
+
 def test_pareil():
     print("\n[A] trois tuiles qui ne diffèrent que par la terre")
     srv, monde = _monte((), ())
@@ -53,6 +62,8 @@ def test_pareil():
     check("même relief plat, même richesse, même vie du sol",
           all(len(set.union(*vals)) == 1 for vals in champs.values()),
           {f: v for f, v in champs.items() if len(set.union(*v)) != 1} or "")
+    check("même richesse aux trois étages, et pas seulement en haut", len(_richesses(gs)) == 1,
+          _richesses(gs))
     haut = _moyenne(srv, "eau_haut")
     check("le haut est plein à l'ouverture", all(abs(v - 1.0) < 1e-3 for v in haut.values()))
     plantes = [sorted((p.plant_class.__name__, p.x_cm, p.y_cm, p.age_weeks, p.current_stage)
@@ -94,6 +105,16 @@ def test_printemps_ete():
     gs = srv.engine.game_state
     gain = {t: [0.0, 0.0] for t in TERRES}
     nourries = vivantes = True
+    # La nourriture est remise à niveau au début du tick, puis la pluie et les racines
+    # l'entament : on la lit donc au moment où la première tuile commence sa semaine.
+    ouvertures, vrai = [], srv.engine._passe_milieu
+
+    def espion(tile, *a, **k):
+        if tile.tile_id == TERRES[0]:
+            ouvertures.append(_richesses(gs))
+        return vrai(tile, *a, **k)
+
+    srv.engine._passe_milieu = espion
     for semaine in range(26):
         snap = srv.cmd_step_week({})["snapshot"]
         plantes = [p for p in snap["plants"] if not p["dead"]]
@@ -104,6 +125,8 @@ def test_printemps_ete():
                         for t in gs["tiles"] for p in t.plants)
     check("les neuf plantains de chaque terre tiennent 26 semaines, sans en faire d'autres",
           vivantes)
+    check("de la première à la dernière semaine, les trois étages égaux sur les trois terres",
+          len(ouvertures) == 26 and len(set.union(*ouvertures)) == 1, set.union(*ouvertures))
     check(f"jamais la nourriture ne freine (part ≥ {NUTRITION_SEUIL_PLEIN})", nourries)
     printemps, ete = ({t: round(g[i], 1) for t, g in gain.items()} for i in (0, 1))
     check("au printemps de pluie, le sable gagne sur l'argile",

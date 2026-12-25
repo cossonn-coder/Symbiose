@@ -33,6 +33,7 @@ from fields.population import (PopulationField, build_population_specs,
                                build_pollinator_specs, build_lifecycle_bridges)
 from fields.lifecycle import larval_field_names
 from fields.sous_sol.eau import etages_dessous
+from fields.sous_sol.mineraux import ouvrir as ouvrir_mineraux
 from .constants import *          # constantes de calibration écologique
 from .litiere import Parcelle     # parcelle de litière (couche fraîche, __post_init__)
 
@@ -89,6 +90,9 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # lira une part de réserve, pas des mm. Pleines à la naissance ; un pot ne les lit pas.
     mm_milieu:        list = field(default=None)
     mm_fond:          list = field(default=None)
+    # N, P et K du milieu et du fond (nourriture et racines ①, `fields/sous_sol/mineraux.py`) :
+    # `mineraux[étage][minéral][r][c]`. `n`, `p` et `k` sont ceux du HAUT.
+    mineraux:         list = field(default=None)
     microbiome:       GridField = field(default=None)
     lumiere:          LightField = field(default=None)
     soil_memory:      GridField = field(default=None)   # mémoire effective (composite)
@@ -390,6 +394,7 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
         milieu, fond = etages_dessous(self.profil)[:2]
         if self.mm_milieu is None: self.mm_milieu = [[milieu] * self.cols for _ in range(self.rows)]
         if self.mm_fond   is None: self.mm_fond   = [[fond] * self.cols for _ in range(self.rows)]
+        if self.mineraux  is None: self.mineraux  = ouvrir_mineraux(self.soil_type, self.rows, self.cols)
         if self.microbiome  is None: self.microbiome  = GridField(self.rows, self.cols)
         if self.lumiere     is None: self.lumiere     = LightField(self.rows, self.cols)
         if self.soil_memory is None:

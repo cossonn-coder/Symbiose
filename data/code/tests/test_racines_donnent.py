@@ -186,11 +186,12 @@ def _tout(eng):
                           p.eau_recue)
                          for p in t.plants],
                         [eng._eco(t).get_field(nom).data for nom in CHAMPS]
-                        + [eng._eco(t).mm_milieu, eng._eco(t).mm_fond],
+                        + [eng._eco(t).mm_milieu, eng._eco(t).mm_fond, eng._eco(t).mineraux],
                         {nom: g.data for nom, g in eng._eco(t).populations.items()})
             for t in eng.tiles}
     etat["hors"] = sorted((h["ligne"], h["colonne"], h["eau"], h["mm_milieu"], h["mm_fond"],
-                           h["n"], h["p"], h["k"]) for h in eng.game_state["sous_sol"]["hors"])
+                           h["n"], h["p"], h["k"], h["npk_milieu"], h["npk_fond"])
+                          for h in eng.game_state["sous_sol"]["hors"])
     return etat
 
 

@@ -35,6 +35,7 @@ from math import cos, fsum, pi
 from fields.ecofields.constants import (ALT_AMPLITUDE, ALT_BASE, BASE_RAIN,
                                         DRAINAGE_PERTE_REF, EPAISSEUR_NORM_REF, HUM_CAP,
                                         PLUIE_APPORT, RELIEF_APPORT_COEF)
+from .mineraux import descendre
 
 # Le SEUL réglage de vitesse (DEC-9) : la pluie et l'air vont à la moitié du rythme réel.
 RYTHME = 0.5
@@ -71,7 +72,8 @@ AIR_FREIN = 0.5                       # sous cette part de réserve, l'air tire 
 AIR_PLANCHER = 0.4                    # … et plus rien sous celle-ci
 VENT_SECHE = 0.8                      # surcroît de soif de l'air par force de vent 1
 
-LESSIVAGE_PLEIN_MM = 10.0             # descente qui emporte autant d'azote qu'elle le peut
+LESSIVAGE_PLEIN_MM = 10.0             # descente qui emporte autant d'azote qu'elle le peut,
+                                      # à chaque étage
 
 # Une dose d'arrosoir : 10 litres sur une parcelle de 50 × 50 cm (DEC-10).
 DOSE_MM = 40.0
@@ -201,7 +203,8 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
                   vent_partout: float | None = None) -> list:
     """Une semaine d'eau sur toute une tuile : écrit `humidite`, `mm_milieu`, `mm_fond`,
     `eau_surface` (ce qui ne tient plus dans le haut) et `drainage_last` (ce qui descend
-    du haut, lu par le lessivage). Rend `drainage_last` en liste `[(r, c, perte)]`.
+    du haut, lu par le lessivage). L'eau qui passe du milieu au fond, puis dehors, emporte
+    leurs minéraux (`mineraux.descendre`). Rend `drainage_last` en liste `[(r, c, perte)]`.
 
     `soif` = ce que l'air de CETTE semaine peut boire, en mm sans vent
     (`sim/soif_air.py`) ; chaque parcelle y ajoute le vent qui l'atteint (`eco.vent`, l'abri
@@ -242,9 +245,16 @@ def semaine_tuile(eco, semaine: int, evenement: str, plots_secs=None,
                 air *= vent_seche(vent[c])
             if paillis[c] > 0.0:
                 air *= 1.0 - FREIN_PAILLIS * paillis[c] * eco.nature_at(r, c)["humidite_w"]
-            (w, milieu[c], fond[c]), (_, descendu, _, deborde, _) = semaine_parcelle(
+            avant = milieu[c]
+            (w, milieu[c], fond[c]), (_, descendu, sorti, deborde, _) = semaine_parcelle(
                 (en_mm(hum[c], cc, reserve, trous), milieu[c], fond[c]), pluie, air,
                 reserve, trous, dessous, (mare and marais[c]) or (r, c) in nappe)
+            # Passé du milieu au fond = ce que le milieu avait, plus ce qui lui est venu du
+            # haut, moins ce qu'il garde. Sous une nappe, l'eau monte : rien ne passe.
+            passe = max(0.0, avant + descendu - milieu[c])
+            if passe or sorti:
+                descendre(eco.mineraux, r, c, passe / LESSIVAGE_PLEIN_MM,
+                          sorti / LESSIVAGE_PLEIN_MM)
             if deborde:
                 eco.eau_surface.add(r, c, deborde / trous * (HUM_CAP - cc))
             hum[c] = en_h(w, cc, reserve, trous)

@@ -30,5 +30,8 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 6, après `sprint_r
 ## Mesurer
 Dix ans, trois graines : `releve_vraie_vitesse.py` donne la forme des relevés. Lancer les trois ensemble, en arrière-plan, avec la référence quand on compare des temps. Un essai de deux ans d'abord.
 
+## Ajout du 2026-12-25 (à intégrer aux kickoffs à la prochaine relecture)
+**Ce que rend une feuille ou un fruit mangé** a baissé au sprint de la nourriture, environ 16 % le premier été [estimé par `qi_local`, graines 42, 7, 2026], sans que personne l'ait demandé. Au dernier tronçon : remesurer contre le jeu d'avant l'epic ; au-delà de 10 % d'écart, recaler l'échelle (`FIELD_NORM`, `sim/vigueur_plante.py`) sans toucher aux seuils des rejets et des boutures, ou dire pourquoi non.
+
 ## §REPRISE
 Rien de codé. Prochain geste : tronçon 01, une fois `sprint_reseaux_fongiques` conforme.

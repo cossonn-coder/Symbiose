@@ -16,8 +16,13 @@ mêmes nombres dans un autre ordre changerait sinon le dernier chiffre, et une g
 de monde ne donnerait plus deux fois le même jardin.
 
 La demande de minéraux d'une plante = son besoin (stade) × le poids de ses racines dans la
-cellule × ce que la terre laisse prendre, dans le haut seulement. Les facteurs du sol et de
-la plante sont ceux de `EcoFields.plant_uptake`, qui reste le calcul des pots.
+cellule × leur part à cet étage de terre, haut, milieu ou fond, comme pour l'eau.
+  - En HAUT s'ajoute ce que la terre laisse prendre : acidité, air, structure, vie du sol,
+    épaisseur, champignons des racines. Facteurs du sol et de la plante sont ceux de
+    `EcoFields.plant_uptake`, qui reste le calcul des pots.
+  - DESSOUS, rien de tout cela (DEC-43) : chauler, aérer ou nourrir la vie du dessus n'aide
+    que les racines du haut, 7 sur 10 pour une herbe, 5 sur 10 pour un arbre.
+Des racines rongées prennent moins aux trois étages.
 
 `PrelevementMixin` est hérité par l'`Engine` (boucle.py).
 """
@@ -28,7 +33,8 @@ from math import fsum
 from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import BESOIN, MYCO_P_BONUS, UPTAKE
 from fields.ecofields.uptake import facteur_racinaire, myco_effectif
-from fields.sous_sol import RESSOURCES, racines_de, servir, sous_sol_du_monde
+from fields.sous_sol import (RESSOURCES, racines_de, racines_possibles, servir,
+                             sous_sol_du_monde)
 from sim.nutrition_plante import nutrition_plante
 from .boire import boire
 from .racines import pression_parasite
@@ -39,35 +45,40 @@ class Partage:
 
     def __init__(self, sous_sol):
         self.sous_sol = sous_sol
-        # cellule → (facteurs de la terre, demandes reçues). La terre est lue UNE fois
-        # par semaine et par cellule, quel que soit le nombre de plantes qui y puisent.
+        # cellule → (facteurs du haut, étages à racines, demandes reçues). La terre est lue
+        # UNE fois par semaine et par cellule, quel que soit le nombre de plantes.
         self._cellules: dict = {}
 
     def _terre(self, cellule: int) -> tuple:
         sol = self.sous_sol.facteurs(cellule)
         n, p, k = (sol.micro * dispo * sol.epaisseur for dispo in sol.dispo)
-        terre = self._cellules[cellule] = (sol.asphyxie, n, p, k, sol.mycelium, [])
+        terre = self._cellules[cellule] = (sol.asphyxie, n, p, k, sol.mycelium,
+                                           self.sous_sol.etages(cellule), [])
         return terre
 
     def demander(self, plant, eco) -> list[tuple]:
         """Ajoute les demandes de `plant` et les rend, une par cellule de ses racines
-        (même ordre que `racines_de`), chacune dans l'ordre de `RESSOURCES`."""
+        (même ordre que `racines_de`) : dix nombres, `RESSOURCES` puis N, P, K du milieu et
+        N, P, K du fond."""
         stade = plant.current_stage
         vie = UPTAKE["microbiome"].get(stade, 0.0)
         n, p, k = (BESOIN[nut].get(stade, 0.0) for nut in ("N", "P", "K"))
         gene = plant.gene("mycorhization")
         ronge = plant.root_herbivory_memory
         tolerance = plant.plant_class.root_loss_tolerance_base
+        possibles = racines_possibles(plant.plant_class.racines_etages)
         demandes = []
         for cellule, poids in racines_de(plant, eco):
-            asphyxie, sol_n, sol_p, sol_k, reseau, recues = (
+            asphyxie, sol_n, sol_p, sol_k, reseau, etages, recues = (
                 self._cellules.get(cellule) or self._terre(cellule))
             myco = myco_effectif(reseau, gene)
-            part = poids * asphyxie
             if ronge > 0.0:                      # chevelu rongé : prend moins de tout
-                part *= facteur_racinaire(ronge, tolerance, myco)
-            demande = (part * vie, part * n * sol_n,
-                       part * p * sol_p * (1.0 + MYCO_P_BONUS * myco), part * k * sol_k)
+                poids *= facteur_racinaire(ronge, tolerance, myco)
+            g0, g1, g2 = possibles[etages]
+            haut, milieu, fond = poids * g0 * asphyxie, poids * g1, poids * g2
+            demande = (haut * vie, haut * n * sol_n,
+                       haut * p * sol_p * (1.0 + MYCO_P_BONUS * myco), haut * k * sol_k,
+                       milieu * n, milieu * p, milieu * k, fond * n, fond * p, fond * k)
             recues.append(demande)
             demandes.append(demande)
         return demandes
@@ -119,13 +130,16 @@ class PrelevementMixin:
 
 def _ligne(plant, racines, demandes, manques, bu: float) -> str | None:
     """La ligne de journal d'une plante : ce qu'elle a REÇU, l'eau (`bu`) en mm sur une
-    parcelle, puis ressource par ressource (rien sous un demi-millième)."""
+    parcelle, puis ressource par ressource, les trois étages ensemble (rien sous un
+    demi-millième)."""
     recu = [fsum(d) for d in zip(*demandes)]
     for (cellule, _), demande in zip(racines, demandes):
         parts = manques.get(cellule)
         if parts is not None:
             recu = [t - d * (1.0 - part) for t, d, part in zip(recu, demande, parts)]
-    pris = " ".join(f"{nom}↓{q:.3f}" for nom, q in zip(("eau", *RESSOURCES), (bu, *recu))
+    vie, *npk = recu
+    npk = [sum(npk[i::3]) for i in range(3)]
+    pris = " ".join(f"{nom}↓{q:.3f}" for nom, q in zip(("eau", *RESSOURCES), (bu, vie, *npk))
                     if q >= 0.0005)
     return (f"    🌿 {plant.name}@{plant.position} ×{len(racines)}plt : {pris}"
             if pris else None)

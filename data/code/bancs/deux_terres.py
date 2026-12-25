@@ -19,10 +19,13 @@ reste propre à chaque terre est sa nature : l'eau qu'elle retient, la vitesse o
 laisse descendre, l'air entre ses grains.
 
 LA NOURRITURE RESTE ÉGALE toute la partie : chaque semaine, N, P et K des trois terres sont
-remis à leur valeur d'ouverture. C'est un instrument de mesure, comme le temps imposé, et ce
-banc est le seul à s'en servir (`game_state["richesse_tenue"]`, lue par `tick_semaine`). Au
-jardin rien de tel : une longue pluie emporte l'azote du sable bien avant celui de l'argile,
-et la plante du sable a faim. C'est vrai, et c'est une autre leçon que celle de l'eau.
+remis à leur valeur d'ouverture, la même en haut, au milieu et au fond. Tenir le haut seul ne
+suffirait pas : ce que la pluie lui prend descend, et le milieu du sable deviendrait bien
+plus riche que celui de l'argile. Où que soient les racines, rien ne leur manque. C'est un
+instrument de mesure, comme le temps imposé, et ce banc est le seul à s'en servir
+(`game_state["richesse_tenue"]`, lue par `tick_semaine`). Au jardin rien de tel : une longue
+pluie emporte l'azote du sable bien avant celui de l'argile, et la plante du sable a faim.
+C'est vrai, et c'est une autre leçon que celle de l'eau.
 
 Ni herbes sauvages, ni ceinture. Départ en semaine 1, haut plein partout. Pure COMPOSITION
 d'un état : golden NEUTRE (jamais monté pour smoke/full).
@@ -31,6 +34,7 @@ from __future__ import annotations
 
 from fields.ecofields.constants import ALT_BASE, OM_STABLE_INIT, STRUCTURE_INIT_PAR_SOL
 from fields.sous_sol import ouvrir_haut
+from fields.sous_sol.mineraux import remplir
 from plants.species import PlantainLanceole
 from .base import build_banc_tile, monde
 from .sous_sol import _installee
@@ -57,6 +61,7 @@ def deux_terres():
     for i, sol in enumerate(TERRES):
         tile, eco = build_banc_tile(sol.upper(), sol, RANGS, COLS, OX + i * PAS_X, OY,
                                     structure_sol=STRUCTURE_INIT_PAR_SOL[sol], **MEME_TERRE)
+        remplir(eco.mineraux, **{nom: MEME_TERRE[nom] for nom in TENUS})
         eco.microbiome.fill(VIE_DU_SOL)
         ouvrir_haut(eco)
         for place in PLANTAINS:

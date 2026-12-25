@@ -9,13 +9,15 @@ Conception : `docs/champs/sol/conception_sous_sol_commun.md`.
   - `depots.py`   — l'inverse : ce que les racines donnent, une écriture par cellule ;
   - `presence.py` — qui a des racines dans chaque cellule, pour tout le jardin ;
   - `eau.py`      — l'eau d'une tuile sur trois étages : pluie, air, descente, arrosage, fossé ;
+  - `mineraux.py` — N, P et K sous le haut : ce que l'eau y descend, ce que la roche rend ;
   - `profils.py`  — la nature de la terre sous chaque tuile, tirée de la graine du monde.
 
 Couche `fields` : n'importe jamais `sim`. Ce que CHAQUE plante demande se calcule
 dans `sim/engine/` : `prelevement.py` (minéraux), `boire.py` (eau).
 """
 
-from .cellules import PH_HORS, SousSol, moyenne_racines, racines_de, sous_sol_du_monde
+from .cellules import (PH_HORS, SousSol, moyenne_racines, racines_de, racines_possibles,
+                       sous_sol_du_monde)
 from .depots import Depots, recoit, teneur
 from .eau import DOSE_MM, eau_en_trop, ouvrir_haut, part_reserve, ressuyer, verser
 from .presence import figer, jardin_du_monde, releve_de, relever

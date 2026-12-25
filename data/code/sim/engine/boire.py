@@ -27,13 +27,13 @@ Les pots n'ont qu'un étage et gardent leur calcul (`EcoFields.plant_uptake`).
 """
 
 from __future__ import annotations
-from functools import lru_cache
 from math import fsum, pi
 
 from constants import PLOT_CM
 from fields.ecofields.constants import ABRI_HAUTEUR_MIN_CM
 from fields.ecofields.uptake import facteur_racinaire, frein_secheresse, myco_effectif
-from fields.sous_sol import lire_eau, moyenne_racines, racines_de, servir_eau
+from fields.sous_sol import (lire_eau, moyenne_racines, racines_de, racines_possibles,
+                             servir_eau)
 from fields.sous_sol.eau import RYTHME, etp, vent_seche
 from .transpiration import facteur_transpiration
 
@@ -46,16 +46,6 @@ OFFRE_SUFFISANTE = 0.5
 # Tolérance à l'excès d'eau (espèce × gène) à partir de laquelle les racines vivent dans
 # une terre gorgée : aulne, saule, sphaigne.
 TOLERE_GORGE = 2.0
-
-
-@lru_cache(maxsize=None)
-def racines_possibles(parts: tuple) -> tuple:
-    """Les parts de racines (haut, milieu, fond) d'une espèce selon le nombre d'étages où
-    elles peuvent aller : `[1]` sur la roche dès 20 cm, `[2]` dès 60, `[3]` partout. Ce
-    qui ne peut pas descendre s'étale au-dessus : la somme fait toujours 1."""
-    haut, milieu, _ = parts
-    return (None, (1.0, 0.0, 0.0), (haut / (haut + milieu), milieu / (haut + milieu), 0.0),
-            tuple(p / sum(parts) for p in parts))
 
 
 def _couronne(plant, eco, saison: str, semaine: int) -> tuple[float, list]:

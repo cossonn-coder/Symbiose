@@ -8,7 +8,7 @@ colonne) :
   - dans une tuile, la cellule EST la parcelle existante : rien n'est recopié, on
     garde seulement le chemin vers elle (tuile, r, c) ;
   - hors des tuiles (allée, ceinture), elle n'existe pas tant qu'aucune racine n'y
-    va ; créée à la demande, elle ne porte que de l'eau et du N, P, K ;
+    va ; créée à la demande, elle ne porte que de l'eau et du N, P, K, à trois étages ;
   - sous la maison, il n'y a pas de cellule du tout.
 
 Une cellule est désignée par un simple numéro : d'abord toutes les parcelles des
@@ -23,6 +23,7 @@ que `(plante, eco)` trouve les mêmes racines que le tick.
 """
 
 from __future__ import annotations
+from functools import lru_cache
 from itertools import count
 from math import fsum, sqrt
 
@@ -32,6 +33,8 @@ from fields.ecofields.nutriments import dispo, equilibre_roche, recharge
 from fields.ecofields.uptake import FacteursSol, facteur_asphyxie
 from fields.peripherie import NORD, EST, SUD, OUEST
 from .eau import CAPACITE_CHAMP, eau_et_air, eau_hors_tuile, parts_moyennes
+from .mineraux import mineraux_hors_tuile, revenir_hors_tuile
+from .profils import etages_a_racines
 
 # Terre hors tuile : (part de l'eau des tuiles, part de l'équilibre de la terre en minéraux)
 # [facteurs supposés, essayés dix ans, n=3 graines] (conception, point 2). Une allée
@@ -172,7 +175,7 @@ class SousSol:
         n, p, k = (e * part_min for e in _EQUILIBRE)
         return self._ajouter({"ligne": ligne, "colonne": colonne, "cote": cote,
                               **eau_hors_tuile(self._eau, part_eau),
-                              "n": n, "p": p, "k": k})
+                              "n": n, "p": p, "k": k, **mineraux_hors_tuile(part_min)})
 
     def _ajouter(self, h: dict) -> int:
         numero = len(self.lieux) + len(self.hors)
@@ -212,6 +215,7 @@ class SousSol:
             h.update(eau_hors_tuile(self._eau, part_eau))
             for nut, eq in zip("npk", _EQUILIBRE):
                 h[nut] = recharge(h[nut], eq * part_min, RECHARGE_HORS)
+            revenir_hors_tuile(h, part_min)
 
     # --- lectures par cellule ----------------------------------------------------
     def adresse(self, cellule: int) -> tuple:
@@ -220,14 +224,30 @@ class SousSol:
             return self.lieux[cellule]
         return (None, *self.monde[cellule])
 
+    def etages(self, cellule: int) -> int:
+        """Combien d'étages y portent des racines, de 1 à 3 : la roche les arrête. Un pot
+        n'en a qu'un. C'est l'indice de `racines_possibles`."""
+        if cellule >= len(self.lieux):
+            return 3
+        eco = self.lieux[cellule][0]
+        return 1 if eco.en_pot else etages_a_racines(eco.profil)
+
+    def mineraux(self, cellule: int) -> tuple:
+        """(N, P, K) bruts du haut, du milieu et du fond."""
+        if cellule < len(self.lieux):
+            eco, r, c = self.lieux[cellule]
+            (n1, p1, k1), (n2, p2, k2) = eco.mineraux
+            return ((eco.n.data[r][c], eco.p.data[r][c], eco.k.data[r][c]),
+                    (n1[r][c], p1[r][c], k1[r][c]), (n2[r][c], p2[r][c], k2[r][c]))
+        h = self.hors[cellule - len(self.lieux)]
+        return (h["n"], h["p"], h["k"]), h["npk_milieu"], h["npk_fond"]
+
     def chimie(self, cellule: int) -> tuple:
-        """(N, P, K, microbiome, mycélium, pH) bruts. Hors tuile : ni vie ni réseau."""
+        """(microbiome, mycélium, pH) bruts du haut. Hors tuile : ni vie ni réseau."""
         eco, r, c = self.adresse(cellule)
         if eco is not None:
-            return (eco.n.data[r][c], eco.p.data[r][c], eco.k.data[r][c],
-                    eco.microbiome.data[r][c], eco.mycelium.data[r][c], eco.ph.data[r][c])
-        h = self.hors[cellule - len(self.lieux)]
-        return h["n"], h["p"], h["k"], 0.0, 0.0, PH_HORS
+            return eco.microbiome.data[r][c], eco.mycelium.data[r][c], eco.ph.data[r][c]
+        return 0.0, 0.0, PH_HORS
 
     def facteurs(self, cellule: int) -> FacteursSol:
         """Ce que la terre de la cellule laisse prendre (cf. `EcoFields.facteurs_sol`).
@@ -239,17 +259,19 @@ class SousSol:
         return FacteursSol(facteur_asphyxie(eau, STRUCTURE_INIT_PAR_SOL["terre"]),
                            1.0, 1.0, _DISPO_HORS, 1.0, 0.0)
 
-    def richesse(self, cellule: int) -> tuple[float, float, float, float]:
-        """(N, P, K rapportés à l'équilibre de SA terre, réseau fongique brut)."""
+    def richesse(self, cellule: int) -> tuple:
+        """((N, P, K) du haut, du milieu et du fond, réseau fongique brut, nombre d'étages à
+        racines). Chaque étage est rapporté à l'équilibre du HAUT de sa terre : un milieu à
+        0,5 nourrit moitié moins qu'un haut plein. Hors tuile, à celui d'une terre ORDINAIRE :
+        une allée, à 0,4, se sent donc pauvre, et une lisière de forêt, à 1,2, riche."""
+        eq, reseau = _EQUILIBRE, 0.0
         if cellule < len(self.lieux):
             eco, r, c = self.lieux[cellule]
-            n, p, k = eco.sous_sol.equilibre
-            return (eco.n.data[r][c] / n, eco.p.data[r][c] / p,
-                    eco.k.data[r][c] / k, eco.mycelium.data[r][c])
-        h = self.hors[cellule - len(self.lieux)]
-        part = self.terre_hors(h["cote"])[1]
-        n, p, k = _EQUILIBRE
-        return h["n"] / (n * part), h["p"] / (p * part), h["k"] / (k * part), 0.0
+            eq, reseau = eco.sous_sol.equilibre, eco.mycelium.data[r][c]
+        n, p, k = eq
+        (n0, p0, k0), (n1, p1, k1), (n2, p2, k2) = self.mineraux(cellule)
+        return ((n0 / n, p0 / p, k0 / k), (n1 / n, p1 / p, k1 / k), (n2 / n, p2 / p, k2 / k),
+                reseau, self.etages(cellule))
 
 
 PH_HORS = PH_PAR_SOL["terre"]      # une terre ordinaire
@@ -299,6 +321,16 @@ def racines_de(plante, eco) -> list[tuple[int, float]]:
     if plante._racines is None or plante._racines[0] != cle:
         plante._racines = (cle, _explorer(plante, fen, rayon))
     return plante._racines[1]
+
+
+@lru_cache(maxsize=None)
+def racines_possibles(parts: tuple) -> tuple:
+    """Les parts de racines (haut, milieu, fond) d'une espèce selon le nombre d'étages où
+    elles peuvent aller : `[1]` sur la roche dès 20 cm, `[2]` dès 60, `[3]` partout. Ce
+    qui ne peut pas descendre s'étale au-dessus : la somme fait toujours 1."""
+    haut, milieu, _ = parts
+    return (None, (1.0, 0.0, 0.0), (haut / (haut + milieu), milieu / (haut + milieu), 0.0),
+            tuple(p / sum(parts) for p in parts))
 
 
 def _explorer(plante, fen: Fenetre, rayon: float) -> list[tuple[int, float]]:
