@@ -156,3 +156,10 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **État** : prise le 2026-12-23
 - **Pourquoi** : Nico : « ça dépend du nombre de vivaces au départ, ici 18, demain peut-être 39 ». Le seuil est une part, et la liste se lit dans le jeu : cycle vivace, strate sol, basse ou moyenne à l'ouverture. Elle en compte 19 aujourd'hui
   (la myrtille s'ajoute aux 18 annoncées) : il en faut 10, le jeu actuel en a 8, 7 et 8 [dix ans, graines 42 / 7 / 2026]. Même règle pour les vivaces encore là : cinq sur six, soit 30 sur 36 aujourd'hui.
+
+### DEC-56 — Une plante installée depuis un an ne souffre plus de la fatigue laissée par sa propre espèce : on garde ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : aujourd'hui, thym, lavande, menthe et armoise s'affaiblissent à rester des années à la même place, et un jardin laissé à lui-même les perd. Écrit dans la conception du 23/12 (point 8), jamais posé à part à Nico. Leurs graines, elles, lèvent toujours mal sur cette terre, et la gêne du noyer et des voisines reste.
+- **Options** : A, le faire ; B, garder la fatigue pour les adultes aussi, et changer ces plantes de place soi-même
+- **Conseil** : A. Ce que ça coûte : une raison de moins de les déplacer.
+- **Réponse de Nico** : dit le 25/12 vers 16 h, « sauf si tu me dis non » ; pas de réponse à 18:13, conseil suivi, **à confirmer à la recette**.
