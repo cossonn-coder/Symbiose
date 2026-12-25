@@ -298,7 +298,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 40 semaines, geste en mars
 - **Seuil** : aucun champignon de l'humus sur la moitié bêchée ; au moins un sur la moitié intacte
-- **État** : échoue
+- **État** : passe
 
 ### EX-24 — Là où vivent les champignons du bois, le parasite prend moins de place
 - **Sert** : UC-5
@@ -376,7 +376,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
 - **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
-- **État** : échoue
+- **État** : passe
 
 ### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6
