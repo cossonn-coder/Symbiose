@@ -23,6 +23,7 @@ from fields.ecofields import (bell, T_GERM_FLOOR,
                               COUVERTURE_ADVENTICE_SEUIL, PAILLAGE_GERM_SEUIL,
                               ALLELO_GERM_K, INOC_MOLENE_SEUIL)
 from sim.capacite import recrutement_bloque
+from sim.releve import ORIGINE as ORIGINE_MERE, ligne_de_levee
 
 # Vis A (sprint PERF ③) — raideur de la réponse graduée « couverture → germination
 # férale ». Le facteur appliqué à `niche` est (1 − couverture)**COUVERTURE_GERM_EXP :
@@ -284,8 +285,8 @@ _RESSEMABLE: dict[type, bool] = {}
 def _ressemable(cls: type) -> bool:
     """Annuelle ou bisannuelle SANS archétype (elle ne lève pas par la succession) et
     SANS recrue directe : `_reproduction` (sim/engine/mortalite.py) ne recrute
-    directement que les arbres et les vivaces sans archétype. Les têtes d'archétype et
-    la flore spontanée lèvent déjà par le tirage S3 ; les vivaces ont leur recrue."""
+    directement que les arbres. Les têtes d'archétype et la flore spontanée lèvent déjà
+    par le tirage S3 ; les vivaces ont leurs propres graines (`sim/releve.py`)."""
     v = _RESSEMABLE.get(cls)
     if v is None:
         v = (getattr(cls, "archetype", None) is None and not hasattr(cls, "age_curve")
@@ -514,6 +515,9 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
             new_plant.expression.update(grain.expression)
         if grain.cultive:
             marquer_replante(game_state, grain.player, tile.tile_id, r, c)
+        if grain.origine == ORIGINE_MERE:      # vivace qui s'est ressemée
+            log.append(ligne_de_levee(new_plant, grain.F, niche))
+            continue
         # Format lu par les voix (⑦) : « (planté) » pour le joueur, sinon
         # « (semé par <origine>) » — chute, merle, geai, ecureuil, mulot, ceinture.
         quoi = "planté" if grain.origine == "joueur" else f"semé par {grain.origine}"

@@ -311,6 +311,11 @@ class PlantBase(ABC):
     # phosphore du haut de la terre (`eco.p`).
     clair_requis: tuple | None = None
     phosphore_requis: tuple | None = None
+    # L'ÂGE DES PREMIÈRES GRAINES (relève des vivaces), en années, lu sur `age_years` par
+    # `_reproduction`. Levée au printemps, une plante a environ 0,7 an à son premier automne : 1.0
+    # veut dire « le deuxième automne ». 0 = dès le premier (défaut). Repère pour les vivaces d'une
+    # même région : la deuxième année est le cas le plus fréquent (synthèse BF02868921).
+    graines_des_ans: float = 0.0
     # REJET DE SOUCHE (sprint frein_rejets_figuier ②, D130) — capacité d'un LIGNEUX à
     # faire repartir des bourgeons dormants de sa souche QUAND sa partie aérienne est
     # perdue (mort, puis perte de couronne au ③). ≠ `clonal_mode` (émission de fond
@@ -476,6 +481,10 @@ class PlantBase(ABC):
     # sensibilité ⇒ germination inchangée. Littéral seul, aucun import (règle de
     # couches : `plants` est la couche la plus basse, n'importe jamais `fields`).
     allelopathie_sensibilite: float = 1.0
+    # TERRE LASSE : un pied installé (un an) sent-il encore la fatigue laissée par sa propre
+    # espèce ? Vrai par défaut. Faux pour thym, lavande, menthe et armoise, qui tiennent des années
+    # au même endroit ; leurs jeunes la sentent toujours (`fields/ecofields/allelopathie.py`).
+    lasse_adulte: bool = True
 
     # --- Squelette (FORMES DES PLANTES ⑤) ---
 

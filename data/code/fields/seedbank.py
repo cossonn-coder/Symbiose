@@ -208,6 +208,7 @@ class GrainEnAttente:
     # GRAIN SAUVAGE (zoochorie ①, D42) — défauts = grain PLANTÉ, comportement d'avant
     # au bit près (levée immédiate possible, jamais périmé).
     origine: str = "joueur"     # "joueur" | "chute" | "merle" | "geai" | "ecureuil" | "mulot" | "ceinture"
+                                # | "mere" (vivace qui sème autour d'elle, `sim/releve.py`)
     levee_des: int = 0          # semaine ABSOLUE minimale de levée (dormance)
     perime_a: int | None = None # semaine ABSOLUE où le grain meurt sans lever (None = jamais)
     F: float = 0.0              # consanguinité portée par la graine (D139 ②)
@@ -217,6 +218,10 @@ class GrainEnAttente:
 # (un merle perché sème au même endroit toute une saison). Les grains PLANTÉS par le
 # joueur n'y comptent pas et n'y sont pas soumis.
 GRAINS_SAUVAGES_MAX_PLOT = 3
+
+
+# Classe d'espèce → clé du catalogue, retrouvée une seule fois (avant : à chaque graine).
+_CLE_DE_CLASSE: dict[type, str] = {}
 
 
 def grain_sauvage(cls, genes: dict, expression: dict, origine: str, semaine: int,
@@ -233,12 +238,14 @@ def grain_sauvage(cls, genes: dict, expression: dict, origine: str, semaine: int
     - `cultive=False` : une graine semée par la nature donne une plante FÉRALE.
     - `F` : consanguinité de la graine (D139 ②, `heredite`) ; 0 pour un grain
       fondateur venu du dehors."""
-    # Import local (comme `ecofields/container.py`) : `plants` est sous `fields`,
-    # mais le catalogue agrège toutes les espèces — on ne le charge qu'au besoin.
-    # `species` porte la CLÉ catalogue (« pommier »), lue par la levée.
-    from plants import PLANT_CATALOGUE, PERENNIAL_CATALOGUE
-    cle = next(k for k, v in {**PLANT_CATALOGUE, **PERENNIAL_CATALOGUE}.items()
-               if v is cls)
+    if not _CLE_DE_CLASSE:                      # rempli une fois : l'automne dépose des centaines
+        # Import local (comme `ecofields/container.py`) : `plants` est sous `fields`,
+        # mais le catalogue agrège toutes les espèces — on ne le charge qu'au besoin.
+        # `species` porte la CLÉ catalogue (« pommier »), lue par la levée.
+        from plants import PLANT_CATALOGUE, PERENNIAL_CATALOGUE
+        for k, v in {**PLANT_CATALOGUE, **PERENNIAL_CATALOGUE}.items():
+            _CLE_DE_CLASSE.setdefault(v, k)     # la première clé, comme l'ancienne recherche
+    cle = _CLE_DE_CLASSE[cls]
     debut_annee_suivante = semaine - wiy_de(semaine) + 1 + 52
     viab = getattr(cls, "graine_viabilite_ans", 1.0)
     return GrainEnAttente(

@@ -116,7 +116,7 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
         1: "Touffe dressée de feuilles gaufrées très odorantes, petites fleurs en épis.",
         2: "Aromatique vivace qui disparaît en surface l'hiver et repart au printemps. "
            "Sous terre, elle file des RHIZOMES traçants au bout desquels lèvent des "
-           "pousses-filles : elle gagne du terrain sans faire de graine, et tolère "
+           "pousses-filles : elle gagne du terrain sans attendre ses graines, et tolère "
            "l'ombre — d'où sa réputation d'envahissante.",
         3: "Couvre-sol mellifère mais accapareur : ses rhizomes courent vite et loin, "
            "y compris sous une canopée où d'autres couvre-sols caleraient, et même sous "

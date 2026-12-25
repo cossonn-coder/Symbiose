@@ -42,6 +42,7 @@ from sim.weather import weather_state, K_PEST, TEMP_DRIVEN, patch_local, humidit
 from sim.wind import wind_at, gust_profile
 from sim.vigueur import tick_player_vigueur, refill_saison
 from sim.clonal import sortir_en_face   # les touffes ressortent en face de l'allée
+from sim.releve import semer_en_face   # les graines de vivaces tombées chez la voisine
 from sim.zoochorie import merle_seme   # le merle sème (zoochorie ④)
 from sim.caches import caches_sement   # caches oubliées du geai et de l'écureuil (⑤)
 from sim.mulot import mulot_mange   # le mulot mange les grains sauvages, en cache (⑥)
@@ -293,6 +294,9 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, ReseauxMixin, Mort
         en_face = sortir_en_face(self.game_state)
         for tile, tampon in zip(self.tiles, journaux):
             tampon += en_face.get(tile.tile_id, ())
+        # 11b-bis. Les graines de vivaces sorties de leur tuile tombent chez la voisine : même
+        # raison, et avant le mulot (17a-quater), qui les trouve comme les autres.
+        semer_en_face(self.game_state)
         self._figer_racines()                     # hors du tick, plus rien de figé
         for tampon in journaux:
             log += tampon

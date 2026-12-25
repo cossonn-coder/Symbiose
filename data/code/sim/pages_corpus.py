@@ -187,7 +187,7 @@ _ENTREES = [
     ("P26", "E", "compagnonnage", 4, "récompense",
      "Prends garde à la menthe. On la met en terre pour une tisane et l'on se "
      "retrouve, trois étés plus tard, avec une planche qu'elle a tout entière "
-     "conquise par-dessous. Elle ne fait pas de graine ; elle rampe sous la terre, "
+     "conquise par-dessous. Elle n'attend pas ses graines ; elle rampe sous la terre, "
      "aveugle et patiente, et ressort où on ne l'attend pas, même sous les grands. "
      "Les anciennes la plantaient dans un vieux seau percé, enterré au ras du sol : "
      "on ne la garde qu'en lui posant des murs."),

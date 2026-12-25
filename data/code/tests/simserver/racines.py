@@ -9,7 +9,7 @@ et que demander le sous-sol ne change ni le jardin ni le reste du snapshot.
 import contextlib
 import io
 
-from fields.sous_sol import racines_de, sous_sol_du_monde
+from fields.sous_sol import etages_de, racines_de, sous_sol_du_monde
 from fields.sous_sol.cellules import TERRE_HORS_TUILE
 from sim.nutrition_plante import nutrition_plante
 from tools.simserver.server import SimServer
@@ -78,10 +78,12 @@ def test_racines_pont():
     # APRÈS cette mesure, dans le même tick : ses racines vont alors un peu plus loin, et
     # refaire la mesure goûterait une autre terre. On la refait donc sur les plantes dont
     # les racines n'ont pas bougé, et avec les champignons d'avant, qui avancent après elle.
+    # Bouger, c'est aussi glisser d'un étage à l'autre : une plante en manque le fait juste après
+    # la mesure (les consoudes de l'ouverture, depuis qu'elles sont sur la tuile O).
     srv = SimServer()
     srv.cmd_init({"config": "full", "seed": 7})
     gs = srv.engine.game_state
-    avant = {id(p): list(racines_de(p, gs["eco"][t.tile_id]))
+    avant = {id(p): (list(racines_de(p, gs["eco"][t.tile_id])), etages_de(p))
              for t in gs["tiles"] for p in t.plants}
     reseaux = {tid: dict(e.reseaux) for tid, e in gs["eco"].items()}
     reseaux_hors = [(h, h["reseaux"]) for h in sous_sol_du_monde(gs).hors]
@@ -95,7 +97,7 @@ def test_racines_pont():
                  for p in _vivantes(snap)}
     immobiles = [(t.tile_id, p) for t in gs["tiles"] for p in t.plants
                  if p.is_alive and p.nutrition_sentie and p.nutrition_sentie[2]
-                 and list(racines_de(p, gs["eco"][t.tile_id])) == avant.get(id(p))]
+                 and (list(racines_de(p, gs["eco"][t.tile_id])), etages_de(p)) == avant.get(id(p))]
     ecarts = [(p.name, part, vu) for tid, p in immobiles
               for part, vu in zip(nutrition_plante(p, gs["eco"][tid])[2],
                                   par_place[(tid, p.plant_class.__name__,

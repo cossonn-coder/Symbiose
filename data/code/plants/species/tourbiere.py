@@ -88,6 +88,7 @@ class Sphagnum(Sphagnaceae):
         },
     ]
     vitesse_touffe_cm = 15.0     # le coussin s'élargit (`sim/clonal.py`) [supposé]
+    graines_des_ans = 1.0        # ses spores, le deuxième automne [supposé]
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=2, strate="sol",
@@ -162,6 +163,7 @@ class Drosera(Droseraceae):
     # Rosettes filles, à l'aisselle des vieilles feuilles (`sim/clonal.py`) [supposé]. Sans elles, elle
     # mourait de vieillesse sans descendance.
     vitesse_touffe_cm = 15.0
+    graines_des_ans = 1.0        # adulte en un à deux ans (RHS)
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",

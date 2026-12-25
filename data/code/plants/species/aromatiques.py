@@ -66,6 +66,8 @@ class Mint(Lamiaceae):
     # Touffe qui court (`sim/clonal.py`) : rhizomes à fleur de terre, sous l'allée aussi [supposé].
     vitesse_touffe_cm = 50.0
     passe_sous_allee = True
+    graines_des_ans = 1.0        # deuxième automne [supposé]
+    lasse_adulte = False         # une menthe tient des années à la même place
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -126,6 +128,8 @@ class Thyme(Lamiaceae):
     fungal_susceptibility = 0.2    # aromatique — peu sensible
     vitesse_touffe_cm = 15.0     # tiges couchées qui s'enracinent (`sim/clonal.py`) [supposé]
     clair_requis = (0.4, 0.8)    # plante de plein soleil [seuils supposés]
+    graines_des_ans = 1.0        # deuxième automne [supposé]
+    lasse_adulte = False         # un pied installé vit huit ans sans changer de place
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -184,6 +188,8 @@ class Lavender(Lamiaceae):
     fungal_susceptibility = 0.2
     bouturable = True              # bouture d'aoûtement classique du jardinier (palette ②)
     clair_requis = (0.4, 0.8)    # plante de plein soleil [seuils supposés] ; elle ne court pas
+    graines_des_ans = 1.0        # deuxième automne [supposé] ; sa taille adulte vient en 2 à 5 ans (RHS)
+    lasse_adulte = False         # un pied installé vit douze ans sans changer de place
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",

@@ -8,7 +8,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 |---|---|---|---|
 | 1 | `02_touffes.md` | **re-figé** `b15789df…` → `1d723f99…` ; population et vigueur INCHANGÉES | fait (2026-12-25) |
 | 2 | `03_gel_et_menu.md` | **re-figé** `1d723f99…` → `de264f49…`, population `cd64e005…` → `f2bbf3db…` ; vigueur INCHANGÉE | fait (2026-12-25) |
-| 3 | `01_graines_et_places.md` | **re-figé, certain** : 9 recrues de trèfle et 1 d'achillée dans le smoke. Population : possible | à faire |
+| 3 | `01_graines_et_places.md` | **re-figé** `de264f49…` → `cb09c404…`, population `f2bbf3db…` → `9d1f5b81…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 4 | `04_dix_ans_et_faune.md` | INCHANGÉ par la faune ; re-figé seulement si un réglage change | à faire |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
@@ -183,6 +183,72 @@ l'ancienne signature de la météo. Contrôles adaptés sans toucher à un seuil
 - **Il perd** : quatre fois moins de chenilles le premier automne, un quart de moins le troisième ; l'ortie est plus broutée qu'avant ; la moutarde nuit moins au plantain d'après (un tiers à moitié moins) ; un gel laisse des vivaces nues, noires, plusieurs semaines, là où elles disparaissaient ; le goût d'une
   plante pour nous ne dit plus rien de ses ravageurs, sauf entre pieds d'une même espèce.
 
+## Tronçon 01 : fait (2026-12-25)
+**Où** : `sim/releve.py` (neuf : qui sème, combien, où ça tombe, le tampon entre tuiles), `sim/engine/mortalite.py` (`_reproduction`), `boucle.py` (`semer_en_face`, avant le mulot), `sim/succession.py` (la levée), traits `graines_des_ans` et
+`lasse_adulte` dans `plants/base/familles.py` et les fiches, `fields/ecofields/allelopathie.py` (terre lasse), `fields/seedbank.py` (clé du catalogue en mémoire), `sim/monde_complet.py` (places). Textes rendus faux : fiche de la menthe, page
+secrète P26 (« Elle ne fait pas de graine »).
+**Empreintes** : golden `de264f491327c2beaf1f4511cd798545c4524eece631800e8edca3e6eecd0155` → `cb09c40432a1c39e26d88b411b495bad2322fe2ac4a6cad02eaa1e8c3b8ac441` ; population `f2bbf3dbd3783ec71d19ebee42a5daa5f51e4f67bf4c73156adeb0159e62fe50` →
+`9d1f5b81a0a76ed9e6c36887fb12f8cb9b49f24085081605ff19d9447b3bab3d`. Raison : les achillées de ces petits jardins ne posent plus de jeune tout fait à l'automne (deux dans le smoke ; les neuf trèfles annoncés au kickoff avaient déjà disparu
+avec le 02). Preuve : l'ancien `_reproduction` remis dans le moteur d'aujourd'hui redonne `de264f49…` et `f2bbf3db…` au bit près, terre lasse et violette neuves comprises. Les places, elles, ne touchent pas ces deux jardins.
+
+**Avant et après, cinq ans, sans jardiner** [une partie par graine, 42, 7, 2026, avant et après lancés ensemble] :
+| À la fin de l'année | An 1 | An 3 | An 5 |
+|---|---|---|---|
+| Plantes | 78, 61, 64 → 92, 74, 77 | 210, 242, 138 → 258, 292, 183 | 265, 251, 212 → 310, 305, 276 |
+| Espèces | 39, 36, 38 → 39, 36, 38 | 35, 36, 34 → 38, 37, 38 | 32, 32, 33 → 37, 37, 39 |
+| Tapis bas, part du sol | 0,02 → 0,02 | 0,06, 0,07, 0,05 → 0,08, 0,09, 0,06 | 0,07, 0,08, 0,08 → 0,10, 0,10, 0,10 |
+| Sol sous des feuilles | 67, 67, 65 → 70, 69, 68 % | 79, 79, 67 → 83, 81, 69 % | 84, 79, 76 → 86, 81, 79 % |
+| Trèfle | 6, 7, 5 → 5, 8, 5 | 22, 24, 14 → 33, 40, 22 | 15, 23, 23 → 39, 38, 22 |
+| Achillée | 5, 6, 5 → 5, 6, 5 | 3, 8, 4 → 11, 16, 7 | 1, 7, 4 → 18, 17, 13 |
+| Thym | 1, 1, 1 → 3, 4, 3 | 0, 0, 0 → 10, 6, 9 | 0, 0, 0 → 11, 6, 10 |
+| Lavande | 1, 1, 1 → 3, 3, 3 | 1, 1, 1 → 5, 5, 8 | 0, 0, 1 → 6, 5, 9 |
+| Menthe | 2, 2, 2 → 5, 3, 3 | 0, 1, 0 → 11, 10, 5 | 0, 0, 0 → 9, 10, 13 |
+| Violette | 2, 2, 1 → 3, 4, 3 | 2, 1, 2 → 9, 11, 7 | 3, 0, 0 → 8, 11, 11 |
+| Armoise | 1, 1, 1 → 3, 3, 3 | 1, 1, 2 → 5, 4, 4 | 0, 0, 1 → 6, 4, 4 |
+| Framboisier | 1, 1, 1 → 1, 2, 2 | 1, 5, 0 → 2, 2, 3 | 4, 5, 0 → 2, 2, 3 |
+| Myrtille | 1, 1, 1 → 1, 1, 1 | 0, 3, 0 → 2, 2, 1 | 0, 3, 0 → 2, 3, 1 |
+| Vivaces d'ouverture perdues, sur 36 | 0, 1, 0 → 0, 1, 0 (le plantain, revenu l'an 2) | 3, 1, 4 → **0, 0, 0** | 5, 5, 5 → **0, 0, 0** |
+
+- **Les deux à la fois : oui pour l'envahissement, à moitié pour le remplissage.** Aucune espèce ne prend tout, mais le jardin ne gagne que 17, 22 et 30 % de plantes à cinq ans. De l'an 4 à l'an 5 il ne monte presque plus
+  (319 → 310, 294 → 305, 256 → 276). L'essai en gardait 379, 436 et 301 à dix ans : à confirmer au 04.
+- **EX-34** (à cinq ans, pas dix) : vivaces basses sans jeune, 7, 8, 7 sur 19 avant ; 1, 2, 2 après. Manquent : la consoude (42), l'armoise (7 et 2026), le rossolis (7), la myrtille (2026).
+- **EX-35** tenue à chaque fin d'année et à chaque anniversaire : au pire 55 pieds et 19 % (minette, graine 7, an 4). Avant : 61 pieds et 25 %. Au pire de six graines : 60 trèfles et 21 % (graine 11).
+- **EX-40** tenue : trois pieds des sept vivaces au premier affichage, sur les trois graines.
+- **Terre lasse** : la troisième année, un pied installé de thym, lavande ou menthe y perd 6 à 11 % de ses sucres au lieu de 35 à 42 % [deux graines, 42 et 2026]. Le noyer se sent toujours. La terre, elle, se lasse plus qu'avant :
+  405, 393, 414 → 485, 444, 507 à cinq ans [somme du jardin].
+- **Graines en attente**, toutes origines, fin d'année : 3 à 23 avant, 27 à 127 après ; elles ne s'accumulent pas.
+- **Levées d'arbres en cinq ans** : 25, 25, 23 → 27, 21, 19 ; arbres vivants 27, 28, 20 → 25, 21, 21. Un peu moins graine 7, où la forêt du bord en envoyait 18 et n'en place plus que 12 [une partie, cause non cherchée].
+- **Temps moyen d'une semaine** : +4, +12, +8 % sur cinq ans ; **semaine 39** : +8, +16, +20 % [moyenne des cinq, neuf parties ensemble, charge de la VM variable]. Semer ne coûte qu'un dixième de seconde [sous profil] : le reste suit le
+  nombre de plantes. EX-2 se juge au 04.
+
+**Suites** : 211 suites et les 34 sections du pont, toutes sauf `test_epaisseur_500ans`. Rouges : les six déjà connues, avec les mêmes échecs. Trois contrôles adaptés, aucun seuil touché : `test_place_en_surface` [D] suit la recrue directe d'un
+charme, plus d'une consoude ; `v0_contract` compte 151 plantes à l'ouverture au lieu de 137 ; `racines_pont` écarte aussi les plantes dont les racines ont changé d'étage dans la semaine, comme celles qui ont changé de parcelle.
+Neuf : `test_graines_vivaces`, 32 contrôles (l'âge, le thym à l'ombre, le thym adulte et le noyer, l'ordre des tuiles renversé, les places).
+
+### Ce qui n'est pas tenu
+- **Quand la forêt du bord est au sud, le jardin reste pauvre** : graines 3 et 123, 196 et 149 plantes à cinq ans, contre 276 à la graine 11 [une partie chacune, après seulement]. Y manquent : jasmin, lavande, thym et trèfle (3) ; armoise, bouleau,
+  fétuque, fraisier, thym et trèfle (123). Toute la tuile S est alors à l'ombre, et ces plantes veulent du soleil. Les graines 42, 7 et 2026 n'ont pas cette forêt au sud : elles ne montrent pas ce cas.
+- **L'armoise tient par ses vieux pieds** : une ou deux graines par an, et peu de clair autour d'elle. Elle vit dix ans, donc elle peut manquer vers l'an 9. **La myrtille** ne tient qu'à un pied graine 2026. À regarder au 04, EX-33.
+
+### Réglé autrement que prévu
+- **Le trèfle sème au deuxième automne, pas au premier.** Il peut fleurir l'année du semis ; mais à zéro an il montait à 54 à 82 pieds en trois ans, 21 à 26 % du jardin [n=3 graines]. L'essai aussi écartait le premier automne.
+- **Les places de l'essai n'ont pas été reprises telles quelles** : elles sont choisies sur la carte du clair de six graines, avec un pied sur trois ailleurs qu'au sud. Violette, armoise, trèfle et framboisier ont été déplacés après les avoir vus mourir.
+- **Trois des cinq trèfles de l'ouverture** sont rouverts au clair dans `sim/monde_complet.py`, pas dans `main.plant_garden`, dont la démo et des bancs lisent les places.
+
+### Découvertes
+- **Le bambou et le lierre ne naissent plus d'une graine** avant 40 et 10 ans : ils ne vivent que de leurs touffes, et la maîtrise de ces deux espèces attend d'autant sa preuve de reproduction.
+- **Les fruitiers** n'écrivent plus « Reproduction » au journal depuis qu'ils sèment par leurs fruits : leur palier de maîtrise qui la demande est bloqué. C'était déjà le cas avant ce sprint. À verser en dette.
+- **La récolte du joueur ne suit pas l'âge des premières graines** : on peut encore récolter une graine sur un pied trop jeune pour semer seul. Laissé tel quel, pour ne rien retirer au joueur.
+- **Un croisement entre deux espèces voisines** s'écrit maintenant « biparental », plus « introgr. », quand il vient d'une vivace : la graine ne garde pas le nom de son père.
+- **Les rougeurs « terre pauvre » reviennent plus tôt et plus fort** : à la mi-juillet de l'an 4, 13, 24, 15 % des plantes avant, 42, 48, 29 % après ; l'an 5, 23, 34, 35 → 43, 49, 46 %. Le phosphore du haut finit à 0,53 à 0,56 au lieu de 0,64 à
+  0,68 en terre. Plus de plantes vident plus vite la terre : **EX-20 se relève sur ce jardin-ci**, au 04.
+
+### À DIRE À NICO
+- **Il gagne** : à cinq ans, aucune des vivaces de l'ouverture ne manque sur les trois graines, contre cinq perdues chaque fois avant ; thym, lavande, menthe, violette et achillée ont des jeunes ; elles naissent d'une vraie graine, au
+  printemps, là où il y a du clair, et plus d'un jeune tout fait en automne ; le jardin s'ouvre avec trois pieds de sept vivaces, au soleil.
+- **Il perd** : les places d'ouverture qu'il connaît ont changé (menthe et consoude au bord ouest, thym et lavande au sud, framboisier à l'ouest) ; un jeune trèfle ou une jeune achillée attend sa deuxième année pour semer ; bambou et lierre ne
+  naissent plus de graine ; plus de plantes rouges l'été, dès la quatrième année ; un jardin que la forêt borde au sud reste clairsemé et perd ses plantes de soleil.
+
 ## §REPRISE
-Tronçons 02 et 03 faits, relus et commités le 2026-12-25. **EX-29 tranchée : DEC-55, option A** (les cinq contrôles internes disent les sucres sans les juger ; l'exigence, elle, ne bouge pas et tient d'un point). Prochain geste : **`01_graines_et_places.md`**, puis 04, 05, 06.
+Tronçons 02, 03 et 01 faits, relus et commités le 2026-12-25 (79 suites et sections rejouées à la relecture du 01). Prochain geste : **`04_dix_ans_et_faune.md`** (ajouts de fin compris), puis 05, 06.
 Scripts : `mesures/releve_vivaces.py` (relève et faune sur des années ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).

@@ -8,7 +8,11 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 ## Le modèle (essayé dix ans : `epic_sous_sol/mesures/releve_vraie_vitesse.py`)
 1. **De vraies graines** : une vivace herbacée sans archétype sème chaque année un paquet de graines qui attendent en terre et lèvent par le chemin des graines semées ; plus de recrue directe. Réglage d'essai : 60 par pied et par an, avant
    le taux de l'espèce et la fécondation ; tombées à 1,5 m au plus. La violette fait des graines sans insecte (fleurs fermées) : au moins la moitié.
+   **Réglé au code (tronçon 01)** : `sim/releve.py`. Une graine tombée sur l'allée est perdue, chez la voisine elle y attend le printemps. La levée s'écrit au journal comme l'ancienne recrue (« Reproduction ») : le carnet et la maîtrise de
+   l'espèce continuent de la lire. La violette passe par son gène d'autofécondation (0,5 au lieu de 0,15), pas par une règle à part.
 2. **L'âge** : chaque fiche dit à quel âge l'espèce sème pour la première fois, avec sa source.
+   **Réglé au code (tronçon 01)** : le deuxième automne presque partout [supposé, sauf ortie et rossolis] ; deux ans pour le jasmin [supposé], quatre pour la myrtille [d'après la myrtille cultivée], dix pour le lierre [RHS], quarante pour
+   le bambou, qui ne fleurit que tous les 40 à 120 ans. Le trèfle peut fleurir dès l'année du semis ; à zéro an il montait à 54 à 82 pieds en trois ans [n=3 graines], on garde donc le deuxième automne, comme l'essai.
 3. **Le besoin de la graine**, pour une graine comme pour une pousse : achillée, armoise, thym, lavande et trèfle veulent du clair au sol, lu sur la belle saison ; l'ortie veut une terre riche en phosphore (rien sous 0,6 de la
    réserve, plein à 1,1) [seuils supposés].
 4. **Les touffes** avancent par leur bord, une fois par an, au printemps, à leur vraie vitesse : table `VITESSE` (15 à 100 cm par an) ; une pousse de moins de trois quarts d'an n'en fait pas ; aucune là où la même espèce est déjà.
@@ -21,7 +25,11 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 7. **Le gel de printemps** brûle les feuilles d'une vivace basse ; la souche ne meurt que 12 °C sous la limite de ses feuilles [d'après le fraisier des bois, −15 à −20 °C].
    La paille compte dans le froid de la nuit, comme la litière : jusqu'à 4,8 °C pour une dose. Pour le voir, le gel imposé des mesures est à −14 °C, pas −18 °C, où tout brûle [réglé au 03].
 8. **Terre lasse** : une plante en place depuis un an ne souffre plus de sa propre espèce (thym, lavande, menthe, armoise).
+   **Réglé au code (tronçon 01)** : elle ne sent plus ce que l'espèce a laissé dans la terre, mais toujours le noyer, les voisines et ce qu'elle émet elle-même. Ce reste lui coûte 6 à 11 % de ses sucres la troisième année, au lieu de 35 à
+   42 % [thym, lavande, menthe, deux graines]. L'armoise n'y gagne rien : sa fiche la dit déjà insensible.
 9. **À l'ouverture** : trois pieds de thym, lavande, armoise, menthe, consoude, violette et fraisier ; ces vivaces posées au clair, pas à l'ombre.
+   **Réglé au code (tronçon 01)** : les places viennent de la carte du clair sur six graines, pas de l'essai. La forêt du bord change de côté d'un jardin à l'autre : quand elle est au sud, toute la tuile S est à l'ombre. Un pied sur trois de
+   thym, d'armoise et de violette est donc ailleurs. Le framboisier meurt de soif au sable de SO et d'ombre au bord de la tuile N ; il est à l'ouest, avec menthe et consoude.
 
 ## Ce que l'essai a donné
 Vivaces 36, 35 et 32 sur 36 ; 379, 436 et 301 plantes ; bambou 69 pieds au plus [dix ans, graines 42, 7 et 2026]. Sans rien : 25, 22 et 24 [même copie, eau déjà corrigée] ; le jeu au départ de l'epic : 21, 18 et 19 [mêmes graines]. Armoise, myrtille, violette, framboisier ou fraisier manquent encore dans certains jardins.

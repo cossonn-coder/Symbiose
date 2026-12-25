@@ -74,27 +74,38 @@ PLACEMENTS = [
     ("sapin",      "SO",  4, 9),    # sable acide (pH 5,8, sa fenêtre 5,5 ± 1,3)
     ("saule",      "NE",  8, 2),    # rive ouest de la mare, sol gorgé (asphyxie 3)
     ("figuier",    "SE",  4, 8),    # coin sud-est, plein soleil et chaleur
-    # --- Ombre et mi-ombre : au nord de la maison et sous le hêtre ---
-    ("violette",   "N",   6, 8),    # sous le hêtre, côté nord (sciaphile 1,6)
-    ("lierre",     "N",   8, 9),    # au pied du hêtre (sciaphile 1,4)
-    ("framboisier", "N",  9, 13),   # lisière
-    ("menthe",     "N",   9, 3),    # fraîcheur
-    ("consoude",   "N",  10, 6),
-    ("ortie",      "N",   7, 14),   # nitrophile, coin de jardin
-    # --- Acidophile : sable, à côté du sapin ---
-    ("myrtille",   "SO",  5, 8),
+    # --- TROIS PIEDS et des places AU CLAIR (relève des vivaces, EX-40) ---
+    # Un seul pied, c'est une espèce à la merci d'un hiver ; trois, elle a une descendance. Thym,
+    # lavande, armoise, menthe, consoude, violette et fraisier en ont donc trois. Les places sont
+    # choisies sur la carte du clair au sol (`fields/clair.py`) : avant, ces plantes s'ouvraient à
+    # 0,15, l'ombre pleine. La forêt du bord n'est pas du même côté d'un jardin à l'autre, et elle
+    # assombrit alors tout le sud : quand on peut, un des trois pieds est ailleurs.
+    # --- Mi-ombre : tuile N, loin de la couronne du hêtre, et au pied du pommier ---
+    ("violette",   "N",   0, 14), ("violette", "S", 0, 9), ("violette", "O", 15, 9),
+    ("lierre",     "N",   5, 15),   # au bord de la tuile, d'où il part (sciaphile 1,4)
+    ("ortie",      "N",   3, 1),    # nitrophile, coin de jardin
+    # --- Fraîcheur et mi-soleil : bord ouest de la tuile O ---
+    ("menthe",     "O",  15, 0), ("menthe",   "O", 13, 0), ("menthe",   "O", 3, 0),
+    ("consoude",   "O",  11, 0), ("consoude", "O",  9, 0), ("consoude", "O", 5, 0),
+    ("framboisier", "O", 12, 0),    # au sable de SO il meurt de soif, sur la tuile N d'ombre
+    # --- Sable ---
+    ("myrtille",   "NE",  9, 10),   # sable acide, à l'est de la mare
+    ("armoise",    "SO", 10, 10), ("armoise", "SE", 6, 0), ("armoise", "O", 1, 0),   # elle fait
+                                    # le vide autour d'elle : chacune dans son coin
     # --- Potager mûr, plein sud (tuile S, colonnes 13..15) ---
     ("tomate",     "S",   0, 13), ("poivron",   "S",  0, 15),
     ("basilic",    "S",   1, 14), ("haricot",   "S",  2, 13),
     ("courgette",  "S",   2, 15), ("tournesol", "S",  3, 14),
     ("carotte",    "S",   4, 13), ("mache",     "S",  4, 15),
-    ("fraisier",   "S",   5, 14), ("ail",       "S",  6, 13),
+    ("ail",        "S",   6, 13),
     ("bourrache",  "S",   6, 15), ("phacelie",  "S",  7, 14),
     ("moutarde",   "S",   8, 13), ("achillee",  "S",  8, 15),
     ("trefle",     "S",   9, 14),
     ("jasmin",     "S",  10, 7),    # grimpante de plein soleil
-    # --- Aromatiques calcicoles : argile (pH 7,0), sud-est ensoleillé ---
-    ("thym",       "SE",  9, 8), ("lavande",   "SE", 10, 9),
+    ("fraisier",   "S",   0, 3), ("fraisier", "S", 1, 2), ("fraisier", "S", 2, 1),
+    # --- Aromatiques de plein soleil : le sud ouvert de la tuile S, et un pied ailleurs ---
+    ("thym",       "S",  10, 2), ("thym",     "S", 10, 4), ("thym",    "O", 15, 10),
+    ("lavande",    "S",   8, 1), ("lavande",  "S",  6, 1), ("lavande", "S",  0, 11),
     # --- Céréales à paille et chanvre : SE, lignes du bas ---
     ("ble",        "SE",  7, 8), ("seigle",    "SE",  8, 10),
     ("chanvre",    "SE", 10, 7),
@@ -103,10 +114,20 @@ PLACEMENTS = [
     ("fetuque",    "O",  10, 3), ("plantain",  "O", 10, 5),
     ("pissenlit",  "O",  11, 2), ("minette",   "O", 11, 4),
     ("bourse_pasteur", "O", 7, 3), ("molene",  "O",  14, 3),
-    ("armoise",    "O",  14, 8),
     # --- Bambou traçant : isolé dans le coin libre de NO ---
     ("bambou",     "NO",  2, 9),
 ]
+
+# Pour mémoire, un seul pied et l'ombre pleine, jusqu'à la relève des vivaces : violette N (6, 8),
+# lierre N (8, 9), framboisier N (9, 13), menthe N (9, 3), consoude N (10, 6), ortie N (7, 14),
+# myrtille SO (5, 8), fraisier S (5, 14), thym SE (9, 8), lavande SE (10, 9), armoise O (14, 8).
+
+# Trèfles de `main.plant_garden` : de jeunes pieds, un par tuile, posés à l'ombre. Il leur faut du
+# clair (0,35 au moins) et ils ne vivent que deux ans. Trois sont rouverts au clair, ici et pas dans
+# `plant_garden`, dont la démo et des bancs lisent les places. Celui de S y est déjà.
+# (tuile, ligne, colonne) d'origine → place d'arrivée.
+TREFLES_AU_CLAIR = {("NO", 5, 4): ("S", 0, 12), ("NE", 5, 4): ("NE", 6, 10),
+                    ("E", 5, 4): ("S", 4, 0)}
 
 # Graines DÉJÀ semées en terre à l'ouverture (C.3) : au sud de la planche paillée de
 # la tuile S. Même structure que le geste `planter` (`GrainEnAttente`), semées la
@@ -179,6 +200,12 @@ def ouvrir_monde_complet(tiles: list, seed: int,
     """Pose les espèces manquantes adultes, pré-vieillit TOUS les arbres et sème les
     graines d'ouverture. Mute `tiles` (le monde de `build_world_full`)."""
     par_id = {t.tile_id: t for t in tiles}
+    for (tuile, r, c), arrivee in TREFLES_AU_CLAIR.items():
+        ombre = next((p for p in par_id[tuile].plants
+                      if p.position == (r, c) and p.plant_class is _classe("trefle")), None)
+        if ombre is not None:
+            par_id[tuile].plants.remove(ombre)
+            semer_fondateur(par_id[arrivee[0]], _classe("trefle"), *arrivee[1:], seed)
     poses = set()
     for cle, tuile, r, c in PLACEMENTS:
         p = semer_fondateur(par_id[tuile], _classe(cle), r, c, seed)

@@ -16,7 +16,8 @@
 #   - ORIGINE d'une recrue `graine` (zoochorie ⑦) : lue au log de levée
 #     `🌱 Levée (semé par <origine>)` (événement `semis_spontane`, même tuile/plot/
 #     espèce) — chute/merle/geai/ecureuil/mulot/ceinture ; sinon `directe` (recrue
-#     abstraite des non-zoochores, `_reproduction`) ;
+#     abstraite d'un arbre non zoochore, `_reproduction`, ou graine d'une vivace ligneuse levée
+#     près de sa mère, `sim/releve.py` : les deux s'écrivent « Reproduction » au journal) ;
 #   - DISTANCE À LA MÈRE (proxy) : le grain ne garde pas la position de sa mère →
 #     on mesure la distance au SEMENCIER conspécifique mûr vivant le plus proche à
 #     la naissance (coordonnées MONDE). C'est une borne BASSE de la vraie distance ;

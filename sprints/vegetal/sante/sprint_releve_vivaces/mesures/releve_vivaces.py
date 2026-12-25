@@ -10,7 +10,12 @@ Une ligne est écrite et vidée à chaque relevé, donc un essai coupé laisse c
   mi-avril, mi-juillet, mi-octobre, fin d'année (semaine 52), et chaque anniversaire de
   l'ouverture (elle est en semaine 10, donc après la semaine 9).
 `faune` : ce que le jardin entier porte de chaque bête, somme des densités de toutes les parcelles,
-moyenne des semaines écoulées depuis le relevé d'avant. Les causes de mort sont dans la dernière
+moyenne des semaines écoulées depuis le relevé d'avant.
+`tapis` : couverture moyenne du sol par les plantes basses ; `sous_feuilles` : part des parcelles sous
+au moins une plante. `attente` : graines sauvages en terre, par origine. `levees` : jeunes nés d'une
+graine depuis le relevé d'avant, `<qui a semé> <espèce>` (« directe » = la ligne 🌰 du journal).
+`sans_jeune` : vivaces basses de l'ouverture (EX-34) qui n'ont aucun pied de moins de trois ans.
+`lasse` : somme de la terre lasse du jardin. `ms_max` et `ms_39` : la pire semaine, et celle des graines. Les causes de mort sont dans la dernière
 ligne, année par année.
 Lecture seule : le moteur tourne en direct, sans l'image envoyée à Godot. Les temps ne se comparent
 qu'avec une référence lancée EN MÊME TEMPS.
@@ -75,6 +80,22 @@ def faune(gs):
     return total
 
 
+def sol_vu(gs):
+    """Ce que couvrent les plantes, les graines sauvages en terre, et la terre lasse."""
+    tapis, couvertes, n, attente, lasse = 0.0, 0, 0, Counter(), 0.0
+    for t in gs["tiles"]:
+        e = gs["eco"][t.tile_id]
+        tapis += sum(map(sum, e.couverture_sol.data))
+        lasse += sum(map(sum, e.autotox.data))
+        n += t.grid_rows * t.grid_cols
+        couvertes += len({rc for p in t.plants if p.is_alive for rc in p.foliar_plots
+                          if t.is_valid_plot(*rc)})
+        attente.update(g.origine for lot in t.grains_en_attente.values() for g in lot
+                       if g.origine != "joueur")
+    return dict(tapis=round(tapis / n, 3), sous_feuilles=round(couvertes / n, 3),
+                attente=dict(attente), lasse=round(lasse, 2))
+
+
 def photo(gs, ms):
     vus = [(p, gs["eco"][t.tile_id]) for t in gs["tiles"] for p in t.plants if p.is_alive]
     saison = None
@@ -87,7 +108,8 @@ def photo(gs, ms):
     parasite = moyenne(x for e in gs["eco"].values() for ligne in e.reseaux["parasite"] for x in ligne)
     return dict(plantes=len(vus), especes=dict(Counter(_cle(p) for p, _ in vus).most_common()),
                 jeunes=dict(jeunes), **{f"part_{k}": round(v / max(1, len(vus)), 3) for k, v in signes.items()},
-                parasite=parasite, terre=terre(gs), ms=round(moyenne(ms)))
+                parasite=parasite, terre=terre(gs), ms=round(moyenne(ms)),
+                ms_max=round(max(ms, default=0)), **sol_vu(gs))
 
 
 def main():
@@ -98,34 +120,44 @@ def main():
     assert serveur.cmd_init({"config": "full", "seed": graine})["ok"]
     moteur, gs, suivi = serveur.engine, serveur.engine.game_state, Chronique()
     posees = {_cle(p) for t in gs["tiles"] for p in t.plants if p.plant_class.life_cycle == "perennial"}
+    basses = {_cle(p) for t in gs["tiles"] for p in t.plants
+              if p.plant_class.life_cycle == "perennial"
+              and p.stage.strate in ("sol", "basse", "moyenne")}
     ms, passages, pousses, betes = [], Counter(), Counter(), Counter()
+    levees, ms_39 = Counter(), 0
     with open(sortie, "w") as f:
         def ecrire(**d):
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
             f.flush()
         ecrire(graine=graine, reglages=sys.argv[4:], quand="ouverture", sem=0, posees=sorted(posees),
-               **photo(gs, []))
+               basses=sorted(basses), **photo(gs, []))
         for i in range(1, n + 1):
             semaine = gs["week"]
             suivi.avant_tick(moteur)
             t0 = time.process_time()
             log = moteur.tick_semaine()
             ms.append(1000 * (time.process_time() - t0))
+            if wiy_de(semaine) == 39:
+                ms_39 = round(ms[-1])
             suivi.apres_tick(moteur, log)
             for ligne in log:
                 m = re.search(r"Ramet \((.*?)\) : (.*?) @", ligne)
                 if m:
                     pousses[m[2]] += 1
                     passages[m[2]] += "sous l'allée" in ligne
+                m = re.search(r"(?:semé par (\w+)\)|Reproduction) : (.*?) @", ligne)
+                if m:
+                    levees[f"{m[1] or 'directe'} {m[2]}"] += 1
             gs["log"].clear()
             betes.update(faune(gs))
             quand = QUAND.get(wiy_de(semaine))
             if quand or i == n:
                 p = photo(gs, ms)
                 ecrire(quand=quand or "fin", sem=i, pousses=dict(pousses), passages=dict(+passages),
-                       perdues=sorted(posees - set(p["especes"])),
+                       perdues=sorted(posees - set(p["especes"])), levees=dict(levees), ms_39=ms_39,
+                       sans_jeune=sorted(basses - set(p["jeunes"])),
                        faune={k: round(v / len(ms), 2) for k, v in betes.items()}, **p)
-                ms, pousses, betes = [], Counter(), Counter()
+                ms, pousses, betes, levees = [], Counter(), Counter(), Counter()
         ecrire(quand="chronique", **suivi.brut())
 
 

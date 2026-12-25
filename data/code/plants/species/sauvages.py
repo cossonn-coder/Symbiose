@@ -63,6 +63,7 @@ class Nettle(Urticaceae):
     vitesse_touffe_cm = 50.0
     passe_sous_allee = True
     phosphore_requis = (0.6, 1.1)
+    graines_des_ans = 1.0        # ne fleurit pas la première année (Garden Organic)
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=2, strate="sol",
@@ -121,6 +122,9 @@ class Vaccinium(Ericaceae):
     longevity_years = 15
     reproduction_rate = 0.06
     vitesse_touffe_cm = 15.0     # tiges couchées qui s'enracinent (`sim/clonal.py`) [supposé]
+    # Quatre ans au moins de la graine à la fleur chez sa cousine, la myrtille cultivée (Horticulture
+    # Journal) ; étendu à la sauvage [supposé].
+    graines_des_ans = 4.0
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -275,6 +279,9 @@ class RunningBamboo(Poaceae):
     # Touffe qui court (`sim/clonal.py`) : plus d'un mètre par an (RHS), sous l'allée aussi.
     vitesse_touffe_cm = 100.0
     passe_sous_allee = True
+    # Les bambous de ce genre fleurissent tous ensemble, tous les 40 à 120 ans (relevé de Phyllostachys
+    # nigra). D'ici là, il ne s'étend que par ses rhizomes.
+    graines_des_ans = 40.0
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -335,6 +342,10 @@ class SweetViolet(Violaceae):
     clonal_mode = "stolon"
     clonal_radius_cm = 45.0        # pour mémoire : stolon court (défaut 60) — la fille s'enracine près
     vitesse_touffe_cm = 15.0     # coulants courts (`sim/clonal.py`) [supposé]
+    graines_des_ans = 1.0        # deuxième automne [supposé]
+    # L'été, elle fait des fleurs qui ne s'ouvrent pas et se fécondent seules : la moitié de ses
+    # graines au moins se passe d'insecte [part supposée] (défaut d'une fleur à insectes : 0,15).
+    genetique = {"autofecondation": {"neutre": 0.5}}
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -413,6 +424,8 @@ class Mugwort(Asteraceae):
     ]
     vitesse_touffe_cm = 30.0     # souche rampante (`sim/clonal.py`) [supposé]
     clair_requis = (0.35, 0.7)   # plante de plein soleil [seuils supposés]
+    graines_des_ans = 1.0        # deuxième automne [supposé]
+    lasse_adulte = False         # un pied installé vit dix ans sans changer de place
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",

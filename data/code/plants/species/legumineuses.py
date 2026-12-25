@@ -109,6 +109,10 @@ class Clover(Fabaceae):
     vitesse_touffe_cm = 30.0
     stolons_par_an = 4
     clair_requis = (0.35, 0.7)
+    # Quelques pieds fleurissent l'année du semis, pas tous (Garden Organic) : on garde le deuxième
+    # automne, comme l'essai de la conception. À 0, il semait dès le premier et prenait le quart du
+    # jardin en trois ans, 54 à 82 pieds [n=3 graines].
+    graines_des_ans = 1.0
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=2, strate="sol",

@@ -87,6 +87,7 @@ class Ivy(PlantBase):
     foliage_halfwidth = 20.0
     organ_site        = "lateral"
     vitesse_touffe_cm = 50.0     # tiges rampantes qui s'enracinent (`sim/clonal.py`) [supposé]
+    graines_des_ans = 10.0       # il ne fleurit qu'une fois adulte, vers dix ans (RHS)
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=3, strate="sol",
@@ -161,6 +162,7 @@ class Jasmine(PlantBase):
     foliage_density = 0.45
     longevity_years = 20
     reproduction_rate = 0.06
+    graines_des_ans = 2.0        # une liane s'installe d'abord [supposé]
     fungal_susceptibility = 0.3
     bouturable = True                      # sarment souple : bouture de tige d'été (palette ②)
     # --- Profil de croissance procédurale (grimpe géométrique ①②) ---

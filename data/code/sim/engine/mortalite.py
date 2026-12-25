@@ -13,12 +13,13 @@ dans `_tick_skeletons` (decompo.py). Comportement identique à l'ancien engine.p
 from __future__ import annotations
 import math
 # ASPHYXIE_HEALTH_SEUIL / ASPHYXIE_RATE : lus désormais par `racines.py` (③).
-from fields import (_hash_noise, RESEED_RADIUS_CM, VITALITE_STEP)
+from fields import (_hash_noise, VITALITE_STEP)   # pour mémoire : RESEED_RADIUS_CM (recrue directe)
 from sim.effects import apply_mutations, ReduceHealth, deposer_mort
 from sim.effects.perturbations import SEUIL_SEMIS
 from sim.reproduction import (find_father, heredite, child_expression,
                               is_seed_bearing, graine_fertile,
                               recrue_par_fruits)
+from sim.releve import TAMPON, nombre_de_graines, seme_ses_graines, semer
 from sim.capacite import recrutement_bloque
 from sim.clonal import COUVERTURE_SATURATION
 from sim.tempo import declin_senescent
@@ -236,11 +237,13 @@ class MortaliteMixin:
              VENT (`_plot_sous_le_vent`, décalage ∝ `wind_force`) au lieu d'au pied
              → la lignée féral migre dans la direction du vent, orientant la
              succession future. Barochore (défaut) ou vent nul → dépôt au pied.
-          3. Recrutement direct : seulement pour ce que la succession par archétype
-             ne germe PAS (vivaces/arbres SANS archétype, ex-domaine de M7). Les
-             archétypes se ressèment via _succession, qui échantillonne le pool.
+          3. La relève de ce que la succession par archétype ne germe PAS :
+             - une VIVACE sans archétype lâche de vraies graines, à l'âge de ses
+               premières graines (`sim/releve.py`) ; elles lèveront, ou pas ;
+             - un ARBRE sans fruits semeurs garde sa recrue directe.
+             Les archétypes se ressèment via _succession, qui échantillonne le pool.
 
-        Le recrutement reste gated par la lumière (un semis a besoin d'un gap ;
+        La recrue directe reste gated par la lumière (un semis a besoin d'un gap ;
         sous canopée fermée → auto-limitation, pas de climax galopant) et par la
         place en SURFACE : une tige, ou un tapis bas fermé. Jamais par les racines
         des voisines (sous-sol commun ④).
@@ -256,7 +259,8 @@ class MortaliteMixin:
         # Parcelles où une tige est debout. HISTORIQUE (avant sous-sol commun ④) :
         # l'ensemble `occupied` ajoutait `p.root_plots`, toutes les parcelles des racines.
         tiges = {p.position for p in tile.plants if p.is_alive}
-        radius_plots = int(RESEED_RADIUS_CM // 50) + 1
+        # Pour mémoire (recrue directe des vivaces) :
+        # radius_plots = int(RESEED_RADIUS_CM // 50) + 1
 
         for parent in list(tile.plants):
             if not parent.is_alive or not is_seed_bearing(parent):
@@ -270,6 +274,10 @@ class MortaliteMixin:
             # qui tombent (`decompo.semer_chute`) → ni pool banque-sol ni recrue directe.
             if recrue_par_fruits(cls):
                 continue
+            # Trop jeune pour ses premières graines (âge vrai, `age_years` : `age_weeks`
+            # repart de zéro à chaque stade). 0 par défaut.
+            if parent.age_years < cls.graines_des_ans:
+                continue
             # Fécondation (D139 ①b) : la dernière floraison a fécondé une part
             # `fecondation` des ovules → mise en graine `rate × fecondation` (porte
             # de hash ET densité déposée). Pas fleurie cette année → 0 → rien.
@@ -278,7 +286,12 @@ class MortaliteMixin:
             if rate <= 0.0:
                 continue
             pr, pc = parent.position
-            if _hash_noise(seed, week * 17, pr, pc) >= rate:
+            fructifie = _hash_noise(seed, week * 17, pr, pc) < rate
+            # Une vivace sème à chaque automne (`sim/releve.py`) ; la porte ci-dessus ne
+            # règle plus, pour elle, que la réserve du sol.
+            n = (nombre_de_graines(parent, tile, rate, seed, week)
+                 if seme_ses_graines(cls) else 0)
+            if not fructifie and n == 0:
                 continue   # le parent ne fructifie pas ce tick
 
             # 1+2. Héritage biparental → dépôt génétique dans la banque-sol.
@@ -288,6 +301,11 @@ class MortaliteMixin:
             father = find_father(parent, tile.plants, tile, eco, seed, week)
             g_child, f_child = heredite(parent, father, seed, week)
             e_child = child_expression(parent)
+            if n:
+                semer(parent, n, tile, eco, seed, week, g_child, e_child, f_child,
+                      self.game_state.setdefault(TAMPON, []))
+            if not fructifie:
+                continue
             # Anémochorie (⑤) : graine ailée → pool déposé SOUS LE VENT (clampé à la
             # tuile) ; barochore ou calme → au pied (dr, dc) = (pr, pc).
             dr, dc = pr, pc
@@ -299,26 +317,30 @@ class MortaliteMixin:
                     dr, dc = tr, tc
             eco.seed_bank.add_species(dr, dc, cls, rate, g_child, e_child, f_child)
 
-            # 3. Recrutement direct, domaine ex-M7 uniquement
-            is_tree = hasattr(cls, "age_curve")
-            if not is_tree and (cls.life_cycle != "perennial"
-                                or cls.archetype is not None):
+            # 3. Recrue directe : les ARBRES seulement, désormais.
+            # Pour mémoire, elle servait aussi les vivaces sans archétype : la parcelle la
+            # plus claire (plus de 0,35) à 1,5 m portait un jeune dès l'automne. Le trèfle
+            # et l'achillée prenaient ainsi tout le clair. Elles sèment maintenant (plus haut).
+            #   is_tree = hasattr(cls, "age_curve")
+            #   if not is_tree and (cls.life_cycle != "perennial"
+            #                       or cls.archetype is not None):
+            #       continue
+            if not hasattr(cls, "age_curve"):
                 continue
-            # Pose COHÉRENTE (relève ligneuse ②, D130). Arbre : le fruit tombe sous
+            # Pose COHÉRENTE (relève ligneuse ②, D130) : le fruit tombe sous
             # la COURONNE du parent (rayon de chute = rayon de couronne, +1 plot de
             # roulé) et le semis ne s'installe que là où il SURVIT à l'ombre : seuil
             # = 1 − SEUIL_SEMIS, la lumière qui tient la `shade_memory` d'un semis
             # sous son seuil de dégât (①). Avant : rayon fixe 150 cm < couronne d'un
             # adulte et seuil 0,35 sous le seuil de dégât d'un héliophile → le moteur
-            # posait la recrue là où il la tuait ensuite. Non-arbre : inchangé.
+            # posait la recrue là où il la tuait ensuite.
             # Le plot le plus lumineux gagne : abstraction « parmi les graines tombées,
             # celle la mieux placée s'installe » (pas de multi-semis à suivre).
-            if is_tree:
-                rayon = int(cls.canopy_radius_at(parent) // 50) + 1
-                best, best_light = None, 1.0 - SEUIL_SEMIS
-            else:
-                rayon = radius_plots
-                best, best_light = None, 0.35   # seuil de viabilité d'un semis
+            rayon = int(cls.canopy_radius_at(parent) // 50) + 1
+            best, best_light = None, 1.0 - SEUIL_SEMIS
+            # Pour mémoire, vivaces :
+            #   rayon = radius_plots
+            #   best, best_light = None, 0.35   # seuil de viabilité d'un semis
             for (r, c) in sorted(tile.plots_within_radius(pr, pc, rayon)):
                 if (r, c) in tiges or not tile.is_valid_plot(r, c):
                     continue

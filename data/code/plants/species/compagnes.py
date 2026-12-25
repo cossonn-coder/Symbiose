@@ -50,6 +50,7 @@ class Yarrow(Asteraceae):
     # Touffe qui court (`sim/clonal.py`) : le rhizome avance de 7 à 20 cm par an (Garden Organic).
     vitesse_touffe_cm = 20.0
     clair_requis = (0.35, 0.7)   # deux fois plus de levées à la lumière (thèse de 1978) [seuils supposés]
+    graines_des_ans = 1.0        # deuxième automne [supposé]
     growth_stages = [
         GrowthStage(
             name="semis", duration_weeks=2, strate="sol",
@@ -236,6 +237,7 @@ class Comfrey(PlantBase):
     foliage_density = 0.55
     longevity_years = 10
     reproduction_rate = 0.04
+    graines_des_ans = 1.0        # deuxième automne [supposé]
     fungal_susceptibility = 0.3
     bouturable = True              # bouture de tronçon de racine charnue (palette ②)
     growth_stages = [

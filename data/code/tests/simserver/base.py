@@ -120,11 +120,12 @@ def test_v0_contract():
     # mare NE (SOL NOURRICIER ④ : 2 aulnes, 3 sphaignes, 2 rossolis) = 88, + 3 caducs
     # de démo (AUTOMNE VISIBLE ② : bouleau, cerisier, charme) = 91, + 45 adultes de
     # l'ouverture (départ du jardin ③ : `sim/monde_complet.PLACEMENTS`, une plante
-    # mûre de chaque espèce du catalogue) = 136, + le frêne (outils incarnés ⑤) = 137.
+    # mûre de chaque espèce du catalogue) = 136, + le frêne (outils incarnés ⑤) = 137,
+    # + deux pieds de plus de sept vivaces (relève des vivaces, EX-40) = 151.
     # Départ semaine 10 (D140 C.1).
     from sim.monde_complet import PLACEMENTS
     check(f"{91 + len(PLACEMENTS)} plantes posées (semaine 10, rien simulé)",
-          len(snap.get("plants", [])) == 91 + len(PLACEMENTS) == 137,
+          len(snap.get("plants", [])) == 91 + len(PLACEMENTS) == 151,
           f"n={len(snap.get('plants', []))}")
     # Mesure full (critère kickoff t2 : noter la taille dans 00_etat.md)
     r = s4.send(cmd="step_week")

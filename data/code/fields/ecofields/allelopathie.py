@@ -32,6 +32,9 @@ from fields.sous_sol import moyenne_racines
 from .constants import (ALLELO_DECAY_BASE, ALLELO_DECAY_MICROBE, ALLELO_FLOOR,
                         MICROBE_RHYTHM_REF)
 
+# Âge à partir duquel un pied est « installé » pour la terre lasse, en années.
+ADULTE_ANS = 1.0
+
 
 def tick_allelopathie(eco) -> None:
     """Décline `eco.allelopathie` (perte spontanée + détox microbienne). Borné ≥ 0
@@ -51,6 +54,13 @@ def tick_allelopathie(eco) -> None:
 def allelopathie_sentie(plante, eco) -> float:
     """Allélopathie EFFECTIVE (ambiante + fatigue du sol si l'espèce est l'émettrice
     récurrente) que `plante` rencontre sous ses racines, denses au pied, tuiles voisines
-    comprises. Rien sous une allée. Lue par la croissance et par la voix."""
+    comprises. Rien sous une allée. Lue par la croissance et par la voix.
+
+    La TERRE LASSE (`autotox`, ce que l'espèce laisse derrière elle) gêne les jeunes : c'est elle
+    qui empêche de replanter au même endroit. Un pied installé de thym, de lavande, de menthe ou
+    d'armoise ne la sent plus (`lasse_adulte` faux dans la fiche) : ces plantes tiennent des années
+    à leur place. Il sent toujours le reste, noyer et voisines compris (relève des vivaces)."""
     espece = plante.plant_class
+    if not espece.lasse_adulte and plante.age_years >= ADULTE_ANS:
+        return moyenne_racines(plante, eco, lambda chez, r, c: chez.allelopathie.at_plot(r, c))
     return moyenne_racines(plante, eco, lambda chez, r, c: chez.allelo_effectif(r, c, espece))

@@ -44,3 +44,9 @@ Lancer `test_epaisseur_500ans`. Changer une exigence ou un seuil.
 ## Ajout du 2026-12-25 (relecture du 02) : le jardin s'est vidé, à surveiller
 Le frein laisse 77, 58 et 61 plantes à la fin de l'an 1 contre 193, 144 et 256, et 237, 231 et 168 à la fin de l'an 5 contre 447, 383 et 420 [sans jardiner, graines 42, 7, 2026, une partie chacune]. L'essai de la conception, graines comprises, en gardait 379, 436 et 301 à dix ans.
 Nico a voulu un jardin qui se remplit et se superpose (D65) ET qu'aucune espèce n'envahisse (DEC-34) : les deux ensemble. Relever chaque année le nombre de plantes, d'espèces, et la part du sol couverte. Si le jardin reste nettement plus vide que l'essai une fois les graines posées (01), le dire à `/epic` avec des options, ne pas l'accepter en silence.
+
+## Ajout du 2026-12-25 (relecture du 01) : ce que les dix ans doivent dire
+- **À cinq ans** : 310, 305 et 276 plantes, 37 à 39 espèces, aucune vivace d'ouverture perdue [sans jardiner, graines 42, 7, 2026, une partie chacune]. Le nombre de plantes ne monte presque plus de l'an 4 à l'an 5. À dix ans, l'essai en gardait 379, 436 et 301.
+- **Fragiles pour EX-33** : l'armoise vit dix ans et ne fait qu'une ou deux graines par an ; la myrtille ne tient qu'à un pied graine 2026.
+- **EX-20 et le rouge d'été** : à la mi-juillet de l'an 5, 43, 49 et 46 % des plantes portent le pourpre, contre 23, 34 et 35 avant les graines ; le phosphore du haut finit à 0,53 à 0,56. Dire où il se stabilise.
+- **La forêt au sud** : graines 3 et 123, toute la tuile S à l'ombre, 196 et 149 plantes et quatre à six espèces perdues à cinq ans [une partie chacune]. Les trois graines des exigences ne montrent pas ce cas. Le relever sur une des deux, sans régler dessus ; le dire à `/epic` avec des options si c'est grave.

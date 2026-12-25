@@ -18,7 +18,8 @@ import sys
 import sim.monde_complet as monde_complet
 from bancs.base import build_banc_tile
 from fields.seedbank import SEED_ARCHETYPES, deposer_grain_sauvage, grain_sauvage
-from plants import AppleTree, Clover, Comfrey
+from plants import AppleTree, Clover
+from plants.perennials.forestiers import HornbeamTree
 from plants.species import PlantainLanceole
 from sim.clonal import COUVERTURE_SATURATION
 from sim.engine import Engine
@@ -151,11 +152,13 @@ def test_racines():
 
 
 def _recrue(couvert=0.0, tige=False):
-    """Parcelle de la recrue directe d'une consoude mûre. La plus claire est (4, 5), en
-    plein dans les racines de la mère : c'est là qu'elle va, sauf si la place est prise."""
+    """Parcelle de la recrue directe d'un charme mûr. La plus claire est (4, 5), en
+    plein dans les racines de la mère : c'est là qu'elle va, sauf si la place est prise.
+    La mère était une consoude : depuis la relève des vivaces, seuls les arbres ont encore
+    une recrue directe, les vivaces sèment de vraies graines (`tests/test_graines_vivaces.py`)."""
     tile, eco, eng = _moteur()
-    mere = tile.add_plant(Comfrey, 4, 4)
-    mere.current_stage = len(Comfrey.growth_stages) - 1
+    mere = tile.add_plant(HornbeamTree, 4, 4)
+    mere.age_years = float(HornbeamTree.maturity_years)
     mere.fecondation = 1.0
     assert (4, 5) in mere.root_plots
     eco.lumiere.fill(0.5)
@@ -164,11 +167,11 @@ def _recrue(couvert=0.0, tige=False):
     if tige:
         tile.add_plant(PlantainLanceole, 4, 5)
     avant = len(tile.plants)
-    taux, Comfrey.reproduction_rate = Comfrey.reproduction_rate, 1.0
+    taux, HornbeamTree.reproduction_rate = HornbeamTree.reproduction_rate, 1.0
     try:
         eng._reproduction(tile, eco, 40)
     finally:
-        Comfrey.reproduction_rate = taux
+        HornbeamTree.reproduction_rate = taux
     neuves = [p.position for p in tile.plants[avant:]]
     assert len(neuves) == 1, neuves
     return neuves[0]
