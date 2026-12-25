@@ -9,7 +9,8 @@ croisent dans la même poignée de terre, et chacun a son réseau de fils :
   - RACINES  : il vit des sucres que les plantes lui versent. La famille de la moutarde ne
     lui en donne pas (DEC-21) ;
   - BOIS     : il mange le bois mort. C'est le champ `mycelium` d'avant ce sprint, avec sa
-    formule et tous ses effets (`fields/ecofields/mycelium.py`) ;
+    formule et ses effets sur la terre (`fields/ecofields/mycelium.py`). Il n'aide plus les
+    racines à trouver leur phosphore : ce rôle est celui du réseau des racines (DEC-19) ;
   - HUMUS    : il mange la matière à demi digérée ;
   - PARASITE : il mange les racines d'un arbre affaibli, puis la souche. Une forêt en garde
     toujours.
@@ -19,6 +20,8 @@ Ajouter un réseau = ajouter une fiche. L'avancée (`reseaux.py`) ne connaît au
 
 from __future__ import annotations
 from dataclasses import dataclass
+
+from plants.caracteres import FAMILLES_SANS_MYCORHIZE
 
 
 @dataclass(frozen=True)
@@ -38,7 +41,7 @@ class FicheReseau:
 
 
 RACINES = FicheReseau("racines", (("sucres", 1.0),), ouverture=0.3,
-                      non_hotes=frozenset({"Brassicaceae"}))
+                      non_hotes=FAMILLES_SANS_MYCORHIZE)
 BOIS = FicheReseau("bois", (("bois", 1.0),), champ="mycelium")
 HUMUS = FicheReseau("humus", (("humus", 1.0),), ouverture=0.2)
 # Une souche le nourrit moins bien qu'un arbre à prendre (0,4) [essai]. Les champignons du
@@ -47,3 +50,12 @@ PARASITE = FicheReseau("parasite", (("hotes", 1.0), ("bois", 0.4)), ouverture=0.
                        une_sur=37, cede_a="bois", part_cedee=0.7, en_foret=0.3)
 
 FICHES = {fiche.nom: fiche for fiche in (RACINES, BOIS, HUMUS, PARASITE)}
+
+
+def gene_du_reseau(plante) -> float:
+    """Le gène `mycorhization` tel que le réseau des racines le voit : 0 pour une famille qui
+    ne l'héberge pas (DEC-21). La seule porte : une telle plante n'en reçoit donc rien (ni
+    phosphore, ni secours à ses racines rongées) et ne lui verse rien."""
+    if plante.plant_class.family in RACINES.non_hotes:
+        return 0.0
+    return plante.gene("mycorhization")

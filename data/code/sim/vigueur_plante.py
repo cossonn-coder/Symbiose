@@ -30,11 +30,11 @@ from __future__ import annotations
 # Le « puiser » de §4 réutilise les constantes/normalisations de l'EcoField :
 # la même rétroaction rhizosphère que `plant_uptake` (microbiome riche → meilleure
 # assimilation). Pas de nouveau nombre introduit.
-from fields.ecofields import (UPTAKE_MICRO_BONUS, MYCO_P_BONUS, bell,
+from fields.ecofields import (UPTAKE_MICRO_BONUS, bell,
                              CHLOROSE_PH, SEUIL_ACIDOPHILE, CHLOROSE_MALUS,
                              MICROBE_EFFECT_REF)
 from fields.ecofields.uptake import myco_effectif
-from fields.sous_sol import etages_de, racines_de
+from fields.sous_sol import etages_de, gene_du_reseau, racines_de
 
 FIELD_NORM = 3.0   # normalisation canonique des champs fertilite/microbiome (cf. EcoFields)
 
@@ -60,7 +60,7 @@ def qi_local(plant, eco) -> float:
     Lit la nutrition (loi de Liebig : le MINIMUM de N/P/K, ③) et `microbiome` sur
     chaque cellule où vont les racines, en MIROIR du prélèvement : aux trois étages de la
     terre, selon la part de racines de chacun. En haut seulement, un microbiome riche aide
-    à assimiler (bonus borné `UPTAKE_MICRO_BONUS`) et le réseau fongique relaie le P.
+    à assimiler (bonus borné `UPTAKE_MICRO_BONUS`) et le réseau des racines relaie le P.
     Moyenne pondérée par les racines, denses au pied, clampée [0, 1] : tuile voisine et
     terre hors tuile comprises (`fields/sous_sol`, D195).
     Read-only : aucun `add`, donc aucun prélèvement réel — c'est une
@@ -84,7 +84,7 @@ def qi_local(plant, eco) -> float:
     # dans le sol (son N est INTERNE → ne profite pas aux voisines). NEUTRE : par
     # défaut `carnivore=False` → minimum N/P/K inchangé (aucune carnivore au smoke).
     carnivore = getattr(plant.plant_class, "carnivore", False)
-    gm = plant.gene("mycorhization")
+    gm, bonus = gene_du_reseau(plant), eco.bonus_phosphore
     racines = racines_de(plant, eco)
     possibles = etages_de(plant)
     sol = eco.sous_sol.sous_sol
@@ -96,7 +96,7 @@ def qi_local(plant, eco) -> float:
         # le P EFFECTIVEMENT prélevable est amplifié (P SEULEMENT). La façade doit
         # suivre l'uptake réel sinon la vigueur perçue ment — mais c'est une LECTURE,
         # aucune mutation de champ (read-only, cf. en-tête module).
-        p0 *= 1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)   # × gène mycorhization (D139 ④)
+        p0 *= 1.0 + bonus * myco_effectif(reseau, gm)   # × gène mycorhization (D139 ④)
         haut = g0 * (1.0 + min(1.0, vie / MICROBE_EFFECT_REF) * UPTAKE_MICRO_BONUS)
         n, p, k = (haut * x0 + g1 * x1 + g2 * x2
                    for x0, x1, x2 in zip((n0, p0, k0), milieu, fond))

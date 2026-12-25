@@ -266,8 +266,8 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, ReseauxMixin, Mort
         self._prelever(journaux, saison, week_in_year, soif, vent_force)
         # 8b. Exsudats racinaires — boucle rhizosphère (chantier A)
         self._exsuder(journaux)
-        # 8c. Les réseaux de champignons avancent d'une semaine, de proche en proche. Personne
-        #     ne les lit encore (sprint réseaux fongiques ①) → golden intact.
+        # 8c. Les réseaux de champignons avancent d'une semaine, de proche en proche. Ce que
+        #     les racines y ont trouvé cette semaine a été lu en 8, sur leur état d'avant.
         self._avancer_reseaux()
         # Racines vues par le campagnol (13b) et, en fin de saison, par la mémoire du sol
         # (17) et la terre lassée (17a).

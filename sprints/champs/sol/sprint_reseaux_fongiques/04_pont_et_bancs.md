@@ -23,3 +23,7 @@
 - Le réseau ne vit que dans le haut : il avantage la lignée à racines courtes, et EX-19 a peu de marge. La rejouer dès que le banc tourne.
 ## Preuve
 Golden inchangé, `test_sim_server` vert, un test par banc. Le pont ne change pas le jardin : mêmes snapshots qu'avant, clés neuves mises à part. Jouer les exigences du sprint par le pont, chiffres dans `00_etat.md`. Rejouer EX-5 à EX-8, EX-10, EX-19 et EX-22.
+
+## Ajout du 2026-12-25 (relevé du 02)
+- **EX-29** : terre à 0,5 de l'équilibre en phosphore. À 0,35 les deux carrés restent pourpres jusqu'au bout, à 1 aucun ne l'est [graine 42].
+- **EX-25** : la tuile bêchée décide. N revient en 12 à 14 semaines, au ras du plancher de 12 ; S et SE jamais en 40 [graines 42, 7, 2026, une partie chacune]. Le relever tuile par tuile avec le vrai geste.

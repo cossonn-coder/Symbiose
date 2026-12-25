@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from itertools import count
 
 from fields.ecofields import EcoFields
+from fields.sous_sol import gene_du_reseau
 from plants.base import PlantInstance
 from sim.growth import grow_plant
 from world.substrat import get_substrat, SubstratRecette
@@ -312,7 +313,7 @@ class Container:
                                  shade_memory=plant.shade_memory,
                                  drought_memory=plant.drought_memory,
                                  share=share, volume_factor=vfac,
-                                 mycorhization=plant.gene("mycorhization"))
+                                 mycorhization=gene_du_reseau(plant))
             if descend:
                 # Uptake dans la TUILE (réservoir profond) — `volume_factor=1.0` (le
                 # sol n'est pas confiné) : la concentration n'y chute pas vite → la
@@ -322,7 +323,7 @@ class Container:
                                            shade_memory=plant.shade_memory,
                                            drought_memory=plant.drought_memory,
                                            share=share, volume_factor=1.0,
-                                           mycorhization=plant.gene("mycorhization"))
+                                           mycorhization=gene_du_reseau(plant))
             # Physiologie minimale (drought/shade/growth_factor) — RÉPLIQUE allégée
             # de `_update_physiology` (côté `sim.engine`, non importable depuis `world`).
             # Ferme la boucle ressource→stress→croissance : un pot asséché élève la

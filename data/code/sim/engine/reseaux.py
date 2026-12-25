@@ -4,14 +4,13 @@ Ce que les PLANTES apportent aux réseaux de champignons, puis leur semaine d'av
 (`fields/sous_sol/reseaux.py`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
 
 📖 Pédagogie — deux choses passent des plantes aux champignons, par les racines :
-  - les SUCRES : une plante en verse une part sous terre (`plant.part_racinaire`, la même que
-    lisent les exsudats). Le réseau des racines en vit. La famille de la moutarde ne lui en
-    donne pas (`FicheReseau.non_hotes`) ;
+  - les SUCRES : le réseau des racines vit de ce que les plantes mettent à sa portée, plus
+    en terre pauvre qu'en terre riche (`plant.sucres_reseau`, écrit par `sim/bilan.py` la
+    semaine d'avant). La famille de la moutarde ne lui offre rien (`fiches_reseaux.
+    gene_du_reseau`). La nourriture d'un réseau est ce qu'il TROUVE, pas ce qu'il prend : une
+    spore qui germe contre une racine trouve toute l'offre, et n'en coûte presque rien ;
   - la FAIBLESSE : les racines d'un arbre mal en point nourrissent le parasite, d'autant plus
     qu'il est faible. Un arbre sain ne lui offre rien.
-
-Personne ne LIT encore ces réseaux (sprint réseaux fongiques ①) : les sucres sont ceux
-d'aujourd'hui, comptés sans rien retirer à la plante ni à la vie du sol.
 
 Placé après les exsudats : les racines ont fini de bouger, et la passe du vivant n'a pas
 encore changé les plantes. `ReseauxMixin` est hérité par l'`Engine` (boucle.py).
@@ -22,10 +21,9 @@ from math import pi
 
 from constants import PLOT_CM
 from fields.sous_sol import racines_de, sous_sol_du_monde
-from fields.sous_sol.fiches_reseaux import RACINES
 from fields.sous_sol.reseaux import avancer
 from plants.physiologie import parametres_bilan
-from sim.bilan import K_EXSUD
+from sim.bilan import K_EXSUD, PART_RESEAU
 from .racines import est_hote, faiblesse
 
 # Une parcelle de feuillage en pleine production nourrit à plein le réseau de trois parcelles
@@ -36,12 +34,14 @@ HOTE_OFFERT = 4.0
 
 
 def sucres_verses(plant) -> float:
-    """Ce que la plante verse au réseau des racines, en parcelles nourries à plein ; 0 pour
-    une famille qui ne l'héberge pas."""
-    cls = plant.plant_class
-    if plant.part_racinaire <= 0.0 or cls.family in RACINES.non_hotes:
+    """Ce que le réseau des racines trouve chez cette plante, en parcelles nourries à plein ;
+    1 parcelle de feuillage en pleine production, en terre pauvre, en nourrit
+    `PARCELLES_NOURRIES`."""
+    offert = plant.sucres_reseau[0]
+    if offert <= 0.0:
         return 0.0
-    regime = plant.part_racinaire / (K_EXSUD * parametres_bilan(cls)["photo_max"])
+    cls = plant.plant_class
+    regime = offert / (PART_RESEAU * K_EXSUD * parametres_bilan(cls)["photo_max"])
     return PARCELLES_NOURRIES * regime * pi * (cls.canopy_radius_at(plant) / PLOT_CM) ** 2
 
 

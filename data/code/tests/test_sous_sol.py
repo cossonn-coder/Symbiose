@@ -354,7 +354,7 @@ def test_pots():
     t.root_herbivory_memory = 0.5
     eco = eng.game_state["eco"]["T0"]
     eco.profil = ("terre", "roche", "roche")      # un seul étage à racines, comme un pot
-    eco.mycelium.set(2, 2, 0.4)
+    eco.reseaux["racines"][2][2] = 0.4
     eco.humidite.set(2, 2, 2.6)
     eco.temperature_sol.fill(20.0)      # terre douce : le froid ne freine que la pleine terre
     avant = [eco.get_field(nom).at_plot(2, 2) for nom in RESSOURCES]

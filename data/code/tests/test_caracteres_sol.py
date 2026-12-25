@@ -182,7 +182,7 @@ def test_allelopathie():
 def _p_preleve(g):
     e = init_eco("myco", 1, 1, humidite=2.0, microbiome=0.0, fertilite=3.0)
     e.ph.set(0, 0, 6.5)
-    e.mycelium.set(0, 0, 0.5)
+    e.reseaux["racines"][0][0] = 0.5
     return e.plant_uptake(0, 0, 2, mycorhization=g).get("p", 0.0)
 
 
@@ -193,7 +193,7 @@ def _nutrition(g, p_sol):
     for r in range(3):
         for c in range(3):
             eco.p.set(r, c, p_sol)
-            eco.mycelium.set(r, c, 0.6)
+            eco.reseaux["racines"][r][c] = 0.6
     p = tile.add_plant(Tomato, 1, 1)
     p.current_stage = 1                       # semis-jeune : le P pèse
     p.genes = {"mycorhization": g}

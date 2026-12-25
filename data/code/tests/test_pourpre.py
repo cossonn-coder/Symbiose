@@ -117,7 +117,10 @@ def test_ou():
 
 def test_memoire():
     print("\n[C] la mémoire")
-    eng, _, plante = _monde(2.0)
+    eng, eco, plante = _monde(2.0)
+    # Sans champignons des racines, comme avant eux : avec, elle est si peu pourpre au départ
+    # (0,48) qu'une seule semaine de plein phosphore la ferait reverdir.
+    eco.reseaux["racines"] = [[0.0] * eco.cols for _ in range(eco.rows)]
     check("jamais mesurée : rien à voir",
           pourpre(plante, None, None) == 0.0 and cause_pourpre(plante) is None)
     eng._prelever([[]], "ete", 14)

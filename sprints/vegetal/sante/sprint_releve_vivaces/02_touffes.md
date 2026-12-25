@@ -14,6 +14,7 @@
    relever pieds et soif avant et après ce tronçon.
    **Depuis le sprint de la nourriture** (tri du 2026-12-25, EX-35) : 630, 481 et 528 plantes à cinq ans [graines 42, 7, 2026, une partie chacune]. Au deuxième hiver, 466, 521 et 501 en feuilles contre 448, 480 et 424 si la terre froide ne
    retenait pas son phosphore, surtout du trèfle [mêmes graines], cause non cherchée. Tous les comptes ci-dessus sont d'avant : les refaire avant de régler.
+   **Et depuis les champignons** (réseaux 02, 2026-12-25) : 413, 333 et 381 plantes à cinq ans, dont 192, 128 et 222 trèfles et bambous [mêmes graines, une partie chacune]. Le frein est peut-être déjà fait en partie : ne régler que ce qui dépasse encore EX-35.
 6. `clonal_mode` et `clonal_interval` sont lus ailleurs (`plants/base/instance.py` 419, outils) : les passer en revue avant de retirer quoi que ce soit. Le figuier garde ses rejets de souche.
 ## Golden
 Annoncé re-figé si une traçante vit dans le smoke ; sinon inchangé.

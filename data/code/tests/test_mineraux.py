@@ -193,7 +193,7 @@ def test_dessus():
         for reseau in (0.0, 1.0):
             _, eco, plante = _monde(Clover)
             eco.p.fill(0.3 if en_haut else 0.0)
-            eco.mycelium.fill(reseau)
+            eco.reseaux["racines"] = [[reseau] * eco.cols for _ in range(eco.rows)]
             lu[en_haut, reseau] = nutrition_plante(plante, eco)[2][1]
     check("les champignons relaient le phosphore du haut, pas celui du dessous",
           lu[True, 1.0] > lu[True, 0.0] and lu[False, 1.0] == lu[False, 0.0] > 0.0,
@@ -217,15 +217,15 @@ def test_hors_tuile():
         ecos[f"T{i}"] = init_eco(f"T{i}", 6, 6, humidite=1.2)
     sol = sous_sol_du_monde({"tiles": tiles, "eco": ecos})
     allee = sol.richesse(sol.cellule(2, 6))
-    check("l'allée : 0,4 en haut ; dessous, l'écart est moitié moindre",
-          abs(allee[0][0] - 0.4) < 1e-12 and abs(allee[1][0] - 0.5 * 0.7) < 1e-12
-          and abs(allee[2][2] - 1.2 * 0.7) < 1e-12, [tuple(round(x, 2) for x in e)
+    check("l'allée : 0,6 en haut ; dessous, l'écart est moitié moindre",
+          abs(allee[0][0] - 0.6) < 1e-12 and abs(allee[1][0] - 0.5 * 0.8) < 1e-12
+          and abs(allee[2][2] - 1.2 * 0.8) < 1e-12, [tuple(round(x, 2) for x in e)
                                                      for e in allee[:3]])
     h = sol.hors[-1]
     h["npk_milieu"], h["npk_fond"] = [0.0] * 3, [9.0] * 3
     sol.avancer_semaine(None)
     check("elle se refait lentement au milieu, sans rabattre un fond enrichi",
-          abs(h["npk_milieu"][0] - 0.022 * 0.35) < 1e-12 and h["npk_fond"] == [9.0] * 3)
+          abs(h["npk_milieu"][0] - 0.022 * 0.4) < 1e-12 and h["npk_fond"] == [9.0] * 3)
 
 
 def test_outils():

@@ -16,6 +16,7 @@ lui en rend. La moutarde ne le nourrit pas. La bêche le coupe, et il revient de
    | parasite | les racines d'un hôte affaibli, un temps ; les souches et le bois mort | le bois |
 2. **Avancée** par semaine et par cellule, en lisant l'état de la semaine d'avant : `+ 0,25 × nourriture × eau × chaleur × (1 − m) × (m + 0,15 × meilleure voisine + 0,0005)`, `− 0,03 × m × (1 − nourriture) × (0,3 + 0,7 × chaleur)`.
    Une parcelle bêchée est regagnée en 17 semaines au mieux [n=3 graines], dans la fourchette de DEC-23. Le dernier terme est celui des spores [durée supposée].
+   **Réglé au tronçon 02** : 0,10 au lieu de 0,15 pour la voisine, et l'eau ne freine plus au-dessus de 0,3 d'humidité au lieu de 0,8. Regagnée en 20 semaines au mieux [calcul]. Mesures dans `sprint_reseaux_fongiques/00_etat.md`.
 3. **Partout où il y a des racines** : allées et ceinture comprises, en cellules du monde. Haut du sol seulement (0-20 cm).
 4. **L'échange** : la plante verse la moitié de sa part racinaire quoi qu'il arrive ; l'autre moitié suit son besoin de phosphore (pleine sous 0,6 de l'équilibre, un dixième au-dessus de 1,2) et la présence du réseau.
    En retour, la prise de P monte jusqu'à × 2,5 (`MYCO_P_BONUS` 0,4 → 1,5).

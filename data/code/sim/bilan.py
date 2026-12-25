@@ -8,8 +8,8 @@ produit. Chaque semaine, en semaines d'entretien de la plante elle-même :
 
     P   = photo_max × feuillage × présence_phéno × f_lum × f_eau × f_T × f_nut × f_allelo
     E   = Q10^((T − 15)/10) × (DORMANCE si elle dort)          # respiration d'entretien
-    X   = K_EXSUD × P × mycorhization                           # part racinaire (sucres
-                                                                #  donnés au sol/champignons)
+    X   = K_EXSUD × P × (1/2 + 1/2 × réseau × besoin)           # part racinaire : sucres
+                                                                #  donnés au sol, au réseau
     D   = COUT_PROFONDEUR × P × (profondeur_racines − 1)        # racines qui descendent
     net = P − E − X − D
 
@@ -30,6 +30,7 @@ Fonctions PURES (sauf `maj_bilan`, qui écrit les 3 champs de la plante), zéro 
 from __future__ import annotations
 
 from fields import HUM_NOYE
+from fields.sous_sol import gene_du_reseau
 from plants.physiologie import parametres_bilan, capacite_reserve
 from sim.embolie import conduction
 from sim.repiquage import reprendre_racines
@@ -49,6 +50,12 @@ SEC_RAMPE = 2.0        # P plein à SEC_RAMPE × seuil sec (`0,15/tolerance_sech
 HUM_SATURE = 3.0       # sol saturé (borne haute du champ d'humidité)
 # --- Part racinaire et refeuillaison ------------------------------------------
 K_EXSUD = 0.10         # ~10 % de la production part en exsudats + paiement mycorhizien
+# L'échange avec le réseau des racines (réseaux fongiques ②, DEC-20) [essayés ensemble dans
+# le moteur, `epic_sous_sol/mesures/proto_sol.py`, graines 42, 7, 2026].
+PART_RESEAU = 0.5      # la moitié de X s'écoule des racines quoi qu'il arrive, l'autre se paie
+P_PAUVRE, P_RICHE = 0.6, 1.2    # phosphore de la terre (1 = l'équilibre) : paie pleine en
+PAIE_MIN = 0.1                  # dessous du premier, plus qu'un dixième au-dessus du second
+RESEAU_SERVI = 0.2     # densité à partir de laquelle il prend tout ce qu'on lui offre
 # Une lignée à racines profondes creuse plus loin : part de la production dépensée par unité
 # de gène `profondeur_racines` au-dessus de 1, épargnée en dessous (DEC-24) [supposé, essayé].
 COUT_PROFONDEUR = 0.10
@@ -162,13 +169,36 @@ def production(plant, presence: float, f_l: float, f_e: float, f_t: float,
             * max(0.0, 1.0 - VIEIL_PHOTO * vieillesse))     # vieux houppier (④)
 
 
+def sucres_sous_terre(plant, p: float) -> tuple[float, float, float]:
+    """(X = tout ce que la plante envoie sous terre, ce qu'elle OFFRE au réseau des racines,
+    ce qu'il en PREND, compris dans X). PUR.
+
+    📖 Une moitié s'écoule des racines quoi qu'il arrive et nourrit la vie du sol
+    (`apports._apply_exudates`). L'autre est une PAIE : la plante l'offre au réseau d'autant
+    plus que la terre la prive de phosphore, et d'autant plus que sa lignée s'y associe bien
+    (gène `mycorhization`) ; la moutarde n'offre rien. En terre riche, elle cesse presque de
+    payer. Le réseau, lui, ne prend que là où il vit : sans lui sous les racines, l'offre
+    reste dans la plante et ne lui coûte rien.
+
+    Pourquoi rendre l'offre à part : c'est ELLE que trouve un réseau qui arrive
+    (`reseaux.sucres_verses`). S'il ne trouvait que ce qu'il prend déjà, une terre qu'on a
+    vidée ne le reverrait jamais. Ce qu'il prend, la vie du sol ne le reçoit pas : rien ne se
+    dépense deux fois.
+
+    Sans mesure de sa terre (`plant.echange` : pot, bilan appelé seul), l'ancienne règle : tout
+    part, selon le gène, et rien ne va au réseau."""
+    if plant.echange is None:
+        return K_EXSUD * p * plant.gene("mycorhization"), 0.0, 0.0
+    phosphore, reseau = plant.echange
+    besoin = 1.0 - (1.0 - PAIE_MIN) * _rampe(phosphore, P_PAUVRE, P_RICHE)
+    offert = PART_RESEAU * K_EXSUD * p * gene_du_reseau(plant) * besoin
+    pris = offert * min(1.0, reseau / RESEAU_SERVI)
+    return (1.0 - PART_RESEAU) * K_EXSUD * p + pris, offert, pris
+
+
 def part_racinaire(plant, p: float) -> float:
-    """X = sucres envoyés sous terre : exsudats + PAIEMENT des champignons
-    mycorhiziens, ∝ production × gène `mycorhization` (une plante très mycorhizée
-    paie plus, et reçoit plus de phosphore/azote : `nutrition_plante`, uptake).
-    Depuis le ④, c'est cette part qui NOURRIT le dépôt d'exsudats du sol
-    (`apports._apply_exudates`) : ce que la plante perd, le sol le reçoit. PUR."""
-    return K_EXSUD * p * plant.gene("mycorhization")
+    """X seul (`sucres_sous_terre`). PUR."""
+    return sucres_sous_terre(plant, p)[0]
 
 
 def cout_profondeur(plant, p) -> float:
@@ -249,8 +279,10 @@ def semaine_bilan(plant, *, saison: str, presence: float, light_eff: float,
     plant.limitant = facteur_limitant(f_l, f_e, froid, chaud,
                                       hum_percue if hum_sol is None else hum_sol)
     p = production(plant, presence, f_l, f_e, froid * chaud, f_nut, f_allelo, vieillesse)
-    # Part racinaire mémorisée (④) : le dépôt d'exsudats du tick suivant la lit.
-    plant.part_racinaire = part_racinaire(plant, p)
+    # Part racinaire mémorisée (④) : le dépôt d'exsudats du tick suivant la lit, et le réseau
+    # des racines ce qui lui revient (réseaux fongiques ②).
+    plant.part_racinaire, offert, pris = sucres_sous_terre(plant, p)
+    plant.sucres_reseau = offert, pris
     net = (p - entretien(t_air, dormante, presence) * (1.0 + VIEIL_ENTRETIEN * vieillesse)
            - plant.part_racinaire - cout_profondeur(plant, p))
     # Choc de repiquage (départ du jardin ④, `sim/repiquage.py`) : le chevelu laissé

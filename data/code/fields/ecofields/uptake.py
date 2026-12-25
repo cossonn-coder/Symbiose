@@ -18,11 +18,12 @@ from .nutriments import dispo, immobilise_n   # cloche pH + immobilisation N
 
 def myco_effectif(mycelium: float, gene: float = 1.0) -> float:
     """Réseau mycorhizien EFFECTIF vu par une racine ∈ [0, 1] (D139 caractères
-    vivants ④) : le champ `mycelium` du plot × le gène `mycorhization` de la plante
+    vivants ④) : la densité du réseau des racines × le gène `mycorhization` de la plante
     (une lignée bien associée tire plus d'un réseau faible), plafonné au réseau
-    saturé. SOURCE UNIQUE des quatre lecteurs de la mycorhize côté plante : P relayé
-    (`plant_uptake`, `qi_local`, `nutrition_plante`) et racines compensées
-    (`facteur_racinaire`). Gène neutre ⇒ `mycelium` brut (bit-identique). Pure."""
+    saturé. SOURCE UNIQUE des lecteurs de la mycorhize côté plante : P relayé
+    (`prelevement`, `plant_uptake`, `qi_local`, `nutrition_plante`) et racines compensées
+    (`facteur_racinaire`). `gene` : celui que rend `fields.sous_sol.gene_du_reseau`, nul
+    pour la famille de la moutarde. Gène neutre ⇒ densité brute. Pure."""
     if gene == 1.0:
         return mycelium
     return min(1.0, mycelium * gene)
@@ -52,7 +53,7 @@ class FacteursSol(NamedTuple):
     micro:     float    # un sol vivant aide à assimiler N, P et K
     dispo:     tuple    # disponibilité de (N, P, K) au pH du plot
     epaisseur: float    # un sol épais met plus de son stock à portée
-    mycelium:  float    # réseau brut (× gène de la plante : `myco_effectif`)
+    reseau:    float    # réseau des racines, brut (× gène de la plante : `myco_effectif`)
 
 
 def facteur_asphyxie(hum: float, structure: float) -> float:
@@ -77,6 +78,17 @@ def frein_secheresse(drought_memory: float) -> float:
 
 class UptakeMixin:
     """Consommation racinaire (eau + nutriments)."""
+
+    def reseau_au_plot(self, r: int, c: int, nom: str = "racines") -> float:
+        """Densité (0 à 1) d'un réseau de champignons au plot. Le SEUL endroit qui choisit :
+        en pleine terre, le réseau demandé (`fields/sous_sol/reseaux.py`) ; dans un pot, où
+        aucun n'avance, le `mycelium` de son substrat, comme avant."""
+        return self.mycelium.data[r][c] if self.en_pot else self.reseaux[nom][r][c]
+
+    @property
+    def bonus_phosphore(self) -> float:
+        """Ce qu'un réseau plein ajoute à la prise du phosphore du haut, dans cette terre."""
+        return MYCO_P_BONUS_POT if self.en_pot else MYCO_P_BONUS
 
     def facteurs_sol(self, r: int, c: int) -> FacteursSol:
         """Les facteurs du sol au plot (r, c), lus sans rien écrire."""
@@ -116,7 +128,7 @@ class UptakeMixin:
         return FacteursSol(asphyxie, 0.5 + self.lumiere.at_plot(r, c) * 0.5,
                            1.0 + micro_norm * UPTAKE_MICRO_BONUS,
                            (dispo(ph_local, "N"), dispo(ph_local, "P"), dispo(ph_local, "K")),
-                           ep_uptake, self.mycelium.at_plot(r, c))
+                           ep_uptake, self.reseau_au_plot(r, c))
 
     def azote_libre(self, r: int, c: int) -> float:
         """Azote assimilable du plot = stock − part immobilisée par le bois frais.
@@ -173,8 +185,9 @@ class UptakeMixin:
                         sans feuilles ne pompe plus l'eau, sa racine vit toujours).
                         C'est la demande atmosphérique qui TIRE l'eau du sol (flux,
                         philo #2). DÉFAUT 1.0 → historique bit-identique (conteneurs).
-        mycorhization → gène `mycorhization` de la plante (D139 ④) : multiplie le
-                        réseau vu par sa racine (`myco_effectif`), pour le P relayé ET
+        mycorhization → gène `mycorhization` de la plante (D139 ④), vu par le réseau
+                        (`fields.sous_sol.gene_du_reseau`) : multiplie la densité que
+                        rencontre sa racine (`myco_effectif`), pour le P relayé ET
                         la compensation des racines perdues. DÉFAUT 1.0 = neutre.
 
         Rétroaction rhizosphère : un microbiome riche améliore l'assimilation des
@@ -192,7 +205,7 @@ class UptakeMixin:
         #      rongée boit encore un minimum). mémoire = 0 (aucun campagnol) ⇒ root_factor
         #      = 1.0 ⇒ uptake bit-identique ⇒ golden NEUTRE. Philo #2 : on module un FLUX
         #      du sol vers la racine, jamais la plante.
-        myco = myco_effectif(sol.mycelium, mycorhization)
+        myco = myco_effectif(sol.reseau, mycorhization)
         root_factor = facteur_racinaire(root_herbivory_memory, root_loss_tolerance, myco)
         asphyxie_factor = sol.asphyxie * root_factor
         consumed = {}
@@ -226,14 +239,15 @@ class UptakeMixin:
                       * sol.micro * dispo_ph * sol.epaisseur)   # épaisseur : accès NPK (①b)
             # ③ MYCORHIZE (§2.2) : le réseau fongique relie ses hyphes aux racines et
             # fait passer le PHOSPHORE — P SEULEMENT (jamais N/K, décision figée ii).
-            # Là où `mycelium` touche cette racine vivante, le FLUX prélevable de P est
-            # amplifié ∝ réseau, plafonné par MYCO_P_BONUS. On modifie ce que le sol
+            # Là où le réseau touche cette racine vivante, le FLUX prélevable de P est
+            # amplifié ∝ réseau, plafonné par le bonus. On modifie ce que le sol
             # REND DISPONIBLE, pas la plante (philo #2) ; le `min(besoin, dispo_stock)`
             # ci-dessous garde le bornage Liebig (sol pauvre en P ⇒ pas de miracle) et
             # `dispo(ph,"P")` reste limitant (le réseau ne déverrouille pas la fenêtre
-            # pH). mycelium=0 ⇒ ×1.0 ⇒ uptake bit-identique à AVANT.
+            # pH). Réseau nul ⇒ ×1.0. Un bac dont les racines sont descendues puise ici
+            # dans une vraie tuile : c'est alors le bonus de la pleine terre.
             if nut == "P":
-                besoin *= 1.0 + MYCO_P_BONUS * myco
+                besoin *= 1.0 + self.bonus_phosphore * myco
             if besoin <= 0:
                 continue
             # N : la part immobilisée par le bois frais n'est pas assimilable (⑦).

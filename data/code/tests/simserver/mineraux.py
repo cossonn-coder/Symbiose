@@ -88,7 +88,7 @@ def test_mineraux_pont():
           == "profondeur des racines"
           and "profondeur_racines" in dict(TABLE_CARACTERES["groupes"])["sol"])
     _verifie_beche(srv)
-    for _ in range(24):                          # jusqu'à la mi-novembre, la terre est froide
+    for _ in range(26):                          # jusqu'à fin novembre, la terre est froide
         snap = srv.cmd_step_week({})["snapshot"]
     _verifie_champs(srv, gs)
 

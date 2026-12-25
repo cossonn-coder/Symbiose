@@ -11,8 +11,10 @@ d'une terre gorgée (`manque_air`, « l'air qui sèche ») et ce qu'il fait aux 
    racines d'un hôte DÉJÀ affaibli (décision Q8 de Nico). Générique, pilotée par
    les DONNÉES du registre fongique (`fields/fongique.py`, `parasite=True`, `hotes`
    = familles ou noms d'espèce) : jamais « armillaire » ni « cerisier » en dur.
-       pression = PARASITE_K × mycélium moyen sous les racines × faiblesse
-   Moyenne pondérée, dense au pied, tuiles voisines comprises (sous-sol commun ③).
+       pression = PARASITE_K × réseau du parasite sous les racines × faiblesse
+   Moyenne pondérée, dense au pied, tuiles voisines, allée et ceinture comprises. C'est
+   SON réseau (réseaux fongiques ②) : du bois mort sain au pied d'un arbre fatigué, avec
+   les champignons qui le mangent, n'est plus une attaque ; il lui dispute même les souches.
    faiblesse ∈ [0,1] : 0 tant que la plante est SAINE (vitalité > SEUIL_SAIN — même
    porte que la niche de fructification ③, labels `"!"`), 1 au seuil « malade ».
    Un hôte vigoureux n'est JAMAIS attaqué. Elle s'AJOUTE à la pression du campagnol
@@ -31,13 +33,13 @@ d'une terre gorgée (`manque_air`, « l'air qui sèche ») et ce qu'il fait aux 
    mémoire = 0 ⇒ facteur 1.0 exactement ⇒ golden NEUTRE hors parasite/campagnol.
 
 Coût : le test d'hôte (ensemble figé de labels) écarte d'emblée toute plante non
-listée ; le mycélium n'est lu que pour un hôte affaibli (peu nombreux).
+listée ; le réseau n'est lu que pour un hôte affaibli (peu nombreux).
 """
 from __future__ import annotations
 
 from fields.ecofields.uptake import facteur_racinaire, myco_effectif
 from fields.fongique import REGISTRE_FONGIQUE
-from fields.sous_sol import moyenne_racines
+from fields.sous_sol import gene_du_reseau, reseau_sous_racines
 from plants.base.instance import SEUIL_SAIN, SEUIL_AFFAIBLI
 from fields import ASPHYXIE_HEALTH_SEUIL, HUM_EXCES
 from fields.ecofields.constants import HUM_CAP
@@ -79,9 +81,8 @@ ASPHYXIE_TAUX = POURRI_TAUX
 AIR_T_PLEIN = 18.0       # °C de l'air ; au-dessus, le besoin ne monte plus
 AIR_Q10     = 2.5
 
-# Gain de la pression parasite (knob de calibrage, D111 ④). Mycélium du monde `full`
-# sous racines ~0,02-0,45 : à 2,0 un réseau moyen (0,25) sur un hôte « malade »
-# vise une mémoire 0,5 — du même ordre qu'un campagnol dense.
+# Gain de la pression parasite (knob de calibrage, D111 ④) : à 2,0 un réseau moyen (0,25)
+# sur un hôte « malade » vise une mémoire 0,5 — du même ordre qu'un campagnol dense.
 PARASITE_K = 2.0
 
 
@@ -103,14 +104,14 @@ def faiblesse(plant) -> float:
 
 def pression_parasite(plant, eco) -> float:
     """Pression parasite ∈ [0,1] sur les racines de `plant` (0 si non hôte, saine, ou
-    sans mycélium sous ses racines). Pure, déterministe, zéro RNG."""
+    sans parasite sous ses racines). Pure, déterministe, zéro RNG : ce que l'hôte affaibli
+    offre au parasite s'écrit ailleurs (`reseaux.py`)."""
     if not est_hote(plant):
         return 0.0
     f = faiblesse(plant)
     if f <= 0.0:
         return 0.0
-    myc = moyenne_racines(plant, eco, lambda chez, r, c: chez.mycelium.data[r][c])
-    return min(1.0, PARASITE_K * myc * f)
+    return min(1.0, PARASITE_K * reseau_sous_racines(plant, eco, "parasite") * f)
 
 
 def manque_air(eau: float, t_air: float) -> float:
@@ -190,6 +191,6 @@ def eau_percue(plant, eco, hum: float) -> float:
     if mem > 0.0:
         r, c = plant.position
         hum = hum * facteur_racinaire(mem, plant.plant_class.root_loss_tolerance_base,
-                                      myco_effectif(eco.mycelium.at_plot(r, c),
-                                                    plant.gene("mycorhization")))
+                                      myco_effectif(eco.reseau_au_plot(r, c),
+                                                    gene_du_reseau(plant)))
     return hum * (1.0 - pourri) if pourri > 0.0 else hum

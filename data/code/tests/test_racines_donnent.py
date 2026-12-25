@@ -151,7 +151,7 @@ def test_ressenti():
     print("\n[D] ressenti")
     lectures = {
         "allélopathie": ("allelopathie", 1.0, allelopathie_sentie),
-        "parasite": ("mycelium", 2.0, pression_parasite),
+        "parasite": ("parasite", 0.8, pression_parasite),
         "pH (chlorose)": ("ph", 8.5, ph_racines),
         "Qi": ("microbiome", 3.0, qi_local),
     }
@@ -160,7 +160,11 @@ def test_ressenti():
         p = _pommier(eng, 0, 3, 5)
         p.reserves *= 0.3                       # affaibli : un parasite n'attaque que ceux-là
         avant = lire(p, _eco(eng, 0))
-        _eco(eng, 1).get_field(champ).fill(valeur)
+        en_face = _eco(eng, 1)
+        if champ in en_face.reseaux:
+            en_face.reseaux[champ] = [[valeur] * en_face.cols for _ in range(en_face.rows)]
+        else:
+            en_face.get_field(champ).fill(valeur)
         apres = lire(p, _eco(eng, 0))
         check(f"{nom} : la terre d'en face compte", apres > avant, f"{avant:.3f} → {apres:.3f}")
     # Hors tuile, pas de 0 fantôme (D195) : un pH uniforme reste ce pH.
@@ -186,7 +190,8 @@ def _tout(eng):
                           p.eau_recue, p.phosphore_memoire)
                          for p in t.plants],
                         [eng._eco(t).get_field(nom).data for nom in CHAMPS]
-                        + [eng._eco(t).mm_milieu, eng._eco(t).mm_fond, eng._eco(t).mineraux],
+                        + [eng._eco(t).mm_milieu, eng._eco(t).mm_fond, eng._eco(t).mineraux,
+                           eng._eco(t).reseaux],
                         {nom: g.data for nom, g in eng._eco(t).populations.items()})
             for t in eng.tiles}
     etat["hors"] = sorted((h["ligne"], h["colonne"], h["eau"], h["mm_milieu"], h["mm_fond"],

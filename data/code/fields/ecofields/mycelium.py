@@ -28,6 +28,10 @@ tronçon ① PERSONNE ne lit `mycelium` (saprophyte ②, mycorhize ③, faune �
 plus tard) → aucun effet écologique en retour ; comme `mycelium = 0` au repos et que
 le smoke ne pose pas de bois colonisable notable, le golden vise BIT-IDENTIQUE (§1.3).
 
+Depuis les réseaux fongiques ②, c'est le champignon du BOIS : il n'aide plus les racines
+(DEC-19), et il gagne EN PLUS de proche en proche, une fois par semaine pour tout le jardin
+(`fields/sous_sol/reseaux.py`, `_gagner_du_bord`).
+
 Le TRAVAIL DU SOL (becher/grelinette) n'est PAS un terme de tick : c'est une
 perturbation EVENT-DRIVEN (becher retirera un quantum directement au geste, tronçon
 ⑤). Le champ `disturbance` (bruit de succession environnemental) n'est délibérément

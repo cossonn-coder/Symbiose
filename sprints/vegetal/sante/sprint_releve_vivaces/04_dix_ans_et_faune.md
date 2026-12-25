@@ -18,7 +18,7 @@
 5. **À relever aussi, tri du sprint de la nourriture (2026-12-25)** [graines 42, 7, 2026, une partie chacune, sauf mention] :
    - **EX-33** : avant toute relève, 30, 27 et 29 vivaces de l'ouverture sur 36 restent à cinq ans [relevé du tronçon 01 de la nourriture].
    - **EX-33, la nourriture sur dix ans** : l'azote s'amasse sous les racines, 1,3 à 2,0 fois l'équilibre du haut au milieu du sable et de la terre à cinq ans, et le fond monte encore ; le phosphore du milieu baisse, de 0,6 à 0,44-0,63.
-     Relever N, P et K des trois étages.
+     Relever N, P et K des trois étages. **Depuis les champignons, le phosphore du haut baisse d'année en année** : 0,82, 0,72, 0,71 et 0,67 de la fin de l'an 2 à l'an 5 [graine 42, une partie]. Un jardin éternel ne doit pas s'épuiser : dire où il se stabilise.
    - **EX-2** : 630, 481 et 528 plantes à cinq ans, contre 374, 326 et 244 au sprint des trois profondeurs [mêmes graines, mesurés à part, écart non isolé]. Le temps de ce sprint n'est mesuré que sur 36 semaines, −2 à +11 %, médiane +1,5 % [bruit plus
      grand que l'écart] ; les racines vivantes seules y prennent 2,2 à 2,8 %, pour 3 % permis.
    - **EX-20 (DEC-45)** : une fois le trèfle freiné, refaire le relevé du pourpre, part des plantes qui le portent au deuxième été et part qui le montre en début de printemps. Chiffres de départ dans `sprint_reseaux_fongiques/00_etat.md`.

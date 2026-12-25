@@ -5,9 +5,12 @@ Parasite de faiblesse (sprint « le sol qui respire » ④, D111 §3.3) : un cha
 familles/espèces, par le canal racinaire (`root_herbivory_memory`), et l'hôte RESSENT
 la perte (eau perçue ↓ → stress hydrique ↑, convalescence ↓).
 
-  A. hôte VIGOUREUX sur mycélium → pression 0 ;
-  B. hôte AFFAIBLI sur mycélium → pression > 0, croissante avec la faiblesse et le réseau ;
-  C. famille NON listée (figuier, Moraceae) affaiblie sur mycélium → 0 ;
+« Le réseau » est celui du PARASITE (réseaux fongiques ②), imposé ici ; le `mycelium` du bois
+n'attaque plus personne.
+
+  A. hôte VIGOUREUX sur ce réseau → pression 0 ;
+  B. hôte AFFAIBLI sur ce réseau → pression > 0, croissante avec la faiblesse et le réseau ;
+  C. famille NON listée (figuier, Moraceae) affaiblie sur ce réseau → 0 ;
   D. hôtes tirés des DONNÉES (registre) — jamais en dur ;
   E. neutralité : mémoire racinaire nulle → eau perçue == eau du sol (bit-identique) ;
   F. le canal agit : uptake ↓ et eau perçue ↓ à mémoire > 0 ;
@@ -43,11 +46,13 @@ def check(name, cond, detail=""):
     print(f"  {'OK ' if cond else 'XX '} {name}" + (f" — {detail}" if detail else ""))
 
 
+def _imposer(e: EcoFields, myc: float) -> None:
+    e.reseaux["parasite"] = [[myc] * e.cols for _ in range(e.rows)]
+
+
 def _eco(myc: float, hum: float = 1.5) -> EcoFields:
     e = init_eco("t", 6, 6, humidite=hum, fertilite=1.0, microbiome=0.3)
-    for r in range(e.rows):
-        for c in range(e.cols):
-            e.mycelium.set(r, c, myc)
+    _imposer(e, myc)
     return e
 
 
@@ -71,8 +76,12 @@ p_peu = pression_parasite(_plante(AppleTree, 0.4), _eco(0.1))
 check("B. pommier affaibli → pression > 0", p_aff > 0.0, f"{p_aff:.3f}")
 check("B. plus faible → pression plus forte", p_mal > p_aff, f"{p_aff:.3f} < {p_mal:.3f}")
 check("B. moins de réseau → pression plus faible", p_peu < p_mal, f"{p_peu:.3f} < {p_mal:.3f}")
-check("B. sans mycélium → pression 0",
+check("B. sans parasite → pression 0",
       pression_parasite(_plante(AppleTree, 0.4), _eco(0.0)) == 0.0)
+bois = _eco(0.0)
+bois.mycelium.fill(1.0)
+check("B. les champignons du bois mort n'attaquent pas l'arbre affaibli",
+      pression_parasite(_plante(AppleTree, 0.4), bois) == 0.0)
 check("B. bouleau (polypore) et chêne (armillaire, Fagaceae) attaquables",
       pression_parasite(_plante(BirchTree, 0.4), eco) > 0
       and pression_parasite(_plante(OakTree, 0.4), eco) > 0)
@@ -132,9 +141,9 @@ def _run(myc: float, hum_max: float = 0.4, n: int = 104):
     orig = Engine._apply_uptake
 
     def force(self, t, ec, *a, **k):        # réseau et sol sec imposés (banc)
+        _imposer(ec, myc)
         for r in range(ec.rows):
             for c in range(ec.cols):
-                ec.mycelium.set(r, c, myc)
                 ec.humidite.set(r, c, min(hum_max, ec.humidite.at_plot(r, c)))
         # Trois profondeurs ③ : l'arbre boit aussi dessous, un haut sec ne lui donne plus
         # soif. Milieu et fond sont tenus au même sec que le haut (un sixième de réserve).
@@ -207,9 +216,7 @@ def _banc_mort(myc: float, vit: float, n: int = 156):
     orig = Engine._apply_uptake
 
     def force(self, t, ec, *a, **k):        # réseau imposé, sol NON plafonné (humide)
-        for r in range(ec.rows):
-            for c in range(ec.cols):
-                ec.mycelium.set(r, c, myc)
+        _imposer(ec, myc)
         return orig(self, t, ec, *a, **k)
     Engine._apply_uptake = force
     mort, attaque = None, False

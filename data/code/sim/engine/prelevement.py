@@ -9,7 +9,8 @@ SYMBIOSE — sim/engine/prelevement.py
      (`fields/sous_sol/service.py`) : s'il en manque, au prorata des demandes. L'eau a sa
      propre demande, sur trois étages de terre (`boire.py`) ;
   3. sur le sol ainsi servi, on mesure ce que chaque plante RESSENT sous ses racines
-     (nourriture, allélopathie, parasite), et on le garde sur elle pour la croissance.
+     (nourriture, champignons, allélopathie, parasite), et on le garde sur elle pour la
+     croissance.
 Personne ne passe avant personne : ni l'ordre des plantes, ni celui des tuiles ne
 change ce que chacune reçoit. Les sommes sont EXACTES (`math.fsum`) : additionner les
 mêmes nombres dans un autre ordre changerait sinon le dernier chiffre, et une graine
@@ -37,9 +38,9 @@ from math import fsum
 from fields.ecofields.allelopathie import allelopathie_sentie
 from fields.ecofields.constants import BESOIN, MYCO_P_BONUS, UPTAKE
 from fields.ecofields.uptake import facteur_racinaire, myco_effectif
-from fields.sous_sol import (RESSOURCES, etages_de, glisser, racines_de, servir,
-                             sous_sol_du_monde)
-from sim.nutrition_plante import nutriment_des_etages, nutrition_plante
+from fields.sous_sol import (RESSOURCES, etages_de, gene_du_reseau, glisser, racines_de,
+                             servir, sous_sol_du_monde)
+from sim.nutrition_plante import nourriture_et_echange, nutriment_des_etages
 from .boire import boire
 from .racines import pression_parasite
 from .transpiration import feuillage_present
@@ -62,7 +63,7 @@ class Partage:
         sol = self.sous_sol.facteurs(cellule)
         n, p, k = (sol.micro * dispo * sol.epaisseur for dispo in sol.dispo)
         p *= self.sous_sol.froid(cellule)
-        terre = self._cellules[cellule] = (sol.asphyxie, n, p, k, sol.mycelium,
+        terre = self._cellules[cellule] = (sol.asphyxie, n, p, k, sol.reseau,
                                            self.sous_sol.etages(cellule), [])
         return terre
 
@@ -73,7 +74,7 @@ class Partage:
         stade = plant.current_stage
         vie = UPTAKE["microbiome"].get(stade, 0.0)
         n, p, k = (BESOIN[nut].get(stade, 0.0) for nut in ("N", "P", "K"))
-        gene = plant.gene("mycorhization")
+        gene = gene_du_reseau(plant)
         ronge = plant.root_herbivory_memory
         tolerance = plant.plant_class.root_loss_tolerance_base
         possibles = etages_de(plant)
@@ -123,7 +124,8 @@ class PrelevementMixin:
         for tile, tampon, puisage in zip(self.tiles, journaux, puisages):
             eco = self._eco(tile)
             for plant, demandes in puisage:
-                plant.nutrition_sentie = nutrition_plante(plant, eco, releve)
+                plant.nutrition_sentie, plant.echange = nourriture_et_echange(
+                    plant, eco, releve)
                 retenir_phosphore(plant, saison, week_in_year)
                 plant.terre_sentie = (allelopathie_sentie(plant, eco),
                                       pression_parasite(plant, eco))

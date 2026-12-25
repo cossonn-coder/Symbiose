@@ -26,6 +26,7 @@ from fields.sous_sol import sous_sol_du_monde
 from fields.sous_sol import reseaux as R
 from fields.sous_sol.fiches_reseaux import FICHES
 from plants import AppleTree, Bean, Clover, Comfrey, Mustard, Sunflower, Tomato, Wheat
+from sim.bilan import sucres_sous_terre
 from sim.engine.racines import est_hote, faiblesse
 from sim.engine.reseaux import sucres_verses
 from tools.simserver.racines_pont import bloc_sous_sol
@@ -115,7 +116,7 @@ def test_vivre():
     while _rang(_eco(eng), "racines", 3) < 0.5:
         _semaine(eng)
         semaines += 1
-    check("les spores seules refont un réseau, trois fois moins vite qu'un bord (9 semaines)",
+    check("les spores seules refont un réseau, trois fois moins vite qu'un bord (10 semaines)",
           27 <= semaines < 99, f"à moitié en {semaines} semaines sans hiver")
 
 
@@ -123,7 +124,8 @@ def test_plantes():
     print("\n[C] plantes")
     eng, plantes = _monde([(0, 0), (900, 0)], [(0, Wheat, 3, 3), (1, Mustard, 3, 3)])
     for p in plantes:
-        p.part_racinaire = 0.3
+        p.echange = 0.3, 0.3                            # terre pauvre, réseau d'ouverture
+        p.sucres_reseau = sucres_sous_terre(p, 3.0)[1:]
     ble, moutarde = map(sucres_verses, plantes)
     check("le blé verse des sucres au réseau, la moutarde aucun", ble > 0.0 == moutarde,
           f"{ble:.3f}")

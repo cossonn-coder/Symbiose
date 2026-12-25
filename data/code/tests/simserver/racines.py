@@ -9,7 +9,7 @@ et que demander le sous-sol ne change ni le jardin ni le reste du snapshot.
 import contextlib
 import io
 
-from fields.sous_sol import racines_de
+from fields.sous_sol import racines_de, sous_sol_du_monde
 from fields.sous_sol.cellules import TERRE_HORS_TUILE
 from sim.nutrition_plante import nutrition_plante
 from tools.simserver.server import SimServer
@@ -77,14 +77,20 @@ def test_racines_pont():
     # La part montrée = celle que le tick a gardée pour la croissance. Un ligneux pousse
     # APRÈS cette mesure, dans le même tick : ses racines vont alors un peu plus loin, et
     # refaire la mesure goûterait une autre terre. On la refait donc sur les plantes dont
-    # les racines n'ont pas bougé.
+    # les racines n'ont pas bougé, et avec les champignons d'avant, qui avancent après elle.
     srv = SimServer()
     srv.cmd_init({"config": "full", "seed": 7})
     gs = srv.engine.game_state
     avant = {id(p): list(racines_de(p, gs["eco"][t.tile_id]))
              for t in gs["tiles"] for p in t.plants}
+    reseaux = {tid: dict(e.reseaux) for tid, e in gs["eco"].items()}
+    reseaux_hors = [(h, h["reseaux"]) for h in sous_sol_du_monde(gs).hors]
     with contextlib.redirect_stderr(io.StringIO()):
         snap = srv.cmd_step_week({})["snapshot"]
+    for tid, e in gs["eco"].items():
+        e.reseaux = reseaux[tid]
+    for h, d_avant in reseaux_hors:
+        h["reseaux"] = d_avant
     par_place = {(p["tile"], p["species"], p["x_cm"], p["y_cm"]): p["nourriture"]
                  for p in _vivantes(snap)}
     immobiles = [(t.tile_id, p) for t in gs["tiles"] for p in t.plants

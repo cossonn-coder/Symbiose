@@ -19,9 +19,11 @@ Couche `fields` : n'importe jamais `sim`. Ce que CHAQUE plante demande se calcul
 dans `sim/engine/` : `prelevement.py` (minéraux), `boire.py` (eau).
 """
 
-from .cellules import PH_HORS, SousSol, moyenne_racines, racines_de, sous_sol_du_monde
+from .cellules import (PH_HORS, SousSol, moyenne_racines, racines_de, reseau_sous_racines,
+                       sous_sol_du_monde)
 from .depots import Depots, recoit, teneur
 from .eau import DOSE_MM, eau_en_trop, ouvrir_haut, part_reserve, ressuyer, verser
+from .fiches_reseaux import gene_du_reseau
 from .presence import figer, jardin_du_monde, releve_de, relever
 from .profils import PROFILS, tirer_profil
 from .racines_vivantes import etages_de, glisser, racines_possibles

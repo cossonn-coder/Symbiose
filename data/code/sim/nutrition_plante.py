@@ -45,15 +45,21 @@ Terre froide (DEC-28) : en haut, le phosphore compte pour ce que le froid en lai
 Carnivore : N ignoré (son azote vient des proies, miroir de `qi_local`). Mycorhize :
 le P effectivement prélevable en haut est amplifié (miroir de `plant_uptake`/`qi_local`).
 
+📖 L'ÉCHANGE avec le réseau des racines (réseaux fongiques ②, DEC-20) — la plante paie ce
+réseau de ses sucres selon le phosphore que la terre SEULE lui donne. La part ci-dessus ne
+peut pas le dire : elle compte déjà ce que le réseau apporte (la plante cesserait de payer
+dès qu'il la sert, et le perdrait), et elle est plafonnée à 1 (une terre très riche ne se
+distinguerait pas d'une terre juste bonne). D'où une seconde somme, sans l'un ni l'autre,
+faite dans la même lecture des racines.
+
 Lecture PURE (aucune mutation, zéro RNG — philo #3). Relue par la voix « faim » (③) :
 `nutrition_plante` rend aussi le nutriment limitant. Couche `sim` (lit `fields`).
 """
 from __future__ import annotations
 
-from fields.ecofields import MYCO_P_BONUS
 from fields.ecofields.constants import BESOIN
 from fields.ecofields.uptake import myco_effectif
-from fields.sous_sol import etages_de, racines_de
+from fields.sous_sol import etages_de, gene_du_reseau, racines_de
 
 # Rampe de nutrition — PLACEHOLDERS (calibrage mesuré au ②, cf. 00_etat.md).
 # PLANCHER : une plante affamée pousse encore (lentement) — jamais de croissance
@@ -79,15 +85,21 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
     `releve` : richesse des cellules déjà lues, `{cellule: richesse}`, complété ici. Un
     balayage de tout le jardin sur un sol qui ne bouge pas le partage entre plantes
     (jamais deux lectures de la même terre) ; None → lecture directe."""
+    return nourriture_et_echange(plant, eco, {} if releve is None else releve)[0]
+
+
+def nourriture_et_echange(plant, eco, releve: dict) -> tuple:
+    """(`nutrition_plante`, échange), en une seule lecture des racines. Échange = (phosphore
+    que la terre donne sans les champignons, froid compris, 1 = l'équilibre, sans plafond ;
+    densité du réseau que la plante voit, de 0 à 1). None si elle ne demande rien."""
     besoins = {nut: BESOIN[nut].get(plant.current_stage, 0.0) for nut in _NUTRIMENTS}
     if getattr(plant.plant_class, "carnivore", False):
         besoins["N"] = 0.0
     b_max = max(besoins.values())
     if b_max <= 0.0:                       # stade sans besoin : rien ne limite
-        return 1.0, None, None, None
-    releve = {} if releve is None else releve
-    n_tot = p_tot = k_tot = p_retenu = 0.0
-    gm = plant.gene("mycorhization")
+        return (1.0, None, None, None), None
+    n_tot = p_tot = k_tot = p_retenu = p_terre = vu = 0.0
+    gm, bonus = gene_du_reseau(plant), eco.bonus_phosphore
     possibles = etages_de(plant)
     for cellule, poids in racines_de(plant, eco):
         terre = releve.get(cellule)
@@ -95,9 +107,13 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
             terre = releve[cellule] = eco.sous_sol.sous_sol.richesse(cellule)
         (n0, p0, k0), (n1, p1, k1), (n2, p2, k2), reseau, etages, froid = terre
         g0, g1, g2 = possibles[etages]
-        p0 *= 1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)  # × gène mycorhization (D139 ④)
+        dessous = g1 * p1 + g2 * p2
+        p_terre += poids * (g0 * p0 * froid + dessous)
+        myco = myco_effectif(reseau, gm)                         # × gène mycorhization (D139 ④)
+        vu += poids * myco
+        p0 *= 1.0 + bonus * myco
         n_tot += poids * (g0 * n0 + g1 * n1 + g2 * n2)
-        p_tot += poids * (g0 * p0 + g1 * p1 + g2 * p2)
+        p_tot += poids * (g0 * p0 + dessous)
         k_tot += poids * (g0 * k0 + g1 * k1 + g2 * k2)
         p_retenu += poids * g0 * p0 * (1.0 - froid)              # ce que le froid garde
     parts = min(1.0, n_tot), min(1.0, p_tot - p_retenu), min(1.0, k_tot)
@@ -111,8 +127,9 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
             s, limitant = sat, nut
     rampe = min(1.0, s / NUTRITION_SEUIL_PLEIN)
     if rampe >= 1.0:
-        return 1.0, None, parts, terre_douce
-    return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant, parts, terre_douce
+        return (1.0, None, parts, terre_douce), (p_terre, vu)
+    return ((NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant, parts,
+             terre_douce), (p_terre, vu))
 
 
 def nutriment_des_etages(plant, eco, nutriment: str, releve: dict) -> tuple:
@@ -121,14 +138,14 @@ def nutriment_des_etages(plant, eco, nutriment: str, releve: dict) -> tuple:
     de racine. C'est ce qui la fera descendre ou monter (`fields/sous_sol/racines_vivantes`).
     `releve` = celui que `nutrition_plante` vient de compléter pour elle."""
     i, phosphore = _NUTRIMENTS.index(nutriment), nutriment == "P"
-    gm, possibles = plant.gene("mycorhization"), etages_de(plant)
+    gm, bonus, possibles = gene_du_reseau(plant), eco.bonus_phosphore, etages_de(plant)
     t0 = t1 = t2 = r0 = r1 = r2 = 0.0            # trouvé et racines, étage par étage
     for cellule, poids in racines_de(plant, eco):
         haut, milieu, fond, reseau, etages, froid = releve[cellule]
         g0, g1, g2 = possibles[etages]
         x0 = haut[i]
         if phosphore:
-            x0 *= (1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)) * froid
+            x0 *= (1.0 + bonus * myco_effectif(reseau, gm)) * froid
         g0, g1, g2 = poids * g0, poids * g1, poids * g2
         t0, t1, t2 = t0 + g0 * x0, t1 + g1 * milieu[i], t2 + g2 * fond[i]
         r0, r1, r2 = r0 + g0, r1 + g1, r2 + g2

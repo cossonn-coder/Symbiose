@@ -24,7 +24,11 @@ plus se verrait au pont comme une terre où va une racine (`racines_pont.bloc_so
 
 L'ÉTAT : `eco.reseaux[nom][r][c]` dans une tuile, `h["reseaux"][nom]` hors tuile, et à côté
 des réseaux la mémoire des hôtes affaiblis (`HOTES`). Ni l'un ni l'autre n'est rangé par
-numéro de cellule : l'index se reconstruit. Le réseau du bois reste dans `eco.mycelium`.
+numéro de cellule : l'index se reconstruit.
+
+LE BOIS garde son champ, `eco.mycelium`, et sa formule (`fields/ecofields/mycelium.py`) : il
+naît et décline tuile par tuile, sur le bois et l'humus. Ici, il y AVANCE en plus : du bois mort
+posé contre une souche déjà prise l'est plus vite, d'une tuile à l'autre aussi.
 
 `fields` n'importe pas `sim` : les sucres versés et les hôtes affaiblis arrivent en
 paramètres (`sim/engine/reseaux.py`).
@@ -36,10 +40,13 @@ from math import fsum
 from fields.noise import stable_str_hash
 from .fiches_reseaux import FICHES
 
-EAU_PLEINE = 0.8                 # `humidite` au-dessus de laquelle l'eau ne le freine plus
+# `humidite` au-dessus de laquelle l'eau ne le freine plus. 0,8 à l'essai : la terre d'avril à
+# juin est plus sèche que ça, et le réseau vidé par la bêche ne revenait que sur 11 tuiles sur 24
+# en 40 semaines. Au plus sec du jeu (0,1) il avance encore, au tiers de sa vitesse.
+EAU_PLEINE = 0.3
 FROID, DOUX = 2.0, 12.0          # °C de la terre : arrêt, plein régime
 HUMUS_PLEIN, BOIS_PLEIN = 2.0, 1.0      # `om_active` et bois mort qui nourrissent à plein
-BORD = 0.15                      # poids d'une voisine : 17 semaines au mieux (DEC-23) [essai]
+BORD = 0.10                      # poids d'une voisine : 20 semaines au mieux (DEC-23)
 SPORES = 0.0005                  # [supposé]
 DECLIN = 0.03                    # part perdue en une semaine douce sans rien à manger [essai]
 DECLIN_AU_FROID = 0.3            # au froid, il meurt de faim trois fois moins vite [essai]
@@ -90,6 +97,10 @@ def avancer(sous_sol, sucres: dict, affaiblis: dict) -> None:
         neuf[fiche.nom] = _semaine(fiche, etat[fiche.nom], _nourriture(fiche, aliments, etat),
                                    eau, chaleur, voisinage, foret)
     _ranger(sous_sol, neuf)
+    for fiche in FICHES.values():
+        if fiche.champ is not None:
+            _gagner_du_bord(sous_sol, fiche, etat[fiche.nom],
+                            _nourriture(fiche, aliments, etat), eau, chaleur, voisinage)
 
 
 def _relever(sous_sol) -> tuple:
@@ -158,6 +169,20 @@ def _semaine(fiche, vieux: list, mange: list, eau: list, chaleur: list,
             for i in voisinage.dedans[cote]:
                 neuf[i] = fiche.en_foret
     return neuf
+
+
+def _gagner_du_bord(sous_sol, fiche, vieux: list, mange: list, eau: list, chaleur: list,
+                    voisinage) -> None:
+    """Un réseau qui a déjà sa formule ailleurs : ajoute à son champ le seul terme qui lui
+    manque, ce que lui apporte sa plus dense voisine."""
+    for fen in sous_sol.fenetres:
+        champ = fen.eco.get_field(fiche.champ).data
+        for (r, c), i in fen.parcelles():
+            if mange[i] < FAIM or i in voisinage.couvertes:
+                continue
+            bord = max((vieux[j] for j in voisinage.voisines[i]), default=0.0)
+            champ[r][c] += (fiche.vitesse * mange[i] * eau[i] * chaleur[i]
+                            * (1.0 - vieux[i]) * BORD * bord)
 
 
 def _ranger(sous_sol, neuf: dict) -> None:

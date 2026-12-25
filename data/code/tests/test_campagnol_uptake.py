@@ -65,11 +65,11 @@ def test_niche_attenue():
 
 
 def test_mycorhize_compense():
-    """Un réseau `mycelium` présent COMPENSE une part de la perte racinaire →
+    """Un réseau des racines présent COMPENSE une part de la perte racinaire →
     l'uptake remonte par rapport au même sujet rongé sur sol non mycorhizé."""
     nu = _eco()
     myco = _eco()
-    myco.mycelium.set(0, 0, 1.0)
+    nu.reseaux["racines"][0][0], myco.reseaux["racines"][0][0] = 0.0, 1.0
     u_nu = nu.plant_uptake(0, 0, 2, root_herbivory_memory=1.0)
     u_myco = myco.plant_uptake(0, 0, 2, root_herbivory_memory=1.0)
     assert u_myco["humidite"] > u_nu["humidite"], (u_nu, u_myco)

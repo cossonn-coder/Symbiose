@@ -164,11 +164,14 @@ check("déterminisme ② : deux runs identiques → état identique", _run2() ==
 
 
 # --- K. MYCORHIZE (③) : sous un réseau, l'uptake de P MONTE (P SEULEMENT) ----
+#        Depuis les réseaux fongiques ②, `mycelium` ne sert plus les racines que dans un pot
+#        (en pleine terre, le réseau des racines : `tests/test_echange.py`) : terre de pot.
 #        Empreinte = plot-foyer ; pH fixé à l'optimum P (6.5) pour isoler le boost
 #        mycorhizien de la fenêtre pH ; stock de nutriments généreux pour rester
 #        SOUS le plafond Liebig (on teste le FLUX, pas le bornage par stock).
 def _uptake(mycel_init, p_stock=3.0, stage=2):
     e = init_eco("myco", 1, 1, humidite=2.0, microbiome=0.0, fertilite=p_stock)
+    e.en_pot = True
     e.ph.set(0, 0, 6.5)                 # optimum P → dispo(ph,"P") ≈ 1.0, non confondant
     e.mycelium.set(0, 0, mycel_init)
     return e.plant_uptake(0, 0, stage)

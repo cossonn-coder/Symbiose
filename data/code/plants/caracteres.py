@@ -136,6 +136,16 @@ def _emet_allelochimiques(cls) -> bool:
                for e in _effets(cls))
 
 
+# Familles que les champignons des racines ne colonisent pas (DEC-21) : la moutarde et ses
+# cousines. Lue par la fiche du réseau (`fields/sous_sol/fiches_reseaux.py`) et ici.
+FAMILLES_SANS_MYCORHIZE = frozenset({"Brassicaceae"})
+
+
+def _heberge_le_reseau(cls) -> bool:
+    """`mycorhization` est lu par le réseau des racines, sauf chez qui ne l'héberge pas."""
+    return cls.family not in FAMILLES_SANS_MYCORHIZE
+
+
 # Compromis TOLÉRANCE THERMIQUE ↔ CROISSANCE (D139 niche thermique ②, conception
 # §4.5), RAPATRIÉ ici au D139 caractères vivants ① : chaque °C de tolérance
 # GÉNÉTIQUE au-delà du neutre coûte K_THERMO de vigueur effective. Exprimé dans le
@@ -298,7 +308,7 @@ CARACTERES = {
     "fixation_azote":    Caractere(sigma_a=0.15, cout=K_FLEUR, exprime=_fixe_azote),
     "allelopathie":      Caractere(sigma_a=0.15, cout=K_FLEUR,
                                    exprime=_emet_allelochimiques),
-    "mycorhization":     Caractere(sigma_a=0.15, cout=K_FLEUR),
+    "mycorhization":     Caractere(sigma_a=0.15, cout=K_FLEUR, exprime=_heberge_le_reseau),
     # Nourriture et racines ③ (DEC-24) — PROFONDEUR DES RACINES, EN QUEUE. Déplace la part
     # de racines vers le milieu et le fond de la terre, par rapport à l'espèce
     # (`fields/sous_sol/racines_vivantes.etages_de`) : une lignée née sur du sable descend
@@ -317,7 +327,7 @@ CARACTERES_COUTEUX = tuple((nom, c.cout) for nom, c in CARACTERES.items() if c.c
 # Clé = la classe (immuable pendant la partie) : le cache ne s'invalide jamais.
 # Sans prédicat = lus pour TOUTE espèce (vérifié au code) : `rusticite_froid`
 # (`lim_gel`), `limite_chaud` (`lim_chaud`/`lim_brul`), `parfum` (ravageurs),
-# `coriacite_feuille` (grêle, ravageurs, litière), `mycorhization` (`myco_effectif`).
+# `coriacite_feuille` (grêle, ravageurs, litière).
 _COUTEUX_PAR_ESPECE: dict = {}
 
 

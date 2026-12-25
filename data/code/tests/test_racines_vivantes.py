@@ -103,7 +103,7 @@ def test_tick():
     for ligne in eco.humidite.data:                       # le haut sèche, le dessous est plein
         ligne[:] = [0.15] * len(ligne)
     lus, avant = [], etages_de(plante)
-    vrais = {nom: getattr(PR, nom) for nom in ("boire", "nutrition_plante")}
+    vrais = {nom: getattr(PR, nom) for nom in ("boire", "nourriture_et_echange")}
     for nom, vrai in vrais.items():
         setattr(PR, nom, lambda *a, _v=vrai, **k: (lus.append(etages_de(plante)), _v(*a, **k))[1])
     try:

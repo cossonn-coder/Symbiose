@@ -139,6 +139,9 @@ class PlantInstance:
     part_racinaire: float = 0.0     # X du dernier bilan (sem. d'entretien) : sucres payés au
                                     # sol et aux mycorhizes (stress au bilan ④) — lu par le
                                     # dépôt d'exsudats. Hors `_PLANT_ATTRS`.
+    # Réseaux fongiques ② : ce que ce bilan a mis à la portée du réseau des racines, et ce
+    # que le réseau en a pris (compris dans X). Même unité, mêmes règles (`sim/bilan.py`).
+    sucres_reseau: tuple = (0.0, 0.0)
     graines_reserves: float = 0.0   # part de la capacité de réserve REMOBILISÉE vers les
                                     # graines en fin de cycle (④) → nombre de graines semées.
     # Marques de symptômes ÉVÉNEMENTIELS (sémiologie ②) : maladie/gel/grêle n'ont
@@ -218,6 +221,10 @@ class PlantInstance:
     # facteur est lu plus tard dans le tick par la croissance, les parts par le pont (⑤).
     # None = jamais prélevé (plante née ce tick, plante en pot). Hors `_PLANT_ATTRS`.
     nutrition_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    # L'ÉCHANGE avec le réseau des racines (réseaux fongiques ②), mesuré au même moment :
+    # (phosphore de la terre sans les champignons ni plafond, réseau vu sous les racines).
+    # Lu par la paie en sucres (`sim/bilan.py`). Mêmes None et statut.
+    echange: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # Le reste de ce que les racines RESSENTENT, mesuré au même moment (sous-sol commun ③) :
     # (allélopathie effective, pression parasite). Mêmes lecteur, None et statut.
     terre_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)

@@ -12,7 +12,7 @@ Les racines s'enchevêtrent ; la levée dépend surtout de la lumière et du tap
 ## Le modèle
 1. **Cellule du monde** : `(ligne, colonne)` de 50 cm en repère monde, `origin_y_cm // 50 + r`, `origin_x_cm // 50 + c`. Dans une tuile, la cellule EST la parcelle existante, avec ses champs. Hors des tuiles,
    une cellule est créée à la demande : eau, N, P, K seulement. Sous la maison (`House.footprint_bounds`), aucune cellule.
-2. **Terre hors tuile** [facteurs supposés, essayés dix ans, n=3 graines] : part d'eau et part de minéraux de l'équilibre de la terre : allée 0,7 et 0,4 ; forêt 0,9 et 1,2 ; rivière 1,3 et 1,0 ; falaise 0,6 et 0,5 ;
+2. **Terre hors tuile** [facteurs supposés, essayés dix ans, n=3 graines] : part d'eau et part de minéraux de l'équilibre de la terre : allée 0,7 et 0,4 (0,6 depuis `sprint_reseaux_fongiques` 02, DEC-44) ; forêt 0,9 et 1,2 ; rivière 1,3 et 1,0 ; falaise 0,6 et 0,5 ;
    prairie 1,0 et 1,0 ; friche 1,0 et 0,9. L'eau suit la moyenne des tuiles ; les minéraux reviennent de 3 % de l'écart par semaine.
 3. **Poids des racines** : `max(0,05 ; 1 − d / max(r, 50 cm))`, `d` = distance du centre de la cellule à la tige, puis somme ramenée à 1. Liste gardée tant que `(x, y, rayon)` ne change pas.
 4. **Partage en trois temps**, une fois par semaine pour tout le jardin : lire le sol figé ; additionner les demandes de toutes les plantes ; servir, une écriture par cellule. Si une cellule manque,

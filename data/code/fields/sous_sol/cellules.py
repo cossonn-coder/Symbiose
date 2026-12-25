@@ -42,8 +42,10 @@ from .voisinage import Voisinage
 # Terre hors tuile : (part de l'eau des tuiles, part de l'équilibre de la terre en minéraux)
 # [facteurs supposés, essayés dix ans, n=3 graines] (conception, point 2). Une allée
 # tassée est sèche et maigre ; un sol de forêt est riche ; une berge est humide.
+# Allée 0,4 → 0,6 en minéraux (DEC-44) : un arbre du bord y a un tiers de ses racines, et le
+# pommier de la tuile S tombait à 0,57 de nourriture, réseau compris [3 graines, cinq ans].
 ALLEE = "allee"
-TERRE_HORS_TUILE = {ALLEE: (0.7, 0.4), "foret": (0.9, 1.2), "riviere": (1.3, 1.0),
+TERRE_HORS_TUILE = {ALLEE: (0.7, 0.6), "foret": (0.9, 1.2), "riviere": (1.3, 1.0),
                     "falaise": (0.6, 0.5), "prairie": (1.0, 1.0), "friche": (1.0, 0.9)}
 RECHARGE_HORS = 0.03     # part de l'écart à l'équilibre regagnée par semaine (N, P, K)
 _EQUILIBRE = equilibre_roche("terre")
@@ -259,22 +261,30 @@ class SousSol:
         h = self.hors[cellule - len(self.lieux)]
         return (h["n"], h["p"], h["k"]), h["npk_milieu"], h["npk_fond"]
 
+    def reseau(self, cellule: int, nom: str = "racines") -> float:
+        """Densité (0 à 1) d'un réseau de champignons dans la cellule, allée et ceinture
+        comprises. Tout ce qui lit un réseau sous des racines passe par ici."""
+        if cellule < len(self.lieux):
+            eco, r, c = self.lieux[cellule]
+            return eco.reseau_au_plot(r, c, nom)
+        return self.hors[cellule - len(self.lieux)]["reseaux"][nom]
+
     def chimie(self, cellule: int) -> tuple:
-        """(microbiome, mycélium, pH) bruts du haut. Hors tuile : ni vie ni réseau."""
+        """(microbiome, réseau des racines, pH) bruts du haut. Hors tuile : pas de vie."""
         eco, r, c = self.adresse(cellule)
         if eco is not None:
-            return eco.microbiome.data[r][c], eco.mycelium.data[r][c], eco.ph.data[r][c]
-        return 0.0, 0.0, PH_HORS
+            return eco.microbiome.data[r][c], self.reseau(cellule), eco.ph.data[r][c]
+        return 0.0, self.reseau(cellule), PH_HORS
 
     def facteurs(self, cellule: int) -> FacteursSol:
         """Ce que la terre de la cellule laisse prendre (cf. `EcoFields.facteurs_sol`).
-        Hors tuile : une terre ordinaire, à ciel ouvert, sans vie ni réseau comptés."""
+        Hors tuile : une terre ordinaire, à ciel ouvert, sans vie comptée."""
         if cellule < len(self.lieux):
             eco, r, c = self.lieux[cellule]
             return eco.facteurs_sol(r, c)
         eau = eau_et_air(self.hors[cellule - len(self.lieux)]["eau"], CAPACITE_CHAMP["terre"])
         return FacteursSol(facteur_asphyxie(eau, STRUCTURE_INIT_PAR_SOL["terre"]),
-                           1.0, 1.0, _DISPO_HORS, 1.0, 0.0)
+                           1.0, 1.0, _DISPO_HORS, 1.0, self.reseau(cellule))
 
     def froid(self, cellule: int) -> float:
         """Part du phosphore du HAUT que la terre laisse prendre cette semaine (1 = terre
@@ -286,19 +296,16 @@ class SousSol:
         return 1.0 if eco.en_pot else prise_a_froid(eco.temperature_sol.data[r][c])
 
     def richesse(self, cellule: int) -> tuple:
-        """((N, P, K) du haut, du milieu et du fond, réseau fongique brut, nombre d'étages à
+        """((N, P, K) du haut, du milieu et du fond, réseau des racines brut, nombre d'étages à
         racines, prise du phosphore du haut selon le froid : au lecteur de l'appliquer).
         Chaque étage est rapporté à l'équilibre du HAUT de sa terre : un milieu à 0,5 nourrit
         moitié moins qu'un haut plein. Hors tuile, à celui d'une terre ORDINAIRE : une allée,
         à 0,4, se sent donc pauvre, et une lisière de forêt, à 1,2, riche."""
-        eq, reseau = _EQUILIBRE, 0.0
-        if cellule < len(self.lieux):
-            eco, r, c = self.lieux[cellule]
-            eq, reseau = eco.sous_sol.equilibre, eco.mycelium.data[r][c]
-        n, p, k = eq
+        n, p, k = (self.lieux[cellule][0].sous_sol.equilibre if cellule < len(self.lieux)
+                   else _EQUILIBRE)
         (n0, p0, k0), (n1, p1, k1), (n2, p2, k2) = self.mineraux(cellule)
         return ((n0 / n, p0 / p, k0 / k), (n1 / n, p1 / p, k1 / k), (n2 / n, p2 / p, k2 / k),
-                reseau, self.etages(cellule), self.froid(cellule))
+                self.reseau(cellule), self.etages(cellule), self.froid(cellule))
 
 
 PH_HORS = PH_PAR_SOL["terre"]      # une terre ordinaire
@@ -378,7 +385,8 @@ def _explorer(plante, fen: Fenetre, rayon: float) -> list[tuple[int, float]]:
 def moyenne_racines(plante, eco, lire, hors: float = 0.0) -> float:
     """Ce qu'une plante rencontre sous ses racines : moyenne de `lire(eco, r, c)` sur ses
     cellules, pondérée par leurs poids. `hors` = la valeur lue hors des tuiles (une allée
-    n'a ni réseau fongique, ni allélopathie)."""
+    n'a pas d'allélopathie). Les réseaux de champignons, eux, y passent :
+    `reseau_sous_racines`."""
     racines = racines_de(plante, eco)
     sol = eco.sous_sol.sous_sol
     total = 0.0
@@ -386,3 +394,11 @@ def moyenne_racines(plante, eco, lire, hors: float = 0.0) -> float:
         chez, r, c = sol.adresse(cellule)
         total += poids * (hors if chez is None else lire(chez, r, c))
     return total
+
+
+def reseau_sous_racines(plante, eco, nom: str = "racines") -> float:
+    """Densité (0 à 1) d'un réseau de champignons sous les racines d'une plante, pondérée par
+    leurs poids : tuile voisine, allée et ceinture comprises."""
+    racines = racines_de(plante, eco)
+    sol = eco.sous_sol.sous_sol
+    return sum(poids * sol.reseau(cellule, nom) for cellule, poids in racines)

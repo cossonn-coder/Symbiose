@@ -28,7 +28,10 @@ from sim.effects import resolve_plant_turn
 # mesuré `full` seed 42 [n=1], Σ exsudats s10→s114 = 0,64 × l'ancien proxy à
 # référence 1,0. 0,65 garde l'échelle du sol calibrée (microbiome, D77) — seule la
 # RÉPARTITION change (qui produit vraiment, quand), pas la quantité moyenne.
-EXSUD_REGIME_REF = 0.65
+# 0,65 → 0,36 (réseaux fongiques ②) : le réseau des racines prend désormais sa part, et la vie
+# du sol recevait 11 à 12 % de moins à deux ans [`full`, graines 42, 7, 2026]. Rien ne le
+# demandait : la constante lui rend sa quantité d'avant, pas la répartition.
+EXSUD_REGIME_REF = 0.36
 
 
 class ApportsMixin:
@@ -94,11 +97,11 @@ class ApportsMixin:
         exsudats proportionnels à sa photosynthèse sous ses racines.
         L'essentiel nourrit le microbiome local, une fraction l'om_fresh.
         Depuis le stress au bilan ④, la quantité est la VRAIE part carbone du
-        bilan (`plant.part_racinaire` = X, payée la semaine d'avant, exsudats +
-        paiement mycorhizien) : ramenée à la production pleine de l'espèce
-        (X / (K_EXSUD × EXSUD_REGIME_REF × photo_max), gène `mycorhization`
-        neutre), × surface foliaire. Une plante nue, gelée, à l'ombre ou très
-        mycorhizée donne ce qu'elle a réellement payé.
+        bilan, payée la semaine d'avant : `plant.part_racinaire` MOINS ce que le réseau des
+        racines en a pris (`plant.sucres_reseau`, réseaux fongiques ②), qui nourrit ce
+        réseau et pas la vie du sol. Ramenée à la production pleine de l'espèce
+        (÷ K_EXSUD × EXSUD_REGIME_REF × photo_max), × surface foliaire. Une plante nue,
+        gelée ou à l'ombre donne ce qu'elle a réellement payé.
 
         Borne (anti-emballement, piège n°1) : le dépôt de microbiome décroît à
         mesure que le microbiome local sature (×(1 − micro_norm)). La boucle
@@ -116,7 +119,7 @@ class ApportsMixin:
             # health_factor = plant.vitalite
             # photo = light * leaf_factor * health_factor
             leaf_factor = min(1.0, len(plant.foliar_plots) / 5.0)
-            photo = (leaf_factor * plant.part_racinaire
+            photo = (leaf_factor * (plant.part_racinaire - plant.sucres_reseau[1])
                      / (K_EXSUD * EXSUD_REGIME_REF
                         * parametres_bilan(plant.plant_class)["photo_max"]))
             if photo <= 0.0:

@@ -34,7 +34,8 @@ from math import fsum, pi
 from constants import PLOT_CM
 from fields.ecofields.constants import ABRI_HAUTEUR_MIN_CM
 from fields.ecofields.uptake import facteur_racinaire, frein_secheresse, myco_effectif
-from fields.sous_sol import etages_de, lire_eau, moyenne_racines, racines_de, servir_eau
+from fields.sous_sol import (etages_de, gene_du_reseau, lire_eau, racines_de,
+                             reseau_sous_racines, servir_eau)
 from fields.sous_sol.eau import RYTHME, etp, vent_seche
 from .transpiration import facteur_transpiration
 
@@ -78,13 +79,14 @@ def _part_d_air(couronnes: list) -> list[float]:
 
 
 def _racines_restantes(plant, eco) -> float:
-    """Ce qui reste de racines qui boivent : ni rongées, ni pourries."""
+    """Ce qui reste de racines qui boivent : ni rongées, ni pourries. Le réseau des racines
+    en remplace une part, là où il vit."""
     reste = 1.0 - plant.pourriture_memory
     ronge = plant.root_herbivory_memory
     if ronge > 0.0:
-        reseau = moyenne_racines(plant, eco, lambda chez, r, c: chez.mycelium.data[r][c])
         reste *= facteur_racinaire(ronge, plant.plant_class.root_loss_tolerance_base,
-                                   myco_effectif(reseau, plant.gene("mycorhization")))
+                                   myco_effectif(reseau_sous_racines(plant, eco),
+                                                 gene_du_reseau(plant)))
     return reste
 
 

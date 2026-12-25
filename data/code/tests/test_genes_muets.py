@@ -15,7 +15,7 @@ Lancement (depuis data/code/) : python3 -m tests.test_genes_muets
 import sys
 
 from plants import (PlantInstance, PoaAnnua, Tomato, Bean, Phacelia, Nettle,
-                    Basil, Carrot, Clover)
+                    Basil, Carrot, Clover, Mustard)
 from plants.caracteres import CARACTERES_COUTEUX, couteux_exprimes, neutre
 from sim.engine.decompo import feconder
 
@@ -53,6 +53,9 @@ def test_cout_muet():
           _p(Carrot, allelopathie=1.6).cout_genetique() == 1.0)
     check("basilic (exsudat) paie son allelopathie",
           _p(Basil, allelopathie=1.6).cout_genetique() < 1.0)
+    check("moutarde, qui n'héberge pas le réseau : mycorhization gratuite",
+          _p(Mustard, mycorhization=1.6).cout_genetique() == 1.0
+          > _p(Clover, mycorhization=1.6).cout_genetique())
     check("trèfle non tropical : limite_froid gratuite",
           _p(Clover, limite_froid=3.0).cout_genetique() == 1.0)
     check("tomate tropicale : limite_froid coûte",
