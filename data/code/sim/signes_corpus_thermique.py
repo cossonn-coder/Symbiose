@@ -49,7 +49,7 @@ SIGNES_THERMIQUES: dict[str, dict] = {
             _I: "{e} {l} vire au violet : elle a accumulé le froid des nuits, et ses pigments la protègent — elle tient, mais elle est à la limite.",
         },
         "fiche": {
-            1: "Le limbe se teinte de violet ou de pourpre, surtout au revers et sur les nervures, après plusieurs nuits fraîches.",
+            1: "Le limbe se teinte de violet, surtout au revers et sur les nervures, après plusieurs nuits fraîches.",
             2: "Froid prolongé : la plante fabrique des anthocyanes, pigments qui la protègent quand le froid freine sa photosynthèse. Un signe d'endurance, pas encore de blessure.",
             3: "Une plante qui violit endure : un sol couvert, un abri du vent du nord, une lisière, lui donnent les quelques degrés qui la font passer.",
         },

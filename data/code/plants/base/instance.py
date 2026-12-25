@@ -213,14 +213,18 @@ class PlantInstance:
     # mémoïsation. Écrit et lu par `fields.sous_sol.racines_de` seul. Hors `_PLANT_ATTRS`.
     _racines: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # Nourriture RESSENTIE (sous-sol commun ②) : (facteur de croissance, nutriment limitant,
-    # parts N/P/K trouvées), mesurée pour tout le jardin juste après le prélèvement de la
-    # semaine (`sim/engine/prelevement.py`). Le facteur est lu plus tard dans le tick par la
-    # croissance, les parts par le pont (⑤). None = jamais prélevé (plante née ce tick,
-    # plante en pot). Hors `_PLANT_ATTRS`.
+    # parts N/P/K trouvées, phosphore de la même terre une fois douce), mesurée pour tout le
+    # jardin juste après le prélèvement de la semaine (`sim/engine/prelevement.py`). Le
+    # facteur est lu plus tard dans le tick par la croissance, les parts par le pont (⑤).
+    # None = jamais prélevé (plante née ce tick, plante en pot). Hors `_PLANT_ATTRS`.
     nutrition_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # Le reste de ce que les racines RESSENTENT, mesuré au même moment (sous-sol commun ③) :
     # (allélopathie effective, pression parasite). Mêmes lecteur, None et statut.
     terre_sentie: tuple | None = field(default=None, init=False, compare=False, repr=False)
+    # PHOSPHORE des dernières semaines (nourriture et racines ②) : (part reçue, part de la
+    # même terre une fois douce), glissantes. Écrit par `prelevement.retenir_phosphore`, lu
+    # par le signe `pourpre`. None = jamais mesuré, ou sans feuilles. Hors `_PLANT_ATTRS`.
+    phosphore_memoire: tuple | None = field(default=None, init=False, compare=False, repr=False)
     # EAU REÇUE cette semaine (trois profondeurs ③), en part de sa demande [0-1] : posée par
     # `sim/engine/boire.py`, lue par `eau_percue` et par le signe de soif. None = jamais
     # servie par le sous-sol (pot, plante née ce tick) → lecture au pied. Hors `_PLANT_ATTRS`.

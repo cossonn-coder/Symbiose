@@ -15,7 +15,11 @@ appauvrit donc l'herbe, dont les racines sont en haut, avant l'arbre.
   - la roche rend un peu de tout, de plus en plus lentement en descendant (`RETOUR`), et
     jamais plus que sa part d'équilibre. Un étage enrichi par la pluie n'est pas rabattu ;
   - RIEN NE SE CRÉE : ce que le haut perd, le milieu le reçoit ; ce qui sort par le fond
-    est rendu par `descendre`, pour qui veut faire les comptes.
+    est rendu par `descendre`, pour qui veut faire les comptes ;
+  - une terre FROIDE tient son phosphore (DEC-28). Il y est, mais il n'avance presque plus
+    vers les racines, qui poussent peu et le trouvent mal ; l'azote et le potassium, eux,
+    suivent l'eau. Le frein ne joue qu'en haut : la température du dessous n'est pas
+    simulée, et elle varie bien moins.
 
 L'ÉTAT tient dans `eco.mineraux[étage][minéral][r][c]`, dans l'unité de `eco.n` : étage 0 =
 milieu, 1 = fond ; minéral 0 = N, 1 = P, 2 = K. Un pot en porte un aussi, comme pour
@@ -29,6 +33,7 @@ semaine par étage.
 
 from __future__ import annotations
 from functools import lru_cache
+from math import fsum
 
 from fields.ecofields.nutriments import equilibre_roche, recharge
 
@@ -42,6 +47,11 @@ RETOUR = ((0.022, 0.009, 0.018), (0.007, 0.003, 0.006))
 # fond. Azote : l'essai. Potassium : la même chose, dans le rapport qu'ils ont en haut
 # (`LEACHING`, 0,05 pour 0,12) [supposé]. Phosphore : il ne bouge plus.
 DESCENTE = (0.03, 0.0, 0.0125)
+# Phosphore du haut et froid de la terre : au-dessus de `TERRE_DOUCE` rien ne freine la
+# prise ; elle baisse régulièrement jusqu'à `TERRE_FROIDE`, puis ne descend plus sous
+# `PRISE_AU_FROID` [plancher supposé, essayé]. En °C, sur `eco.temperature_sol`.
+TERRE_FROIDE, TERRE_DOUCE = 5.0, 13.0
+PRISE_AU_FROID = 0.3
 
 
 @lru_cache(maxsize=None)
@@ -94,6 +104,22 @@ def remplir(mineraux: list, n: float, p: float, k: float) -> None:
         for grille, x in zip(etage, (n, p, k)):
             for ligne in grille:
                 ligne[:] = [x] * len(ligne)
+
+
+# --- Le froid et le phosphore ----------------------------------------------------------
+def prise_a_froid(temperature: float) -> float:
+    """Part de son phosphore qu'une terre à cette température laisse prendre : 1 dès
+    `TERRE_DOUCE`, `PRISE_AU_FROID` à `TERRE_FROIDE` et en dessous."""
+    part = (temperature - TERRE_FROIDE) / (TERRE_DOUCE - TERRE_FROIDE)
+    return PRISE_AU_FROID + (1.0 - PRISE_AU_FROID) * max(0.0, min(1.0, part))
+
+
+def prise_moyenne(ecos) -> float:
+    """La même, en moyenne sur ces tuiles : celle de la terre hors tuile, qui n'a pas de
+    température à elle. Somme exacte : l'ordre des tuiles ne décide rien."""
+    prises = [prise_a_froid(t) for eco in ecos for ligne in eco.temperature_sol.data
+              for t in ligne]
+    return fsum(prises) / len(prises) if prises else 1.0
 
 
 # --- La terre hors des tuiles ----------------------------------------------------------

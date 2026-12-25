@@ -38,10 +38,12 @@ import math
 #   chlorose  : CHLOROSE_PH / SEUIL_ACIDOPHILE — miroir de vigueur_plante.qi_local
 #   asphyxie  : ASPHYXIE_HEALTH_SEUIL — seuil de la voie santé (mortalite.py)
 #   senescence: onset_senescence (sim/tempo, autour de SENESCENCE_ONSET) — mortalite.py
+#   pourpre   : NUTRITION_SEUIL_PLEIN — satisfaction sous laquelle la faim freine
 #   chlorose plein : PH_MAX — plafond physique du champ pH (rampe 7.6 → 8.5)
 from fields.ecofields import (CHLOROSE_PH, SEUIL_ACIDOPHILE, PH_MAX,
                              ASPHYXIE_HEALTH_SEUIL)
 from fields.sous_sol import PH_HORS, moyenne_racines
+from sim.nutrition_plante import NUTRITION_SEUIL_PLEIN
 # Début PROPRE du déclin sénescent : MÊME conversion que le moteur (D139 ③).
 from sim.tempo import onset_senescence
 # Mêmes seuils que la mécanique de DÉGÂT correspondante (sim, même couche) :
@@ -77,6 +79,13 @@ RONGEUR_RACINAIRE_FLOOR = 0.05
 SOIF_VISIBLE = 0.4
 SOIF_PLEINE = 0.7
 
+# Part de phosphore reçue où les feuilles commencent à virer au pourpre : celle où la
+# croissance d'une plante qui réclame surtout du phosphore se met à ralentir. En dessous
+# de `POURPRE_PLEIN` elles le sont tout à fait [calé au banc, plantains sortis d'hiver,
+# 3 graines].
+POURPRE_NAIT = NUTRITION_SEUIL_PLEIN
+POURPRE_PLEIN = 0.3
+
 
 def _ramp(mesure: float, apparition: float, plein: float) -> float:
     """Rampe linéaire bornée [0,1] : 0 sous `apparition`, 1 à `plein` (§2.4).
@@ -109,6 +118,32 @@ def chlorose(plant, eco, saison) -> float:
     if cls.ph_opt >= SEUIL_ACIDOPHILE:
         return 0.0
     return _ramp(ph_racines(plant, eco), CHLOROSE_PH, PH_MAX)
+
+
+def pourpre(plant, eco, saison) -> float:
+    """Feuilles POURPRES : la plante n'a pas son phosphore (DEC-28). Lit ce qu'elle en a
+    VRAIMENT reçu ces dernières semaines (`plant.phosphore_memoire`, écrite par le tick
+    juste après le prélèvement) : le signe a donc deux causes, terre froide ou terre
+    pauvre, et ne sait pas laquelle. C'est au jardinier de le voir : au printemps, le
+    pourpre du froid s'en va tout seul, celui de la faim reste. `cause_pourpre` le dit à
+    qui a appris le signe.
+
+    📖 Un semis pourpre pousse déjà moins vite : à cet âge, c'est surtout du phosphore
+    qu'il réclame. Une adulte pourpre, non, ou plus tard : elle réclame surtout de l'azote,
+    et la couleur avertit. Sans feuilles, en pot ou jamais mesurée : rien à voir."""
+    if plant.phosphore_memoire is None:
+        return 0.0
+    return _ramp(1.0 - plant.phosphore_memoire[0], 1.0 - POURPRE_NAIT, 1.0 - POURPRE_PLEIN)
+
+
+def cause_pourpre(plant) -> str | None:
+    """Pourquoi elle est pourpre : `froid` si la même terre, une fois douce, lui suffirait ;
+    `pauvre` sinon, même par temps froid, car le beau temps n'y changera rien. None si elle
+    n'est pas pourpre. Même mémoire et même seuil que le signe : les deux ne peuvent pas se
+    contredire. Phrases : `signes_corpus.VOIX_POURPRE`."""
+    if pourpre(plant, None, None) <= 0.0:
+        return None
+    return "froid" if plant.phosphore_memoire[1] >= POURPRE_NAIT else "pauvre"
 
 
 def secheresse(plant, eco, saison) -> float:
@@ -241,6 +276,7 @@ def acclimatation(plant, eco, saison) -> float:
 # s'ajouteront ici sans toucher le schéma snapshot — §7).
 DETECTEURS = (
     ("chlorose", chlorose),
+    ("pourpre", pourpre),
     ("secheresse", secheresse),
     ("asphyxie", asphyxie),
     ("ravageurs", ravageurs),
@@ -268,7 +304,7 @@ PRIORITE = {
     # après le gel (même famille, plus lent) ; BRÛLURE (échaudage) dégât aigu de
     # canicule, rangée près de la sécheresse dont elle est le prolongement au soleil.
     "froid": 4.5, "brulure": 1.5,
-    "grele": 5, "chlorose": 6, "ombre": 7, "senescence": 8,
+    "grele": 5, "chlorose": 6, "pourpre": 6.5, "ombre": 7, "senescence": 8,
     # L'acclimatation est une RÉPONSE (durcissement), pas une souffrance : à
     # intensité égale on montre toujours d'abord le signe de DÉGÂT, le durcissement
     # en dernier (le moins urgent à diagnostiquer).

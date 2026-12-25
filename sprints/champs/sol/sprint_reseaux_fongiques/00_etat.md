@@ -21,6 +21,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 4 sur 6, après `sprint_n
 
 ## Ajout du 2026-12-25 (DEC-44, à intégrer aux kickoffs à la prochaine relecture)
 Au dernier tronçon qui re-fige le golden : refaire le relevé du pommier de la tuile S (nourriture au plus bas en cinq ans, `growth_factor` la cinquième année, graines 42, 7, 2026 ; méthode et chiffres dans `sprint_nourriture_racines/00_etat.md`, en tête). S'il reste sous 0,6 sur une graine, `TERRE_HORS_TUILE[ALLEE]` (`fields/sous_sol/cellules.py`) passe de 0,4 à 0,6 pour les minéraux, et EX-5 se rejoue.
+Même relevé pour le pourpre (DEC-45) : part des plantes en feuilles pourpres au deuxième été, avec et sans trèfle ni bambou ; 51, 42 et 56 % avant ce sprint [graines 42, 7, 2026].
 
 ## §REPRISE
 Rien de codé. Prochain geste : tronçon 01, une fois `sprint_nourriture_racines` conforme.

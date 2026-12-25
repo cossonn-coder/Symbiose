@@ -183,7 +183,7 @@ def _tout(eng):
     """État complet : plantes, champs, faune, terre hors tuile."""
     etat = {t.tile_id: ([(p.name, p.position, p.reserves, p.growth_factor, p.feuillage,
                           p.nutrition_sentie, p.terre_sentie, p.root_herbivory_memory,
-                          p.eau_recue)
+                          p.eau_recue, p.phosphore_memoire)
                          for p in t.plants],
                         [eng._eco(t).get_field(nom).data for nom in CHAMPS]
                         + [eng._eco(t).mm_milieu, eng._eco(t).mm_fond, eng._eco(t).mineraux],

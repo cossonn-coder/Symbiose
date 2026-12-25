@@ -8,7 +8,7 @@ signe ou d'une bête AVANT de l'avoir appris, et ce qu'il en comprend APRÈS. Lu
 `sim/signes.py` (observation, « appris »), `sim/carnet.py` (gabarits de la note) et
 `sim/encyclopedie.py` (fiche « signe »). Jamais lu par le tick → golden NEUTRE.
 
-Pour chacun des 14 signes de `sim/semiologie.py` (9 détecteurs chroniques, dont l'oïdium +
+Pour chacun des 15 signes de `sim/semiologie.py` (10 détecteurs chroniques, dont l'oïdium +
 5 marques événementielles maladie/gel/grele/froid/brulure) et des 6 paliers de
 posture thermique (`sim/engine/posture_thermique.py`, corpus `signes_corpus_thermique`) :
   - `vu`      : ce qu'on VOIT, sans la cause (info-bulle descriptive, philo #5).
@@ -53,6 +53,22 @@ SIGNES: dict[str, dict] = {
             1: "Le limbe pâlit puis jaunit entre les nervures, qui gardent leur vert : un réseau vert sur fond jaune.",
             2: "Chlorose ferrique : dans un sol au pH trop élevé, le fer devient insoluble ; la plante en manque pour fabriquer sa chlorophylle, d'abord sur les jeunes feuilles. Les acidophiles y sont les plus sensibles.",
             3: "On n'acidifie pas une plante : on fait évoluer le sol. Litière d'aiguilles, compost mûr et matière organique abaissent lentement le pH ; ailleurs, on laisse la place aux espèces qui aiment la chaux.",
+        },
+    },
+    # Pourpre (nourriture et racines ②, DEC-28) : une couleur, deux causes. À ne pas mêler
+    # au palier `violace` (froid de l'AIR, corpus thermique) : là les feuilles pendent et sont
+    # violettes, ici elles restent dressées et sont pourpres.
+    "pourpre": {
+        "vu": "feuilles pourpres, bien dressées",
+        "concept": "sol",
+        "carnet": {
+            _D: "J'ai vu des feuilles pourpres, bien dressées, sur {e} {l}, semaine {s}.",
+            _I: "{e} {l} n'a pas son phosphore : si la terre est froide, elle reverdira avec les beaux jours ; sinon, c'est que cette terre n'en a plus assez.",
+        },
+        "fiche": {
+            1: "Les feuilles foncent puis virent au pourpre, les plus vieilles d'abord, sans tache ni trou. Elles restent dressées : celles que l'air froid teinte de violet, elles, pendent.",
+            2: "Manque de phosphore : la plante pousse au ralenti, et les sucres qu'elle n'emploie plus se changent en pigments rouges. Une terre froide retient son phosphore et les racines y avancent à peine : ce pourpre-là s'en va quand elle se réchauffe. Une terre vidée n'en a plus à donner : celui-là reste.",
+            3: "On attend, ou l'on nourrit la terre. Au printemps, la laisser prendre le soleil : une litière épaisse la garde froide. Si le pourpre tient encore à la belle saison, compost mûr et feuilles mortes rendent du phosphore, et les champignons des racines vont le chercher plus loin quand on ne les dérange pas.",
         },
     },
     "secheresse": {
@@ -308,6 +324,14 @@ VOIX_CAUSE: dict[str, str] = {
 # Voix de la SOIF PROFONDE (trois profondeurs ⑤) : ajoutée au signe `secheresse` quand la
 # terre n'a plus d'eau en bas non plus. Le fait vient du pont (`plants[].soif_fond`).
 VOIX_SOIF_FOND = "la terre est sèche jusqu'au fond"
+
+# Voix du POURPRE (nourriture et racines ②) : ajoutée au signe `pourpre` une fois appris.
+# La clé est choisie par `sim/semiologie.cause_pourpre`. Sans temps de verbe : la couleur
+# reste quelques semaines après que la terre s'est réchauffée.
+VOIX_POURPRE: dict[str, str] = {
+    "froid":  "privée de phosphore par une terre froide",
+    "pauvre": "privée de phosphore par une terre qui en manque",
+}
 
 # ABONDANCE d'une bête = nombre d'individus de l'espèce VUS dans le plot (peintre
 # `peindre_presence` : jusqu'à 6 en grappe pour les coloniales). Bornes : 1 → seule ;

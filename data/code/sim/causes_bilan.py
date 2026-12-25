@@ -32,8 +32,8 @@ from sim.tempo import declin_senescent
 from fields.ecofields import ASPHYXIE_HEALTH_SEUIL
 
 # Cause de mort du carnet (clés de `carnet.CONCEPT_DE[("mort", …)]`) pour chaque trace
-# que le stress laisse sur la plante. Absents : chlorose (carence, ne retire rien),
-# sénescence (sa mort a sa propre ligne), acclimatation (une réponse, pas un dégât).
+# que le stress laisse sur la plante. Absents : chlorose et pourpre (carences, ne retirent
+# rien), sénescence (sa mort a sa propre ligne), acclimatation (une réponse, pas un dégât).
 CAUSE_DE_SIGNE: dict[str, str] = {
     "secheresse": "secheresse", "brulure": "secheresse",
     "asphyxie": "asphyxie",

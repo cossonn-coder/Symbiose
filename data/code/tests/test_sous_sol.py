@@ -182,7 +182,7 @@ def test_hors_tuile():
     sol = sous_sol_du_monde(eng.game_state)
     n = sol.cellule(2, -1)
     # Nourriture et racines ① : trois étages, chacun rapporté à l'équilibre du haut.
-    *etages, reseau, n_etages = sol.richesse(n)
+    *etages, reseau, n_etages, _ = sol.richesse(n)
     lu = [x for etage in etages for x in etage]
     check("sans ceinture : prairie, une terre ordinaire à ses trois étages",
           (reseau, n_etages) == (0.0, 3)
@@ -354,6 +354,7 @@ def test_pots():
     eco.profil = ("terre", "roche", "roche")      # un seul étage à racines, comme un pot
     eco.mycelium.set(2, 2, 0.4)
     eco.humidite.set(2, 2, 2.6)
+    eco.temperature_sol.fill(20.0)      # terre douce : le froid ne freine que la pleine terre
     avant = [eco.get_field(nom).at_plot(2, 2) for nom in RESSOURCES]
     _demandes(eng)
     jardin = [a - eco.get_field(nom).at_plot(2, 2) for a, nom in zip(avant, RESSOURCES)]

@@ -39,6 +39,9 @@ le fond le quart, donc un arbre trouve un peu moins qu'une herbe dans une terre 
 bien plus dans une terre dont le dessus est vidé. Hors tuile, chaque étage se rapporte à
 une terre ordinaire : la pauvreté d'une allée se sent.
 
+Terre froide (DEC-28) : en haut, le phosphore compte pour ce que le froid en laisse prendre
+(`fields/sous_sol/mineraux.prise_a_froid`). La plante en manque alors même s'il est là.
+
 Carnivore : N ignoré (son azote vient des proies, miroir de `qi_local`). Mycorhize :
 le P effectivement prélevable en haut est amplifié (miroir de `plant_uptake`/`qi_local`).
 
@@ -64,11 +67,14 @@ _NUTRIMENTS = ("N", "P", "K")
 
 
 def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
-    """(facteur ∈ [PLANCHER, 1], nutriment limitant ou None si pleine nutrition, parts).
+    """(facteur ∈ [PLANCHER, 1], nutriment limitant ou None si pleine nutrition, parts,
+    phosphore en terre douce).
 
     `parts` = les trois `ratio_i` ci-dessus, (N, P, K) ∈ [0, 1] : ce que la plante trouve
     de chaque minéral sous ses racines, montré par le pont (`nourriture`). None si elle ne
-    demande rien à ce stade.
+    demande rien à ce stade. Le quatrième nombre est la part de phosphore qu'elle trouverait
+    dans la même terre une fois réchauffée : il dit si c'est le froid ou la terre qui
+    l'en prive. None avec `parts`.
 
     `releve` : richesse des cellules déjà lues, `{cellule: richesse}`, complété ici. Un
     balayage de tout le jardin sur un sol qui ne bouge pas le partage entre plantes
@@ -78,22 +84,24 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
         besoins["N"] = 0.0
     b_max = max(besoins.values())
     if b_max <= 0.0:                       # stade sans besoin : rien ne limite
-        return 1.0, None, None
+        return 1.0, None, None, None
     releve = {} if releve is None else releve
-    n_tot = p_tot = k_tot = 0.0
+    n_tot = p_tot = k_tot = p_retenu = 0.0
     gm = plant.gene("mycorhization")
     possibles = racines_possibles(plant.plant_class.racines_etages)
     for cellule, poids in racines_de(plant, eco):
         terre = releve.get(cellule)
         if terre is None:
             terre = releve[cellule] = eco.sous_sol.sous_sol.richesse(cellule)
-        (n0, p0, k0), (n1, p1, k1), (n2, p2, k2), reseau, etages = terre
+        (n0, p0, k0), (n1, p1, k1), (n2, p2, k2), reseau, etages, froid = terre
         g0, g1, g2 = possibles[etages]
         p0 *= 1.0 + MYCO_P_BONUS * myco_effectif(reseau, gm)  # × gène mycorhization (D139 ④)
         n_tot += poids * (g0 * n0 + g1 * n1 + g2 * n2)
         p_tot += poids * (g0 * p0 + g1 * p1 + g2 * p2)
         k_tot += poids * (g0 * k0 + g1 * k1 + g2 * k2)
-    parts = min(1.0, n_tot), min(1.0, p_tot), min(1.0, k_tot)
+        p_retenu += poids * g0 * p0 * (1.0 - froid)              # ce que le froid garde
+    parts = min(1.0, n_tot), min(1.0, p_tot - p_retenu), min(1.0, k_tot)
+    terre_douce = min(1.0, p_tot)
     s, limitant = 1.0, None
     for nut, ratio in zip(_NUTRIMENTS, parts):
         if besoins[nut] <= 0.0:
@@ -103,8 +111,8 @@ def nutrition_plante(plant, eco, releve: dict | None = None) -> tuple:
             s, limitant = sat, nut
     rampe = min(1.0, s / NUTRITION_SEUIL_PLEIN)
     if rampe >= 1.0:
-        return 1.0, None, parts
-    return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant, parts
+        return 1.0, None, parts, terre_douce
+    return NUTRITION_PLANCHER + (1.0 - NUTRITION_PLANCHER) * rampe, limitant, parts, terre_douce
 
 
 def facteur_nutrition(plant, eco) -> float:

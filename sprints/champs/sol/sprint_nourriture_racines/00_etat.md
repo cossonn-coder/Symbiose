@@ -1,4 +1,9 @@
 # Sprint NOURRITURE ET RACINES — état
+> **À DIRE À NICO (trouvé au 02, rien n'a été réglé) : au jardin, une partie du pourpre ne s'en va pas.** Au deuxième été, 51, 42 et 56 % des plantes en feuilles sont encore pourpres [graines 42, 7, 2026, une partie chacune, automate éteint, plantes-semaines]. UC-6 promet un pourpre de printemps qui s'en va.
+> - **Celui du froid s'en va bien** : 63, 81 et 85 % des plantes en semaine 1 de l'an 2, puis 2, 1 et 8 % en semaine 12 [mêmes parties]. Celui de l'été dit la faim : la terre du haut n'a plus assez de phosphore. Sans aucun froid, l'été serait le même : 47, 50 et 67 % [mêmes graines, frein coupé].
+> - **C'est surtout le trèfle** : 53 à 68 % des plantes de cet été-là, pourpres à 71, 72 et 80 %. Sans lui ni le bambou, il reste 14, 5 et 12 % [mêmes parties, 60 à 87 plantes].
+> - **L'hiver, toutes les plantes qui gardent leurs feuilles sont pourpres** : 99,6 à 100 %, les deux hivers. La vue ne montre qu'une couleur : dès le 05, le pourpre y cachera le voile cireux de l'endurcissement sur 95 à 98 % des plantes, et au deuxième été le pied rongé par le campagnol sur 24 à 25 % [mêmes parties]. **Tranché par DEC-45** (conseil suivi sans Nico) : le calcul reste, l'ordre d'affichage est au 05.
+>
 > **À DIRE À NICO (trouvé au 01, rien n'a été réglé) : le pommier du bord descend sous 0,6.** Dans le jardin, le pommier de la tuile S a un quart de ses racines sous l'allée. Sa nourriture tombe à 0,59, 0,56 et 0,68 au plus bas en cinq ans, contre 0,70, 0,68 et 0,80 avant [graines 42, 7, 2026, une partie chacune].
 > Il vit, mais pousse moins : 0,71, 0,70 et 0,76 de sa vitesse la cinquième année, contre 0,85, 0,91 et 0,89. C'est le phosphore qui lui manque. **La cause est l'allée pauvre, presque seule** : la même terre à trois étages, avec l'allée lue pleine comme avant, le laisse à 0,71, 0,69 et 0,90 au plus bas [trois ans, mêmes graines ; avec l'allée pauvre, 0,59, 0,56 et 0,76 sur les mêmes trois ans].
 > DEC-14 veut que l'allée pauvre se sente ; UC-1 promet qu'un arbre n'est pas affamé du seul fait d'être au bord. **Tranché par DEC-44** (conseil suivi sans Nico) : on garde 0,4, on remesure après `sprint_reseaux_fongiques`, et l'allée passe à 0,6 s'il reste sous 0,6. Ne rien régler ici.
@@ -10,12 +15,16 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs
 | | Kickoff | Golden | État |
 |---|---|---|---|
 | 01 | `01_mineraux_trois_etages.md` | re-figé `cc4d916c…` | fait |
-| 02 | `02_froid_et_pourpre.md` | re-figé, annoncé | à faire |
+| 02 | `02_froid_et_pourpre.md` | re-figé `b154a118…` | fait |
 | 03 | `03_racines_vivantes_et_gene.md` | re-figé, annoncé | à faire |
 | 04 | `04_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 05 | `05_vue_godot.md` | INCHANGÉ | à faire |
 
 Strictement en série : chacun lit le précédent. L'empreinte de `test_population` bougera sans doute avec le golden aux 01, 02 et 03, comme au sprint d'avant : la re-figer avec sa raison, et la donner ici.
+
+## Valeurs après le 02
+**Golden `b154a118…`** (était `cc4d916c…`), **population `69769b6d…`** (était `385eacbd…`), vigueur 137/137 inchangée, pont `0.6.54` inchangé.
+Raison des deux : une terre sous 13 °C laisse prendre moins de phosphore en haut. Vérifié : avec ce frein coupé, le code du 02 redonne les deux anciennes empreintes.
 
 ## Valeurs après le 01
 **Golden `cc4d916c…`** (était `2ec91ffb…`), **population `385eacbd…`** (était `db6b2784…`), vigueur 137/137 inchangée, pont `0.6.54` inchangé.
@@ -37,6 +46,45 @@ Ordre du tick (`sim/engine/boucle.py`) : la nourriture tenue d'un banc (`richess
 - `SousSol` : `mineraux(cellule)` = trois (N, P, K) bruts ; `richesse(cellule)` = trois (N, P, K) rapportés à l'équilibre du HAUT, le réseau de champignons, le nombre d'étages à racines ; `chimie(cellule)` = vie du sol, champignons, acidité, en haut seulement ; `etages(cellule)` = 1 à 3, et 1 dans un pot.
 - Une demande porte **dix nombres** : les quatre `RESSOURCES` du haut, puis N, P, K du milieu, puis N, P, K du fond. `racines_possibles` vit maintenant dans `cellules.py` : `nutrition_plante` en a besoin, et l'importer du moteur faisait une boucle.
 - Ordre d'une semaine : l'eau descend et emporte du milieu au fond, puis dehors (`eau.py`) ; ensuite le haut est lessivé et dépose au milieu (`matiere_organique.py`). Un minéral descend donc d'un étage par semaine au plus.
+
+## Ce que le 02 a posé (à lire avant le 03, le 04 et le 05)
+- **Le frein** : `mineraux.prise_a_froid(température)`, 0,3 à 5 °C et moins, 1 dès 13 °C. `SousSol.froid(cellule)` le lit pour une cellule : moyenne des tuiles hors tuile, 1 dans un pot. Il joue dans la demande (`Partage._terre`) et dans `nutrition_plante`.
+- `richesse(cellule)` rend un **sixième nombre**, ce frein, et laisse le phosphore brut : au lecteur de l'appliquer. `nutrition_plante` rend un **quatrième nombre**, le phosphore que donnerait la même terre une fois douce.
+- **La mémoire** : `plant.phosphore_memoire` = (part reçue, part de la même terre une fois douce), un tiers de l'écart par semaine (`MEMOIRE_PHOSPHORE` 0,35), écrite par `prelevement.retenir_phosphore`. None sans feuilles, en pot, ou avant le premier tick.
+- **Le signe** `pourpre` (`sim/semiologie.py`) naît à 0,6 de phosphore reçu et il est plein à 0,3. **Sa cause** : `cause_pourpre(plant)`, `"froid"`, `"pauvre"` ou None. « Pauvre » l'emporte quand les deux jouent : le beau temps n'y changerait rien. Phrases : `signes_corpus.VOIX_POURPRE`.
+- **Pour le 04** : le pont émet déjà le signe dans `leaf_symptoms` et sa fiche dans `legende`. Restent `cause_pourpre`, `VOIX_POURPRE` et la note de `version.py`. Le banc `phosphore` peut reprendre `_deux_carres` de `tests/test_pourpre.py`.
+- **Pour le 05** : tant que la vue n'a pas la teinte, elle ignore ce signe, dessin et info-bulle. Rien ne change donc encore à l'écran.
+
+## Écarts au kickoff 02
+- **Le signe naît à 0,6 et non vers 0,65** : c'est le seuil où la faim commence à freiner la croissance (`NUTRITION_SEUIL_PLEIN`), lu et non recopié. Le reçu descend plus bas que prévu au banc, 0,38 en semaine 2 au lieu de 0,52, et 0,6 laisse plus de marge en semaine 20 [neuf plantains, graines 42, 7, 2026].
+- **Le frein sort de `richesse` à part**, au lieu d'y être déjà appliqué : c'est ce qui permet de dire la cause sans refaire le calcul.
+- **La mémoire garde deux nombres.** Avec un seul, une terre vidée qu'on nourrit en juillet aurait fait dire « terre froide » pendant qu'elle reverdit.
+- **Une phrase corrigée** (`voix_etres_corpus.py`) : « il n'y en a presque plus » devient « il ne m'en vient presque plus ». Sous une terre froide, le phosphore est là.
+- `qi_local`, qui règle ce que rend une feuille ou un fruit mangé, ne suit PAS le froid : le kickoff ne le demande pas, et le joueur y perdrait.
+- `test_sous_sol` comparait le jardin à un pot dans une terre à 11 °C : la terre y est maintenant à 20 °C, puisque le froid ne freine que la pleine terre. Aucun seuil n'a bougé.
+
+## Mesures du 02
+**EX-20 au banc** [neuf plantains par carré, terre franche ouverte à 0 °C, graines 42, 7, 2026, une partie chacune] : en terre riche, 9 sur 9 pourpres dès la semaine 2, plus aucun dès les semaines 7, 6 et 6, ni en semaine 20 (reçu 0,71, pour un signe qui naît à 0,6). En terre pauvre, 9 sur 9 encore pourpres en semaine 20, à plein (reçu 0,23).
+Il n'a pas fallu appauvrir le milieu ni le fond. La graine n'y change presque rien : c'est à peu près une seule mesure.
+
+**EX-20 au jardin** [`full`, automate éteint, deux ans, graines 42 / 7 / 2026, une partie chacune ; part des plantes en feuilles, plantes-semaines] :
+| | pourpres | terre froide | terre pauvre | dont franchement pourpres (moitié et plus) | le pourpre serait la couleur montrée, à la place d'une autre |
+|---|---|---|---|---|---|
+| premier printemps (dès la semaine 10) et premier été | 0 % | 0 | 0 | 0 | 0 |
+| premier automne | 38 / 36 / 48 % | 27 / 28 / 45 | 11 / 7 / 3 | 19 / 18 / 30 | 25 / 23 / 35 |
+| premier hiver | 100 / 100 / 100 % | 69 / 84 / 91 | 31 / 16 / 9 | 91 / 95 / 99 | 96 / 95 / 98 |
+| deuxième printemps | 64 / 57 / 79 % | 29 / 34 / 49 | 36 / 23 / 29 | 48 / 42 / 65 | 54 / 45 / 66 |
+| … semaines 1 à 8 | 85 / 77 / 94 % | | | | |
+| **deuxième été** | **51 / 42 / 56 %** | 0 / 0 / 1 | 51 / 42 / 56 | 42 / 33 / 43 | 38 / 35 / 42 |
+| deuxième automne | 77 / 73 / 87 % | 26 / 20 / 24 | 51 / 53 / 63 | 64 / 60 / 75 | 66 / 63 / 75 |
+| deuxième hiver | 100 / 100 / 100 % | 48 / 39 / 39 | 52 / 61 / 61 | 96 / 97 / 99 | 98 / 97 / 99 |
+
+- **Ce qu'il cacherait** : l'hiver, presque toujours l'acclimatation (95 à 98 %). Au deuxième été, le pied rongé (25, 24 et 24 %), la soif (8, 5 et 4 %), l'acclimatation (6, 6 et 14 %) [mêmes parties].
+- **Terre riche en semaine 20 de l'an 2** (haut à 0,8 de l'équilibre ou plus) : 4 plantes sur 396 encore pourpres, faiblement (0,15 au plus) : lavandes, thym, consoude, qui ont plus de la moitié de leurs racines sous le haut, là où le phosphore manque. Les autres ont reverdi. Terre plus pauvre : 535 sur 616 le restent [trois graines ensemble].
+- **La pousse du printemps change à peine** : les semis gagnent 12,27, 9,23 et 10,02 cm contre 12,28, 9,27 et 10,07 sans le froid, les adultes rien de mesurable, alors que tous reçoivent un quart à un tiers de phosphore en moins [même jardin au premier jour de l'an 2, onze semaines avec puis sans le frein, 23, 30 et 39 semis, graines 42, 7, 2026]. DEC-28 voulait une pousse plus lente : elle ne se verra pas.
+- **Un peu plus de plantes au deuxième hiver**, surtout du trèfle : 466, 521 et 501 en feuilles par semaine contre 448, 480 et 424 sans le froid [mêmes graines, une partie chacune]. Cause non cherchée.
+- **Temps d'une semaine** : pas d'écart mesurable, 33,5, 34,7 et 36,0 s pour 36 semaines contre 34,2, 34,1 et 36,3 avant [graines 7, 42, 2026, les six parties lancées ensemble, une fois].
+- **Bancs déjà là** : le banc `acclimatation` ne rougit pas. Rougissent dans leurs huit premières semaines `allee`, `asphyxie_argile`, `carence_npk`, `palette_gestes`, `pluie_continue` (22 à 50 % des plantes) et, à peine, `pied_arbre` et `etalement_floraison` [graine du banc, une partie chacun].
 
 ## Écarts au kickoff 01
 - **Les flux d'eau ne sont pas gardés** : `semaine_tuile` déduit ce qui passe du milieu au fond et fait descendre les minéraux sur-le-champ. Un état de moins ; les cinq flux de `semaine_parcelle` n'ont pas bougé.
@@ -92,9 +140,9 @@ Réserves après cinq ans, N / P / K, 1 = l'équilibre du haut [moyenne de toute
 `carence_npk` a verdi au 01.
 
 ## Taille des fichiers (lignes de code, `python3 tools/compte_ldc.py <fichiers>` ; 300 = norme, 400 = plafond)
-- N'y mettre que le branchement : `serialize.py` 383, `plants/species/cultivees.py` 394, `sauvages.py` 391, `fields/ecofields/container.py` 338, `fields/ecofields/constants.py` 335, `instance.py` 304 ; en C#, `WorldView.cs` 333, `PlantRenderer.Organs.cs` 322, `PlantRenderer.cs` 310.
-- `tests/test_sous_sol.py` 313 (305 avant le 01) : une seule responsabilité, le service de la terre. Les minéraux ont leur suite, `tests/test_mineraux.py` 221.
-- De la place : `mineraux.py` 41, `matiere_organique.py` 173, `cellules.py` 240, `eau.py` 189, `prelevement.py` 86, `boire.py` 90, `nutrition_plante.py` 43, `semiologie.py` 92, `caracteres.py` 118, `racines_pont.py` 20, `eau_pont.py` 32, `bancs/sous_sol.py` 88.
+- N'y mettre que le branchement : `serialize.py` 383, `plants/species/cultivees.py` 394, `sauvages.py` 391, `fields/ecofields/container.py` 338, `fields/ecofields/constants.py` 335, `instance.py` 305 ; en C#, `WorldView.cs` 333, `PlantRenderer.Organs.cs` 322, `PlantRenderer.cs` 310.
+- `tests/test_sous_sol.py` 314 (305 avant le 01) : une seule responsabilité, le service de la terre. Les minéraux ont leur suite, `tests/test_mineraux.py` 221, le pourpre la sienne, `tests/test_pourpre.py` 186.
+- De la place : `mineraux.py` 51, `matiere_organique.py` 173, `cellules.py` 247, `eau.py` 189, `prelevement.py` 99, `boire.py` 90, `nutrition_plante.py` 45, `semiologie.py` 104, `signes_corpus.py` 271, `caracteres.py` 118, `racines_pont.py` 20, `eau_pont.py` 32, `bancs/sous_sol.py` 88.
 - Fichiers neufs à venir : `tools/simserver/mineraux_pont.py` et `bancs/racines.py` (04).
 
 ## Le jardin à l'ouverture (pour les mesures « avec les valeurs du jardin », 03 et 04)
@@ -126,5 +174,5 @@ Rien du sprint n'est déjà fait. Aucune décision contredite. Les pistes marqu�
 - **L'hiver, presque tout ce qui garde ses feuilles serait pourpre**, ce qui peut cacher les autres couleurs. Détail au 02 et au 05.
 
 ## §REPRISE
-01 codé, relu et commité le 2026-12-25. **Prochain geste : tronçon 02**, `02_froid_et_pourpre.md`, à partir du golden `cc4d916c…`.
-À porter à Nico, sans rien bloquer : le pommier du bord sous 0,6 (en tête de ce fichier) ; corriger le dessus d'une terre aide moins les arbres (DEC-43 = A).
+01 commité (`b29986cc`). 02 codé, relu et commité le 2026-12-25. **Prochain geste : tronçon 03**, `03_racines_vivantes_et_gene.md`, à partir du golden `b154a118…`.
+À porter à Nico, sans rien bloquer : le pourpre qui reste l'été et couvre tout l'hiver (en tête de ce fichier) ; le pommier du bord sous 0,6 (juste après) ; corriger le dessus d'une terre aide moins les arbres (DEC-43 = A).

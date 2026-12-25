@@ -31,7 +31,7 @@ PLANTE: dict[str, tuple[str, ...]] = {
     "attente_anonyme": ("J'attends à l'ombre. Je pousse à peine ; qu'une trouée s'ouvre et je partirai.",
                         "La lumière ne me vient qu'en miettes. Je garde mes forces et j'attends."),
     "faim": ("Il me manque {nutriment}. Le reste du sol ne sert à rien sans lui.",
-             "Je cherche {nutriment} sous moi, il n'y en a presque plus."),
+             "Je cherche {nutriment} sous moi, il ne m'en vient presque plus."),
     "ph": ("Ce sol est trop {sens} pour moi ; ce que j'y bois me nourrit mal.",
            "Je n'aime pas ce sol {sens}. Mes racines s'y refusent."),
     "allelopathie": ("Le sol a un goût amer ici : quelqu'un y laisse des poisons qui me freinent.",

@@ -33,7 +33,8 @@ from fields.ecofields.nutriments import dispo, equilibre_roche, recharge
 from fields.ecofields.uptake import FacteursSol, facteur_asphyxie
 from fields.peripherie import NORD, EST, SUD, OUEST
 from .eau import CAPACITE_CHAMP, eau_et_air, eau_hors_tuile, parts_moyennes
-from .mineraux import mineraux_hors_tuile, revenir_hors_tuile
+from .mineraux import (mineraux_hors_tuile, prise_a_froid, prise_moyenne,
+                       revenir_hors_tuile)
 from .profils import etages_a_racines
 
 # Terre hors tuile : (part de l'eau des tuiles, part de l'équilibre de la terre en minéraux)
@@ -193,7 +194,8 @@ class SousSol:
 
     def _suivre(self, ceinture) -> None:
         self.border(ceinture)
-        self._eau = parts_moyennes(f.eco for f in self.fenetres if not f.isolee)
+        ecos = [f.eco for f in self.fenetres if not f.isolee]
+        self._eau, self._froid = parts_moyennes(ecos), prise_moyenne(ecos)
 
     def terre_hors(self, cote: int | None) -> tuple[float, float]:
         """(part d'eau, part de minéraux) d'une allée ou d'un côté de la ceinture. Sans
@@ -259,11 +261,21 @@ class SousSol:
         return FacteursSol(facteur_asphyxie(eau, STRUCTURE_INIT_PAR_SOL["terre"]),
                            1.0, 1.0, _DISPO_HORS, 1.0, 0.0)
 
+    def froid(self, cellule: int) -> float:
+        """Part du phosphore du HAUT que la terre laisse prendre cette semaine (1 = terre
+        douce, `mineraux.prise_a_froid`). Hors tuile, la moyenne des tuiles. Un pot n'est
+        pas freiné : son prélèvement (`plant_uptake`) ne connaît pas le froid."""
+        if cellule >= len(self.lieux):
+            return self._froid
+        eco, r, c = self.lieux[cellule]
+        return 1.0 if eco.en_pot else prise_a_froid(eco.temperature_sol.data[r][c])
+
     def richesse(self, cellule: int) -> tuple:
         """((N, P, K) du haut, du milieu et du fond, réseau fongique brut, nombre d'étages à
-        racines). Chaque étage est rapporté à l'équilibre du HAUT de sa terre : un milieu à
-        0,5 nourrit moitié moins qu'un haut plein. Hors tuile, à celui d'une terre ORDINAIRE :
-        une allée, à 0,4, se sent donc pauvre, et une lisière de forêt, à 1,2, riche."""
+        racines, prise du phosphore du haut selon le froid : au lecteur de l'appliquer).
+        Chaque étage est rapporté à l'équilibre du HAUT de sa terre : un milieu à 0,5 nourrit
+        moitié moins qu'un haut plein. Hors tuile, à celui d'une terre ORDINAIRE : une allée,
+        à 0,4, se sent donc pauvre, et une lisière de forêt, à 1,2, riche."""
         eq, reseau = _EQUILIBRE, 0.0
         if cellule < len(self.lieux):
             eco, r, c = self.lieux[cellule]
@@ -271,7 +283,7 @@ class SousSol:
         n, p, k = eq
         (n0, p0, k0), (n1, p1, k1), (n2, p2, k2) = self.mineraux(cellule)
         return ((n0 / n, p0 / p, k0 / k), (n1 / n, p1 / p, k1 / k), (n2 / n, p2 / p, k2 / k),
-                reseau, self.etages(cellule))
+                reseau, self.etages(cellule), self.froid(cellule))
 
 
 PH_HORS = PH_PAR_SOL["terre"]      # une terre ordinaire

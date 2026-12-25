@@ -19,7 +19,8 @@ La demande de minéraux d'une plante = son besoin (stade) × le poids de ses rac
 cellule × leur part à cet étage de terre, haut, milieu ou fond, comme pour l'eau.
   - En HAUT s'ajoute ce que la terre laisse prendre : acidité, air, structure, vie du sol,
     épaisseur, champignons des racines. Facteurs du sol et de la plante sont ceux de
-    `EcoFields.plant_uptake`, qui reste le calcul des pots.
+    `EcoFields.plant_uptake`, qui reste le calcul des pots. Une terre froide freine en plus
+    la prise du phosphore (DEC-28), en pleine terre seulement.
   - DESSOUS, rien de tout cela (DEC-43) : chauler, aérer ou nourrir la vie du dessus n'aide
     que les racines du haut, 7 sur 10 pour une herbe, 5 sur 10 pour un arbre.
 Des racines rongées prennent moins aux trois étages.
@@ -38,6 +39,11 @@ from fields.sous_sol import (RESSOURCES, racines_de, racines_possibles, servir,
 from sim.nutrition_plante import nutrition_plante
 from .boire import boire
 from .racines import pression_parasite
+from .transpiration import feuillage_present
+
+# Mémoire du phosphore reçu : part de l'écart comblée chaque semaine. Une feuille garde sa
+# couleur quelques semaines ; à un tiers, la moitié du chemin est faite en deux [réglage].
+MEMOIRE_PHOSPHORE = 0.35
 
 
 class Partage:
@@ -52,6 +58,7 @@ class Partage:
     def _terre(self, cellule: int) -> tuple:
         sol = self.sous_sol.facteurs(cellule)
         n, p, k = (sol.micro * dispo * sol.epaisseur for dispo in sol.dispo)
+        p *= self.sous_sol.froid(cellule)
         terre = self._cellules[cellule] = (sol.asphyxie, n, p, k, sol.mycelium,
                                            self.sous_sol.etages(cellule), [])
         return terre
@@ -114,6 +121,7 @@ class PrelevementMixin:
             eco = self._eco(tile)
             for plant, demandes in puisage:
                 plant.nutrition_sentie = nutrition_plante(plant, eco, releve)
+                retenir_phosphore(plant, saison, week_in_year)
                 plant.terre_sentie = (allelopathie_sentie(plant, eco),
                                       pression_parasite(plant, eco))
                 ligne = _ligne(plant, racines_de(plant, eco), demandes, manques,
@@ -126,6 +134,26 @@ class PrelevementMixin:
         rien prendre encore. Rend [(plante, demandes)]."""
         return [(plant, partage.demander(plant, eco))
                 for plant in tile.plants if plant.is_alive]
+
+
+def retenir_phosphore(plant, saison: str, semaine: int) -> None:
+    """Ce que ses feuilles gardent du phosphore des dernières semaines, pour le signe
+    `pourpre` (`sim/semiologie.py`) : (part reçue, part qu'aurait donnée la même terre une
+    fois douce). Les deux suivent la même mémoire : leur écart dit la part du froid.
+
+    📖 Une feuille pourpre ne reverdit pas en un jour, et une seule nuit fraîche ne la
+    colore pas : sans mémoire, le signe clignoterait avec le temps qu'il fait. Elle part de
+    la première mesure (une plante levée dans une terre froide rougit tout de suite) et
+    s'oublie avec les feuilles : les neuves n'ont rien vécu."""
+    if feuillage_present(plant, saison, semaine) * plant.feuillage <= 0.0:
+        plant.phosphore_memoire = None
+        return
+    _, _, parts, terre_douce = plant.nutrition_sentie
+    # Un stade qui ne demande rien ne manque de rien.
+    recu = (1.0, 1.0) if parts is None else (parts[1], terre_douce)
+    avant = plant.phosphore_memoire or recu
+    plant.phosphore_memoire = tuple(a + (x - a) * MEMOIRE_PHOSPHORE
+                                    for a, x in zip(avant, recu))
 
 
 def _ligne(plant, racines, demandes, manques, bu: float) -> str | None:

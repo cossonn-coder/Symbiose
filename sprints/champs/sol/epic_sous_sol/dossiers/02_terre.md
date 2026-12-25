@@ -75,3 +75,10 @@ Aujourd'hui, une terre vidée se remplit presque seule en une saison. Avec trois
 - **Options** : A, seules les racines du haut en profitent ; B, toutes les racines, comme aujourd'hui
 - **Conseil** : A. La cendre et le compost posés en surface corrigent surtout les premiers centimètres ; l'arbre garde ainsi un sous-sol qu'on ne change pas d'un geste.
 - **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+
+### DEC-45 — Le pourpre reste l'été sur la moitié des plantes, et tout l'hiver : que montre l'écran ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : le pourpre du froid s'en va bien au printemps, comme prévu. Mais au deuxième été, 51, 42 et 56 % des plantes sont encore pourpres parce que la terre manque de phosphore, surtout le trèfle ; sans lui ni le bambou, 14, 5 et 12 % [graines 42, 7, 2026, une partie chacune]. L'hiver, toutes celles qui gardent leurs feuilles le sont. Une plante ne montre qu'une couleur : le pourpre cacherait l'hiver le voile de l'endurcissement, et l'été le pied rongé sur un quart des plantes.
+- **Options** : A, garder le calcul, qui dit vrai, mais à l'écran le pourpre passe après les signes de dégât, et après l'endurcissement en automne et en hiver ; remesurer quand les champignons apporteront du phosphore et que le trèfle sera freiné ; B, ne rougir que les plantes très affamées ; C, enrichir toute la terre en phosphore
+- **Conseil** : A. Le pourpre d'été désigne juste : c'est le trèfle qui a vidé la terre. B cacherait cette leçon, C effacerait le manque que les champignons doivent combler au sprint suivant.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.

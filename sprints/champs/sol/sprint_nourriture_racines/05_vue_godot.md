@@ -17,3 +17,7 @@ doute la 2 ou la 3 : dès la 4, la terre du banc est vers 14 °C et les feuilles
 ## Pour la recette
 Ce que le joueur perd : la nuance d'un vert ou d'un autre signe sous le pourpre, l'hiver surtout.
 UC-6, première moitié : pourpre au printemps, puis reverdi. UC-9 avec deux lignées. Combien de plantes sont pourpres l'hiver en `full` (relevé du 02) : est-ce trop ?
+
+## Ajout du 2026-12-25 : ce que le pourpre ne doit pas cacher (DEC-45)
+La vue ne montre qu'une couleur, la plus forte. Le pourpre y cède la place : toute l'année à un signe de DÉGÂT présent (soif, étouffement, chlorose, pied rongé, maladie, brûlure), et en automne et en hiver à l'endurcissement (`acclimatation`). Au printemps et l'été, face à l'endurcissement seul, le plus fort gagne.
+La règle tient dans la vue, à un seul endroit ; le pont envoie toujours tous les signes, l'info-bulle les dit tous. Preuve : compter, sur les snapshots des trois graines (deux ans), les plantes dont la couleur montrée change par rapport à avant ce sprint : pied rongé et soif, aucune ; hiver, aucune endurcie qui vire au pourpre.
