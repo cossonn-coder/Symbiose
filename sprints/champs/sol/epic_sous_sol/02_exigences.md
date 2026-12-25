@@ -597,7 +597,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 6 semaines
 - **Seuil** : eau perdue sous la canicule ≥ 1,10 fois celle du beau temps, et moins que celle du temps `sec`, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-47 — À l'abri du vent, la terre garde son eau plus longtemps
 - **Sert** : UC-3
@@ -610,7 +610,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 6 semaines
 - **Seuil** : en semaine 15, l'eau restante à l'abri ≥ 1,10 fois la même sans abri, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-48 — Sur l'argile ordinaire, les plantes n'étouffent plus
 - **Sert** : UC-4
@@ -623,7 +623,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 156 semaines, ans 2 et 3
 - **Seuil** : ≤ 10 % en moyenne sur les deux ans toutes tuiles d'argile ensemble, et ≤ 20 % sur chacune d'elles, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-49 — L'argile punit encore une très longue pluie, le sable non
 - **Sert** : UC-9
@@ -636,7 +636,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 16 semaines
 - **Seuil** : en semaine 26, argile ≥ 10 %, et sur le sable une plante au plus, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-50 — Drainer rend l'air à une terre gorgée
 - **Sert** : UC-4
@@ -649,4 +649,4 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7
 - **Durée** : 8 semaines
 - **Seuil** : juste après : entre 0,90 et 1,00 (l'eau en trop s'en va, la réserve reste) ; une semaine après : au moins 0,05 plus basse que sans le geste
-- **État** : à tester
+- **État** : passe
