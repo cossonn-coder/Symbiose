@@ -24,6 +24,12 @@ Méthode et chiffres dans `sprint_nourriture_racines/00_etat.md`, en tête. `ful
   minéraux seuls** : `TERRE_HORS_TUILE[ALLEE]`, `fields/sous_sol/cellules.py` 43, `(0.7, 0.4)` devient `(0.7, 0.6)`. À faire dans CE re-figeage : le golden a des cellules hors tuile. EX-5 se rejoue alors, et `test_mineraux` 219 est à relire.
 - **Pourpre** : part des plantes pourpres au deuxième été, avec et sans trèfle ni bambou (51, 42 et 56 % avec, 14, 5 et 12 % sans) ; part qui le MONTRE en début de printemps (38, 33 et 54 % l'an 2, 86, 83 et 84 % l'an 3) [une partie par graine].
   Si rien ne baisse, l'écrire sous « À DIRE À NICO » ; ne rien régler.
+## Avant de figer aussi : la vitesse du réseau des racines (EX-25, relevé du 01)
+Au 01, une moitié de tuile vidée en mars ne revient en 40 semaines que sur 12 tuiles sur 24 [`full`, graines 42, 7, 2026, une partie chacune], en 11 à 23 semaines sur celles-là. Ailleurs, la terre sèche le retient. EX-25 veut le rang du bord à la moitié
+du côté intact entre 12 et 36 semaines, et avant le troisième rang. **À partir de ce tronçon le réseau nourrit les plantes : sa vitesse entre dans le golden, elle se règle donc ICI, pas au 03.**
+- Essayer d'abord l'eau : `EAU_PLEINE` (`fields/sous_sol/reseaux.py`, 0,8) ; une terre où les plantes boivent encore ne devrait pas presque arrêter les champignons. Garder « un haut sec l'endort ». Puis `BORD`. Garder 17 semaines environ au mieux (DEC-23).
+- Relever sur les 24 tuiles, moitié vidée en semaine 10 à 13, plantes en place : combien reviennent, en combien de semaines, et pourquoi pas les autres. Un coin sans plante n'a pas à revenir. Ne pas toucher à l'exigence ; si une tuile plantée reste hors
+  des bornes, l'écrire sous « À DIRE À NICO ».
 ## Golden
 Il BOUGE (sucres, prise de P, bois, et l'allée si elle change). Re-figeage annoncé, le seul du sprint ; population et vigueur aussi s'ils bougent, avec leur raison.
 ## Preuve

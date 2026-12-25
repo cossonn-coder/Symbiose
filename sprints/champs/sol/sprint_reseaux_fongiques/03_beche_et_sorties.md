@@ -21,6 +21,8 @@
      en 17 semaines au mieux : régler le seuil de l'humus entre les deux.
    - **EX-31** veut au plus quatre tuiles sur huit la même semaine ; aujourd'hui jusqu'à 5, 8 et 8 [mêmes graines, deux ans].
 5. `champignon_role`, `champignon_manger`, info-bulle : même source pour le réseau ; un champignon mangé reste mangé.
+6. **Relevé du 01** : au premier automne le réseau de l'humus est au creux, 0,2 à l'ouverture puis 0,09 en moyenne ; 11, 5 et 2 parcelles sur 1188 à plus de 0,2 [semaine 39, graines 42, 7, 2026, une partie chacune]. Le seuil de sortie de l'humus fait avec.
+   La vitesse de retour après la bêche (EX-25) se règle au 02 : ici, on la mesure avec le vrai geste, on n'y touche plus.
 ## Golden
 Il ne doit PAS bouger : ni geste ni champignon dans le smoke, et la réserve n'entre pas dans l'empreinte. S'il bouge, chercher. Attention au journal du tick, que le golden lit ligne à ligne : ne rien y écrire de neuf.
 ## Preuve

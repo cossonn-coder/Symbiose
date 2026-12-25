@@ -8,7 +8,8 @@ colonne) :
   - dans une tuile, la cellule EST la parcelle existante : rien n'est recopié, on
     garde seulement le chemin vers elle (tuile, r, c) ;
   - hors des tuiles (allée, ceinture), elle n'existe pas tant qu'aucune racine n'y
-    va ; créée à la demande, elle ne porte que de l'eau et du N, P, K, à trois étages ;
+    va ; créée à la demande, elle ne porte que de l'eau et du N, P, K, à trois étages, et
+    les champignons qui y passent (`reseaux.py`) ;
   - sous la maison, il n'y a pas de cellule du tout.
 
 Une cellule est désignée par un simple numéro : d'abord toutes les parcelles des
@@ -35,6 +36,8 @@ from .eau import CAPACITE_CHAMP, eau_et_air, eau_hors_tuile, parts_moyennes
 from .mineraux import (mineraux_hors_tuile, prise_a_froid, prise_moyenne,
                        revenir_hors_tuile)
 from .profils import etages_a_racines
+from .reseaux import reseaux_hors_tuile
+from .voisinage import Voisinage
 
 # Terre hors tuile : (part de l'eau des tuiles, part de l'équilibre de la terre en minéraux)
 # [facteurs supposés, essayés dix ans, n=3 graines] (conception, point 2). Une allée
@@ -107,6 +110,7 @@ class SousSol:
         self.monde: list[tuple] = []      # numéro → (ligne, colonne) dans le monde
         self.fenetres: list[Fenetre] = []
         self.releves: dict = {}           # racines de tout le jardin, figées par le tick
+        self._voisinage = None            # qui touche qui, bâti au premier besoin
         self._numeros: dict = {}          # (ligne, colonne) → numéro, None sous la maison
         for (eco, ox, oy), isolee in zip(tuiles, [True] if seule else _isolees(tuiles)):
             fen = eco.sous_sol = Fenetre(self, eco, ox, oy, len(self.lieux), isolee)
@@ -175,7 +179,19 @@ class SousSol:
         n, p, k = (e * part_min for e in _EQUILIBRE)
         return self._ajouter({"ligne": ligne, "colonne": colonne, "cote": cote,
                               **eau_hors_tuile(self._eau, part_eau),
-                              "n": n, "p": p, "k": k, **mineraux_hors_tuile(part_min)})
+                              "n": n, "p": p, "k": k, **mineraux_hors_tuile(part_min),
+                              **reseaux_hors_tuile()})
+
+    def connue(self, ligne: int, colonne: int) -> int | None:
+        """Numéro d'une cellule du monde si elle existe déjà. Ne crée rien."""
+        return self._numeros.get((ligne, colonne))
+
+    def voisinage(self) -> Voisinage:
+        """Qui touche qui, à jour des cellules nées depuis la dernière lecture."""
+        if self._voisinage is None:
+            self._voisinage = Voisinage(self)
+        self._voisinage.prolonger()
+        return self._voisinage
 
     def _ajouter(self, h: dict) -> int:
         numero = len(self.lieux) + len(self.hors)

@@ -34,6 +34,7 @@ from fields.population import (PopulationField, build_population_specs,
 from fields.lifecycle import larval_field_names
 from fields.sous_sol.eau import etages_dessous
 from fields.sous_sol.mineraux import ouvrir as ouvrir_mineraux
+from fields.sous_sol.reseaux import ouvrir as ouvrir_reseaux
 from .constants import *          # constantes de calibration écologique
 from .litiere import Parcelle     # parcelle de litière (couche fraîche, __post_init__)
 
@@ -93,6 +94,10 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
     # N, P et K du milieu et du fond (nourriture et racines ①, `fields/sous_sol/mineraux.py`) :
     # `mineraux[étage][minéral][r][c]`. `n`, `p` et `k` sont ceux du HAUT.
     mineraux:         list = field(default=None)
+    # Réseaux de champignons des racines, de l'humus et du parasite, et la mémoire des hôtes
+    # affaiblis (`fields/sous_sol/reseaux.py`) : `reseaux[nom][r][c]`, de 0 à 1. Des listes,
+    # comme `mineraux`. Celui du bois est `mycelium`. Un pot n'en a pas l'usage.
+    reseaux:          dict = field(default=None)
     microbiome:       GridField = field(default=None)
     lumiere:          LightField = field(default=None)
     soil_memory:      GridField = field(default=None)   # mémoire effective (composite)
@@ -395,6 +400,7 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
         if self.mm_milieu is None: self.mm_milieu = [[milieu] * self.cols for _ in range(self.rows)]
         if self.mm_fond   is None: self.mm_fond   = [[fond] * self.cols for _ in range(self.rows)]
         if self.mineraux  is None: self.mineraux  = ouvrir_mineraux(self.soil_type, self.rows, self.cols)
+        if self.reseaux   is None: self.reseaux   = ouvrir_reseaux(self.rows, self.cols, self.tile_id)
         if self.microbiome  is None: self.microbiome  = GridField(self.rows, self.cols)
         if self.lumiere     is None: self.lumiere     = LightField(self.rows, self.cols)
         if self.soil_memory is None:
@@ -737,6 +743,8 @@ def init_eco(tile_id: str, rows: int, cols: int,
     eco = EcoFields(tile_id=tile_id, rows=rows, cols=cols, soil_type=soil_type,
                     profil=profil)
     eco._init_heterogene(eco.om_stable, OM_STABLE_INIT, graine)
+    # Les foyers du parasite changent d'un jardin à l'autre (philo #7).
+    eco.reseaux = ouvrir_reseaux(rows, cols, f"{tile_id}/{graine}")
     for r in range(rows):
         for c in range(cols):
             eco.humidite.set(r, c, humidite)

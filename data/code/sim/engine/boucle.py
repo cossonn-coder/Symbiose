@@ -22,7 +22,8 @@ mixins frères (croissance.py / mortalite.py / decompo.py).
 Depuis le sprint SOUS-SOL COMMUN, la partie « par tuile » se fait en deux passes :
 `passe_milieu.py` (étapes 2 → 6) puis `passe_vivant.py` (9 → 17). Entre les deux, les
 racines de TOUTES les tuiles donnent et prennent ensemble : effets hebdo (7) et exsudats
-(8b) dans `apports.py`, prélèvement (8) dans `prelevement.py`.
+(8b) dans `apports.py`, prélèvement (8) dans `prelevement.py`, champignons (8c) dans
+`reseaux.py`.
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ from .aleas import (appliquer_alea, ALEAS_RAVAGEURS, WEATHER_ALEA, ORAGE_VENT,
 from .croissance import CroissanceMixin
 from .prelevement import PrelevementMixin   # étape 8, tout le jardin ensemble
 from .apports import ApportsMixin   # étapes 7 et 8b, tout le jardin ensemble
+from .reseaux import ReseauxMixin   # étape 8c, tout le jardin ensemble
 from .mortalite import MortaliteMixin
 from .decompo import DecompoMixin
 from .floraison import FloraisonMixin
@@ -62,7 +64,7 @@ from .passe_vivant import PasseVivantMixin   # étapes 9 → 17, une tuile
 
 
 @dataclass
-class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
+class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, ReseauxMixin, MortaliteMixin,
              DecompoMixin, FloraisonMixin,
              ButineurMixin, AnemophilieMixin, CarnivoreMixin, ReponseThermiqueMixin,
              PasseMilieuMixin, PasseVivantMixin):
@@ -264,6 +266,9 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, MortaliteMixin,
         self._prelever(journaux, saison, week_in_year, soif, vent_force)
         # 8b. Exsudats racinaires — boucle rhizosphère (chantier A)
         self._exsuder(journaux)
+        # 8c. Les réseaux de champignons avancent d'une semaine, de proche en proche. Personne
+        #     ne les lit encore (sprint réseaux fongiques ①) → golden intact.
+        self._avancer_reseaux()
         # Racines vues par le campagnol (13b) et, en fin de saison, par la mémoire du sol
         # (17) et la terre lassée (17a).
         self._figer_racines(appetence_racinaire,

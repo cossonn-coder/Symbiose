@@ -48,9 +48,13 @@ def tick_mycelium(eco) -> None:
     glomaline du réseau qui structure l'humus). À appeler APRÈS `tick_structure`
     (litière/humidité/T_sol déjà à jour ce tick) et AVANT `tick_diffusion`."""
     mycel = eco.mycelium
+    # Le bois mort de la semaine, gardé : le parasite le mange aussi, plus tard dans le même
+    # tick (`fields/sous_sol/reseaux.py`), et rien n'en dépose entre les deux.
+    eco.bois_semaine = [[eco.bois_fresh_at(r, c) for c in range(eco.cols)]
+                        for r in range(eco.rows)]
     for r in range(eco.rows):
         for c in range(eco.cols):
-            substrat = eco.bois_fresh_at(r, c) + MYCEL_OM_POIDS * eco.om_active.at_plot(r, c)
+            substrat = eco.bois_semaine[r][c] + MYCEL_OM_POIDS * eco.om_active.at_plot(r, c)
             substrat_norm = min(1.0, substrat / MYCEL_SUBSTRAT_REF)
             epuisement = 1.0 - substrat_norm
             humidite_norm = min(1.0, eco.humidite.at_plot(r, c) / 3.0)

@@ -31,6 +31,9 @@ class MatiereOrganiqueMixin:
         """Σ des masses de parcelles du plot = ancien `om_fresh.at_plot(r,c)`."""
         return sum(p.masse for p in self.litiere[r][c])
 
+    # Celui de toutes les parcelles, `[r][c]`, relevé une fois par semaine (`tick_mycelium`).
+    bois_semaine = None
+
     def bois_fresh_at(self, r: int, c: int) -> float:
         """Σ des masses de litière C-riche fraîche d'un plot (tissus `FAIM_N_TISSUS`
         = `bois`/BRF + `substrat` usé de champignons) — pilote la faim d'azote (⑦,
