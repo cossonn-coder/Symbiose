@@ -81,6 +81,7 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 ## Décisions
 ### DEC-19 — Quatre réseaux de départ, décrits par des fiches faciles à compléter ; ils s'étendent de proche en proche et chaque champignon visible indique le sien
 - **État** : prise le 2026-12-23
+- **Conséquence vue le 2026-12-25, pas dite à l'accord** : le bois mort, le BRF et le compost n'aident plus les racines à trouver leur phosphore par les champignons, comme le voulait `conception_mycelium_interconnexions.md`. Le champignon du bois n'est pas celui des racines ; ils nourrissent toujours la terre, la lient et attirent les vers. Dit à Nico le même jour, à regarder à la recette.
 
 ### DEC-20 — L'échange est réel : la plante paie selon son besoin de phosphore, et le réseau lui en rend assez pour que cela compte
 - **État** : prise le 2026-12-23
