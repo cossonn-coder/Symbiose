@@ -153,3 +153,11 @@ Sous la terre, ce sont de longs fils qui font réseau. Ce qu'on voit sortir n'en
 - **Options** : A, regarder à quatre ans, dans trois mondes ; B, garder six ans et chercher un moteur qui y tienne
 - **Conseil** : A. C'est ce que la suite voulait vérifier, et rien ne change dans le jeu. Aucune exigence de l'epic n'est touchée.
 - **Réponse de Nico** : pas encore vue ; prise par défaut le 2026-12-25 (règle « mesure mal posée »), **à confirmer à la recette**.
+
+### DEC-55 — Une part de ce que coûtait la moutarde venait des chenilles : on accepte l'effet plus faible ?
+- **État** : à prendre
+- **Pourquoi** : la moutarde attire un papillon, et ses chenilles mangeaient ensuite le plantain. Maintenant que chaque ravageur a ses plantes préférées (DEC-27), elles y goûtent à peine. Le plantain perd donc 11, 15 et 15 % de ses sucres après la moutarde, au lieu de 22, 33 et 21 % [neuf pieds, graines 42, 7, 2026, une partie chacune]. EX-29 en demande 10 : elle tient, avec un point de marge. La couleur, elle, ne bouge pas : 91 à 103 plantains × semaines pourpres contre 0.
+- **Ce qui casse** : cinq contrôles internes, plus sévères que l'exigence, veulent aussi 10 % en semis serré ou dans une terre tenue pauvre ; on y trouve 4 à 8 %.
+- **Options** : A, garder le jeu ainsi ; EX-29 ne bouge pas, et ces cinq contrôles vérifient le réseau, la couleur et le sens de l'écart, plus sa taille ; B, renforcer l'effet des champignons des racines jusqu'à retrouver 10 % partout, ce qui change encore le phosphore de tout le jardin ; C, mettre le plantain au menu de la chenille, comme dans la nature : 17, 24 et 26 %, mais l'écart parlerait des chenilles et non des champignons, un contrôle resterait rouge (4 %), et le plantain, déjà rare au jardin, serait plus mangé
+- **Conseil** : A. La leçon voulue est « la moutarde prive la terre de ses champignons », et c'est la couleur qui la montre. Le chiffre d'avant était flatté par des chenilles que personne n'avait vues. C pourra s'ajouter plus tard si le plantain devient plus commun.
+
