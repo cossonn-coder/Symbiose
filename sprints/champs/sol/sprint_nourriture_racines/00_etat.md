@@ -1,4 +1,16 @@
 # Sprint NOURRITURE ET RACINES — état
+> **À DIRE À NICO (trouvé au 04, rien n'a été réglé) : sur un fond d'argile, un gros arrosage rare fait REMONTER les racines.** Le banc `arrosages` montre le contraire (+8 %, EX-22 tenue) parce que sa terre est la même jusqu'au fond. Au jardin, la tuile S repose sur l'argile dans les trois graines.
+> - **Sans pluie, au jardin** : −5,1, −5,3 et −2,9 % de racines au milieu et au fond avec le gros arrosage rare, contre un petit chaque semaine [`full`, tuile S vidée de ses autres plantes, 9 plantains par carré, 20 semaines, graines 42, 7, 2026, une partie chacune] ; avec ses voisines, −1,4, −3,3 et −0,1 %.
+> - **Sous le ciel du jardin** : +17,9, +0,7 et +17,0 % [mêmes parties, avec ses voisines, 8 et 10 plantains]. En graine 7, l'exigence n'y serait pas tenue.
+> - **La cause** : quatre arrosoirs d'un coup ne traversent pas l'argile. Ils gorgent le milieu, qui n'a plus d'air cette semaine-là, et les racines y meurent. Vérifié au banc en ne changeant que le dessous : +8,1 % sur terre, +8,3 % sur fond de sable, −5,3 % sur fond d'argile, −7,3 % sur milieu et fond d'argile [graine 42, une partie chacun]. Deux arrosoirs toutes les deux semaines suffisent à le remettre à l'endroit : +4,3 et +2,1 % sur les deux dernières [même banc].
+> - **Ce n'est pas un cas rare** : 12 tuiles sur 24 ont un fond d'argile [les huit tuiles de `full`, graines 42, 7, 2026]. UC-3 promet « peu souvent mais beaucoup » sans condition. **Tranché par DEC-47** (conseil suivi sans Nico) : on garde, et l'encyclopédie le dira (sprint « lire sous terre »). Ni le banc ni le seuil n'ont été déplacés.
+>
+> **À DIRE À NICO (04) : l'écart d'EX-8 n'est pas toujours là au jardin.** Autour du pommier de la tuile S, 76, 65 et 95 % des levées vivent encore en semaine 31, contre 97, 96 et 94 % au large [`full`, graines 42, 7, 2026, une partie chacune, 21 à 33 levées de chaque côté]. En graine 2026, aucune différence. Au banc, l'écart tient (EX-8, plus bas).
+>
+> **À DIRE À NICO (04), bonne nouvelle : au jardin, aucune lignée ne gagne partout.** Sur le sable de la tuile SO, au pied du bouleau et du sapin, la lignée PROFONDE gagne 25, 43 et 15 % de sucres de plus sous le ciel ordinaire, et survit mieux : 18, 17 et 18 sur 18, contre 16, 7 et 17 [`full`, semaines 10 à 26, 18 de chaque en deux parties où les places sont échangées, graines 42, 7, 2026].
+> - **Ce sont les arbres** : retirés, la courte y gagne de nouveau, de 15, 9 et 14 % [mêmes places]. Ailleurs c'est elle aussi : 14, 11 et 13 % sur la tuile S, 30, 12 et 16 % sur le sable frais de NE [mêmes parties].
+> - Cela corrige le constat du 03 juste dessous, fait sur un banc sans arbres, et va dans le sens de DEC-46.
+>
 > **À DIRE À NICO (trouvé au 03, rien n'a été réglé) : sous le ciel ordinaire du jardin, la lignée à racines courtes gagne partout, même sur le sable.** Elle gagne 16, 13 et 12 % de sucres de plus sur sable, 15, 13 et 13 % sur terre franche [banc, 24 plantains de chaque lignée par terre, 26 semaines, graines 42, 7, 2026, une partie chacune].
 > - **C'est le prix seul qui décide** : sans lui, les deux lignées font jeu égal, de 0,98 à 1,00 [même banc, mêmes graines, prix 0]. Un été ordinaire n'est pas assez sec pour qu'aller au fond serve : l'eau reçue est de 0,93 à 0,99 pour la courte sur le sable, 0,96 à 1,00 pour la profonde.
 > - **Un été sans pluie renverse tout** : la profonde gagne sur le sable, nettement (EX-19, plus bas).
@@ -22,10 +34,14 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs
 | 01 | `01_mineraux_trois_etages.md` | re-figé `cc4d916c…` | fait |
 | 02 | `02_froid_et_pourpre.md` | re-figé `b154a118…` | fait |
 | 03 | `03_racines_vivantes_et_gene.md` | re-figé `895fbf92…` | fait |
-| 04 | `04_pont_et_bancs.md` | INCHANGÉ | à faire |
+| 04 | `04_pont_et_bancs.md` | INCHANGÉ `895fbf92…` | fait |
 | 05 | `05_vue_godot.md` | INCHANGÉ | à faire |
 
 Strictement en série : chacun lit le précédent. L'empreinte de `test_population` bougera sans doute avec le golden aux 01, 02 et 03, comme au sprint d'avant : la re-figer avec sa raison, et la donner ici.
+
+## Valeurs après le 04
+**Golden `895fbf92…`, population `143a9e17…`, vigueur 137/137 : inchangés.** Pont **`0.6.55`** (était `0.6.54`).
+Vérifié aussi que le pont ne change pas le jardin : mêmes snapshots qu'avant, semaine par semaine, clés neuves mises à part [`full` 40 semaines, graines 42, 7, 2026 ; bancs `allee`, `deux_terres`, `pied_arbre`, 26 à 30 semaines, une graine].
 
 ## Valeurs après le 03
 **Golden `895fbf92…`** (était `b154a118…`), **population `143a9e17…`** (était `69769b6d…`), vigueur 137/137 inchangée (`e63b9d7f…`), pont `0.6.54` inchangé.
@@ -71,6 +87,60 @@ Ordre du tick (`sim/engine/boucle.py`) : la nourriture tenue d'un banc (`richess
 - Gène `profondeur_racines` en queue de registre, prix dans `sim/bilan.cout_profondeur`. Hérédité, bouture, banque de graines, introgression : par le registre, rien à écrire. Greffe : il reste au porte-greffe.
 - **Le 04 n'a plus à faire le libellé ni le groupe** : `genes_pont.py` a « profondeur des racines », groupe « sol ». Sans eux, `test_caracteres_signes` rougissait. La vue l'affiche donc déjà au survol G ; il faudra le dire dans la note de `version.py`.
 - **Pour les bancs du 04** : `tests/test_racines_vivantes.py` a déjà les deux mondes, `test_ex22` et `_lignees` (EX-19), avec la nourriture, l'acidité et la vie du sol du jardin. Garder les deux lignées en **damier sur une même tuile** : sur des tuiles séparées, l'ombre de la maison et le vent pèsent autant que le gène.
+
+## Ce que le 04 a posé (à lire avant le 05)
+- **Champs de `fields`** : `n_milieu`, `n_fond`, `p_milieu`, `p_fond`, `k_milieu`, `k_fond` (`tools/simserver/mineraux_pont.py`), même unité que `n`, `p`, `k`. Tant que la vue n'a pas leur palette, F6 les montre en bleu et rouge, bornes automatiques, libellés « min » et « max ».
+- **`plants[].racines_etages`** = [haut, milieu, fond], somme 1, dès l'ouverture, absente en pot. Une plante à cheval sur la roche et la terre a la moyenne des deux, pesée par ses racines.
+- **`plants[].cause_pourpre`** = `froid` ou `pauvre`, absente si le signe `pourpre` est absent. Ses phrases : **`legende.voix_pourpre`** = {froid, pauvre}.
+- **Pour la capture du 05** : banc `phosphore`, semaine 2, toutes les plantes sont pourpres, à 0,72 d'intensité au plus. La même terre riche est verte dès la semaine 7 (graine 42) ou 6 (7 et 2026).
+- **Bancs** (`bancs/racines.py`, catégorie « racines ») : `lignees_racines` (tuiles SABLE et TERRE, damier 0,7 / 1,3), `phosphore` (RICHE et PAUVRE), `arrosages` (OUEST et EST, semaine 7). Le docstring a le tableau de ce qui diffère du jardin.
+- Tests : `tests/simserver/mineraux.py` (section 35, 13/13), `tests/bancs/test_lignees_racines.py` (14/14), `test_phosphore.py` (22/22), `test_arrosages.py` (12/12).
+
+## Écarts au kickoff 04
+- **Libellé et groupe du gène** : déjà faits au 03, seulement notés dans `version.py`.
+- **Le milieu et le fond de `phosphore` n'ont pas été appauvris** : le haut suffit.
+- **Les lignées sont en damier**, et non un carré chacune : autant de l'une que de l'autre dans chaque rang et chaque colonne.
+- **Relief des bancs à mi-hauteur** (20 cm, la moyenne du jardin), et non au ras comme au 03. Un creux reçoit plus d'averse et se fait laver davantage : à 0,5 cm, la courte ne gagne plus que 4,0, 3,4 et 4,9 % sur tout le banc arrosé, sous les 5 % exigés [mêmes graines, une partie chacune]. `test_racines_vivantes` mesure EX-19 au fond d'un creux ; non touché.
+- **Les mesures au jardin sont faites deux fois, places échangées.** Une seule plantation trompait : sur SO, elle donnait la profonde gagnante même sous la pluie, ce que l'échange a démenti.
+
+## Mesures du 04 [lues par le pont, graines 42 / 7 / 2026, une partie chacune sauf mention]
+| Exigence | Au banc | Tenue ? | Au jardin `full` |
+|---|---|---|---|
+| EX-8, vivantes sous l'arbre contre au large | 70 / 48 / 71 % contre 98 / 100 / 100 % [45 à 54 levées] | oui | 76 / 65 / 95 contre 97 / 96 / 94 [21 à 33 levées] |
+| EX-19, sable, été sec : vivantes, puis sucres, profonde contre courte | 8 / 8 / 8 contre 8 / 0 / 0 ; 37 / 11 / 17 contre 7 / −14 / −10 [8 de chaque] | oui | SO : 6 / 6 / 6 contre 6 / 5 / 5 ; 10 / −68 / −26 contre −27 / −87 / −42 [18 de chaque, 2 parties] |
+| EX-19, été arrosé : gain de la courte (5 exigés) | +9,3 / +10,0 / +9,0 % | oui | SO et S ensemble : +7,4 / +11,1 / +8,3 % [2 parties] |
+| EX-20, terre riche, puis pauvre | 9 sur 9 en semaine 2, 0 dès la semaine 7 / 6 / 6 ; pauvre 9 sur 9 en semaine 20 `[une seule mesure]` | oui | tableau plus bas |
+| EX-21, écart après un coup de bêche | se joue dans `full` | oui | 0,0 à l'ouverture et en semaine 10 de l'an 2 |
+| EX-22, racines au milieu et au fond (5 exigés) | 0,346 contre 0,320, +8 % `[une seule mesure]` | oui | **+17,9 / +0,7 / +17,0 % ; sans pluie, à l'envers** (tête du fichier) |
+
+- **Ce que la graine change aux bancs** : à `lignees_racines`, le printemps et la survie de la courte sur le sable sec (8, 0, 0), donc trois vraies mesures ; à `phosphore`, une semaine de reverdissement ; à `arrosages`, rien.
+- **EX-8 : c'est l'eau, pas la nourriture.** Au jardin, 0,82 / 0,66 / 0,84 de l'eau demandée sous l'arbre contre 1,00 / 0,99 / 0,99 au large ; le minéral le plus court, 0,71 / 0,69 / 0,58 contre 0,69 / 0,71 / 0,58 [semaines 20 à 31]. Au banc, 0,75 / 0,58 / 0,68 d'eau contre 0,91 / 0,82 / 0,90, et la nourriture à l'envers, 0,60 / 0,62 / 0,58 contre 0,44 / 0,49 / 0,42 [semaines 20 à 31].
+- **EX-19 au jardin** : la profonde a partout plus faim, 0,67 / 0,67 / 0,66 contre 0,77 / 0,76 / 0,73 sur S [ciel du jardin, une plantation]. L'été sec, sur S aussi elle gagne : 13, 34 et 23 % de sucres de plus [été, 2 parties].
+
+**EX-20 au jardin, par le pont** [plantes en feuilles, plantes-semaines, automate éteint ; froid + pauvre = pourpres] :
+| | pourpres | dont froid | dont pauvre |
+|---|---|---|---|
+| premier printemps et premier été | 0 % | 0 | 0 |
+| premier automne | 34 / 33 / 45 % | 25 / 26 / 43 | 10 / 7 / 2 |
+| premier hiver | 98 / 99 / 100 % | 68 / 83 / 93 | 30 / 16 / 6 |
+| deuxième printemps, semaines 1 à 8 | 80 / 70 / 90 % | 49 / 56 / 80 | 30 / 14 / 10 |
+| deuxième été | 48 / 41 / 55 % | 0 | 48 / 41 / 55 |
+| … sans le trèfle ni le bambou | 7 / 7 / 11 % | 0 | 7 / 7 / 11 |
+| deuxième automne | 71 / 70 / 81 % | 23 / 18 / 22 | 48 / 52 / 59 |
+| deuxième hiver | 99 / 99 / 100 % | 47 / 37 / 41 | 53 / 62 / 59 |
+| troisième printemps, semaines 1 à 8 | 95 / 92 / 92 % | 42 / 31 / 40 | 52 / 61 / 52 |
+
+Même image qu'au 02. **Le banc montre un pourpre qui s'en va, le jardin un pourpre d'été qui reste**, surtout sur le trèfle ; et le troisième printemps en compte plus que le deuxième.
+
+**Rejouées** :
+- **EX-5** : +15,4 / +15,2 / +15,8 % d'azote (5 exigés). **EX-7** : 50 / 54 / 45 levées sous l'arbre contre 53 / 49 / 53 (60 % exigés).
+- **EX-10** : herbes en semaine 15 / 16 / 18, arbres en 18 / 19 / 22, soit 3 / 3 / 4 semaines pour 2 exigées ; consoude jamais / 21 / jamais. **EX-11** : 37 sur 37, 31 sur 32, 40 sur 40.
+- **EX-18, au banc** : 1,55 / 1,64 / 1,43 au printemps, 1,34 / 1,61 / 1,44 l'été (1,1 exigé).
+- **EX-18 avec la nourriture du jardin** (DEC-40, pour la recette) : sable sur argile au printemps **1,03 / 1,11 / 0,97**, argile sur sable l'été 3,6 / 5,4 / 3,6. Avec aussi l'acidité et la vie du sol : **1,15 / 1,24 / 1,08**, puis 2,6 / 3,6 / 2,7. Avant les trois étages, c'était 0,34 / 0,39 / 0,36 et 0,51 / 0,57 / 0,51 : le sable a rattrapé l'argile au printemps, grâce à l'azote gardé au milieu (0,64 en fin de printemps, contre 0,12 en haut).
+
+**Coût du pont** : 2,4 ms de plus par snapshot, pour 117 à 137 ms en tout, et 1,3 à 1,7 % d'octets [`full`, 159 plantes, médiane de 50 appels, une graine ; octets, trois graines].
+**Suites** : les 33 sections de `test_sim_server` sont vertes. Sur les 86 suites qui lisent le pont, les bancs ou le sous-sol, sept rouges, toutes déjà connues ; `test_peripherie`, la huitième, le reste (71/72). Aucune rouge neuve. Les 114 autres suites n'ont pas été rejouées : rien de ce qu'elles lisent n'a changé.
+**Ce que le joueur perd** : rien n'est retiré ni changé en jeu, la vue n'a pas bougé.
 
 ## Écarts au kickoff 03
 - **Le fond bouge en h⁴, et non en h²** (h = le gène). Avec la forme de l'essai, EX-19 échouait avec les valeurs du jardin : la profonde vidait le milieu plus vite, laissait le fond plein tout l'été avec 6 % de ses racines, avait soif comme les autres et payait pour rien [banc, sable, été sec, graines 42, 7, 2026]. 4 est le plus petit exposant essayé (2 à 6) qui tient les deux côtés. Le prix reste 0,10. Parts d'un plantain (haut, milieu, fond) : 0,77 / 0,22 / 0,01 à 0,7 ; 0,68 / 0,28 / 0,04 à 1 ; 0,59 / 0,31 / 0,10 à 1,3.
@@ -201,7 +271,7 @@ Réserves après cinq ans, N / P / K, 1 = l'équilibre du haut [moyenne de toute
 - N'y mettre que le branchement : `serialize.py` 383, `plants/species/cultivees.py` 394, `sauvages.py` 391, `fields/ecofields/container.py` 338, `fields/ecofields/constants.py` 335, `instance.py` 308 ; en C#, `WorldView.cs` 333, `PlantRenderer.Organs.cs` 322, `PlantRenderer.cs` 310.
 - `tests/test_sous_sol.py` 314 (305 avant le 01) : une seule responsabilité, le service de la terre. Les minéraux ont leur suite, `tests/test_mineraux.py` 221, le pourpre la sienne, `tests/test_pourpre.py` 186.
 - De la place : `racines_vivantes.py` 32, `mineraux.py` 51, `matiere_organique.py` 173, `cellules.py` 241, `eau.py` 189, `prelevement.py` 106, `boire.py` 94, `nutrition_plante.py` 59, `bilan.py` 109, `semiologie.py` 104, `signes_corpus.py` 271, `caracteres.py` 119, `racines_pont.py` 20, `eau_pont.py` 32, `bancs/sous_sol.py` 88.
-- Fichiers neufs à venir : `tools/simserver/mineraux_pont.py` et `bancs/racines.py` (04).
+- Neufs au 04 : `mineraux_pont.py` 11, `bancs/racines.py` 41, `tests/simserver/mineraux.py` 85. `serialize.py` est à **385** (deux lignes : l'import et l'appel), `racines_pont.py` 31, `commands.py` 276.
 
 ## Le jardin à l'ouverture (pour les mesures « avec les valeurs du jardin », 03 et 04)
 | Terre du haut | N, P et K (même nombre) | Acidité | Vie du sol |
@@ -232,4 +302,4 @@ Rien du sprint n'est déjà fait. Aucune décision contredite. Les pistes marqu�
 - **L'hiver, presque tout ce qui garde ses feuilles serait pourpre**, ce qui peut cacher les autres couleurs. Détail au 02 et au 05.
 
 ## §REPRISE
-01, 02 et 03 relus et commités. **Prochain geste : tronçon 04**, `04_pont_et_bancs.md`, à partir du golden `895fbf92…` ; puis 05, dont la règle d'affichage du pourpre est DEC-45.
+01, 02 et 03 relus et commités, **04 relu et commité**. **Prochain geste : tronçon 05**, `05_vue_godot.md`, à partir du golden `895fbf92…` et du pont `0.6.55` ; lire « Ce que le 04 a posé » ; la règle d'affichage du pourpre est DEC-45.

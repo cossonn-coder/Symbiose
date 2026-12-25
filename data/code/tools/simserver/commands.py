@@ -47,6 +47,7 @@ from bancs import (BANCS, BANC_WEEK_DEPART, BANC_SEED, BANC_POST_INIT, BANC_WARM
 
 from .version import ENGINE_VERSION
 from .eau_pont import CHAMPS_EAU, carte_eau   # l'eau en part de réserve (0.6.52)
+from .mineraux_pont import CHAMPS_MINERAUX, carte_mineraux   # N, P, K sous le haut (0.6.55)
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .gc_pont import regler_gc       # ramasse-miettes du serveur (PARTAGE ①)
 from .maitrise_pont import observer_apres_tick  # chaîne de maîtrise après tick (voix ①)
@@ -497,7 +498,8 @@ class CommandsMixin:
             # famille, pas un GridField dense) — on matérialise `inoculum.total`
             # à la demande (mémoire d'inoculum ④) pour la heatmap F6.
             # `eau_haut`, `eau_milieu`, `eau_fond` : idem, calculés en part de réserve (0.6.52).
-            extra = ["vitalite", *CHAMPS_EAU]
+            # `n_milieu`, `n_fond`, et de même `p_`, `k_` : idem, tenus hors GridField (0.6.55).
+            extra = ["vitalite", *CHAMPS_EAU, *CHAMPS_MINERAUX]
             if getattr(eco0, "inoculum", None) is not None:
                 extra.append("inoculum")
             # D112 ② (+ D99) : vent/lisière/turbulence TOUJOURS au registre, même
@@ -523,6 +525,13 @@ class CommandsMixin:
                 tiles_out[tile.tile_id] = {
                     "rows": eco.rows, "cols": eco.cols,
                     "values": [v for rang in carte_eau(eco, field, 4) for v in rang]}
+                continue
+            if field in CHAMPS_MINERAUX:
+                # Cas spécial (nourriture et racines ④) : l'état du moteur, dans l'unité de
+                # `n`, `p`, `k` (`mineraux_pont.py`). PURE lecture.
+                tiles_out[tile.tile_id] = {
+                    "rows": eco.rows, "cols": eco.cols,
+                    "values": [v for rang in carte_mineraux(eco, field, 4) for v in rang]}
                 continue
             if field == "inoculum":
                 # Cas spécial (mémoire d'inoculum ④) : charge pathogène TOTALE

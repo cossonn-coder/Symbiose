@@ -111,6 +111,7 @@ class MaitriseCmdsMixin:
                 "voix_bilan": dict(SC.VOIX_BILAN),   # plante vivante ⑥ (0.6.21)
                 "voix_cause": dict(SC.VOIX_CAUSE),   # stress au bilan ⑤ (0.6.24)
                 "voix_soif_fond": SC.VOIX_SOIF_FOND,   # trois profondeurs ⑤ (0.6.52)
+                "voix_pourpre": dict(SC.VOIX_POURPRE),   # nourriture et racines ④ (0.6.55)
                 "abondance": {"libelles": dict(SC.ABONDANCE),
                               "quelques": SC.ABONDANCE_QUELQUES,
                               "nombreuses": SC.ABONDANCE_NOMBREUSES},

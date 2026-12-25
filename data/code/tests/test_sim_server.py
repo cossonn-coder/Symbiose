@@ -107,6 +107,7 @@ from tests.simserver.corps import test_corps_pont
 from tests.simserver.racines import test_racines_pont
 from tests.simserver.eau import test_eau_pont
 from tests.simserver.air import test_air_pont
+from tests.simserver.mineraux import test_mineraux_pont
 
 
 def main() -> int:
@@ -142,6 +143,7 @@ def main() -> int:
     test_racines_pont()      # section 32 : nourriture, parcelles, sous-sol (0.6.51)
     test_eau_pont()          # section 33 : l'eau en part de réserve, la soif (0.6.52)
     test_air_pont()          # section 34 : genres de temps, sans_abri, drainer, dériver (0.6.54)
+    test_mineraux_pont()     # section 35 : N, P, K sous le haut, racines, pourpre (0.6.55)
 
     # --- bilan ----------------------------------------------------------------
     n_fail = sum(1 for _, ok in harness._results if not ok)

@@ -82,9 +82,16 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 
 ### DEC-46 — Par temps ordinaire, la lignée à racines courtes gagne partout, même sur le sable : on corrige ?
 - **État** : prise le 2026-12-25
-- **Pourquoi** : la conception promettait qu'aucune des deux ne gagne partout, le terrain trie. Mesuré : sous le ciel ordinaire, la courte gagne 12 à 16 % de sucres de plus, sable compris ; un été sans pluie renverse tout, la profonde gagne nettement sur le sable [banc, 24 plantains de chaque, graines 42, 7, 2026, une partie chacune]. Au jardin, en cinq ans, les plantes du sable ne descendent pas leurs racines d'une génération à l'autre [mêmes graines].
+- **Pourquoi** : la conception promettait qu'aucune des deux ne gagne partout, le terrain trie. Mesuré : sous le ciel ordinaire, la courte gagne 12 à 16 % de sucres de plus, sable compris ; un été sans pluie renverse tout, la profonde gagne nettement sur le sable [banc, 24 plantains de chaque, graines 42, 7, 2026, une partie chacune]. Au jardin, en cinq ans, les plantes du sable ne descendent pas leurs racines d'une génération à l'autre [mêmes graines]. **Corrigé le même jour au 04** : au pied des arbres, sur le sable, la profonde gagne 25, 43 et 15 % de sucres de plus par temps ordinaire [`full`, tuile SO, semaines 10 à 26, mêmes graines] ; le terrain trie donc bien, là où l'eau manque.
 - **Options** : A, garder : ce sont les étés secs qui trient, pas le terrain seul ; B, baisser le prix des racines profondes (10 % de la production) ; C, rendre les étés secs plus fréquents
 - **Conseil** : A. Le prix ne peut pas baisser sans casser EX-19, qui veut que la courte gagne au moins 5 % en terre arrosée et n'a pas de marge. Les étés sont le sujet de la canicule (D107), à concevoir à part ; ils donneront sa valeur à ce gène.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+
+### DEC-47 — Sur un fond d'argile, un gros arrosage rare fait remonter les racines : on corrige ?
+- **État** : prise le 2026-12-25
+- **Pourquoi** : arroser peu souvent mais beaucoup fait descendre les racines sur une terre ordinaire (+8 %) et sur un fond de sable. Sur un fond d'argile c'est l'inverse, −5,3 % au banc [graine 42, une partie] et −5,1, −5,3 et −2,9 % au jardin sans pluie [tuile S vidée, graines 42, 7, 2026, une partie chacune] : l'eau ne traverse pas, elle gorge le milieu, et les racines y manquent d'air. 12 tuiles sur 24 ont un fond d'argile [mêmes graines].
+- **Options** : A, garder, et le dire dans l'encyclopédie : sur l'argile, arroser moins à la fois ; B, ne plus faire reculer les racines dans une terre gorgée d'eau ; C, laisser l'eau traverser l'argile plus vite
+- **Conseil** : A. Une argile noyée étouffe les racines, c'est vrai au jardin. La bonne façon d'arroser dépend alors de la terre, et deux arrosoirs toutes les deux semaines suffisent à remettre l'effet à l'endroit (+4,3 et +2,1 % [même banc]). B et C déferaient l'argile qui étouffe, voulue par DEC-41 et le sprint de l'air.
 - **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
 
 ### DEC-15 — Trois profondeurs, 0-20, 20-60 et 60-200 cm, avec des données réalistes et sourcées

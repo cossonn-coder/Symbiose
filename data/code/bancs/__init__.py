@@ -45,6 +45,7 @@ from . import stress_au_bilan as _stress_au_bilan
 from . import depart_jardin as _depart_jardin
 from . import sous_sol as _sous_sol
 from . import deux_terres as _deux_terres
+from . import racines as _racines
 
 BANCS = {
     "secheresse_sable": secheresse_sable,
@@ -115,6 +116,11 @@ BANCS = {
     "pied_arbre": _sous_sol.pied_arbre,
     # trois profondeurs ⑤ : neuf plantains sur sable, sur terre, sur argile.
     "deux_terres": _deux_terres.deux_terres,
+    # nourriture et racines ④ : racines courtes ou profondes ; terre riche ou pauvre en
+    # phosphore ; un gros arrosage rare ou un petit souvent.
+    "lignees_racines": _racines.lignees_racines,
+    "phosphore": _racines.phosphore,
+    "arrosages": _racines.arrosages,
 }
 
 # Hook POST-INIT par banc (palette de gestes ⑤) : callback OPTIONNEL `(game_state,
@@ -169,7 +175,11 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "allee": _sous_sol.post_init_allee,
                   "pied_arbre": _sous_sol.post_init_pied_arbre,
                   # trois profondeurs ⑤ : pas d'herbes sauvages ; N, P, K tenus égaux.
-                  "deux_terres": _deux_terres.post_init}
+                  "deux_terres": _deux_terres.post_init,
+                  # nourriture et racines ④ : pas d'herbes sauvages.
+                  "lignees_racines": _racines.post_init,
+                  "phosphore": _racines.post_init,
+                  "arrosages": _racines.post_init}
 
 # PLAN DE TEST par banc (gestes lisibles ⑤, `plan_test.py`) : liste ordonnée
 # `(verbe, cible[, cible2])` que la vue déroule comme des clics du joueur (touche B).
@@ -248,7 +258,10 @@ BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
                     # (début juin, le poivron à l'ombre y meurt de faim), sans warmup.
                     "stress_au_bilan": 12,
                     # `depart_jardin` (D140 C ⑥) : début avril, la gelée tardive devant.
-                    "depart_jardin": _depart_jardin.SEMAINE_OUVERTURE}
+                    "depart_jardin": _depart_jardin.SEMAINE_OUVERTURE,
+                    # `arrosages` (nourriture et racines ④) : mai, vingt semaines devant lui
+                    # avant la fin de l'été. Les deux autres bancs partent en semaine 1.
+                    "arrosages": _racines.SEMAINE_ARROSAGES}
 
 # WARMUP F5 par banc (niche thermique ⑤) : semaines que la vue simule avant le premier
 # dessin, à la place de son défaut (`WorldView.WarmupWeeks`, 12). Le pont le renvoie à
@@ -264,7 +277,9 @@ BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
                # sous-sol commun ⑤ : on épand avant que rien ne bouge, on voit lever.
                "allee": 0, "pied_arbre": 0,
                # trois profondeurs ⑤ : les trois terres pleines, avant la première pluie.
-               "deux_terres": 0}
+               "deux_terres": 0,
+               # nourriture et racines ④ : le jour où l'on commence à compter.
+               "lignees_racines": 0, "phosphore": 0, "arrosages": 0}
 
 
 def banc_categorie(nom: str) -> str:

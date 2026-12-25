@@ -10,3 +10,6 @@
 5. EX-42 se lit dès l'ouverture : vérifier par quelle commande du pont le testeur voit toutes les fiches sans jouer (raccourci de débogage ou réglage « encyclopédie fournie ») et l'écrire dans `00_etat.md`.
 ## Preuve
 Golden inchangé. Toutes les espèces du catalogue ont leur phrase ; quatre fiches de réseau. `test_encyclopedie`, `test_champignon_voix`, `test_catalogue_objets` verts. Relire à voix haute dix phrases prises au hasard.
+
+## Ajout du 2026-12-25 : arroser selon sa terre (DEC-47)
+Une des fiches de la terre le dit : un gros arrosage rare fait descendre les racines, sauf sur un fond d'argile. L'eau n'y passe pas, elle prend la place de l'air, et les racines remontent. Sur l'argile, moins d'eau à la fois.

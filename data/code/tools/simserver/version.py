@@ -1185,7 +1185,18 @@ from __future__ import annotations
 #       `eau_milieu` à 1 au plus) ; son message dit ce qu'il a trouvé : une flaque, de l'eau en
 #       trop, ou rien. `deriver` sur une eau déjà sous le terrain (`ligne_eau` < 0) passe et
 #       coûte toujours, et son message dit que la terre ne sèchera pas davantage. Golden neutre.
-ENGINE_VERSION = "0.6.54"
+# 0.6.55 (NOURRITURE ET RACINES ④) : la terre nourrit sur trois étages, et le pont le dit.
+#       Champs `n_milieu`, `n_fond`, `p_milieu`, `p_fond`, `k_milieu`, `k_fond` de `fields`
+#       (au registre, 4 décimales), dans l'unité de `n`, `p`, `k`, qui restent ceux du haut.
+#       `plants[].racines_etages` = [haut, milieu, fond], la part de ses racines à chaque
+#       étage cette semaine, somme 1, 4 décimales, dès l'ouverture ; ABSENTE en pot.
+#       `plants[].cause_pourpre` = `froid` | `pauvre`, ABSENTE si la plante n'a pas le signe
+#       `pourpre` dans `leaf_symptoms` ; `legende.voix_pourpre` = {froid, pauvre}, la phrase
+#       de chacune. Arrivés avec le moteur, sans changer le format : le signe `pourpre` et sa
+#       fiche, le gène `profondeur_racines` (1 = l'espèce) dans `plants[].genes`, et son
+#       libellé « profondeur des racines », groupe « sol », que le survol G affiche déjà.
+#       Bancs neufs `lignees_racines`, `phosphore`, `arrosages`. Golden neutre.
+ENGINE_VERSION = "0.6.55"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

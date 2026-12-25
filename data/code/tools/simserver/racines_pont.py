@@ -6,6 +6,10 @@ Ce que les racines trouvent, au snapshot (sprint SOUS-SOL COMMUN ⑤, 0.6.51).
     RESSENT, 0 à 1. C'est elle qui règle sa croissance et la faim dite à l'écran (les trois
     `ratio_i` de `sim/nutrition_plante.py`). Pas « servi / demandé » : un pommier adulte
     reçoit tout le peu qu'il demande, même sur une terre vidée.
+  - `plants[].racines_etages` = [haut, milieu, fond], toujours, pleine terre seulement (0.6.55) :
+    la part de ses racines dans les 20 premiers cm, de 20 à 60 cm et de 60 à 200 cm, telle
+    qu'elle est MAINTENANT : ce que veut l'espèce, ce que veut la lignée (gène
+    `profondeur_racines`) et ce que la plante a appris, ensemble. Somme 1.
   - `plants[].parcelles` = [[ligne, colonne], …] et la clé `sous_sol` du snapshot =
     [[ligne, colonne, type], …], seulement si `init` a reçu `sous_sol: true` : lourd, et
     lu par le seul mode technique de la vue.
@@ -20,7 +24,7 @@ cellule hors tuile, à l'équilibre de sa terre, comme le ferait le tick suivant
 """
 from __future__ import annotations
 
-from fields.sous_sol import racines_de, sous_sol_du_monde
+from fields.sous_sol import etages_de, racines_de, sous_sol_du_monde
 from sim.nutrition_plante import nutrition_plante
 
 
@@ -31,12 +35,31 @@ def veut_sous_sol(gs: dict) -> bool:
 
 def marquer_racines(base: dict, plant, eco, detail: bool) -> None:
     """Ajoute à `base` la nourriture d'une plante en pleine terre, telle que le tick l'a
-    mesurée (nulle avant son premier tick), et ses parcelles si `detail`."""
+    mesurée (nulle avant son premier tick), où sont ses racines, et ses parcelles si
+    `detail`."""
     base["nourriture"] = _nourriture(plant.nutrition_sentie)
+    base["racines_etages"] = [round(part, 4) for part in parts_par_etage(plant, eco)]
     if detail:
         racines = racines_de(plant, eco)
         monde = eco.sous_sol.sous_sol.monde
         base["parcelles"] = [list(monde[cellule]) for cellule, _ in racines]
+
+
+def parts_par_etage(plant, eco) -> list[float]:
+    """La part de toutes ses racines dans le haut, le milieu et le fond.
+
+    Une plante peut avoir un pied sur deux terres : là où la roche commence à 20 cm, tout
+    reste en haut ; chez la voisine, tout descend. On pèse donc d'abord ses racines selon le
+    nombre d'étages de la terre où elles sont, puis on répartit chaque paquet."""
+    sol = eco.sous_sol.sous_sol
+    paquets = [0.0] * 4                       # indice = nombre d'étages, comme `etages_de`
+    for cellule, poids in racines_de(plant, eco):
+        paquets[sol.etages(cellule)] += poids
+    parts = [0.0] * 3
+    for paquet, repartition in zip(paquets[1:], etages_de(plant)[1:]):
+        for etage, part in enumerate(repartition):
+            parts[etage] += paquet * part
+    return parts
 
 
 def nourriture_pot(plant, eco) -> dict | None:

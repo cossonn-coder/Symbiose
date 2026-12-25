@@ -103,6 +103,7 @@ from .quatre_feuilles_pont import marquer_quatre_feuilles
 from .taille_pont import marquer_taille
 from .accroche_pont import marquer_accroche
 from .eau_pont import marquer_eau, marquer_eau_pot   # trois profondeurs ⑤ (0.6.52)
+from .mineraux_pont import marquer_pourpre   # nourriture et racines ④ (0.6.55)
 from .racines_pont import bloc_sous_sol, marquer_racines, nourriture_pot, veut_sous_sol   # 0.6.51
 from .genes_pont import TABLE_CARACTERES   # D139 ④ : unités des caractères + seuils de F
 from .genes_pont import plage_thermique   # D139 ⑤ : plage vivable en °C (survol G)
@@ -396,6 +397,7 @@ class SerializeMixin:
                 # (sous-sol commun ⑤, 0.6.51), cf. `racines_pont.py`. Lecture pure.
                 marquer_racines(base, p, eco, sous_sol)
                 marquer_eau(base, p, eco)   # eau reçue, gain de la semaine (0.6.52)
+                marquer_pourpre(base, p)    # terre froide ou terre pauvre (0.6.55)
                 plants.append(base)
         # Vie macro (tranche 6·B, kickoff §4) : sprites échantillonnés depuis
         # les champs de population — PURE lecture (sample_sprites ne modifie
