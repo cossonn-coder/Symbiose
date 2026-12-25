@@ -42,8 +42,9 @@ namespace Symbiose
 		private class Entry
 		{
 			public float Wx, Wy, Densite;
-			public string Role;           // b / r / h (pont ≥ 0.5.47), null : absent
+			public string Role;           // b / r / h / p (pont ≥ 0.5.47), null : absent
 			public string Espece;         // clé d'espèce (pont ≥ 0.5.52), null : absent
+			public string Reseau;         // réseau qu'il montre (pont ≥ 0.6.56), null : absent
 			public string Tile;           // désignation du geste `manger` (⑧) :
 			public int R, C, Slot = -1;   // [r, c, slot] ; slot -1 = pont pré-0.5.56
 			public StyleCarpo Style;      // portrait de l'espèce (résolu une fois)
@@ -77,7 +78,7 @@ namespace Symbiose
 			}
 			return best == null ? null
 				: new MacroPick(best.Espece ?? "champignon", 1, -1f, best.Role, best.Densite,
-								new Vector2(best.Wx, best.Wy));
+								new Vector2(best.Wx, best.Wy), best.Reseau);
 		}
 
 		/// <summary>Désignation `target.carpophore [r, c, slot]` du carpophore VIVANT
@@ -117,7 +118,7 @@ namespace Symbiose
 		/// <summary>
 		/// Applique le bloc `carpophores` d'un snapshot (diff doux, même patron que
 		/// MacroLife) : format COMPACT par tuile `[r, c, x_frac, y_frac, densite,
-		/// role]` (role b/r/h depuis 0.5.47, absent d'un pont plus ancien).
+		/// role, espece, slot, reseau]` (les derniers absents d'un pont plus ancien).
 		/// Clé connue → maj de la densité ; nouvelle → fondu d'entrée ; disparue →
 		/// fondu de sortie puis oubli. `origins` = origin_cm par tuile.
 		/// </summary>
@@ -140,6 +141,7 @@ namespace Symbiose
 					string role = a.Count > 5 ? a[5].AsString() : null;
 					string espece = a.Count > 6 ? a[6].AsString() : null;
 					int slot = a.Count > 7 ? a[7].AsInt32() : -1;   // pont ≥ 0.5.56
+					string reseau = a.Count > 8 ? a[8].AsString() : null;   // pont ≥ 0.6.56
 					string key = tileId + "|" + r + "|" + c
 						+ "|" + xf.ToString("F3", CultureInfo.InvariantCulture)
 						+ "|" + yf.ToString("F3", CultureInfo.InvariantCulture);
@@ -149,6 +151,7 @@ namespace Symbiose
 						known.Densite = dens;
 						known.Role = role;
 						known.Espece = espece;
+						known.Reseau = reseau;
 						known.Slot = slot;
 						known.Style = CarpophoreStyles.De(espece);
 						if (known.DyingAt >= 0f)   // re-pousse pendant son fondu de mort
@@ -168,6 +171,7 @@ namespace Symbiose
 						Densite = dens,
 						Role = role,
 						Espece = espece,
+						Reseau = reseau,
 						Tile = tileId, R = r, C = c, Slot = slot,
 						Style = CarpophoreStyles.De(espece),
 						Phase = HashKey(key),

@@ -2,6 +2,12 @@
 Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_nourriture_racines`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
 **Exigences** : EX-23 à EX-31, EX-45 ; EX-20 à rejouer (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
+## À DIRE À NICO (tronçon 05)
+1. **Les fils blancs se voient bien** quand on bêche, dès le palier ×2, et la différence entre une terre ordinaire et une terre pleine de réseau saute aux yeux. Une terre déjà bêchée n'en montre aucun. À toi de dire si deux secondes suffisent.
+2. **Après la moutarde, regarde tôt : de la mi-mai à la mi-juin** (semaines 59 à 64 depuis l'ouverture), pas jusqu'à la mi-juillet. En semaine 69 le jeu compte encore 9 plantains pourpres sur 9 et l'info-bulle le dit, mais à l'écran la plupart sont redevenus presque tout verts [graine 42, une partie].
+3. **Les amanites sortent en rang, comme plantées au cordeau** : douze en ligne au bord de la tuile SO [graine 7, semaine 35]. Le réseau y est plein sur quatre parcelles de suite, et chacune en montre trois. Est-ce que ça te gêne ?
+4. **L'armillaire et les champignons du bois se cachent** : leur info-bulle sort, mais l'œil ne trouve pas le champignon sous les feuilles d'automne [quatre endroits, graine 7]. C'était déjà vrai avant.
+
 ## À DIRE À NICO (tronçon 04)
 1. **Après la moutarde, ce n'est pas l'absence de champignons qui fait perdre des sucres au plantain, c'est l'azote que la moutarde a pris.** Le plantain gagne bien 12 / 25 / 18 % de sucres en moins qu'après le blé (EX-29 tenue). Mais si on rend le réseau égal des deux côtés au printemps, l'écart ne bouge pas : 12 / 24 / 18 %.
    Si on rend l'azote égal, il tombe à 5 / 5 / 4 % [banc, graines 42, 7, 2026, une partie chacune]. Le test du 02 (terre tenue) dit la même chose. Ce que les champignons changent, c'est la **couleur** : 207 / 203 / 199 plantains pourpres × semaines après la moutarde contre 71 / 70 / 73 après le blé.
@@ -33,7 +39,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_n
 | 02 | `02_echange_et_parasite.md` | re-figé `4babb180…`, le SEUL du sprint | fait |
 | 03 | `03_beche_et_sorties.md` | INCHANGÉ `4babb180…` | fait |
 | 04 | `04_pont_et_bancs.md` | INCHANGÉ `4babb180…`, pont `0.6.56` | fait |
-| 05 | `05_vue_godot.md` | INCHANGÉ | à faire |
+| 05 | `05_vue_godot.md` | INCHANGÉ `4babb180…`, pont `0.6.56` (une clé de légende ajoutée) | fait |
 
 Strictement en série. L'empreinte de `test_population` bougera sans doute avec le golden au 02 : la re-figer avec sa raison, et la donner ici.
 
@@ -219,6 +225,52 @@ Le jardin est le même : mêmes snapshots semaine par semaine que sur une copie 
 - **Contrôle adapté, aucun seuil déplacé** : `test_vision` attend 9 champs par champignon au lieu de 8.
 - **Tailles** (code pur) : `bancs/reseaux.py` 84, `reseaux_pont.py` 10, `commands.py` 282, `serialize.py` 382 (pas touché), `actions.py` **333**, en vigilance, déjà avant (326).
 
+## Valeurs après le 05
+**Golden `4babb180…`, population `3540e405…` : inchangés.** Pont `0.6.56`, numéro inchangé : une clé ajoutée, `legende.champignon.reseaux` = {racines, bois, humus, parasite}, une phrase par réseau ; note complétée dans `version.py`. Rien d'autre ne change au pont. Build C# : zéro erreur, zéro avertissement.
+
+## Ce que le 05 a posé
+- **Fils blancs** (EX-26) : `visuals/FilsCoupes.cs` les dessine, `world/WorldView.FilsReseau.cs` les pose. Un nœud par coup de bêche, qui se libère seul après deux secondes : ils se tendent en 0,25 s, tiennent, puis se retirent un à un à partir de 1,3 s. Trente fils pour un réseau plein, neuf à 0,3, aucun sous 0,017.
+  Ils sont posés juste après le snapshot qui porte la motte, donc sur la même image, au-dessus d'elle et du paillis, sous les plantes. Même grain et même éclairage que la terre. Le tracé dépend de la parcelle, pas du hasard.
+- **Champignons** : le 9ᵉ champ est lu. Une fois l'espèce apprise, l'info-bulle dit de quoi vit son réseau, sous le rôle. Le rôle `p` s'affichait déjà. En affichage technique : le nom du réseau, et la pastille de SA carte.
+- **F6** : quatre cartes, bleu (racines), orange (bois), vert olive (humus), prune (parasite), rangées après les minéraux. `mycelium` reste dans le cycle : même carte que `reseau_bois`, avec son ancienne couleur presque blanche.
+- **Banc de capture** : `tools/capture_vm.sh -b full -w 0 -z 8 --reseaux` (ou `--reseaux-densite 0.9`, ou `-b moutarde_ble`), code dans `world/WorldView.BancReseaux.cs`. Il bêche par un vrai clic et rejoue l'« Usage » de `moutarde_ble`.
+
+## Écarts au kickoff 05
+- **La réponse du geste n'arrive pas dans `ActionDispatch.cs`** : ce fichier l'envoie, c'est `WorldView.cs` qui la reçoit. Elle ne dit pas quelle parcelle a été bêchée : la vue garde donc la cible du geste envoyé.
+- **« Il vit avec les racines du chêne » n'est pas possible** : le pont donne le réseau, pas l'hôte, et le cèpe vit aussi avec d'autres arbres. La phrase dit « les racines d'un arbre ».
+- **La jauge technique du parasite est retournée** : un parasite clairsemé s'affichait « grave », comme si c'était un mal. Il s'affiche « léger ».
+- **Un jardin complet ne tient pas à l'écran au palier ×2** (on en voit à peu près deux tuiles), et sous ×2 les champignons ne sont pas dessinés. La preuve est donc le même cadrage deux semaines de suite.
+- **Les coups de bêche du jardinier automate ne montrent pas de fils** : ils se jouent dans le tick, le pont n'en dit pas `reseau_coupe`.
+
+## Ce qu'on voit sur les captures du 05 [une partie chacune]
+Dossier : `/tmp/claude-1000/s/101894282272/scratchpad/r05/` (temporaire, effacé au redémarrage).
+| Fichier | Ce qu'on y voit |
+|---|---|
+| `planche_beche.png` (×8 ; gauche : réseau 0,30, graine 42, semaine 10 ; droite : 0,88, semaine 36) | Gauche : trois éventails de fils crème sur la terre brune ; puis plus rien, la motte reste ; puis la même parcelle rebêchée, aucun fil. Droite : un lacis serré sur presque toute la parcelle ; à 1,7 s il n'en reste que des bouts ; puis plus rien |
+| `planche_beche_paliers.png` (×2, ×4, ×16) | Les fils se voient aux trois |
+| `x2_35o.png`, `x2_36s.png` (×2, graine 7, automne, semaines 35 puis 36, même cadrage) | 35 : douze amanites rouges en ligne au bord de SO, rien en S. 36 : elles ont disparu, quelques coprins en S, tout petits points pâles à ce palier |
+| `planche_bulles.png` (×4, graine 7, semaines 25 à 27 de jeu) | Amanite, collybie, coprin, armillaire, chacun avec sa phrase ; l'armillaire en technique ; l'armillaire pas encore apprise, sans phrase. Seuls l'amanite et le coprin se voient eux-mêmes |
+| `planche_f6.png` (×2, graine 7, semaine 36) | Quatre teintes qu'on ne confond pas. Racines : damier net, du bleu pâle au bleu sombre. Bois, humus, parasite : presque unis la première année (au plus 0,38, 0,26 et 0,16 sur une échelle de 0 à 1) |
+| `planche_moutarde_ble.png`, `planche_moutarde_x4.png` (graine 42) | Semaine 59 : neuf rosettes pourpres d'un côté, neuf vertes de l'autre. 64 : le pourpre ne tient plus que sur des feuilles du bas. 69 : presque tout vert des deux côtés |
+
+## Mesures et suites du 05
+- `moutarde_ble`, semaines 59, 64 et 69 : 9 pourpres sur 9 après la moutarde, 0 sur 9 après le blé, aux trois [graine 42, une partie].
+- Les 34 sections du pont, jouées une par une : toutes vertes, 496 contrôles, dont un neuf (section 36 : une phrase différente par réseau). `test_sorties`, `test_encyclopedie`, `test_signes_legende` verts. `test_infobulle_vivant` : la même ligne rouge qu'avant (« clés attendues »). Les autres suites n'ont pas été rejouées : aucun fichier du moteur ne change, sauf des textes.
+- **Tailles** (code pur) : `FilsCoupes.cs` 125, `WorldView.FilsReseau.cs` 24, `WorldView.BancReseaux.cs` 138, `FieldOverlay.cs` 184. En vigilance, déjà avant : `WorldView.cs` 334 (333).
+
+## À regarder par Nico (05)
+Au menu, la graine se change dans les Paramètres, avant « Lancer ». La molette change le palier, M change l'allure (saison, continu, turbo), Espace lance et arrête.
+1. **Les fils (EX-26, UC-5)** : monde `full`, graine 42. Prendre la bêche posée au jardin (clic dessus), choisir « ameublir », palier ×8, cliquer une parcelle nue. Regarder la motte deux secondes. Recliquer la même : aucun fil. Refaire en automne au pied des arbres : bien plus de fils.
+2. **Les champignons par côté (UC-5)** : monde `full`, graine 7, avancer jusqu'à « automne, an 1, semaine 9/13 », palier ×2 : l'ouest du jardin (NO, O, SO). Semaine 10 : S, SE et E. Semaine 11 : N, NE et E. Semaine 12 : plus rien.
+3. **Les info-bulles** : même jardin, touche P (tout apprendre, essai), palier ×4, souris sur un champignon. Maj+F3 pour l'affichage technique.
+4. **Les quatre cartes** : F6, puis Maj+F6 jusqu'à `reseau_racines`, et trois fois de plus.
+5. **Moutarde ou blé (UC-6)** : banc `moutarde_ble`, avancer jusqu'à « printemps, an 2, semaine 1/13 », planter neuf plantains de chaque côté, avancer jusqu'à la semaine 8/13. Comparer jusqu'à la semaine 13/13.
+
+## Découvertes du 05, à placer
+- **UC-6 dans `00_epic.md`** dit de regarder les semaines 59 à 69 : à ramener à 59 à 64 (point 2 d'« À DIRE À NICO »). Le compte des pourpres du 04 (EX-29) compte le signe envoyé par le moteur, pas ce que l'œil voit : après la floraison, l'écran n'en montre presque plus. Même famille que DEC-45.
+- **Les amanites en rang** : trois par parcelle, quatre parcelles d'un même bord. Affaire de `sorties.py`, pas de la vue.
+- **Deux cartes F6 pour le même réseau** (`mycelium` et `reseau_bois`) : retirer l'ancienne du cycle est un choix à faire, rien n'a été retiré.
+
 ## Découvertes du 04, à placer
 - **UC-6 raconte une cause qui n'est pas la bonne pour les sucres** : point 1 d'« À DIRE À NICO ». Pour l'encyclopédie et le carnet (sprint « lire sous terre »).
 - **Pour la vérification** : EX-24 et EX-29 tiennent dans les mondes décrits plus haut, pas dans tous (« Écarts au kickoff 04 »).
@@ -277,4 +329,4 @@ Le détail est dans `02_echange_et_parasite.md`. Le 02 est le dernier tronçon q
 6. **Un même coin ne montre plus ses champignons à chaque pluie** (03) : humus et arbres se reposent près de deux ans.
 
 ## §REPRISE
-04 relu et commité le 2026-12-25 (DEC-50 : l'azote de la moutarde ; DEC-51 : la souche à moitié protégée). Golden `4babb180…` inchangé, pont `0.6.56`. **Prochain geste : tronçon 05** (`05_vue_godot.md`), golden INCHANGÉ. Lire d'abord « Ce que le 04 a posé » et les deux « À DIRE À NICO » des tronçons 03 et 04.
+05 relu et commité le 2026-12-25. Golden `4babb180…` et population `3540e405…` inchangés, pont `0.6.56`. C'était le dernier tronçon du sprint. **Prochain geste : la vérification du sprint**, puis le tri des découvertes (EX-23 à EX-31, EX-45, EX-20 rejouée ; EX-26 est à jouer par Nico).

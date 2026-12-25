@@ -392,6 +392,7 @@ namespace Symbiose
 					 + (target != null ? Json.Stringify(target) : "(sans cible)")
 					 + (prms != null && prms.Count > 0 ? $" params {Json.Stringify(prms)}" : "") + ".");
 			_actionTargetNode = node;
+			_actionCible = target;   // la réponse ne redit pas la parcelle (WorldView.FilsReseau.cs)
 			var prmsArg = prms != null && prms.Count > 0 ? prms : null;
 			_pendingAction = Task.Run(() => _bridge.Action(verb, target, prmsArg));
 		}

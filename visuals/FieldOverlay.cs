@@ -130,6 +130,13 @@ namespace Symbiose
 			// cassé mycélien (calé sur le voile fongique CompostStructure), bas =
 			// parchemin « sol nu ». Bornes physiques 0..1 → échelle comparable.
 			["mycelium"]         = (new Color("e0d8c4"), new Color("e6e9e0"), "sol nu", "réseau dense", 0f, 1f),
+			// Les QUATRE réseaux (réseaux fongiques ⑤, pont 0.6.56). Quatre teintes éloignées, et le
+			// pôle bas garde un peu de la sienne : même une carte vide dit de quel réseau elle
+			// parle. Mêmes bornes : d'un appui à l'autre, l'œil compare qui tient le terrain.
+			["reseau_racines"]   = (new Color("bfe0e6"), new Color("0f6478"), "aucun fil", "réseau dense", 0f, 1f),
+			["reseau_bois"]      = (new Color("f8cf9c"), new Color("b84a0a"), "aucun fil", "réseau dense", 0f, 1f),
+			["reseau_humus"]     = (new Color("e0ea9c"), new Color("5a7208"), "aucun fil", "réseau dense", 0f, 1f),
+			["reseau_parasite"]  = (new Color("ecc8e8"), new Color("46103e"), "aucun fil", "réseau dense", 0f, 1f),
 			// Allélopathie racinaire (sprint ALLÉLOPATHIE ①→⑥) : champ souterrain
 			// `allelopathie` = concentration d'allélochimiques exsudés par les
 			// racines (juglone du noyer, artémisinine de l'armoise…) qui inhibent
@@ -204,6 +211,11 @@ namespace Symbiose
 		private static readonly string[] Mineraux =
 			{ "n", "n_milieu", "n_fond", "p", "p_milieu", "p_fond", "k", "k_milieu", "k_fond" };
 
+		// Et les quatre réseaux de champignons, qui portent ces minéraux aux racines ou défont
+		// ce qui les contient. Le dernier est l'ennemi des arbres.
+		private static readonly string[] Reseaux =
+			{ "reseau_racines", "reseau_bois", "reseau_humus", "reseau_parasite" };
+
 		/// <summary>Entrée du cycle ajoutée par la VUE (sous-sol commun ⑥) : pas une grille
 		/// du serveur, les parcelles de la plante survolée (WorldView.Racines.cs).</summary>
 		public const string ChampRacines = "racines";
@@ -211,14 +223,14 @@ namespace Symbiose
 		public static readonly Color CouleurRacines = new("e8a23a");
 
 		/// <summary>Registre serveur réordonné pour le cycle F6 : TeteDeCycle (si
-		/// présents), les racines, l'eau puis les minéraux des trois étages, puis les autres
-		/// noms dans leur ordre d'arrivée.</summary>
+		/// présents), les racines, l'eau puis les minéraux des trois étages, les réseaux de
+		/// champignons, puis les autres noms dans leur ordre d'arrivée.</summary>
 		public static string[] OrdreCycle(string[] registre)
 		{
 			return TeteDeCycle.Where(registre.Contains).Append(ChampRacines)
-				.Concat(Eaux.Concat(Mineraux).Where(registre.Contains))
+				.Concat(Eaux.Concat(Mineraux).Concat(Reseaux).Where(registre.Contains))
 				.Concat(registre.Where(n => !TeteDeCycle.Contains(n) && !Eaux.Contains(n)
-					&& !Mineraux.Contains(n))).ToArray();
+					&& !Mineraux.Contains(n) && !Reseaux.Contains(n))).ToArray();
 		}
 
 		// Champ inconnu de la table (futur champ moteur ramassé par

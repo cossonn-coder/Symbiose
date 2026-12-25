@@ -1204,6 +1204,8 @@ from __future__ import annotations
 #       `becher` : `reseau_coupe` ∈ [0,1], la part de fils blancs que la bêche vient de
 #       trancher (le parasite n'y compte pas), 0 sur un refus. Bancs neufs `moutarde_ble`,
 #       `moutarde_ble_couvert`, `souches`, `souches_arbres`. Golden neutre.
+#       Ajouté au ⑤, sans changer de numéro : `legende.champignon.reseaux` = {racines, bois,
+#       humus, parasite}, la phrase qui dit de quoi vit chaque réseau (clé = le 9ᵉ champ).
 ENGINE_VERSION = "0.6.56"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au

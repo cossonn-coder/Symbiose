@@ -9,8 +9,9 @@
 //     `player.appris`) : « Coccinelle — mange les pucerons · quelques-unes,
 //     nourriture suffisante ». La nourriture n'est révélée qu'avec le nom : savoir
 //     que la coccinelle a de quoi manger suppose de savoir ce qu'elle mange ;
-//   - un carpophore : « petit chapeau pâle… · réseau dense », puis « Champignon —
-//     décompose le bois mort · réseau dense » (rôle LU SUR PLACE par Python).
+//   - un carpophore : « petit chapeau pâle… · réseau dense », puis « Cèpe — relie les
+//     racines · réseau dense » et, dessous, de quoi vit le réseau qu'il montre
+//     (réseaux fongiques ⑤ : il y en a quatre, et le chapeau est leur seule fenêtre).
 //   - Maj+F3 (technique) : nom dès le 1er survol + chiffres bruts.
 // La vue ne décide RIEN : tous les textes ET toutes les bornes (abondance,
 // nourriture mesurée, réseau dense) viennent de la légende Python (`legende`).
@@ -25,10 +26,10 @@ namespace Symbiose
 {
 	public partial class WorldView : Node2D
 	{
-		// Légende ① : bête → rôle ; champignon (vu + rôles b/r/h) ; libellés et bornes.
+		// Légende ① : bête → rôle ; champignon (vu + rôles b/r/h/p) ; libellés et bornes.
 		private readonly Dictionary<string, string> _roleFaune = new(), _roleChampignon = new();
 		private readonly Dictionary<string, string> _libAbondance = new(), _libNourriture = new(),
-			_libReseau = new();
+			_libReseau = new(), _vieReseau = new();   // réseau → de quoi il vit (0.6.56)
 		private string _vuChampignon;
 		// Sol qui respire ⑤ (pont 0.5.53) : `vu` par ESPÈCE de champignon (légende), et
 		// nom + comestibilité des seules espèces NOMMÉES (`player.appris.champignons`).
@@ -47,6 +48,7 @@ namespace Symbiose
 				var ch = lg["champignon"].AsGodotDictionary();
 				_vuChampignon = ch["vu"].AsString();
 				Copier(ch["roles"].AsGodotDictionary(), _roleChampignon);
+				if (ch.ContainsKey("reseaux")) Copier(ch["reseaux"].AsGodotDictionary(), _vieReseau);
 			}
 			if (lg.ContainsKey("abondance"))
 			{
@@ -98,17 +100,21 @@ namespace Symbiose
 			if (_infoTechnique)
 			{
 				Ligne(sb, role != null ? $"{nom} — {role}" : nom);
-				Ligne(sb, champi ? $"clé {p.Cle} · rôle {p.Role ?? "?"}"
+				Ligne(sb, champi ? $"clé {p.Cle} · rôle {p.Role ?? "?"} · réseau {p.Reseau ?? "?"}"
 								 : $"clé {p.Cle} · abondance {p.Abondance}");
 				// Jauges (D112 ②), sens par clé : réseau d'un carpophore → bon = dense
-				// (mal = 1 − densité, seuil = « réseau dense », pastille F6 mycelium) ;
+				// (mal = 1 − densité, seuil = « réseau dense », pastille F6 du réseau de l'espèce) ;
 				// nourriture d'une bête → bon = abondante (mal = 1 − activité, seuil =
 				// « suffisante », pastille = la heatmap F6 de l'espèce). L'abondance
 				// reste un chiffre : son « bon » dépend du rôle (ravageur ou auxiliaire),
 				// que la vue ne décide pas.
 				if (champi)
-					Jauge(sb, "réseau", 1f - p.Densite, 1f - _reseauDense, p.Densite,
-						  JaugesInfoBulle.PastilleDe("mycelium"));
+				{
+					// Le parasite est le seul réseau qu'on aime clairsemé : son sens est l'inverse.
+					bool ennemi = p.Reseau == "parasite";
+					Jauge(sb, "réseau", ennemi ? p.Densite : 1f - p.Densite, ennemi ? _reseauDense : 1f - _reseauDense,
+						  p.Densite, JaugesInfoBulle.PastilleDe(p.Reseau != null ? "reseau_" + p.Reseau : "mycelium"));
+				}
 				else if (p.Nourriture >= 0f)
 					Jauge(sb, "nourriture", 1f - p.Nourriture, 1f - _nourSuffisante, p.Nourriture,
 						  JaugesInfoBulle.PastilleDe(p.Cle));
@@ -129,6 +135,7 @@ namespace Symbiose
 			}
 			Ligne(sb, role != null ? $"{nom} — {role}" : $"{nom} : {vu}");
 			if (etat != null) sb.Append(" · ").Append(etat);
+			if (Lib(_vieReseau, p.Reseau) is { } vie) Ligne(sb, vie);   // réseaux fongiques ⑤
 			if (champiNomme) Ligne(sb, cn.Comestibilite);   // dite seulement une fois nommé
 			// Nourriture : bête nommée seulement, si le snapshot la donne (bandes ①).
 			string nour = champi || p.Nourriture < 0f ? null

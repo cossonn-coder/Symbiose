@@ -18,8 +18,10 @@ namespace Symbiose
 	/// (espèce animale, ou "champignon"). `Abondance` = nombre d'entrées VIVANTES de
 	/// la même clé dans le MÊME plot (ce que la vue affiche). `Nourriture` =
 	/// `activite` du snapshot (bête), &lt; 0 si le snapshot n'en donne pas.
-	/// `Role` (b/r/h) et `Densite` : carpophore seulement (null / 0 sinon). `Pos` =
-	/// ancre MONDE (cm) de l'entrée (banc de capture : y poser la souris).</summary>
+	/// `Role` (b/r/h/p) et `Densite` : carpophore seulement (null / 0 sinon). `Pos` =
+	/// ancre MONDE (cm) de l'entrée (banc de capture : y poser la souris). `Reseau` = clé du
+	/// réseau que montre le champignon (pont ≥ 0.6.56), null sinon.</summary>
 	public readonly record struct MacroPick(string Cle, int Abondance, float Nourriture,
-											string Role, float Densite, Vector2 Pos);
+											string Role, float Densite, Vector2 Pos,
+											string Reseau = null);
 }

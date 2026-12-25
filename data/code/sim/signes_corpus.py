@@ -291,6 +291,15 @@ CHAMPIGNON_ROLE: dict[str, str] = {
     "h": "lie l'humus",
     "p": "ronge les arbres affaiblis",
 }
+# De quoi vit le réseau que montre le champignon (réseaux fongiques ⑤) : le rôle dit ce qu'il
+# FAIT, cette phrase ce qui le NOURRIT. Clé = 9ᵉ champ du carpophore, une par fiche de
+# `fields/sous_sol/fiches_reseaux.py`. Dite une fois l'espèce nommée.
+CHAMPIGNON_RESEAU: dict[str, str] = {
+    "racines":  "il vit avec les racines d'un arbre, qui lui donnent des sucres",
+    "bois":     "il vit du bois mort, branches et souches",
+    "humus":    "il vit des feuilles mortes à demi pourries",
+    "parasite": "il vit d'un arbre affaibli, puis de sa souche",
+}
 
 # Voix « plante saine » (§2.6) : sans signe VISIBLE, l'info-bulle décrit tout de même
 # le feuillage. `terne` est honnête sans inventer de cause (vitalité basse).

@@ -91,7 +91,7 @@ class MaitriseCmdsMixin:
         ferrique : … ») — l'info-bulle ne l'affiche qu'une fois le signe APPRIS.
 
         INFO-BULLE DU VIVANT ① (clés AJOUTÉES, rétro-compatible) : `faune_role`
-        {bête: rôle}, `champignon {vu, roles{b,r,h,p}}`, `voix_saine {franc, automne,
+        {bête: rôle}, `champignon {vu, roles{b,r,h,p}, reseaux{racines,…}}`, `voix_saine {franc, automne,
         terne}`, `abondance {libelles, quelques, nombreuses}` (bornes en nombre de
         bêtes vues dans le plot), `nourriture {libelles, suffisante, abondante}`
         (bornes MESURÉES sur `activite`), `reseau {libelles, dense}` (densité).
@@ -105,7 +105,8 @@ class MaitriseCmdsMixin:
                 "faune": dict(FAUNE_VU),
                 "faune_role": dict(SC.FAUNE_ROLE),
                 "champignon": {"vu": SC.CHAMPIGNON_VU,
-                               "roles": dict(SC.CHAMPIGNON_ROLE)},
+                               "roles": dict(SC.CHAMPIGNON_ROLE),
+                               "reseaux": dict(SC.CHAMPIGNON_RESEAU)},   # réseaux ⑤ (0.6.56)
                 "champignons": {k: f["vu"] for k, f in FICHES_CHAMPIGNON.items()},
                 "voix_saine": dict(SC.VOIX_SAINE),
                 "voix_bilan": dict(SC.VOIX_BILAN),   # plante vivante ⑥ (0.6.21)

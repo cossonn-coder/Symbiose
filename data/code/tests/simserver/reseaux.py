@@ -7,6 +7,7 @@ Champs `reseau_racines`, `reseau_bois`, `reseau_humus`, `reseau_parasite` ; 9ᵉ
 contre l'état du moteur, puis qu'une bêche dit ce qu'elle tranche, et rien quand elle refuse.
 """
 from fields.fongique import REGISTRE_FONGIQUE
+from fields.sous_sol.fiches_reseaux import FICHES
 from tools.simserver.server import SimServer
 
 from .harness import check
@@ -82,6 +83,10 @@ def _verifie_champignons(srv, gs) -> None:
         formes == {(9, REGISTRE_FONGIQUE[espece].reseau)} for espece, formes in vus.items()), vus)
     check("… et plusieurs réseaux en ont sorti",
           len({reseau for formes in vus.values() for _, reseau in formes}) >= 2)
+    phrases = srv.cmd_legende({})["champignon"]["reseaux"]
+    check("la légende dit de quoi vit chaque réseau, une phrase différente pour chacun",
+          set(phrases) == set(FICHES) and all(phrases.values())
+          and len(set(phrases.values())) == len(FICHES), phrases)
 
 
 def test_reseaux_pont():

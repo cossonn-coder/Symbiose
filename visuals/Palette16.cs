@@ -242,6 +242,8 @@ namespace Symbiose
 		public static readonly Color SolMotte    = new Color("836556"); // terre 2 : dessus éclairé d'une motte
 		public static readonly Color SolAmeubli  = new Color("b39d85"); // terre 4 : terre claire ameublie, rebord
 		public static readonly Color SolCroute   = new Color("c9c29a"); // sable 0 : croûte sèche
+		public static readonly Color FilBlanc    = new Color("f1ead8"); // fil de champignon tranché, au jour
+		public static readonly Color FilTerreux  = new Color("bdaa92"); // le même, pris dans la terre
 		public static readonly Color Eclaboussure = new Color("a8cfe6"); // eau 2 : goutte qui rebondit
 
 		// === PAILLIS par nature (D69, repris au ③) : base + éclat de chaque matériau ===

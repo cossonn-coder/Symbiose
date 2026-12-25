@@ -118,6 +118,11 @@
 #         couvercle au vrai pont, puis les états forgés (4 niveaux, couvercle, cerclage sauté, glace) aux 4 vues ;
 #         verdicts `[BancTonne]` (ÉCHEC → code 1), images DOSSIER/tonne_*.png ; SANS Movie Maker — TONNE À EAU ②
 #         (ex. -b full -w 2 --tonne, départ au printemps ; --tonne-forge : les états forgés seuls)
+#     --reseaux  BANC DES RÉSEAUX DE CHAMPIGNONS : une parcelle bêchée par un vrai clic au palier -z, ses fils
+#         blancs à trois âges, puis après, puis bêchée de nouveau ; `--reseaux-densite D` choisit une parcelle
+#         dont le réseau vaut D (défaut : le plus dense). Avec `-b moutarde_ble` : les deux carrés de plantain
+#         aux semaines 59, 64 et 69. Verdicts `[BancReseaux]` (ÉCHEC → code 1), images DOSSIER/*.png ; SANS
+#         Movie Maker — RÉSEAUX FONGIQUES ⑤ (ex. -b full -w 0 -z 8 --reseaux)
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
@@ -209,9 +214,11 @@ while [ $# -gt 0 ]; do
     --tonne) TONNEBANC=1; shift ;;
     --tonne-forge) TONNEBANC=forge; shift ;;
     --interieur) INTERIEURBANC="$2"; shift 2 ;;
+    --reseaux) RESEAUXBANC=1; shift ;;
+    --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,121p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,126p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -313,6 +320,11 @@ if [ -n "${INTERIEURBANC:-}" ]; then
   ARGS+=(--capture-interieur="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
+if [ -n "${RESEAUXBANC:-}" ]; then
+  ARGS+=(--capture-reseaux="$(cd "$SORTIE" && pwd)")
+  [ -n "${RESEAUXDENSITE:-}" ] && ARGS+=(--capture-reseaux-densite="$RESEAUXDENSITE")
+  FILM=()
+fi
 if [ -n "${GELS:-}" ]; then
   ARGS+=(--capture-gels=1)
   FILM=()
@@ -354,6 +366,10 @@ fi
 if [ -n "${EAUBANC:-}" ]; then
   grep '\[BancEau\]\|ÉCHEC' "$SORTIE/godot.log" || true
   grep -q '\[BancEau\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${RESEAUXBANC:-}" ]; then
+  grep '\[BancReseaux\]\|ÉCHEC' "$SORTIE/godot.log" || true
+  grep -q '\[BancReseaux\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${TONNEBANC:-}" ]; then
   grep '\[BancTonne\]\|ÉCHEC' "$SORTIE/godot.log" || true

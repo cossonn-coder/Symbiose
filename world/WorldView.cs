@@ -599,6 +599,7 @@ namespace Symbiose
 						: _remplissage ? AnimationGeste.Sorte.Tap : AnimationGeste.Sorte.Execution);
 					ApplySnapshot(act.Result["snapshot"].AsGodotDictionary());
 					if (borne) ClignoterRefusBorne(res, targetNode);
+					MontrerFilsCoupes(res);     // ce que la bêche vient de trancher (WorldView.FilsReseau.cs)
 					ApresPriseOutil(applied);   // outil pris sous l'abri → son geste (finitions ②, D5)
 					// Un arbre tolère de petits écarts avant de recuire (CleStable.cs) ; pas le geste du joueur.
 					if (applied && targetNode != null && IsInstanceValid(targetNode)) targetNode.Invalidate();
