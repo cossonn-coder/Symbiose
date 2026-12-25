@@ -22,6 +22,10 @@ class VieMacroMixin:
 
     # --- Vie macroscopique (D31.1) ---
 
+    # Ce que plusieurs bêtes lisent de la tuile, gardé le temps d'une passe de la faune
+    # (`fields/population/lectures.py`). None hors de la passe : chacun relit.
+    lectures_faune = None
+
     def tick_populations(self, tile, plants, week_in_year: int = W_SOLSTICE_ETE) -> None:
         """
         Ticke les 4 champs de population dans l'ordre trophique. Le ravageur
@@ -36,11 +40,13 @@ class VieMacroMixin:
         Pure lecture des champs existants : n'écrit QUE sur les champs de
         population, ne produit aucun log.
         """
+        self.lectures_faune = {}
         for name in self._population_order:
             popfield = self.populations[name]
             predator_fields = [pf for p in popfield.spec.predators
                                if (pf := self._predator_field(p)) is not None]
             popfield.tick(self, tile, plants, predator_fields, week_in_year)
+        self.lectures_faune = None
 
     def _predator_field(self, name: str):
         """Résout un champ prédateur par nom : d'abord une guilde (`populations`),

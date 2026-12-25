@@ -198,10 +198,13 @@ class Tile:
         # reparcourait TOUTE la liste des conflits ; désormais seulement le casier
         # qui peut correspondre. Le test complet (`all(p in occupants …)`) est
         # inchangé, `any` est un booléen sans effet de bord → même résultat.
-        casiers: dict[tuple, list] = {}
-        for c in self.conflicts:
-            if not c.resolved:
-                casiers.setdefault((c.conflict_type, len(c.plants)), []).append(c)
+        # Puis (relève des vivaces ④) un seul ensemble, (couche, plantes en jeu) : autant de
+        # plantes et toutes dans la liste, c'est la même liste. Pour mémoire, le test d'avant :
+        #   any(all(p in occupants for p in c.plants)
+        #       for c in casiers.get((layer, len(occupants)), ()))
+        signales = {(c.conflict_type, frozenset(map(id, c.plants)))
+                    for c in self.conflicts if not c.resolved}
+        rows, cols = self.grid_rows, self.grid_cols
 
         for layer, get_plots in [("foliar", lambda p: p.foliar_plots),
                                    ("root", lambda p: p.root_plots)]:
@@ -209,7 +212,7 @@ class Tile:
             plot_map: dict[tuple, list[PlantInstance]] = {}
             for p in alive:
                 for plot in get_plots(p):
-                    if self.is_valid_plot(*plot):
+                    if 0 <= plot[0] < rows and 0 <= plot[1] < cols:
                         plot_map.setdefault(plot, []).append(p)
 
             # Plots occupés par 2+ plantes
@@ -217,11 +220,8 @@ class Tile:
                 if len(occupants) < 2:
                     continue
                 # Vérifier si ce conflit est déjà signalé
-                already = any(
-                    all(p in occupants for p in c.plants)
-                    for c in casiers.get((layer, len(occupants)), ())
-                )
-                if not already:
+                conflit = (layer, frozenset(map(id, occupants)))
+                if conflit not in signales:
                     nc = ConflictNotification(
                         plants=occupants,
                         plots=[plot],
@@ -229,7 +229,7 @@ class Tile:
                     )
                     new_conflicts.append(nc)
                     self.conflicts.append(nc)
-                    casiers.setdefault((layer, len(occupants)), []).append(nc)
+                    signales.add(conflit)
 
         return new_conflicts
 

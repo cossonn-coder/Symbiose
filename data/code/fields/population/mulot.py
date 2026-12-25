@@ -18,7 +18,7 @@ attente de la tuile, jamais `sim`.
 """
 from fields.population.constants import _zero_grid, _clamp01
 from fields.population.resources import (
-    _fruit_litter, _avec_abri_paillage, FRUIT_SIGNAL_REF, PILE_HABITAT_W,
+    _fruits_tombes, _avec_abri_paillage, FRUIT_SIGNAL_REF, PILE_HABITAT_W,
 )
 
 # Poids des trois sources de nourriture dans la ressource (placeholders, calibrage
@@ -45,10 +45,11 @@ def _mulot_food_grid(eco, tile, plants) -> list[list[float]]:
     g = _zero_grid(eco.rows, eco.cols)
     grains = getattr(tile, "grains_en_attente", None) or {}
     banque = eco.seed_bank
+    fruits = {(r, c): masse for r, c, masse, _age in _fruits_tombes(eco, tile, plants)}
     for r in range(eco.rows):
         for c in range(eco.cols):
             n = sum(1 for gr in grains.get((r, c), ()) if gr.origine != "joueur")
-            masse, _age = _fruit_litter(eco, r, c)
+            masse = fruits.get((r, c), 0.0)
             fond = banque.total_density(r, c) if banque is not None else 0.0
             g[r][c] = _clamp01(GRAINS_W * min(1.0, n / GRAINS_REF)
                                + FRUIT_W * min(1.0, masse / FRUIT_SIGNAL_REF)

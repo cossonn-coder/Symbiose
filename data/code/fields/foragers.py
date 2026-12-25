@@ -116,6 +116,15 @@ def _dominant_in_perception(grids, names, r, c, rad, rows, cols):
     return best_name
 
 
+def effectif(field, params: ForagerParams) -> int:
+    """Combien d'agents la tuile montre : round(densité moyenne × n_max) (§F.2, pop bornée)."""
+    n_plots = field.rows * field.cols
+    if n_plots == 0:
+        return 0
+    mean_d = sum(d for ligne in field.data for d in ligne) / n_plots
+    return min(params.n_max, int(round(mean_d * params.n_max)))
+
+
 def sample_foragers(field, species_grids: dict, params: ForagerParams,
                     seed: int, week_in_year: int):
     """
@@ -143,12 +152,7 @@ def sample_foragers(field, species_grids: dict, params: ForagerParams,
     """
     spec = field.spec
     rows, cols = field.rows, field.cols
-    n_plots = rows * cols
-    if n_plots == 0 or not species_grids:
-        return [], [], []
-    # Réservoir : effectif = round(densité_moyenne × n_max) (§F.2, pop bornée).
-    mean_d = sum(field.data[r][c] for r in range(rows) for c in range(cols)) / n_plots
-    n_agents = min(params.n_max, int(round(mean_d * params.n_max)))
+    n_agents = effectif(field, params) if species_grids else 0
     if n_agents <= 0:
         return [], [], []
     names = sorted(species_grids)            # ordre déterministe

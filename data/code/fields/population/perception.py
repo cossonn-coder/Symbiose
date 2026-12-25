@@ -172,9 +172,10 @@ def peindre_presence(field: PopulationField, seed: int) -> list[SpriteSample]:
     if spec.name in NON_PEINTS or spec.category in CATEGORIES_NON_PEINTES:
         return []
     candidats = []
-    for r in range(field.rows):
-        for c in range(field.cols):
-            d = field.at_plot(r, c)
+    for r, ligne in enumerate(field.data):
+        if max(ligne) < SEUIL_PRESENCE:         # le cas courant : personne sur ce rang
+            continue
+        for c, d in enumerate(ligne):
             if d >= SEUIL_PRESENCE:
                 candidats.append((int(d / DENSITE_PAR_SPRITE),
                                   _hash_noise(seed, spec.salt, r, c), r, c, d))

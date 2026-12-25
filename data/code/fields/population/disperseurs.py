@@ -16,6 +16,7 @@ Couche `fields` : lit les plantes (`plant_class.mange_par`, cohortes de fruits),
 jamais `sim`.
 """
 from fields.population.constants import _zero_grid, _clamp01
+from fields.population.lectures import partagee
 
 # Seuil « mûr » d'une cohorte — même tolérance que `sim/zoochorie.MUR` (une
 # maturation en 1/7 par semaine n'atteint pas 1,0 pile en flottant). Recopié ici
@@ -56,6 +57,12 @@ def couronnes(plants, rows: int, cols: int) -> dict:
     return qui
 
 
+@partagee
+def _cimes(eco, tile, plants) -> dict:
+    """`couronnes` de la tuile, pour le geai et l'écureuil."""
+    return couronnes(plants, eco.rows, eco.cols)
+
+
 def _noix_grid(nom: str, gout: dict):
     """Fabrique la ressource d'un disperseur : fruits MÛRS encore sur l'arbre des
     espèces qu'il mange (`nom in mange_par`), pondérés par son goût, répartis sur la
@@ -63,6 +70,7 @@ def _noix_grid(nom: str, gout: dict):
     champ retombe alors sur son habitat (inertie)."""
     def _grid(eco, tile, plants) -> list[list[float]]:
         g = _zero_grid(eco.rows, eco.cols)
+        pose = False
         for p in plants:
             cls = p.plant_class
             if not p.is_alive or not p.fruits or nom not in cls.mange_par:
@@ -74,12 +82,12 @@ def _noix_grid(nom: str, gout: dict):
             plots = [rc for rc in p.foliar_plots
                      if 0 <= rc[0] < eco.rows and 0 <= rc[1] < eco.cols] or [p.position]
             part = w * mures / len(plots)
+            pose = True
             for r, c in plots:
                 g[r][c] += part
-        for r in range(eco.rows):
-            for c in range(eco.cols):
-                g[r][c] = _clamp01(g[r][c] / NOIX_REF)
-        return g
+        if not pose:                            # hors saison : pas une noix mûre
+            return g
+        return [[_clamp01(x / NOIX_REF) for x in ligne] for ligne in g]
     return _grid
 
 
@@ -92,7 +100,7 @@ def _geai_habitat_grid(eco, tile, plants) -> list[list[float]]:
     de sa présence au jardin vient de la LISIÈRE (`lisiere_w` fort au registre) : il
     vit en forêt et vient chercher les glands."""
     g = _zero_grid(eco.rows, eco.cols)
-    for (r, c) in couronnes(plants, eco.rows, eco.cols):
+    for (r, c) in _cimes(eco, tile, plants):
         g[r][c] = GEAI_HABITAT_CIME
     return g
 
@@ -103,13 +111,12 @@ def _ecureuil_habitat_grid(eco, tile, plants) -> list[list[float]]:
     descendre, à découvert. Un plot de cime compte si son voisinage 3×3 est touché
     par au moins DEUX couronnes distinctes (deux arbres qui se rejoignent, ou se
     touchent presque). Un arbre seul, si grand soit-il, ne fait pas un bois."""
-    qui = couronnes(plants, eco.rows, eco.cols)
+    qui = _cimes(eco, tile, plants)
     g = _zero_grid(eco.rows, eco.cols)
-    for (r, c) in qui:
-        voisines = set()
-        for dr in (-1, 0, 1):
-            for dc in (-1, 0, 1):
-                voisines |= qui.get((r + dr, c + dc), set())
-        if len(voisines) >= 2:
+    for (r, c), ici in qui.items():
+        # Deux couronnes sur la parcelle même suffisent ; sinon on regarde autour.
+        if len(ici) >= 2 or any(
+                qui.get((r + dr, c + dc), ici) != ici
+                for dr in (-1, 0, 1) for dc in (-1, 0, 1)):
             g[r][c] = ECUREUIL_HABITAT_CIME
     return g

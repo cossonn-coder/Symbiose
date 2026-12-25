@@ -6,12 +6,25 @@ spatiale. Constantes de perturbation biotique de fond.
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 from fields.noise import _hash_noise
 
 # Perturbations écologiques
 MORTALITY_RATE      = 0.010   # probabilité d'affaiblissement spontané/semaine
 HERBIVORY_BASE      = 0.050   # pression herbivore de base (monoculture non régulée mord)
 DISTURBANCE_INERTIA = 0.900   # inertie du champ de perturbation spatial
+
+
+@lru_cache(maxsize=None)
+def _voisins(rows: int, cols: int) -> list[list[int]]:
+    """Pour chaque parcelle, rang après rang, les places de ses voisins dans la grille lue à
+    plat, dans l'ordre de `hex_neighbors` (l'ordre d'une somme flottante compte). Une entrée
+    par forme de tuile ou de pot : le cache ne grossit pas."""
+    forme = GridField(rows, cols)
+    return [[nr * cols + nc for nr, nc in forme.hex_neighbors(r, c)]
+            for r in range(rows) for c in range(cols)]
+
 
 # ---------------------------------------------------------------------------
 # GRIDFIELD
@@ -35,7 +48,8 @@ class GridField:
         return self.data[r][c]
 
     def set(self, r: int, c: int, v: float) -> None:
-        self.data[r][c] = max(self.min_val, min(self.max_val, v))
+        self.data[r][c] = (self.min_val if v < self.min_val else
+                           self.max_val if v > self.max_val else v)
 
     def fill(self, value: float) -> None:
         """Écrit `value` (bornée) sur tous les plots — champ ambiant uniforme."""
@@ -68,16 +82,17 @@ class GridField:
                 if 0 <= r+dr < self.rows and 0 <= c+dc < self.cols]
 
     def diffuse(self, inertia: float = 0.7) -> None:
-        """Double buffer — diffusion isotrope stable."""
-        old = [row[:] for row in self.data]
-        for r in range(self.rows):
-            for c in range(self.cols):
-                nb = self.hex_neighbors(r, c)
-                avg = sum(old[nr][nc] for nr,nc in nb) / len(nb) if nb else old[r][c]
-                self.data[r][c] = max(self.min_val, min(
-                    self.max_val,
-                    old[r][c] * inertia + avg * (1.0 - inertia)
-                ))
+        """Double buffer — diffusion isotrope stable. La grille est lue à plat : la liste des
+        voisins ne dépend que de sa forme, elle est donc calculée une fois (`_voisins`)."""
+        old = [v for row in self.data for v in row]
+        bas, haut, reste = self.min_val, self.max_val, 1.0 - inertia
+        neuf = []
+        for v, nb in zip(old, _voisins(self.rows, self.cols)):
+            avg = sum([old[i] for i in nb]) / len(nb) if nb else v
+            x = v * inertia + avg * reste
+            neuf.append(bas if x < bas else haut if x > haut else x)
+        for r, row in enumerate(self.data):
+            row[:] = neuf[r * self.cols:(r + 1) * self.cols]
 
     def ascii_map(self, precision: int = 2) -> str:
         lines = []

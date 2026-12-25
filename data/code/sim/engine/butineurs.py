@@ -27,6 +27,7 @@ digest), AUCUN log. Déterminisme (philo #3) : tout dérive de `seed` + `_hash_n
 from __future__ import annotations
 from fields import (sample_foragers, build_pollinator_registry,
                     POLLINATOR_NAMES)
+from fields.foragers import effectif
 from fields.population import poids_floral
 
 # Butineurs cloués par le vent (sprint VENT ⑤, §5.3). Au-delà d'un vent local
@@ -125,8 +126,8 @@ class ButineurMixin:
         for name in POLLINATOR_NAMES:
             field = eco.populations.get(name) if eco.populations else None
             ps = registre.get(name)
-            if field is None or ps is None:
-                continue
+            if field is None or ps is None or effectif(field, ps.forager) <= 0:
+                continue                     # personne en vol : inutile de compter les fleurs
             species_grids, plants_at = _build_flower_maps(
                 tile.plants, eco.rows, eco.cols,
                 ps.attractivite, ps.attractivite_defaut, ps.pollen_vibre,

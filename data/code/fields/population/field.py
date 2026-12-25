@@ -6,9 +6,15 @@ SYMBIOSE — fields/population/field.py
 from fields.grids import GridField
 from fields.population.constants import (
     POP_MAX, W_SOLSTICE_ETE,
-    _clamp01, _smoothstep, daylength,
+    _smoothstep, _zero_grid, daylength,
 )
+from fields.population.lectures import chaleur, calme
 from fields.population.spec import TrophicSpec
+
+# Sous cette densité PARTOUT sur la tuile, aucune bête ne se voit : ni peinte (il en faut 0,06
+# sur une parcelle, `perception.SEUIL_PRESENCE`), ni un seul butineur en vol (il en faut 0,042 en
+# moyenne, `foragers.sample_foragers` : 12 agents au plus par tuile).
+SEUIL_VUE = 0.04
 
 
 class PopulationField(GridField):
@@ -55,9 +61,16 @@ class PopulationField(GridField):
         (`phenology`, §3) — défaut = plein été (réveil maximal) pour que d'anciens
         appels de test sans saison restent neutres ; l'engine passe toujours la
         vraie semaine. `survie = phenology · warmth · (1−préd) · (1−perturb)` :
-        phenology dit QUAND la guilde est active, warmth COMBIEN.
+        phenology dit QUAND la guilde est active, warmth COMBIEN. Endormie et invisible,
+        elle ne lit plus rien (`_dort_sans_temoin`, relève des vivaces ④).
         """
         spec = self.spec
+        # Porte saisonnière : scalaire GLOBAL à la tuile (la photopériode ne varie
+        # pas d'un plot à l'autre) → calculé UNE fois hors de la boucle r×c.
+        phenology = self._eveil(week_in_year)
+        if phenology <= 0.0 and self._dort_sans_temoin(week_in_year):
+            self._dormir()
+            return
         res = spec.resource_fn(eco, tile, plants)
         hab = spec.habitat_fn(eco, tile, plants)
         # Terme additif optionnel (attraction par le fruit tombé, ④). None → 0
@@ -68,87 +81,99 @@ class PopulationField(GridField):
         # ou poids nul → `lis is None` → terme non calculé → capacité BIT-IDENTIQUE.
         lis = eco.lisiere if spec.lisiere_w > 0.0 else None
         self.activite_grid = res   # mémorise la ressource pour `activite()`
-        # Porte saisonnière : scalaire GLOBAL à la tuile (la photopériode ne varie
-        # pas d'un plot à l'autre) → calculé UNE fois hors de la boucle r×c.
-        phenology = _smoothstep(daylength(week_in_year),
-                                spec.daylen_min, spec.daylen_full)
-        # Boucle CHAUDE (20 guildes × 8 tuiles × ~150 plots par tick) : attributs
-        # de `spec` et lignes de grilles hissés en variables locales, lecture
-        # directe `data[r][c]` au lieu de `at_plot` (tous ces champs ont les
-        # dimensions de la tuile → toujours dans les bornes, le garde-fou de
-        # `at_plot` ne servait jamais). Expressions et ORDRE des opérations
-        # flottantes strictement inchangés → bit-identique (sprint FLUIDITÉ AN 2 ②).
-        resource_w, habitat_w = spec.resource_w, spec.habitat_w
-        pred_w, disturb_w = spec.pred_w, spec.disturb_w
-        inertia, inertia_decay = spec.inertia, spec.inertia_decay
-        lisiere_w = spec.lisiere_w
-        # Rampe thermique PAR GUILDE (D122 ③) — défaut = rampe globale, même
-        # expression `(temp − t0) / (t1 − t0)` → bit-identique pour les autres guildes.
-        t_cold_zero, t_warm_full = spec.t_cold_zero, spec.t_warm_full
-        max_val = self.max_val
-        temp_data, dist_data = eco.temperature.data, eco.disturbance.data
-        lis_data = lis.data if lis is not None else None
-        pred_datas = [pf.data for pf in predator_fields]
-        # Grilles de FAIM (D120 ③, pur rendu) : elles ne font que LIRE `pop`,
-        # `capacite`, `survie` déjà calculés — aucune expression de `row[c]` ne
-        # change → dynamique bit-identique.
+        # Chaleur (rampe PAR GUILDE, D122 ③) et calme de la terre : les mêmes pour toutes
+        # les bêtes qui ont les mêmes seuils, donc lus une fois (`lectures.py`).
+        chaud = chaleur(eco, spec.t_cold_zero, spec.t_warm_full)
+        tranquille = calme(eco, spec.disturb_w)
+        resource_w, habitat_w, lisiere_w = spec.resource_w, spec.habitat_w, spec.lisiere_w
+        pred_w = spec.pred_w
+        # Boucle CHAUDE (23 guildes × 8 tuiles × ~150 plots par tick), rang par rang.
+        # ORDRE des opérations flottantes inchangé → bit-identique (FLUIDITÉ AN 2 ②, puis
+        # relève des vivaces ④, qui a remplacé les accès `[r][c]` par des `zip`).
+        # Pour mémoire, la boucle d'avant, parcelle par parcelle et pour TOUTES les bêtes :
+        #   for r in range(self.rows):
+        #       for c in range(self.cols):
+        #           warmth = _clamp01((temp_row[c] - t_cold_zero) / (t_warm_full - t_cold_zero))
+        #           capacite = _clamp01(resource_w * res_row[c] + habitat_w * hab_row[c] + ...)
+        #           survie = phenology * warmth * (1 - min(1, pred_w * predation))
+        #                    * (1 - min(1, disturb_w * dist_row[c]))
         for r in range(self.rows):
-            row = self.data[r]
-            faim_row, part_row = self.faim_grid[r], self._part_lieu[r]
-            cap_prec_row, surv_prec_row = self._cap_prec[r], self._surv_prec[r]
-            temp_row, dist_row = temp_data[r], dist_data[r]
-            res_row, hab_row = res[r], hab[r]
-            sig_row = sig[r] if sig else None
-            lis_row = lis_data[r] if lis_data is not None else None
-            pred_rows = [d[r] for d in pred_datas]
-            # 0 ou 1 prédateur (la majorité des guildes) : `sum` rendrait 0 (entier)
-            # ou 0 + x == x au bit près → on l'évite ; ≥ 2 → `sum` d'origine.
-            pred_seul = pred_rows[0] if len(pred_rows) == 1 else None
-            for c in range(self.cols):
-                temp = temp_row[c]
-                warmth = _clamp01((temp - t_cold_zero) / (t_warm_full - t_cold_zero))
-                disturb = dist_row[c]
-                # `sum` conservé tel quel dès 2 prédateurs (Python ≥ 3.12 : somme
-                # flottante compensée, départ entier 0) → même résultat au bit près.
-                if pred_seul is not None:
-                    predation = pred_seul[c]
-                elif pred_rows:
-                    predation = sum(pr[c] for pr in pred_rows)
-                else:
-                    predation = 0
-                pop = row[c]
+            capacites = [resource_w * a + habitat_w * b for a, b in zip(res[r], hab[r])]
+            if sig:
+                capacites = [x + s for x, s in zip(capacites, sig[r])]
+            if lis is not None:
+                capacites = [x + lisiere_w * v for x, v in zip(capacites, lis.data[r])]
+            capacites = [0.0 if x < 0.0 else 1.0 if x > 1.0 else x for x in capacites]
+            if not predator_fields:
+                survies = [phenology * w * t for w, t in zip(chaud[r], tranquille[r])]
+            else:
+                if len(predator_fields) == 1:
+                    predation = predator_fields[0].data[r]
+                else:   # `sum` : somme compensée (Python ≥ 3.12), départ entier 0
+                    predation = [sum(x) for x in zip(*(pf.data[r] for pf in predator_fields))]
+                survies = [phenology * w * (1.0 - min(1.0, pred_w * p)) * t
+                           for w, p, t in zip(chaud[r], predation, tranquille[r])]
+            self._vivre(r, capacites, survies)
 
-                capacite = _clamp01(resource_w * res_row[c]
-                                    + habitat_w * hab_row[c]
-                                    + (sig_row[c] if sig else 0.0)
-                                    + (lisiere_w * lis_row[c]
-                                       if lis is not None else 0.0))
-                survie = (phenology * warmth
-                          * (1.0 - min(1.0, pred_w * predation))
-                          * (1.0 - min(1.0, disturb_w * disturb)))
-                cible = capacite * survie
-                # FAIM = la part du DÉCLIN que le lieu explique. La guilde décline
-                # quand sa cible tombe sous elle : (pop − cible)/pop. Cette cible
-                # (capacité × survie) est tombée parce que l'un des deux facteurs a
-                # BAISSÉ : le lieu (nourriture + habitat) ou la survie (froid,
-                # photopériode, prédateurs, perturbation). On impute le déclin au
-                # prorata des baisses relatives de ce tick ; sans baisse nouvelle,
-                # l'imputation précédente tient (la décrue d'une chute passée se
-                # poursuit). Le déclin d'automne (survie) ou sous les crocs n'est
-                # PAS de la faim ; une guilde stable, même rare, n'a pas faim.
-                cp, sp = cap_prec_row[c], surv_prec_row[c]
-                d_cap = (cp - capacite) / cp if capacite < cp else 0.0
-                d_surv = (sp - survie) / sp if survie < sp else 0.0
-                if d_cap + d_surv > 0.0:
-                    part_row[c] = d_cap / (d_cap + d_surv)
-                cap_prec_row[c], surv_prec_row[c] = capacite, survie
-                faim_row[c] = (pop - cible) / pop * part_row[c] if pop > cible else 0.0
-                # Inertie ASYMÉTRIQUE (§4) : décrue rapide / montée au rythme calibré.
-                inertie = inertia_decay if cible < pop else inertia
-                row[c] = max(0.0, min(
-                    max_val,
-                    pop * inertie + cible * (1.0 - inertie)
-                ))
+    def _eveil(self, week_in_year: int) -> float:
+        """La porte des saisons : 0 = la guilde dort, 1 = en pleine activité."""
+        return _smoothstep(daylength(week_in_year), self.spec.daylen_min, self.spec.daylen_full)
+
+    def _dort_sans_temoin(self, week_in_year: int) -> bool:
+        """Une bête ENDORMIE ne mange pas, ne choisit pas d'abri : sa densité ne fait que
+        fondre. Sa nourriture et son abri ne servent alors qu'à ceux qui la regardent
+        (`activite` au pont, `faim` à sa voix). Personne ne regarde si elle est partout sous
+        `SEUIL_VUE`. Deux semaines restent calculées en entier :
+          - la DERNIÈRE du sommeil : au réveil, `faim` compare à la semaine d'avant ;
+          - toutes, pour une bête qui naît aussi d'une larve (papillon, syrphe) : elle peut
+            être nombreuse dès son réveil, sans avoir d'abord grandi.
+        📖 Pour les autres, ce qui est sauté ne peut pas se voir : redevenir visible veut dire
+        grandir, puis avoir faim veut dire que la nourriture ou la survie vient de baisser, et
+        `_part_lieu` est récrite ce jour-là (`tests/test_faune_endormie.py`)."""
+        return (not self.spec.nait_de_larve
+                and self._eveil(week_in_year % 52 + 1) <= 0.0
+                and all(max(ligne) < SEUIL_VUE for ligne in self.data))
+
+    def _dormir(self) -> None:
+        """Une semaine de sommeil : rien ne naît, le reste fond au rythme de la décrue."""
+        decrue = self.spec.inertia_decay
+        self.data = [[pop * decrue for pop in ligne] for ligne in self.data]
+        self.activite_grid = self.faim_grid = _zero_grid(self.rows, self.cols)
+
+    def _vivre(self, r: int, capacites: list, survies: list) -> None:
+        """La semaine d'un rang de parcelles : la densité va vers `capacité × survie`.
+        Les grilles de FAIM (D120 ③, pur rendu) ne font que LIRE ces valeurs."""
+        inertia, inertia_decay = self.spec.inertia, self.spec.inertia_decay
+        max_val = self.max_val
+        densites, faims, parts = [], [], []
+        for pop, capacite, survie, cp, sp, part in zip(
+                self.data[r], capacites, survies,
+                self._cap_prec[r], self._surv_prec[r], self._part_lieu[r]):
+            cible = capacite * survie
+            # FAIM = la part du DÉCLIN que le lieu explique. La guilde décline
+            # quand sa cible tombe sous elle : (pop − cible)/pop. Cette cible
+            # (capacité × survie) est tombée parce que l'un des deux facteurs a
+            # BAISSÉ : le lieu (nourriture + habitat) ou la survie (froid,
+            # photopériode, prédateurs, perturbation). On impute le déclin au
+            # prorata des baisses relatives de ce tick ; sans baisse nouvelle,
+            # l'imputation précédente tient (la décrue d'une chute passée se
+            # poursuit). Le déclin d'automne (survie) ou sous les crocs n'est
+            # PAS de la faim ; une guilde stable, même rare, n'a pas faim.
+            d_cap = (cp - capacite) / cp if capacite < cp else 0.0
+            d_surv = (sp - survie) / sp if survie < sp else 0.0
+            if d_cap + d_surv > 0.0:
+                part = d_cap / (d_cap + d_surv)
+            parts.append(part)
+            # Inertie ASYMÉTRIQUE (§4) : décrue rapide / montée au rythme calibré.
+            if cible < pop:
+                faims.append((pop - cible) / pop * part)
+                x = pop * inertia_decay + cible * (1.0 - inertia_decay)
+            else:
+                faims.append(0.0)
+                x = pop * inertia + cible * (1.0 - inertia)
+            densites.append(0.0 if x < 0.0 else max_val if x > max_val else x)
+        self.data[r], self.faim_grid[r], self._part_lieu[r] = densites, faims, parts
+        self._cap_prec[r], self._surv_prec[r] = capacites, survies
 
     def activite(self, r: int, c: int) -> float:
         """

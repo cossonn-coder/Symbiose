@@ -144,13 +144,17 @@ class MatiereOrganiqueMixin:
         eq_n, eq_p, eq_k = equilibre_roche(self.soil_type)
         worms = self.populations["lombric"] if self.populations else None
         for r in range(self.rows):
+            # Rangs lus en direct : ces champs ont tous la forme de la tuile.
+            vie, ph, hum, t_sol = (self.microbiome.data[r], self.ph.data[r],
+                                   self.humidite.data[r], self.temperature_sol.data[r])
+            marais, drainage = self.marais_memory.data[r], self.drainage_last.data[r]
             for c in range(self.cols):
-                micro = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_RHYTHM_REF)
+                micro = min(1.0, vie[c] / MICROBE_RHYTHM_REF)
                 # ④ LOCKOUT pH : l'activité bactérienne suit une cloche autour du
                 # neutre (ph → microbiome → minéralisation, couplage indirect sans
                 # champ neuf). Module la part BIOLOGIQUE de la vitesse uniquement —
                 # pas le socle abiotique (0.5) ni la bioturbation mécanique du ver.
-                micro *= dispo(self.ph.at_plot(r, c), "micro")
+                micro *= dispo(ph[c], "micro")
                 # MICROBIOME CLIMATIQUE (sprint météo→champs ④, §5) : l'activité suit
                 # une CLOCHE de température et chute au SEC comme au gel. Terme
                 # MULTIPLICATIF (pas de champ neuf), posé sur la MÊME part biologique
@@ -159,21 +163,21 @@ class MatiereOrganiqueMixin:
                 # T_sol et l'humidité DÉJÀ calculées ce tick (thermique 2b, hydro 3
                 # AVANT la décompo 4). Émergent : litière qui s'accumule l'hiver/en
                 # sécheresse, recyclage qui repart au réchauffement/à la pluie.
-                hum_norm = min(1.0, self.humidite.at_plot(r, c) / 3.0)
-                micro *= _microbe_clim_factor(self.temperature_sol.at_plot(r, c), hum_norm)
+                hum_norm = min(1.0, hum[c] / 3.0)
+                micro *= _microbe_clim_factor(t_sol[c], hum_norm)
                 speed = 0.5 + micro * 0.5   # sol vivant décompose jusqu'à 2× plus vite
                 # Bioturbation du LOMBRIC (④d : le ver, pas le cloporte, brasse l'humus
                 # du sol) : accélère « un poil » la décompo locale (D31.2, option sobre ;
                 # structure/aération = D30 différé). Cloporte = litière (dette si littéral).
                 if worms is not None:
-                    speed += WORM_DECOMP_BONUS * worms.at_plot(r, c)
+                    speed += WORM_DECOMP_BONUS * worms.data[r][c]
                 # ANAÉROBIE DU MARÉCAGE (sprint hydrologie & marécages ③) : un plot
                 # gorgé en permanence (`marais_memory` → 1) manque d'oxygène → la
                 # décompo se BLOQUE (`× (1 − MARAIS_DECOMP_MALUS · marais_memory)`).
                 # La litière s'accumule sans se minéraliser → l'épaisseur monte via
                 # `tick_epaisseur` = TOURBE émergente (aucun code neuf, couple D40).
                 # marais_memory=0 (repos) ⇒ ×1.0 ⇒ décompo strictement INCHANGÉE.
-                speed *= (1.0 - MARAIS_DECOMP_MALUS * self.marais_memory.at_plot(r, c))
+                speed *= (1.0 - MARAIS_DECOMP_MALUS * marais[c])
 
                 # Lectures AVANT toute mutation (ordre historique : d_active se
                 # calcule sur l'active d'AVANT l'humification du frais → équivalence).
@@ -185,7 +189,8 @@ class MatiereOrganiqueMixin:
                 #    décompose à la cinétique de son tissu ; on accumule les flux
                 #    humif/miner pour les appliquer en UN add (comme l'ancien fresh).
                 cell = self.litiere[r][c]
-                cell.sort(key=lambda p: TISSU_ORDER.index(p.tissu))
+                if len(cell) > 1:
+                    cell.sort(key=lambda p: TISSU_ORDER.index(p.tissu))
                 fresh_humif = 0.0
                 fresh_n = fresh_p = fresh_k = 0.0   # minéral splitté PAR tissu (§2.2)
                 survivors = []
@@ -244,14 +249,14 @@ class MatiereOrganiqueMixin:
                 # Lessivage DIFFÉRENCIÉ (§2.4) modulé par la CEC dérivée (§2.5) :
                 # texture (CEC_PAR_SOL) + humus stable normalisé /5.0 (même échelle
                 # que vitalité). N très mobile, P quasi nul, K moyen.
-                om_n = min(1.0, self.om_stable.at_plot(r, c) / 5.0)
+                om_n = min(1.0, self.om_stable.data[r][c] / 5.0)
                 cn = cec_norm_at(self.soil_type, om_n)
                 # AMPLIFICATION PAR LA PLUIE (sprint météo→champs ③, §4) : on ne RECRÉE
                 # pas le lessivage, on l'amplifie ∝ l'eau qui a DRAINÉ ce tick (lue dans
                 # `drainage_last`, écrite par `tick_hydrology` AVANT nous, ordre §Pièges).
                 # `facteur_pluie ≥ 1` : à 1 → leach_factor inchangé (= comportement ①) ;
                 # > 1 → rétention^p < rétention → on lessive PLUS. Capé (anti-vidage).
-                drainage_norm = min(1.0, self.drainage_last.at_plot(r, c) / DRAINAGE_PERTE_REF)
+                drainage_norm = min(1.0, drainage[c] / DRAINAGE_PERTE_REF)
                 facteur_pluie = 1.0 + LESSIVAGE_PLUIE_K * drainage_norm
                 if facteur_pluie > FACTEUR_PLUIE_CAP:
                     facteur_pluie = FACTEUR_PLUIE_CAP

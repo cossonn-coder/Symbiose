@@ -111,6 +111,28 @@ def _point_in_capsule(px: float, py: float,
     return (px - qx) ** 2 + (py - qy) ** 2 <= radius * radius
 
 
+def _dans_capsule(points: list, cx: float, cy: float,
+                  dx: float, dy: float, length: float, radius: float) -> list:
+    """Les `points` = [(…, x, y)] couverts par la capsule. Même calcul que
+    `_point_in_capsule`, au bit près, mais ce qui ne dépend que de la capsule est fait une
+    fois pour tous ses points (la boucle la plus parcourue de la lumière)."""
+    abx = cx + dx * length - cx
+    aby = cy + dy * length - cy
+    ab2 = abx * abx + aby * aby
+    r2 = radius * radius
+    dedans = []
+    for point in points:
+        px, py = point[-2], point[-1]
+        if ab2 <= 1e-9:
+            t = 0.0
+        else:
+            t = (px - cx) * abx + (py - cy) * aby
+            t = 0.0 if t < 0.0 else (ab2 if t > ab2 else t) / ab2
+        if (px - (cx + abx * t)) ** 2 + (py - (cy + aby * t)) ** 2 <= r2:
+            dedans.append(point)
+    return dedans
+
+
 def _point_in_swept_rect(px: float, py: float,
                          x0: float, y0: float, x1: float, y1: float,
                          dx: float, dy: float, length: float) -> bool:
@@ -190,6 +212,7 @@ def _wall_albedo_bonus(wx: float, wy: float,
 # Import placé APRÈS `_point_in_capsule` (dont `mur_ombre` a besoin) : import
 # circulaire maîtrisé, `fields.mur_ombre` est un module voisin de même couche.
 from fields.mur_ombre import parts_eclairees_murs  # noqa: E402
+from fields.ombre_fixe import ombre_atteint, ombre_fixe  # noqa: E402
 
 
 class LightField(GridField):
@@ -213,6 +236,7 @@ class LightField(GridField):
         self.received: dict[int, float] = {}
         self._sun_cache: dict[str, list] = {}
         self._geom_key = None            # empreinte géométrique du dernier compute
+        self._fixe = (None, None)        # (clé, `ombre_fixe`) : maison, ceinture, bâtiments
 
     def _sun_slices(self, saison: str) -> list:
         """Tranches éclairées (cachées) pour la saison : liste de
@@ -224,6 +248,16 @@ class LightField(GridField):
                       if (s := solar_slice(decl, H)) is not None]
             self._sun_cache[saison] = slices
         return slices
+
+    def _ombre_fixe(self, saison, slices, house, lisieres, murs_batis, origine) -> list:
+        """L'ombre et le reflet de ce qui ne pousse pas, gardés tant que ni la saison, ni la
+        maison, ni la ceinture, ni les bâtiments ne changent."""
+        maison = house and (*house.footprint_bounds, house.height_cm, house.wall_albedo)
+        cle = (saison, maison, tuple(lisieres), tuple(murs_batis), origine)
+        if self._fixe[0] != cle:
+            self._fixe = (cle, ombre_fixe(slices, maison, lisieres, murs_batis, origine,
+                                          self.rows, self.cols))
+        return self._fixe[1]
 
     def light_received(self, plant) -> float:
         """Intégrale journalière de lumière reçue par la plante (défaut plein soleil)."""
@@ -337,42 +371,43 @@ class LightField(GridField):
         # (qui re-triait les candidats par rang de `order`) → produit `att` inchangé.
         order = sorted(emitters, key=lambda t: t[3], reverse=True)  # plus haut → plus bas
 
-        # Pré-calcul des 5 échantillons de chaque récepteur (une seule fois).
-        # `rec_samples[ref] = (ph, [(sx0,sy0), … 5 points])`.
-        rec_samples = {}
+        # Les 5 échantillons de chaque récepteur, une fois pour toutes les tranches (relève des
+        # vivaces ④ ; avant, un index neuf par tranche) : `(hauteur, rang, x, y)`, cinq rangs
+        # de suite par plante.
+        points = []
         for p, px, py, ph, pr, pd in receivers:
             d = pr * CANOPY_SAMPLE_FRAC
-            rec_samples[id(p)] = (ph, (
-                (px, py), (px + d, py), (px - d, py), (px, py + d), (px, py - d)))
+            for sx, sy in ((px, py), (px + d, py), (px - d, py), (px, py + d), (px, py - d)):
+                points.append((ph, len(points), sx, sy))
+        rindex = ReceiverIndex(points)
+        # Où sont ces points, dans le MONDE : un obstacle dont l'ombre n'y touche pas est
+        # écarté d'un coup pour la tranche.
+        etendue = points and (min(x for *_, x, _ in points) + ox, min(y for *_, y in points) + oy,
+                              max(x for *_, x, _ in points) + ox, max(y for *_, y in points) + oy)
 
-        acc = {ref: 0.0 for ref in rec_samples}
+        acc = [0.0] * len(receivers)
         for sdx, sdy, inv_tan, w in slices:
             h_len = h_height * inv_tan
             # Longueur d'ombre + facteur de transmission de chaque lisière pour CETTE
             # tranche solaire (pré-calcul : une multiplication par secteur, pas par
             # échantillon). Liste VIDE sans ceinture → boucles ci-dessous no-op.
             lis_slice = [(x0, y0, x1, y1, lh * inv_tan, 1.0 - lop)
-                         for x0, y0, x1, y1, lh, lop in lisieres]
-            # 1+2. Échantillons ACTIFS = non masqués par la maison. `att[(ref,k)]`
-            # init 1.0 uniquement pour les actifs (les masqués comptent comme 0,
-            # exclus de la somme → répliquent le `continue` du gather).
-            att = {}
-            index_samples = []
-            for ref, (ph, samples) in rec_samples.items():
-                for k in range(5):
-                    sx, sy = samples[k]
-                    if house is not None and _point_in_swept_rect(
-                            sx + ox, sy + oy, hx0, hy0, hx1, hy1, sdx, sdy, h_len):
-                        continue             # masqué → att=0 (hors somme)
-                    a = 1.0
-                    for lx0, ly0, lx1, ly1, l_len, transmit in lis_slice:
-                        if _point_in_swept_rect(sx + ox, sy + oy,
-                                                lx0, ly0, lx1, ly1,
-                                                sdx, sdy, l_len):
-                            a *= transmit    # ombre PARTIELLE de lisière (②)
-                    att[(ref, k)] = a
-                    index_samples.append((ph, (ref, k), sx, sy))
-            rindex = ReceiverIndex(index_samples)
+                         for x0, y0, x1, y1, lh, lop in lisieres
+                         if ombre_atteint(x0, y0, x1, y1, sdx, sdy, lh * inv_tan, etendue)]
+            maison = house is not None and ombre_atteint(hx0, hy0, hx1, hy1, sdx, sdy, h_len,
+                                                         etendue)
+            # 1+2. Lumière de chaque point avant les plantes : 0 derrière la maison (il le
+            # reste), sinon l'ombre partielle des lisières.
+            att = [1.0] * len(points)
+            for _, k, sx, sy in points if maison or lis_slice else ():
+                if maison and _point_in_swept_rect(
+                        sx + ox, sy + oy, hx0, hy0, hx1, hy1, sdx, sdy, h_len):
+                    att[k] = 0.0
+                    continue
+                for lx0, ly0, lx1, ly1, l_len, transmit in lis_slice:
+                    if _point_in_swept_rect(sx + ox, sy + oy, lx0, ly0, lx1, ly1,
+                                            sdx, sdy, l_len):
+                        att[k] *= transmit   # ombre PARTIELLE de lisière (②)
             # 3. Chaque émetteur (déjà hauteur décroissante) atténue les
             # échantillons couverts par sa capsule.
             for q, qx, qy, qh, qr, qd in order:
@@ -386,22 +421,16 @@ class LightField(GridField):
                 ymin = (qy if qy < by else by) - qr
                 ymax = (qy if qy > by else by) + qr
                 factor = 1.0 - qd
-                for ph, key, sx, sy in rindex.in_bbox(xmin, xmax, ymin, ymax):
-                    if qh <= ph:
-                        continue             # auto-ombrage exclu (même test que gather)
-                    if _point_in_capsule(sx, sy, qx, qy, sdx, sdy, length, qr):
-                        att[key] *= factor
-            # 4. Moyenne par récepteur : somme des att actifs / 5 (les masqués
-            # comptent 0 → division par 5, PAS par le nombre d'actifs).
-            for ref in rec_samples:
-                att_sum = 0.0
-                for k in range(5):
-                    v = att.get((ref, k))
-                    if v is not None:
-                        att_sum += v
-                acc[ref] += max(LIGHT_FLOOR, att_sum / 5) * w
-        for ref in rec_samples:
-            self.received[ref] = acc[ref] / total_w
+                # Auto-ombrage exclu (même test que gather) : il faut dépasser le récepteur.
+                candidats = [e for e in rindex.in_bbox(xmin, xmax, ymin, ymax) if qh > e[0]]
+                for _, key, _, _ in _dans_capsule(candidats, qx, qy, sdx, sdy, length, qr):
+                    att[key] *= factor
+            # 4. Moyenne par récepteur : somme des 5 points / 5 (les masqués comptent 0).
+            for i in range(len(receivers)):
+                a, b, c, d, e = att[5 * i:5 * i + 5]
+                acc[i] += max(LIGHT_FLOOR, (a + b + c + d + e) / 5) * w
+        for (p, *_), recu in zip(receivers, acc):
+            self.received[id(p)] = recu / total_w
 
         # --- Lumière-sol par plot (ombres plantes + maison + albédo + plancher) ---
         # SCATTER (D32) — au lieu de tester chaque plot contre chaque plante
@@ -416,7 +445,10 @@ class LightField(GridField):
         # restent des termes PAR-PLOT indépendants des plantes → passe finale.
         rows, cols = self.rows, self.cols
         acc_grid = [[0.0] * cols for _ in range(rows)]
-        for sdx, sdy, inv_tan, w in slices:
+        sol = [[(r, c, c * PLOT_CM + PLOT_CM / 2, r * PLOT_CM + PLOT_CM / 2)
+                for c in range(cols)] for r in range(rows)]       # centres des parcelles
+        fixe = self._ombre_fixe(saison, slices, house, lisieres, murs_batis, tile_origin)
+        for (sdx, sdy, inv_tan, w), grille_fixe in zip(slices, fixe):
             # Produit des ombres-plantes par plot (1.0 = plein soleil).
             att_grid = [[1.0] * cols for _ in range(rows)]
             for q, qx, qy, qh, qr, qd in emitters:
@@ -436,18 +468,13 @@ class LightField(GridField):
                 if r0 < 0: r0 = 0
                 if c1 > cols - 1: c1 = cols - 1
                 if r1 > rows - 1: r1 = rows - 1
-                for r in range(r0, r1 + 1):
-                    cy = r * PLOT_CM + PLOT_CM / 2
-                    row_att = att_grid[r]
-                    for c in range(c0, c1 + 1):
-                        cx = c * PLOT_CM + PLOT_CM / 2
-                        if _point_in_capsule(cx, cy, qx, qy, sdx, sdy, length, qr):
-                            row_att[c] *= factor
+                proches = [p for rang in sol[r0:r1 + 1] for p in rang[c0:c1 + 1]]
+                for r, c, _, _ in _dans_capsule(proches, qx, qy, sdx, sdy, length, qr):
+                    att_grid[r][c] *= factor
             # Passe par-plot : maison (ombre pleine AVANT le produit plantes →
             # un plot sous la maison ignore les capsules), lisières, albédo, pondération.
-            h_len = h_height * inv_tan
-            lis_slice = [(x0, y0, x1, y1, lh * inv_tan, 1.0 - lop)
-                         for x0, y0, x1, y1, lh, lop in lisieres]
+            # Tout ce qui ne dépend pas des plantes est lu dans `grille_fixe` (`ombre_fixe.py`,
+            # relève des vivaces ④ ; avant, recalculé ici chaque semaine).
             # Murs ombrés par les plantes de la tuile (D156 ①) : UNE fois par
             # tranche, élagué par bbox. Dict vide sans plante devant un mur.
             murs = None
@@ -455,35 +482,23 @@ class LightField(GridField):
                 murs = parts_eclairees_murs(emitters, (hx0, hy0, hx1, hy1),
                                             h_height, (ox, oy), sdx, sdy, inv_tan)
             for r in range(rows):
-                cy = r * PLOT_CM + PLOT_CM / 2
-                wy = cy + oy
-                row_att = att_grid[r]
                 row_acc = acc_grid[r]
-                for c in range(cols):
-                    if house is not None and _point_in_swept_rect(
-                            c * PLOT_CM + PLOT_CM / 2 + ox, wy,
-                            hx0, hy0, hx1, hy1, sdx, sdy, h_len):
+                for c, (att, (masque, lisiere, reflet, batis_chauds)) in enumerate(
+                        zip(att_grid[r], grille_fixe[r])):
+                    if masque:
                         att = 0.0            # sous la maison : ombre pleine
-                    else:
-                        att = row_att[c]
                     # Lisières (②) : occulteurs GLOBAUX à ombre PARTIELLE, appliqués
                     # multiplicativement APRÈS les plantes et la maison.
-                    if lis_slice:
-                        wx = c * PLOT_CM + PLOT_CM / 2 + ox
-                        for lx0, ly0, lx1, ly1, l_len, transmit in lis_slice:
-                            if _point_in_swept_rect(wx, wy, lx0, ly0, lx1, ly1,
-                                                    sdx, sdy, l_len):
-                                att *= transmit
-                    if house is not None and wall_albedo > 0.0:
-                        att += _wall_albedo_bonus(
-                            c * PLOT_CM + PLOT_CM / 2 + ox, wy,
+                    for transmit in lisiere:
+                        att *= transmit
+                    if reflet > 0.0 and murs:    # des plantes devant un mur : il renvoie moins
+                        reflet = _wall_albedo_bonus(
+                            c * PLOT_CM + PLOT_CM / 2 + ox, r * PLOT_CM + PLOT_CM / 2 + oy,
                             hx0, hy0, hx1, hy1,
-                            wall_albedo, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy,
-                            murs)
-                    for bx0, by0, bx1, by1, _, _, b_alb in murs_batis:   # ② mur chaud
-                        att += _wall_albedo_bonus(
-                            c * PLOT_CM + PLOT_CM / 2 + ox, wy, bx0, by0, bx1, by1,
-                            b_alb, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy)
+                            wall_albedo, WALL_ALBEDO_RADIUS_CM, -sdx, -sdy, murs)
+                    att += reflet
+                    for bonus in batis_chauds:   # ② mur chaud
+                        att += bonus
                     row_acc[c] += att * w
         # Plafond [LIGHT_FLOOR, 1.0] : préserve le contrat [0,1] de la lumière-sol
         # (no-op sans maison, acc/total_w ≤ 1).

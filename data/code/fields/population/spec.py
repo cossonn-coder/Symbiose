@@ -81,6 +81,9 @@ class TrophicSpec:
     # s'envole : refus en amont, aucune Vigueur dépensée) et exportée au pont (la vue
     # ne propose pas un sprite volant comme cible).
     vole: bool = False
+    # Elle naît AUSSI d'une larve (`fields/lifecycle.py`) : sa densité peut sauter d'un coup, donc
+    # son sommeil reste calculé en entier (`PopulationField._dort_sans_temoin`).
+    nait_de_larve: bool = False
 
 
 @dataclass(frozen=True)

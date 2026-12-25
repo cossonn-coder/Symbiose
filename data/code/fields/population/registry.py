@@ -453,16 +453,17 @@ def _make_nectar_grid(attractivite: dict, defaut: float,
     ou sans ceinture, il l'est, et l'invariant tient."""
     def _grid(eco, tile, plants) -> list[list[float]]:
         g = _zero_grid(eco.rows, eco.cols)
+        en_fleur = False
         for p in plants:
             w = poids_floral(p, attractivite, defaut, pollen_vibre, pref_couleur)
             if w <= 0.0:
                 continue
+            en_fleur = True
             for (r, c) in p.foliar_plots:
                 if 0 <= r < eco.rows and 0 <= c < eco.cols:
                     g[r][c] += w
-        for r in range(eco.rows):
-            for c in range(eco.cols):
-                g[r][c] = min(1.0, g[r][c] / FLOWER_REF)
+        if en_fleur:                            # sinon elle est déjà nulle
+            g = [[min(1.0, x / FLOWER_REF) for x in ligne] for ligne in g]
         if eco.fleurs_bord is not None:
             ajouter_nourriture(g, eco.fleurs_bord, attractivite, defaut)
         return g
@@ -572,6 +573,7 @@ def build_pollinator_specs() -> list[TrophicSpec]:
             daylen_min=ps.daylen_min, daylen_full=ps.daylen_full,
             lisiere_w=ps.lisiere_w,              # périphérie ③ (0.0 sauf syrphe)
             vole=True,                           # gestes lisibles ① : tous volent
+            nait_de_larve=ps.bridge is not None,  # papillon, syrphe
             **encyclo_meta(ps.name),
         )
         for ps in build_pollinator_registry()

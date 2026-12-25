@@ -21,22 +21,22 @@ class _OmIndexField:
     """Vue LECTURE SEULE de l'indice de matière organique par plot, exposant la
     même interface `at_plot(r, c)` qu'un `GridField` — pour que la banque-sol
     (`tick_disturbance_enrichment` / `tick_late_succession_enrichment`) le lise
-    comme n'importe quel champ, sans allouer une grille à chaque tick.
+    comme n'importe quel champ. Calculé une fois à la construction (les deux lecteurs le
+    parcourent en entier), dans `data`, comme un `GridField`.
 
         om_index = clamp((om_active + om_stable) / SEED_OM_FACILITATION_REF, 0, 1)
 
     Signal de la facilitation écologique (tronçon ②) : la MO réactive bâtie par
     les pionnières, qui amorce les tardifs et bride le pioneer (cf. seedbank.py).
     """
-    __slots__ = ("_active", "_stable")
+    __slots__ = ("data",)
 
     def __init__(self, om_active, om_stable):
-        self._active = om_active
-        self._stable = om_stable
+        self.data = [[min(1.0, max(0.0, (a + b) / SEED_OM_FACILITATION_REF))
+                      for a, b in zip(x, y)] for x, y in zip(om_active.data, om_stable.data)]
 
     def at_plot(self, r: int, c: int) -> float:
-        om = self._active.at_plot(r, c) + self._stable.at_plot(r, c)
-        return min(1.0, max(0.0, om / SEED_OM_FACILITATION_REF))
+        return self.data[r][c]
 
 
 class SolMixin:

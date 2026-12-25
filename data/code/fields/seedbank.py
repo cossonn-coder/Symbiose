@@ -345,15 +345,15 @@ class SeedBank:
         SEED_AGING_BOOST · paillage)`). Paillage=0 (ou champ absent, appels legacy) →
         exposant 1 → vieillissement STRICTEMENT inchangé → golden INTACT. On ne calcule
         l'exposant que sur les plots RÉELLEMENT mulchés (court-circuit au repos)."""
-        for r in range(self.rows):
-            for c in range(self.cols):
+        for r, rang in enumerate(self.data):
+            for c, cellule in enumerate(rang):
                 loss = SEED_VIABILITY_LOSS
                 if paillage_field is not None:
-                    mulch = paillage_field.at_plot(r, c)
+                    mulch = paillage_field.data[r][c]
                     if mulch > 0.0:
                         loss = SEED_VIABILITY_LOSS ** (1.0 + SEED_AGING_BOOST * mulch)
                 for a in SEED_ARCHETYPES:
-                    self.data[r][c][a] *= loss
+                    cellule[a] *= loss
 
     def tick_disturbance_enrichment(self,
                                     disturbance_field: "DisturbanceField",
@@ -367,12 +367,10 @@ class SeedBank:
         par les pionnières (`om_index → 1`) il se tarit → le tapis Capsella cesse
         de se sur-alimenter et laisse la place aux tardifs. La bascule ÉMERGE de
         ce flux OM (philo #2), rien n'est scripté."""
-        for r in range(self.rows):
-            for c in range(self.cols):
-                d = disturbance_field.at_plot(r, c)
-                om = om_index_field.at_plot(r, c)
-                self.add(r, c, "pioneer",
-                         d * SEED_DISTURBANCE_GAIN * max(0.0, 1.0 - om))
+        for rang, perturbe, humus in zip(self.data, disturbance_field.data, om_index_field.data):
+            for cellule, d, om in zip(rang, perturbe, humus):
+                cellule["pioneer"] = min(1.0, cellule["pioneer"]
+                                         + d * SEED_DISTURBANCE_GAIN * max(0.0, 1.0 - om))
 
     def tick_late_succession_enrichment(self,
                                         om_index_field: "GridField") -> None:

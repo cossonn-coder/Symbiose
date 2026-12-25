@@ -648,7 +648,10 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             # par plot (le facteur dépend du pH du plot). Défaut NEUTRE (`ph_tol`
             # large) ⇒ ≈ 1.0 pour les adventices non spécifiées.
             ph = eco.ph.at_plot(r, c)
-            arch_ph = {a: _porte_ph(ph, cls) for a, cls in WEED_CATALOGUE.items()}
+            # Les quatre portes ne servent qu'au tirage férale, plus bas : sous son seuil de
+            # niche, elles ne sont pas calculées (relève des vivaces ④, même résultat).
+            ferale = niche >= NICHE_MIN_FERALE
+            arch_ph = ferale and {a: _porte_ph(ph, cls) for a, cls in WEED_CATALOGUE.items()}
 
             # Fenêtre thermique par espèce candidate (tronçon ②, typée au ③) : cloche de
             # l'archétype à la T_sol LOCALE → porte de niche dans germination_candidates.
@@ -662,8 +665,8 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             # sélection : un plot froid voit son pool dériver vers les lève-tôt
             # (gène > 0), donc son `t_opt_eff` s'abaisse saison après saison.
             t_sol = eco.temperature_sol.at_plot(r, c)
-            arch_temp = {a: _porte_temp(eco, r, c, cls, t_sol)
-                         for a, cls in WEED_CATALOGUE.items()}
+            arch_temp = ferale and {a: _porte_temp(eco, r, c, cls, t_sol)
+                                    for a, cls in WEED_CATALOGUE.items()}
 
             # Inhibition ALLÉLOPATHIQUE par espèce candidate (tronçon ②, EFFECTIVE au
             # ④) : escompte de niche `f_allelo = 1 − sensibilité · rampe(allelo)` (rampe
@@ -676,8 +679,8 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             # ⑤). Champ nul (golden, aucun émetteur → autotox jamais armé) ⇒ f=1.0 pour
             # tous ⇒ germination férale STRICTEMENT inchangée. Philo #2 : le champ de sol
             # referme la niche, pas de malus direct sur la plante.
-            arch_allelo = {a: _porte_allelo(eco, r, c, cls)
-                           for a, cls in WEED_CATALOGUE.items()}
+            arch_allelo = ferale and {a: _porte_allelo(eco, r, c, cls)
+                                      for a, cls in WEED_CATALOGUE.items()}
 
             # Porte de RELÂCHE de la molène (sprint MÉMOIRE D'INOCULUM ③) : SEUL
             # l'archétype `disease_indicator` (bouillon-blanc, indicatrice de terre
@@ -686,9 +689,9 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
             # inverse de arch_ph/temp/allelo). smoothstep(total, SEUIL, 2·SEUIL) : ~0 sur
             # sol sain (inoculum nul → molène ne lève pas → golden INTACT), →1 sur un plot
             # durablement vicié. Rampe bornée au double du seuil (§10, calage F5).
-            arch_inoculum = {a: 1.0 for a in WEED_CATALOGUE}
-            arch_inoculum["disease_indicator"] = _smoothstep(
-                eco.inoculum.total(r, c), INOC_MOLENE_SEUIL, 2.0 * INOC_MOLENE_SEUIL)
+            arch_inoculum = ferale and {
+                **dict.fromkeys(WEED_CATALOGUE, 1.0), "disease_indicator": _smoothstep(
+                    eco.inoculum.total(r, c), INOC_MOLENE_SEUIL, 2.0 * INOC_MOLENE_SEUIL)}
 
             # Priorité écologique : sol pauvre → fixatrice, sinon ordre standard
             niche_tirage = niche * GERM_PRESSION_FERALE   # base de la vague férale (②, D69)
@@ -696,7 +699,7 @@ def succession(game_state: dict, tile, eco, week: int) -> list[str]:
                 r, c, seed, week, niche_tirage, light=light,
                 arch_tolerance=arch_tolerance, arch_ph=arch_ph, arch_temp=arch_temp,
                 arch_allelo=arch_allelo, arch_inoculum=arch_inoculum
-            ) if niche >= NICHE_MIN_FERALE else []
+            ) if ferale else []
 
             # Choisir l'archétype ∝ maturité du sol (gradient succession), puis
             # l'espèce ∝ son pool (S3, D139 ①d).

@@ -12,6 +12,7 @@ from typing import Callable
 from fields.population.constants import (
     _zero_grid, _clamp01, FOLIAGE_REF, FLOWER_REF, OM_REF, MONO_REF,
 )
+from fields.population.lectures import copie, partagee
 from fields.population.menu import part
 
 
@@ -136,18 +137,24 @@ def _avec_abri_paillage(base_fn: Callable) -> Callable:
     dispersée par guilde (patron des wrappers `_rosee_*`)."""
     def _grid(eco, tile, plants) -> list[list[float]]:
         g = base_fn(eco, tile, plants)
-        paillage = getattr(eco, "paillage", None)
-        if paillage is None:                    # robustesse pré-③ (jamais en prod)
-            return g
-        for r in range(eco.rows):
-            for c in range(eco.cols):
-                depth = paillage.at_plot(r, c)
-                if depth <= 0.0:
-                    continue
-                abri = eco.nature_at(r, c)["abri_w"]
-                g[r][c] = _clamp01(g[r][c] + PAILLAGE_ABRI_W * abri * depth)
+        abris = _abris_de_paille(eco, tile, plants)
+        if abris:
+            g = copie(g)
+            for r, c, abri in abris:
+                g[r][c] = _clamp01(g[r][c] + abri)
         return g
     return _grid
+
+
+@partagee
+def _abris_de_paille(eco, tile, plants) -> list[tuple]:
+    """`(r, c, abri offert)` de chaque parcelle paillée. Six bêtes le lisent."""
+    paillage = getattr(eco, "paillage", None)
+    if paillage is None:                        # robustesse pré-③ (jamais en prod)
+        return []
+    return [(r, c, PAILLAGE_ABRI_W * eco.nature_at(r, c)["abri_w"] * depth)
+            for r, ligne in enumerate(paillage.data) for c, depth in enumerate(ligne)
+            if depth > 0.0]
 
 
 def _mycelium_signal(eco, tile, plants) -> list[list[float]]:
@@ -158,11 +165,7 @@ def _mycelium_signal(eco, tile, plants) -> list[list[float]]:
     mycel = getattr(eco, "mycelium", None)
     if mycel is None:                       # robustesse pré-① (jamais en prod)
         return _zero_grid(eco.rows, eco.cols)
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = FONGIVORE_GAIN * mycel.at_plot(r, c)
-    return g
+    return [[FONGIVORE_GAIN * m for m in ligne] for ligne in mycel.data]
 
 
 # ---------------------------------------------------------------------------
@@ -207,6 +210,7 @@ def _eau_stagnante_grid(eco, tile, plants) -> list[list[float]]:
     return g
 
 
+@partagee
 def _mare_habitat_grid(eco, tile, plants) -> list[list[float]]:
     """Habitat de la faune de mare (moustique ET libellule, ④) = proximité de
     l'eau stagnante (flaque > SEUIL_FLAQUE OU marais). Terme-source uniquement là
@@ -284,10 +288,7 @@ def _feuillage_pour(ravageur: str) -> Callable:
             for (r, c) in p.foliar_plots:
                 if 0 <= r < eco.rows and 0 <= c < eco.cols:
                     g[r][c] += w
-        for r in range(eco.rows):
-            for c in range(eco.cols):
-                g[r][c] = min(1.0, g[r][c] / FOLIAGE_REF)
-        return g
+        return [[min(1.0, x / FOLIAGE_REF) for x in ligne] for ligne in g]
     return _grid
 
 
@@ -354,14 +355,10 @@ def _soil_food_grid(eco, tile, plants) -> list[list[float]]:
     # `ecofields/container.py` importe déjà `fields.population`). À l'exécution du tick
     # tous les modules sont chargés → `sys.modules` cache l'import, coût nul.
     from fields.ecofields.constants import MICROBE_RHYTHM_REF
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            micro = min(1.0, eco.microbiome.at_plot(r, c) / MICROBE_RHYTHM_REF)
-            om = min(1.0, (eco.om_fresh_at(r, c)
-                           + eco.om_active.at_plot(r, c)) / OM_REF)
-            g[r][c] = _clamp01(0.5 * micro + 0.5 * om)
-    return g
+    return [[_clamp01(0.5 * min(1.0, vie / MICROBE_RHYTHM_REF)
+                      + 0.5 * min(1.0, (sum(p.masse for p in parcelles) + humus) / OM_REF))
+             for vie, parcelles, humus in zip(*lignes)]
+            for lignes in zip(eco.microbiome.data, eco.litiere, eco.om_active.data)]
 
 
 def _root_palatability(plant) -> float:
@@ -407,16 +404,13 @@ def _racine_grid(eco, tile, plants) -> list[list[float]]:
 
 # --- Ressources/habitats des 3 ravageurs nommés (scission ④b, doc §2) ---------
 
+@partagee
 def _litter_grid(eco, tile, plants) -> list[list[float]]:
     """Litière de SURFACE en décompo d'un plot (doc §2) = Σ masses des parcelles
     HORS `fruit` (le fruit a son propre signal d'attraction), normalisée. Ressource
     détritivore : nourrit la limace (préférence) — réutilisée par le cloporte (④d)."""
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            masse = sum(p.masse for p in eco.litiere[r][c] if p.tissu != "fruit")
-            g[r][c] = min(1.0, masse / LITTER_REF)
-    return g
+    return [[min(1.0, sum(p.masse for p in parcelles if p.tissu != "fruit") / LITTER_REF)
+             for parcelles in ligne] for ligne in eco.litiere]
 
 
 def _limace_food_grid(eco, tile, plants) -> list[list[float]]:
@@ -426,12 +420,8 @@ def _limace_food_grid(eco, tile, plants) -> list[list[float]]:
     DÉGÂT (ce qu'elle abîme, C1) — deux choses séparées (doc §2 « Cas limace »)."""
     litter = _litter_grid(eco, tile, plants)
     foliage = _feuillage_limace(eco, tile, plants)      # sur SON menu (relève des vivaces ③)
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = _clamp01(LIMACE_LITTER_W * litter[r][c]
-                               + LIMACE_FOLIAGE_W * foliage[r][c])
-    return g
+    return [[_clamp01(LIMACE_LITTER_W * a + LIMACE_FOLIAGE_W * b) for a, b in zip(x, y)]
+            for x, y in zip(litter, foliage)]
 
 
 def _humide_litiere_grid(eco, tile, plants) -> list[list[float]]:
@@ -439,14 +429,11 @@ def _humide_litiere_grid(eco, tile, plants) -> list[list[float]]:
     sous-litière. `humide` devient une VRAIE ressource (lecture de `eco.humidite`,
     qui existe) — gain du modèle B sur le A : la niche est réelle, pas une porte."""
     litter = _litter_grid(eco, tile, plants)
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            hum = min(1.0, eco.humidite.at_plot(r, c) / 3.0)
-            g[r][c] = _clamp01(0.5 * hum + 0.5 * litter[r][c])
-    return g
+    return [[_clamp01(0.5 * min(1.0, h / 3.0) + 0.5 * a) for h, a in zip(x, y)]
+            for x, y in zip(eco.humidite.data, litter)]
 
 
+@partagee
 def _rosee_humide_litiere_grid(eco, tile, plants) -> list[list[float]]:
     """Habitat des détritivores du MATIN (limace ④b, cloporte ④d) ABREUVÉS par la
     rosée (sprint météo→champs ⑤, §6 — interconnexion « tout coexiste »). Reprend
@@ -460,11 +447,8 @@ def _rosee_humide_litiere_grid(eco, tile, plants) -> list[list[float]]:
     rosee = getattr(eco, "rosee_last", None)
     if rosee is None:                       # robustesse pré-⑤ (jamais en prod)
         return g
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            sig = min(1.0, rosee.at_plot(r, c) / ROSEE_SURFACE_REF)
-            g[r][c] = _clamp01(g[r][c] + ROSEE_FAUNE_HABITAT_W * sig)
-    return g
+    return [[_clamp01(x + ROSEE_FAUNE_HABITAT_W * min(1.0, eau / ROSEE_SURFACE_REF))
+             for x, eau in zip(a, b)] for a, b in zip(g, rosee.data)]
 
 
 # `_foliage_solanaceae_grid` (ressource du doryphore, ④b) se fabrique plus haut, sur son menu.
@@ -539,8 +523,7 @@ def _espece_grid(name: str) -> Callable:
         f = eco.populations.get(name)
         if f is None:
             return _zero_grid(eco.rows, eco.cols)
-        return [[f.at_plot(r, c) for c in range(eco.cols)]
-                for r in range(eco.rows)]
+        return copie(f.data)
     return _grid
 
 
@@ -562,14 +545,11 @@ def _proies_grid(noms: tuple[str, ...], habitat_fn: Callable | None = None) -> C
             f = eco.populations.get(nom)
             if f is None:                       # proie pas encore scindée → 0
                 continue
-            for r in range(eco.rows):
-                for c in range(eco.cols):
-                    g[r][c] += f.at_plot(r, c)
-        hab = habitat_fn(eco, tile, plants) if habitat_fn else None
-        for r in range(eco.rows):
-            for c in range(eco.cols):
-                v = min(1.0, g[r][c] / PROIES_REF)
-                g[r][c] = v * hab[r][c] if hab else v
+            g = [[x + d for x, d in zip(a, b)] for a, b in zip(g, f.data)]
+        g = [[min(1.0, x / PROIES_REF) for x in ligne] for ligne in g]
+        if habitat_fn:
+            g = [[v * h for v, h in zip(a, b)]
+                 for a, b in zip(g, habitat_fn(eco, tile, plants))]
         return g
     return _grid
 
@@ -658,13 +638,10 @@ def _abeille_habitat_grid(eco, tile, plants) -> list[list[float]]:
     return g
 
 
+@partagee
 def _undisturbed_grid(eco, tile, plants) -> list[list[float]]:
     """Habitat des vers = sol NON perturbé (1 − perturbation)."""
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = 1.0 - eco.disturbance.at_plot(r, c)
-    return g
+    return [[1.0 - x for x in ligne] for ligne in eco.disturbance.data]
 
 
 # --- Habitats neufs des auxiliaires nommés (scission ④c, doc §2) -------------
@@ -677,7 +654,7 @@ def _undisturbed_structure_grid(eco, tile, plants) -> list[list[float]]:
     """Habitat du carabe (④c) = sol NON perturbé + bump des structures `pile` à bois
     (faune↔structures §3 : un carabe se réfugie sous le bois mort). Sans pile posée
     → identique à `_undisturbed_grid` (le carabe vit déjà du sol stable)."""
-    g = _undisturbed_grid(eco, tile, plants)
+    g = copie(_undisturbed_grid(eco, tile, plants))
     for st in getattr(eco, "structures", ()):
         if getattr(st, "kind", None) == "pile":
             r, c = st.plot
@@ -732,11 +709,7 @@ def _merle_food_grid(eco, tile, plants) -> list[list[float]]:
     catégorie). Borné [0,1]."""
     fruit = _aux_fruit_signal(eco, tile, plants)
     vers  = _lombric_grid(eco, tile, plants)
-    g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            g[r][c] = _clamp01(fruit[r][c] + vers[r][c])
-    return g
+    return [[_clamp01(a + b) for a, b in zip(x, y)] for x, y in zip(fruit, vers)]
 
 
 # --- Signal d'attraction par le fruit tombé (④, CONCEPTION §4) --------------
@@ -752,6 +725,13 @@ def _fruit_litter(eco, r: int, c: int) -> tuple[float, float]:
     return 0.0, 0.0
 
 
+@partagee
+def _fruits_tombes(eco, tile, plants) -> list[tuple]:
+    """`(r, c, masse, âge)` des parcelles où un fruit pourrit. Merle, cloporte et mulot le lisent."""
+    tas = [(r, c, *_fruit_litter(eco, r, c)) for r in range(eco.rows) for c in range(eco.cols)]
+    return [t for t in tas if t[2] > 0.0]
+
+
 def _fruit_weights(age_sem: float) -> tuple[float, float]:
     """Poids (frais, pourri) ∈ [0,1] selon l'âge : frais décroît, pourri croît."""
     frais  = _clamp01(1.0 - age_sem / FRUIT_FRAIS_SEM)
@@ -763,14 +743,10 @@ def _aux_fruit_signal(eco, tile, plants) -> list[list[float]]:
     """Attraction `auxiliaire` : fruit frais (frugivores) + fraction du pourri
     (décomposeurs). Borné par FRUIT_AUX_GAIN (un tas plein ne sature pas)."""
     g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            masse, age = _fruit_litter(eco, r, c)
-            if masse <= 0.0:
-                continue
-            sig = min(1.0, masse / FRUIT_SIGNAL_REF)
-            frais, pourri = _fruit_weights(age)
-            g[r][c] = FRUIT_AUX_GAIN * sig * (frais + FRAC_AUX_POURRI * pourri)
+    for r, c, masse, age in _fruits_tombes(eco, tile, plants):
+        sig = min(1.0, masse / FRUIT_SIGNAL_REF)
+        frais, pourri = _fruit_weights(age)
+        g[r][c] = FRUIT_AUX_GAIN * sig * (frais + FRAC_AUX_POURRI * pourri)
     return g
 
 
@@ -778,12 +754,8 @@ def _rav_fruit_signal(eco, tile, plants) -> list[list[float]]:
     """Attraction `ravageur` : fruit pourri (charognards, mouches), DOMINANT.
     Borné par FRUIT_RAV_GAIN."""
     g = _zero_grid(eco.rows, eco.cols)
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            masse, age = _fruit_litter(eco, r, c)
-            if masse <= 0.0:
-                continue
-            sig = min(1.0, masse / FRUIT_SIGNAL_REF)
-            _, pourri = _fruit_weights(age)
-            g[r][c] = FRUIT_RAV_GAIN * sig * pourri
+    for r, c, masse, age in _fruits_tombes(eco, tile, plants):
+        sig = min(1.0, masse / FRUIT_SIGNAL_REF)
+        _, pourri = _fruit_weights(age)
+        g[r][c] = FRUIT_RAV_GAIN * sig * pourri
     return g

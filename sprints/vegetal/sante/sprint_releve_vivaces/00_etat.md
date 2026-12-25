@@ -9,9 +9,10 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | 1 | `02_touffes.md` | **re-figé** `b15789df…` → `1d723f99…` ; population et vigueur INCHANGÉES | fait (2026-12-25) |
 | 2 | `03_gel_et_menu.md` | **re-figé** `1d723f99…` → `de264f49…`, population `cd64e005…` → `f2bbf3db…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 3 | `01_graines_et_places.md` | **re-figé** `de264f49…` → `cb09c404…`, population `f2bbf3db…` → `9d1f5b81…` ; vigueur INCHANGÉE | fait (2026-12-25) |
-| 4 | `04_dix_ans_et_faune.md` | INCHANGÉ par la faune ; re-figé seulement si un réglage change | à faire |
+| 4 | `04_dix_ans_et_faune.md` | INCHANGÉ (golden, population, vigueur) : aucun réglage n'a changé | fait (2026-12-25), **EX-2 non tenue la dixième année** |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
+| 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ | à faire |
 
 **Le 03 passe aussi avant le 01** (décidé à la relecture du 02, 2026-12-25) : depuis le frein, un seul gel de printemps tue tous les bambous et presque tous les trèfles d'un jardin (graine 2026), souche comprise. Le 01 ne peut pas se régler sur un jardin que le gel vide.
 
@@ -249,6 +250,90 @@ Neuf : `test_graines_vivaces`, 32 contrôles (l'âge, le thym à l'ombre, le thy
 - **Il perd** : les places d'ouverture qu'il connaît ont changé (menthe et consoude au bord ouest, thym et lavande au sud, framboisier à l'ouest) ; un jeune trèfle ou une jeune achillée attend sa deuxième année pour semer ; bambou et lierre ne
   naissent plus de graine ; plus de plantes rouges l'été, dès la quatrième année ; un jardin que la forêt borde au sud reste clairsemé et perd ses plantes de soleil.
 
+## Tronçon 04 : fait (2026-12-25)
+**Où** : la faune, `fields/population/field.py` (le sommeil), `lectures.py` (neuf : une lecture commune par tuile et par semaine), `resources.py`, `registry.py`, `disperseurs.py`, `mulot.py`, `perception.py`, `spec.py`, `ecofields/vie_macro.py`.
+Puis, pour EX-2, des réécritures hors de la faune, **au-delà du kickoff** : la lumière (`light.py`, `ombre_fixe.py` neuf), `grids.py`, `foragers.py`, `butineurs.py`, `succession.py`, `world/tile.py`, `sol.py`, `matiere_organique.py`, `seedbank.py`.
+**Aucun réglage changé** : EX-32 à EX-35 tiennent du premier coup.
+**Empreintes INCHANGÉES** : golden `cb09c40432a1c39e26d88b411b495bad2322fe2ac4a6cad02eaa1e8c3b8ac441`, population `9d1f5b81a0a76ed9e6c36887fb12f8cb9b49f24085081605ff19d9447b3bab3d`, vigueur 137/137. Preuve de plus : l'image complète du pont est la même
+au bit près, semaine par semaine, sur 432 semaines [graines 42, 7, 2026, deux ans chacune ; et quatorze mois de l'an 4-5, graines 42 et 7].
+
+**Dix ans, sans jardiner** : départ de l'epic (`23e635f8`) → jeu actuel [une partie par graine, 42, 7, 2026, lancées ensemble] :
+| À la fin de l'année | An 1 | An 3 | An 5 | An 7 | An 10 |
+|---|---|---|---|---|---|
+| Plantes | 191, 138, 196 → 92, 74, 77 | 317, 254, 159 → 258, 292, 183 | 263, 246, 201 → 310, 305, 276 | 261, 218, 216 → 336, 303, 305 | 313, 215, 179 → 315, 336, 352 |
+| Espèces | 37, 31, 35 → 39, 36, 38 | 31, 25, 26 → 38, 37, 38 | 27, 25, 27 → 37, 37, 39 | 23, 21, 23 → 37, 37, 38 | 22, 19, 19 → 35, 34, 37 |
+| Vivaces posées perdues, sur 36 | 2, 6, 3 → 0, 1, 0 | 6, 11, 11 → 0, 0, 0 | 10, 12, 11 → 0, 0, 0 | 14, 16, 14 → 0, 1, 0 | 15, 18, 18 → **1, 2, 1** |
+| Vivaces basses sans jeune, sur 19 | 2, 5, 3 → 0, 1, 0 | 10, 11, 11 → 0, 0, 1 | 11, 11, 11 → 1, 2, 2 | 11, 12, 12 → 0, 1, 1 | 11, 12, 12 → **4, 1, 4** |
+| Sol sous des feuilles, % | 69, 67, 68 → 70, 69, 68 | 79, 74, 72 → 83, 81, 69 | 80, 74, 79 → 86, 81, 79 | 77, 77, 75 → 93, 84, 84 | 79, 79, 71 → 96, 88, 78 |
+| Plantes assoiffées fin d'année, % | 7, 22, 9 → 0 | 13, 25, 11 → 0 | 13, 37, 17 → 0 | 10, 35, 14 → 0 | 5, 38, 16 → 0,3, 0, 0 |
+| Parcelles au-dessus de 0,05 de parasite | aucun parasite → 0, 4, 0 | 2, 62, 26 | 11, 152, 82 | 22, 233, 104 | 23, 325, 132 |
+| Bambou, pieds | → 2, 2, 2 | → 6, 6, 4 | → 17, 14, 12 | → 33, 27, 28 | → 58, 56, 58 |
+| Arbres vivants | 15, 14, 14 → 15, 14, 15 | 17, 13, 18 → 21, 23, 19 | 17, 13, 19 → 25, 21, 21 | 16, 13, 19 → 28, 22, 23 | 13, 12, 16 → 32, 24, 22 |
+
+### Exigence par exigence
+- **EX-20 tenue** au banc `phosphore`, trois graines : terre riche verte dès la semaine 4, terre pauvre pourpre encore en semaine 20 (9 plantains sur 9).
+- **EX-32 tenue** graines 7 et 2026 : 325 et 132 parcelles au-dessus de 0,05 à dix ans, 0,66 et 0,67 au plus fort. Aucun arbre ne meurt du parasite en dix ans, sain ou non [63 arbres morts, trois graines : gel, ombre, sécheresse, grêle, herbivorie, froid ; un seul avait plus de trois ans].
+- **EX-33 tenue** : 35, 34 et 35 vivaces sur 36, pour 30 demandées. Manquent : le rossolis (42), l'armoise et le framboisier (7), le fraisier (2026). Départ de l'epic : 21, 18 et 18.
+- **EX-34 tenue** : 15, 18 et 15 vivaces basses sur 19 ont un pied de moins de trois ans, pour 10 demandées. Sans jeune : armoise, rossolis, myrtille, thym (42) ; armoise (7) ; armoise, fraisier, myrtille, thym (2026).
+- **EX-35 tenue** à chaque fin d'année : au pire 64 pieds (minette, graine 7, an 6) et 19 % des plantes. Départ de l'epic : jusqu'à 135 pieds et 56 %.
+- **EX-2** : **tenue sur les dix ans, de peu : 1,18** en moyenne (1,03, 1,31 et 1,20, graines 42, 7, 2026) pour 1,20 permis ; **NON tenue sur la dixième année : 1,29** (1,18, 1,23 et 1,46) [une partie par graine, temps processeur du pont, six parties lancées ensemble].
+  Avant l'allègement : 1,36 et 1,48 [sept parties ensemble]. Rejouée à part, depuis la semaine 468, la dixième année donne 1,18, 1,33 et 1,38, soit 1,30.
+
+### Le coût, étape par étape
+Dixième année, millisecondes par semaine [moyenne des trois graines, 52 semaines, six jardins ensemble] :
+| Étape | Départ | Jeu | Écart |
+|---|---|---|---|
+| Tick entier | 841 | 1016 | +175 |
+| Faune | 178 | 111 | −68 |
+| Boire (l'eau des trois étages) | 0 | 57 | +57 |
+| Manger N, P, K aux trois étages | 81 | 141 | +59 |
+| Partager la nourriture et l'eau entre voisines | 0 | 25 | +25 |
+| Réseaux de champignons et champignons sortis | 9 | 33 | +24 |
+| Ravageurs et maladies | 41 | 63 | +22 |
+| Lumière | 88 | 97 | +9 |
+| Diffusion des cartes du sol | 34 | 10 | −24 |
+| Succession | 41 | 29 | −12 |
+| Le reste, éparpillé | 369 | 451 | +82 |
+| Le pont autour du tick | 164 | 254 | +90 |
+- **D'où vient le reste** : le jardin garde 315, 336 et 352 plantes au lieu de 313, 215 et 179. Par plante et par semaine, l'an 10 coûte 4,8, 3,5 et 4,3 ms contre 3,9, 4,5 et 5,3 [pont compris] : moins cher qu'avant sur deux graines, où le vieux jardin mourait ; plus cher à nombre égal (42), par les trois étages.
+- Il manque environ 75 ms par semaine pour tenir la dixième année. Aucune étape restante ne les porte seule : hors faune et lumière, chacune pèse moins de 8 % du tick. Pour le joueur, une semaine de jeu dure 60 s et en calcule 1,2 à 1,5 [VM].
+- **La faune** seule passe de 163 et 167 ms à 96 ms par semaine, soit 7 % du tick rendus [ancien et neuf ensemble, graines 42 et 7, an 4-5, 52 semaines].
+- « Regrouper les étages en une passe », prévu par la conception : **déjà fait** dans le code, rien à y gagner. **DEC-17** (racines vivantes, question à Nico) ne rendrait que 2,2 à 2,8 % du tick.
+
+### Ce qui n'est pas tenu, ou de peu
+- **EX-2, la dixième année : 1,29 pour 1,20.** Le seuil n'est pas touché. À `/epic` de choisir : accepter, puisque c'est le prix d'un jardin qui ne meurt plus ; éteindre les racines vivantes (DEC-17), qui n'en rendrait que 2 à 3 points ; ou un sprint de vitesse à part (le journal lu trois fois par semaine par le pont, l'image des plantes, l'herbivorie).
+- **Le bambou et l'ortie montent encore à dix ans**, le bambou d'une dizaine de pieds par an (bambou 33, 37, 43, 58, graine 42, ans 7 à 10). EX-35 s'arrête à dix ans ; à cette allure, le bambou passerait 100 pieds vers l'an 14 [prolongé à la règle, n=3 graines].
+- **La forêt au sud** (graine 3, hors exigences) : 418 plantes à dix ans, mais 30 espèces, 101 orties, 99 bambous, et six vivaces perdues (achillée, armoise, jasmin, lavande, thym, trèfle), soit 30 sur 36, tout juste. Rien n'a été réglé dessus. À `/epic` de choisir :
+  la laisser (un jardin d'ombre est un jardin d'ombre) ; ouvrir la tuile S avec des plantes d'ombre quand la forêt est au sud ; ou ne jamais tirer la forêt au sud.
+- **Thym, armoise et trèfle reculent** après l'an 5 : thym 11, 6, 10 → 1, 2, 3 ; armoise 6, 4, 4 → 4, 0, 1 ; trèfle 39, 38, 22 → 4, 22, 6. Le jardin se referme au-dessus d'eux. Au-delà de dix ans, pas regardé.
+
+### Réglé autrement que prévu
+- **« Garder la dernière semaine de sommeil » ne suffit pas pour le papillon et le syrphe** : la métamorphose des chenilles les fait apparaître d'un coup. Ces deux-là ne sont jamais sautés. Les autres dorment sans calcul seulement si leur nombre est partout sous le seuil où on les
+  voit (0,04), et leur dernière semaine de sommeil reste calculée.
+- **La feuille mangée n'a pas été recalée** (point 7). La formule n'a presque pas bougé : à l'ouverture, mêmes plantes et même terre, une feuille rend 2 à 6 % de moins qu'avant l'epic, un fruit 10 à 12 % de moins [116 plantes, dont 24 fruitiers, trois graines]. C'est le jardin qui a changé :
+  la terre n'est plus vidée par le trèfle et le bambou, et une feuille rend 1,29 à 1,37 fois plus le premier été, 1,7 à 1,9 fois le deuxième, 1,7 à 2,5 fois le troisième [par espèce, trois graines]. Un nombre fixe au geste ne corrigerait qu'une année sur trois. Et la faim limite
+  déjà ce qu'on tire d'une semaine : 12 Vigueur au plus, quelle que soit la feuille ; il en faut juste moins. Si Nico veut l'ancienne valeur du premier été : `FEUILLE` 1,5 → 1,1 dans `sim/nourriture.py`, sans toucher au golden.
+
+### Découvertes
+- **La terre ne s'épuise pas** : le phosphore du haut se pose en terre à 0,50, 0,44 et 0,52 de l'équilibre, stable depuis l'an 6 sauf graine 7 (−0,015 par an) ; il monte un peu au sable (0,69 à 0,77) ; l'argile en garde 1,30, 1,26 et 1,13, et baisse graine 2026 depuis l'an 7. L'azote s'amasse
+  toujours au milieu et au fond (1,4 et 1,5 en terre) et ralentit ; le haut du sable n'en a plus que 0,14 à 0,21.
+- **Le rouge « terre pauvre »** (EX-20 en jeu, DEC-45) : il culmine à l'an 5-6, puis recule. À la mi-juillet, 42, 49, 29 % des plantes l'an 4 → 30, 43, 32 % l'an 10. Au printemps, 57, 69 et 65 % le portent l'an 10 et 42, 53 et 47 % le montrent.
+- **Pommiers (DEC-44)** : nourriture moyenne 0,88, 0,74 et 0,88 l'an 10 ; creux à 0,77, 0,70 et 0,75 vers l'an 6 à 9 ; le plus mal nourri descend à 0,57 (graine 42, an 9).
+- **Bois mort (DEC-51)** : les champignons du bois en tiennent 0,30, 0,41 et 0,45 à dix ans, le parasite 0,26, 0,33 et 0,33 [moyenne de l'année]. Au mieux 0,59. Loin des 0,8 où ils protègent vraiment les souches : sans la main du joueur, cette protection ne se voit pas.
+- **Profondeur des racines (DEC-46)** : toujours aucun tri par la terre à dix ans. Sable 1,08, 1,04, 1,09 → 1,04, 0,94, 1,04.
+- **L'argile n'étouffe pas** : 15, 9 et 29 plantes portent le signe `asphyxie` à dix ans, presque toutes des sphaignes et des rossolis de la mare.
+- **Plantain et achillée reviennent** : 12, 10, 12 et 11, 11, 13 pieds à dix ans.
+
+**Suites** : 247 suites et sections du pont, toutes sauf `test_epaisseur_500ans`. Rouges : les six déjà connues, avec les mêmes échecs que sur le code d'avant. Neuf : `test_faune_endormie` (le même jardin 110 semaines avec et sans raccourci, papillon et syrphe compris) ; il attrape trois fautes glissées exprès.
+
+### À DIRE À NICO
+- **Il gagne** : à dix ans, sans jardiner, 34 ou 35 des 36 vivaces de l'ouverture sont encore là, contre 18 à 21 avant ; 34 à 37 espèces au lieu de 19 à 22 ; plus aucune plante assoiffée en fin d'année ; aucune espèce n'avale le jardin ; des arbres qui se renouvellent, 32, 24 et 22 au lieu de 13, 12 et 16 ;
+  une feuille cueillie qui nourrit mieux, parce que la terre est plus riche. La faune est exactement la même.
+- **Il perd** : un jardin deux fois moins rempli la première année ; des orties et des bambous toujours plus nombreux s'il ne bêche jamais ; thym, armoise et trèfle qui se raréfient quand le jardin se referme ; près d'une plante sur deux rougie l'été vers l'an 5, faute de phosphore.
+
 ## §REPRISE
-Tronçons 02, 03 et 01 faits, relus et commités le 2026-12-25 (79 suites et sections rejouées à la relecture du 01). Prochain geste : **`04_dix_ans_et_faune.md`** (ajouts de fin compris), puis 05, 06.
-Scripts : `mesures/releve_vivaces.py` (relève et faune sur des années ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).
+Tronçons 02, 03, 01 et 04 faits, relus et commités le 2026-12-25 (172 suites et sections rejouées à la relecture du 04). EX-20 et EX-32 à EX-35 tenues à dix ans ; EX-2 tenue sur dix ans (1,18), pas sur la dixième année (1,29).
+**Choix de `/epic`** : ni le seuil ni le jeu ne changent, on accélère (DEC-3) : tronçon neuf `07_vitesse.md`. La forêt au sud, le bambou et la feuille qui nourrit mieux se regardent à la recette, rien n'est réglé dessus.
+Prochain geste : **`05_pont_et_bancs.md`**, puis `07_vitesse.md`, puis `06_vue_godot.md`.
+Scripts : `mesures/releve_vivaces.py` (relève, faune, terre, arbres et temps sur des années ; le mot `pont` ajoute le temps du pont et le rouge ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).
+Deux relevés du même jardin peuvent ranger autrement deux espèces disparues la même semaine (`registre`) : c'est l'ordre d'un ensemble dans le script, pas le jeu.

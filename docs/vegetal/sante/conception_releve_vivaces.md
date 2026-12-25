@@ -34,5 +34,16 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 ## Ce que l'essai a donné
 Vivaces 36, 35 et 32 sur 36 ; 379, 436 et 301 plantes ; bambou 69 pieds au plus [dix ans, graines 42, 7 et 2026]. Sans rien : 25, 22 et 24 [même copie, eau déjà corrigée] ; le jeu au départ de l'epic : 21, 18 et 19 [mêmes graines]. Armoise, myrtille, violette, framboisier ou fraisier manquent encore dans certains jardins.
 
+**Mesuré au code (tronçon 04), dix ans, mêmes graines** : 35, 34 et 35 vivaces sur 36 ; 315, 336 et 352 plantes ; bambou 58 pieds au plus, et il monte encore. Manquent le rossolis (42), l'armoise et le framboisier (7), le fraisier (2026). Aucun réglage n'a été changé pour y arriver.
+
+## La faune endormie (réglé au code, tronçon 04)
+Une espèce hors saison dont personne ne verrait un seul individu ne se calcule plus : son nombre décroît, sans chercher sa nourriture ni son abri. Deux gardes :
+- **sa dernière semaine de sommeil reste calculée**, car sa faim au réveil lit la nourriture de la semaine d'avant ;
+- **le papillon et le syrphe ne sont jamais sautés** : la métamorphose des chenilles les fait apparaître d'un coup, sans attendre leur saison. La première règle seule les ratait.
+
+Ce que plusieurs espèces lisent la même semaine (litière, feuillage, abris de paille, fruits tombés, couronnes) est lu une fois par tuile. Rien ne change en jeu : même image du pont, au bit près.
+
 ## Coût
 Semaine de la dixième année : +27, +15 et −20 % [médiane, n=3 graines, pas lancés en même temps que la référence]. La faune prend 200 ms sur 852, dont 27 % pour des espèces endormies [VM, graine 42, an 4] : c'est la réserve.
+**Mesuré au code (tronçon 04)** : 1,18 fois le départ de l'epic sur dix ans, 1,29 la seule dixième année [moyenne des graines 42, 7 et 2026, une partie chacune, lancées ensemble]. La faune est passée de 165 à 96 ms par semaine [an 4-5, graines 42 et 7]. Regrouper les étages en une passe était déjà fait. La lumière, la
+succession et quelques cartes du sol ont été récrites sans changer un résultat ; détail par étape dans `00_etat.md` du sprint. Ce qui reste vient des plantes : le jardin en garde 1,6 et 2 fois plus à dix ans, graines 7 et 2026, autant graine 42.
