@@ -9,9 +9,11 @@
 4. Ces événements donnent une preuve de maîtrise comme les autres : suivre `sim/maitrise_detection.py`, sans changer les seuils.
 5. **Première soif** : la lire sur le signe que l'écran montre, `sim/semiologie.secheresse` (eau reçue × vaisseaux qui conduisent, depuis la correction 1 du sprint 2), pas sur `eau_recue` seule ni sur `drought_memory`. Le carnet et le port flétri disent
    ainsi la même chose la même semaine (EX-41).
-6. **Premier pourpre** (tri de la nourriture, 2026-12-25) : même principe, ne noter que le pourpre que l'écran MONTRE. Le signe du pont ne suffit pas : au premier automne, 28 % des plantes le portent et 0,2 % le montrent, au premier hiver 89 et 0,9 %
-   [`full`, graine 42, une partie, plantes-semaines]. La règle (il cède aux dégâts visibles, et à l'endurcissement en automne et en hiver, DEC-45) ne vit que dans la vue, `visuals/PlantRenderer.Pourpre.cs` : la reprendre en Python, à un seul endroit.
-   Vérifier que les 40 semaines d'EX-41 en montrent un, graine 42 : son test attend une note dès que le pont porte le signe. Sinon, le dire à `/epic`, ne pas noter un pourpre invisible.
+6. **Premier pourpre** (tri de la nourriture, 2026-12-25) : même principe, ne noter que le pourpre que l'écran MONTRE. Le signe du pont ne suffit pas : bien plus de plantes le portent qu'elles ne le montrent. La règle (il cède aux dégâts visibles, et à l'endurcissement en automne et en hiver, DEC-45) ne vit que dans la vue, `visuals/PlantRenderer.Pourpre.cs` : la reprendre en Python, à un seul endroit.
+   **Les 40 semaines d'EX-41 en montrent un, de peu** (rejoué le 2026-12-25 après DEC-53, qui a retardé le premier rouge) : le pont porte le signe dès la 23e semaine jouée, l'écran ne le montre que de la 29e à la 34e, sur 1 à 3 plantes à la fois, trèfle, minette
+   ou phacélie ; 13 plantes-semaines sur 1 352 [`full`, graine 42, une partie, règle rejouée en Python]. `sprint_releve_vivaces` freine le trèfle : refaire ce compte AVANT de coder. S'il tombe à zéro, le dire à `/epic`, ne pas noter un pourpre invisible.
    La cause existe déjà : `cause_pourpre` (`sim/semiologie.py`), phrases dans `signes_corpus.VOIX_POURPRE`.
+7. **Premier réseau cassé** (tri des champignons, 2026-12-25) : `reseau_coupe` existe, dans la réponse de `becher` (0 à 1, lu avant le geste, 0 sur un refus, parasite non compté ; `tools/simserver/reseaux_pont.py`). Rien à noter à 0. Seul le joueur bêche : l'automate n'a que la grelinette, qui ne coupe rien.
+   La note qui explique dit que la bêche a coupé ce qui aidait la plante à trouver son phosphore, pas ce qui la « nourrissait » : rassasiée, elle n'en reçoit rien (DEC-53).
 ## Preuve
 Golden inchangé. Test neuf : chaque événement est noté une fois, pas deux ; le texte change au palier. `test_carnet`, `test_journal`, `test_maitrise_detection`, `test_voix_dispersion` verts.

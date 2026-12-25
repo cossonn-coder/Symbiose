@@ -368,7 +368,7 @@ Le jardin est le même : mêmes snapshots semaine par semaine que sur une copie 
 - **« Il vit avec les racines du chêne » n'est pas possible** : le pont donne le réseau, pas l'hôte, et le cèpe vit aussi avec d'autres arbres. La phrase dit « les racines d'un arbre ».
 - **La jauge technique du parasite est retournée** : un parasite clairsemé s'affichait « grave », comme si c'était un mal. Il s'affiche « léger ».
 - **Un jardin complet ne tient pas à l'écran au palier ×2** (on en voit à peu près deux tuiles), et sous ×2 les champignons ne sont pas dessinés. La preuve est donc le même cadrage deux semaines de suite.
-- **Les coups de bêche du jardinier automate ne montrent pas de fils** : ils se jouent dans le tick, le pont n'en dit pas `reseau_coupe`.
+- **Les coups de bêche du jardinier automate ne montrent pas de fils** : ils se jouent dans le tick, le pont n'en dit pas `reseau_coupe`. ⚠ Faux, relu au tri : l'automate ne bêche jamais, il n'a que la grelinette, qui ne coupe rien (`tools/jardinier_auto/regles.py`).
 
 ## Ce qu'on voit sur les captures du 05 [une partie chacune]
 Dossier : `/tmp/claude-1000/s/101894282272/scratchpad/r05/` (temporaire, effacé au redémarrage).
@@ -459,4 +459,4 @@ Le détail est dans `02_echange_et_parasite.md`. Le 02 est le dernier tronçon q
 8. **Un jardin plus envahi par le bambou** (correction 1, seconde moitié) : 130 / 220 / 195 pieds au troisième été contre 93 / 138 / 130 [sans jardiner, 42, 7, 2026, une partie chacune]. Le phosphore épargné ne profite pas aux autres plantes. Le rouge du premier automne arrive deux à trois semaines plus tard, celui d'après la moutarde s'efface en juillet.
 
 ## §REPRISE
-Correction 1 finie côté code le 2026-12-25, les deux moitiés. EX-23 et EX-29 tenues, golden `b15789df…` et population `cd64e005…` re-figés (DEC-53). Relue et commitée. **Prochain geste** : vérifier de nouveau le sprint, puis trier les découvertes. EX-26 est à jouer par Nico.
+Correction 1 finie côté code le 2026-12-25, les deux moitiés. EX-23 et EX-29 tenues, golden `b15789df…` et population `cd64e005…` re-figés (DEC-53). **Conforme à la deuxième vérification et trié le 2026-12-25 : ce sprint est fini**, reste la recette de l'epic. EX-26 est à jouer par Nico.

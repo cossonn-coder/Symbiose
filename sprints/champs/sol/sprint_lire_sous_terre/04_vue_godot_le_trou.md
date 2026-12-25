@@ -4,7 +4,7 @@
 1. **Les parois** : la parcelle creusée montre ses deux parois du fond, dessinées dans la scène, à la projection du jeu. Trois bandes, le haut plus grand que le fond ; teinte de la nature (terre, argile, sable, roche), plus sombre si mouillée, un
    filet d'eau au pied si gorgée. Pixels entiers, filtre `Nearest`, palette 16 bits.
 2. **Les racines** : traits clairs, serrés selon la densité, minces pour les herbes et épais pour les arbres ; elles entrent par le côté de leur plante. Places fixes par hash : le dessin ne bouge pas d'une image à l'autre.
-3. **Les réseaux** : fils blancs dans la bande du haut, comme ceux de la bêche.
+3. **Les réseaux** : fils blancs dans la bande du haut, comme ceux de la bêche (`visuals/FilsCoupes.cs`, tracé et couleur à reprendre). Le parasite n'est pas blanc : ses cordons sont noirs, la bêche ne le montre pas ; le dessiner sombre.
 4. **Quand** : au geste, puis tant que la bêche en main survole le trou. Rien à l'écran sinon : le trou garde son dessin d'aujourd'hui.
 5. Un fichier neuf dans `visuals/`, sous 300 lignes de code. Le dessin se refait quand la coupe change, pas à chaque image.
 6. **Carnet et encyclopédie** : les notes et fiches neuves s'affichent dans les panneaux existants ; vérifier la longueur des textes.

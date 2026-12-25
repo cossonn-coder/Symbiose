@@ -18,10 +18,16 @@
 5. **À relever aussi, tri du sprint de la nourriture (2026-12-25)** [graines 42, 7, 2026, une partie chacune, sauf mention] :
    - **EX-33** : avant toute relève, 30, 27 et 29 vivaces de l'ouverture sur 36 restent à cinq ans [relevé du tronçon 01 de la nourriture].
    - **EX-33, la nourriture sur dix ans** : l'azote s'amasse sous les racines, 1,3 à 2,0 fois l'équilibre du haut au milieu du sable et de la terre à cinq ans, et le fond monte encore ; le phosphore du milieu baisse, de 0,6 à 0,44-0,63.
-     Relever N, P et K des trois étages. **Depuis les champignons, le phosphore du haut baisse d'année en année** : 0,82, 0,72, 0,71 et 0,67 de la fin de l'an 2 à l'an 5 [graine 42, une partie]. Un jardin éternel ne doit pas s'épuiser : dire où il se stabilise.
+     Relever N, P et K des trois étages. **Le phosphore du haut baisse d'année en année**, moins vite depuis DEC-53 : 0,83, 0,79 et 0,83 de l'ouverture au troisième été, contre 0,73, 0,71 et 0,77 avant [une partie par graine] ; pas remesuré à cinq ans. Un jardin éternel ne doit pas s'épuiser : dire où il se stabilise.
    - **EX-2** : 630, 481 et 528 plantes à cinq ans, contre 374, 326 et 244 au sprint des trois profondeurs [mêmes graines, mesurés à part, écart non isolé]. Le temps de ce sprint n'est mesuré que sur 36 semaines, −2 à +11 %, médiane +1,5 % [bruit plus
      grand que l'écart] ; les racines vivantes seules y prennent 2,2 à 2,8 %, pour 3 % permis.
-   - **EX-20 (DEC-45)** : une fois le trèfle freiné, refaire le relevé du pourpre, part des plantes qui le portent au deuxième été et part qui le montre en début de printemps. Chiffres de départ dans `sprint_reseaux_fongiques/00_etat.md`.
+   - **EX-20 (DEC-45)** : une fois le trèfle freiné, refaire le relevé du pourpre, part des plantes qui le portent au deuxième été et part qui le montre en début de printemps. Départ, après DEC-53, plantes qui le portent en l'an 3 : 69, 77 et 77 % au printemps, 39, 60 et 49 % l'été, 20, 20 et 18 % l'été sans trèfle ni bambou. La part qui le montre date d'avant DEC-53 : la refaire.
    - **EX-19 (DEC-46)** : gène `profondeur_racines` moyen par terre à dix ans. En cinq ans, les plantes du sable ne descendent pas : 1,07 à 1,04, 1,04 à 0,99, 1,10 à 1,04.
+6. **À relever aussi, tri des champignons (2026-12-25)** [sans jardiner, une partie par graine] :
+   - **EX-33** : au troisième été, le plantain a disparu dans 2 parties sur 6, l'achillée dans une. Si peu de pieds qu'un hasard suffit : dire si la relève les ramène.
+   - **EX-33, les pommiers** : leur nourriture moyenne monte, 0,57, 0,47 et 0,57 l'an 3 contre 0,48, 0,40 et 0,49 [graines 42, 7, 2026], mais le plus mal nourri baisse un peu, 0,18, 0,16 et 0,26. À suivre sur dix ans, avec DEC-44.
+   - **EX-32** : à cinq ans, 4, 61 et 32 parcelles à plus de 0,2 de parasite [mêmes graines, avant DEC-53]. Sans forêt (42) il ne s'éteint plus, contre ce que dit le dossier, mais n'attaque aucun arbre après l'an 2.
+   - **DEC-51, à remesurer ici** : part du bois mort prise par les champignons du bois, et par le parasite, chaque année. À l'an 1 elle plafonne à 0,44-0,53, et la protection n'est bonne qu'au-dessus de 0,8 environ [banc `souches`].
+   - **EX-2** : une semaine de l'an 3 coûte 1,83, 2,00 et 1,61 s contre 1,71, 1,81 et 1,42 avant DEC-53 [graines 42, 7, 2026, six parties ensemble], par les plantes plus nombreuses. Les réseaux prennent 1,1 à 1,7 % du tick, les sorties 0,4 à 0,6 %.
 ## À ne pas faire
 Lancer `test_epaisseur_500ans`. Changer une exigence ou un seuil.

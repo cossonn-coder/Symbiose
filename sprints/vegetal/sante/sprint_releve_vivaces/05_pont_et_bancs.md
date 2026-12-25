@@ -11,3 +11,5 @@
   semaine 4. Trop tard dans le printemps, ou sous un couvert, il ne gèlera rien : choisir la semaine d'après cela.
 ## Preuve
 Golden inchangé, `test_sim_server` vert, un test par banc. Jouer EX-36 à EX-40 par le pont, chiffres dans `00_etat.md`. Rejouer les exigences des sprints précédents que la relève peut déplacer : EX-7, EX-10, EX-17, EX-18.
+Ajout du 2026-12-25 (tri des champignons), marges minces au verdict : EX-31 (4 tuiles sur 8 la même semaine, pile au seuil, graine 2026) ; EX-49 (15 % pour 10, graine 42) ; EX-29, dont les plantains se mettront à semer au tronçon 01.
+`tools/simserver/serialize.py` est à 382 lignes de code : une clé neuve de `plants[]` se fabrique dans un fichier à part, comme `racines_pont.py`.

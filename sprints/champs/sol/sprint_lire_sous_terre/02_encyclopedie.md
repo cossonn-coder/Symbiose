@@ -19,3 +19,11 @@ Une des fiches de la terre le dit : un gros arrosage rare fait descendre les rac
 - **La moutarde laisse deux traces, à ne pas confondre** (corrigé le même jour, correction 1). Elle laisse peu de paille : le blé en laisse trois à quatre fois plus, qui rend son azote tout l'automne, et la culture d'après y pousse mieux. Et elle laisse une terre sans champignons des racines, ce qui fait rougir la culture d'après faute de phosphore [banc, graines 42, 7, 2026, une partie chacune].
   Ne pas écrire que l'absence de champignons lui fait perdre des sucres, ni que la moutarde a pris tout l'azote.
 - **La même moutarde semée en septembre garde l'azote** que l'hiver laverait : 47 à 48 % de moins descendu au milieu [mêmes graines].
+- **Cela vaut pour une moutarde semée en plein.** À neuf pieds par carré au lieu de quarante-neuf, l'écart de sucres tombait à 4, 15 et 8 % [mêmes graines, avant DEC-53].
+
+## Ajout du 2026-12-25 (tri des champignons, EX-42)
+- **Le réseau des racines ne donne que le phosphore qui manque** (DEC-53). En terre riche, la plante paie peu et ne reçoit rien ; affamée, elle reçoit beaucoup.
+- **Après la bêche** (DEC-52) : le réseau revient en quelques mois depuis le bord intact, mais la parcelle ne montre plus de champignons pendant près de deux ans.
+- **Une souche à moitié prise par les champignons du bois n'est qu'à moitié défendue** du parasite (DEC-51).
+- **La fiche du parasite peut ne jamais s'ouvrir** : dans un jardin sans forêt, aucun armillaire en deux ans [graine 42, une partie]. Lui prévoir une seconde porte, par exemple le premier arbre attaqué, et dire laquelle dans `00_etat.md`.
+- **Trois textes ne connaissent qu'un seul réseau**, qui lie la terre et relie les racines à la fois : `becher` (`sim/geste_corpus.py`), la bêche (`sim/outil_corpus.py`), le bêchage (`sim/technique_corpus.py`). Ils sont quatre maintenant : le phosphore vient de celui des racines, la terre se lie par celui du bois (`fields/ecofields/mycelium.py`). Les accorder aux fiches neuves.

@@ -24,3 +24,8 @@
 
 ## Reste
 Vérification par le testeur, tri des découvertes (`sprint_reseaux_fongiques/00_etat.md`), DEC-48 à DEC-51 à confirmer à la recette.
+
+## Correction 1 (2026-12-25) : EX-23 et EX-29
+- **La bêche vide aussi la réserve qui fait les champignons** (DEC-52) : une parcelle bêchée n'en montre plus pendant 90 semaines, 104 pour ceux des arbres.
+- **Le réseau ne livre à une plante que le phosphore qui lui manque** (DEC-53) : golden `b15789df…` (avant `4babb180…`), population `cd64e005…` (avant `3540e405…`). La terre s'épuise moins ; le phosphore épargné va au bambou et au trèfle, 130, 220 et 195 bambous au troisième été contre 93, 138 et 130 [sans jardiner, graines 42, 7, 2026, une partie chacune].
+- Deuxième vérification : 35 exigences sur 36, EX-26 attend Nico. Sprint conforme.
