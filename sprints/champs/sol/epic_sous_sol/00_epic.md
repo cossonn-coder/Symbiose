@@ -39,7 +39,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
 | `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | conforme | `04696ce2` |
 | `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
-| `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | à faire | |
+| `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | en cours | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | à faire | |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à faire | |
 | `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |
@@ -160,6 +160,7 @@ Ce que porte chacun :
 | air 03, codeur figé | 10 % | 15 % | 51 % | 52 % |
 | air 03, reprise | 15 % | 23 % | 52 % | 53 % |
 | air 04 | 23 % | 32 % | 53 % | 54 % |
+| nourriture 01 | 43 % | | 55 % | |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -317,7 +318,7 @@ Découvertes triées, sprint `conforme`.
 1. FAIT : `sprint_air_qui_seche` figé (quatre tronçons, EX-46 à EX-50, doc `docs/champs/sol/conception_air_qui_seche.md`).
 2. FAIT : tests d'EX-46 à EX-50 écrits avant le code (`verif/verdicts_2026-12-24_base_air_qui_seche.md`), consignes relues. 01 fait (golden `f82ef1b9…`, population `db6b2784…`). 02 fait (golden `2ec91ffb…`, population inchangée). 03 fait (pont 0.6.54, golden inchangé). 04 fait. Vérifié : 21 exigences sur 21 (`verif/verdicts_2026-12-25_sprint_air_qui_seche.md`) ; §3 g fait, rien de perdu en silence. Trié, sprint `conforme`.
    À DIRE à Nico aussi : les plantes de plus de 80 cm demandent 13 à 14 % d'eau de plus sur l'année, elles sont en plein vent [calcul hors jeu, 3 graines] ; au froid, une argile gorgée abîme bien moins les racines (DEC-42) ; le jardin est un peu plus sec, 4 à 12 % de plantes en moins au bout de deux ans, soif du deuxième été +3 points [graines 42, 7, 2026, une partie chacune]. Hors de la mare, le signe « étouffe » ne se montre plus dans une partie ordinaire, seulement après une très longue pluie [trois ans, mêmes graines] ; avant l'epic il touchait 0 à 1 % des herbes d'argile. Dit à Nico le 2026-12-24. Une canicule du jeu ne se distingue presque pas d'un beau temps à l'œil (51 % de terre craquelée contre 45 %) [graine 2, une partie], et l'abri ne se voit pas l'été.
-3. **En cours : `sprint_nourriture_racines`**, relecture des consignes (scrummaster, mission 3), qui y intègre les ajouts de l'audit et du tri ; puis commit de départ, `/sprint-auto`, `/verifier`, tri, §3 g.
+3. `sprint_nourriture_racines` : consignes relues (mission 3). **En cours : `/sprint-auto` tronçon 01**, puis 02 à 05, `/verifier`, tri, §3 g. Deux risques annoncés par la relecture, à mesurer en codant : le pourpre pourrait rester l'été au jardin, 39 à 61 % des plantes sous la moitié de leur phosphore [prévision, graines 42, 7, 2026] ; l'allée pauvre ôte 12 à 14 points de nourriture au pommier du bord [un étage, mêmes graines].
    À DIRE à Nico : la soif commence au quart de la réserve, la conception accordée disait la moitié (phrase corrigée, calcul inchangé).
 **Essai dans la copie du moteur, 2026-12-24** (`/tmp/claude-1000/s/101894282272/scratchpad/proto_air/`, copie `v2` = la plus récente, réglages `sim/soif_air.py` et `fields/sous_sol/eau.py`) :
 - soif de la semaine = saison × tirage(T, nuages) / normale ; tirage = (T + 17,8) × (1 − 0,55 × nuages) (Hargreaves) ; normale = moyenne de trente ans de la même graine, lissée sur 5 semaines, 0,14 s une fois par partie ;
