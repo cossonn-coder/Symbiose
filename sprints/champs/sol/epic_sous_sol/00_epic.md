@@ -195,6 +195,21 @@ Graines 42, 7 et 2026, `full`, une partie chacune : `mesures/resultats/partie_25
 | **Pic de mémoire faux sous Linux** : `smoke`, 402 Mo de pic pour 34 du moment [n=1]. Hypothèse non vérifiée : le moteur hérite du pic de Godot | dette d'outillage ; lire la mémoire du moment en attendant |
 | **`user://parties` n'est jamais vidé** : ~3 Mo pour 160 ans, par appui sur Maj+C [extrapolé de 25 ans] | à dire à Nico (fait) ; dette seulement si cela gêne |
 
+### Troisième partie de Nico, 31 ans AVEC automate, reçue le 30/12 à 14:45 : À TRIER avec le reste
+Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). Commit `6e7ef052`, `full`, graine 42, 1547 semaines sur 1574 avec automate [une partie]. En face, la partie SANS automate de même graine, 25 ans, sur la VM [une partie].
+| Constat | Proposition de tri |
+|---|---|
+| **Même chute après dix ans** : espèces durables 36, 28, 27 sur 36 aux ans 10, 20, 30 ; sans automate 35, 27, 26 aux ans 10, 20, 25 [une partie chacune]. Éteintes de l'an 14 à l'an 27 : thym, jasmin, myrtille, lavande, armoise, rossolis, trèfle, achillée, violette ; l'automate n'a tué le dernier pied que de l'armoise et du rossolis | l'automate n'est pas la cause principale : c'est la relève elle-même. UC-7, à trancher avant le tronçon 05 |
+| **La place prise par une seule espèce monte moins** : 25 à 26 % des plantes aux ans 30 et 31 (ortie, puis bambou), contre 49 % l'an 25 sans automate [une partie chacune] | même sujet ; ne pas régler sur la partie avec automate |
+| **L'automate fait 44 % des morts**, 2197 sur 5045, dont 1976 plantes de moins d'un an [une partie] | D170 |
+| **Il arrache bien les jeunes arbres** : 43 des 83 arbres morts, dont 38 de moins d'un an ; saule 15 sur 17 levées, noisetier 12 sur 22, hêtre 5 sur 9 [une partie]. Confirme le soupçon | D170 : épargner les ligneux ; D132 pour la relève des arbres |
+| **Avec lui, le jardin a moins soif** : 14 % des plantes l'an 20, contre 41 % sans [une partie chacune] | rien à faire, noté pour lire les parties avec automate |
+| **L'azote du fond s'amasse aussi** : 418 % d'une terre du haut au repos l'an 31 ; phosphore du haut 256 % [une partie] | même défaut probable, à chercher au code |
+| **La bêche n'est toujours pas mesurée** : l'automate ne bêche jamais, 1188 parcelles « jamais bêchées » en 31 ans [une partie] | un banc, pas une partie : l'orchestrateur s'était trompé en l'attendant de l'automate |
+| **Mémoire** : 91 → 269 Mo de l'an 1 à l'an 30, environ 6 Mo par an ; journal de l'automate 138217 entrées, banque de graines 14337 [une partie] | confirme les deux premières parties |
+| **Vitesse** : semaine médiane 1484 ms l'an 10, 1692 l'an 30 [PC, une partie] ; `vie_macro` et `prelevement` en tête des pires semaines | tronçon 07 |
+| **Zoom** : ×8→×16 1277 ms, ×4→×8 502 ms [un changement chacun] ; pages de dessin remplies à 4 % au zoom ×1 [un relevé] | même dette que les pages |
+
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
 |---|---|---|
@@ -312,7 +327,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 15 | 25/12 13:29 | 13:59 | 31 min | réseaux fongiques, correction 1 | question DEC-53 : la seule correction qui tienne change le moteur, se voit au jardin et re-fige le golden sans avoir été annoncée | règle des 30 minutes, sans Nico |
 | 16 | 25/12 17:41 | 18:13 | 35 min | relève des vivaces, tronçon 03 | question DEC-55 : le menu des ravageurs révèle que l'effet de la moutarde venait en partie des chenilles ; cinq contrôles internes à changer, ou le jeu | règle des 30 minutes, sans Nico |
 | 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée ; entre 11:02 et 13:16, le sprint d’outillage tenait l’arbre |
-| 18 | 30/12 13:18 | au feu vert de Nico | | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | résultat du rapport attendu par Nico, réveil de 14:32 annulé à sa demande |
+| 18 | 30/12 13:18 | 14:45 | 1 h 27 | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | résultat du rapport attendu par Nico, réveil de 14:32 annulé à sa demande ; reparti à la réception |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -432,7 +447,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-**EN ATTENTE DE NICO, 30/12** : « attend le résultat du rapport avant de lancer l'epic ». Réveil de 14:32 annulé ; la règle des 30 minutes ne joue pas, c'est sa consigne. Ne rien lancer avant ce résultat (quel rapport : demandé à Nico). Arbre propre, aucun agent en route. **PROCHAIN GESTE, une fois le résultat reçu** : le lire et l'ajouter au tri, `quota.sh`, puis scrummaster pour trier les trois tableaux du 30/12 (section « Rapports C, Maj+C et Z »), puis `sprint_releve_vivaces` 05, 07, 06.
+**Rapport de Nico reçu le 30/12 à 14:45 (31 ans, automate), rangé, l'epic repart.** **EN COURS** : scrummaster mission 4, trier les QUATRE tableaux du 30/12 (section « Rapports C, Maj+C et Z »). Puis `quota.sh`, `sprint_releve_vivaces` 05, 07, 06.
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.

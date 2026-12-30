@@ -1,0 +1,90 @@
+Rapports Maj+C, C et Z de Nico, reçus le 2026-12-30 à 14:45. Les deux pages de Maj+C sont recopiées en entier, sauf les chemins ; C et Z sont ABRÉGÉS ici.
+Données complètes sur le PC de Nico : app_userdata\Symbiose\parties\partie_2026-12-30_14h43m49.json (et .txt)
+
+[résumé] commit 6e7ef052, lancé le 2026-12-30 13:46, jusqu'à l'an 31
+Année : plantes / espèces / arbres · trois premières
+  1 : 91 / 39 / 15 · Bourse-à-pasteur 9, Minette 8, Achillée millefeuille 5
+  10 : 319 / 36 / 29 · Ortie 48, Fraisier 31, Minette 26
+  20 : 227 / 27 / 25 · Ortie 42, Fraisier 41, Menthe 24
+  30 : 255 / 27 / 26 · Ortie 62, Bambou traçant 49, Fraisier 37
+  31 (en cours) : 302 / 28 / 26 · Ortie 74, Bambou traçant 65, Fraisier 51
+Espèces éteintes à ce jour : 25 (année : cause et âge du dernier pied ; ×3 = revenue 3 fois avant)
+  1 : Mâche herbivorie 1,3 ans · Blé ombre 1,3 ans · Molène fin_de_cycle 1,4 ans · Seigle fin_de_cycle 1,4 ans · Ail fin_de_cycle 1,4 ans · Chanvre fin_de_cycle 1,4 ans · Courgette froid 22 sem · Haricot fin_de_cycle 27 sem
+  2 : Basilic froid 20 sem ×1 · Tomate secheresse 3 sem ×1 · Carotte fin_de_cycle 1,4 ans
+  3 : Poivron froid 4 sem ×2
+  9 : Tournesol fin_de_cycle 37 sem ×1
+  12 : Moutarde froid 16 sem ×3
+  14 : Thym froid 6,0 ans
+  15 : Jasmin sénescence 16,9 ans
+  16 : Myrtille sénescence 13,3 ans
+  17 : Lavande grele 5,3 ans · Armoise automate 7,4 ans · Rossolis automate 5,5 ans
+  18 : Trèfle sénescence 2,0 ans
+  20 : Phacélie secheresse 2 sem ×12 · Achillée millefeuille sénescence 5,3 ans
+  27 : Violette odorante froid 2,9 ans
+  28 : Bourrache fin_de_cycle 24 sem ×6
+Espèces vivantes, mais à éclipses (allers-retours) : Bourse-à-pasteur 33 · Fétuque rouge 4 · Minette 1
+Morts, toutes années : 5045, dont 3348 de moins d'un an (entre parenthèses)
+  automate 2197 (1976) · sénescence 849 · secheresse 433 (359) · froid 432 (225) · ombre 351 (230) · herbivorie 342 (222) · fin_de_cycle 148 (131) · grele 113 (75) · gel 96 (52) · vent 54 (54) · maladie 27 (23) · asphyxie 3 (1)
+Arbres : 95 levées, morts 83, dont 75 de moins d'un an
+  automate 43 (38) · ombre 17 (16) · secheresse 8 (7) · gel 5 (5) · grele 4 (4) · froid 3 (2) · herbivorie 3 (3)
+  par espèce, levées / morts : trois premières causes
+  Aulne 2 / 2 : automate 2
+  Bouleau 1 / 1 : automate 1
+  Cerisier 10 / 9 : ombre 4, automate 3, secheresse 2
+  Chêne 2 / 2 : herbivorie 1, ombre 1
+  Hêtre 9 / 6 : automate 5, secheresse 1
+  Noisetier 22 / 20 : automate 12, ombre 3, secheresse 2
+  Noyer 29 / 26 : ombre 9, automate 4, gel 4
+  Pommier 2 / 1 : herbivorie 1
+  Sapin 1 / 1 : automate 1
+  Saule 17 / 15 : automate 15
+
+[sous-sol] graine 42, monde full, commit 6e7ef052, lancé le 2026-12-30 13:46
+1547 semaines sur 1574 avec le jardinier automate : la relève ne se juge pas ici
+  1   5  10  20  30  31 | ANNÉE, son été
+138 326 376 269 277 302 | plantes vivantes
+ 35  36  36  28  27  27 | vivaces et arbres posés, espèces encore là, sur 36
+  9  20  20  12  11  13 |   avec un pied de moins d'un an
+ 11  13  16  19  26  25 | espèce la plus nombreuse, % des plantes
+ 28  23  22  18  11  25 | eau du haut, % de la réserve, hors mare
+  6   9   8  14  17   6 | ont soif, % des plantes, hors mare
+  0   0   0   0   0   0 | étouffent, % la pire semaine, hors mare
+ 71  78  83  79  68  72 | champignons des racines, densité %
+  3   2   4   5   4   5 | parasite, % des parcelles prises
+  0  35  42  49  35  30 | pourpres au printemps, % des plantes en feuilles [an 1 : 4 semaines]
+ 38  65  73  75  65   - | pourpres l'hiver, % des plantes en feuilles
+111  75  77  72  89  58 | azote du haut, % d'une terre au repos
+130 139 147 193 250 256 | phosphore du haut, % d'une terre au repos
+DÉTAIL : été de l'an 31 [10 semaines]
+Pieds/moins d'un an/posés à l'ouverture/âge du plus vieux
+ vivaces : Bambou 65/16/0/16, Consoude 2/0/0/8, Dactyle 4/1/0/5, Fraisier 51/34/0/3, Framboisier 19/5/0/8, Fétuque 6/4/0/3, Lierre 1/0/0/3, Menthe 11/3/0/8, Minette 8/5/0/2, Ortie 74/20/0/7, Pissenlit 12/2/0/7, Plantain 7/6/0/1, Pâturin 9/7/0/2, Sphaigne 6/1/0/12
+ arbres : Aulne 2/0/2/41, Bouleau 1/0/1/41, Cerisier 2/0/1/41, Charme 1/0/1/45, Chêne 1/0/1/55, Figuier 1/0/1/41, Frêne 1/0/1/50, Hêtre 4/0/1/60, Noisetier 3/0/1/41, Noyer 4/0/1/45, Pommier 2/0/1/41, Sapin 1/0/1/50, Saule 3/1/1/41
+ disparues : Achillée, Armoise, Jasmin, Lavande, Myrtille, Rossolis, Thym, Trèfle, Violette
+Tuile, terre haut/milieu/fond : eau % des trois, soif % (pire semaine), étouffent %
+ NO argile/argile/argile [17 plantes] : 14 37 50, 12 (47), 0 (0)
+ N terre/terre/argile : 52 78 75, 0 (0), 0 (0)
+ NE sable/sable/roche, mare [17 plantes] : 15 43 121, 24 (67), 0 (0)
+ O terre/terre/roche : 32 50 101, 7 (17), 0 (0)
+ E argile/argile/argile [6 plantes] : 3 12 30, 18 (67), 0 (0)
+ SO sable/terre/argile : 17 32 46, 15 (42), 0 (0)
+ S terre/terre/argile : 39 57 81, 4 (10), 0 (0)
+ SE argile/argile/sable : 10 22 45, 3 (13), 0 (0)
+Terre haut/milieu/fond, % du haut au repos : azote 58 186 418, phosphore 256 113 35
+Pourpres, printemps/été/automne/hiver : 30/14/-/- % des plantes en feuilles, dont 46/72/-/- % ont le signe au-dessus de 90 %, 53/1/-/- % le doivent au froid, pas à une terre pauvre
+Champignons, racines, bois, humus, parasite : % des parcelles prises [densité 1 % ou plus] (densité moyenne)
+ 1188 jamais bêchées : 99 (72), 80 (10), 82 (37), 5 (1)
+Arbres du bord, 18 sur 26 : % des racines sous l'allée + chez la voisine, minéral qui manque (% trouvé), frein du moment
+ Cerisier O 23 ans : 21 + 27, rien, aucun
+ Pommier S 29 ans : 33 + 0, rien, ombre
+ Noyer S 26 ans : 32 + 0, rien, aucun
+
+[C, abrégé] été an 31 semaine 13, zoom ×1, turbo, automate branché, Windows, i5-4200H, pont 0.6.59
+tick 2685 ms = moteur 1980 + sérialisation 205 + transport 348 + parse 73 + vue 78 ; 19 images/s, image 51,1 ms
+52 dernières semaines : médiane 1646 ms, p95 2569 ; semaines propres (41) : 1576 et 1980
+Tick médian par an, ms : an 1 986 · an 5 1363 · an 10 1484 · an 15 1490 · an 20 1652 · an 21 1841 · an 25 1510 · an 30 1692
+Mémoire, Mo : an 1 91 · an 10 152 · an 20 215 · an 30 269. Listes : journal de l'automate 138217, carnet 200, banque de graines 14337
+Pires semaines propres : s953 2414 ms (vie_macro 24 %, prelevement 21 %, lumière 12 %) ; s390 2189 (13, 13, hérédité 10) ; s1535 2158 (20, 13, 10)
+Pages de dessin : 17 partagées, 272 Mo alloués, 9,8 occupés (4 %) ; plafond 1024 Mo
+
+[Z, abrégé] pire image par changement de palier, hors les 2 hors jeu, 10 changements
+×0,5→×1 : 149,0 et 50,9 ms · ×1→×2 : 335,8 et 211,1 · ×2→×1 : 163,5 · ×2→×4 : 228,8 et 201,7 · ×4→×2 : 109,1 · ×4→×8 : 502,4 · ×8→×16 : 1277,0 (+252 Mo de vidéo dans l'image)
