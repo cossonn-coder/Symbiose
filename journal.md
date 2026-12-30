@@ -308,6 +308,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-25 — sprint **L'AIR QUI SÈCHE codé** (epic sous-sol, 3 sur 7) : chaleur, ciel et vent sèchent de nouveau la terre et les plantes, l'argile n'étouffe plus en temps ordinaire, `drainer` rend l'air aux racines ; golden re-figé `2ec91ffb…`, annoncé ; pont 0.6.54 ; vérification à venir](journal/263_2026-12-25_sprint-air-qui-seche-CODE.md)
 - [2026-12-25 — sprint **NOURRITURE ET RACINES codé** (epic sous-sol, 4 sur 7) : N, P, K à trois profondeurs, feuilles pourpres dans la terre froide, racines qui glissent, lignées courtes ou profondes ; golden re-figé `895fbf92…`, annoncé ; pont 0.6.55 ; vérification à venir](journal/264_2026-12-25_sprint-nourriture-racines-CODE.md)
 - [2026-12-25 — sprint **RÉSEAUX FONGIQUES codé** (epic sous-sol, 5 sur 7) : quatre réseaux de champignons, échange sucres contre phosphore, la bêche les coupe et montre des fils blancs, chacun sort à son moment ; golden re-figé `4babb180…`, annoncé ; pont 0.6.56 ; vérification à venir](journal/265_2026-12-25_sprint-reseaux-fongiques-CODE.md)
+- [2026-12-30 — sprint **RAPPORTS COURTS clos côté code** (outillage) : Maj+C en deux pages et deux fichiers, page « sous-sol » pour juger l'epic, comparaison de parties, version qui tourne, morts par l'automate à part ; golden inchangé `cb09c404…` ; pont 0.6.59 ; F5 attendu](journal/266_2026-12-30_sprint-rapports-courts-CODE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

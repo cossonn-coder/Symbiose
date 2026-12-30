@@ -1,19 +1,20 @@
 # Sprint RAPPORTS COURTS — état
+**CLOS côté code le 2026-12-30.** F5 de Nico attendu (§F5).
 **Accord de Nico le 2026-12-30** (« oui ») : petit sprint d'outillage, quatre points et pas plus, joué à la reprise de l'epic Sous-sol, AVANT le tronçon 05 de la relève.
 **Pourquoi** : le collage de 162 ans fait 247 Ko, presque tout en chronique ; il ne dit pas quelle version tourne ; `hors_tick` mêle le joueur et l'automate, sans âge ; la mémoire est un pic sans détail.
 Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_nico_162ans.txt`. Second cas, version à jour, 22 ans : `rapport_nico_22ans_1bdc3c23.txt`, même dossier.
 
 | Tronçon | Golden | État |
 |---|---|---|
-| `01_moteur_du_rapport.md` | INCHANGÉ (`cb09c404…`) | codé le 2026-12-30, à relire et commiter |
-| `02_mesures_du_sous_sol.md` | INCHANGÉ (`cb09c404…`) | codé et mesuré le 2026-12-30, à relire et commiter |
-| `03_vue_maj_c.md` | INCHANGÉ (`cb09c404…`) | codé le 2026-12-30, à relire et commiter ; F5 de Nico attendu |
+| `01_moteur_du_rapport.md` | INCHANGÉ (`cb09c404…`) | fait, `3d66bd8b` |
+| `02_mesures_du_sous_sol.md` | INCHANGÉ (`cb09c404…`) | fait, `81405934` |
+| `03_vue_maj_c.md` | INCHANGÉ (`cb09c404…`) | fait, `dccafbed` |
 
 **Hors du sprint** : vider le journal de l'automate, épargner les jeunes arbres, réparer les pages de dessin, les suites rouges (D199). Ces constats se trient avec l'epic.
 **À la fin** : journal, `BACKLOG.md`, puis reprise de l'epic au tronçon 05.
 
 ## §REPRISE
-**Les trois tronçons sont codés (2026-12-30).** Reste : relire et commiter le 03, journal et `BACKLOG.md`, puis reprendre l'epic au tronçon 05. Le F5 (§F5 plus bas) se joue en fin de série. Le 02 (page « sous-sol », même page sur la VM, comparaison de deux parties) a été ajouté le 30/12, accord de Nico (« oui »), aux quatre points du départ ; la vue est le 03.
+**CLOS côté code (2026-12-30)**, journal 266. Suite : l'epic Sous-sol, tri des constats puis tronçon 05. Le F5 (§F5 plus bas) se joue en fin de série. Le 02 (page « sous-sol », même page sur la VM, comparaison de deux parties) a été ajouté le 30/12, accord de Nico (« oui »), aux quatre points du départ ; la vue est le 03.
 
 ## Tronçon 03 : ce qu'il faut savoir
 **Fichiers neufs** : `core/SimBridge.Rapport.cs` (version qui tourne, lecture de la partie), `core/FichiersPartie.cs` (écriture des deux fichiers, texte copié), `world/WorldView.RapportPartie.cs` (Maj+C, Z, ligne mémoire, banc).
