@@ -467,6 +467,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 
 ## §REPRISE
 **RELANCE À FROID demandée par Nico, 30/12** (« écrire un handoff, faire clear et relancer l'epic ») : dès que le tronçon 07 est relu et commité, faire une PAUSE et lui donner le message `/clear` puis `/epic sous-sol`. Pas de réponse en 30 minutes : continuer sans pause.
+- **Règle neuve de Nico, 30/12** : avant CHAQUE nouveau sprint, le prévenir qu'il a une fenêtre pour `/clear` et `/epic sous-sol` (skill `/epic` §3 h). Prochaine : avant `sprint_lire_sous_terre`.
 - **Agent en route** : codeur du 07 (vitesse), lancé le 30/12 vers 17:35, 30 % du quota de 5 h et 10 % des 7 jours au départ. Si la session neuve trouve des fichiers modifiés non commités dans `data/code/`, c'est son travail : « Reprise après une coupure », codeur neuf, golden attendu `04c5c9cd…`, population `9d1f5b81…`.
 - **Surveiller un codeur** : une commande en arrière-plan qui regarde chaque minute l'âge de son fichier de sortie, réveil après 45 minutes de silence.
 - **Après le 06** : `/verifier` (tests à reprendre : EX-10 et gel, voir plus bas), tri, puis outils de départ dans l'abri (D149), puis `sprint_lire_sous_terre`.

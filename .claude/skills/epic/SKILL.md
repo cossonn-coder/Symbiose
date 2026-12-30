@@ -90,7 +90,7 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
 | `en cours` | a. quota ; c. `/sprint-auto <sprint>, dans l'epic <dossier>` | `à vérifier` |
 | `à vérifier` | d. `/verifier <epic> <sprint>` | selon sa conclusion, ci-dessous |
 | `correction n` | a. quota ; e. un codeur neuf | `à vérifier, n` (n corrections faites) |
-| `à trier` | f. scrummaster mission 4 ; g. rien ne disparaît en silence ; commit, `git push origin main` | `conforme`, puis sprint suivant |
+| `à trier` | f. scrummaster mission 4 ; g. rien ne disparaît en silence ; commit, `git push origin main` | `conforme`, puis **h. fenêtre**, puis sprint suivant |
 
 - **a. Quota** : `tools/verif/quota.sh <epic>`, la 1ʳᵉ ligne et la sortie font foi :
   - `CONTINUER` (0) → on lance ;
@@ -114,8 +114,11 @@ Puis chaque sprint dans l'ordre du tableau, **un seul à la fois, jamais deux co
 - **g. Rien ne disparaît en silence** (Nico, 2026-12-24, après la perte du vent et de la chaleur) : `python3 -B tools/verif/releve_epic.py <epic>`, sections 2 et 3. Pour chaque
   chose débranchée ou perte avouée depuis le sprint d'avant : qu'est-ce que le joueur n'a plus ? Rien → passer. Quelque chose → le dire à Nico tout de suite, en clair, et chercher s'il l'avait
   voulu (`DETTE.md`, conceptions). Il l'avait voulu → décision contredite : arrêt 1. Un conseil « plus tard » dit aussi ce que coûtera le retard aux sprints suivants.
+- **h. Fenêtre avant chaque nouveau sprint** (Nico, 2026-12-30) : il veut pouvoir faire `/clear` et repartir d'une session neuve. Aucun agent en route, arbre propre ; §REPRISE dit tout ce qu'une session neuve doit savoir, avec
+  « fenêtre ouverte à <heure> », commit et push. Puis lui dire, en tête de message : le sprint fini, le suivant, et « **tu peux faire `/clear` puis `/epic <nom>`** ». Lancer `sleep 1800` en arrière-plan et rendre la main. Il relance, ou dit de
+  continuer → sprint suivant tout de suite, sans rouvrir de fenêtre. Au réveil, toujours rien → continuer dans cette session. Ce n'est pas un arrêt : pas de question, mais une ligne dans « Arrêts de l'epic ».
 - Le compte des corrections est dans l'état du sprint, pas dans ta mémoire. **Au moins un commit par ligne du tableau**, fichiers nommés un par un,
-  attribution donnée par la session. Entre deux lignes, tu ne rends pas la main à Nico.
+  attribution donnée par la session. Entre deux lignes, tu ne rends pas la main à Nico, sauf la fenêtre (h).
 
 ### Arrêts
 À chaque arrêt, mettre « La page » à jour avant de rendre la main.
@@ -137,7 +140,7 @@ en arrière-plan (`run_in_background`), rendre la main. Au réveil, toujours rie
 on corrige. Le conseil doit donc toujours pouvoir se défaire : jamais supprimer un fichier ou un travail inexpliqué, le mettre de côté.
 Ne vaut ni pour les deux accords (cadre, conception), ni pour la validation de la recette : là, un silence n'est pas un oui.
 
-Rien d'autre n'arrête l'epic. Un point à voir à l'écran attend la recette.
+Rien d'autre n'arrête l'epic, sauf la fenêtre d'avant sprint (h), 30 minutes au plus. Un point à voir à l'écran attend la recette.
 
 ### Contexte bas et compactage (Nico, 2026-12-24)
 Ce n'est pas un arrêt. À l'alerte « Contexte bas » : mettre `00_epic.md` à jour (§REPRISE : prochain geste, agent en route), commiter, et **continuer** sans rendre la main ni
