@@ -10,6 +10,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | 2 | `03_gel_et_menu.md` | **re-figé** `1d723f99…` → `de264f49…`, population `cd64e005…` → `f2bbf3db…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 3 | `01_graines_et_places.md` | **re-figé** `de264f49…` → `cb09c404…`, population `f2bbf3db…` → `9d1f5b81…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 4 | `04_dix_ans_et_faune.md` | INCHANGÉ (golden, population, vigueur) : aucun réglage n'a changé | fait (2026-12-25), **EX-2 non tenue la dixième année** |
+| joué AVANT le 05 | `08_apres_dix_ans.md` | **re-figé** si un réglage change (annoncé, DEC-57) | à faire |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
 | 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ | à faire |
@@ -334,6 +335,6 @@ Dixième année, millisecondes par semaine [moyenne des trois graines, 52 semain
 ## §REPRISE
 Tronçons 02, 03, 01 et 04 faits, relus et commités le 2026-12-25 (172 suites et sections rejouées à la relecture du 04). EX-20 et EX-32 à EX-35 tenues à dix ans ; EX-2 tenue sur dix ans (1,18), pas sur la dixième année (1,29).
 **Choix de `/epic`** : ni le seuil ni le jeu ne changent, on accélère (DEC-3) : tronçon neuf `07_vitesse.md`. La forêt au sud, le bambou et la feuille qui nourrit mieux se regardent à la recette, rien n'est réglé dessus.
-Prochain geste : **`05_pont_et_bancs.md`**, puis `07_vitesse.md`, puis `06_vue_godot.md`.
+Prochain geste (DEC-57, 2026-12-30) : **`08_apres_dix_ans.md`**, puis `05_pont_et_bancs.md`, puis `07_vitesse.md`, puis `06_vue_godot.md`.
 Scripts : `mesures/releve_vivaces.py` (relève, faune, terre, arbres et temps sur des années ; le mot `pont` ajoute le temps du pont et le rouge ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).
 Deux relevés du même jardin peuvent ranger autrement deux espèces disparues la même semaine (`registre`) : c'est l'ordre d'un ensemble dans le script, pas le jeu.

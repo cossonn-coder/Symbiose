@@ -151,6 +151,7 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **État** : prise le 2026-12-23
 - **Pourquoi** : on juge à la fin de chaque année, pas seulement au bout de dix ans : au plus 100 pieds et un tiers des plantes. Aujourd'hui, le trèfle y monte à 49 %, 39 % et 34 % [fins d'année, n=3 graines] ;
   l'essai retenu reste à 69 pieds et 23 % au plus [13 espèces suivies, n=3 graines].
+- **Assouplie par Nico le 2026-12-30** (DEC-57) : une espèce peut envahir si les conditions lui sont propices et que c'est émergent. EX-35 reste relevée sur dix ans ; un dépassement que le milieu explique n'est plus un défaut, il se dit à Nico.
 
 ### DEC-35 — Des jeunes poussent chez la moitié des vivaces basses posées au départ, quel que soit leur nombre
 - **État** : prise le 2026-12-23
@@ -165,7 +166,8 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Réponse de Nico** : dit le 25/12 vers 16 h, « sauf si tu me dis non » ; pas de réponse à 18:13, conseil suivi, **à confirmer à la recette**.
 
 ### DEC-57 — Après dix ans, cinq vivaces s'éteignent et une espèce prend la place : on corrige maintenant ?
-- **État** : à prendre
+- **État** : prise le 2026-12-30
 - **Pourquoi** : l'epic promet dix ans, et ils tiennent. Ensuite, sans automate, il reste 26, 29 et 27 vivaces et arbres posés sur 36 l'an 25. Achillée, armoise, lavande, thym et trèfle s'éteignent dans les trois parties, le dernier pied toujours de vieillesse, et une espèce (ortie, violette ou bambou) dépasse 100 pieds l'an 16, 22 et 14, ce que DEC-34 refuse [graines 42, 7, 2026, une partie chacune]. Ce sont les cinq plantes qui ont besoin de clair au sol pour lever. Supposé, pas mesuré : le jardin se referme et leurs graines n'ont plus de lumière.
 - **Options** : A, un tronçon de plus, `08_apres_dix_ans`, avant celui de la vitesse : relever le clair au sol, puis régler les valeurs marquées « supposé », en deux essais de 25 ans au plus ; le golden sera sans doute re-figé ; si cela ne suffit pas, une dette ; B, s'en tenir à dix ans, avec une dette, et le dire à la recette ; C, une conception à part, après l'epic
 - **Conseil** : A. Le jardin est éternel, et mesurer la vitesse ou jouer la recette sur un jardin qui changera ensuite serait à refaire. Un seul commit, qui se défait.
+- **Réponse de Nico** : le 2026-12-30, « c'est ok qu'une espèce envahi si les conditions lui sont propices et que c'est un comportement émergent. corrige maintenant. » Donc A pour les vivaces qui s'éteignent ; l'espèce qui domine n'est pas à freiner (DEC-34 assouplie).
