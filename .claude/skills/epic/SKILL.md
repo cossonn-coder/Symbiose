@@ -143,6 +143,8 @@ Ne vaut ni pour les deux accords (cadre, conception), ni pour la validation de l
 Rien d'autre n'arrête l'epic, sauf la fenêtre d'avant sprint (h), 30 minutes au plus. Un point à voir à l'écran attend la recette.
 
 ### Contexte bas et compactage (Nico, 2026-12-24)
+**But de Nico (2026-12-30) : éviter le compactage, qui abîme le contexte.** À l'alerte « Contexte bas », ne plus lancer d'agent : finir le pas en cours (agent en route compris), commiter, puis ouvrir la fenêtre `/clear` (§3 h), même au milieu d'un sprint.
+D'ici là, sorties de commandes courtes, pas de relecture de gros fichiers. Le reste de cette section ne vaut que si Nico ne répond pas en 30 minutes, ou si le compactage arrive avant.
 Ce n'est pas un arrêt. À l'alerte « Contexte bas » : mettre `00_epic.md` à jour (§REPRISE : prochain geste, agent en route), commiter, et **continuer** sans rendre la main ni
 demander `/compact`. Le compactage automatique se fait seul. Juste après lui : relire `00_epic.md`, `git status --short`, et repartir du §0 sans attendre Nico ; un agent encore en route n'est pas relancé.
 
