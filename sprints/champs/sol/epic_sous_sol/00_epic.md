@@ -311,7 +311,8 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 14 | 25/12 08:20 | 09:02 | 42 min | réseaux fongiques, entre 02 et 03 | quota de 5 h à 76 %, trop peu pour lancer le codeur du 03 | réveil automatique, sans Nico |
 | 15 | 25/12 13:29 | 13:59 | 31 min | réseaux fongiques, correction 1 | question DEC-53 : la seule correction qui tienne change le moteur, se voit au jardin et re-fige le golden sans avoir été annoncée | règle des 30 minutes, sans Nico |
 | 16 | 25/12 17:41 | 18:13 | 35 min | relève des vivaces, tronçon 03 | question DEC-55 : le menu des ravageurs révèle que l'effet de la moutarde venait en partie des chenilles ; cinq contrôles internes à changer, ou le jeu | règle des 30 minutes, sans Nico |
-| 17 | 25/12 20:28 | 30/12 11:02 prévu | 4 j 14 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée |
+| 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée | ; entre 11:02 et 13:16, le sprint d'outillage tenait l'arbre
+| 18 | 30/12 13:18 | 30/12 14:32 prévu | 1 h 14 | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | réveil programmé, ou `/epic sous-sol` si la session est fermée |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -431,6 +432,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**ARRÊT QUOTA le 30/12 à 13:18, reprise à 14:32** (réveil lancé dans la session ; session fermée : `/epic sous-sol`). Arbre propre, aucun agent en route, aucune question en attente. **PROCHAIN GESTE** : `quota.sh`, puis scrummaster pour trier les trois tableaux du 30/12 (section « Rapports C, Maj+C et Z »), puis `sprint_releve_vivaces` 05, 07, 06.
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
