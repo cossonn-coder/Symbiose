@@ -470,6 +470,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.
 **Fenêtre du 30/12 à 20:35 refermée** : Nico a relancé `/epic` à 20:45 dans une session neuve.
 **DEC-59 = A, prise par défaut le 30/12 à 22:35** (sans réponse de Nico au bout des deux heures, à confirmer à la recette) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine] ; on continue, le seuil reste, remesure après D207. Aucune question n'attend.
 **PROCHAIN GESTE** : `sprint_releve_vivaces` 06 (`06_vue_godot.md`), codeur lancé le 30/12 vers 22:37. À `/verifier`, EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction.
