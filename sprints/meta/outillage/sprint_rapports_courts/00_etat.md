@@ -12,5 +12,5 @@ Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_
 **À la fin** : journal, `BACKLOG.md`, puis reprise de l'epic au tronçon 05.
 
 ## §REPRISE
-**En attente du quota le 2026-12-30 à 9:50** (semaine à 95 %, remise à zéro à 11:00) : départ du tronçon 01 à 11:04, par un réveil lancé dans la session « Sprint auto sprint_rapports_courts ». Aucun agent en route, rien n'est codé.
-La session de l'epic (tmux, ouverte le 24/12) a son propre réveil à 11:02 : avant de lancer un codeur, vérifier qu'elle ne touche pas à l'arbre.
+**En attente du quota le 2026-12-30 à 10:00** (semaine à 96 %, remise à zéro à 11:00) : départ du tronçon 01 à 11:02, par un réveil lancé dans la session tmux `sprint`, ouverte par Nico à 9:57. Aucun agent en route, rien n'est codé.
+Les deux sessions d'avant (celle qui avait réservé le sprint, celle de l'epic) sont fermées, leurs réveils avec elles : vérifié à 10:00, une seule session Claude tourne.
