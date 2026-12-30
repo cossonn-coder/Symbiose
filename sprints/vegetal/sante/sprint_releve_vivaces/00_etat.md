@@ -452,7 +452,7 @@ et dans `bancs` `test_acces_gestes`, `test_liane_relais`, `test_nucleation`, `te
 - **EX-10, graine 42** : lors d'un printemps sans pluie, la moitié des petites plantes à racines courtes a soif en même temps que les arbres, plus avant eux. Des pieds ajoutés à l'ouverture restent frais plus longtemps.
 
 ## §REPRISE
-**Tronçon 05 fait, relu et commité le 2026-12-30.** À trancher : EX-10, graine 42 (section du 05). Prochain geste : `07_vitesse.md`, puis `06_vue_godot.md`.
+**Tronçon 05 fait, relu et commité le 2026-12-30.** EX-10 tranchée : DEC-58 (`epic_sous_sol/dossiers/03_eau.md`), la mesure est précisée, le jeu ne change pas ; détail par `mesures/soif_par_pied.py`. Prochain geste : `07_vitesse.md`, puis `06_vue_godot.md`.
 **Tronçon 08 fait, relu et commité le 2026-12-30.** Le visé (30 sur 36 l'an 25) n'est pas atteint : 29, 29, 29. La suite, des clairières, est à concevoir avec Nico après l'epic (D207).
 Tronçons 02, 03, 01 et 04 faits, relus et commités le 2026-12-25 (172 suites et sections rejouées à la relecture du 04). EX-20 et EX-32 à EX-35 tenues à dix ans ; EX-2 tenue sur dix ans (1,18), pas sur la dixième année (1,29).
 **Choix de `/epic`** : ni le seuil ni le jeu ne changent, on accélère (DEC-3) : tronçon neuf `07_vitesse.md`. La forêt au sud, le bambou et la feuille qui nourrit mieux se regardent à la recette, rien n'est réglé dessus.

@@ -123,7 +123,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : première semaine où la moitié du groupe est flétrie : achillée, fraisier, pissenlit, violette, menthe, thym d'un côté, arbres et consoude de l'autre
+- **Observer** : première semaine où la moitié du groupe est flétrie : achillée, fraisier, pissenlit d'un côté (DEC-58 : ni thym, plante de sécheresse, ni menthe et violette, posées à l'ombre), arbres et consoude de l'autre
 - **Où** : `plants[].leaf_symptoms`, signe `secheresse` (celui que l'écran dessine), et `plants[].eau_recue` (0 à 1), à ajouter au pont par `sprint_trois_profondeurs` ; même temps imposé
 - **Monde** : full
 - **Graines** : 42, 7, 2026
