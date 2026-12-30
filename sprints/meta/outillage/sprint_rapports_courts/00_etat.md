@@ -1,7 +1,7 @@
 # Sprint RAPPORTS COURTS — état
 **Accord de Nico le 2026-12-30** (« oui ») : petit sprint d'outillage, quatre points et pas plus, joué à la reprise de l'epic Sous-sol, AVANT le tronçon 05 de la relève.
 **Pourquoi** : le collage de 162 ans fait 247 Ko, presque tout en chronique ; il ne dit pas quelle version tourne ; `hors_tick` mêle le joueur et l'automate, sans âge ; la mémoire est un pic sans détail.
-Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_nico_162ans.txt`.
+Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_nico_162ans.txt`. Second cas, version à jour, 22 ans : `rapport_nico_22ans_1bdc3c23.txt`, même dossier.
 
 | Tronçon | Golden | État |
 |---|---|---|

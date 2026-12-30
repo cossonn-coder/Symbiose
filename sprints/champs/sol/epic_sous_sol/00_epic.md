@@ -168,6 +168,20 @@ Texte entier : `mesures/resultats/rapport_nico_162ans.txt`. Monde `full`, graine
 | **À-coups de zoom** : ×4→×8 485 ms, ×1→×2 217, ×0,5→×1 211, ×8→×4 197 [un changement chacun, hors les 5 faits fenêtre inactive]. La pire image crée une page neuve dans quatre cas sur huit | même dette que les pages |
 | Le rapport C ne dit pas quel commit tourne : le pont est resté à 0.6.56 pendant toute la relève | outillage : l'écrire dans l'en-tête du rapport |
 
+### Deuxième partie, version À JOUR, reçue le 30/12 à 10:42 : À TRIER avec le reste
+Texte entier : `mesures/resultats/rapport_nico_22ans_1bdc3c23.txt`. Commit `1bdc3c23` (donné par Nico), donc relève 01 à 04 comprise. Monde `full`, graine 42, automate allumé (« c'est lui qui joue »), turbo, 22 bilans [une partie]. Comparée à la partie de 162 ans sur ses 22 premières années [une partie, 20 bilans imprimés sur 22].
+| Constat | Proposition de tri |
+|---|---|
+| **La relève tient dix ans, puis les vivaces s'en vont.** 39 espèces l'an 1, 36 l'an 10, 33 l'an 15, 29 l'an 22 [une partie] ; avant la relève, 27 l'an 10 et 23 l'an 22 [une partie]. Dernier pied perdu : thym an 12, lavande an 14, jasmin an 15, armoise et achillée an 18, trèfle an 20, consoude an 21 ; cinq de vieillesse, le thym de froid, la lavande par un geste | c'est mieux qu'avant, mais la mesure du tronçon 04 s'arrêtait à dix ans, juste avant la chute. UC-7 : juger sur 25 ans au moins, avant le tronçon 05 ou dedans |
+| **L'ortie prend la place du trèfle** : 2 pieds l'an 1, 46 l'an 10, 87 l'an 15, 187 l'an 22, soit 47 % des pieds [une partie]. Le bambou, lui, est tenu : 30 pieds contre 96 avant [même année, une partie chacune] | à rapprocher du premier constat : la place prise par une seule espèce, quelle qu'elle soit |
+| **Les gestes tuent presque une plante sur deux** : 1647 morts `hors_tick` sur 3645, 45 % [une partie, automate et joueur mêlés], contre 18 % avant la relève [une partie, 20 bilans]. Ortie 357 | D170 ; le sprint rapports courts séparera l'automate du joueur et donnera l'âge |
+| **Les arbres** : 15 pieds l'an 1, 32 l'an 22, les 13 espèces encore là [une partie]. 64 levées, 19 morts `hors_tick`, dont saule 7 sur 9, bouleau 1 sur 1, sapin 1 sur 1, aulne 1 sur 1. Aucune levée de charme, figuier, frêne | même tri que la première partie (D132, D170) |
+| **Mémoire** : 127 → 221 Mo de l'an 6 à l'an 19 à nombre de plantes égal, +7,2 Mo par an [pic de mémoire, une partie] | confirme la première partie |
+| **Vitesse** : tick médian 954 ms l'an 1, 1624 l'an 10, 1996 l'an 22 [PC, une partie] ; les trois pires ticks (9,2 s, 5,4 s, 4,4 s) viennent d'autres programmes du PC | tronçon 07 : regarder aussi l'an 22, pas seulement l'an 10 |
+| **À-coups de zoom** : ×8→×16, pire image 1284 ms de médiane [n=4] ; ×4→×8 471 ms [n=5]. Pages de dessin remplies à 10 % au zoom ×1 [un relevé] | même dette que les pages |
+| **Violet du phosphore** (Nico) : bien visible au froid, mais sur toute la plante, il l'attend « au bout des tiges ». Lu au code : `PlantRenderer.Pourpre.cs` teint les vieilles feuilles d'abord, du bas vers le haut, et le signe règle le NOMBRE de feuilles ; toute la plante violette = signe proche du maximum [non mesuré]. En vrai, le manque de phosphore part des vieilles feuilles du bas, pas des pousses | mesurer d'abord l'intensité du signe au froid (sature-t-il ?) ; puis choisir avec Nico : moins de feuilles, ou bout et bord de chaque feuille |
+| **Outils qui traînent au départ** (Nico) : gênants pour tester, il veut un départ rangé. Lu au code : arrosoir, sécateur et bêche posés dehors par `init_outils_depart` (`sim/outils_objets.py:61`), décision D5 | revient sur D5 : à trancher avec Nico, rangés dans l'abri partout, ou seulement dans le monde de test |
+
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
 |---|---|---|
