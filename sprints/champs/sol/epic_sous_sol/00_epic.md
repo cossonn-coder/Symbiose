@@ -41,7 +41,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
-| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | en cours | `420390a3` |
+| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à vérifier | `420390a3` |
 | `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |
 
 Ce que porte chacun :
@@ -477,7 +477,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 **Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.
 **Fenêtre du 30/12 à 20:35 refermée** : Nico a relancé `/epic` à 20:45 dans une session neuve.
 **DEC-59 = A, prise par défaut le 30/12 à 22:35** (sans réponse de Nico au bout des deux heures, à confirmer à la recette) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine] ; on continue, le seuil reste, remesure après D207. Aucune question n'attend.
-**Tronçon 06 fait, relu et commité le 30/12** (vue ; golden et pont inchangés). **PROCHAIN GESTE** : clôture du sprint (taille des fichiers, journal), puis `/verifier`. EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction. **À DIRE à Nico** : tuile sud presque toute pourpre à dix ans ; un vieux jardin pouvait s'ouvrir en erreur à cause d'un jeune sapin, corrigé.
+**Tronçon 06 fait, relu et commité le 30/12** (vue ; golden et pont inchangés). Sprint clos côté code, journal 267 écrit. **PROCHAIN GESTE** : `/verifier` (en route). EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction. **À DIRE à Nico** : tuile sud presque toute pourpre à dix ans ; un vieux jardin pouvait s'ouvrir en erreur à cause d'un jeune sapin, corrigé.
 - **Règle neuve de Nico, 30/12** : avant CHAQUE nouveau sprint, le prévenir qu'il a une fenêtre pour `/clear` et `/epic sous-sol` (skill `/epic` §3 h). Prochaine : avant `sprint_lire_sous_terre`.
 - **Surveiller un codeur** : une commande en arrière-plan qui regarde chaque minute l'âge de son fichier de sortie, réveil après 45 minutes de silence.
 - **Après le 06** : `/verifier` (tests à reprendre : EX-10 et gel, voir plus bas), tri, puis outils de départ dans l'abri (D149), puis `sprint_lire_sous_terre`.
