@@ -6,7 +6,8 @@ Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_
 | Tronçon | Golden | État |
 |---|---|---|
 | `01_moteur_du_rapport.md` | INCHANGÉ (hors tick) | à faire |
-| `02_vue_maj_c.md` | INCHANGÉ | à faire |
+| `02_mesures_du_sous_sol.md` | INCHANGÉ (après le tick) | à faire |
+| `03_vue_maj_c.md` | INCHANGÉ | à faire |
 
 **Hors du sprint** : vider le journal de l'automate, épargner les jeunes arbres, réparer les pages de dessin, les suites rouges (D199). Ces constats se trient avec l'epic.
 **À la fin** : journal, `BACKLOG.md`, puis reprise de l'epic au tronçon 05.
@@ -14,4 +15,4 @@ Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_
 ## §REPRISE
 **En attente du quota le 2026-12-30 à 10:00** (semaine à 96 %, remise à zéro à 11:00) : départ du tronçon 01 à 11:02, par un réveil lancé dans la session tmux `sprint`, ouverte par Nico à 9:57. Aucun agent en route, rien n'est codé.
 Les deux sessions d'avant (celle qui avait réservé le sprint, celle de l'epic) sont fermées, leurs réveils avec elles : vérifié à 10:00, une seule session Claude tourne.
-**Demande de Nico le 30/12 à 10:52** : « il faut que les outils permettent de mesurer les résultats de l'epic sous-sol surtout, car il y aura forcément des choses à retravailler ». Proposé en conversation, PAS ENCORE ACCORDÉ : un tronçon de plus entre 01 et la vue, la page « sous-sol » du rapport (relève des vivaces, eau par étage, champignons, nourriture et pourpre, arbres du bord), la même sur la VM sans jardinier, et un outil qui compare deux parties. Le 01 part sans l'attendre.
+**Tronçon 02 ajouté le 30/12, accord de Nico (« oui »)** : la page « sous-sol », la même sur la VM sans jardinier, et un outil qui compare deux parties. La vue devient le 03. Il s'ajoute aux quatre points du départ.

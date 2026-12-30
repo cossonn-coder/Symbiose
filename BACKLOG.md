@@ -19,7 +19,7 @@
 
 ## Sprint en cours
 
-**À jouer d'abord (accord de Nico, 2026-12-30)** : `sprints/meta/outillage/sprint_rapports_courts/`, deux tronçons, golden intact : Maj+C en une page, version qui tourne, morts par l'automate comptées à part, mémoire détaillée. Puis reprise de l'epic Sous-sol.
+**À jouer d'abord (accord de Nico, 2026-12-30)** : `sprints/meta/outillage/sprint_rapports_courts/`, trois tronçons, golden intact : mesures du sous-sol pour juger et retravailler l'epic, Maj+C en une page, version qui tourne, morts par l'automate comptées à part, mémoire détaillée. Puis reprise de l'epic Sous-sol.
 
 **⭐ PRIORITÉ N° 1 au 2026-12-23 (Nico)** : [D196](DETTE.md), agent scrummaster + skill `epic` (cahier des charges, use cases, exigences vérifiées, sprints enchaînés). **CLOS côté code le 2026-12-23** → `sprints/meta/outillage/sprint_epic_scrummaster/` (5 tronçons, golden intact). **En cours : premier epic, [epic Sous-sol](sprints/champs/sol/epic_sous_sol/00_epic.md)** (D195 + eau du sol + D187 + D142 a) : conception accordée et six sprints figés le 2026-12-23 (32 tronçons), puis code et vérification sans Nico jusqu'à la recette.
 Passe devant tout le reste, dès la fin de l'essai en cours sur [D195](DETTE.md).
