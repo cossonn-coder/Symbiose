@@ -52,7 +52,7 @@ def test_noms_francais():
           cles and cles <= set(nom_de.values())
           and all(not _ressemble_classe(n) for n in cles),
           f"clés={sorted(cles)[:6]}")
-    texte = rep.get("chronique", {}).get("texte", "")
+    texte = "".join(rep.get("chronique", {}).get(k, "") for k in ("texte", "resume"))
     vus = sorted(n for n in noms_classe - set(nom_de.values())
                  if re.search(rf"\b{n}\b", texte))
     check("chronique : le texte ne nomme aucune classe", texte and not vus,

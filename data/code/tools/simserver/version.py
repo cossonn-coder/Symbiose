@@ -1206,7 +1206,18 @@ from __future__ import annotations
 #       `moutarde_ble_couvert`, `souches`, `souches_arbres`. Golden neutre.
 #       Ajouté au ⑤, sans changer de numéro : `legende.champignon.reseaux` = {racines, bois,
 #       humus, parasite}, la phrase qui dit de quoi vit chaque réseau (clé = le 9ᵉ champ).
-ENGINE_VERSION = "0.6.56"
+# 0.6.57 (RAPPORTS COURTS ①) : le rapport dit d'où il vient et tient en une page.
+#       `lancement` = {commit, date}, NEUF dans la réponse d'`init` et dans `perf_report` :
+#       les 8 premiers caractères du commit chargé en mémoire, « inconnu » hors dépôt, et
+#       l'heure locale où le serveur a démarré, « 2026-12-30 11:05 ».
+#       `perf_report.chronique` gagne `resume`, le texte d'une page (5 Ko au plus pour 160
+#       ans) ; `texte` reste le détail entier. Son `brut` gagne `en_cours` (le bilan de
+#       l'année entamée, plus sa `semaine` ; null juste après une clôture) et, dans chaque
+#       bilan, `morts_jeunes` (même forme que `morts`, les plantes de moins d'un an).
+#       CHANGÉ : la cause de mort `hors_tick` n'existe plus, elle se partage entre `joueur`
+#       et `automate`. `perf_report.memoire` = {pic_mo, actuelle_mo, listes : {automate_journal,
+#       journal, player_seed_bank}} ; `rss_mo`, partout ailleurs, reste le pic. Golden neutre.
+ENGINE_VERSION = "0.6.57"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

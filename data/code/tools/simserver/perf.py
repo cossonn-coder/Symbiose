@@ -83,13 +83,42 @@ def rss_mo() -> float | None:
     `ru_maxrss` est le PIC de RSS depuis le lancement (choix assumé, cf. le
     profileur ① `tools/profile_memoire.py` qui utilise la même source) : sur
     Linux il est en KILO-octets → /1024 pour des Mo. C'est l'observable qui doit
-    se STABILISER une fois N borné (③) : si elle grimpe encore linéairement à N
-    constant, c'est une fuite à re-investiguer (mais ① n'en a trouvé aucune)."""
+    se STABILISER une fois N borné (③). Elle ne se stabilise PAS : +5,5 Mo par an
+    [une partie de 162 ans au PC, automate allumé, pic], à nombre de plantes égal.
+    Un pic ne redescend jamais : pour chercher la fuite, lire `memoire()`."""
     if resource is None:
         c = _memoire_windows()   # même sens que `ru_maxrss` : le pic
         return None if c is None else round(c.PeakWorkingSetSize / (1024.0 * 1024.0), 1)
     kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return round(kb / 1024.0, 1)
+
+
+def rss_actuel_mo() -> float | None:
+    """Mémoire résidente du MOMENT, en méga-octets, là où `rss_mo` rend le pic. None si
+    la plateforme ne l'expose pas. Linux : ligne `VmRSS` de `/proc/self/status`, en Ko."""
+    c = _memoire_windows()
+    if c is not None:
+        return round(c.WorkingSetSize / (1024.0 * 1024.0), 1)
+    try:
+        with open("/proc/self/status", encoding="ascii") as f:
+            ko = next(l.split()[1] for l in f if l.startswith("VmRSS:"))
+        return round(int(ko) / 1024.0, 1)
+    except (OSError, StopIteration, ValueError):
+        return None
+
+
+def memoire(game_state: dict) -> dict:
+    """Bloc `memoire` du rapport : pic, mémoire du moment, et nombre d'éléments des listes
+    qu'une longue partie remplit. `journal` (le carnet) est borné par joueur
+    (`sim.journal.JOURNAL_MAX`) : il sert de témoin, une liste qui ne doit pas monter."""
+    banque = game_state.get("player_seed_bank")
+    return {
+        "actuelle_mo": rss_actuel_mo(), "pic_mo": rss_mo(),
+        "listes": {
+            "automate_journal": len(game_state.get("automate_journal", ())),
+            "journal": sum(len(j["entries"]) for j in game_state.get("journal", {}).values()),
+            "player_seed_bank": 0 if banque is None else banque.count(),
+        }}
 
 
 class EmissionStep:

@@ -59,6 +59,8 @@ from .perf_fenetre import SuiviTicks       # ticks propres / contaminés + fenê
 from .perf_tick import SONDE_TICK         # où passe le temps d'un tick
 from .perf_annees import HistoriqueAnnees  # bilan du rapport perf, une ligne par an
 from .chronique import Chronique           # disparitions et causes de mort par espèce (D127)
+from .chronique_resume import resumer      # la même, en une page (rapports courts ①)
+from .lancement import LANCEMENT           # commit et date de lancement (rapports courts ①)
 
 # Kit de démarrage déposé dans la banque-joueur, UNIQUEMENT en config "full" (le
 # monde de jeu réel, celui du F5) : une graine de chaque, pour tester `planter`
@@ -349,6 +351,7 @@ class CommandsMixin:
         regler_gc()
         rep = {"ok": True, "engine_version": ENGINE_VERSION,
                "python": perf.interpreteur(),   # FLUIDITÉ PC ① (0.5.58)
+               "lancement": LANCEMENT,          # quel commit tourne (0.6.57)
                "world": self._world_static()}
         if config in BANC_WARMUP:   # warmup F5 propre au banc (0.6.19, niche thermique ⑤)
             rep["warmup"] = BANC_WARMUP[config]
@@ -384,7 +387,7 @@ class CommandsMixin:
         # est simplement STOCKÉE sur self ; `_snapshot()` (serialize.py) la
         # relit pour composer le bloc `perf`. Aucune écriture moteur.
         # Chronique des espèces (D127) : recensement AVANT le tick, hors chrono →
-        # les morts survenues depuis le tick précédent sont des gestes (`hors_tick`).
+        # les morts survenues depuis le tour précédent sont des gestes du joueur.
         self._chronique.avant_tick(self.engine)
         SONDE_TICK.debut()
         _t0 = time.perf_counter()
@@ -443,6 +446,7 @@ class CommandsMixin:
         # privilégiée, philo #2) ; leur effet est visible au snapshot ci-dessous.
         if self._automate is not None:
             self._automate.jouer_tick(self.engine)
+            self._chronique.apres_automate(self.engine)   # ces morts-là sont de lui
         # Rapport des gels ① (D154) : chrono de CONSTRUCTION du snapshot ; sa mise en
         # JSON + ses octets sont mesurés par la boucle de server.py (là où la ligne naît).
         _t1 = time.perf_counter()
@@ -465,14 +469,17 @@ class CommandsMixin:
             return {"ok": False, "error": "perf_report avant init"}
         # D147 : `propres` / `contamines` séparés + `fenetre` (52 dernières semaines).
         # `worst` = `propres`, gardé pour une vue pas encore migrée (tronçon ②).
+        brut = self._chronique.brut()
         return {"ok": True,
+                "lancement": LANCEMENT,
+                "memoire": perf.memoire(self.engine.game_state),
                 "fenetre": self._ticks.stats_fenetre(),
                 "propres": self._ticks.propres.dumps,
                 "contamines": self._ticks.contamines.dumps,
                 "worst": self._ticks.propres.dumps,
                 "annees": self._annees.lignes(),
-                "chronique": {"texte": self._chronique.texte(),
-                              "brut": self._chronique.brut()},
+                "chronique": {"resume": resumer(brut, LANCEMENT),
+                              "texte": self._chronique.texte(), "brut": brut},
                 # Rapport des gels ① (0.6.34) : coût d'émission du dernier step
                 # (construction snapshot / mise en JSON / octets de la ligne).
                 "emission": self._emission.valeurs(),

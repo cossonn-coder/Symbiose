@@ -83,6 +83,15 @@ def test_rapport_serveur():
     check("clés D147 présentes", all(k in rep for k in (
         "fenetre", "propres", "contamines", "worst", "annees", "current", "chronique")),
           sorted(rep))
+    mem = rep["memoire"]
+    check("mémoire du moment, sous le pic", 0 < mem["actuelle_mo"] <= mem["pic_mo"] + 1, mem)
+    check("listes comptées : la banque de départ, pas de journal d'automate",
+          mem["listes"]["player_seed_bank"] == srv.engine.game_state["player_seed_bank"].count()
+          > 0 and mem["listes"]["automate_journal"] == 0
+          and mem["listes"]["journal"] > 0, mem["listes"])
+    srv.engine.game_state["automate_journal"] = [{}, {}, {}]
+    check("journal de l'automate compté", srv.cmd_perf_report({})["memoire"]["listes"][
+        "automate_journal"] == 3)
     check("worst = propres", rep["worst"] == rep["propres"])
     n_p, n_c = len(rep["propres"]), len(rep["contamines"])
     check("classements bornés à 3 et alimentés", n_p <= 3 and n_c <= 3 and n_p + n_c >= 3,

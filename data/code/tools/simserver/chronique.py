@@ -18,12 +18,15 @@ Comment on compte — par IDENTITÉ des plantes, pas par le log seul :
   - Le log du tick ne sert qu'à dire DE QUOI : chaque mort y est appariée à son
     événement `mort` (`sim.evenements`, causes canoniques du tronçon ①) par
     (tuile, plot, espèce).
-Deux recensements par semaine, pour ne pas mélanger les morts :
-  - `avant_tick` : ce qui a changé ENTRE deux ticks = gestes du joueur ou de
-    l'automate (absents du log) → cause `hors_tick` ;
+Trois recensements par semaine, pour ne pas mélanger les morts :
+  - `avant_tick` : ce qui a changé depuis le dernier recensement = gestes du joueur
+    (absents du log) → cause `joueur` ;
   - `apres_tick` : ce qui a changé PENDANT le tick → cause lue au log, ou
     `non_consignee` si le moteur n'a rien écrit (annélation par le campagnol, qui
-    pose `vitalite = 0` sans ligne de log).
+    pose `vitalite = 0` sans ligne de log) ;
+  - `apres_automate` : ce que le jardinier automate vient de faire → cause `automate`.
+Avant le 2026-12-30, `joueur` et `automate` étaient confondus sous `hors_tick` : c'est
+le mot des rapports plus anciens.
 
 Golden NEUTRE : le golden tourne hors serveur, et ce module ne fait que LIRE.
 """
@@ -44,7 +47,8 @@ _CLE_DE_CLASSE = {cls: cle for d in (PLANT_CATALOGUE, PERENNIAL_CATALOGUE)
 _NOM_DE_CLE = {cle: cls.name for d in (PLANT_CATALOGUE, PERENNIAL_CATALOGUE)
                for cle, cls in d.items()}
 
-HORS_TICK = "hors_tick"            # mort entre deux ticks (geste joueur / automate)
+JOUEUR = "joueur"                  # mort entre deux ticks, par un geste du joueur
+AUTOMATE = "automate"              # mort par un geste du jardinier automate
 NON_CONSIGNEE = "non_consignee"    # mort pendant le tick sans ligne de log
 PAS_TABLEAU = 10                   # une ligne de tableau tous les 10 ans
 
@@ -66,17 +70,20 @@ def _cle(plant) -> str:
 
 
 def _annee_vierge() -> dict:
-    return {"morts": defaultdict(Counter), "levees": Counter(), "autres": Counter()}
+    return {"morts": defaultdict(Counter), "morts_jeunes": defaultdict(Counter),
+            "levees": Counter(), "autres": Counter()}
 
 
 class Chronique:
-    """Alimentée par `avant_tick` / `apres_tick` (cmd_step_week) ; `texte()` rend
-    la section lisible, `brut()` les données."""
+    """Alimentée par `avant_tick` / `apres_tick` / `apres_automate` (cmd_step_week) ;
+    `texte()` rend le détail lisible, `brut()` les données (dont `chronique_resume.py`
+    tire la page courte)."""
 
     def __init__(self):
         self._vivants: dict[int, tuple] | None = None   # id → (plante, tuile)
         self._effectifs: Counter = Counter()            # vivants par espèce
         self._annee = _annee_vierge()
+        self._semaine = 0                               # dernière semaine recensée
         self.bilans: list[dict] = []
         self.registre: list[dict] = []
         self._eteintes: set[str] = set()                # espèces disparues à ce jour
@@ -88,8 +95,8 @@ class Chronique:
                 for p in t.plants if p.is_alive}
 
     def avant_tick(self, engine) -> None:
-        """Avant `tick_semaine()` : ce qui a bougé depuis le dernier tick vient des
-        gestes (joueur, automate). Le tout premier appel pose seulement la base."""
+        """Avant `tick_semaine()` : ce qui a bougé depuis le dernier recensement vient
+        des gestes du joueur. Le tout premier appel pose seulement la base."""
         maintenant = self._recenser(engine)
         if self._vivants is None:
             self._vivants = maintenant
@@ -97,7 +104,12 @@ class Chronique:
             return
         # `week` = la semaine qui VA être simulée : les gestes s'y rattachent (ils
         # tombent dans le même bilan annuel que leur accumulateur).
-        self._appliquer(maintenant, {}, engine.game_state["week"], HORS_TICK)
+        self._appliquer(maintenant, {}, engine.game_state["week"], JOUEUR)
+
+    def apres_automate(self, engine) -> None:
+        """Juste après `jouer_tick` : ce qui a bougé depuis `apres_tick` est de lui.
+        Même semaine de rattachement que les gestes du joueur (cf. `avant_tick`)."""
+        self._appliquer(self._recenser(engine), {}, engine.game_state["week"], AUTOMATE)
 
     def morts_du_tick(self) -> dict:
         """{(tuile, plot, clé espèce): plante} des plantes VIVANTES au dernier
@@ -139,6 +151,7 @@ class Chronique:
         """Différence entre deux recensements → morts (avec cause), levées, puis
         disparitions et retours d'espèces."""
         avant, an = self._vivants, self._annee
+        self._semaine = semaine
         dernieres: dict[str, dict] = {}            # dernière mort vue par espèce
         for i, (p, tuile) in avant.items():
             if i in maintenant:
@@ -152,6 +165,8 @@ class Chronique:
             pile = causes.get((tuile, p.position, esp)) or causes.get((None, p.position, esp))
             cause, raison = pile.pop(0) if pile else (defaut, None)
             an["morts"][esp][cause] += 1
+            if p.age_years < 1.0:
+                an["morts_jeunes"][esp][cause] += 1
             if raison:
                 an["autres"][raison] += 1
             self._effectifs[esp] -= 1
@@ -177,21 +192,34 @@ class Chronique:
                                       "quoi": "retour"})
 
     def _cloturer(self, semaine: int) -> None:
+        self.bilans.append(self._bilan(semaine))
+        self._annee = _annee_vierge()
+
+    def _bilan(self, semaine: int) -> dict:
+        """Le bilan de l'année de `semaine`, tel qu'il est à cet instant."""
         an = self._annee
         n_an = _an(semaine)
-        self.bilans.append({
+        return {
             "an": n_an,
             "vivants": {e: n for e, n in sorted(self._effectifs.items()) if n > 0},
             "morts": {e: dict(c) for e, c in sorted(an["morts"].items())},
+            # Parmi elles, les plantes de moins d'un an (`age_years`).
+            "morts_jeunes": {e: dict(c) for e, c in sorted(an["morts_jeunes"].items())},
             "levees": dict(sorted(an["levees"].items())),
             "autres": dict(an["autres"]),
             "marquante": any(_an(r["semaine"]) == n_an for r in self.registre),
-        })
-        self._annee = _annee_vierge()
+        }
 
     # --- Restitution -------------------------------------------------------
     def brut(self) -> dict:
-        return {"annees": self.bilans, "registre": self.registre}
+        """`annees` = les bilans clos ; `en_cours` = celui de l'année entamée, plus la
+        `semaine` où il en est (None juste après une clôture) : sans lui, les données
+        perdaient jusqu'à 51 semaines, et tout d'une partie de moins d'un an."""
+        en_cours = None
+        if self._semaine > 0 and (not self.bilans
+                                  or self.bilans[-1]["an"] < _an(self._semaine)):
+            en_cours = {**self._bilan(self._semaine), "semaine": self._semaine}
+        return {"annees": self.bilans, "en_cours": en_cours, "registre": self.registre}
 
     def texte(self) -> str:
         """LE formateur (vue C# et outil sans écran l'affichent tel quel) : un bilan

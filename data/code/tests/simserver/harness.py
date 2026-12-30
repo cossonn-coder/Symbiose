@@ -39,12 +39,16 @@ _PERF_VOLATILE = ("ms_tick", "rss_mo", "ms_snapshot_step_prec",
 
 def _scrub(line: str) -> str:
     """Réponse normalisée pour le déterminisme : met à None les champs perf
-    volatils du `snapshot` (présents dans les réponses step_week/snapshot/action)
-    et re-sérialise en clés triées. Une ligne non-JSON revient inchangée."""
+    volatils du `snapshot` (présents dans les réponses step_week/snapshot/action),
+    et la date de lancement dans la réponse d'`init` (0.6.57 : deux serveurs lancés de
+    part et d'autre d'une minute), puis re-sérialise en clés triées. Une ligne non-JSON
+    revient inchangée."""
     try:
         obj = json.loads(line)
     except (json.JSONDecodeError, TypeError):
         return line
+    if isinstance(obj, dict) and isinstance(obj.get("lancement"), dict):
+        obj["lancement"]["date"] = None
     snap = obj.get("snapshot") if isinstance(obj, dict) else None
     if isinstance(snap, dict) and isinstance(snap.get("perf"), dict):
         for k in _PERF_VOLATILE:
