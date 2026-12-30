@@ -12,7 +12,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | 4 | `04_dix_ans_et_faune.md` | INCHANGÉ (golden, population, vigueur) : aucun réglage n'a changé | fait (2026-12-25), **EX-2 non tenue la dixième année** |
 | joué AVANT le 05 | `08_apres_dix_ans.md` | **re-figé** `cb09c404…` → `04c5c9cd…` ; population et vigueur INCHANGÉES | fait (2026-12-30), **visé non atteint : 29 vivaces sur 36 l'an 25, il manque des clairières** |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ (golden, population, vigueur) | fait (2026-12-30), **EX-10 non tenue graine 42, depuis le 01** |
-| 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
+| 6 | `06_vue_godot.md` | INCHANGÉ | fait (2026-12-30) |
 | 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ (golden, population, vigueur, image du pont) | fait (2026-12-30), **EX-2 tenue sur dix ans (1,08), pas sur la dixième année (1,24)** |
 
 **Le 03 passe aussi avant le 01** (décidé à la relecture du 02, 2026-12-25) : depuis le frein, un seul gel de printemps tue tous les bambous et presque tous les trèfles d'un jardin (graine 2026), souche comprise. Le 01 ne peut pas se régler sur un jardin que le gel vide.
@@ -511,7 +511,41 @@ Un essai par mémoire : `tests/test_vitesse_semaine.py` (pousse, taille, repiqua
 - **Il gagne** : une semaine se calcule 12 à 15 % plus vite au bout de dix ans [VM, 40 semaines par graine].
 - **À savoir** : dans un vieux jardin, une semaine coûte encore un quart de plus qu'avant l'epic, parce qu'il y vit deux fois plus de plantes sur deux graines de jardin sur trois.
 
+## Tronçon 06 : fait (2026-12-30)
+**Où** : `visuals/PlantRenderer.Vivaces.cs` (neuf : âge et repousse), lu par `Ports.cs`, `Prairie.cs`, `Thermique.cs` ; `core/PlantStructure.cs` lit `cycle` et `palier_thermique`. Aucun fichier Python touché, donc pont et image du pont inchangés. Golden `04c5c9cd…` INCHANGÉ. `dotnet build` : 0 erreur, 0 avertissement.
+Outil : `capture_vm.sh --temps 1:gel` impose un temps au moteur (option `temps_impose` du pont). Sans elle, aucun gel de force connue ne se capture.
+
+### Point par point
+| Point du kickoff | Constat avant | Fait |
+|---|---|---|
+| 1. Les jeunes plus petites | **Faux en jeu.** Le moteur donne la même hauteur à six mois et à dix ans : menthe 24 et 16 cm, ortie 86 et 59, bambou 263 et 276 [médianes, graine 42, dix ans]. Une fille de touffe ou de rossolis naît au stade de sa mère | La vue multiplie la taille par l'âge : la moitié à la naissance, trois quarts à un an, tout à deux ans [choix]. Le trèfle garde sa règle (25 semaines). Arbres, lierre et jasmin grandissent déjà par leur bois |
+| 2. Gel de printemps | La plante restait, mais à pleine taille. **Huit semaines après, les feuilles neuves étaient encore noires** : la marque du moteur dure jusqu'à vingt semaines | Herbes : touffe basse et noire la semaine du gel, qui regrandit avec ses feuilles. Le noir et l'affaissement ne valent que pour la part brûlée, arbres compris. Buissons et bambou gardent leur bois debout |
+| 2. Fin de l'hiver | **Déjà juste, rien codé** : aucune vivace ne sort du snapshot puis revient [4 parties, 4 765 pieds], feuillage de 0,81 à 1 la dernière semaine d'hiver [12 espèces, graine 42] | rien |
+| 3. Temps d'image à ×4 | Jardin de dix ans, 387 plantes vivantes (487 dessinées, bois mort compris) : **130 ms par image, contre 112 ms à douze semaines (149 plantes)**, soit 17 % de plus [VM sans carte graphique, une partie chacun, 40 s, rapport C : lire le rapport, pas les ms]. La plus mauvaise image : 359 contre 264 ms [idem] | rien |
+| 4. Rien à ajouter à l'écran | | rien |
+
+### Captures (VM), dans `/home/nico/.claude/jobs/9dfc5ce3/tmp/cap/`, dernière image de chaque dossier
+- `touffes_x4`, `touffes_x8`, `touffes_menthe_x8` : banc `touffes_allee`, 156 semaines. Deux orties sont ressorties de l'autre côté de l'allée.
+- `dixans_x4_sud` et `dixans_x4` (graine 42), `dixans_x8_rossolis` (graine 2026) : 520 semaines.
+- `gelS_43`, `gelS_51` : graine 42, ×8, la semaine du gel puis huit semaines après ; `av_x8_w43`, `av_x8_w51` : les mêmes avant ce tronçon. Avec `O8_*` (menthe) et `N4_*` (ortie, bambou), pris avant le réglage de l'âge.
+- `rossolis_x16` : graine 2026, 70 semaines : la fille de 14 semaines fait environ les trois quarts de sa mère [mesuré à l'œil sur une image].
+
+### Bogue trouvé et corrigé : le vieux jardin ne s'ouvrait pas en entier
+Un sapin semé de trois ans n'a qu'une flèche, de rayon presque nul ; `PlantRenderer.Sapin.RayonPermis` bornait alors entre 10 et 0, et la vue s'arrêtait sur une erreur : caméra et palier jamais posés [graine 42, semaine 530]. Il est antérieur à ce tronçon. Le plancher suit désormais le rayon ; la même partie s'ouvre sans erreur (`dixans_x4`). Hors kickoff, mais sans lui ni la capture de dix ans ni UC-7 n'étaient possibles.
+
+### Découvertes
+- **Le kickoff supposait la taille liée à l'âge dans le moteur : elle ne l'est pas.** L'ombre portée par le moteur reste celle d'une adulte pour une jeune de même stade : la vue la montre plus petite qu'il ne la compte. À trancher un jour côté moteur, hors de ce tronçon.
+- Les vivaces de l'ouverture ont un an et 62 semaines de collet : elles s'ouvrent aux quatre cinquièmes de leur taille d'avant (`menu_ouverture_x8`).
+- Deux pieds du même âge n'ont pas la même hauteur (gènes, lumière) : une fille d'un an peut dépasser une vieille à l'ombre.
+- **À dix ans, presque tous les thyms et lavandes de la tuile sud sont pourpres** (`dixans_x4_sud`, graine 42). C'est le signe « terre froide ou terre pauvre » d'un sprint précédent, pas un effet de celui-ci ; sa cause n'a pas été cherchée ici. À regarder à la recette.
+- `PlantRenderer.Prairie.cs` est à 305 lignes de code, comme avant ce tronçon : une seule responsabilité, non scindé.
+
+### À DIRE À NICO
+- Une plante gelée n'est plus noire pendant des semaines après avoir refait ses feuilles : le noir s'efface à mesure qu'elle repousse.
+- Les vivaces paraissent un peu plus petites à l'ouverture du jardin, et finissent de s'étoffer la deuxième année.
+
 ## §REPRISE
+**Tronçon 06 fait, relu et commité le 2026-12-30.** Tous les tronçons sont joués. Prochain geste : vérification du sprint par `/epic`.
 **Tronçon 07 fait, relu et commité le 2026-12-30.** EX-2 : 1,08 sur dix ans (tenue), 1,24 sur la dixième année (NON tenue, seuil 1,20). Question à Nico : DEC-59 (`epic_sous_sol/dossiers/01_calcul.md`). Prochain geste : sa réponse, puis `06_vue_godot.md`.
 **Tronçon 05 fait, relu et commité le 2026-12-30.** EX-10 tranchée : DEC-58 (`epic_sous_sol/dossiers/03_eau.md`), la mesure est précisée, le jeu ne change pas ; détail par `mesures/soif_par_pied.py`. Suite : le 07, ci-dessus.
 **Tronçon 08 fait, relu et commité le 2026-12-30.** Le visé (30 sur 36 l'an 25) n'est pas atteint : 29, 29, 29. La suite, des clairières, est à concevoir avec Nico après l'epic (D207).

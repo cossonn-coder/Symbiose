@@ -44,7 +44,9 @@ namespace Symbiose
 		private float RayonPermis(float z)
 		{
 			if (_cimeConeCm <= 0f) return _rayonReelCm;
-			return Mathf.Clamp(_rayonReelCm * (_cimeConeCm - z) / _cimeConeCm, ConeBoutCm, _rayonReelCm);
+			// Un sapin de quelques années n'a qu'une flèche, de rayon presque nul : le plancher suit.
+			return Mathf.Clamp(_rayonReelCm * (_cimeConeCm - z) / _cimeConeCm,
+				Mathf.Min(ConeBoutCm, _rayonReelCm), _rayonReelCm);
 		}
 
 		/// <summary>Hauteur de la cime du tronc (cm au-dessus du collet), le tronc rangé dans `_troncCone`.</summary>

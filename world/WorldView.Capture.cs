@@ -25,6 +25,8 @@
 //                            « Pluie prolongée », Orage) ; après <durée_s> secondes de
 //                            jeu, retour à celle du snapshot (observe l'« après ») — T4
 //   --capture-semaines=<n>   semaines de warmup (défaut WarmupWeeks = 12) — T4
+//   --capture-temps=<s>:<genre>[,…]  temps imposé au moteur ces semaines AFFICHÉES de l'année,
+//                            tous les ans (option d'init `temps_impose`, ex. 1:gel) — RELÈVE DES VIVACES ⑥
 //   --capture-defile=1       lance le défilé « jardin vivant » (touche F12) — T5
 //   --capture-seed=<n>       seed du monde (défaut Seed = 42 ; ex. 12345 pour le
 //                            collapse du banc `effondrement`, cf. BANC_SEED) — T5
@@ -177,6 +179,20 @@ namespace Symbiose
 		// Vrai quand le jeu est lancé par le banc de capture (WorldView._Ready
 		// saute alors le sélecteur de monde).
 		internal static bool CaptureActive => CaptureBanc != null;
+
+		// Option d'init `temps_impose` du pont, « 1:gel,30:canicule » → {"1": "gel", …} ; null
+		// sans l'option (RELÈVE DES VIVACES ⑥). Un genre mal écrit : le pont refuse l'init.
+		private static GDict TempsImposeCapture()
+		{
+			if (ArgCapture("temps") is not { } arg) return null;
+			var temps = new GDict();
+			foreach (string paire in arg.Split(','))
+			{
+				string[] st = paire.Split(':');
+				temps[st[0]] = st.Length > 1 ? st[1] : "";
+			}
+			return temps;
+		}
 
 		private static string ArgCapture(string cle)
 		{

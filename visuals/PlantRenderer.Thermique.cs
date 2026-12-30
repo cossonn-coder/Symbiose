@@ -63,7 +63,8 @@ namespace Symbiose
 		}
 
 		/// <summary>Part froide de la posture ∈ [0, 1] (0 = confort).</summary>
-		private float PendThermique => Mathf.Max(0f, -_posture);
+		private float PendThermique => Mathf.Max(0f, -_posture) * PartGelee;
+
 		/// <summary>Part chaude de la posture ∈ [0, 1] (0 = confort).</summary>
 		private float PliThermique => Mathf.Max(0f, _posture) * PliThermiqueMax;
 
@@ -95,7 +96,7 @@ namespace Symbiose
 				case "brulure":      cible = ThBrule; part = 0.65f; break;
 				default: return tissu;
 			}
-			return tissu.Lerp(cible, part * (TeinteBase + TeinteDansPalier * DansPalier()));
+			return tissu.Lerp(cible, part * PartGelee * (TeinteBase + TeinteDansPalier * DansPalier()));
 		}
 
 		/// <summary>Port d'une feuille de fiche (PointFeuille) : hauteur du point `lg` de

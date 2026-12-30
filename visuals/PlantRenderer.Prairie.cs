@@ -82,10 +82,10 @@ namespace Symbiose
 		// Feuilles de devant, où posent marques fines et météo une fois le lot envoyé.
 		private readonly List<(Vector2 C, float R, int I, float Z)> _sitesPrairie = new();
 
-		// Taille d'un pied (0..1) : hauteur moteur, et âge du collet pour le trèfle.
+		// Taille d'un pied (0..1) : hauteur, et âge du collet pour le trèfle.
 		private float CroissancePrairie(PortPrairie port)
 		{
-			float h = _structure.HeightCm;
+			float h = HauteurPrairie(port);
 			return port switch
 			{
 				PortPrairie.Trefle => Mathf.Clamp(h / 10f, 0.2f, 1f) * Mathf.Lerp(0.55f, 1f, EtablissementTrefle()),
@@ -99,7 +99,7 @@ namespace Symbiose
 		// pour le tapis, l'ombre, le picking, le vent et la boîte de cuisson.
 		private (float R, float H) MesurePrairie(PortPrairie port)
 		{
-			float h = _structure.HeightCm, g = CroissancePrairie(port);
+			float h = HauteurPrairie(port), g = CroissancePrairie(port);
 			return AvecTaille(port switch
 			{
 				PortPrairie.Trefle => (RayonTrefleCm * g, Mathf.Clamp(h * 0.8f, 1f, HauteurTrefleCm)),

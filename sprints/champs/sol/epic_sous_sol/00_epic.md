@@ -281,6 +281,10 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | UC-4 | **Dériver une rivière déjà basse.** Monde complet, graine 7, bêche en main (elle attend sur la tuile sud). Creuser une parcelle, ce qui ouvre le geste, puis dériver en cliquant la rivière au sud : un petit canal bordé de branches tressées apparaît, et une phrase dit que les premiers rangs ne sècheront pas davantage. Comprend-on que le geste n'a presque rien changé pour la terre ? (DEC-41, à confirmer) | air 04 |
 | UC-4 | **Une plante qui étouffe.** Monde complet, graine 42, printemps de l'an 2, semaine 9, au bord de la mare : Maj+F3, puis survoler un rossolis. La ligne « asphyxie » porte un petit carré du même bleu que la carte de l'eau du haut. Dans une partie ordinaire, ce signe ne se montre plus qu'à la mare [trois ans, graines 42, 7, 2026] : est-ce trop rare pour apprendre que trop d'eau étouffe ? Trop arroser ne le montre guère non plus : 0 ou 1 plante d'argile après un été à un arrosoir par parcelle et par semaine [semaine 26, mêmes graines]. (DEC-42, à confirmer) | air 02, 04 |
 | hors use case | **DEC-59, prise sans toi : on garde la limite de 20 % et on remesure après D207.** La dixième année coûte 24 % de plus qu'avant l'epic [moyenne de trois graines, une partie chacune]. Un vieux jardin te paraît-il lent ? | relève 07 |
+| UC-7 | **La touffe passe l'allée.** Banc `touffes_allee`, graine 42, 156 semaines, palier ×4 : deux orties ressorties en face [une partie]. La bêche, dans la même partie, les arrête-t-elle ? | relève 06 |
+| UC-7 | **Une jeune vivace est plus petite qu'une vieille** : moitié à la naissance, pleine taille à deux ans [choix]. Le jardin de départ s'ouvre donc avec des vivaces à 80 % de leur taille d'avant [âge moyen, un choix de vue]. Trop petites ? | relève 06 |
+| UC-7 | **Après un gel**, la touffe est basse et noircie, puis reverdit en repoussant ; le noir ne reste plus des semaines sur les feuilles neuves, arbres compris. Un gel léger marque donc moins qu'avant. Vu en capture sur les fraisiers, monde complet, graine 42, printemps de l'an 2, semaines 1 et 9, gel imposé. | relève 06 |
+| UC-6 | **À dix ans, la tuile sud est presque toute pourpre au printemps**, thyms et lavandes en grosses boules violettes [graine 42, semaine 10 de l'an 11, une capture]. Trop violet ? À voir avec « Où se met le violet ? ». | relève 06 |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -324,7 +328,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | relève 08 | 5 % | 18 % | 6 % | 8 % |
 | relève 05 (avec Maj+H et les échanges de Nico) | 18 % | 29 % | 8 % | 10 % |
 | relève 07 | 30 % | remise | 10 % | 14 % |
-| relève 06 | 9 % | en route | 14 % | en route |
+| relève 06 | 9 % | 27 % | 14 % | 17 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -473,7 +477,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 **Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.
 **Fenêtre du 30/12 à 20:35 refermée** : Nico a relancé `/epic` à 20:45 dans une session neuve.
 **DEC-59 = A, prise par défaut le 30/12 à 22:35** (sans réponse de Nico au bout des deux heures, à confirmer à la recette) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine] ; on continue, le seuil reste, remesure après D207. Aucune question n'attend.
-**PROCHAIN GESTE** : `sprint_releve_vivaces` 06 (`06_vue_godot.md`), codeur lancé le 30/12 vers 22:37. À `/verifier`, EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction.
+**Tronçon 06 fait, relu et commité le 30/12** (vue ; golden et pont inchangés). **PROCHAIN GESTE** : clôture du sprint (taille des fichiers, journal), puis `/verifier`. EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction. **À DIRE à Nico** : tuile sud presque toute pourpre à dix ans ; un vieux jardin pouvait s'ouvrir en erreur à cause d'un jeune sapin, corrigé.
 - **Règle neuve de Nico, 30/12** : avant CHAQUE nouveau sprint, le prévenir qu'il a une fenêtre pour `/clear` et `/epic sous-sol` (skill `/epic` §3 h). Prochaine : avant `sprint_lire_sous_terre`.
 - **Surveiller un codeur** : une commande en arrière-plan qui regarde chaque minute l'âge de son fichier de sortie, réveil après 45 minutes de silence.
 - **Après le 06** : `/verifier` (tests à reprendre : EX-10 et gel, voir plus bas), tri, puis outils de départ dans l'abri (D149), puis `sprint_lire_sous_terre`.

@@ -20,6 +20,8 @@
 #     -m  météo imposée KIND[,INT[,DUREE_S]] (Canicule, « Pluie prolongée », Orage… ;
 #                                       après DUREE_S s de jeu → météo du snapshot) — T4
 #     -w  semaines de warmup           (défaut 12) — T4
+#     --temps S:GENRE[,…]  temps imposé au MOTEUR ces semaines affichées de l'année, tous les ans
+#                          (sec pluie gel beau canicule vent ; ex. --temps 1:gel) — RELÈVE DES VIVACES ⑥
 #     -d  défilé « jardin vivant » (F12) : 7 situations × 10 s de jeu — T5
 #     -S  seed du monde                (défaut 42 ; 12345 = collapse d'effondrement) — T5
 #     -r  orientation D35 0..3         (quarts de tour de vue) — D106 T2
@@ -168,6 +170,7 @@ while [ $# -gt 0 ]; do
     -v) VENT="$2"; shift 2 ;;
     -m) METEO="$2"; shift 2 ;;
     -w) SEMAINES="$2"; shift 2 ;;
+    --temps) TEMPS="$2"; shift 2 ;;
     -d) DEFILE=1; shift ;;
     -S) GRAINE="$2"; shift 2 ;;
     -r) ORIENT="$2"; shift 2 ;;
@@ -224,7 +227,7 @@ while [ $# -gt 0 ]; do
     --rapports) TOUCHESRAPPORT="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,129p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,131p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -247,6 +250,7 @@ ARGS=(--capture-banc="$BANC")
 [ -n "$VENT" ] && ARGS+=(--capture-vent="$VENT")
 [ -n "$METEO" ] && ARGS+=(--capture-meteo="$METEO")
 [ -n "$SEMAINES" ] && ARGS+=(--capture-semaines="$SEMAINES")
+[ -n "${TEMPS:-}" ] && ARGS+=(--capture-temps="$TEMPS")
 [ -n "$DEFILE" ] && ARGS+=(--capture-defile=1)
 [ -n "$GRAINE" ] && ARGS+=(--capture-seed="$GRAINE")
 [ -n "$ORIENT" ] && ARGS+=(--capture-orient="$ORIENT")

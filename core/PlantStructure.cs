@@ -108,6 +108,11 @@ namespace Symbiose
 		// clé `feuillage_bilan`) : broutées, gelées → moins ; refaites en saison → plus.
 		// Distincte de `Feuillage` (phénologie) : la chute d'automne a sa propre couche.
 		public float FeuillageBilan = 1f;
+		// Une vivace gelée repart de sa souche (RELÈVE DES VIVACES ⑥) : la part refaite de ses
+		// feuilles tant que le moteur la dit gelée, 1 sinon. Le port d'une herbe s'y abaisse
+		// (PlantRenderer.Ports.AvecTaille). Une annuelle n'a pas de souche : toujours 1.
+		public float Repousse = 1f;
+		public bool Vivace;      // `cycle` (pont 0.6.60) : arbres compris, comme côté moteur
 		// Ce que les ports dessinent : phénologie × bilan × taille (moins de feuilles,
 		// jamais une teinte de dégât).
 		public float PartPortee => Feuillage * FeuillageBilan * FacteurTaille;
@@ -236,6 +241,11 @@ namespace Symbiose
 				ps.Feuillage = LectureSnap.F(plant, "feuillage");
 			if (LectureSnap.A(plant, "feuillage_bilan"))   // bilan carbone (⑥, 0.6.21)
 				ps.FeuillageBilan = LectureSnap.F(plant, "feuillage_bilan");
+			ps.Vivace = LectureSnap.A(plant, "cycle") && LectureSnap.S(plant, "cycle") == "vivace";
+			if (ps.Vivace
+				&& LectureSnap.A(plant, "palier_thermique")
+				&& LectureSnap.S(plant, "palier_thermique") is "gel" or "effondre")
+				ps.Repousse = ps.FeuillageBilan;
 			ps.StageName = LectureSnap.S(plant, "stage_name");
 			if (LectureSnap.A(plant, "rabattu")) ps.Rabattu = LectureSnap.F(plant, "rabattu");
 			if (LectureSnap.A(plant, "pince")) ps.Pince = LectureSnap.F(plant, "pince");

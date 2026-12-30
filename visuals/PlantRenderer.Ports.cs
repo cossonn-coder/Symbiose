@@ -33,10 +33,14 @@ namespace Symbiose
 		/// comprise (conception §4.4).</summary>
 		internal bool TailleAuPied => FicheDeLaPlante != null || PortDeLaPlante != PortPrairie.Aucun;
 
-		// Coupe et pincement sur la mesure du port, tous ports confondus (conception §4.4).
-		private (float R, float H) AvecTaille((float R, float H) m) =>
-			(m.R * (1f + 0.2f * _structure.Pince),
-			 Mathf.Max(1f, m.H * (1f - 0.6f * _structure.Rabattu) * (1f - 0.15f * _structure.Pince)));
+		// Coupe, pincement (conception §4.4) et repousse après un gel (PlantRenderer.Vivaces.cs) sur la
+		// mesure du port, tous ports confondus.
+		private (float R, float H) AvecTaille((float R, float H) m)
+		{
+			var (r, h) = PartRepoussee();
+			return (m.R * (1f + 0.2f * _structure.Pince) * r,
+				Mathf.Max(1f, m.H * (1f - 0.6f * _structure.Rabattu) * (1f - 0.15f * _structure.Pince) * h));
+		}
 
 		// ---------------------------------------------------------------------------
 		// HAUTEUR LISSÉE
@@ -60,9 +64,10 @@ namespace Symbiose
 		// MESURE ET BOÎTE
 		// ---------------------------------------------------------------------------
 
-		// Taille d'un pied (0..1) : la hauteur moteur rapportée à celle de son feuillage adulte.
+		// Taille d'un pied (0..1) : la hauteur moteur rapportée à celle de son feuillage adulte,
+		// fois ce que l'âge d'une vivace en montre. Plancher : un semis reste visible.
 		private float CroissancePort(FichePort f) =>
-			Mathf.Clamp(_hauteurLisseeCm / f.HauteurAdulteCm, 0.2f, 1f);
+			Mathf.Max(Mathf.Clamp(_hauteurLisseeCm / f.HauteurAdulteCm, 0f, 1f) * PartAge(), 0.2f);
 
 		// Hampe levée : par le stade (bisannuelle, ail) ou par la floraison (pissenlit).
 		private bool HampeLevee(FichePort f)
@@ -249,7 +254,7 @@ namespace Symbiose
 			return new ClePort(Mathf.RoundToInt(h), Mathf.RoundToInt(s.DensiteVisible * 40f),
 				Mathf.RoundToInt(s.Floraison * 20f), Mathf.RoundToInt(s.Automne * 20f),
 				Mathf.RoundToInt(s.Rabattu * 16f), Mathf.RoundToInt(s.Pince * 24f), fruits,
-				PortDeLaPlante == PortPrairie.Trefle ? Mathf.RoundToInt(EtablissementTrefle() * 20f) : 0,   // le trèfle lit l'âge
+				Mathf.RoundToInt((PortDeLaPlante == PortPrairie.Trefle ? EtablissementTrefle() : PartAge()) * 20f),
 				s.QuatreFeuilles, s.StageName, s.Organ);
 		}
 
