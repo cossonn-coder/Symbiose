@@ -1,0 +1,38 @@
+[sous-sol] graine 7, monde full, commit 3d66bd8b, lancé le 2026-12-30 11:50
+1300 semaines jouées, jardinier automate éteint
+  1   5  10  20  25 | ANNÉE, son été
+154 303 333 431 576 | plantes vivantes
+ 35  36  34  29  29 | vivaces et arbres posés, espèces encore là, sur 36
+  9  14  16  14  14 |   avec un pied de moins d'un an
+ 10  16  17  24  31 | espèce la plus nombreuse, % des plantes
+ 25  26  14  23  29 | eau du haut, % de la réserve, hors mare
+ 12  10  16  14  12 | ont soif, % des plantes, hors mare
+  0   0   1   0   1 | étouffent, % la pire semaine, hors mare
+ 69  77  86  88  89 | champignons des racines, densité %
+  5  21  34  43  45 | parasite, % des parcelles prises
+  0  65  62  49  31 | pourpres au printemps, % des plantes en feuilles [an 1 : 4 semaines]
+ 41  78  81  59  44 | pourpres l'hiver, % des plantes en feuilles
+110  71  66  49  65 | azote du haut, % d'une terre au repos
+130 111 105 130 158 | phosphore du haut, % d'une terre au repos
+DÉTAIL : été de l'an 25
+Pieds/moins d'un an/posés à l'ouverture/âge du plus vieux
+ vivaces : Bambou 87/11/0/16, Consoude 10/2/0/8, Dactyle 6/3/0/3, Fraisier 45/29/0/2, Fétuque 5/2/0/4, Jasmin 1/0/0/12, Lierre 5/0/1/27, Menthe 26/12/0/7, Minette 5/3/0/1, Myrtille 11/2/0/10, Ortie 13/5/0/6, Pissenlit 14/1/0/6, Plantain 3/2/0/1, Pâturin 4/3/0/1, Rossolis 15/0/0/6, Sphaigne 116/13/0/15, Violette 181/54/0/5
+ arbres : Aulne 2/0/2/35, Bouleau 1/0/1/35, Cerisier 1/0/1/35, Charme 1/0/1/39, Chêne 13/0/1/49, Figuier 1/0/1/35, Hêtre 2/0/1/54, Noisetier 1/0/1/35, Noyer 2/0/1/39, Pommier 2/0/1/35, Sapin 1/0/1/44, Saule 2/0/1/35
+ disparues : Achillée, Armoise, Framboisier, Frêne, Lavande, Thym, Trèfle
+Tuile, terre haut/milieu/fond : eau % des trois, soif % (pire semaine), étouffent %
+ NO argile/argile/roche : 34 50 102, 8 (18), 0 (0)
+ N terre/terre/roche : 54 79 104, <1 (2), 0 (0)
+ NE sable/argile/argile, mare : 59 65 92, 5 (15), 22 (26)
+ O terre/terre/terre : 30 40 76, 11 (28), 0 (0)
+ E argile/argile/argile : 34 43 61, 14 (29), <1 (2)
+ SO sable/sable/sable [19 plantes] : 11 12 70, 31 (56), 0 (0)
+ S terre/argile/argile : 19 25 60, 16 (38), 0 (0)
+ SE argile/argile/roche [6 plantes] : 12 12 100, 30 (57), 0 (0)
+Terre haut/milieu/fond, % du haut au repos : azote 65 102 222, phosphore 158 49 31
+Pourpres, printemps/été/automne/hiver : 31/18/33/44 % des plantes en feuilles, dont 49/71/60/50 % ont le signe au-dessus de 90 %, 54/1/42/67 % le doivent au froid, pas à une terre pauvre
+Champignons, racines, bois, humus, parasite : % des parcelles prises [densité 1 % ou plus] (densité moyenne)
+ 1188 jamais bêchées : 98 (89), 97 (25), 98 (57), 45 (14)
+Arbres du bord, 25 sur 29 : % des racines sous l'allée + chez la voisine, minéral qui manque (% trouvé), frein du moment
+ Chêne O 12 ans : 38 + 20, rien, ombre
+ Chêne SE 23 ans : 19 + 38, rien, aucun
+ Saule NE 35 ans : 17 + 18, rien, aucun

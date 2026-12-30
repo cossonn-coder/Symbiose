@@ -61,6 +61,8 @@ from .perf_annees import HistoriqueAnnees  # bilan du rapport perf, une ligne pa
 from .chronique import Chronique           # disparitions et causes de mort par espèce (D127)
 from .chronique_resume import resumer      # la même, en une page (rapports courts ①)
 from .lancement import LANCEMENT           # commit et date de lancement (rapports courts ①)
+from .sous_sol_mesures import MesuresSousSol   # relève, eau, champignons… (rapports courts ②)
+from .sous_sol_page import page as page_sous_sol
 
 # Kit de démarrage déposé dans la banque-joueur, UNIQUEMENT en config "full" (le
 # monde de jeu réel, celui du F5) : une graine de chaque, pour tester `planter`
@@ -347,6 +349,8 @@ class CommandsMixin:
         encyclo = msg.get("encyclo_demarrage")
         if encyclo:
             _amorcer_encyclo(game_state, game_state["current_player"], encyclo)
+        # Le jardin est tel que le joueur le trouve : les mesures retiennent qui est là.
+        self._mesures = MesuresSousSol(self.engine, config)
         # Monde monté : on le fige hors du ramasse-miettes (PARTAGE ①, cf. gc_pont).
         regler_gc()
         rep = {"ok": True, "engine_version": ENGINE_VERSION,
@@ -421,6 +425,8 @@ class CommandsMixin:
         # `observer_apres_tick`) — partager le flux changerait la signature de
         # `sim.journal.consigner` (moteur, hors périmètre) ; coût mesuré au ②.
         self._chronique.apres_tick(self.engine, gs["log"])
+        # Page « sous-sol » (rapports courts ②) : relevés de la semaine, sans rien écrire.
+        self._mesures.apres_tick(self.engine, automate=self._automate is not None)
         # Chaîne de MAÎTRISE (sprint UI voix ①) : hooks A (observer, découverte) +
         # B (detecter, crédit de palier) + révélation d'une page au palier 3. Lit
         # le MÊME `log` en lecture seule (ordre indifférent vs `consigner`), AVANT
@@ -469,7 +475,7 @@ class CommandsMixin:
             return {"ok": False, "error": "perf_report avant init"}
         # D147 : `propres` / `contamines` séparés + `fenetre` (52 dernières semaines).
         # `worst` = `propres`, gardé pour une vue pas encore migrée (tronçon ②).
-        brut = self._chronique.brut()
+        brut, sous_sol = self._chronique.brut(), self._mesures.brut(self.engine)
         return {"ok": True,
                 "lancement": LANCEMENT,
                 "memoire": perf.memoire(self.engine.game_state),
@@ -480,6 +486,7 @@ class CommandsMixin:
                 "annees": self._annees.lignes(),
                 "chronique": {"resume": resumer(brut, LANCEMENT),
                               "texte": self._chronique.texte(), "brut": brut},
+                "sous_sol": {"texte": page_sous_sol(sous_sol), "brut": sous_sol},
                 # Rapport des gels ① (0.6.34) : coût d'émission du dernier step
                 # (construction snapshot / mise en JSON / octets de la ligne).
                 "emission": self._emission.valeurs(),

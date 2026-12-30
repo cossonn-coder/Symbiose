@@ -1217,7 +1217,13 @@ from __future__ import annotations
 #       CHANGÉ : la cause de mort `hors_tick` n'existe plus, elle se partage entre `joueur`
 #       et `automate`. `perf_report.memoire` = {pic_mo, actuelle_mo, listes : {automate_journal,
 #       journal, player_seed_bank}} ; `rss_mo`, partout ailleurs, reste le pic. Golden neutre.
-ENGINE_VERSION = "0.6.57"
+# 0.6.58 (RAPPORTS COURTS ②) : ce que l'epic Sous-sol promet, mesuré pendant la partie.
+#       `perf_report.sous_sol` = {texte, brut}, NEUF. `texte` : une page, 4 Ko au plus pour 160
+#       ans, en-tête compris. `brut` = {conditions, colonnes, releves}, un relevé par saison
+#       (`tools/simserver/sous_sol_mesures.py`). Un fichier de partie, celui que lit
+#       `tools/comparer_parties.py`, est {"chronique": chronique.brut, "sous_sol":
+#       sous_sol.brut}, les deux tels quels. Golden neutre.
+ENGINE_VERSION = "0.6.58"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

@@ -16,7 +16,9 @@
 #
 # Usage (depuis data/code/) :
 #   python3 -m tools.chronique_run --config verger_mur --annees 200 [--seed S] [--sortie DIR]
-# Sorties : DIR/chronique.txt (le texte du rapport C), DIR/chronique.json (le brut) ;
+# Sorties : DIR/chronique.txt (le texte du rapport C), DIR/chronique.json (le brut),
+# DIR/sous_sol.txt (la page « sous-sol »), DIR/partie.json (la partie entière, conditions
+# comprises : c'est lui que lit `tools/comparer_parties.py`) ;
 # progression sur stderr tous les 10 ans (année, plantes vivantes, temps écoulé).
 
 from __future__ import annotations
@@ -35,7 +37,7 @@ def _vivants(engine) -> int:
 
 def lancer(config: str, annees: int, seed: int | None, sortie: Path) -> dict:
     """Monte `config` par `SimServer.cmd_init`, avance `annees` × 52 semaines par
-    `cmd_step_week`, écrit les deux fichiers et renvoie la chronique du rapport C."""
+    `cmd_step_week`, écrit les quatre fichiers et renvoie la chronique du rapport C."""
     from tools.simserver.server import SimServer
     srv = SimServer()
     msg = {"config": config} if seed is None else {"config": config, "seed": seed}
@@ -50,11 +52,16 @@ def lancer(config: str, annees: int, seed: int | None, sortie: Path) -> dict:
         if semaine % (52 * PAS_PROGRESSION) == 0:
             print(f"[chronique_run] an {semaine // 52} : {_vivants(srv.engine)} vivants, "
                   f"{(time.perf_counter() - t0) / 60:.1f} min", file=sys.stderr, flush=True)
-    chronique = srv.cmd_perf_report({})["chronique"]
+    rep = srv.cmd_perf_report({})
+    chronique, sous_sol = rep["chronique"], rep["sous_sol"]
     sortie.mkdir(parents=True, exist_ok=True)
     (sortie / "chronique.txt").write_text(chronique["texte"] + "\n", encoding="utf-8")
     with open(sortie / "chronique.json", "w", encoding="utf-8") as f:
         json.dump(chronique["brut"], f, ensure_ascii=False, indent=1)
+    (sortie / "sous_sol.txt").write_text(sous_sol["texte"] + "\n", encoding="utf-8")
+    (sortie / "partie.json").write_text(json.dumps(
+        {"chronique": chronique["brut"], "sous_sol": sous_sol["brut"]},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return chronique
 
 
@@ -67,7 +74,7 @@ def main() -> int:
     ap.add_argument("--seed", type=lambda s: int(s, 0), default=None,
                     help="seed global (défaut = celui du serveur)")
     ap.add_argument("--sortie", type=Path, default=Path("."),
-                    help="dossier de chronique.txt / chronique.json (défaut '.')")
+                    help="dossier des quatre fichiers écrits (défaut '.')")
     args = ap.parse_args()
     chronique = lancer(args.config, args.annees, args.seed, args.sortie)
     print(chronique["texte"])
