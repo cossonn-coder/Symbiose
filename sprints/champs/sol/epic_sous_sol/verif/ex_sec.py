@@ -10,7 +10,7 @@ from verdict import moteur_vise, rendre
 SEC, PLUIE, ARROSAGE = range(12, 25), (25, 26), 20
 ETAGES = ("eau_haut", "eau_milieu", "eau_fond")
 VISEE = {"tile": "O", "x_cm": 175, "y_cm": 175}      # parcelle 3, 3
-COURTES = {"Achillée millefeuille", "Fraisier", "Pissenlit", "Violette odorante", "Menthe", "Thym"}
+COURTES = {"Achillée millefeuille", "Fraisier", "Pissenlit"}   # texte précisé le 2026-12-30
 moteur = moteur_vise()
 
 

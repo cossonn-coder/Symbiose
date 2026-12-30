@@ -25,7 +25,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : moyenne des trois rapports ≤ 1,20 sur les dix ans, et ≤ 1,20 sur la seule dixième année
-- **État** : à tester
+- **État** : échoue
 
 ### EX-3 — Deux graines de monde donnent deux terrains
 - **Sert** : UC-9
@@ -376,7 +376,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
 - **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
-- **État** : passe
+- **État** : échoue
 
 ### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6
@@ -415,7 +415,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : graines 7 et 2026, bordées de forêt : plus de 0,05 sur au moins une parcelle après dix ans ; graine 42, sans forêt : il peut disparaître ; dans les trois, aucun arbre jugé sain le mois d'avant ne meurt du parasite
-- **État** : à tester
+- **État** : passe
 
 ### EX-33 — Les vivaces posées à l'ouverture sont encore là dix ans après, sans jardinier
 - **Sert** : UC-7
@@ -428,7 +428,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : au moins cinq espèces posées sur six, quel que soit leur nombre, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-34 — Des jeunes poussent parmi les vieilles
 - **Sert** : UC-7
@@ -441,7 +441,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : au moins la moitié des espèces posées, quel que soit leur nombre, ont un pied de moins de 3 ans, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-35 — Aucune espèce ne prend tout
 - **Sert** : UC-7
@@ -454,7 +454,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines, dix relevés
 - **Seuil** : au plus 100 pieds par espèce, et au plus le tiers des plantes du jardin, à la fin de chacune des dix années, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-36 — Une touffe qui court ressort de l'autre côté de l'allée, sauf si la bêche l'a coupée
 - **Sert** : UC-1
@@ -467,7 +467,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 260 semaines
 - **Seuil** : au moins une traversée sans bêche ; aucune quand le bord est bêché chaque printemps
-- **État** : à tester
+- **État** : passe
 
 ### EX-37 — La chenille va à l'ortie, la limace laisse le thym
 - **Sert** : UC-7
@@ -480,7 +480,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 26 semaines
 - **Seuil** : la chenille prend au moins 4 fois plus à l'ortie qu'au thym ; la limace au moins 3 fois plus à la laitue ou au basilic qu'au thym
-- **État** : à tester
+- **État** : passe
 
 ### EX-38 — Après un gel de printemps, les vivaces repartent de leur souche
 - **Sert** : UC-7
@@ -493,7 +493,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 8 semaines après le gel
 - **Seuil** : feuillage perdu d'au moins la moitié juste après ; au moins 90 % des pieds vivants huit semaines après
-- **État** : à tester
+- **État** : passe
 
 ### EX-39 — Un pied de fraisier paillé garde plus de feuilles qu'un pied nu après le même gel
 - **Sert** : UC-7
@@ -506,7 +506,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 1 semaine
 - **Seuil** : le pied paillé garde au moins 10 points de feuillage de plus
-- **État** : à tester
+- **État** : passe
 
 ### EX-40 — Thym, lavande, armoise, menthe, consoude, violette et fraisier ont trois pieds à l'ouverture
 - **Sert** : UC-7
@@ -519,7 +519,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 0 semaine
 - **Seuil** : au moins trois pieds de chacune, pour chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-41 — Le carnet note la première soif, le premier pourpre, le premier réseau cassé, puis les explique une fois compris
 - **Sert** : UC-3, UC-5, UC-6

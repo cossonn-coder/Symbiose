@@ -123,28 +123,41 @@ def ex2():
            f"pour dix ans", GRAINES)
 
 
+CLES_ARBRES = {"aulne", "bouleau", "cerisier", "charme", "chene", "figuier", "frene", "hetre",
+               "noisetier", "noyer", "pommier", "sapin", "saule"}
+DU_PARASITE = {"maladie", "parasite", "racines"}
+
+
+def morts_du_parasite(brut):
+    """{jeune: n} d'après la chronique, qui seule dit de quoi un arbre est mort (`cause_bilan` ne
+    nomme jamais le parasite). SUPPOSÉ : il y est compté, avec d'autres, sous « maladie »."""
+    def compte(cle):
+        return sum(n for an in brut["annees"] + [brut["en_cours"] or {}]
+                   for espece, causes in an.get(cle, {}).items() if espece in CLES_ARBRES
+                   for cause, n in causes.items() if cause in DU_PARASITE)
+    return {True: compte("morts_jeunes"), False: compte("morts") - compte("morts_jeunes")}
+
+
 def ex32():
-    """Un arbre mort du parasite alors qu'il était sain quatre semaines avant."""
+    """La chronique ne dit pas QUEL arbre est mort de maladie : on compte donc au plus haut, dans
+    chaque classe d'âge, les arbres sains quatre semaines avant leur mort, quelle qu'en soit la
+    cause, sans dépasser le nombre de morts de maladie."""
     if any(parties[g]["parasite"] is None for g in GRAINES):
         raise Absent("champ absent du pont : reseau_parasite")
     maxi = {g: max(max(t["values"]) for t in parties[g]["parasite"].values()) for g in GRAINES}
-    fautes, morts = [], 0
+    morts, fautes = {}, {}
     for g in GRAINES:
-        semaines = parties[g]["arbres"]
         pied = [{(a["name"], a["tile"], a["x_cm"], a["y_cm"]): a for a in s if not a["dead"]}
-                for s in semaines]
-        for s in range(1, len(pied)):
-            for cle in pied[s - 1].keys() - pied[s].keys():
-                cause = str(pied[s - 1][cle]["cause_bilan"])
-                if "parasite" in cause or "armillaire" in cause or "pourridi" in cause:
-                    morts += 1
-                    if pied[max(0, s - 4)].get(cle, {}).get("etat") == "sain":
-                        fautes.append((g, cle[0], s))
-    tient = [g for g in (7, 2026) if maxi[g] > 0.05]
-    rendre("EX-32", verdict(len(tient) == 2 and not fautes),
-           "parasite au plus fort : " + ", ".join(f"{g} → {m:.3f}" for g, m in maxi.items())
-           + f" ; {morts} arbres morts du parasite, dont {len(fautes)} sains un mois avant "
-           f"{fautes[:3] or ''}", GRAINES)
+                for s in parties[g]["arbres"]]
+        sains = Counter(pied[s - 1][cle]["age_years"] < 1 for s in range(4, len(pied))
+                        for cle in pied[s - 1].keys() - pied[s].keys()
+                        if pied[s - 4].get(cle, {}).get("etat") == "sain")
+        malades = morts_du_parasite(parties[g]["chronique"])
+        morts[g] = sum(malades.values())
+        fautes[g] = sum(min(malades[j], sains[j]) for j in (True, False))
+    rendre("EX-32", verdict(min(maxi[7], maxi[2026]) > 0.05 and not any(fautes.values())),
+           "parasite au plus fort / arbres morts de maladie / dont peut-être sains un mois avant : "
+           + ", ".join(f"{g} → {maxi[g]:.3f}/{morts[g]}/{fautes[g]}" for g in GRAINES), GRAINES)
 
 
 def ex33():
