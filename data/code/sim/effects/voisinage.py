@@ -16,6 +16,7 @@ Bit-identique par construction :
 - les voisins sont rendus dans l'ORDRE de `tile.plants` (tri par rang) : la
   somme flottante de `_spore_load` additionne dans le même ordre qu'avant ;
 - même voisinage (`tile.plots_within_radius(r, c, 1)`, plot central exclu).
+La liste rendue sert à toutes les maladies de la plante : à lire seulement.
 L'index suppose que `tile.plants` et les positions ne changent pas pendant sa
 vie (une passe `apply_disturbances` : aucune plante n'y naît ni ne se déplace).
 """
@@ -33,10 +34,13 @@ class IndexVoisinage:
             self.par_plot.setdefault(p.position, []).append((rang, p))
         # Voisinage 1-connexe mémoïsé par plot (plusieurs plantes partagent un plot).
         self._voisinages: dict[tuple, list] = {}
+        self._dernier = (None, None)     # (plante, ses voisins) : trois maladies la demandent
 
     def voisins(self, plant) -> list:
         """Plantes (vivantes ou non) du voisinage 1-connexe de `plant`, hors
         `plant` elle-même, dans l'ordre de `tile.plants`."""
+        if self._dernier[0] is plant:
+            return self._dernier[1]
         pos = plant.position
         plots = self._voisinages.get(pos)
         if plots is None:
@@ -48,7 +52,8 @@ class IndexVoisinage:
             if casier:
                 candidats.extend(casier)
         candidats.sort(key=_rang)
-        return [p for _, p in candidats if p is not plant]
+        self._dernier = (plant, [p for _, p in candidats if p is not plant])
+        return self._dernier[1]
 
 
 def _rang(entree: tuple) -> int:

@@ -51,13 +51,13 @@ def tick_ph(eco, cec: float = 0.0, amend_dir: int = 0) -> None:
     for r in range(eco.rows):
         for c in range(eco.cols):
             om_norm    = min(1.0, eco.om_fresh_at(r, c) / LITIERE_REF)
-            leach_norm = min(1.0, eco.humidite.at_plot(r, c) / 3.0)
+            leach_norm = min(1.0, eco.humidite.data[r][c] / 3.0)
             cible = base - ACIDIF_OM * om_norm - ACIDIF_LEACH * leach_norm
             # ACIDIFICATION DU MARÉCAGE (sprint hydrologie & marécages ③) : un plot en
             # marais (`marais_memory` → 1) tire sa cible de pH vers PH_TOURBE (tourbière
             # acide) ∝ la mémoire — terme d'INTERPOLATION borné (jamais sous PH_TOURBE).
             # marais_memory=0 (repos) ⇒ +0 ⇒ dérive de pH strictement INCHANGÉE (golden).
-            marais = eco.marais_memory.at_plot(r, c)
+            marais = eco.marais_memory.data[r][c]
             if marais > 0.0:
                 cible += PH_MARAIS_LERP * marais * (PH_TOURBE - cible)
             cur   = ph.data[r][c]

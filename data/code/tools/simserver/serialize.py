@@ -67,7 +67,7 @@ from sim import semiologie
 from sim.causes_bilan import voix_cause   # « desséchée », « gelée »… (stress au bilan ⑤)
 # Posture thermique par paliers (niche thermique ④, D139) : froid → confort → chaud,
 # lue sur les limites et pentes de dégât du moteur. Lecture pure → golden NEUTRE.
-from sim.engine.posture_thermique import etat_thermique
+from sim.engine.posture_thermique import etat_thermique, limites
 # Légende des signes (PLANTE ASSEMBLÉE ⑥, 0.5.46) : ce que le joueur a APPRIS
 # (signes, bêtes), lecture pure → l'info-bulle à deux niveaux de la vue (⑦).
 from sim.signes import appris as signes_appris
@@ -180,6 +180,7 @@ class SerializeMixin:
                 # tile|species|x|y), la position et la STRUCTURE — le bois à
                 # dessiner, silhouette nue pour un squelette comme branchage pour
                 # un vif. Tout le reste (organes, fruits) ne vaut que pour un vivant.
+                hauteur = p.current_height
                 base = {
                     "tile": tile.tile_id,
                     "species": cls.__name__,   # IDENTIFIANT (ports, sprites, tables C#)
@@ -188,7 +189,7 @@ class SerializeMixin:
                     "stage": p.current_stage,
                     "stage_name": p.stage.name,
                     # 0,1 cm : silhouette LOD, la vue ne fait que dessiner (③, 0.5.57).
-                    "height_cm": round(p.current_height, 1),
+                    "height_cm": round(hauteur, 1),
                     # Luxuriance par stratification (D65, sprint LUXURIANCE ⑥) —
                     # trois descripteurs PUR RENDU, lecture seule (hors _PLANT_ATTRS
                     # du golden → golden INTACT). Tous dérivés d'un état déjà calculé :
@@ -330,8 +331,9 @@ class SerializeMixin:
                 base["leaf_symptoms"] = semiologie.leaf_symptoms(p, eco, saison)
                 # Posture thermique ∈ [−1, 1] (froid < 0 < chaud) + palier nommé
                 # (None = feuilles étalées) — la vue la dessine en port de feuille (⑤).
-                base["posture_thermique"], base["palier_thermique"] = etat_thermique(p, eco)
-                base["plage_thermique"] = plage_thermique(p)   # survol G (debug, ⑤)
+                lims = limites(p)
+                base["posture_thermique"], base["palier_thermique"] = etat_thermique(p, eco, lims)
+                base["plage_thermique"] = plage_thermique(p, lims)   # survol G (debug, ⑤)
                 foliage_density = cls.foliage_density_at(p, saison)
                 base["foliage_density"] = round(foliage_density, 3)   # jauge [0,1] (③)
                 # ÉMETTEUR d'ombre (LOD D67, ③) : miroir EXACT de la métrique de
@@ -341,7 +343,7 @@ class SerializeMixin:
                 # (pas un état moteur neuf) → golden NEUTRE. La vue teinte les
                 # NON-émettrices sous le toggle debug (semis sous-seuil que le LOD
                 # écarte des boucles géométriques).
-                pouvoir = p.current_height * cls.canopy_radius_at(p) * foliage_density
+                pouvoir = hauteur * cls.canopy_radius_at(p) * foliage_density
                 base["emitteur"] = pouvoir >= light.SHADING_POWER_MIN
                 base["organ"] = repro.get(saison)
                 base["organ_site"] = cls.organ_site

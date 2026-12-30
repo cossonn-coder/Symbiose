@@ -83,9 +83,11 @@ class UptakeMixin:
         """Densité (0 à 1) d'un réseau de champignons au plot. Le SEUL endroit qui choisit :
         en pleine terre, le réseau demandé (`fields/sous_sol/reseaux.py`), celui du bois étant
         `mycelium` ; dans un pot, où aucun n'avance, le `mycelium` de son substrat, comme avant."""
-        if self.en_pot or nom == "bois":
-            return self.mycelium.data[r][c]
-        return self.reseaux[nom][r][c]
+        return self.grille_du_reseau(nom)[r][c]
+
+    def grille_du_reseau(self, nom: str) -> list[list[float]]:
+        """La carte que lit `reseau_au_plot`, à lire seulement."""
+        return self.mycelium.data if self.en_pot or nom == "bois" else self.reseaux[nom]
 
     @property
     def bonus_phosphore(self) -> float:
@@ -94,7 +96,13 @@ class UptakeMixin:
 
     def facteurs_sol(self, r: int, c: int) -> FacteursSol:
         """Les facteurs du sol au plot (r, c), lus sans rien écrire."""
-        micro_norm = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_EFFECT_REF)
+        if not (0 <= r < self.rows and 0 <= c < self.cols):     # le bord d'un pot
+            vie = structure = ph_local = epaisseur = lumiere = 0.0
+        else:
+            vie, structure = self.microbiome.data[r][c], self.structure_sol.data[r][c]
+            ph_local, epaisseur = self.ph.data[r][c], self.epaisseur_sol.data[r][c]
+            lumiere = self.lumiere.data[r][c]
+        micro_norm = min(1.0, vie / MICROBE_EFFECT_REF)
         # Asphyxie palier 1 (§2.3 b, doux & RÉVERSIBLE) : au-dessus de HUM_EXCES, le
         # sol gorgé devient anoxique → les racines boivent mal → l'uptake de TOUT
         # baisse ∝ l'excès courant (≠ mémoire : se lève dès que le sol s'assèche).
@@ -106,12 +114,10 @@ class UptakeMixin:
         # racinaire (l'uptake résiduel descend jusqu'à STRUCT_UPTAKE_MIN en sol totalement
         # tassé). On plie les deux dans `asphyxie`, appliqué à l'uptake eau ET au besoin
         # N/P/K → la modulation se propage partout.
-        asphyxie = facteur_asphyxie(self.eau_et_air(r, c),
-                                    self.structure_sol.at_plot(r, c))
+        asphyxie = facteur_asphyxie(self.eau_et_air(r, c), structure)
         # ④ LOCKOUT pH : le besoin est aussi modulé par la cloche dispo(ph, nut) — un
         # nutriment EN STOCK n'est pas forcément ASSIMILABLE (P bloqué hors zone
         # neutre, N peu sensible). Module un FLUX, pas la plante (philo #2).
-        ph_local = self.ph.at_plot(r, c)
         # ACCÈS NPK PAR L'ÉPAISSEUR (D57 ①b) : un sol PROFOND met une plus grande PART
         # de son stock N/P/K à disposition (plus de volume de sol prospecté par les
         # racines). Lit `epaisseur_sol` du tick PRÉCÉDENT (uptake étape 8 AVANT
@@ -125,9 +131,8 @@ class UptakeMixin:
         # plafonne par le STOCK réel (un sol pauvre ne fait pas de miracle même épais).
         # L'épaisseur ATTÉNUE la carence sur sol humifère profond, elle ne la SUPPRIME
         # pas. Flux du sol, pas la plante (philo #2). PLAFONNÉ, jamais infini.
-        ep_uptake = 1.0 + EPAISSEUR_NPK_BONUS * min(
-            1.0, self.epaisseur_sol.at_plot(r, c) / EPAISSEUR_NORM_REF)
-        return FacteursSol(asphyxie, 0.5 + self.lumiere.at_plot(r, c) * 0.5,
+        ep_uptake = 1.0 + EPAISSEUR_NPK_BONUS * min(1.0, epaisseur / EPAISSEUR_NORM_REF)
+        return FacteursSol(asphyxie, 0.5 + lumiere * 0.5,
                            1.0 + micro_norm * UPTAKE_MICRO_BONUS,
                            (dispo(ph_local, "N"), dispo(ph_local, "P"), dispo(ph_local, "K")),
                            ep_uptake, self.reseau_au_plot(r, c))

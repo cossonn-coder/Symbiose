@@ -105,4 +105,6 @@ class VieMacroMixin:
     def category_density(self, category: str, r: int, c: int) -> float:
         """Densité agrégée d'une catégorie = somme des densités des espèces membres.
         Remplace la lecture directe `populations["ravageur"].at_plot(...)`."""
-        return sum(pf.at_plot(r, c) for pf in self.category_fields(category))
+        if not (0 <= r < self.rows and 0 <= c < self.cols):     # même forme que la tuile
+            return 0.0
+        return sum([pf.data[r][c] for pf in self.category_fields(category)])

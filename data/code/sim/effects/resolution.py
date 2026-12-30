@@ -45,7 +45,7 @@ def _alive_in_radius(tile, plant, radius):
     nearby = set(tile.plots_within_radius(*plant.position, radius))
     return [p for p in tile.plants
             if p is not plant and p.is_alive
-            and (p.position in nearby or any(fp in nearby for fp in p.foliar_plots))]
+            and (p.position in nearby or not nearby.isdisjoint(p.foliar_plots))]
 
 def _clamp_rondelle(tile, variable, delta, max_val=3):
     current = tile.get_rondelle_count(variable)

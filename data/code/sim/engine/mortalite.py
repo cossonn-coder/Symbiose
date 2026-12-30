@@ -403,14 +403,18 @@ class MortaliteMixin:
         """Un conflit est périmé (élaguable) dès qu'une de ses plantes est morte OU
         que le chevauchement litigieux a disparu (les plots ne sont plus co-occupés
         dans la couche du conflit). Lecture seule — ne modifie aucune plante."""
-        if any(not p.is_alive for p in c.plants):
-            return True
-        get_plots = ((lambda p: p.foliar_plots) if c.conflict_type == "foliar"
-                     else (lambda p: p.root_plots))
+        for p in c.plants:
+            if not p.is_alive:
+                return True
+        foliaire = c.conflict_type == "foliar"
+        empreintes = [p.foliar_plots if foliaire else p.root_plots for p in c.plants]
         for plot in c.plots:
-            occupants = sum(1 for p in c.plants if plot in get_plots(p))
-            if occupants >= 2:
-                return False   # au moins un plot litigieux reste co-occupé
+            occupants = 0
+            for empreinte in empreintes:
+                if plot in empreinte:
+                    occupants += 1
+                    if occupants >= 2:
+                        return False   # au moins un plot litigieux reste co-occupé
         return True
 
     def _winter_transition(self, tile, eco, week: int) -> list[str]:

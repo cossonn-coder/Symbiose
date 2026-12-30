@@ -115,13 +115,13 @@ class SegmentsVue:
                       round(d[2] * 1000) / 1000],
                      round(lg * 100) / 100, round(ep * 100) / 100)
             neuf[id(s)] = e
-            ajoute({
-                "parent": s.parent,
+            ajoute({                         # clés dans l'ordre où le JSON les trie
+                "age_weeks": s.age_weeks,
                 "base": e[5],
                 "dir": e[6],
-                "length_cm": e[7],
-                "thickness_cm": e[8],
-                "age_weeks": s.age_weeks,
                 "is_apex": s.is_apex,
+                "length_cm": e[7],
+                "parent": s.parent,
+                "thickness_cm": e[8],
             })
         return out

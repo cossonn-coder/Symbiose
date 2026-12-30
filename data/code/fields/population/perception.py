@@ -7,6 +7,7 @@ avec leurs constantes propres. Extrait de `population.py` (scission /refactor
 """
 import heapq
 from dataclasses import dataclass
+from functools import lru_cache
 
 from fields.noise import _hash_noise
 from fields.fongique import REGISTRE_FONGIQUE
@@ -155,6 +156,13 @@ def est_peinte(field: PopulationField) -> bool:
     return any(d >= SEUIL_PRESENCE for row in field.data for d in row)
 
 
+@lru_cache(maxsize=512)
+def _tirages(seed: int, salt: int, rows: int, cols: int) -> list[list[float]]:
+    """Le tirage de chaque parcelle pour une espèce : ni la semaine ni le jardin n'y entrent,
+    il ne sort donc qu'une fois par partie (relève des vivaces ⑦). À lire seulement."""
+    return [[_hash_noise(seed, salt, r, c) for c in range(cols)] for r in range(rows)]
+
+
 def peindre_presence(field: PopulationField, seed: int) -> list[SpriteSample]:
     """
     Sprites PEINTS d'une espèce sur une tuile (conception PERF VUE §3.5) :
@@ -172,13 +180,14 @@ def peindre_presence(field: PopulationField, seed: int) -> list[SpriteSample]:
     if spec.name in NON_PEINTS or spec.category in CATEGORIES_NON_PEINTES:
         return []
     candidats = []
+    places = None
     for r, ligne in enumerate(field.data):
         if max(ligne) < SEUIL_PRESENCE:         # le cas courant : personne sur ce rang
             continue
-        for c, d in enumerate(ligne):
-            if d >= SEUIL_PRESENCE:
-                candidats.append((int(d / DENSITE_PAR_SPRITE),
-                                  _hash_noise(seed, spec.salt, r, c), r, c, d))
+        if places is None:
+            places = _tirages(seed, spec.salt, field.rows, field.cols)
+        candidats += [(int(d / DENSITE_PAR_SPRITE), h, r, c, d)
+                      for c, (d, h) in enumerate(zip(ligne, places[r])) if d >= SEUIL_PRESENCE]
     if not candidats:
         return []
     candidats.sort(reverse=True)

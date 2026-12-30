@@ -67,7 +67,7 @@ class GridField:
         return 0.0
 
     def total(self) -> float:
-        return sum(v for row in self.data for v in row)
+        return sum([v for row in self.data for v in row])
 
     def average(self) -> float:
         n = self.rows * self.cols

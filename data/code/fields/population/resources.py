@@ -198,16 +198,12 @@ def _eau_stagnante_grid(eco, tile, plants) -> list[list[float]]:
     hydriques (②③). Sans flaque ni marais → grille nulle (golden NEUTRE)."""
     surf = getattr(eco, "eau_surface", None)
     mem = getattr(eco, "marais_memory", None)
-    g = _zero_grid(eco.rows, eco.cols)
+    rien = _zero_grid(eco.rows, eco.cols)
     if surf is None:                        # robustesse pré-② (jamais en prod)
-        return g
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            lame = min(1.0, surf.at_plot(r, c) / EAU_SURFACE_REF)
-            marais = mem.at_plot(r, c) if mem is not None else 0.0
-            g[r][c] = _clamp01(MOUSTIQUE_SURFACE_W * lame
-                               + MOUSTIQUE_MARAIS_W * marais)
-    return g
+        return rien
+    return [[_clamp01(MOUSTIQUE_SURFACE_W * min(1.0, lame / EAU_SURFACE_REF)
+                      + MOUSTIQUE_MARAIS_W * marais) for lame, marais in zip(*rangs)]
+            for rangs in zip(surf.data, rien if mem is None else mem.data)]
 
 
 @partagee
@@ -219,15 +215,12 @@ def _mare_habitat_grid(eco, tile, plants) -> list[list[float]]:
     grille nulle → golden NEUTRE."""
     surf = getattr(eco, "eau_surface", None)
     mem = getattr(eco, "marais_memory", None)
-    g = _zero_grid(eco.rows, eco.cols)
+    rien = _zero_grid(eco.rows, eco.cols)
     if surf is None:                        # robustesse pré-② (jamais en prod)
-        return g
-    for r in range(eco.rows):
-        for c in range(eco.cols):
-            lame = min(1.0, surf.at_plot(r, c) / EAU_SURFACE_REF)
-            marais = mem.at_plot(r, c) if mem is not None else 0.0
-            g[r][c] = _clamp01(MARE_HABITAT_W * max(lame, marais))
-    return g
+        return rien
+    return [[_clamp01(MARE_HABITAT_W * max(min(1.0, lame / EAU_SURFACE_REF), marais))
+             for lame, marais in zip(*rangs)]
+            for rangs in zip(surf.data, rien if mem is None else mem.data)]
 
 
 # ---------------------------------------------------------------------------
@@ -356,7 +349,7 @@ def _soil_food_grid(eco, tile, plants) -> list[list[float]]:
     # tous les modules sont chargés → `sys.modules` cache l'import, coût nul.
     from fields.ecofields.constants import MICROBE_RHYTHM_REF
     return [[_clamp01(0.5 * min(1.0, vie / MICROBE_RHYTHM_REF)
-                      + 0.5 * min(1.0, (sum(p.masse for p in parcelles) + humus) / OM_REF))
+                      + 0.5 * min(1.0, (sum([p.masse for p in parcelles]) + humus) / OM_REF))
              for vie, parcelles, humus in zip(*lignes)]
             for lignes in zip(eco.microbiome.data, eco.litiere, eco.om_active.data)]
 
@@ -409,7 +402,7 @@ def _litter_grid(eco, tile, plants) -> list[list[float]]:
     """Litière de SURFACE en décompo d'un plot (doc §2) = Σ masses des parcelles
     HORS `fruit` (le fruit a son propre signal d'attraction), normalisée. Ressource
     détritivore : nourrit la limace (préférence) — réutilisée par le cloporte (④d)."""
-    return [[min(1.0, sum(p.masse for p in parcelles if p.tissu != "fruit") / LITTER_REF)
+    return [[min(1.0, sum([p.masse for p in parcelles if p.tissu != "fruit"]) / LITTER_REF)
              for parcelles in ligne] for ligne in eco.litiere]
 
 
@@ -506,7 +499,10 @@ def _ravageur_grid(eco, tile, plants) -> list[list[float]]:
     proie précise (`_espece_grid`, ci-dessous) et ne lisent plus cet agrégat. Seule
     la syrphe_larve (pont ⑤) le réutilise comme proie : généraliste, elle prédate
     l'ensemble des ravageurs (doc §4 « ponts inchangés »)."""
-    return [[eco.category_density("ravageur", r, c) for c in range(eco.cols)]
+    champs = eco.category_fields("ravageur")         # `category_density`, un rang à la fois
+    if not champs:
+        return _zero_grid(eco.rows, eco.cols)
+    return [[sum(x) for x in zip(*(champ.data[r] for champ in champs))]
             for r in range(eco.rows)]
 
 

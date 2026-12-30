@@ -28,7 +28,7 @@ from __future__ import annotations
 from fields import (sample_foragers, build_pollinator_registry,
                     POLLINATOR_NAMES)
 from fields.foragers import effectif
-from fields.population import poids_floral
+from fields.population import fleurs_de, poids_de_fleur
 
 # Butineurs cloués par le vent (sprint VENT ⑤, §5.3). Au-delà d'un vent local
 # soutenu, l'abeille/le syrphe ne tient plus en vol et cesse de butiner → le dépôt
@@ -49,10 +49,10 @@ def _forager_wind_factor(vent_local: float) -> float:
     return max(FORAGER_WIND_FLOOR, 1.0 - vent_local / FORAGER_WIND_STOP)
 
 
-def _build_flower_maps(plants, rows, cols, attractivite, defaut, pollen_vibre=None,
+def _build_flower_maps(fleurs, rows, cols, attractivite, defaut, pollen_vibre=None,
                        pref_couleur=None):
     """Construit, pour UN type de pollinisateur, la « carte des fleurs » perçue
-    (floraison conspécifique × attractivité du type × nectar d'espèce — ou pollen
+    (`fleurs` = [(plante, fleur)], `fleurs_de` ; floraison conspécifique × attractivité du type × nectar d'espèce — ou pollen
     vibré, D111 ⑦ : `poids_floral`, même source que le champ) ET l'index
     plot→plantes pour appliquer les dépôts.
 
@@ -69,8 +69,8 @@ def _build_flower_maps(plants, rows, cols, attractivite, defaut, pollen_vibre=No
     """
     species_grids: dict = {}
     plants_at: dict = {}
-    for p in plants:
-        contrib = poids_floral(p, attractivite, defaut, pollen_vibre, pref_couleur)
+    for p, fleur in fleurs:
+        contrib = poids_de_fleur(fleur, attractivite, defaut, pollen_vibre, pref_couleur)
         if contrib <= 0.0:
             continue
         key = p.plant_class.name
@@ -123,13 +123,14 @@ class ButineurMixin:
         fraîche)."""
         registre = {ps.name: ps for ps in build_pollinator_registry()}
         agents_all = []
+        fleurs = fleurs_de(tile.plants)
         for name in POLLINATOR_NAMES:
             field = eco.populations.get(name) if eco.populations else None
             ps = registre.get(name)
             if field is None or ps is None or effectif(field, ps.forager) <= 0:
                 continue                     # personne en vol : inutile de compter les fleurs
             species_grids, plants_at = _build_flower_maps(
-                tile.plants, eco.rows, eco.cols,
+                fleurs, eco.rows, eco.cols,
                 ps.attractivite, ps.attractivite_defaut, ps.pollen_vibre,
                 ps.pref_couleur)
             if not species_grids:

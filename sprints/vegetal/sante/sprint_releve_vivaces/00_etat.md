@@ -13,7 +13,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | joué AVANT le 05 | `08_apres_dix_ans.md` | **re-figé** `cb09c404…` → `04c5c9cd…` ; population et vigueur INCHANGÉES | fait (2026-12-30), **visé non atteint : 29 vivaces sur 36 l'an 25, il manque des clairières** |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ (golden, population, vigueur) | fait (2026-12-30), **EX-10 non tenue graine 42, depuis le 01** |
 | 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
-| 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ | à faire |
+| 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ (golden, population, vigueur, image du pont) | fait (2026-12-30), **EX-2 tenue sur dix ans (1,08), pas sur la dixième année (1,24)** |
 
 **Le 03 passe aussi avant le 01** (décidé à la relecture du 02, 2026-12-25) : depuis le frein, un seul gel de printemps tue tous les bambous et presque tous les trèfles d'un jardin (graine 2026), souche comprise. Le 01 ne peut pas se régler sur un jardin que le gel vide.
 
@@ -451,8 +451,69 @@ et dans `bancs` `test_acces_gestes`, `test_liane_relais`, `test_nucleation`, `te
 - **À savoir au jardin** : bêcher le bord arrête les touffes, pas les graines. Une ortie peut donc revenir de l'autre côté de l'allée.
 - **EX-10, graine 42** : lors d'un printemps sans pluie, la moitié des petites plantes à racines courtes a soif en même temps que les arbres, plus avant eux. Des pieds ajoutés à l'ouverture restent frais plus longtemps.
 
+## Tronçon 07 : fait (2026-12-30)
+**EX-2 : tenue sur les dix ans, NON tenue sur la dixième année.** Le visé (1,12) n'est pas atteint. Rapport du temps processeur au départ de l'epic (`23e635f8`), monde full, automate éteint :
+| Graine | Dix ans, avant | Dix ans, après | Dixième année, avant | Dixième année, après |
+|---|---|---|---|---|
+| 42 | 1,14 | **1,00** | 1,22 | **1,11** |
+| 7 | 1,29 | **1,17** | 1,44 | **1,35** |
+| 2026 | 1,21 | **1,06** | 1,36 | **1,26** |
+| **Moyenne** | 1,21 | **1,08** | 1,34 | **1,24** |
+
+- « Après » : une partie par graine, 520 semaines depuis l'ouverture, les deux codes sur le même cœur et semaine contre semaine (`mesures/chrono_ex2.py`, option `avec=`).
+- « Avant » est moins sûr : sur dix ans, cœurs différents ; dixième année reprise d'un jardin sauvé à la semaine 468 [une partie chacun]. **Une année reprise flatte le code neuf** : 1,30 au lieu de 1,35 pour la graine 7. L'« avant » de la dixième année est donc plutôt au-dessus de 1,34.
+- Le gain propre au tronçon, mesuré à part : le même jardin coûte **12, 13 et 15 % de moins** la dixième année [graines 42, 7, 2026, 40 semaines, ancien et neuf semaine contre semaine].
+
+**Empreintes INCHANGÉES** : golden `04c5c9cd…`, population `9d1f5b81…`, vigueur 137/137. **L'image du pont est la même au bit près sur 520 semaines depuis l'ouverture**, graines 42, 7 et 2026 ; en delta (la requête du vrai jeu), sur 8 semaines de l'an 10, mêmes graines.
+
+### Le coût, étape par étape
+Dixième année, graine 7 (la pire), ms par semaine [26 semaines, trois codes ensemble, relevé de la pile toutes les 2 ms : lire les rapports, pas les totaux] :
+| Étape | Départ | Avant le 07 | Après |
+|---|---|---|---|
+| Semaine servie, hors JSON | 1310 | 2052 | 1747 |
+| Tick entier | 1097 | 1605 | 1384 |
+| Lumière | 110 | 155 | 113 |
+| Faune | 254 | 204 | 191 |
+| Graines en terre | 61 | 57 | 23 |
+| Décomposition | 74 | 71 | 53 |
+| Prélever et boire | n'existait pas sous cette forme | 314 | 303 |
+| Maladies et accidents | 45 | 132 | 117 |
+| Mémoires des plantes | 52 | 93 | 82 |
+| Butineurs | 26 | 39 | 28 |
+| Image du pont | 178 | 371 | 319 |
+| Journal lu pour le carnet et la maîtrise | 38 | 67 | 25 |
+| JSON | 68 | 143 | 147 |
+
+### Ce qui est accéléré
+1. **Ombres** (`fields/ombre_plantes.py`, neuf) : l'ombre d'une plante se garde d'une semaine à l'autre ; seules celles qui ont bougé sont refaites.
+2. **Graines en terre** (`seedbank.py`) : elles vieillissent quand on y touche, plus toutes chaque semaine.
+3. **Journal** (`evenements.py`) : lu une fois par semaine, plus trois.
+4. **Fleurs** (`registry.py`) : lues une fois par passe, pas une fois par sorte de butineur.
+5. **Carte de l'eau, limites de gel et de chaud, goût des couleurs, place des bêtes** : lus ou tirés une fois.
+6. Une quarantaine de boucles récrites sans appels inutiles (décomposition, faune, maladies, prélèvement, pont).
+
+Un essai par mémoire : `tests/test_vitesse_semaine.py` (pousse, taille, repiquage, arrachage, semis, saison, bâtiment…).
+
+### Ce qui n'est pas tenu, et pourquoi
+- **Le jardin est plus plein** : 387, 405 et 384 plantes l'an 10, contre 317, 182 et 157 au départ. Par plante, une semaine coûte 3,8, 3,4 et 3,5 ms, contre 4,1, 5,5 et 6,8 [l'an 10 de ces parties]. L'exigence compare un jardin vivant à un jardin qui se vidait.
+- **Il ne reste pas de gros poste.** Hors JSON et image, tout est éparpillé. Dernier essai, retiré : garder les racines par étage rapportait 1 % au plus. Une bonne part du temps semble être l'accès à la mémoire : 8 à 13 ms pour une fonction rejouée à part, 27 à 66 en jeu [un seul essai].
+- **À trancher par l'orchestrateur** : (a) accepter 1,24 la dixième année ; (b) juger EX-2 par plante ; (c) ouvrir un vrai chantier (des tableaux de nombres au lieu d'objets), qui dépasse ce tronçon ; (d) attendre D207, moins d'arbres [effet non mesuré]. Seuil laissé tel quel.
+
+### Réglé autrement que prévu
+- Le kickoff visait d'abord le pont : il a rendu un quart de son surcoût, le reste vient du nombre de plantes et du JSON. Je n'ai rien fait qui n'accélère que le format complet : le vrai jeu ne le demande pas.
+- **Rangées lues directement** au lieu de `at_plot` : quatre suites remplacent `at_plot` ou donnent un sol plus petit que la tuile, et cassaient. `at_plot` remis à ces endroits, aucun de ces tests touché.
+- `ReceiverIndex` (`fields/light_index.py`) n'est plus lu par le moteur : gardé pour mémoire.
+
+**Suites** : 218 modules, tous sauf `test_epaisseur_500ans`. Rouges : les six connus, avec les mêmes échecs que l'ancien code. `test_sim_server` 501/501. Aucun C# touché, pas de build. Fichiers sous 400 lignes de code ; à surveiller : `serialize.py` 386, `registry.py` 378.
+
+### À DIRE À NICO
+- **Il ne perd rien** : même jardin, mêmes bêtes, mêmes signes, au bit près.
+- **Il gagne** : une semaine se calcule 12 à 15 % plus vite au bout de dix ans [VM, 40 semaines par graine].
+- **À savoir** : dans un vieux jardin, une semaine coûte encore un quart de plus qu'avant l'epic, parce qu'il y vit deux fois plus de plantes sur deux graines de jardin sur trois.
+
 ## §REPRISE
-**Tronçon 05 fait, relu et commité le 2026-12-30.** EX-10 tranchée : DEC-58 (`epic_sous_sol/dossiers/03_eau.md`), la mesure est précisée, le jeu ne change pas ; détail par `mesures/soif_par_pied.py`. Prochain geste : `07_vitesse.md`, puis `06_vue_godot.md`.
+**Tronçon 07 fait, relu et commité le 2026-12-30.** EX-2 : 1,08 sur dix ans (tenue), 1,24 sur la dixième année (NON tenue, seuil 1,20). Question à Nico : DEC-59 (`epic_sous_sol/dossiers/01_calcul.md`). Prochain geste : sa réponse, puis `06_vue_godot.md`.
+**Tronçon 05 fait, relu et commité le 2026-12-30.** EX-10 tranchée : DEC-58 (`epic_sous_sol/dossiers/03_eau.md`), la mesure est précisée, le jeu ne change pas ; détail par `mesures/soif_par_pied.py`. Suite : le 07, ci-dessus.
 **Tronçon 08 fait, relu et commité le 2026-12-30.** Le visé (30 sur 36 l'an 25) n'est pas atteint : 29, 29, 29. La suite, des clairières, est à concevoir avec Nico après l'epic (D207).
 Tronçons 02, 03, 01 et 04 faits, relus et commités le 2026-12-25 (172 suites et sections rejouées à la relecture du 04). EX-20 et EX-32 à EX-35 tenues à dix ans ; EX-2 tenue sur dix ans (1,18), pas sur la dixième année (1,29).
 **Choix de `/epic`** : ni le seuil ni le jeu ne changent, on accélère (DEC-3) : tronçon neuf `07_vitesse.md`. La forêt au sud, le bambou et la feuille qui nourrit mieux se regardent à la recette, rien n'est réglé dessus.

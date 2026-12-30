@@ -17,7 +17,7 @@ cette passe, plus rien ne change donc l'azote ni la vie d'un sol que la voisine 
 
 from __future__ import annotations
 from fields import EXUDATE_BASE, EXUDATE_OM_SHARE
-from fields.sous_sol import Depots, racines_de, recoit, sous_sol_du_monde, teneur
+from fields.sous_sol import Depots, racines_de, sous_sol_du_monde
 from plants.physiologie import parametres_bilan
 from sim.bilan import K_EXSUD
 from sim.effects import resolve_plant_turn
@@ -128,9 +128,10 @@ class ApportsMixin:
             exudate = EXUDATE_BASE * photo
             sous_sol = depots.sous_sol
             for cellule, poids in racines_de(plant, eco):
-                if not recoit(sous_sol, cellule, "microbiome"):
+                if cellule >= len(sous_sol.lieux):       # hors tuile : pas de vie
                     continue
-                micro_norm = min(1.0, teneur(sous_sol, cellule, "microbiome") / 3.0)
+                chez, r, c = sous_sol.lieux[cellule]
+                micro_norm = min(1.0, chez.microbiome.data[r][c] / 3.0)
                 micro = exudate * (1.0 - EXUDATE_OM_SHARE) * poids * (1.0 - micro_norm)
                 om = exudate * EXUDATE_OM_SHARE * poids
                 depots.ajouter(cellule, "microbiome", micro)

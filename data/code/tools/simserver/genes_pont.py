@@ -18,6 +18,7 @@ Lecture pure → golden neutre.
 from __future__ import annotations
 
 from plants.caracteres import CARACTERES
+from sim.engine.posture_thermique import limites
 from sim.lignee import SEUIL_FIXEE, SEUIL_MELANGEE
 
 # Libellé et sens d'affichage. `germination_thermique` est un ABAISSEMENT de
@@ -102,15 +103,16 @@ def _c(v) -> float | None:
     return None if v is None or v != v or abs(v) == float("inf") else round(v, 1)
 
 
-def plage_thermique(p) -> dict:
+def plage_thermique(p, lims: tuple | None = None) -> dict:
     """PLAGE VIVABLE de la plante en °C (D139 niche thermique ⑤), pour le survol G :
     ses quatre limites EFFECTIVES (espèce + gènes + vécu, `PlantInstance.lim_*`, la
     même source que les dégâts et les signes) et les deux températures qu'elle a
     vécues cette semaine (nuit la plus froide, feuille au jour le plus chaud).
     Chiffres de DEBUG seulement (philo #5) : la vue ne les montre qu'au survol G.
-    `froid` = None pour une espèce que le froid sans gel ne lèse pas. Lecture pure."""
-    return {"gel": _c(p.lim_gel()), "froid": _c(p.lim_froid()),
-            "chaud": _c(p.lim_chaud()), "brulure": _c(p.lim_brul()),
+    `froid` = None pour une espèce que le froid sans gel ne lèse pas. Lecture pure.
+    `lims` = `limites(p)` si l'appelant les a déjà."""
+    gel, froid, chaud, brulure = lims or limites(p)
+    return {"gel": _c(gel), "froid": _c(froid), "chaud": _c(chaud), "brulure": _c(brulure),
             "nuit": _c(p.t_nuit), "feuille": _c(p.t_feuille)}
 
 

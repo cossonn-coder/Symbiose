@@ -51,6 +51,9 @@ from .transpiration import feuillage_present
 MEMOIRE_PHOSPHORE = 0.35
 
 
+_PRISES = ("eau", *RESSOURCES)
+
+
 class Partage:
     """Les demandes d'une semaine (vie du sol, N, P, K), rangées par cellule."""
 
@@ -62,7 +65,8 @@ class Partage:
 
     def _terre(self, cellule: int) -> tuple:
         sol = self.sous_sol.facteurs(cellule)
-        n, p, k = (sol.micro * dispo * sol.epaisseur for dispo in sol.dispo)
+        micro, epaisseur, (n, p, k) = sol.micro, sol.epaisseur, sol.dispo
+        n, p, k = micro * n * epaisseur, micro * p * epaisseur, micro * k * epaisseur
         p *= self.sous_sol.froid(cellule)
         terre = self._cellules[cellule] = (sol.asphyxie, n, p, k, sol.reseau,
                                            self.sous_sol.etages(cellule), [])
@@ -201,7 +205,7 @@ def _ligne(plant, racines, demandes, manques, bu: float) -> str | None:
             recu = [t - d * (1.0 - part) for t, d, part in zip(recu, demande, parts)]
     vie, *npk = recu
     npk = [sum(npk[i::3]) for i in range(3)]
-    pris = " ".join(f"{nom}↓{q:.3f}" for nom, q in zip(("eau", *RESSOURCES), (bu, vie, *npk))
-                    if q >= 0.0005)
+    pris = " ".join([f"{nom}↓{q:.3f}" for nom, q in zip(_PRISES, (bu, vie, *npk))
+                     if q >= 0.0005])
     return (f"    🌿 {plant.name}@{plant.position} ×{len(racines)}plt : {pris}"
             if pris else None)

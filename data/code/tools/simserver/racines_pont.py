@@ -53,8 +53,12 @@ def parts_par_etage(plant, eco) -> list[float]:
     nombre d'étages de la terre où elles sont, puis on répartit chaque paquet."""
     sol = eco.sous_sol.sous_sol
     paquets = [0.0] * 4                       # indice = nombre d'étages, comme `etages_de`
+    chez, etages, lieux = None, 3, sol.lieux         # la même terre, presque toujours
     for cellule, poids in racines_de(plant, eco):
-        paquets[sol.etages(cellule)] += poids
+        voisin = lieux[cellule][0] if cellule < len(lieux) else None
+        if voisin is not chez or voisin is None:
+            chez, etages = voisin, sol.etages(cellule)
+        paquets[etages] += poids
     parts = [0.0] * 3
     for paquet, repartition in zip(paquets[1:], etages_de(plant)[1:]):
         for etage, part in enumerate(repartition):

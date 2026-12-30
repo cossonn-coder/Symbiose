@@ -16,8 +16,8 @@ Lecture : ni plante ni champ n'est modifié.
 """
 from __future__ import annotations
 
-from fields.sous_sol import lire_eau, part_reserve, racines_de
-from fields.sous_sol.eau import etages_dessous
+from fields.sous_sol import lire_eau, racines_de
+from fields.sous_sol.eau import etages_dessous, parts_du_haut
 from sim.semiologie import SOIF_VISIBLE
 
 CHAMPS_EAU = ("eau_haut", "eau_milieu", "eau_fond")
@@ -27,8 +27,7 @@ SOIF_AU_FOND = 0.5       # le fond offre moins de la moitié de ce qu'il peut
 def carte_eau(eco, champ: str, decimales: int) -> list[list[float]]:
     """Un des `CHAMPS_EAU` sur toute la tuile, rang par rang."""
     if champ == "eau_haut":
-        return [[round(part_reserve(eco, r, c), decimales) for c in range(eco.cols)]
-                for r in range(eco.rows)]
+        return [[round(part, decimales) for part in rang] for rang in parts_du_haut(eco)]
     milieu, fond = etages_dessous(eco.profil)[:2]
     etage, reserve = ((eco.mm_milieu, milieu) if champ == "eau_milieu"
                       else (eco.mm_fond, fond))

@@ -530,7 +530,7 @@ class PlantBase(ABC):
     def canopy_radius_at(cls, inst: "PlantInstance") -> float:
         if cls.procedural_growth:
             return inst.footprint_value("canopy_r")
-        st = inst.stage
+        st = cls.growth_stages[inst.current_stage]
         return st.canopy_radius if st.canopy_radius is not None \
             else STRATE_DEFAULTS[st.strate]["canopy_r"]
 
@@ -538,7 +538,7 @@ class PlantBase(ABC):
     def root_radius_at(cls, inst: "PlantInstance") -> float:
         if cls.procedural_growth:
             return inst.footprint_value("root_r")
-        st = inst.stage
+        st = cls.growth_stages[inst.current_stage]
         return st.root_radius if st.root_radius is not None \
             else STRATE_DEFAULTS[st.strate]["root_r"]
 

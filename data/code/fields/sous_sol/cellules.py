@@ -390,9 +390,9 @@ def moyenne_racines(plante, eco, lire, hors: float = 0.0) -> float:
     racines = racines_de(plante, eco)
     sol = eco.sous_sol.sous_sol
     total = 0.0
+    lieux = sol.lieux
     for cellule, poids in racines:
-        chez, r, c = sol.adresse(cellule)
-        total += poids * (hors if chez is None else lire(chez, r, c))
+        total += poids * (lire(*lieux[cellule]) if cellule < len(lieux) else hors)
     return total
 
 
@@ -401,4 +401,14 @@ def reseau_sous_racines(plante, eco, nom: str = "racines") -> float:
     leurs poids : tuile voisine, allée et ceinture comprises."""
     racines = racines_de(plante, eco)
     sol = eco.sous_sol.sous_sol
-    return sum(poids * sol.reseau(cellule, nom) for cellule, poids in racines)
+    lieux, hors, vus = sol.lieux, sol.hors, []
+    n, chez, grille = len(lieux), None, None            # `SousSol.reseau`, sans l'appel
+    for cellule, poids in racines:
+        if cellule >= n:
+            vus.append(poids * hors[cellule - n]["reseaux"][nom])
+            continue
+        la, r, c = lieux[cellule]
+        if la is not chez:
+            chez, grille = la, la.grille_du_reseau(nom)
+        vus.append(poids * grille[r][c])
+    return sum(vus)

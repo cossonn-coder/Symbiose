@@ -61,10 +61,9 @@ def tick_thermique(eco, saison: str, nebulosite: float = 0.0) -> None:
     facteur_nebul = 1.0 - K_NEBUL_DIURNE * nebulosite
     t_sol = eco.temperature_sol
     for r in range(eco.rows):
-        for c in range(eco.cols):
-            t_air    = eco.temperature.data[r][c]
-            lum      = eco.lumiere.at_plot(r, c)
-            hum_norm = min(1.0, eco.humidite.at_plot(r, c) / 3.0)
+        for c, (t_air, lum, hum) in enumerate(zip(eco.temperature.data[r], eco.lumiere.data[r],
+                                                  eco.humidite.data[r])):
+            hum_norm = min(1.0, hum / 3.0)
             lit_norm = min(1.0, eco.om_fresh_at(r, c) / LITIERE_REF)
             cible = (t_air + GAIN_SOLAIRE * lum * intensite * facteur_nebul
                      - REFROID_EVAP * hum_norm
@@ -78,7 +77,7 @@ def _couvert_nuit(eco, r: int, c: int) -> float:
     ci-dessous). La paille est le geste `pailler` (`eco.paillage`, 0,6 par dose, relève des
     vivaces ③, EX-39) : la notice de `t_min_nuit_at` la promettait, elle n'y était pas."""
     return min(1.0, eco.om_fresh_at(r, c) / LITIERE_REF + eco.snow
-               + eco.couvert_at(r, c) + eco.paillage.at_plot(r, c))
+               + eco.couvert_at(r, c) + eco.paillage.data[r][c])
 
 
 def t_min_nuit_at(eco, r: int, c: int, t_air: float, nebulosite: float) -> float:

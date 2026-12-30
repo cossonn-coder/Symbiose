@@ -11,8 +11,8 @@ milieu). On stocke `eco.vent` (GridField, force locale ∈ [0, 1+]) lu par
 l'évaporation (③ remplace la masse d'air uniforme du ②) et le wind chill (§5.5).
 
 PERF (§7B, CONTRAINTE #1) — deux leviers OBLIGATOIRES, sinon ce tronçon double le
-poste le plus cher (`_point_in_capsule`, déjà 35 % du tick) :
-  1. MUTUALISATION : la capsule d'abri RÉUTILISE `_point_in_capsule` de `light.py`
+poste le plus cher (`_dans_capsule`, déjà 35 % du tick) :
+  1. MUTUALISATION : la capsule d'abri RÉUTILISE `_dans_capsule` de `light.py`
      et le même SCATTER par bbox (D32) — chaque obstacle ne visite que les plots de
      sa boîte englobante, pas toute la grille.
   2. CACHE : `eco.vent` ne dépend que de (obstacles, direction du vent). Les
@@ -31,7 +31,7 @@ import math
 
 from constants import PLOT_CM
 from fields.grids import GridField
-from fields.light import _point_in_capsule
+from fields.light import _dans_capsule
 from fields.peripherie import obstacles_abri
 from fields.ecofields.constants import (
     ABRI_HAUTEUR_MIN_CM, ABRI_PORTEE_HAUTEUR, ABRI_REDUCTION_MAX,
@@ -122,7 +122,7 @@ def compute_abri(eco, plants, house, tile_origin,
     depuis le dernier appel, on NE recalcule PAS le facteur — on se contente de
     re-multiplier le facteur figé par `wind_force` (régime permanent → coût ≈ 0).
 
-    MUTUALISATION (§7B, levier 1) : capsule = `_point_in_capsule` de `light.py`,
+    MUTUALISATION (§7B, levier 1) : capsule = `_dans_capsule` de `light.py`,
     scatter par bbox (D32) — chaque obstacle ne visite que sa boîte englobante.
 
     `ceinture` (②) : les 4 secteurs de périphérie ou None. Un secteur boisé/rocheux
@@ -132,7 +132,7 @@ def compute_abri(eco, plants, house, tile_origin,
 
     PURE écriture de `eco.vent`/`eco.turbulence` (philo #2 : aucune plante touchée ;
     flux → contrainte). Déterministe, zéro RNG. À facteur figé (cache), aucun appel à
-    `_point_in_capsule` → le poste cher reste sauté en régime permanent.
+    `_dans_capsule` → le poste cher reste sauté en régime permanent.
     """
     rows, cols = eco.vent.rows, eco.vent.cols
     obs = _obstacles(plants, house, tile_origin, ceinture, batis)
@@ -179,6 +179,8 @@ def _build_facteur(obs, rows, cols, gx, gy):
     facteur = [[1.0] * cols for _ in range(rows)]
     turbulence = ([[1.0] * cols for _ in range(rows)]
                   if any(o[4] is not None for o in obs) else None)
+    centres = [[(c, c * PLOT_CM + PLOT_CM / 2, r * PLOT_CM + PLOT_CM / 2)
+                for c in range(cols)] for r in range(rows)]
     for cx, cy, h, rayon, poro in obs:
         portee = h * ABRI_PORTEE_HAUTEUR        # longueur du sillage abrité (∝ hauteur)
         bx = cx + gx * portee                   # extrémité aval de la capsule
@@ -194,12 +196,9 @@ def _build_facteur(obs, rows, cols, gx, gy):
         if c1 > cols - 1: c1 = cols - 1
         if r1 > rows - 1: r1 = rows - 1
         for r in range(r0, r1 + 1):
-            cyp = r * PLOT_CM + PLOT_CM / 2
             frow = facteur[r]
-            for c in range(c0, c1 + 1):
-                cxp = c * PLOT_CM + PLOT_CM / 2
-                if not _point_in_capsule(cxp, cyp, cx, cy, gx, gy, portee, rayon):
-                    continue
+            for c, cxp, cyp in _dans_capsule(centres[r][c0:c1 + 1], cx, cy, gx, gy,
+                                             portee, rayon):
                 # Atténuation DÉGRESSIVE le long du sillage : pleine près de
                 # l'obstacle, s'estompe en bout de portée (distance projetée sur l'axe).
                 dist = (cxp - cx) * gx + (cyp - cy) * gy   # avancement dans le sillage

@@ -646,8 +646,9 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
         traceur ne s'arme jamais) ⇒ renvoie EXACTEMENT `allelopathie.at_plot(r, c)`
         ⇒ ②/③ bit-identiques au pré-④. Court-circuit rapide quand le plot n'est pas
         fatigué (cas du repos). Pure lecture, zéro RNG."""
-        ambiant = self.allelopathie.at_plot(r, c)
-        auto = self.autotox.at_plot(r, c)
+        if not (0 <= r < self.rows and 0 <= c < self.cols):
+            return 0.0
+        ambiant, auto = self.allelopathie.data[r][c], self.autotox.data[r][c]
         if auto > 0.0 and self.autotox_espece[r][c] is plant_class:
             return ambiant + auto
         return ambiant
@@ -658,9 +659,9 @@ class EcoFields(MatiereOrganiqueMixin, HydrologieMixin, RuissellementMixin,
         (que ressent la croissance/Vigueur) : c'est une grandeur stable pour les
         lecteurs qui veulent une fertilité agrégée (soil_memory, vitalité,
         succession) → seuils/normalisations historiques intacts en FORME."""
-        return (self.n.at_plot(r, c)
-                + self.p.at_plot(r, c)
-                + self.k.at_plot(r, c)) / 3.0
+        if not (0 <= r < self.rows and 0 <= c < self.cols):
+            return 0.0
+        return (self.n.data[r][c] + self.p.data[r][c] + self.k.data[r][c]) / 3.0
 
     # --- Météo ---
 

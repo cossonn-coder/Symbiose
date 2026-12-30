@@ -58,16 +58,16 @@ def tick_mycelium(eco) -> None:
                         for r in range(eco.rows)]
     for r in range(eco.rows):
         for c in range(eco.cols):
-            substrat = eco.bois_semaine[r][c] + MYCEL_OM_POIDS * eco.om_active.at_plot(r, c)
+            substrat = eco.bois_semaine[r][c] + MYCEL_OM_POIDS * eco.om_active.data[r][c]
             substrat_norm = min(1.0, substrat / MYCEL_SUBSTRAT_REF)
             epuisement = 1.0 - substrat_norm
-            humidite_norm = min(1.0, eco.humidite.at_plot(r, c) / 3.0)
+            humidite_norm = min(1.0, eco.humidite.data[r][c] / 3.0)
             secheresse = 1.0 - humidite_norm
-            fenetre_temp = bell(eco.temperature_sol.at_plot(r, c),
+            fenetre_temp = bell(eco.temperature_sol.data[r][c],
                                 MYCEL_TEMP_OPT, MYCEL_TEMP_TOL)
 
             croissance = MYCEL_K_G * substrat_norm * humidite_norm * fenetre_temp
-            declin = MYCEL_K_D * mycel.at_plot(r, c) * (secheresse + epuisement)
+            declin = MYCEL_K_D * mycel.data[r][c] * (secheresse + epuisement)
             mycel.set(r, c, mycel.data[r][c] + croissance - declin)  # clampe [0,1]
 
             # Rôle LIANT (②, §2.1) : la glomaline sécrétée par le réseau agrège

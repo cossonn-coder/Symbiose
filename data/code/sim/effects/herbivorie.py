@@ -186,17 +186,21 @@ def herbivorie_atteinte(plant, eco, sommes: dict, saison: str) -> list:
         g = sommes.get(rav.nom)
         if g is None or not _actif(rav, plant, saison):
             continue
-        att = rav.atteinte(plant)
-        if att <= 0.0:
+        menu = part_menu(rav.nom, plant.plant_class)
+        if menu <= 0.0:
             continue
         champ = _champ(eco, rav)
         acc = 0.0
-        for (r, c) in plots:
-            d = champ.at_plot(r, c)
-            s = g.get((r, c), 0.0)
-            if d > 0.0 and s > 0.0:
-                acc += min(1.0, K_HERB * d / s)
-        part = att * acc / len(plots) * part_menu(rav.nom, plant.plant_class)
+        for plot in plots:
+            d = champ.at_plot(*plot)
+            if d > 0.0:
+                s = g.get(plot, 0.0)
+                if s > 0.0:
+                    x = K_HERB * d / s
+                    acc += x if x < 1.0 else 1.0
+        if acc <= 0.0:                    # aucune de ces bêtes sur elle : le cas courant
+            continue
+        part = rav.atteinte(plant) * acc / len(plots) * menu
         defol += rav.feuille * part
         sucres += rav.sucres * part
     if defol <= 0.0 and sucres <= 0.0:

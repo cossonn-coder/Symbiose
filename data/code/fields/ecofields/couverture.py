@@ -21,7 +21,6 @@ du stade — aucune décision de gameplay ici.
 
 from __future__ import annotations
 
-from plants.base import _plots_in_radius
 
 # Strates qui comptent dans la couverture au SOL. Les strates moyenne/haute/
 # grimpante forment le volume aérien (déjà géré par la lumière verticale) — elles
@@ -35,7 +34,7 @@ class CouvertureMixin:
     def tick_couverture(self, plants: list, saison: str | None = None) -> None:
         """Recalcule `couverture_sol` : pour chaque plante VIVANTE de strate `sol`
         ou `basse`, stampe sa densité de feuillage sur les plots de son empreinte au
-        sol (`_plots_in_radius` sur `canopy_r`) et accumule. Le champ (créé à
+        sol (`foliar_plots`, son disque de canopée) et accumule. Le champ (créé à
         `max_val=1.0`) écrête automatiquement chaque `add` à [0,1] → pas de clamp final.
 
         Recalcul COMPLET chaque tick (repart de 0) : la couverture suit fidèlement la
@@ -57,9 +56,8 @@ class CouvertureMixin:
             density = cls.foliage_density_at(p, saison)
             if density <= 0.0:
                 continue
-            radius = cls.canopy_radius_at(p)
-            for (r, c) in _plots_in_radius(p.x_cm, p.y_cm, radius):
-                # `_plots_in_radius` peut déborder de la grille (empreinte en bord de
+            for (r, c) in p.foliar_plots:       # son disque de canopée, déjà gardé par la plante
+                # Il peut déborder de la grille (empreinte en bord de
                 # tuile) → on filtre (add() indexe `data[r][c]` sans garde de bornes).
                 if 0 <= r < cov.rows and 0 <= c < cov.cols:
                     cov.add(r, c, density)

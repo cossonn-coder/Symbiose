@@ -11,6 +11,7 @@ from fields.fleurs_lisiere import ajouter_nourriture
 from fields.foragers import ForagerParams
 from fields.lifecycle import LifeCycleBridge
 from fields.faune_encyclo import encyclo_meta
+from fields.population.lectures import partagee
 from fields.population.constants import _zero_grid, FLOWER_REF
 from fields.population.spec import TrophicSpec, PollinatorSpec
 from plants.caracteres import FAMILLES_ANTHERES_PORICIDES
@@ -424,19 +425,43 @@ def poids_floral(p, attractivite: dict, defaut: float,
       - × préférence de couleur du type (`pref_couleur`, `plants/couleurs.py`).
     Fondateur neutre (gènes au neutre, espèce sans axe ou type aveugle) ⇒ la
     valeur d'avant le tronçon, à la préférence de couleur près."""
-    if not p.is_alive or p.floraison <= 0.0:
+    if p.floraison <= 0.0 or not p.is_alive:      # le cas courant d'abord
         return 0.0
+    return poids_de_fleur(fleur_de(p), attractivite, defaut, pollen_vibre, pref_couleur)
+
+
+def fleur_de(p) -> tuple:
+    """Ce que la fleur d'une plante montre à TOUS les butineurs. Une plante passe devant une
+    dizaine de types la même semaine : ses gènes se lisent une fois (relève des vivaces ⑦)."""
     cls = p.plant_class
-    famille = cls.family
+    return (p.floraison, cls.family, cls.nectar * p.gene("nectar"), p.gene("pollen"),
+            (p.gene("taille_fleur") * p.gene("parfum") * p.gene("guide_nectar")) ** 0.5,
+            cls.axe_couleur, p.gene("couleur_fleur"))
+
+
+def fleurs_de(plantes) -> list[tuple]:
+    """[(plante, `fleur_de`)] de celles qui sont en fleur, dans l'ordre."""
+    return [(p, fleur_de(p)) for p in plantes if p.floraison > 0.0 and p.is_alive]
+
+
+def poids_de_fleur(fleur: tuple, attractivite: dict, defaut: float,
+                   pollen_vibre: dict | None = None,
+                   pref_couleur: tuple | None = None) -> float:
+    """`poids_floral` d'une fleur déjà lue."""
+    floraison, famille, ressource, pollen, attrait, axe, position = fleur
     gout = attractivite.get(famille, defaut)
-    ressource = cls.nectar * p.gene("nectar")
     if pollen_vibre:
-        ressource = max(ressource, pollen_vibre.get(famille, 0.0) * p.gene("pollen"))
+        ressource = max(ressource, pollen_vibre.get(famille, 0.0) * pollen)
     if gout <= 0.0 or ressource <= 0.0:
         return 0.0
-    attrait = (p.gene("taille_fleur") * p.gene("parfum") * p.gene("guide_nectar")) ** 0.5
-    couleur = preference_couleur(cls.axe_couleur, p.gene("couleur_fleur"), pref_couleur)
-    return p.floraison * gout * ressource * attrait * couleur
+    couleur = preference_couleur(axe, position, pref_couleur)
+    return floraison * gout * ressource * attrait * couleur
+
+
+@partagee
+def _fleurs_de_la_tuile(eco, tile, plants) -> list[tuple]:
+    """[(les parcelles sous la plante, `fleur_de`)] : rien qui vieillisse avec elle."""
+    return [(p.foliar_plots, fleur) for p, fleur in fleurs_de(plants)]
 
 
 def _make_nectar_grid(attractivite: dict, defaut: float,
@@ -454,12 +479,12 @@ def _make_nectar_grid(attractivite: dict, defaut: float,
     def _grid(eco, tile, plants) -> list[list[float]]:
         g = _zero_grid(eco.rows, eco.cols)
         en_fleur = False
-        for p in plants:
-            w = poids_floral(p, attractivite, defaut, pollen_vibre, pref_couleur)
+        for parcelles, fleur in _fleurs_de_la_tuile(eco, tile, plants):
+            w = poids_de_fleur(fleur, attractivite, defaut, pollen_vibre, pref_couleur)
             if w <= 0.0:
                 continue
             en_fleur = True
-            for (r, c) in p.foliar_plots:
+            for (r, c) in parcelles:
                 if 0 <= r < eco.rows and 0 <= c < eco.cols:
                     g[r][c] += w
         if en_fleur:                            # sinon elle est déjà nulle

@@ -50,8 +50,18 @@ def hash_gauss(seed: int, week: int, r: int, c: int, k: int = 0) -> float:
     décorrélés. Aucun RNG live (règle de design #3). `k` décale le flux pour
     obtenir plusieurs tirages indépendants au même (semaine, position).
     """
-    u1 = max(1e-9, _hash_noise(seed, week * 2 + k,     r, c))
-    u2 =            _hash_noise(seed, week * 2 + k + 1, r, c)
+    # Les deux tirages sont `_hash_noise(seed, week * 2 + k, r, c)` et le suivant, écrits en
+    # ligne : la place et la graine y entrent une seule fois.
+    lieu = seed ^ (r * 0x6c62272e) ^ (c * 0x517cc1b7)
+    canal = week * 2 + k
+    h = lieu ^ (canal * 0x9e3779b9)
+    h = ((h >> 16) ^ h) * 0x45d9f3b
+    h = ((h >> 16) ^ h) * 0x45d9f3b
+    u1 = max(1e-9, (((h >> 16) ^ h) & 0x7FFFFFFF) / 0x7FFFFFFF)
+    h = lieu ^ ((canal + 1) * 0x9e3779b9)
+    h = ((h >> 16) ^ h) * 0x45d9f3b
+    h = ((h >> 16) ^ h) * 0x45d9f3b
+    u2 = (((h >> 16) ^ h) & 0x7FFFFFFF) / 0x7FFFFFFF
     return math.sqrt(-2.0 * math.log(u1)) * math.cos(2.0 * math.pi * u2)
 
 

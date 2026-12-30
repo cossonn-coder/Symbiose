@@ -86,8 +86,8 @@ class SolMixin:
                 micro = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_RHYTHM_REF)
                 fert  = min(1.0, self.fertilite_index(r, c) / 3.0)
                 om    = min(1.0, (self.om_fresh_at(r, c) +
-                                  self.om_active.at_plot(r, c) +
-                                  self.om_stable.at_plot(r, c)) / 5.0)
+                                  self.om_active.data[r][c] +
+                                  self.om_stable.data[r][c]) / 5.0)
 
                 # Signature des plantes sur ce plot
                 sig = max(-0.2, min(0.2, signatures.get((r, c), 0.0)))
@@ -98,12 +98,12 @@ class SolMixin:
                 target = max(0.0, min(1.0, target))
 
                 # Mémoire rapide (annuelle)
-                fast = self.soil_memory_fast.at_plot(r, c)
+                fast = self.soil_memory_fast.data[r][c]
                 fast += (target - fast) * SOIL_FAST_RATE
                 self.soil_memory_fast.set(r, c, fast)
 
                 # Mémoire profonde (décennale)
-                deep = self.soil_memory_deep.at_plot(r, c)
+                deep = self.soil_memory_deep.data[r][c]
                 deep += (target - deep) * SOIL_DEEP_RATE
                 self.soil_memory_deep.set(r, c, deep)
 
@@ -152,11 +152,13 @@ class SolMixin:
         fertilité (om_active + fertilite), structure (humus), moins la perturbation.
         Bornée [0, 1]. Préfigure la Vigueur (D11) que plantes et joueur puiseront.
         """
-        micro     = min(1.0, self.microbiome.at_plot(r, c) / MICROBE_EFFECT_REF)
-        active    = min(1.0, self.om_active.at_plot(r, c) / OM_ACTIVE_REF)
+        if not (0 <= r < self.rows and 0 <= c < self.cols):
+            return 0.0
+        micro     = min(1.0, self.microbiome.data[r][c] / MICROBE_EFFECT_REF)
+        active    = min(1.0, self.om_active.data[r][c] / OM_ACTIVE_REF)
         fert      = min(1.0, self.fertilite_index(r, c) / 3.0)
-        structure = min(1.0, self.om_stable.at_plot(r, c) / 5.0)
-        disturb   = self.disturbance.at_plot(r, c)
+        structure = min(1.0, self.om_stable.data[r][c] / 5.0)
+        disturb   = self.disturbance.data[r][c]
         v = (micro     * VIT_W_MICRO +
              active    * VIT_W_ACTIVE +
              fert      * VIT_W_FERT +

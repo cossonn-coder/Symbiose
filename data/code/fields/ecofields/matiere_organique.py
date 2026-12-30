@@ -17,7 +17,7 @@ from .constants import *          # constantes de calibration écologique
 from .litiere import *            # Parcelle, Structure, TISSU, MATUR_*, COLONISATION_*…
 from .litiere import _fusion_parcelle, _lisser_ages   # helpers privés (hors import *)
 from .litiere import BOIS_DIAM_DEFAUT, facteur_grosseur   # grosseur du bois (⑦bis)
-from .nutriments import (split_miner, cec_norm_at, leach_factor, dispo,   # chimie N/P/K pure
+from .nutriments import (cec_norm_at, leach_factor, dispo,   # chimie N/P/K pure
                          equilibre_roche, recharge)
 from .thermique import microbe_clim_factor as _microbe_clim_factor      # cloche T × humidité (météo→champs ④)
 
@@ -29,7 +29,7 @@ class MatiereOrganiqueMixin:
 
     def om_fresh_at(self, r: int, c: int) -> float:
         """Σ des masses de parcelles du plot = ancien `om_fresh.at_plot(r,c)`."""
-        return sum(p.masse for p in self.litiere[r][c])
+        return sum([p.masse for p in self.litiere[r][c]])
 
     # Celui de toutes les parcelles, `[r][c]`, relevé une fois par semaine (`tick_mycelium`).
     bois_semaine = None
@@ -39,7 +39,7 @@ class MatiereOrganiqueMixin:
         = `bois`/BRF + `substrat` usé de champignons) — pilote la faim d'azote (⑦,
         §2.7). `substrat` reste INERTE tant qu'aucun acteur champignon ne le dépose
         (jamais dans le smoke) → cet accesseur ne voit que le `bois` aujourd'hui."""
-        return sum(p.masse for p in self.litiere[r][c] if p.tissu in FAIM_N_TISSUS)
+        return sum([p.masse for p in self.litiere[r][c] if p.tissu in FAIM_N_TISSUS])
 
     def om_fresh_average(self) -> float:
         """Moyenne par plot de la litière fraîche = ancien `om_fresh.average()`."""
@@ -142,12 +142,15 @@ class MatiereOrganiqueMixin:
         False pour un mini-sol de conteneur, qui n'a pas de roche sous lui.
         """
         eq_n, eq_p, eq_k = equilibre_roche(self.soil_type)
+        humus_n, humus_p, humus_k = (NPK_RELEASE["humus"][nut] for nut in "NPK")
+        haut_n, haut_p, haut_k = self.n.max_val, self.p.max_val, self.k.max_val
         worms = self.populations["lombric"] if self.populations else None
         for r in range(self.rows):
             # Rangs lus en direct : ces champs ont tous la forme de la tuile.
             vie, ph, hum, t_sol = (self.microbiome.data[r], self.ph.data[r],
                                    self.humidite.data[r], self.temperature_sol.data[r])
             marais, drainage = self.marais_memory.data[r], self.drainage_last.data[r]
+            rang_n, rang_p, rang_k = self.n.data[r], self.p.data[r], self.k.data[r]
             for c in range(self.cols):
                 micro = min(1.0, vie[c] / MICROBE_RHYTHM_REF)
                 # ④ LOCKOUT pH : l'activité bactérienne suit une cloche autour du
@@ -217,8 +220,10 @@ class MatiereOrganiqueMixin:
                     p.masse  -= d
                     p.age_sem += 1.0
                     fresh_humif += d * humif
-                    dn, dp, dk = split_miner(p.tissu, d * miner)
-                    fresh_n += dn; fresh_p += dp; fresh_k += dk
+                    parts, d = NPK_RELEASE.get(p.tissu) or NPK_RELEASE["humus"], d * miner
+                    fresh_n += d * parts["N"]     # `split_miner`, sans l'appel
+                    fresh_p += d * parts["P"]
+                    fresh_k += d * parts["K"]
                     # (le reste est respiré — perte nette)
                     if p.tissu == "diffus" or p.masse > 1e-9:
                         survivors.append(p)   # `diffus` permanente même à masse 0
@@ -235,10 +240,14 @@ class MatiereOrganiqueMixin:
                 # ratio NPK « humus » moyen (§2.2). Bilan : frais splitté par tissu
                 # + humus splitté → n/p/k (le reste respiré a déjà été ôté).
                 humus_miner = d_active * OM_ACTIVE_MINER + d_stable * OM_STABLE_MINER
-                dn, dp, dk = split_miner("humus", humus_miner)
-                self.n.add(r, c, fresh_n + dn)
-                self.p.add(r, c, fresh_p + dp)
-                self.k.add(r, c, fresh_k + dk)
+                # n0, p0, k0 : ce que le plot contient alors (rien que des apports, donc une
+                # butée en haut seulement), écrit une fois, après lessivage et recharge.
+                n0 = rang_n[c] + (fresh_n + humus_miner * humus_n)
+                p0 = rang_p[c] + (fresh_p + humus_miner * humus_p)
+                k0 = rang_k[c] + (fresh_k + humus_miner * humus_k)
+                n0 = haut_n if n0 > haut_n else n0
+                p0 = haut_p if p0 > haut_p else p0
+                k0 = haut_k if k0 > haut_k else k0
 
                 # Puits microbien : sans carbone frais, les microbes meurent.
                 # famine ∈ [0,1] : nulle si litière abondante, maximale si épuisée.
@@ -265,26 +274,26 @@ class MatiereOrganiqueMixin:
                 facteur_k = 1.0 + (facteur_pluie - 1.0) * LESSIVAGE_K_ATTENUATION
                 # LESSIVAGE LIÉ À L'EAU (D120 ①) : la fraction passive est pondérée par
                 # `drainage_norm` → un sol qui ne draine pas (sec, été) ne perd rien.
-                n0, p0, k0 = self.n.data[r][c], self.p.data[r][c], self.k.data[r][c]
-                self.n.data[r][c] *= leach_factor("N", cn, drainage_norm) ** facteur_pluie
-                self.p.data[r][c] *= leach_factor("P", cn, drainage_norm)
-                self.k.data[r][c] *= leach_factor("K", cn, drainage_norm) ** facteur_k
+                n1, p1, k1 = n0, p0, k0
+                if drainage_norm > 0.0:          # sinon les trois facteurs valent 1
+                    n1 *= leach_factor("N", cn, drainage_norm) ** facteur_pluie
+                    p1 *= leach_factor("P", cn, drainage_norm)
+                    k1 *= leach_factor("K", cn, drainage_norm) ** facteur_k
                 # Ce que l'eau vient d'emporter descend d'un étage. Mesuré, pas recalculé :
                 # la part perdue par le haut est, au bit près, celle que le milieu reçoit.
                 # Le fond d'un pot est percé : l'eau et ses minéraux en sortent.
                 if drainage_norm > 0.0 and not self.en_pot:
-                    deposer(self.mineraux, r, c, (n0 - self.n.data[r][c],
-                                                  p0 - self.p.data[r][c],
-                                                  k0 - self.k.data[r][c]))
+                    deposer(self.mineraux, r, c, (n0 - n1, p0 - p1, k0 - k1))
 
                 # RECHARGE vers l'équilibre de la ROCHE (D120 ①) — APRÈS lessivage, et
                 # avant l'uptake (étape 8 de la boucle) : la plante lit le sol rechargé
                 # du tick, rien ne l'annule entre-temps. Équilibre = `soil_type` (roche),
                 # jamais la valeur initiale du plot. Un sol au-dessus n'est pas rabattu.
                 if recharge_roche:
-                    self.n.data[r][c] = recharge(self.n.data[r][c], eq_n, RECHARGE["N"])
-                    self.p.data[r][c] = recharge(self.p.data[r][c], eq_p, RECHARGE["P"])
-                    self.k.data[r][c] = recharge(self.k.data[r][c], eq_k, RECHARGE["K"])
+                    n1 = recharge(n1, eq_n, RECHARGE["N"])
+                    p1 = recharge(p1, eq_p, RECHARGE["P"])
+                    k1 = recharge(k1, eq_k, RECHARGE["K"])
+                rang_n[c], rang_p[c], rang_k[c] = n1, p1, k1
         if recharge_roche:
             revenir(self.mineraux, self.soil_type)     # le milieu et le fond, plus lentement
 
@@ -300,7 +309,7 @@ class MatiereOrganiqueMixin:
         (aucune mutation) → l'épaisseur SUIT la MO, elle ne la consomme pas
         (anti-double-comptage). Zéro RNG (philo #3)."""
         foisonnement_fresh = sum(
-            p.masse / (1.0 + K_TASSE * p.age_sem) for p in self.litiere[r][c]
+            [p.masse / (1.0 + K_TASSE * p.age_sem) for p in self.litiere[r][c]]
         )
         return (E_FRESH  * foisonnement_fresh
                 + E_ACTIVE * self.om_active.data[r][c]

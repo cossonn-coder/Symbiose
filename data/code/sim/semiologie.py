@@ -267,7 +267,8 @@ def acclimatation(plant, eco, saison) -> float:
     dégât ici — l'acclimatation est continue : la rampe couvre toute la plage utile.
     Plante au génotype nu (expression = EXPR_MIN partout) ⇒ 0 → aucun signe au smoke
     (golden NEUTRE)."""
-    expr_max = max(plant.expression.get(g, EXPR_MIN) for g in ADAPTOGENIC_GENES)
+    expression = plant.expression.get
+    expr_max = max([expression(g, EXPR_MIN) for g in ADAPTOGENIC_GENES])
     return _ramp(expr_max, EXPR_MIN, EXPR_MAX)
 
 

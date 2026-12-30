@@ -109,9 +109,12 @@ class PopulationField(GridField):
             else:
                 if len(predator_fields) == 1:
                     predation = predator_fields[0].data[r]
+                elif len(predator_fields) == 2:      # `sum` de deux nombres = leur somme
+                    a, b = predator_fields
+                    predation = [x + y for x, y in zip(a.data[r], b.data[r])]
                 else:   # `sum` : somme compensée (Python ≥ 3.12), départ entier 0
                     predation = [sum(x) for x in zip(*(pf.data[r] for pf in predator_fields))]
-                survies = [phenology * w * (1.0 - min(1.0, pred_w * p)) * t
+                survies = [phenology * w * (1.0 - (x if (x := pred_w * p) < 1.0 else 1.0)) * t
                            for w, p, t in zip(chaud[r], predation, tranquille[r])]
             self._vivre(r, capacites, survies)
 
@@ -145,33 +148,29 @@ class PopulationField(GridField):
         Les grilles de FAIM (D120 ③, pur rendu) ne font que LIRE ces valeurs."""
         inertia, inertia_decay = self.spec.inertia, self.spec.inertia_decay
         max_val = self.max_val
-        densites, faims, parts = [], [], []
-        for pop, capacite, survie, cp, sp, part in zip(
-                self.data[r], capacites, survies,
-                self._cap_prec[r], self._surv_prec[r], self._part_lieu[r]):
-            cible = capacite * survie
-            # FAIM = la part du DÉCLIN que le lieu explique. La guilde décline
-            # quand sa cible tombe sous elle : (pop − cible)/pop. Cette cible
-            # (capacité × survie) est tombée parce que l'un des deux facteurs a
-            # BAISSÉ : le lieu (nourriture + habitat) ou la survie (froid,
-            # photopériode, prédateurs, perturbation). On impute le déclin au
-            # prorata des baisses relatives de ce tick ; sans baisse nouvelle,
-            # l'imputation précédente tient (la décrue d'une chute passée se
-            # poursuit). Le déclin d'automne (survie) ou sous les crocs n'est
-            # PAS de la faim ; une guilde stable, même rare, n'a pas faim.
-            d_cap = (cp - capacite) / cp if capacite < cp else 0.0
-            d_surv = (sp - survie) / sp if survie < sp else 0.0
-            if d_cap + d_surv > 0.0:
-                part = d_cap / (d_cap + d_surv)
-            parts.append(part)
-            # Inertie ASYMÉTRIQUE (§4) : décrue rapide / montée au rythme calibré.
-            if cible < pop:
-                faims.append((pop - cible) / pop * part)
-                x = pop * inertia_decay + cible * (1.0 - inertia_decay)
-            else:
-                faims.append(0.0)
-                x = pop * inertia + cible * (1.0 - inertia)
-            densites.append(0.0 if x < 0.0 else max_val if x > max_val else x)
+        pops, cibles = self.data[r], [x * s for x, s in zip(capacites, survies)]
+        # FAIM = la part du DÉCLIN que le lieu explique. La guilde décline
+        # quand sa cible tombe sous elle : (pop − cible)/pop. Cette cible
+        # (capacité × survie) est tombée parce que l'un des deux facteurs a
+        # BAISSÉ : le lieu (nourriture + habitat) ou la survie (froid,
+        # photopériode, prédateurs, perturbation). On impute le déclin au
+        # prorata des baisses relatives de ce tick (`dc`, `ds`) ; sans baisse nouvelle,
+        # l'imputation précédente tient (la décrue d'une chute passée se
+        # poursuit). Le déclin d'automne (survie) ou sous les crocs n'est
+        # PAS de la faim ; une guilde stable, même rare, n'a pas faim.
+        # Une grandeur à la fois sur tout le rang (relève des vivaces ⑦) ; avant, une boucle
+        # sur les parcelles, qui ajoutait à trois listes.
+        parts = [dc / (dc + ds) if (dc := (cp - x) / cp if x < cp else 0.0)
+                 + (ds := (sp - s) / sp if s < sp else 0.0) > 0.0 else part
+                 for x, s, cp, sp, part in zip(capacites, survies, self._cap_prec[r],
+                                               self._surv_prec[r], self._part_lieu[r])]
+        faims = [(pop - cible) / pop * part if cible < pop else 0.0
+                 for pop, cible, part in zip(pops, cibles, parts)]
+        # Inertie ASYMÉTRIQUE (§4) : décrue rapide / montée au rythme calibré.
+        neuf, neuf_decrue = 1.0 - inertia, 1.0 - inertia_decay
+        densites = [0.0 if (x := pop * inertia_decay + cible * neuf_decrue if cible < pop
+                            else pop * inertia + cible * neuf) < 0.0
+                    else max_val if x > max_val else x for pop, cible in zip(pops, cibles)]
         self.data[r], self.faim_grid[r], self._part_lieu[r] = densites, faims, parts
         self._cap_prec[r], self._surv_prec[r] = capacites, survies
 

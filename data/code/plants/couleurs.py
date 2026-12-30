@@ -24,6 +24,7 @@ préférence ⇒ facteur 1 exact : rien ne change pour eux.
 """
 
 import math
+from functools import lru_cache
 
 # --- Palette (teinte °, saturation) — valeurs de départ, lisibles par la vue ⑥ ---
 ROUGE      = (0.0, 1.0)
@@ -88,6 +89,7 @@ def preferences(couleurs: tuple, largeur: float) -> tuple | None:
     return (tuple(chroma(c) for c in couleurs), 2.0 * largeur * largeur)
 
 
+@lru_cache(maxsize=4096)      # pure ; une fleur garde sa couleur, dix butineurs la regardent
 def preference_couleur(axe: tuple | None, position: float, pref: tuple | None) -> float:
     """Facteur de préférence d'un butineur (`pref`, cf. `preferences`) pour une
     plante d'axe `axe` placée en `position`. O(nombre de couleurs préférées ≤ 3).

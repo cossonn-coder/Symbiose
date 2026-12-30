@@ -154,9 +154,9 @@ def find_father(mother, plants, tile, eco, seed, week):
     reach2 = pollinator_reach(mother, tile, eco) ** 2
     candidates = []
     for p in plants:
-        if p is mother or not p.is_alive:
+        if p is mother or not species_compatible(mother.plant_class, p.plant_class):
             continue
-        if not species_compatible(mother.plant_class, p.plant_class):
+        if not p.is_alive:
             continue
         if not is_seed_bearing(p):
             continue
@@ -227,6 +227,7 @@ def heredite(mother, father, seed, week) -> tuple:
         cls_p = father.plant_class
         F_enfant, brassage = 0.0, 0.5 * (1.0 - 0.5 * (F_m + father.F))
     genes = {}
+    ecart_brassage, ecart_filet = math.sqrt(brassage), math.sqrt(H_MUT)
     for i, g in enumerate(GENE_NAMES):
         n_m, s_a = neutre(g, cls_m), sigma_a(g, cls_m)
         a_m = mother.gene(g)
@@ -236,8 +237,8 @@ def heredite(mother, father, seed, week) -> tuple:
             base = 0.5 * (a_m + n_m + father.gene(g) - neutre(g, cls_p))
         z1 = hash_gauss(seed, week * 29 + i, r, c, k=4 * i)
         z2 = hash_gauss(seed, week * 29 + i, r + _CANAL_FILET, c, k=4 * i)
-        genes[g] = borne(g, base + s_a * (z1 * math.sqrt(brassage)
-                                          + z2 * math.sqrt(H_MUT)))
+        genes[g] = borne(g, base + s_a * (z1 * ecart_brassage
+                                          + z2 * ecart_filet))
     return genes, F_enfant
 
 

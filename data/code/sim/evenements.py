@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import re
 from collections import namedtuple
+from functools import lru_cache
 
 from plants.catalogue import PLANT_CATALOGUE, PERENNIAL_CATALOGUE
 from sim.lignee import lire_semis   # ressemis d'une graine récoltée (D139 ④), module pur
@@ -226,6 +227,8 @@ def _evenements(log: list[str]):
     flux. Ne PAS toucher : sa stabilité fait passer `test_maitrise_detection`."""
     tile_id = None
     for line in log:
+        if "plt : " in line and "↓" in line:
+            continue                    # ce qu'une plante a bu et mangé : la plupart des lignes
         stripped = line.strip()
         m_tile = _RE_TILE.match(stripped)
         if m_tile:
@@ -268,10 +271,19 @@ def evenements(log: list[str]) -> list[Evenement]:
 
     Pur (aucun effet de bord, aucun RNG). Renvoie une LISTE (≠ générateur) car le
     carnet et ses tests itèrent plusieurs fois dessus."""
+    return list(_lire(tuple(log)))
+
+
+@lru_cache(maxsize=2)
+def _lire(log: tuple) -> list[Evenement]:
+    """`evenements`, lu une fois par journal : le carnet et la maîtrise lisent le même chaque
+    semaine (relève des vivaces ⑦). La clé est le TEXTE entier : une ligne de plus, et il est relu."""
     out: list[Evenement] = []
     tile_id = None
     prises_vues: set[str] = set()       # agrégation des prises : une par bête et par tick
     for line in log:
+        if "plt : " in line and "↓" in line:
+            continue                    # ce qu'une plante a bu et mangé : la plupart des lignes
         stripped = line.strip()
         m_tile = _RE_TILE.match(stripped)
         if m_tile:

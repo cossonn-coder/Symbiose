@@ -50,14 +50,14 @@ class Depots:
     def ecrire(self) -> None:
         """Une écriture par cellule et par champ ; ce qu'elle ne peut recevoir est perdu."""
         for (cellule, champ), quantites in self._apports.items():
-            if not recoit(self.sous_sol, cellule, champ):
-                continue
-            total = fsum(quantites)
             eco, r, c = self.sous_sol.adresse(cellule)
+            total = fsum(quantites) if len(quantites) > 1 else quantites[0]
             if eco is None:
+                if champ not in _HORS:
+                    continue
                 h, cle = self.sous_sol.hors[cellule - len(self.sous_sol.lieux)], _HORS[champ]
                 h[cle] = max(0.0, min(_PLEIN, h[cle] + total))
             elif champ in _LITIERES:
                 eco.deposer_litiere(r, c, _LITIERES[champ], total)
-            else:
-                eco.get_field(champ).add(r, c, total)
+            elif (grille := eco.get_field(champ)) is not None:
+                grille.add(r, c, total)

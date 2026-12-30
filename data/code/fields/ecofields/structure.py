@@ -55,7 +55,7 @@ def tick_structure(eco, plants, pluie_norm: float = 0.0) -> None:
     struct = eco.structure_sol
     for r in range(eco.rows):
         for c in range(eco.cols):
-            lombric_norm = lombric.at_plot(r, c) if lombric else 0.0
+            lombric_norm = lombric.data[r][c] if lombric else 0.0
             pivot   = pivots.get((r, c), 0.0)
             couvert = min(1.0, eco.om_fresh_at(r, c) / LITIERE_REF)
             d = (BIOTURB * lombric_norm

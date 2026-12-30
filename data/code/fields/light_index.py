@@ -71,7 +71,10 @@ class ObstacleIndex:
 
 
 class ReceiverIndex:
-    """Buckets de plots (pas = PLOT_CM) indexant les ÉCHANTILLONS de lumière
+    """GARDÉ POUR MÉMOIRE : plus lu depuis la relève des vivaces ⑦, `fields/ombre_plantes.py`
+    range ses points lui-même.
+
+    Buckets de plots (pas = PLOT_CM) indexant les ÉCHANTILLONS de lumière
     reçue par leur cellule. Miroir de `ObstacleIndex` mais côté RÉCEPTEUR : c'est
     le SCATTER de la boucle reçue (chaque émetteur ne visite que la bbox de sa
     capsule au lieu que chaque échantillon parcoure tous les émetteurs).

@@ -152,6 +152,11 @@ def _f_croissance_allelo(allelo: float, sensibilite: float) -> float:
     return max(0.0, 1.0 - ALLELO_GROWTH_ESC_MAX * sensibilite * rampe)
 
 
+def _part(x: float) -> float:
+    """`x` ramené entre 0 et 1."""
+    return 0.0 if x < 0.0 else 1.0 if x > 1.0 else x
+
+
 class CroissanceMixin:
     def _avancer_stades(self, tile, eco, nebulosite: float = 0.0):
         log = []
@@ -254,7 +259,7 @@ class CroissanceMixin:
             vent_local = eco.vent.at_plot(r, c) if getattr(eco, "vent", None) else 0.0
             # Shade memory : intégration lente de l'ombre vécue
             plant.shade_memory += (1.0 - light - plant.shade_memory) * 0.10
-            plant.shade_memory  = max(0.0, min(1.0, plant.shade_memory))
+            plant.shade_memory  = _part(plant.shade_memory)
             # Drought memory : stress quand humidité < 0.5. Humidité RESSENTIE (D111 ④) :
             # des racines rongées/pourries (`root_herbivory_memory`) n'atteignent plus
             # toute l'eau du plot → `eau_percue` (sim/engine/racines.py). Mémoire 0 ⇒
@@ -277,10 +282,12 @@ class CroissanceMixin:
             # `drought_stress` inchangé (×1.0) → drought_stress reste bit-identique.
             capte = 0.0
             rosee = getattr(eco, "rosee_last", None)
-            if rosee is not None and plant.foliar_plots:
-                capte = sum(rosee.at_plot(fr, fc) for (fr, fc) in plant.foliar_plots
-                            if 0 <= fr < eco.rows and 0 <= fc < eco.cols)
-                capte /= len(plant.foliar_plots)            # rosée MOYENNE sur la canopée
+            feuilles = plant.foliar_plots                   # l'empreinte ne bouge pas ici
+            chez_soi = [(fr, fc) for (fr, fc) in feuilles
+                        if 0 <= fr < eco.rows and 0 <= fc < eco.cols]
+            if rosee is not None and feuilles:
+                capte = sum([rosee.at_plot(fr, fc) for (fr, fc) in chez_soi])
+                capte /= len(feuilles)                      # rosée MOYENNE sur la canopée
             if capte > 0.0 and drought_stress > 0.0:
                 relief = ROSEE_FOLIAIRE_MAX * min(1.0, capte / ROSEE_SURFACE_REF)
                 drought_stress = max(0.0, drought_stress * (1.0 - relief))
@@ -288,12 +295,12 @@ class CroissanceMixin:
             # (demande évapotranspiratoire), pas que le sol. Une GRANDE canopée exposée
             # au vent perd plus d'eau → on MAJORE le stress hydrique du tick ∝ (vent_local
             # × surface foliaire). Borné [0,1]. Vent nul ⇒ terme nul (golden NEUTRE).
-            if drought_stress > 0.0 and vent_local > 0.0 and plant.foliar_plots:
-                leaf_factor = min(1.0, len(plant.foliar_plots) / 5.0)
+            if drought_stress > 0.0 and vent_local > 0.0 and feuilles:
+                leaf_factor = min(1.0, len(feuilles) / 5.0)
                 transpi = WIND_TRANSPI_COEF * min(1.0, vent_local) * leaf_factor
                 drought_stress = min(1.0, drought_stress * (1.0 + transpi))
             plant.drought_memory += (drought_stress - plant.drought_memory) * 0.05
-            plant.drought_memory  = max(0.0, min(1.0, plant.drought_memory))
+            plant.drought_memory  = _part(plant.drought_memory)
             # Asphyxie memory : MIROIR haut de la sécheresse — stress d'excès quand les
             # gros trous se remplissent (au-delà de HUM_EXCES sur l'échelle commune, plus
             # haut au froid : `manque_air`), même intégration lente (ASPHYXIE_MEMORY_LERP
@@ -301,11 +308,11 @@ class CroissanceMixin:
             # Sous le seuil → reste 0.0, aucun effet (§2.3 b, palier 2).
             exces_stress = manque_air(eau_air, t_air)
             plant.asphyxie_memory += (exces_stress - plant.asphyxie_memory) * ASPHYXIE_MEMORY_LERP
-            plant.asphyxie_memory  = max(0.0, min(1.0, plant.asphyxie_memory))
+            plant.asphyxie_memory  = _part(plant.asphyxie_memory)
             # Cold memory (plasticité ①) : froid sub-létal intégré (cold hardening).
             cold_sev = max(0.0, min(1.0, (COLD_HARDENING_SEUIL - t_air) / COLD_SEVERITY_REF))
             plant.cold_memory += (cold_sev - plant.cold_memory) * COLD_MEMORY_LERP
-            plant.cold_memory  = max(0.0, min(1.0, plant.cold_memory))
+            plant.cold_memory  = _part(plant.cold_memory)
             # Heat memory (niche thermique ②) : chaleur de la FEUILLE au jour le plus
             # chaud (soleil × soif, `sim/engine/feuille.py`), sur la lumière et
             # l'humidité ressentie déjà lues ci-dessus (rien n'est relu).
@@ -316,7 +323,7 @@ class CroissanceMixin:
             seuil_chaud = plant.plant_class.t_chaud_stress - HEAT_ACCLIM_MARGE
             heat_sev = max(0.0, min(1.0, (t_f - seuil_chaud) / HEAT_SEVERITY_REF))
             plant.heat_memory += (heat_sev - plant.heat_memory) * HEAT_MEMORY_LERP
-            plant.heat_memory  = max(0.0, min(1.0, plant.heat_memory))
+            plant.heat_memory  = _part(plant.heat_memory)
             # Humectation foliaire (sprint HUMECTATION FOLIAIRE ①, §2.2) : l'eau se POSE
             # sur le feuillage (rosée `capte` déjà calculée ci-dessus + pluie du tick)
             # puis SÈCHE (vent, soleil ciel clair). Le vent ne PÉNÈTRE pas un couvert
@@ -334,10 +341,9 @@ class CroissanceMixin:
             # sinon infection_memory retarderait d'un tick (décalage silencieux).
             asp = getattr(eco, "aspersion_last", None)
             aspersion = 0.0
-            if asp is not None and plant.foliar_plots:
-                aspersion = sum(asp.at_plot(fr, fc) for (fr, fc) in plant.foliar_plots
-                                if 0 <= fr < eco.rows and 0 <= fc < eco.cols)
-                aspersion /= len(plant.foliar_plots)   # aspersion MOYENNE sur la canopée
+            if asp is not None and feuilles:
+                aspersion = sum([asp.at_plot(fr, fc) for (fr, fc) in chez_soi])
+                aspersion /= len(feuilles)             # aspersion MOYENNE sur la canopée
             dens = plant.plant_class.foliage_density_at(plant)
             vent_eff = vent_local * (1.0 - COUVERT_WET_SHELTER * dens)
             mouillage = (ROSEE_WET_GAIN * min(1.0, capte / ROSEE_SURFACE_REF)
@@ -347,7 +353,7 @@ class CroissanceMixin:
                        * (1.0 - RAD_WET_DRY * (1.0 - nebulosite)))
             wet_sig = max(0.0, min(1.0, mouillage * sechage))
             plant.wetness_memory += (wet_sig - plant.wetness_memory) * WETNESS_MEMORY_LERP
-            plant.wetness_memory  = max(0.0, min(1.0, plant.wetness_memory))
+            plant.wetness_memory  = _part(plant.wetness_memory)
             # Infection memory (plasticité ①) : pression pathogène VÉCUE = manque de
             # protection du sol × HUMECTATION du feuillage (② : c'était `min(1, hum/3)`,
             # l'humidité du SOL — même proxy faux que fungal_disease ; le champignon
@@ -356,14 +362,14 @@ class CroissanceMixin:
             infection_sig = ((eco.disease_probability(r, c, INFECTION_BASE) / INFECTION_BASE)
                              * plant.wetness_memory)
             plant.infection_memory += (infection_sig - plant.infection_memory) * INFECTION_MEMORY_LERP
-            plant.infection_memory  = max(0.0, min(1.0, plant.infection_memory))
+            plant.infection_memory  = _part(plant.infection_memory)
             # Wind memory (thigmomorphogénèse, vent ④) : exposition mécanique VÉCUE,
             # intégrée lentement depuis `vent_local` (normalisé par WIND_MEMORY_REF). Un
             # semis exposé tôt l'accumule → port_trapu monte (robuste) ; un semis élevé à
             # l'abri (vent_local≈0) reste à 0 → choc à la transplantation (hardening off).
             wind_sig = min(1.0, vent_local / WIND_MEMORY_REF)
             plant.wind_memory += (wind_sig - plant.wind_memory) * WIND_MEMORY_LERP
-            plant.wind_memory  = max(0.0, min(1.0, plant.wind_memory))
+            plant.wind_memory  = _part(plant.wind_memory)
             # Root herbivory memory (campagnol, sprint santé & résilience ③) : intégration
             # lente de la densité `herbivore_vertebre` locale = pression du rongeur sur le
             # chevelu racinaire. Miroir des autres mémoires (même lerp). Lue par
@@ -386,7 +392,7 @@ class CroissanceMixin:
             rong = min(1.0, eco.category_density("herbivore_vertebre", r, c)
                        + pression)
             plant.root_herbivory_memory += (rong - plant.root_herbivory_memory) * ROOT_HERBIVORY_MEMORY_LERP
-            plant.root_herbivory_memory  = max(0.0, min(1.0, plant.root_herbivory_memory))
+            plant.root_herbivory_memory  = _part(plant.root_herbivory_memory)
             # Dynamique d'EXPRESSION plastique (§2.3) : chaque gène adaptogène glisse
             # vers cible = 1 + EXPR_GAIN × mémoire(g), en lerp à HYSTÉRÈSE (montée
             # TAU_UP rapide, descente TAU_DOWN lente). Borné [EXPR_MIN, EXPR_MAX].

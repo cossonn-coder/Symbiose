@@ -465,6 +465,7 @@ class SeedBank:
             rec = {"density": 0.0, "genes": {}, "expression": {}}
             cell[plant_class] = rec
         rec.setdefault("expression", {})       # rec d'avant ④ (save legacy)
+        self._rattraper(rec)
         rec["density"] += density
         for g, value in genes.items():
             stat = rec["genes"].get(g)
@@ -508,6 +509,7 @@ class SeedBank:
         if rec is None:
             rec = {"density": 0.0, "genes": {}, "expression": {}}
             cell[plant_class] = rec
+        self._rattraper(rec)
         rec["density"] += density
         for g in GENE_NAMES:
             s_a = sigma_a(g, plant_class) if sigma is None else sigma
@@ -577,33 +579,51 @@ class SeedBank:
         return {g: stat.mean for g, stat in rec.get("expression", {}).items()}
 
     def tick_species_aging(self) -> None:
-        """Vieillissement du pool génétique (densité), purge des pools épuisés."""
-        # `stat.weight *= perte` écrit en ligne = `stat.decay(perte)` sans l'appel de
-        # méthode (~60 000 stats par tick en an 2 — FLUIDITÉ AN 2 ②). Même opération.
-        # Dormance (D139 caractères vivants ③) : la perte d'un pool est ÷ la MOYENNE du
-        # gène `dormance_graine` de ses graines (une lecture par enregistrement, pas
-        # par stat). Gène absent ou neutre 1,0 ⇒ perte d'espèce exacte.
-        perte_base = SPECIES_SEED_VIABILITY_LOSS
-        for r in range(self.rows):
-            for c in range(self.cols):
-                cell = self.species[r][c]
+        """Vieillissement du pool génétique (densité), purge des pools épuisés.
+
+        Le POIDS des distributions vieillit au même rythme, mais seul un dépôt de graines le
+        lit (`GeneStat.add`) : on compte les semaines (`rec["retard"]`) et `_rattraper` les
+        applique à ce moment-là (relève des vivaces ⑦). La plupart des pools s'éteignent sans
+        avoir rien reçu. Avant, 60 000 poids par semaine étaient multipliés ici."""
+        for rang in self.species:
+            for cell in rang:
                 dead = []
                 for cls, rec in cell.items():
-                    dorm = rec["genes"].get("dormance_graine")
-                    perte = perte_base
-                    if dorm is not None and dorm.mean != 1.0:
-                        perte = 1.0 - (1.0 - perte_base) / dorm.mean
-                    rec["density"] *= perte
-                    for stat in rec["genes"].values():
-                        stat.weight *= perte
-                    for stat in rec.get("expression", {}).values():
-                        stat.weight *= perte
-                    if "F" in rec:
-                        rec["F"].weight *= perte
+                    dorm = rec["genes"].get("dormance_graine")      # `_perte`, sans l'appel
+                    rec["density"] *= (self._perte(rec) if dorm is not None
+                                       and dorm.mean != 1.0 else SPECIES_SEED_VIABILITY_LOSS)
+                    rec["retard"] = rec.get("retard", 0) + 1
                     if rec["density"] < 1e-4:
                         dead.append(cls)
                 for cls in dead:
                     del cell[cls]
+
+    @staticmethod
+    def _perte(rec: dict) -> float:
+        """Ce qui reste d'un pool après une semaine. Dormance (D139 caractères vivants ③) : la
+        perte est ÷ la MOYENNE du gène `dormance_graine` de ses graines ; gène absent ou neutre
+        1,0 ⇒ perte d'espèce exacte. Ne change qu'à un dépôt."""
+        dorm = rec["genes"].get("dormance_graine")
+        if dorm is not None and dorm.mean != 1.0:
+            return 1.0 - (1.0 - SPECIES_SEED_VIABILITY_LOSS) / dorm.mean
+        return SPECIES_SEED_VIABILITY_LOSS
+
+    def _rattraper(self, rec: dict) -> None:
+        """Vieillit les poids des semaines passées depuis le dernier dépôt. À appeler avant tout
+        dépôt : la perte de ces semaines-là dépend des graines qu'il y avait alors. Une
+        multiplication par semaine, pas une puissance : le dernier chiffre en dépend."""
+        semaines = rec.pop("retard", 0)
+        if not semaines:
+            return
+        perte = self._perte(rec)
+        stats = [*rec["genes"].values(), *rec.get("expression", {}).values()]
+        if "F" in rec:
+            stats.append(rec["F"])
+        for stat in stats:
+            poids = stat.weight
+            for _ in range(semaines):
+                poids *= perte
+            stat.weight = poids
 
     def niche_index(self, r: int, c: int,
                     light: float, tapis: float,

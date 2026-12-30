@@ -19,6 +19,14 @@ CLES_CARTES_SOL = ("litiere", "alarme", "temperature", "condensation", "epaisseu
                    "allelopathie", "inoculum", "couvert_pose", "ombre_pose", "eau_haut")
 
 
+def _creuse(champ, seuil: float, decimales: int) -> list[list]:
+    """`[[r, c, valeur], …]` des parcelles au-dessus de `seuil` ; vide sans champ."""
+    if champ is None:
+        return []
+    return [[r, c, round(v, decimales)] for r, rang in enumerate(champ.data)
+            for c, v in enumerate(rang) if v > seuil]
+
+
 def cartes_sol(eco) -> dict:
     """Les cartes de sol d'UNE tuile, `{clé snapshot: valeur}` (cf. CLES_CARTES_SOL)."""
     out = {}
@@ -49,23 +57,24 @@ def cartes_sol(eco) -> dict:
             if not surface:
                 continue
             dominant = max(surface, key=lambda p: p.masse)
-            total = sum(p.masse for p in surface)
+            total = sum([p.masse for p in surface])
             # Âge moyen pondéré par la masse (total > 0 garanti : surface
             # ne retient que les parcelles masse > 0). Litière fraîche
             # (age ≈ 0) = brun-roux vif ; vieillie, elle fond dans le sol.
-            age_moy = sum(p.age_sem * p.masse for p in surface) / total
+            age_moy = sum([p.age_sem * p.masse for p in surface]) / total
             # Bois mort (D111 ②, 0.5.51) : masse + âge de la parcelle `bois`
             # MÊME sous des feuilles dominantes → la vue (⑧) dessine la branche
             # et son stade de décompo. Fusion par tissu ⇒ ≤ 1 parcelle `bois`.
-            bois = next((p for p in surface if p.tissu == "bois"), None)
+            tissus = {p.tissu: p for p in reversed(surface)}       # la première de chaque
+            bois = tissus.get("bois")
             # Masse de feuilles (AUTOMNE VISIBLE ③, 0.6.3) MÊME sous un autre
             # tissu dominant : le tapis de ⑤ ne dépend plus du tissu dominant.
-            feuille = next((p for p in surface if p.tissu == "feuille"), None)
+            feuille = tissus.get("feuille")
             # Tiges d'herbacée (LISIBILITÉ DU BILAN ③, 0.6.23) : masse + âge PROPRES de
             # la parcelle `herbace` (≤ 1 par tissu), même sous un autre tissu dominant
             # → la vue couche des tiges paille qui brunissent avec leur âge à elles
             # (l'âge moyen du plot mélange le bois et les feuilles).
-            herbe = next((p for p in surface if p.tissu == "herbace"), None)
+            herbe = tissus.get("herbace")
             plots.append([r, c, dominant.tissu,
                           round(total, 4), round(age_moy, 3),
                           round(bois.masse, 4) if bois else 0.0,
@@ -100,8 +109,7 @@ def cartes_sol(eco) -> dict:
     # → golden NEUTRE. Champ optionnel côté vue (tolérance pré-0.5.0).
     out["temperature"] = {
         "snow": round(eco.snow, 3),
-        "t_sol": [[round(eco.temperature_sol.data[r][c], 2)
-                   for c in range(eco.cols)] for r in range(eco.rows)],
+        "t_sol": [[round(v, 2) for v in rang] for rang in eco.temperature_sol.data],
     }
     # Carte de CONDENSATION par tuile (sprint météo→champs ⑤, §6, 0.5.10) :
     # liste CREUSE des plots `[r, c, rosee, givre]` où il y a eu rosée
@@ -118,9 +126,7 @@ def cartes_sol(eco) -> dict:
     condensation = []
     if rl is not None and gv is not None:
         for r in range(eco.rows):
-            for c in range(eco.cols):
-                rosee = rl.data[r][c]
-                givre = gv.data[r][c]
+            for c, (rosee, givre) in enumerate(zip(rl.data[r], gv.data[r])):
                 if rosee > 0.0 or givre > 0.0:
                     condensation.append(
                         [r, c, round(rosee, 4), round(givre, 4)])
@@ -132,9 +138,7 @@ def cartes_sol(eco) -> dict:
     # voit le sol monter (humus qui s'accumule) et descendre (décompo/
     # tassement/érosion). PURE lecture (champ déjà tické) → golden NEUTRE.
     # Champ optionnel côté vue (tolérance pré-0.5.16).
-    out["epaisseur"] = [
-        [round(eco.epaisseur_sol.data[r][c], 2)
-         for c in range(eco.cols)] for r in range(eco.rows)]
+    out["epaisseur"] = [[round(v, 2) for v in rang] for rang in eco.epaisseur_sol.data]
     # Carte d'ALTITUDE par tuile (sprint hydrologie & marécages ①, §1) :
     # grille 2D dense rows×cols du MICRO-RELIEF topographique `eco.altitude`
     # en cm (socle géométrique FIXE, initialisé hétérogène par `init_eco`,
@@ -142,19 +146,14 @@ def cartes_sol(eco) -> dict:
     # portera l'écoulement visible (②). À NE PAS confondre avec `epaisseur`
     # (humus foisonnant). PURE lecture (champ jamais tické) → golden NEUTRE.
     # Champ optionnel côté vue (tolérance pré-0.5.17 → terrain plat).
-    out["altitude"] = [
-        [round(eco.altitude.data[r][c], 2)
-         for c in range(eco.cols)] for r in range(eco.rows)]
+    out["altitude"] = [[round(v, 2) for v in rang] for rang in eco.altitude.data]
     # Lame d'EAU DE SURFACE par tuile (sprint hydrologie & marécages ②, §2) :
     # liste CREUSE `[[r, c, lame], …]` des plots portant une lame > SEUIL_FLAQUE
     # (la plupart des plots sont SECS → liste courte, patron `litiere`/`alarme`).
     # La vue en tire les FLAQUES (lame translucide bleutée ∝ profondeur, ⑧).
     # PURE lecture (champ déjà tické par `tick_ruissellement`) → aucun impact
     # golden. Champ optionnel côté vue (tolérance pré-0.5.18 → pas de flaque).
-    out["eau_surface"] = [
-        [r, c, round(eco.eau_surface.data[r][c], 3)]
-        for r in range(eco.rows) for c in range(eco.cols)
-        if eco.eau_surface.data[r][c] > SEUIL_FLAQUE]
+    out["eau_surface"] = _creuse(eco.eau_surface, SEUIL_FLAQUE, 3)
     # Carte de MARÉCAGE par tuile (sprint hydrologie & marécages ③) : liste
     # CREUSE `[[r, c, marais, etat], …]` des plots où `marais_memory > MARAIS_OFF`
     # (marais naissant ou installé). `marais` ∈ [0,1] = intensité (la vue
@@ -183,10 +182,7 @@ def cartes_sol(eco) -> dict:
     # tapis). `couverture_sol` peut être None sur un vieil eco (défaut lazy) →
     # garde-fou getattr.
     cov = getattr(eco, "couverture_sol", None)
-    out["couverture"] = [
-        [r, c, round(cov.data[r][c], 3)]
-        for r in range(eco.rows) for c in range(eco.cols)
-        if cov is not None and cov.data[r][c] > COUVERTURE_RENDU_SEUIL]
+    out["couverture"] = _creuse(cov, COUVERTURE_RENDU_SEUIL, 3)
     # Carte de PAILLAGE par tuile (sprint équilibre invasion ⑧, D69) : liste
     # CREUSE `[[r, c, profondeur, nature], …]` des plots mulchés (profondeur
     # > 0). `profondeur` ∈ [0,1] = densité du mulch au sol (champ `eco.paillage`,
@@ -220,10 +216,7 @@ def cartes_sol(eco) -> dict:
     # (tolérance pré-0.5.29 → pas de halo). `allelopathie` peut être None sur
     # un vieil eco (défaut lazy) → garde-fou getattr.
     al = getattr(eco, "allelopathie", None)
-    out["allelopathie"] = [
-        [r, c, round(al.data[r][c], 4)]
-        for r in range(eco.rows) for c in range(eco.cols)
-        if al is not None and al.data[r][c] > ALLELO_FLOOR]
+    out["allelopathie"] = _creuse(al, ALLELO_FLOOR, 4)
     # Carte de MÉMOIRE D'INOCULUM par tuile (sprint mémoire d'inoculum ④) :
     # liste CREUSE `[[r, c, famille_dominante, charge_totale], …]` des SEULS
     # plots viciés (`eco.inoculum.load` est un dict SPARSE indexé par plot →
@@ -258,15 +251,9 @@ def cartes_sol(eco) -> dict:
     # couverture → champs None → listes vides. Champ optionnel côté vue
     # (tolérance pré-0.5.43). Garde-fou getattr (vieil eco sans le mixin).
     cvp = getattr(eco, "couvert_pose", None)
-    out["couvert_pose"] = [
-        [r, c, round(cvp.data[r][c], 3)]
-        for r in range(eco.rows) for c in range(eco.cols)
-        if cvp is not None and cvp.data[r][c] > 0.0]
+    out["couvert_pose"] = _creuse(cvp, 0.0, 3)
     omp = getattr(eco, "ombre_pose", None)
-    out["ombre_pose"] = [
-        [r, c, round(omp.data[r][c], 3)]
-        for r in range(eco.rows) for c in range(eco.cols)
-        if omp is not None and omp.data[r][c] > 0.0]
+    out["ombre_pose"] = _creuse(omp, 0.0, 3)
     # EAU DU HAUT (trois profondeurs ⑤, 0.6.52) : grille dense rows×cols, part de la réserve
     # (1 = pleine, au-delà = gorgée). La vue en tire la couleur de la terre, mouillée ou sèche.
     out["eau_haut"] = carte_eau(eco, "eau_haut", 2)

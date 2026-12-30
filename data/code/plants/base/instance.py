@@ -382,7 +382,13 @@ class PlantInstance:
         précocité ↔ taille (D139 ③) — une avance de floraison (`phenologie_florale`
         > 0, en semaines) coûte de la taille, un retard en donne. Lu par les
         `height_at` (herbacées et ligneux) : un seul point de vérité."""
-        return self.gene("hauteur") * facteur_precocite(self.gene("phenologie_florale"))
+        gene = self.genes.get                    # lu plusieurs fois par plante et par semaine
+        hauteur, avance = gene("hauteur"), gene("phenologie_florale")
+        if hauteur is None:
+            hauteur = self.gene("hauteur")
+        if avance is None:
+            avance = self.gene("phenologie_florale")
+        return hauteur * facteur_precocite(avance)
 
     def expressed_gene(self, name: str) -> float:
         """Phénotype EFFECTIF d'un gène adaptogène = génotype × expression plastique
@@ -654,11 +660,12 @@ class PlantInstance:
         """Discrétise `vitalite` en état lisible (miroir de l'ancienne échelle
         entière) : "sain" / "affaibli" / "malade" / "mort". Sert aux lecteurs qui
         raisonnaient par paliers (détection de naturalisation, sémiologie)."""
-        if self.vitalite <= 0.0:
+        vitalite = self.vitalite
+        if vitalite <= 0.0:
             return "mort"
-        if self.vitalite > SEUIL_SAIN:
+        if vitalite > SEUIL_SAIN:
             return "sain"
-        if self.vitalite > SEUIL_AFFAIBLI:
+        if vitalite > SEUIL_AFFAIBLI:
             return "affaibli"
         return "malade"
 

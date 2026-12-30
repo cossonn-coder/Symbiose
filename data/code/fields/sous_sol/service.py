@@ -62,7 +62,7 @@ def servir(sous_sol, demandes: dict) -> dict[int, tuple]:
             restes = [stock - min(d, stock) for d, stock in zip(demande, stocks)]
             h["n"], h["p"], h["k"] = restes[1:4]
             milieu[:], fond[:] = restes[4:7], restes[7:]
-            court = any(d > stock for d, stock in zip(demande, stocks))
+            court = any([d > stock for d, stock in zip(demande, stocks)])
         if court:
             manques[cellule] = tuple(stock / d if d > stock else 1.0
                                      for d, stock in zip(demande, stocks))

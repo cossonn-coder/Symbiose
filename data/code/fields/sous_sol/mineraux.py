@@ -94,7 +94,7 @@ def revenir(mineraux: list, sol: str) -> None:
     for etage, cibles, taux in zip(mineraux, reserves(sol), RETOUR):
         for grille, eq, t in zip(etage, cibles, taux):
             for ligne in grille:
-                ligne[:] = [recharge(x, eq, t) for x in ligne]
+                ligne[:] = [x if x >= eq else x + t * (eq - x) for x in ligne]    # `recharge`
 
 
 def remplir(mineraux: list, n: float, p: float, k: float) -> None:

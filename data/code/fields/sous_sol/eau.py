@@ -100,9 +100,11 @@ def vent_seche(vent: float) -> float:
 def capacite_champ(eco, r: int, c: int) -> float:
     """Réserve pleine du haut d'une parcelle, sur l'échelle 0 à 3. L'humus et une terre
     épaisse l'agrandissent."""
+    humus = eco.om_stable.data[r][c] / OM_PLEIN
+    epaisseur = eco.epaisseur_sol.data[r][c] / EPAISSEUR_NORM_REF
     return (CAPACITE_CHAMP[eco.soil_type]
-            + CC_HUMUS * min(1.0, eco.om_stable.data[r][c] / OM_PLEIN)
-            + CC_EPAISSEUR * min(1.0, eco.epaisseur_sol.data[r][c] / EPAISSEUR_NORM_REF))
+            + CC_HUMUS * (humus if humus < 1.0 else 1.0)
+            + CC_EPAISSEUR * (epaisseur if epaisseur < 1.0 else 1.0))
 
 
 def bornes_haut(eco, r: int, c: int) -> tuple[float, float, float]:
@@ -135,6 +137,32 @@ def part_reserve(eco, r: int, c: int) -> float:
     l'échelle 0 à 3."""
     bornes = bornes_haut(eco, r, c)
     return en_mm(eco.humidite.data[r][c], *bornes) / bornes[1]
+
+
+def parts_du_haut(eco) -> list[list[float]]:
+    """`part_reserve` de TOUTES les parcelles d'une tuile, rang par rang. Même calcul, au bit
+    près (`tests/test_vitesse_semaine.py`), mais ce qui ne tient qu'à la terre est lu une fois
+    (relève des vivaces ⑦ : trois cartes par tuile et par semaine)."""
+    sol = eco.soil_type
+    base, trous, plein = CAPACITE_CHAMP[sol], TROUS[sol], EPAISSEUR_CM[0] * MM_PAR_CM[sol]
+    grille = []
+    for eaux, stables, epaisseurs in zip(eco.humidite.data, eco.om_stable.data,
+                                         eco.epaisseur_sol.data):
+        rang = []
+        for h, stable, epaisseur in zip(eaux, stables, epaisseurs):
+            humus, epaisseur = stable / OM_PLEIN, epaisseur / EPAISSEUR_NORM_REF
+            cc = (base + CC_HUMUS * (humus if humus < 1.0 else 1.0)
+                  + CC_EPAISSEUR * (epaisseur if epaisseur < 1.0 else 1.0))
+            reserve = plein * cc / base
+            if h <= HUM_VIDE:
+                mm = 0.0
+            elif h <= cc:
+                mm = (h - HUM_VIDE) / (cc - HUM_VIDE) * reserve
+            else:
+                mm = reserve + (h - cc) / (HUM_CAP - cc) * (reserve * trous)
+            rang.append(mm / reserve)
+        grille.append(rang)
+    return grille
 
 
 def eau_et_air(h: float, cc: float) -> float:
@@ -329,11 +357,10 @@ def parts_moyennes(ecos) -> tuple[float, float, float]:
     parts = ([], [], [])
     for eco in ecos:
         k1, k2 = etages_dessous(eco.profil)[:2]
-        for r in range(eco.rows):
-            for c in range(eco.cols):
-                parts[0].append(part_reserve(eco, r, c))
-                parts[1].append(eco.mm_milieu[r][c] / k1)
-                parts[2].append(eco.mm_fond[r][c] / k2)
+        for haut, milieu, fond in zip(parts_du_haut(eco), eco.mm_milieu, eco.mm_fond):
+            parts[0].extend(haut)
+            parts[1].extend([mm / k1 for mm in milieu])
+            parts[2].extend([mm / k2 for mm in fond])
     return tuple(fsum(p) / len(p) if p else 0.0 for p in parts)
 
 

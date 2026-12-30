@@ -126,12 +126,10 @@ def tick_bridges(eco, tile, plants, bridges: list[LifeCycleBridge],
         gate = _smoothstep(daylight_hours, b.daylen_min, b.daylen_full)
         larva = eco.larvae[b.larva]
         nourrie = eco.larvae[b.larva_nourrie]
+        bas, haut = nourrie.min_val, nourrie.max_val
         for r in range(eco.rows):
-            for c in range(eco.cols):
-                a = adult.at_plot(r, c)
-                rr = res[r][c]
-                lv = larva.at_plot(r, c)
-                no = nourrie.at_plot(r, c)
+            larves, nourries = larva.data[r], nourrie.data[r]      # mêmes formes que la tuile
+            for c, (a, rr, lv, no) in enumerate(zip(adult.data[r], res[r], larves, nourries)):
                 # 1. Ponte (adulte → larve, là où il y a la ressource larvaire).
                 lv += b.ponte_rate * a * rr * gate
                 # 3. Maturation par la nourriture consommée (∝ min(larve, res)).
@@ -147,5 +145,5 @@ def tick_bridges(eco, tile, plants, bridges: list[LifeCycleBridge],
                     adult.add(r, c, lv * (1.0 - b.metam_perte))
                     lv = 0.0
                     no = 0.0
-                larva.set(r, c, lv)
-                nourrie.set(r, c, no)
+                larves[c] = lv                       # déjà dans [0, 1]
+                nourries[c] = bas if no < bas else haut if no > haut else no

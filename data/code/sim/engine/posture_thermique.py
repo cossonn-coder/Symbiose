@@ -69,12 +69,11 @@ def _ramp(mesure: float, apparition: float, plein: float) -> float:
     return min(1.0, (mesure - apparition) / (plein - apparition))
 
 
-def _froid(plant) -> tuple[float, str | None]:
+def _froid(plant, l_gel: float, l_froid: float) -> tuple[float, str | None]:
     """(intensité [0,1], palier) côté froid."""
     cands = [(0.0, None)]
     marks = plant.symptom_marks
     nuit = plant.t_nuit
-    l_froid, l_gel = plant.lim_froid(), plant.lim_gel()
     gele = nuit is not None and nuit < l_gel
     if nuit is not None:
         # Annonce : 1ʳᵉ limite de lésion rencontrée en refroidissant (froid ou gel).
@@ -98,11 +97,10 @@ def _froid(plant) -> tuple[float, str | None]:
     return max(cands, key=lambda c: (c[0], _rang(c[1])))
 
 
-def _chaud(plant, eco) -> tuple[float, str | None]:
+def _chaud(plant, eco, l_chaud: float, l_brul: float) -> tuple[float, str | None]:
     """(intensité [0,1], palier) côté chaud."""
     cands = [(0.0, None)]
     tf = plant.t_feuille
-    l_chaud, l_brul = plant.lim_chaud(), plant.lim_brul()
     if tf is not None:
         rep = _ramp(tf, l_chaud - MARGE_ANNONCE, l_chaud)
         if rep > 0.0:
@@ -122,12 +120,19 @@ def _rang(palier: str | None) -> int:
     return -1 if palier is None else PALIERS.index(palier)
 
 
-def etat_thermique(plant, eco) -> tuple[float, str | None]:
+def limites(plant) -> tuple[float, float, float, float]:
+    """Ses quatre limites de la semaine, en °C : (gel, froid, chaud, brûlure)."""
+    return plant.lim_gel(), plant.lim_froid(), plant.lim_chaud(), plant.lim_brul()
+
+
+def etat_thermique(plant, eco, lims: tuple | None = None) -> tuple[float, str | None]:
     """(posture ∈ [−1, 1], palier ou None) : négatif = froid, positif = chaud,
     0 / None = confort (feuilles étalées). Le côté le plus marqué l'emporte.
-    Arrondi à 3 décimales pour un diff snapshot stable (philo #3)."""
-    c, pc = _froid(plant)
-    h, ph = _chaud(plant, eco)
+    Arrondi à 3 décimales pour un diff snapshot stable (philo #3). `lims` = `limites(plant)`
+    si l'appelant les a déjà."""
+    gel, froid, chaud, brul = lims or limites(plant)
+    c, pc = _froid(plant, gel, froid)
+    h, ph = _chaud(plant, eco, chaud, brul)
     if h > c:
         return round(min(1.0, h), 3), ph
     if c > 0.0:

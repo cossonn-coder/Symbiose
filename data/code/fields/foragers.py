@@ -121,7 +121,7 @@ def effectif(field, params: ForagerParams) -> int:
     n_plots = field.rows * field.cols
     if n_plots == 0:
         return 0
-    mean_d = sum(d for ligne in field.data for d in ligne) / n_plots
+    mean_d = sum([d for ligne in field.data for d in ligne]) / n_plots
     return min(params.n_max, int(round(mean_d * params.n_max)))
 
 

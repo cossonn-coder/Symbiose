@@ -71,10 +71,12 @@ def _part_d_air(couronnes: list) -> list[float]:
     moins là où plusieurs feuillages remplissent déjà la même cellule."""
     feuilles: dict = {}
     for actif, cellules in couronnes:
-        for q in cellules:
-            feuilles.setdefault(q, []).append(actif / len(cellules))
+        if cellules:
+            densite = actif / len(cellules)
+            for q in cellules:
+                feuilles.setdefault(q, []).append(densite)
     part = {q: 1.0 / max(1.0, fsum(f) if len(f) > 1 else f[0]) for q, f in feuilles.items()}
-    return [sum(part[q] for q in cellules) / len(cellules) if cellules else 0.0
+    return [sum([part[q] for q in cellules]) / len(cellules) if cellules else 0.0
             for _, cellules in couronnes]
 
 
