@@ -104,6 +104,7 @@ from .accroche_pont import marquer_accroche
 from .eau_pont import marquer_eau, marquer_eau_pot   # trois profondeurs ⑤ (0.6.52)
 from .mineraux_pont import marquer_pourpre   # nourriture et racines ④ (0.6.55)
 from .racines_pont import bloc_sous_sol, marquer_racines, nourriture_pot, veut_sous_sol   # 0.6.51
+from .cycle_pont import cycle_pont   # relève des vivaces ⑤ (0.6.60)
 from .genes_pont import TABLE_CARACTERES   # D139 ④ : unités des caractères + seuils de F
 from .genes_pont import plage_thermique   # D139 ⑤ : plage vivable en °C (survol G)
 from .genes_pont import fecondation_pont  # D139 caractères ⑤ : lignée vécue (survol G)
@@ -203,6 +204,7 @@ class SerializeMixin:
                     "strate": p.stage.strate,
                     "silhouette": cls.silhouette_base(),
                     "clonal_mode": cls.clonal_mode,
+                    "cycle": cycle_pont(cls),   # vivace, annuelle, bisannuelle (0.6.60)
                 }
                 # Segments : liste complète, ou `pid` + `segd` en delta (0.6.0) ;
                 # `neuve` = premier envoi de la plante → seul cas où partent les gènes.

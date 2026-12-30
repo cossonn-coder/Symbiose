@@ -1227,7 +1227,10 @@ from __future__ import annotations
 #       réponse n'a ni `chronique` ni `sous_sol`, qui pèsent jusqu'à ~3 Mo pour 160 ans
 #       [extrapolé de 25 ans] ; les touches C et Z ne les lisent pas. Absent : réponse
 #       inchangée. Golden neutre.
-ENGINE_VERSION = "0.6.59"
+# 0.6.60 (RELÈVE DES VIVACES ⑤) : `plants[].cycle` = `vivace` | `annuelle` | `bisannuelle`,
+#       toujours, plantes mortes comprises (pas dans `containers`). Un arbre est une vivace.
+#       Bancs neufs `touffes_allee` et `menu_ravageurs`. Golden neutre.
+ENGINE_VERSION = "0.6.60"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

@@ -320,6 +320,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | relève 01 | 62 % | remise | 89 % | 91 % |
 | relève 04 | 2 % | 28 % | 91 % | 94 % |
 | relève 08 | 5 % | 18 % | 6 % | 8 % |
+| relève 05 (avec Maj+H et les échanges de Nico) | 18 % | 29 % | 8 % | 10 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -466,7 +467,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 ## §REPRISE
 **DEC-57 tranchée par Nico le 30/12 : A, corriger maintenant ; une espèce peut envahir si c'est émergent** (DEC-34 assouplie : si EX-35 échoue au verdict et que le milieu l'explique, ce n'est pas une correction, c'est à dire à Nico). Aucune question n'attend. Tri du 30/12 fait.
 **Tronçon 08 fait et commité le 30/12** (golden `04c5c9cd…`, population inchangée) : 29 vivaces sur 36 l'an 25 sur chaque graine, pour 30 visées ; il manque des clairières, D207 neuve, à concevoir avec Nico après l'epic.
-**PROCHAIN GESTE** : `sprint_releve_vivaces`, ordre **05** (codeur lancé le 30/12 vers 16:50), 07, 06. Maj+H (arbres pâlis, D208) fait et commité le 30/12, hors epic, à dire à Nico pour la recette. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
+**PROCHAIN GESTE** : `sprint_releve_vivaces`, 05 fait et commité le 30/12 (golden inchangé, pont 0.6.60) ; **EX-10 perdue graine 42** depuis le 01 (pieds ajoutés pour EX-40), en cours d'examen par l'orchestrateur ; puis **07**, 06. Pour `/verifier` : `ex_gel.py` doit imposer la semaine affichée 2, pas la 3. Maj+H (arbres pâlis, D208) fait et commité le 30/12, hors epic, à dire à Nico pour la recette. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.

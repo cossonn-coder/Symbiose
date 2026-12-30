@@ -109,6 +109,7 @@ from tests.simserver.eau import test_eau_pont
 from tests.simserver.air import test_air_pont
 from tests.simserver.mineraux import test_mineraux_pont
 from tests.simserver.reseaux import test_reseaux_pont
+from tests.simserver.cycle import test_cycle_pont
 
 
 def main() -> int:
@@ -146,6 +147,7 @@ def main() -> int:
     test_air_pont()          # section 34 : genres de temps, sans_abri, drainer, dériver (0.6.54)
     test_mineraux_pont()     # section 35 : N, P, K sous le haut, racines, pourpre (0.6.55)
     test_reseaux_pont()      # section 36 : réseaux de champignons, ce que la bêche coupe (0.6.56)
+    test_cycle_pont()        # section 37 : vivace, annuelle ou bisannuelle (0.6.60)
 
     # --- bilan ----------------------------------------------------------------
     n_fail = sum(1 for _, ok in harness._results if not ok)

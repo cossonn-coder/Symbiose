@@ -11,7 +11,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | 3 | `01_graines_et_places.md` | **re-figé** `de264f49…` → `cb09c404…`, population `f2bbf3db…` → `9d1f5b81…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 4 | `04_dix_ans_et_faune.md` | INCHANGÉ (golden, population, vigueur) : aucun réglage n'a changé | fait (2026-12-25), **EX-2 non tenue la dixième année** |
 | joué AVANT le 05 | `08_apres_dix_ans.md` | **re-figé** `cb09c404…` → `04c5c9cd…` ; population et vigueur INCHANGÉES | fait (2026-12-30), **visé non atteint : 29 vivaces sur 36 l'an 25, il manque des clairières** |
-| 5 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
+| 5 | `05_pont_et_bancs.md` | INCHANGÉ (golden, population, vigueur) | fait (2026-12-30), **EX-10 non tenue graine 42, depuis le 01** |
 | 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
 | 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ | à faire |
 
@@ -399,10 +399,62 @@ Aucun besoin de clair à la chute, seulement à la levée [graines 42 et 7, arr�
 
 **Scripts** : `mesures/ou_casse_la_lignee.py` (vie de chaque graine, année par année ; `sauver=` et `reprendre=` repartent d'un jardin déjà vieux) et `mesures/qui_fait_l_ombre.py`.
 
+## Tronçon 05 : fait (2026-12-30)
+**Où** : `tools/simserver/cycle_pont.py` (neuf : `plants[].cycle`), pont **0.6.60** ; `bancs/releve.py` (neuf : `touffes_allee`, `menu_ravageurs`), `tenir_faune` dans `bancs/base.py`. Contrôles neufs : `tests/bancs/test_touffes_allee.py`, `tests/bancs/test_menu_ravageurs.py`,
+section 37 du pont (`tests/simserver/cycle.py`). `cycle` est dans `plants[]`, plantes mortes comprises, pas dans les pots (`containers`).
+**Empreintes** : golden `04c5c9cd…`, population `9d1f5b81…`, vigueur 137/137, toutes INCHANGÉES.
+
+### Exigence par exigence, par le pont
+Graines 42, 7, 2026, une partie chacune. Scripts : `mesures/exigences_pont.py` et les contrôles des bancs. Les scripts de `verif/` ont été lus, pas exécutés, pour mesurer la même chose.
+| Exigence | Tenue | Mesuré | Seuil |
+|---|---|---|---|
+| EX-36 | oui | sans bêche, 3, 3 et 2 espèces ressortent en face, la première semaines 65, 114 et 114 ; bord bêché chaque printemps : aucune | au moins une ; aucune |
+| EX-37 | oui | chenille, ortie contre thym : 7,6, 5,6 et 5,6 fois ; limace, basilic contre thym : 5,8, 8,1 et 7,9 fois. Sans ravageur, 0,3 % de feuillage manque au plus | 4 fois ; 3 fois |
+| EX-38, semaine affichée 1 | oui | 96, 77 et 76 % perdus ; 10 pieds vivants sur 10 | 50 % ; 90 % |
+| EX-38, semaine affichée 2 | oui | 90, 72 et 65 % ; 10 sur 10 | idem |
+| EX-38, semaine affichée 3 | **non, graine 2026** | 80, 62 et **49 %** ; 10 sur 10 | idem |
+| EX-39 | oui | au pire des deux fraisiers : semaine 1, 86, 23 et 27 points ; semaine 2, 72, 42 et 43 ; semaine 3, 52, 58 et 55 | 10 points |
+| EX-40 | oui | 3 pieds pour chacune des sept | 3 |
+| EX-7 | oui | 94, 110 et 85 % des levées en terre libre | 60 % |
+| EX-10 | **non, graine 42** | courtes semaines **18**, 16, 18 ; arbres 18, 19, 21 ; consoude 24, jamais, jamais | 2 semaines d'avance |
+| EX-17 | oui | mare 27, 9, 9 parcelles ; sphaigne 4, 3, 5 ; rossolis 3, 2, 3 | au moins 1 |
+| EX-18 | oui | printemps, sable contre argile 1,58, 1,67, 1,46 ; été, argile contre sable 1,31, 1,56, 1,41 | 1,1 |
+| EX-29 | oui, de justesse | −11, −15, −15 % de sucres [marge 1 point, graine 42] ; pourpres 103, 94, 102 contre 0 | −10 % |
+| EX-31 | oui, au seuil | 3, 3 et 4 tuiles au plus la même semaine [marge nulle, graine 2026] ; un calendrier par réseau | 4 tuiles |
+| EX-49 | oui | argile 16, 42 et 28 % [graine 42 : 4 plantes sur 25] ; sable 0 | 10 % ; 1 plante |
+
+**Témoin sans gel d'EX-38** (même jardin, repris la veille, « beau temps » imposé à la place du gel) : le feuillage change de −1 à +10 % et les 10 pieds vivent. C'est donc bien le gel qui brûle, et il gèle pour de bon les trois semaines imposées, sur les trois graines.
+
+### Ce qui n'est pas tenu : EX-10, graine 42
+- **Depuis le tronçon 01, pas depuis celui-ci.** Code d'avant le 01 : courtes semaine 16, arbres 18, marge déjà nulle. Code du 01 : 18 et 18, comme aujourd'hui.
+- **Les plantes n'ont pas changé, le groupe si.** Les 6, 6 et 7 plantes courtes présentes aux mêmes places avant et après ont soif la même semaine qu'avant (13, 15, 15 pour la moitié d'entre elles). Mais les pieds ajoutés pour EX-40 (13, 16 et 15 plantes à
+  des places neuves) ont soif bien plus tard, semaine 21, 21, et jamais : ils pèsent sur la moitié du groupe. Pourquoi ces places restent fraîches n'est pas cherché.
+- **À trancher par l'orchestrateur** : (a) déplacer des pieds ajoutés, ce qui change l'ouverture du jardin ; (b) revoir comment l'exigence compte le groupe. Seuil et jardin laissés tels quels.
+
+### Pour le testeur
+- **EX-38** : `verif/ex_gel.py` impose la semaine 3, où la graine 2026 perd 49 %. Prendre la semaine affichée **2**. La 1 passe aussi, mais elle est la semaine 52 du moteur, juste avant l'équinoxe, et la boucle du script attend `GEL - 1`, qui vaudrait 0.
+- **EX-39** : deux voisins à la même litière, sur terre claire ; ou le même pied avec et sans paille, comme le fait déjà le script.
+- **EX-36** : bêcher les douze parcelles de la colonne 9 de `MERES`, à l'ouverture puis à chaque semaine affichée 1.
+- **EX-37** : `LIMACES` porte 0,5 de limace par parcelle à l'ouverture, `CHENILLES` aucune. Le basilic gèle en octobre et quitte alors `plants[]`.
+
+### Réglé autrement que prévu
+- **`touffes_allee` n'a ni insectes ni fécondation.** Au premier essai, une ortie levait en face malgré la bêche [graine 2026, semaine 216] : c'était une graine portée par une fleur fécondée par le vent, pas une pousse. Sans graines, aucune traversée bêchée sur neuf graines.
+- **Les tuiles sont posées sur des multiples de 50 cm.** Décalées de 25 cm, elles n'ont plus de voisine et aucune touffe ne passe.
+- **`menu_ravageurs` s'ouvre fin mai (semaine 10)** : plus tôt, le froid abîme le basilic et brouille la mesure. Les bêtes sont remises chaque semaine à 0,5, au milieu de l'échelle. De 0,15 à 1, la chenille reste à 5 fois et plus, la limace à 4 fois et plus ;
+  les deux tuiles échangées, la chenille descend à 4,6 fois [graine 42, une partie].
+
+**Suites** : `test_sim_server` 501/501 ; golden, population, vigueur ; et les 84 modules qui passent par le pont ou les bancs, plus `test_touffes`, `test_gel_et_menu` et `test_profils_terrain`. Rouges : six, tous connus, rejoués sur le code d'avant avec les mêmes échecs (`test_infobulle_vivant`, `test_peripherie`,
+et dans `bancs` `test_acces_gestes`, `test_liane_relais`, `test_nucleation`, `test_verger_mur`). Les autres suites n'ont pas été rejouées. Cinq contrôles épinglaient la version du pont, passés à 0.6.60. C# compilé, 0 erreur ; aucun fichier C# touché.
+
+### À DIRE À NICO
+- **Il ne perd rien** : ce tronçon n'ajoute que de quoi mesurer.
+- **À savoir au jardin** : bêcher le bord arrête les touffes, pas les graines. Une ortie peut donc revenir de l'autre côté de l'allée.
+- **EX-10, graine 42** : lors d'un printemps sans pluie, la moitié des petites plantes à racines courtes a soif en même temps que les arbres, plus avant eux. Des pieds ajoutés à l'ouverture restent frais plus longtemps.
+
 ## §REPRISE
+**Tronçon 05 fait, relu et commité le 2026-12-30.** À trancher : EX-10, graine 42 (section du 05). Prochain geste : `07_vitesse.md`, puis `06_vue_godot.md`.
 **Tronçon 08 fait, relu et commité le 2026-12-30.** Le visé (30 sur 36 l'an 25) n'est pas atteint : 29, 29, 29. La suite, des clairières, est à concevoir avec Nico après l'epic (D207).
 Tronçons 02, 03, 01 et 04 faits, relus et commités le 2026-12-25 (172 suites et sections rejouées à la relecture du 04). EX-20 et EX-32 à EX-35 tenues à dix ans ; EX-2 tenue sur dix ans (1,18), pas sur la dixième année (1,29).
 **Choix de `/epic`** : ni le seuil ni le jeu ne changent, on accélère (DEC-3) : tronçon neuf `07_vitesse.md`. La forêt au sud, le bambou et la feuille qui nourrit mieux se regardent à la recette, rien n'est réglé dessus.
-Prochain geste : `05_pont_et_bancs.md`, puis `07_vitesse.md`, puis `06_vue_godot.md`.
 Scripts : `mesures/releve_vivaces.py` (relève, faune, terre, arbres et temps sur des années ; le mot `pont` ajoute le temps du pont et le rouge ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).
 Deux relevés du même jardin peuvent ranger autrement deux espèces disparues la même semaine (`registre`) : c'est l'ordre d'un ensemble dans le script, pas le jeu.

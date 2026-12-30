@@ -117,6 +117,26 @@ def force_faune(eco, espece: str, densite: float) -> None:
     field.fill(float(densite))
 
 
+def tenir_faune(eco, **densites: float) -> None:
+    """La faune d'un banc, FIGÉE du début à la fin : chaque bête nommée (guilde ou larve,
+    `chenille` par exemple) garde cette densité sur toute la tuile, les autres restent à zéro.
+    `force_faune` ne pose qu'un départ : le champ suit ensuite sa nourriture et ses prédateurs.
+    Ici le tick de la faune ne fait plus que remettre ces valeurs, donc rien ne monte, ne se
+    déplace, ne pollinise ni ne se fait manger. Patron de `sans_herbivorie` : posé sur l'`eco`
+    du banc seul, le moteur n'en sait rien."""
+    champs = {**eco.populations, **eco.larvae}
+    inconnues = set(densites) - set(champs)
+    if inconnues:
+        raise KeyError(f"espèces de faune inconnues pour le banc : {sorted(inconnues)}")
+
+    def remettre(*_args, **_options) -> None:
+        for nom, champ in champs.items():
+            champ.fill(densites.get(nom, 0.0))
+
+    eco.tick_populations = eco.tick_lifecycle_bridges = remettre
+    remettre()
+
+
 def vieillir(plant, ans: float) -> None:
     """ACCÉLÉRATION : pré-vieillit une plante de `ans` années (âge en années ET en
     semaines, cohérents). Sert aux bancs qui veulent une vivace en fin de longévité
