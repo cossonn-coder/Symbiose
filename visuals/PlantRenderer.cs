@@ -411,9 +411,16 @@ namespace Symbiose
 		// émetteur de CETTE plante. SelfModulate ne touche QUE le dessin propre du nœud
 		// (branches + organes), pas les fondus d'apparition/mort (Modulate:a) ni l'ombre
 		// (nœud enfant). Overlay OFF ou plante émettrice → identité (blanc opaque).
-		public void ApplyLodTint() =>
-			SelfModulate = (WorldView.LodDebugOn && !_isEmitter)
-				? LodDimTint : Colors.White;
+		// Même canal pour les arbres pâlis (Maj+H, D208) : seul un vrai arbre (EstArbre) pâlit,
+		// l'ombre au sol et le clic ne changent pas.
+		public void ApplyLodTint()
+		{
+			Color teinte = (WorldView.LodDebugOn && !_isEmitter) ? LodDimTint : Colors.White;
+			if (WorldView.ArbresPales && EstArbre) teinte.A *= ArbrePaleAlpha;
+			SelfModulate = teinte;
+		}
+		// Assez pour savoir où est l'arbre, trop peu pour cacher ce qui pousse dessous.
+		private const float ArbrePaleAlpha = 0.15f;
 
 		public void SetStructure(PlantStructure s)
 		{

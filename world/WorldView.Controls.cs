@@ -120,7 +120,10 @@ namespace Symbiose
 					// E = banc d'étalonnage perf (PERF VUE ①) ; Maj+E = banc ACCÉLÉRÉ
 					// (×8, continu 3 s/semaine — PLANTE ASSEMBLÉE ③). Re-E = abandon.
 					case Key.E:        ToggleEtalonnage(k.ShiftPressed); break;
-					case Key.H:        ToggleHouseGhost(); break;
+					case Key.H:   // Maj+H = arbres pâlis, pour voir dessous (D208)
+						if (k.ShiftPressed) ToggleArbresPales();
+						else ToggleHouseGhost();
+						break;
 					case Key.O:   // Maj+O = liseré du vivant avant/après (RETOURS F5 SPLATS ③)
 						if (k.ShiftPressed) Lisere.Basculer();
 						else ToggleShadows();
@@ -313,6 +316,17 @@ namespace Symbiose
 			_houseGhost = !_houseGhost;
 			ApplyHouseGhost();
 			GD.Print($"[WorldView] H → maison {(_houseGhost ? "transparente" : "opaque")}.");
+		}
+
+		/// <summary>Les arbres sont pâlis (Maj+H) : lu par chaque PlantRenderer.</summary>
+		public static bool ArbresPales { get; private set; }
+
+		// Tous les arbres d'un coup ; un nouvel appui les remet (D208, Nico 2026-12-30).
+		private void ToggleArbresPales()
+		{
+			ArbresPales = !ArbresPales;
+			foreach (var node in _plantNodes.Values) node.ApplyLodTint();
+			GD.Print($"[WorldView] Maj+H → arbres {(ArbresPales ? "pâlis" : "opaques")}.");
 		}
 
 		private void ToggleShadows()

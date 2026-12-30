@@ -42,6 +42,7 @@
 #     -F  palette SNES (F11) allumée au montage — CASSÉ À L'ÉCRAN ① (banc mesure_da)
 #     -O  ombres portées coupées (touche O) — CASSÉ À L'ÉCRAN ① (masque des sprites)
 #     -H  maison + lisière transparentes (touche H) au montage — CASSÉ À L'ÉCRAN ②
+#     --arbres  arbres pâlis (touche Maj+H) au montage — D208
 #     -6  heatmap F6 ouverte au montage (1er champ du cycle) — CASSÉ À L'ÉCRAN ②
 #     --f6 CHAMP  la même, sur ce champ ; `racines` suit la plante sous -s — SOUS-SOL COMMUN ⑥
 #     -j  angle horaire du soleil imposé en degrés (−90 matin, 0 midi, 90 soir) ;
@@ -154,7 +155,7 @@
 set -euo pipefail
 
 . "$(dirname "${BASH_SOURCE[0]}")/lib_vm_godot.sh"   # DEPOT GODOT XROOT + vm_* (D106 T1)
-SORTIE=/tmp/capture_symbiose BANC=smoke ZOOM="" CENTRE="" SOURIS="" GESTE="" VENT="" METEO="" SEMAINES="" DEFILE="" GRAINE="" ORIENT="" CACHER="" TURBO="" PAN="" PLANCHE="" AIDE="" KIT="" PAL3="" TECH="" DECORF10="" DECORBANC="" FAUNE="" PALETTE="" CUEILLETTE="" ACCES="" TIROIR="" CLICMUR="" OMBRES="" MAISON="" F6="" HEURE="" SANSLUT="" FRAMES=3 FPS=10 BUILD=1
+SORTIE=/tmp/capture_symbiose BANC=smoke ZOOM="" CENTRE="" SOURIS="" GESTE="" VENT="" METEO="" SEMAINES="" DEFILE="" GRAINE="" ORIENT="" CACHER="" TURBO="" PAN="" PLANCHE="" AIDE="" KIT="" PAL3="" TECH="" DECORF10="" DECORBANC="" FAUNE="" PALETTE="" CUEILLETTE="" ACCES="" TIROIR="" CLICMUR="" OMBRES="" MAISON="" ARBRES="" F6="" HEURE="" SANSLUT="" FRAMES=3 FPS=10 BUILD=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -185,6 +186,7 @@ while [ $# -gt 0 ]; do
     -F) PALETTE=1; shift ;;
     -O) OMBRES=1; shift ;;
     -H) MAISON=1; shift ;;
+    --arbres) ARBRES=1; shift ;;
     -6) F6=1; shift ;;
     --f6) F6="$2"; shift 2 ;;
     -j) HEURE="$2"; shift 2 ;;
@@ -264,6 +266,7 @@ ARGS=(--capture-banc="$BANC")
 [ -n "$PALETTE" ] && ARGS+=(--capture-palette=1)
 [ -n "$OMBRES" ] && ARGS+=(--capture-ombres=0)
 [ -n "$MAISON" ] && ARGS+=(--capture-maison=1)
+[ -n "$ARBRES" ] && ARGS+=(--capture-arbres=1)
 [ -n "$F6" ] && ARGS+=(--capture-f6="$F6")
 [ -n "$HEURE" ] && ARGS+=(--capture-heure="$HEURE")
 [ -n "$SANSLUT" ] && ARGS+=(--capture-lut=0)

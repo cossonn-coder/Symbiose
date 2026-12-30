@@ -148,6 +148,7 @@ namespace Symbiose
 		private static readonly bool CaptureTechnique = ArgCapture("technique") == "1";
 		// CASSÉ À L'ÉCRAN ② : touche H et heatmap F6 au montage (vérif (n) et (d)).
 		private static readonly bool CaptureMaison = ArgCapture("maison") == "1";
+		private static readonly bool CaptureArbres = ArgCapture("arbres") == "1";   // Maj+H au montage
 		// « 1 » = le premier champ du cycle ; un nom de champ = celui-là (racines ⑥).
 		private static readonly string CaptureF6 = ArgCapture("f6");
 		// CASSÉ À L'ÉCRAN ⑤ : planche de la faune par-dessus le monde (fond uni).
@@ -309,6 +310,7 @@ namespace Symbiose
 			if (CapturePalier3) DebugMaitrise("palier3");   // info-bulle apprise (⑦)
 			if (CaptureTechnique) ToggleInfoTechnique();    // info-bulle technique (⑦)
 			if (CaptureMaison) ToggleHouseGhost();          // maison + lisière (D112 ②)
+			if (CaptureArbres) ToggleArbresPales();         // arbres pâlis (D208)
 			if (CaptureF6 != null) ToggleFieldOverlay();    // heatmap, champ de tête (D112 ②) ou nommé
 			AppliquerCaptureBanc();   // ombres / banc d'étalonnage (WorldView.Etalonnage.cs)
 			LancerBancSeuil();        // seuil de visibilité des signes (WorldView.BancSeuil.cs)

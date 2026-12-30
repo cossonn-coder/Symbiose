@@ -50,6 +50,7 @@ namespace Symbiose
 		// « dressée » ; le jeune arbre sans tronc aussi, jusqu'à ce que son fût épaississe.
 		private const string StrateHaute = "haute";
 		private const string StrateGrimpante = "grimpante";
+		private bool EstArbre => _strate == StrateHaute && _epaisseurMaxCm > LeafMaxThickCm;
 		// Taches de fleurs (×2) : une tache par ~TacheFleurPx2 px² de couronne, bornée.
 		private const float TacheFleurPx2 = 40f;
 		private const int TachesFleurMax = 12;
@@ -151,7 +152,7 @@ namespace Symbiose
 		{
 			if (_deadStade == "couchee") return "couchee";
 			if (_strate == StrateGrimpante) return "grimpante";
-			if (_strate == StrateHaute && _epaisseurMaxCm > LeafMaxThickCm) return "arbre";
+			if (EstArbre) return "arbre";
 			return _silhouette switch
 			{
 				"tapis" => "tapis",

@@ -268,6 +268,7 @@ namespace Symbiose
 			node.SetSilhouette(l.Silhouette);  // forme au LOD couronne (luxuriance ⑥)
 			node.SetStrate(l.Strate);          // port arbre/grimpante (paliers bas, D106 T5)
 			node.SetEmitter(l.Emitteur);       // teinte overlay LOD F9 (D67)
+			node.ApplyLodTint();               // un jeune devenu arbre pâlit avec les autres (Maj+H)
 			node.SetWindAnchor(wx, wy, l.Abri);  // onde de vent (T3)
 			node.SetMeta(LectureSnap.Meta("tag"), l.Tag);   // le stade évolue (étiquette nette)
 			// suit le relief du sol (D57 ②) ; biais de strate = départage du tri Y (D112 ②)
