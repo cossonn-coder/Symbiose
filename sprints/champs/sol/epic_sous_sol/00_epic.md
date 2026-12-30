@@ -280,6 +280,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | UC-4 | **Drainer une argile gorgée.** Monde complet, graine 42, hiver de l'an 1, semaine 12, bêche en main (elle attend sur la tuile ouest). Ouvrir l'eau du haut (F6, puis quatre fois Maj+F6) et drainer une parcelle de la tuile sud-est : elle passe du bleu au gris, et une phrase dit que l'air revient. Sans F6, la terre reste aussi sombre qu'avant, et la première pluie la regorge. Faut-il que le geste se voie au sol ? (Là où un peu d'eau traîne, la phrase parle d'un marais qui n'existe pas : c'est noté, D201.) | air 04 |
 | UC-4 | **Dériver une rivière déjà basse.** Monde complet, graine 7, bêche en main (elle attend sur la tuile sud). Creuser une parcelle, ce qui ouvre le geste, puis dériver en cliquant la rivière au sud : un petit canal bordé de branches tressées apparaît, et une phrase dit que les premiers rangs ne sècheront pas davantage. Comprend-on que le geste n'a presque rien changé pour la terre ? (DEC-41, à confirmer) | air 04 |
 | UC-4 | **Une plante qui étouffe.** Monde complet, graine 42, printemps de l'an 2, semaine 9, au bord de la mare : Maj+F3, puis survoler un rossolis. La ligne « asphyxie » porte un petit carré du même bleu que la carte de l'eau du haut. Dans une partie ordinaire, ce signe ne se montre plus qu'à la mare [trois ans, graines 42, 7, 2026] : est-ce trop rare pour apprendre que trop d'eau étouffe ? Trop arroser ne le montre guère non plus : 0 ou 1 plante d'argile après un été à un arrosoir par parcelle et par semaine [semaine 26, mêmes graines]. (DEC-42, à confirmer) | air 02, 04 |
+| hors use case | **DEC-59, prise sans toi : on garde la limite de 20 % et on remesure après D207.** La dixième année coûte 24 % de plus qu'avant l'epic [moyenne de trois graines, une partie chacune]. Un vieux jardin te paraît-il lent ? | relève 07 |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -323,6 +324,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | relève 08 | 5 % | 18 % | 6 % | 8 % |
 | relève 05 (avec Maj+H et les échanges de Nico) | 18 % | 29 % | 8 % | 10 % |
 | relève 07 | 30 % | remise | 10 % | 14 % |
+| relève 06 | 9 % | en route | 14 % | en route |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -348,7 +350,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée ; entre 11:02 et 13:16, le sprint d’outillage tenait l’arbre |
 | 18 | 30/12 13:18 | 14:45 | 1 h 27 | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | résultat du rapport attendu par Nico, réveil de 14:32 annulé à sa demande ; reparti à la réception |
 | 19 | 30/12 14:51 | 15:00 | 9 min | relève des vivaces, avant le tronçon 05 | question DEC-57 : la relève s'arrête après dix ans, ce que la mesure de l'epic, bornée à dix ans, ne pouvait pas voir | réponse de Nico |
-| 20 | 30/12 20:35 | en attente | | relève des vivaces, après le tronçon 07 | fenêtre `/clear` demandée par Nico (2 heures), et question DEC-59 : la dixième année à +24 % pour 20 % | |
+| 20 | 30/12 20:35 | 22:35 | 2 h | relève des vivaces, après le tronçon 07 | fenêtre `/clear` demandée par Nico (2 heures), et question DEC-59 : la dixième année à +24 % pour 20 % | délai écoulé, sans Nico : conseil A suivi |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -468,9 +470,9 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-**FENÊTRE `/clear` OUVERTE le 30/12 à 20:35, pour 2 heures** (délai donné par Nico, pour cette fois). Tronçon 07 relu et commité, arbre propre, aucun agent en route. Session neuve : reprendre ici.
-**QUESTION À NICO posée à la même heure, DEC-59** (`dossiers/01_calcul.md`) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine]. Conseil : A, continuer, garder le seuil, remesurer après D207. Sans réponse au bout des 2 heures : suivre A, noté « prise par défaut ».
-**PROCHAIN GESTE** après la fenêtre : DEC-59 écrite, puis `06_vue_godot.md`. À `/verifier`, EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction.
+**Fenêtre du 30/12 à 20:35 refermée** : Nico a relancé `/epic` à 20:45 dans une session neuve.
+**DEC-59 = A, prise par défaut le 30/12 à 22:35** (sans réponse de Nico au bout des deux heures, à confirmer à la recette) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine] ; on continue, le seuil reste, remesure après D207. Aucune question n'attend.
+**PROCHAIN GESTE** : `sprint_releve_vivaces` 06 (`06_vue_godot.md`), codeur lancé le 30/12 vers 22:37. À `/verifier`, EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction.
 - **Règle neuve de Nico, 30/12** : avant CHAQUE nouveau sprint, le prévenir qu'il a une fenêtre pour `/clear` et `/epic sous-sol` (skill `/epic` §3 h). Prochaine : avant `sprint_lire_sous_terre`.
 - **Surveiller un codeur** : une commande en arrière-plan qui regarde chaque minute l'âge de son fichier de sortie, réveil après 45 minutes de silence.
 - **Après le 06** : `/verifier` (tests à reprendre : EX-10 et gel, voir plus bas), tri, puis outils de départ dans l'abri (D149), puis `sprint_lire_sous_terre`.

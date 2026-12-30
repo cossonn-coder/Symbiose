@@ -33,11 +33,11 @@ Enrichir le sous-sol sans ralentir le jeu.
 - **Pourquoi** : mesuré sur un seul cœur ; la faune, première dépense, est la première à accélérer, sans changer son comportement.
 
 ### DEC-59 — La dixième année coûte 24 % de plus qu'avant l'epic, pour 20 % permis : on continue ?
-- **État** : à prendre
+- **État** : prise par défaut le 2026-12-30 (A), à confirmer à la recette
 - **Pourquoi** : après l'accélération, dix ans coûtent 8 % de plus, sous les 20 % ; la dixième année seule, 11, 35 et 26 % [graines 42, 7, 2026, une partie chacune]. Le jardin de l'an 10 porte 387, 405 et 384 plantes, contre 317, 182 et 157 avant l'epic [mêmes parties] : il ne se vide plus. Par plante, une semaine coûte moins qu'avant. Il ne reste aucun gros poste à accélérer.
 - **Options** : A, continuer, garder les 20 % et remesurer quand le jardin aura moins d'arbres au départ (D207) ; B, juger le temps par plante ; C, ouvrir maintenant un gros chantier de vitesse, avant la fin de l'epic
 - **Conseil** : A. Rien n'est effacé : l'exigence reste non tenue, et se rejoue après D207, dont l'effet sur le temps n'est pas mesuré. Ce que ça coûte : l'epic arrive à la recette avec cette exigence en rouge.
-- **Réponse de Nico** : pas encore.
+- **Réponse de Nico** : aucune au bout des deux heures ; conseil A suivi le 2026-12-30 à 22:35, à confirmer à la recette.
 
 ### DEC-4 — Le neuf est écrit prêt pour plusieurs cœurs ; le reste du moteur dans un chantier après l'epic
 - **État** : prise le 2026-12-23
