@@ -2,7 +2,7 @@
 **Objectif de la session neuve** : `/sprint-auto sprint_rapports_courts`, petit sprint d'outillage accordé par Nico (« oui »), et rien d'autre.
 Dossier : `sprints/meta/outillage/sprint_rapports_courts/` (`00_etat.md`, puis `01_moteur_du_rapport.md` et `02_vue_maj_c.md`). Consignes écrites et relues contre le code, rien n'est codé. Golden inchangé attendu.
 
-**Avant de lancer** : `bash tools/verif/quota.sh`. À 9:47 il demandait d'attendre 11:02 (semaine à 95 %, remise à zéro à 11:00). Aucun réveil n'a été lancé dans la session d'avant ; vérifier qu'une autre session ne reprend pas l'epic en même temps.
+**Avant de lancer** : `bash tools/verif/quota.sh`. À 9:47 il demandait d'attendre 11:02 (semaine à 95 %, remise à zéro à 11:00). **Corrigé à 9:50** : la session de l'epic (tmux, ouverte le 24/12) a bien un réveil en route, pour 11:02. La session « Sprint auto sprint_rapports_courts » a réservé le sprint (écrit dans `00_epic.md` §REPRISE) et part à 11:04.
 
 **Quand le sprint est clos** : réécrire ce fichier pour l'epic, prévenir Nico, qui fera `/clear` puis `/epic sous-sol`.
 
