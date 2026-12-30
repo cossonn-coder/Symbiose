@@ -311,7 +311,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 14 | 25/12 08:20 | 09:02 | 42 min | réseaux fongiques, entre 02 et 03 | quota de 5 h à 76 %, trop peu pour lancer le codeur du 03 | réveil automatique, sans Nico |
 | 15 | 25/12 13:29 | 13:59 | 31 min | réseaux fongiques, correction 1 | question DEC-53 : la seule correction qui tienne change le moteur, se voit au jardin et re-fige le golden sans avoir été annoncée | règle des 30 minutes, sans Nico |
 | 16 | 25/12 17:41 | 18:13 | 35 min | relève des vivaces, tronçon 03 | question DEC-55 : le menu des ravageurs révèle que l'effet de la moutarde venait en partie des chenilles ; cinq contrôles internes à changer, ou le jeu | règle des 30 minutes, sans Nico |
-| 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée | ; entre 11:02 et 13:16, le sprint d'outillage tenait l'arbre
+| 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée ; entre 11:02 et 13:16, le sprint d’outillage tenait l’arbre |
 | 18 | 30/12 13:18 | au feu vert de Nico | | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | résultat du rapport attendu par Nico, réveil de 14:32 annulé à sa demande |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
