@@ -17,3 +17,8 @@ Regrouper les étages en une passe est déjà fait, rien à y gagner.
 - Si 1,20 reste hors d'atteinte : le dire avec le tableau par étape. C'est `/epic` qui posera la question à Nico (DEC-17, racines vivantes, ne rendrait que 2 à 3 points).
 ## Preuve
 EX-2 des deux façons sur les trois graines, le tableau par étape avant et après, les suites vertes.
+
+## Ajout du 2026-12-30 (rapports de Nico)
+- **Référence sur son PC**, automate allumé, version à jour : semaine médiane 986 ms l'an 1, 1484 l'an 10, 1652 l'an 20, 1692 l'an 30 [une partie] ; une autre partie monte à 1996 ms l'an 22 [une partie]. Les pires semaines ont en tête `vie_macro` (13 à 24 %) et `prelevement` (13 à 21 %) [trois semaines].
+- Le jardin continue de se remplir : 315, 336 et 352 plantes l'an 10, 462, 551 et 550 l'an 25 [sans automate, graines 42, 7, 2026, une partie chacune]. EX-2 se juge toujours sur dix ans, rien de plus n'est exigé ; à efforts égaux, préférer un gain par plante à un gain fixe.
+- La mémoire qui monte (D206) et les pages de dessin (D205) ne sont pas de ce tronçon.

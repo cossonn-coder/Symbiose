@@ -28,7 +28,7 @@ Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut do
 | D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
 | D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
 | D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
-| D197, D198, D200, D201, D202 | dehors | nées pendant l'epic |
+| D197, D198, D200, D201, D202, D205, D206 | dehors | nées pendant l'epic |
 | D204 vent, chaleur et ciel qui ne sèchent plus la terre | dans, faite | amendement de Nico, 2026-12-24 (DEC-39) : `sprint_air_qui_seche`, close côté code le 2026-12-25 |
 
 ## Sprints, dans l'ordre
@@ -41,7 +41,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
-| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | en cours | `420390a3` |
+| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | bloqué (en cours) | `420390a3` |
 | `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |
 
 Ce que porte chacun :
@@ -153,8 +153,21 @@ Ce que porte chacun :
 | Verdict 2 : `verdict.py --sprint` rejoue les sprints suivants ; le testeur voit les titres des commits ; des réglages tenus par chance sur trois graines | `DETTE.md`, D203 (h), (l) et (n) (existait) |
 | D195 et D142 (a), relues au code : les racines passent partout la tuile, le réseau reçoit les sucres | closes côté code ; D197 (a) peut se concevoir |
 | EX-23, EX-29, retour du réseau sur la tuile S, allée, jauge du parasite, test du trèfle (DEC-54) | réglés au 02, au 03, au 05 et à la correction 1 |
+| **30/12, la relève s'arrête après dix ans.** Vivaces et arbres posés encore là, sur 36 : 35, 34, 35 l'an 10, puis 26, 29, 27 l'an 25 [sans automate, graines 42, 7, 2026, une partie chacune] ; même pente avec l'automate, 36 puis 27 l'an 30 [une partie]. Achillée, armoise, lavande, thym et trèfle s'éteignent dans les trois parties, dernier pied mort de vieillesse 15 fois sur 15, plus aucune naissance avant la fin | **arrêt, question à Nico.** EX-33 à EX-35 et UC-7 disent dix ans, et le relevé du 04 les tient ; mais DEC-34 dit « aucune espèce n'envahit, même quelques années », et la cause est la relève elle-même. Aucune exigence ajoutée |
+| **30/12, une seule espèce prend la place après dix ans** : 100 pieds dépassés l'an 16, 22 et 14, ortie, violette ou bambou ; le tiers des plantes l'an 23, graine 42 seule [sans automate, une partie par graine] | même question : ce sont les deux seuils de DEC-34, passé la durée d'EX-35. Ne pas régler l'ortie seule |
+| 30/12, les arbres ne se remplacent pas : ni frêne ni figuier ne lèvent en 162 ans, dix espèces sur treize perdues [une partie, version d'avant la relève] ; pommier et frêne perdus avant l'an 25 dans deux parties sur trois [version à jour, sans automate] | `DETTE.md`, D132 (existait, élargie à tous les arbres) ; le cahier la met dehors |
+| 30/12, l'automate fait 44 % des morts, dont 38 arbres de moins d'un an [31 ans, une partie]. Relu au code : pour lui, tout ce qui n'a pas été planté est une mauvaise herbe, les enfants des vivaces posées compris | `DETTE.md`, D170 (existait, complétée). La relève ne se juge que sans automate |
+| 30/12, l'azote s'amasse au fond, 222 à 372 % d'une terre du haut l'an 25 [graines 42, 7, 2026, une partie chacune], 418 % l'an 31 [une partie, automate]. Il n'en sort que si l'eau déborde du fond, et sur la plupart des tuiles elle n'en déborde presque jamais | `DETTE.md`, D201 (h). Aucune exigence ne lit l'azote du fond ; le point 2 de la conception (« du fond, ils sortent ») n'est vrai que sur les fonds mouillés |
+| 30/12, vitesse du moteur : semaine médiane 1484 ms l'an 10, 1692 l'an 30 [PC, une partie], stable ensuite, 1637 puis 1612 ms des ans 102 à 161 [PC, une partie, ancienne version] | dans l'epic, EX-2 : `sprint_releve_vivaces` 07, complété ; le seuil reste celui de la dixième année |
+| 30/12, l'écran : pages de dessin remplies de 2 à 10 % au zoom ×1, à-coups de 0,2 à 1,3 s au changement de zoom, 19 images par seconde au zoom ×1 [PC, trois parties] | `DETTE.md`, D205 (neuve) ; `sprint_releve_vivaces` 06 prévenu |
+| 30/12, la mémoire du moteur monte de 5,5 à 7 Mo par an, sans fin [PC, trois parties] ; pic faux sous Linux ; `user://parties` jamais vidé | `DETTE.md`, D206 (neuve) |
+| **30/12, violet du phosphore (Nico)** : il l'attend au bout des tiges, il voit toute la plante violette. Mesuré : l'an 10, 37 à 57 % des plantes en feuilles ont l'hiver le signe au-dessus de 90 % [graines 42, 7, 2026, une partie chacune], donc presque toutes leurs feuilles rougissent | DEC-45, à confirmer ; à la recette, UC-6 (ligne neuve, deux dessins au choix). EX-20 lit le signe, pas le dessin |
+| **30/12, outils de départ (Nico) : rangés dans l'abri**, tranché | hors exigences : `DETTE.md`, D149, avec la marche à suivre. À faire entre `sprint_releve_vivaces` conforme et `sprint_lire_sous_terre`, commit à part, avant la recette |
+| 30/12, le parasite prend 9 à 45 % des parcelles l'an 25 [graines 42, 7, 2026, une partie chacune] | rien à régler : déjà 325 parcelles sur 1188 à dix ans, graine 7, relevé au 04 ; à la recette, UC-6 (existait) |
+| 30/12, la bêche (UC-5) ne se mesure dans aucune partie, l'automate ne bêche pas | rien à faire : elle se juge aux bancs, EX-23 à EX-27, et EX-36 au `sprint_releve_vivaces` 05 (existait) |
+| 30/12, avec l'automate le jardin a moins soif ; le rapport C ne disait pas quelle version tourne | rien à faire ; réglé par `sprint_rapports_courts` |
 
-## Rapports C, Maj+C et Z de Nico, lus le 2026-12-30 : À TRIER à la reprise
+## Rapports C, Maj+C et Z de Nico, lus le 2026-12-30 : TRIÉ le 2026-12-30
 Texte entier : `mesures/resultats/rapport_nico_162ans.txt`. Monde `full`, graine 42, automate BRANCHÉ, turbo, PC de Nico, 161 bilans [une partie]. Pont 0.6.56, version d'AVANT DEC-53 et d'avant toute la relève : partie lancée vers 13:40 le 25/12 [déduit des heures du rapport, le commit n'y figure pas].
 | Constat | Proposition de tri |
 |---|---|
@@ -168,7 +181,7 @@ Texte entier : `mesures/resultats/rapport_nico_162ans.txt`. Monde `full`, graine
 | **À-coups de zoom** : ×4→×8 485 ms, ×1→×2 217, ×0,5→×1 211, ×8→×4 197 [un changement chacun, hors les 5 faits fenêtre inactive]. La pire image crée une page neuve dans quatre cas sur huit | même dette que les pages |
 | Le rapport C ne dit pas quel commit tourne : le pont est resté à 0.6.56 pendant toute la relève | outillage : l'écrire dans l'en-tête du rapport |
 
-### Deuxième partie, version À JOUR, reçue le 30/12 à 10:42 : À TRIER avec le reste
+### Deuxième partie, version À JOUR, reçue le 30/12 à 10:42 : TRIÉ le 2026-12-30
 Texte entier : `mesures/resultats/rapport_nico_22ans_1bdc3c23.txt`. Commit `1bdc3c23` (donné par Nico), donc relève 01 à 04 comprise. Monde `full`, graine 42, automate allumé (« c'est lui qui joue »), turbo, 22 bilans [une partie]. Comparée à la partie de 162 ans sur ses 22 premières années [une partie, 20 bilans imprimés sur 22].
 | Constat | Proposition de tri |
 |---|---|
@@ -182,7 +195,7 @@ Texte entier : `mesures/resultats/rapport_nico_22ans_1bdc3c23.txt`. Commit `1bdc
 | **Violet du phosphore** (Nico) : bien visible au froid, mais sur toute la plante, il l'attend « au bout des tiges ». Lu au code : `PlantRenderer.Pourpre.cs` teint les vieilles feuilles d'abord, du bas vers le haut, et le signe règle le NOMBRE de feuilles ; toute la plante violette = signe proche du maximum [non mesuré]. En vrai, le manque de phosphore part des vieilles feuilles du bas, pas des pousses | mesurer d'abord l'intensité du signe au froid (sature-t-il ?) ; puis choisir avec Nico : moins de feuilles, ou bout et bord de chaque feuille |
 | **Outils qui traînent au départ** (Nico) : gênants pour tester, il veut un départ rangé. Lu au code : arrosoir, sécateur et bêche posés dehors par `init_outils_depart` (`sim/outils_objets.py:61`), décision D5 | **TRANCHÉ par Nico le 30/12 (« dans l'abri ») : rangés dans l'abri de jardin au départ, dans tous les mondes** [lecture de sa réponse, redite à Nico]. Remplace D5 : le joueur ne les trouve plus dehors. À coder, rien n'est fait ; `sim.outils_usure.lieu_abri` donne déjà le lieu (l'appentis s'il n'y a pas d'abri). Golden et tests des outils à vérifier |
 
-### Première mesure de la page « sous-sol », 25 ans SANS automate, 30/12 : À TRIER avec le reste
+### Première mesure de la page « sous-sol », 25 ans SANS automate, 30/12 : TRIÉ le 2026-12-30
 Graines 42, 7 et 2026, `full`, une partie chacune : `mesures/resultats/partie_25ans_<graine>.json` et `sous_sol_25ans_<graine>.txt`. Les fourchettes vont de la plus petite à la plus grande des trois [n=3]. Comparer après une retouche : `python3 -m tools.comparer_parties --avant A.json B.json --apres C.json`, depuis `data/code/`.
 | Constat | Proposition de tri |
 |---|---|
@@ -195,7 +208,7 @@ Graines 42, 7 et 2026, `full`, une partie chacune : `mesures/resultats/partie_25
 | **Pic de mémoire faux sous Linux** : `smoke`, 402 Mo de pic pour 34 du moment [n=1]. Hypothèse non vérifiée : le moteur hérite du pic de Godot | dette d'outillage ; lire la mémoire du moment en attendant |
 | **`user://parties` n'est jamais vidé** : ~3 Mo pour 160 ans, par appui sur Maj+C [extrapolé de 25 ans] | à dire à Nico (fait) ; dette seulement si cela gêne |
 
-### Troisième partie de Nico, 31 ans AVEC automate, reçue le 30/12 à 14:45 : À TRIER avec le reste
+### Troisième partie de Nico, 31 ans AVEC automate, reçue le 30/12 à 14:45 : TRIÉ le 2026-12-30
 Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). Commit `6e7ef052`, `full`, graine 42, 1547 semaines sur 1574 avec automate [une partie]. En face, la partie SANS automate de même graine, 25 ans, sur la VM [une partie].
 | Constat | Proposition de tri |
 |---|---|
@@ -254,6 +267,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | UC-7 | **Dix ans sans jardiner** : 35, 34 et 35 vivaces sur 36 encore là, contre 21, 18 et 18 avant l'epic ; 34 à 37 espèces contre 19 à 22. Mais thym, armoise et trèfle reculent après l'an 5, quand le jardin se referme (thym 11, 6, 10 pieds → 1, 2, 3), et le bambou monte toujours, 56 à 58 pieds, 100 vers l'an 14 [prolongé à la règle, graines 42, 7, 2026]. Jardin éternel, ou bambou à freiner encore ? | relève 04 |
 | hors use case | **Une feuille cueillie nourrit mieux** : 1,3 fois plus de Vigueur le premier été, 1,7 à 2,5 fois le troisième [par espèce, trois graines], parce que la terre est plus riche ; un fruit, à terre égale, 10 à 12 % de moins. Personne ne l'a demandé, rien n'a été recalé. Trop facile ? Un réglage suffit pour le premier été | relève 04 |
 | UC-6 | **Le parasite des racines s'étend sans jardiner** : 325 et 132 parcelles touchées à dix ans [graines 7 et 2026, une partie chacune], sans tuer un arbre. Les champignons du bois ne protègent pas les souches tout seuls : c'est au joueur de les aider. Est-ce qu'on le comprend en jouant ? | relève 04 |
+| UC-6 | **Où se met le violet ?** Tu l'attends au bout des tiges ; aujourd'hui les vieilles feuilles du bas rougissent d'abord, et l'hiver presque toutes. Au choix : (a) moins de feuilles violettes, toujours les vieilles d'abord, comme dehors ; (b) le bout et le bord de chaque feuille. Ne change que le dessin (`visuals/PlantRenderer.Pourpre.cs`) | rapport de Nico, 30/12 |
 | UC-7 | **La terre fatiguée.** Aujourd'hui, thym, lavande, menthe et armoise souffrent de rester des années à la même place. Avec la relève, une plante installée depuis un an n'en souffre plus ; seules ses graines y lèvent mal. Écrit dans la conception du 23/12 (point 8), dit à Nico le 25/12 sans réponse. On garde ? (DEC-56, à confirmer) | relève 01 |
 | UC-7 | **Le réseau ne donne que le phosphore qui manque (DEC-53, à confirmer).** La terre s'épuise moins et rougit moins l'été ; en échange le bambou gagne : 130, 220 et 195 pieds contre 93, 138 et 130 au troisième été [sans jardiner, graines 42, 7, 2026, une partie chacune, avant le sprint de la relève], et rien pour les autres plantes. À regarder après lui. | réseaux, correction 1 |
 | UC-5 | **Une parcelle bêchée reste sans champignons près de deux ans** (90 semaines pour l'humus, 104 pour les cèpes et les amanites). Ils reviennent donc la troisième année, et pas forcément depuis le bord, alors que le cahier disait « peu à peu depuis le bord » ; ce retour-là, c'est le réseau qui le fait, visible avec F6. Trop long ? (DEC-52, à confirmer) | réseaux, correction 1 |
@@ -328,6 +342,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 16 | 25/12 17:41 | 18:13 | 35 min | relève des vivaces, tronçon 03 | question DEC-55 : le menu des ravageurs révèle que l'effet de la moutarde venait en partie des chenilles ; cinq contrôles internes à changer, ou le jeu | règle des 30 minutes, sans Nico |
 | 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée ; entre 11:02 et 13:16, le sprint d’outillage tenait l’arbre |
 | 18 | 30/12 13:18 | 14:45 | 1 h 27 | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | résultat du rapport attendu par Nico, réveil de 14:32 annulé à sa demande ; reparti à la réception |
+| 19 | 30/12 15:00 | | | relève des vivaces, avant le tronçon 05 | question DEC-57 : la relève s'arrête après dix ans, ce que la mesure de l'epic, bornée à dix ans, ne pouvait pas voir | |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -447,7 +462,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-**Rapport de Nico reçu le 30/12 à 14:45 (31 ans, automate), rangé, l'epic repart.** **EN COURS** : scrummaster mission 4, trier les QUATRE tableaux du 30/12 (section « Rapports C, Maj+C et Z »). Puis `quota.sh`, `sprint_releve_vivaces` 05, 07, 06.
+**QUESTION À NICO posée le 30/12 à 15:00, DEC-57** (`dossiers/06_releve.md`) : après dix ans, cinq vivaces s'éteignent et une espèce prend la place. Options : A, tronçon `08_apres_dix_ans` maintenant ; B, dix ans suffisent, dette ; C, conception après l'epic. **Conseil : A.** Sans réponse à 15:30 : suivre A (réveil lancé). Tri du 30/12 FAIT, rapport de Nico (31 ans) compris. Arbre propre, aucun agent en route.
+**PROCHAIN GESTE, une fois DEC-57 tranchée** : état du sprint `en cours` ; si A, écrire le kickoff `08_apres_dix_ans.md` et annoncer le re-figeage ; `quota.sh` ; ordre 05 (bancs seulement, rejeux d'exigences après le 08), 08, 07, 06. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.

@@ -163,3 +163,9 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Options** : A, le faire ; B, garder la fatigue pour les adultes aussi, et changer ces plantes de place soi-même
 - **Conseil** : A. Ce que ça coûte : une raison de moins de les déplacer.
 - **Réponse de Nico** : dit le 25/12 vers 16 h, « sauf si tu me dis non » ; pas de réponse à 18:13, conseil suivi, **à confirmer à la recette**.
+
+### DEC-57 — Après dix ans, cinq vivaces s'éteignent et une espèce prend la place : on corrige maintenant ?
+- **État** : à prendre
+- **Pourquoi** : l'epic promet dix ans, et ils tiennent. Ensuite, sans automate, il reste 26, 29 et 27 vivaces et arbres posés sur 36 l'an 25. Achillée, armoise, lavande, thym et trèfle s'éteignent dans les trois parties, le dernier pied toujours de vieillesse, et une espèce (ortie, violette ou bambou) dépasse 100 pieds l'an 16, 22 et 14, ce que DEC-34 refuse [graines 42, 7, 2026, une partie chacune]. Ce sont les cinq plantes qui ont besoin de clair au sol pour lever. Supposé, pas mesuré : le jardin se referme et leurs graines n'ont plus de lumière.
+- **Options** : A, un tronçon de plus, `08_apres_dix_ans`, avant celui de la vitesse : relever le clair au sol, puis régler les valeurs marquées « supposé », en deux essais de 25 ans au plus ; le golden sera sans doute re-figé ; si cela ne suffit pas, une dette ; B, s'en tenir à dix ans, avec une dette, et le dire à la recette ; C, une conception à part, après l'epic
+- **Conseil** : A. Le jardin est éternel, et mesurer la vitesse ou jouer la recette sur un jardin qui changera ensuite serait à refaire. Un seul commit, qui se défait.
