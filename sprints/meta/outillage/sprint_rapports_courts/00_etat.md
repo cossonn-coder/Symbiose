@@ -7,13 +7,38 @@ Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_
 |---|---|---|
 | `01_moteur_du_rapport.md` | INCHANGÉ (`cb09c404…`) | codé le 2026-12-30, à relire et commiter |
 | `02_mesures_du_sous_sol.md` | INCHANGÉ (`cb09c404…`) | codé et mesuré le 2026-12-30, à relire et commiter |
-| `03_vue_maj_c.md` | INCHANGÉ | à faire |
+| `03_vue_maj_c.md` | INCHANGÉ (`cb09c404…`) | codé le 2026-12-30, à relire et commiter ; F5 de Nico attendu |
 
 **Hors du sprint** : vider le journal de l'automate, épargner les jeunes arbres, réparer les pages de dessin, les suites rouges (D199). Ces constats se trient avec l'epic.
 **À la fin** : journal, `BACKLOG.md`, puis reprise de l'epic au tronçon 05.
 
 ## §REPRISE
-**Tronçons 01 et 02 codés le 2026-12-30, prochain : 03 (vue C#).** Le 02 (page « sous-sol », même page sur la VM, comparaison de deux parties) a été ajouté le 30/12, accord de Nico (« oui »), aux quatre points du départ ; la vue est le 03.
+**Les trois tronçons sont codés (2026-12-30).** Reste : relire et commiter le 03, journal et `BACKLOG.md`, puis reprendre l'epic au tronçon 05. Le F5 (§F5 plus bas) se joue en fin de série. Le 02 (page « sous-sol », même page sur la VM, comparaison de deux parties) a été ajouté le 30/12, accord de Nico (« oui »), aux quatre points du départ ; la vue est le 03.
+
+## Tronçon 03 : ce qu'il faut savoir
+**Fichiers neufs** : `core/SimBridge.Rapport.cs` (version qui tourne, lecture de la partie), `core/FichiersPartie.cs` (écriture des deux fichiers, texte copié), `world/WorldView.RapportPartie.cs` (Maj+C, Z, ligne mémoire, banc).
+**Où vont les fichiers** : `user://parties/partie_<date>_<heure>.txt` et `.json`, soit `%APPDATA%\Godot\app_userdata\Symbiose\parties` sous Windows. Hors du dépôt : rien à ajouter au `.gitignore`. Rien ne les efface.
+**Écarts au kickoff** :
+- Le JSON ne passe pas par Godot, qui lit tout nombre comme un flottant et l'aurait réécrit `12.0`. La vue recopie les octets de Python.
+- Pont 0.6.59 : `perf_report` accepte `sans_chronique`. Les touches C et Z ne reçoivent plus la partie entière, qu'elles ne lisaient pas.
+- Maj+C et Z demandent au moteur hors du fil qui dessine. C reste bloquant, comme avant.
+- Z n'avait pas de ligne mémoire : elle en a une. Z attend donc la fin de la semaine en cours avant de copier.
+**Banc** : `XDG_DATA_HOME=<dossier jetable> tools/capture_vm.sh -b smoke --rapports 4` appuie sur Maj+C, C et Z ; les textes copiés sont dans `godot.log`.
+**Preuves, sur la VM** :
+- `smoke`, 60 semaines : les deux fichiers écrits, et le `.json` relu par `comparer_parties`.
+- Partie de 160 ans fabriquée en répétant celle de 25 ans, 3,2 Mo : fichier écrit identique au contenu envoyé ; pire image 104 ms, pour 107 et 115 ms à Z et à C [n=1, `smoke`, VM à 10 images par seconde].
+- `full` en turbo, semaine en vol : les trois touches marchent. Le gel n'y est pas mesurable : la VM a des images de 600 à 800 ms sans appuyer sur rien [n=1].
+- Écriture impossible (un fichier à la place du dossier) : dit dans le texte copié, et la chronique entière y est.
+**Non essayé** : Windows (chemins en `\`, vrai presse-papier), l'écran de Nico.
+**Découverte, non corrigée** : sous Linux le pic mémoire est faux. `smoke` donne un pic de 402 Mo pour 34 Mo du moment [n=1] ; hypothèse non vérifiée : `ru_maxrss` hérite du pic de Godot, qui lance le moteur. Windows lit un autre compteur.
+
+## §F5
+1. Lancer un monde. En haut à droite : « commit …, lancé le … — pont 0.6.59 », au lieu de « Fluidité PC ① … ». La date est celle du lancement, le commit celui du dernier `git pull`. La console dit la même chose.
+2. Jouer au moins une saison, puis **Maj+C**, si possible pendant qu'une semaine se calcule. La ligne du haut dit « rapport de la partie en préparation », puis « partie copiée ». L'image ne doit pas se figer.
+3. Coller : la page `[résumé]`, un chemin en `.txt`, une ligne vide, la page `[sous-sol]`, un chemin en `.json`.
+4. Copier le chemin `.txt` dans la barre de l'explorateur : la chronique entière s'ouvre. Même chose pour le `.json`.
+5. **C**, coller : `[version]` en 2e ligne, `[mémoire]` sous `[serveur]`, avec le pic, la mémoire du moment et trois nombres d'éléments.
+6. Zoomer quelques crans, attendre une seconde, **Z**, coller : `[version]` et `[mémoire]` dans l'en-tête.
 
 **Ce que le pont dit maintenant (0.6.57)** :
 - `init.lancement` et `perf_report.lancement` = `{commit, date}` : `"3526499b"` ou `"inconnu"`, `"2026-12-30 11:05"` (heure locale). Constante `LANCEMENT` de `tools/simserver/lancement.py`, lue au démarrage du serveur. Les fichiers modifiés et non commités ne se voient pas.

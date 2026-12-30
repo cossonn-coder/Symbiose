@@ -123,17 +123,17 @@ namespace Symbiose
 		}
 
 		// Touche Z : rapport des à-coups de zoom au presse-papier.
-		private void CopierRapportZoom() => CopierRapport(ConstruireRapportZoom());
-
-		private string ConstruireRapportZoom()
+		private string ConstruireRapportZoom(Godot.Collections.Dictionary rep)
 		{
 			var ci = CultureInfo.InvariantCulture;
 			var sb = new StringBuilder();
 			sb.AppendLine($"=== À-coups de zoom Symbiose — {_zj.Count} changement(s) de palier "
 				+ $"(les {ZoomJournalMax} derniers au plus) — {_season} an {_year} semaine {_weekInSeason}/13 ===");
+			sb.AppendLine($"[version] {_bridge?.Version ?? "?"}");
 			sb.AppendLine($"[machine] {OS.GetName()} · {OS.GetProcessorName()} · GPU "
 				+ $"{RenderingServer.GetVideoAdapterName()} · {(CaptureActive ? "banc (capture)" : "F5")} "
 				+ $"· plantes {_plantNodes.Count} · monde « {_configLancee} » seed {Seed}");
+			sb.AppendLine(LigneMemoire(rep));   // WorldView.RapportPartie.cs
 			sb.AppendLine("  fenêtre = ~1 s après le changement (≥ 3 images) ; décor = dernier _Draw du "
 				+ "décor dans la fenêtre (— = pas de redessin) ; file = plantes à cuire à l'écran/marge");
 			sb.AppendLine("  GPU = deltas (vidéo/textures/tampons en Mo, Godot) ; pages créées neuves "
@@ -199,7 +199,7 @@ namespace Symbiose
 		{
 			if (k >= suite.Count)
 			{
-				GD.Print("[zoom] DEBUT\n" + ConstruireRapportZoom() + "[zoom] FIN");
+				GD.Print("[zoom] DEBUT\n" + ConstruireRapportZoom(_bridge?.PerfReport()) + "[zoom] FIN");
 				GetTree().Quit();
 				return;
 			}

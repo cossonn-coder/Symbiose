@@ -470,13 +470,21 @@ class CommandsMixin:
         contaminés (avec leur dump : répartition par tuile, espèces dominantes,
         segments), la tendance des 52 dernières semaines + l'état
         courant. Lu par le presse-papier Godot (touche C). PURE lecture d'un état
-        déjà traqué → golden NEUTRE."""
+        déjà traqué → golden NEUTRE.
+
+        `sans_chronique` (0.6.59) : ni `chronique` ni `sous_sol`. Ces deux blocs grossissent
+        avec la partie, et les touches C et Z ne les lisent pas."""
         if self.engine is None:
             return {"ok": False, "error": "perf_report avant init"}
         # D147 : `propres` / `contamines` séparés + `fenetre` (52 dernières semaines).
         # `worst` = `propres`, gardé pour une vue pas encore migrée (tronçon ②).
-        brut, sous_sol = self._chronique.brut(), self._mesures.brut(self.engine)
-        return {"ok": True,
+        partie = {}
+        if not msg.get("sans_chronique"):
+            brut, sous_sol = self._chronique.brut(), self._mesures.brut(self.engine)
+            partie = {"chronique": {"resume": resumer(brut, LANCEMENT),
+                                    "texte": self._chronique.texte(), "brut": brut},
+                      "sous_sol": {"texte": page_sous_sol(sous_sol), "brut": sous_sol}}
+        return {"ok": True, **partie,
                 "lancement": LANCEMENT,
                 "memoire": perf.memoire(self.engine.game_state),
                 "fenetre": self._ticks.stats_fenetre(),
@@ -484,9 +492,6 @@ class CommandsMixin:
                 "contamines": self._ticks.contamines.dumps,
                 "worst": self._ticks.propres.dumps,
                 "annees": self._annees.lignes(),
-                "chronique": {"resume": resumer(brut, LANCEMENT),
-                              "texte": self._chronique.texte(), "brut": brut},
-                "sous_sol": {"texte": page_sous_sol(sous_sol), "brut": sous_sol},
                 # Rapport des gels ① (0.6.34) : coût d'émission du dernier step
                 # (construction snapshot / mise en JSON / octets de la ligne).
                 "emission": self._emission.valeurs(),

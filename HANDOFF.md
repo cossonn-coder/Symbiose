@@ -1,15 +1,14 @@
-# HANDOFF — 2026-12-30, 9:50
-**Objectif de la session neuve** : `/sprint-auto sprint_rapports_courts`, petit sprint d'outillage accordé par Nico (« oui »), et rien d'autre.
-Dossier : `sprints/meta/outillage/sprint_rapports_courts/` (`00_etat.md`, puis `01_moteur_du_rapport.md` et `02_vue_maj_c.md`). Consignes écrites et relues contre le code, rien n'est codé. Golden inchangé attendu.
+# HANDOFF — 2026-12-30, 13:05
+**Objectif** : finir `/sprint-auto sprint_rapports_courts` (`sprints/meta/outillage/sprint_rapports_courts/`). Les TROIS tronçons sont codés, vérifiés, commités et poussés ; golden inchangé `cb09c404…`, pont 0.6.59.
 
-**Avant de lancer** : `bash tools/verif/quota.sh`. À 9:47 il demandait d'attendre 11:02 (semaine à 95 %, remise à zéro à 11:00). **Corrigé à 9:50** : la session de l'epic (tmux, ouverte le 24/12) a bien un réveil en route, pour 11:02. La session « Sprint auto sprint_rapports_courts » a réservé le sprint (écrit dans `00_epic.md` §REPRISE) et part à 11:04.
+**Reste à faire, dans l'ordre (étape 3 du skill `/sprint-auto`)** :
+1. `/refactor` auto-léger : seulement si un fichier touché par le sprint dépasse 400 lignes de code (`tools/compte_ldc.py` sur les fichiers changés depuis `00e24e65`).
+2. Entrée dans `journal/` et pointeur dans `journal.md` ; `BACKLOG.md` (sprint clos) ; `DETTE.md` si besoin.
+3. `00_etat.md` du sprint : écrire CLOS. `00_epic.md` §REPRISE : enlever « PRIS par une AUTRE session », dire que le sprint est clos et que la suite est le tri, puis le tronçon 05.
+4. Verser au tri, `00_epic.md`, ce que la mesure de 25 ans montre (faits dans `00_etat.md` du sprint) : la relève faiblit après dix ans même sans automate, pourpre presque au maximum l'hiver, azote qui s'amasse au fond. Aussi : pic de mémoire faux sous Linux ; les fichiers de `user://parties` ne sont jamais effacés.
+5. Coût du run : `python3 ~/.claude/skills/analyzer/scripts/report.py --latest`, puis commit dans `~/skills-lab`.
+6. `git push origin main`, réécrire ce fichier pour l'epic, rapport final à Nico avec les six points du §F5 de `00_etat.md`. Ensuite Nico fait `/clear` puis `/epic sous-sol`.
 
-**Quand le sprint est clos** : réécrire ce fichier pour l'epic, prévenir Nico, qui fera `/clear` puis `/epic sous-sol`.
+**Décisions de Nico aujourd'hui** : tronçon 02 ajouté (mesurer l'epic) ; outils de départ rangés dans l'abri, partout (remplace D5, noté au tri de `00_epic.md`, à coder) ; l'automate joue toujours pendant ses tests.
 
-**L'epic ensuite** : tout est dans `sprints/champs/sol/epic_sous_sol/00_epic.md`.
-1. Trier les neuf constats, section « Rapports C, Maj+C et Z de Nico, lus le 2026-12-30 » (scrummaster) ; rien n'est encore dans `DETTE.md`.
-2. Tronçon 05 de `sprints/vegetal/sante/sprint_releve_vivaces/`, codeur neuf, puis 07, puis 06.
-
-**Fait dans la session d'avant** : rapports de Nico lus (162 ans, version d'avant la relève), texte entier et mesure de mémoire rangés dans `mesures/` de l'epic. Aucun code du jeu touché.
-
-**Proposé à Nico, sans attendre de réponse** : une longue partie sur la version à jour, automate éteint.
+**À savoir** : `.vscode/` est à Nico, ne pas le commiter. Tests longs : 5 processus au plus, avec `nice -n 15` ; la charge ralentissait son tmux. `test_sim_server` se lance section par section (34), pas en série.

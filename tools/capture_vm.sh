@@ -123,6 +123,9 @@
 #         dont le réseau vaut D (défaut : le plus dense). Avec `-b moutarde_ble` : les deux carrés de plantain
 #         aux semaines 59, 64 et 69. Verdicts `[BancReseaux]` (ÉCHEC → code 1), images DOSSIER/*.png ; SANS
 #         Movie Maker — RÉSEAUX FONGIQUES ⑤ (ex. -b full -w 0 -z 8 --reseaux)
+#     --rapports SEC  BANC DES RAPPORTS : appuie sur Maj+C, C puis Z, SEC s entre chaque ; textes copiés dans
+#         godot.log (`[PressePapier]`), pire image pendant l'attente (`[BancTouches]`). Maj+C écrit deux
+#         vrais fichiers : lancer avec XDG_DATA_HOME=<dossier jetable>. SANS Movie Maker — RAPPORTS COURTS ③
 #     --gels  BANC DES GELS SIMULÉS (D154 D6) : turbo, puis ×4 appel synchrone au pont pendant un
 #         step en vol, ×8 attente forcée dans le _Process, ×16 perte de focus simulée + image géante ;
 #         rapport C extrait en DOSSIER/rapport_gels.txt et VÉRIFIÉ par tools/verifier_gels.py
@@ -216,9 +219,10 @@ while [ $# -gt 0 ]; do
     --interieur) INTERIEURBANC="$2"; shift 2 ;;
     --reseaux) RESEAUXBANC=1; shift ;;
     --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
+    --rapports) TOUCHESRAPPORT="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,126p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,129p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -325,6 +329,10 @@ if [ -n "${RESEAUXBANC:-}" ]; then
   [ -n "${RESEAUXDENSITE:-}" ] && ARGS+=(--capture-reseaux-densite="$RESEAUXDENSITE")
   FILM=()
 fi
+if [ -n "${TOUCHESRAPPORT:-}" ]; then
+  ARGS+=(--capture-touches-rapport="$TOUCHESRAPPORT")
+  FILM=()
+fi
 if [ -n "${GELS:-}" ]; then
   ARGS+=(--capture-gels=1)
   FILM=()
@@ -382,6 +390,10 @@ if [ -n "${INTERIEURBANC:-}" ]; then
 fi
 if [ -n "${INSTRUMENTS:-}" ]; then
   grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit
+fi
+if [ -n "${TOUCHESRAPPORT:-}" ]; then
+  grep '\[BancTouches\]' "$SORTIE/godot.log" || true
+  grep -q '\[BancTouches\] FIN' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${GELS:-}" ]; then
   sed -n '/^\[RapportC\]/,/^\[\/RapportC\]/p' "$SORTIE/godot.log" >"$SORTIE/rapport_gels.txt"

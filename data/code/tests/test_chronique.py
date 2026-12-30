@@ -252,6 +252,10 @@ def test_version():
     init = srv.cmd_init({"config": "smoke", "seed": 42})
     check("`init` et le rapport disent la même version",
           init["lancement"] == LANCEMENT == srv.cmd_perf_report({})["lancement"], LANCEMENT)
+    entier, court = srv.cmd_perf_report({}), srv.cmd_perf_report({"sans_chronique": True})
+    check("`sans_chronique` n'ôte que la partie",
+          set(entier) - set(court) == {"chronique", "sous_sol"} and set(court) <= set(entier),
+          set(entier) ^ set(court))
 
 
 if __name__ == "__main__":

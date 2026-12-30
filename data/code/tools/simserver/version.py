@@ -1223,7 +1223,11 @@ from __future__ import annotations
 #       (`tools/simserver/sous_sol_mesures.py`). Un fichier de partie, celui que lit
 #       `tools/comparer_parties.py`, est {"chronique": chronique.brut, "sous_sol":
 #       sous_sol.brut}, les deux tels quels. Golden neutre.
-ENGINE_VERSION = "0.6.58"
+# 0.6.59 (RAPPORTS COURTS ③) : `perf_report` accepte `sans_chronique` (booléen). Vrai : la
+#       réponse n'a ni `chronique` ni `sous_sol`, qui pèsent jusqu'à ~3 Mo pour 160 ans
+#       [extrapolé de 25 ans] ; les touches C et Z ne les lisent pas. Absent : réponse
+#       inchangée. Golden neutre.
+ENGINE_VERSION = "0.6.59"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

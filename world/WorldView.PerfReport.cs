@@ -7,7 +7,7 @@
 // comportement : simple déplacement (C# résout par type, partial même classe).
 // RAPPORT PERF ② (D147, 2026-12-03) : recentré — fenêtre d'un an, pires ticks PROPRES
 // (détail) puis CONTAMINÉS (une ligne), rendu par palier, précuisson par famille ; espèces
-// compressées en 3 dominantes ; la chronique part sur Maj+C (CopierChronique).
+// compressées en 3 dominantes ; la chronique part sur Maj+C (WorldView.RapportPartie.cs).
 
 using Godot;
 using System.Text;
@@ -75,6 +75,7 @@ namespace Symbiose
 			var sb = new StringBuilder();
 			sb.AppendLine($"=== Rapport perf Symbiose — {_season} an {_year} "
 				+ $"semaine {_weekInSeason}/13 ===");
+			sb.AppendLine($"[version] {_bridge?.Version ?? "?"}");
 			// Machine (VM ou PC de Nico ?) — les FPS ne se comparent qu'à machine égale.
 			sb.AppendLine($"[machine] {OS.GetName()} · {OS.GetProcessorName()} "
 				+ $"({OS.GetProcessorCount()} threads) · GPU {RenderingServer.GetVideoAdapterName()} "
@@ -113,6 +114,7 @@ namespace Symbiose
 			sb.AppendLine($"[serveur] tick moteur {srvTick} · N plantes "
 				+ $"{(_srvNPlants < 0 ? "—" : _srvNPlants.ToString())} · "
 				+ $"RSS {(_srvRssMo < 0 ? "—" : $"{_srvRssMo:F0} Mo")}");
+			sb.AppendLine(LigneMemoire(rep));   // WorldView.RapportPartie.cs
 			sb.AppendLine($"[{LignePerfRendu()}]");   // envois GPU (PerfMesure.cs)
 
 			// Rapport serveur (pont ≥ 0.6.27, D147 : propres / contaminés / fenêtre d'un an).
@@ -149,28 +151,12 @@ namespace Symbiose
 			return sb.ToString();
 		}
 
-		// Maj+C (D147 R5) : la CHRONIQUE DES ESPÈCES (D127, pont ≥ 0.6.10), copie séparée du
-		// rapport perf — deux usages, deux copies. Le texte est composé côté Python
-		// (tools/simserver/chronique.py) et recopié TEL QUEL : la vue ne recalcule rien.
-		private void CopierChronique()
-		{
-			var rep = _bridge?.PerfReport();
-			string texte = rep != null && rep.ContainsKey("chronique")
-				? "--- chronique des espèces ---\n" + rep["chronique"].AsGodotDictionary()["texte"].AsString()
-				: "(chronique indisponible — moteur muet ou pont < 0.6.10)";
-			CopierRapport(texte, "chronique des espèces copiée (presse-papier)");
-		}
-
 		private void CopierRapport(string texte, string message = "rapport perf copié (presse-papier)")
 		{
 			DisplayServer.ClipboardSet(texte);
 			GD.Print($"[WorldView] {message} ({texte.Length} caractères).");
-			// Flash de la 2e ligne HUD comme accusé visuel (réutilise le tween).
-			if (_actionLabel != null)
-			{
-				_lastActionMsg = message;
-				UpdateActionHud();
-			}
+			if (CaptureActive) GD.Print("[PressePapier]\n" + texte + "\n[/PressePapier]");
+			DireAction(message);   // accusé visuel
 		}
 
 		// Tick client VENTILÉ (D154 D5) : tick = moteur + sérialisation (snapshot + JSON) +

@@ -240,6 +240,7 @@ namespace Symbiose
 			var resp = Request(msg);
 			if (resp == null) return null;
 			if (resp.ContainsKey("engine_version")) EngineVersion = resp["engine_version"].AsString();
+			LireLancement(resp);   // commit et date (SimBridge.Rapport.cs)
 			WarmupBanc = resp.ContainsKey("warmup") ? resp["warmup"].AsInt32() : -1;
 			if (resp.ContainsKey("python"))
 			{
@@ -289,14 +290,6 @@ namespace Symbiose
 			var resp = Request(new GDict { ["cmd"] = "snapshot" });
 			return resp?["snapshot"].AsGodotDictionary();
 		}
-
-		/// <summary>
-		/// Rapport perf enrichi (demande Nico) : `worst` = liste des K pires ticks
-		/// (dump par tuile/espèce/segments) + `current` = état courant. Read-only,
-		/// lu par le presse-papier (touche C). Synchrone — le verrou d'I/O rend
-		/// l'appel sûr même si une Task step/fields est en vol. Null si pas de moteur.
-		/// </summary>
-		public GDict PerfReport() => Request(new GDict { ["cmd"] = "perf_report" });
 
 		/// <summary>
 		/// Geste joueur (protocole v1, tranche 4) : verbe + cible + params.

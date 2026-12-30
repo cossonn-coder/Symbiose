@@ -146,9 +146,9 @@ namespace Symbiose
 			_genesLabel.AddThemeConstantOverride("outline_size", 5);
 			hud.AddChild(_genesLabel);
 
-			// Témoin de build (coin haut-droit) : LA réponse à « est-ce que je
+			// Témoin de version (coin haut-droit) : LA réponse à « est-ce que je
 			// fais tourner la bonne version ? ». Discret mais toujours visible.
-			string temoin = $"{Build} — pont {_bridge?.EngineVersion ?? "?"}";
+			string temoin = $"{_bridge?.Version ?? "?"} — pont {_bridge?.EngineVersion ?? "?"}";
 			var build = new Label
 			{
 				Text = temoin,
@@ -202,7 +202,7 @@ namespace Symbiose
 			// le HUD en haut à gauche montre toujours le geste courant et sa cible.
 			legend.Text = "Espace lancer/pause · flèches déplacer"
 				+ " · molette zoom · PageUp/PageDown pivoter\n"
-				+ "F3 étiquettes (Maj+F3 info-bulle technique) · F4 perfs (Maj+F4 couches) · C copier perfs (Maj+C chronique des espèces) · Z copier à-coups de zoom · E banc perf (≈2 min, rapport copié ; Maj+E banc accéléré) · H maison et lisière transparentes · F6 heatmap debug (Maj+F6 champ)"
+				+ "F3 étiquettes (Maj+F3 info-bulle technique) · F4 perfs (Maj+F4 couches) · C copier perfs (Maj+C la partie en deux pages) · Z copier à-coups de zoom · E banc perf (≈2 min, rapport copié ; Maj+E banc accéléré) · H maison et lisière transparentes · F6 heatmap debug (Maj+F6 champ)"
 				+ " · F7 carte T sol · G survol gènes · L planche des paliers · I vie macro (1 bête par espèce et par tuile + pullulations, taille réelle : les petites aux forts zooms) · O ombres · X paramètres · M mode simu · A jardinier automate on/off (Maj+A objectif démo) · B testeur (plan de test du banc)\n"
 				+ "palette de gestes = colonne d'icônes à GAUCHE (clic) · Tab/1..9 accélérateurs · Ctrl+molette geste suivant · Q tiroir (tous les gestes) · graine / substrat / paillis = pastilles à côté du geste (clic) · clic gauche = agir"
 				+ " — geste courant affiché en haut à gauche";

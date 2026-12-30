@@ -326,6 +326,7 @@ namespace Symbiose
 			if (CaptureDecorBanc) _decorLayer?.ToggleBanc();   // banc décor ON (③)
 			LancerBalayageZoom();   // --capture-zoom-balayage (ZoomJournal.cs, FLUIDITÉ PC LEVIERS ①)
 			LancerCaptureRapport(); // --capture-rapport : rapport C au journal (PerfReport.cs, RAPPORT PERF ②)
+			LancerBancTouchesRapport(); // --capture-touches-rapport : Maj+C, C, Z (RapportPartie.cs, RAPPORTS COURTS ③)
 			LancerComparaison();    // --capture-comparaison : planche ancien ↔ splats (Comparaison.cs, RAPPORT PERF ③)
 			LancerBancPan();        // --capture-banc-pan : banc de pan (BancPan.cs, CUISSON CADRÉE ①)
 			LancerBancVent();       // --capture-vent-rampe : sauts / figées au vent (BancVent.cs, FENÊTRE MÉTÉO ①)

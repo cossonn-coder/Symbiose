@@ -86,14 +86,6 @@ namespace Symbiose
 {
 	public partial class WorldView : Node2D
 	{
-		// TÉMOIN DE BUILD — incrémenté à CHAQUE volet livré. Affiché en haut à
-		// droite de l'écran + imprimé en console au lancement : si la version à
-		// l'écran n'est pas celle annoncée par Claude, le circuit VM → sync
-		// Nextcloud → build Godot n'est pas passé (piège connu depuis t3).
-		// La version du PONT n'est plus écrite ici (figée à 0.5.30 pendant 27 bumps) :
-		// le HUD affiche celle que le serveur annonce à l'init (FLUIDITÉ PC ①).
-		public const string Build = "Fluidité PC ① instruments (banc E 3 phases) — 2026-10-26";
-
 		// -------------------------------------------------------------------
 		// RÉGLAGES (exportés : ajustables dans l'inspecteur sans recompiler)
 		// -------------------------------------------------------------------
@@ -193,7 +185,8 @@ namespace Symbiose
 		// (step, action ou fields). LA condition de toute écriture sur le tube.
 		private bool PipeFree =>
 			_pendingStep == null && _pendingAction == null && _pendingFields == null
-			&& _pendingSonde == null;   // sonde de la main (GESTES DE MAIN ③, WorldView.Main.cs)
+			&& _pendingSonde == null    // sonde de la main (GESTES DE MAIN ③, WorldView.Main.cs)
+			&& _pendingRapport == null; // Maj+C ou Z (WorldView.RapportPartie.cs)
 		private Dictionary<string, Vector2> _origins;   // origin_cm par tuile
 
 		// -------------------------------------------------------------------
@@ -202,7 +195,6 @@ namespace Symbiose
 
 		public override void _Ready()
 		{
-			GD.Print($"[WorldView] build : {Build}");
 			// Le viewport PRINCIPAL s'efface en vert gazon ; le SubViewport monde
 			// est en transparent_bg → ce vert transparaît entre les tuiles (les
 			// chemins enherbés, gratuits, T4). Cf. WorldView.tscn.
@@ -315,6 +307,7 @@ namespace Symbiose
 			var world = _bridge.Init(Seed, config, _encycloDemarrage, _carnetAnticipe,
 									 _vigueurInfinie, _panierOffert);
 			if (world == null) { _bridge.Quit(); return (null, null); }
+			GD.Print($"[WorldView] {_bridge.Version} — pont {_bridge.EngineVersion}");
 
 			ulong t0 = Time.GetTicksMsec();
 			GDict snap = null;
@@ -454,6 +447,7 @@ namespace Symbiose
 			try { _pendingAction?.Wait(2000); } catch { /* idem */ }
 			try { _pendingFields?.Wait(2000); } catch { /* idem */ }
 			try { _pendingSonde?.Wait(2000); } catch { /* sonde de la main (WorldView.Main.cs) */ }
+			try { _pendingRapport?.Wait(2000); } catch { /* rapport en vol (WorldView.RapportPartie.cs) */ }
 			try { _pontChargement?.Wait(2000); } catch { /* init en vol sous l'écran de chargement */ }
 			_bridge?.Quit();
 			LibererCurseur();   // rend le curseur système, libère ses textures (T1)
