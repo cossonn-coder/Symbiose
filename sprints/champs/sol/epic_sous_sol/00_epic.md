@@ -322,6 +322,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | relève 04 | 2 % | 28 % | 91 % | 94 % |
 | relève 08 | 5 % | 18 % | 6 % | 8 % |
 | relève 05 (avec Maj+H et les échanges de Nico) | 18 % | 29 % | 8 % | 10 % |
+| relève 07 | 30 % | remise | 10 % | 14 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -347,6 +348,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 17 | 25/12 20:28 | 30/12 13:16 | 4 j 17 h | relève des vivaces, avant le tronçon 05 | quota de la semaine, 95 % utilisés | réveil programmé, ou `/epic sous-sol` si la session est fermée ; entre 11:02 et 13:16, le sprint d’outillage tenait l’arbre |
 | 18 | 30/12 13:18 | 14:45 | 1 h 27 | relève des vivaces, avant le tri du 30/12 | quota de 5 h à 52 %, sous la marge demandée (52 %) | résultat du rapport attendu par Nico, réveil de 14:32 annulé à sa demande ; reparti à la réception |
 | 19 | 30/12 14:51 | 15:00 | 9 min | relève des vivaces, avant le tronçon 05 | question DEC-57 : la relève s'arrête après dix ans, ce que la mesure de l'epic, bornée à dix ans, ne pouvait pas voir | réponse de Nico |
+| 20 | 30/12 20:35 | en attente | | relève des vivaces, après le tronçon 07 | fenêtre `/clear` demandée par Nico (2 heures), et question DEC-59 : la dixième année à +24 % pour 20 % | |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -466,15 +468,16 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-**RELANCE À FROID demandée par Nico, 30/12** (« écrire un handoff, faire clear et relancer l'epic ») : dès que le tronçon 07 est relu et commité, faire une PAUSE et lui donner le message `/clear` puis `/epic sous-sol`. Pas de réponse en **2 heures** (Nico, 30/12, pour cette fois seulement ; `sleep 7200`) : continuer sans pause.
+**FENÊTRE `/clear` OUVERTE le 30/12 à 20:35, pour 2 heures** (délai donné par Nico, pour cette fois). Tronçon 07 relu et commité, arbre propre, aucun agent en route. Session neuve : reprendre ici.
+**QUESTION À NICO posée à la même heure, DEC-59** (`dossiers/01_calcul.md`) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine]. Conseil : A, continuer, garder le seuil, remesurer après D207. Sans réponse au bout des 2 heures : suivre A, noté « prise par défaut ».
+**PROCHAIN GESTE** après la fenêtre : DEC-59 écrite, puis `06_vue_godot.md`. À `/verifier`, EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction.
 - **Règle neuve de Nico, 30/12** : avant CHAQUE nouveau sprint, le prévenir qu'il a une fenêtre pour `/clear` et `/epic sous-sol` (skill `/epic` §3 h). Prochaine : avant `sprint_lire_sous_terre`.
-- **Agent en route** : codeur du 07 (vitesse), lancé le 30/12 vers 17:35, 30 % du quota de 5 h et 10 % des 7 jours au départ. Si la session neuve trouve des fichiers modifiés non commités dans `data/code/`, c'est son travail : « Reprise après une coupure », codeur neuf, golden attendu `04c5c9cd…`, population `9d1f5b81…`.
 - **Surveiller un codeur** : une commande en arrière-plan qui regarde chaque minute l'âge de son fichier de sortie, réveil après 45 minutes de silence.
 - **Après le 06** : `/verifier` (tests à reprendre : EX-10 et gel, voir plus bas), tri, puis outils de départ dans l'abri (D149), puis `sprint_lire_sous_terre`.
 - **Déjà dit à Nico** : DEC-57, DEC-58, Maj+H, trop d'arbres au départ (D207, après la vérification de l'epic).
 **DEC-57 tranchée par Nico le 30/12 : A, corriger maintenant ; une espèce peut envahir si c'est émergent** (DEC-34 assouplie : si EX-35 échoue au verdict et que le milieu l'explique, ce n'est pas une correction, c'est à dire à Nico). Aucune question n'attend. Tri du 30/12 fait.
 **Tronçon 08 fait et commité le 30/12** (golden `04c5c9cd…`, population inchangée) : 29 vivaces sur 36 l'an 25 sur chaque graine, pour 30 visées ; il manque des clairières, D207 neuve, à concevoir avec Nico après l'epic.
-**PROCHAIN GESTE** : `sprint_releve_vivaces`, 05 fait et commité le 30/12 (golden inchangé, pont 0.6.60) ; EX-10 précisée (DEC-58, à confirmer à la recette) ; puis **07** (codeur lancé le 30/12), 06. Pour `/verifier` : tests à reprendre, EX-10 (groupe des courtes : achillée, fraisier, pissenlit) et gel : `ex_gel.py` doit imposer la semaine affichée 2, pas la 3. Maj+H (arbres pâlis, D208) fait et commité le 30/12, hors epic, à dire à Nico pour la recette. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
+**PROCHAIN GESTE** : `sprint_releve_vivaces`, 05 fait et commité le 30/12 (golden inchangé, pont 0.6.60) ; EX-10 précisée (DEC-58, à confirmer à la recette) ; 07 fait et commité le 30/12 (golden inchangé) ; puis **06**. Pour `/verifier` : tests à reprendre, EX-10 (groupe des courtes : achillée, fraisier, pissenlit) et gel : `ex_gel.py` doit imposer la semaine affichée 2, pas la 3. Maj+H (arbres pâlis, D208) fait et commité le 30/12, hors epic, à dire à Nico pour la recette. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
