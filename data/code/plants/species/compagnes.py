@@ -49,7 +49,8 @@ class Yarrow(Asteraceae):
     fungal_susceptibility = 0.3
     # Touffe qui court (`sim/clonal.py`) : le rhizome avance de 7 à 20 cm par an (Garden Organic).
     vitesse_touffe_cm = 20.0
-    clair_requis = (0.35, 0.7)   # deux fois plus de levées à la lumière (thèse de 1978) [seuils supposés]
+    # Deux fois plus de levées à la lumière (thèse de 1978). Ellenberg 8 (`plants/base/familles.py`).
+    clair_requis = (0.3, 0.5)    # avant : (0.35, 0.7)
     graines_des_ans = 1.0        # deuxième automne [supposé]
     growth_stages = [
         GrowthStage(

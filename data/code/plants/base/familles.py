@@ -309,6 +309,11 @@ class PlantBase(ABC):
     # CE QU'IL FAUT À UNE JEUNE POUSSE pour prendre, touffe ou graine : (rien en dessous, à tout
     # coup au-dessus). None = sans besoin. Clair au sol d'avril à octobre (`fields/clair.py`), et
     # phosphore du haut de la terre (`eco.p`).
+    # D'où viennent les seuils de clair : du chiffre de lumière d'Ellenberg, qui dit sous quelle part
+    # du plein jour, l'été, l'espèce ne se trouve plus guère. 8 : rare sous 40 % ; 7 : jusque vers
+    # 30 %. La rampe est centrée dessus, 0,1 de chaque côté [largeur supposée] : à la limite, une
+    # graine sur deux. Chiffres par espèce : Tichý et al. 2023 (zenodo 7427088). Avant, le milieu
+    # était à 0,52 ou 0,6 et ces plantes manquaient même là où la nature les garde.
     clair_requis: tuple | None = None
     phosphore_requis: tuple | None = None
     # L'ÂGE DES PREMIÈRES GRAINES (relève des vivaces), en années, lu sur `age_years` par

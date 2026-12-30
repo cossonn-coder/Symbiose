@@ -122,6 +122,19 @@ def test_ou():
     check("thym : au clair, ses graines restent ; à l'ombre, aucune",
           _seme("thym", 2.0) > 0 and _seme("thym", 2.0, clair=0.2) == 0)
     check("menthe : l'ombre n'arrête pas la graine à la chute", _seme("menthe", 2.0, clair=0.2) > 0)
+    # Seuils de clair (tronçon 08) : une sur deux à la limite d'Ellenberg, rien au fond du sous-bois.
+    eco = _monde().game_state["eco"]["T0"]
+    limites = {"trefle": 0.4, "achillee": 0.4, "thym": 0.4, "lavande": 0.4, "armoise": 0.3}
+    chances = {}
+    for cle, limite in limites.items():
+        for part in (0.19, limite, limite + 0.1):
+            _clair(eco, part)
+            chances[cle, part] = releve.chance_de_prendre(CAT[cle], eco, 5, 5)
+    check("à 40 % du plein jour (armoise 30 %), une graine sur deux ; à 10 points de plus, toutes",
+          all(abs(chances[k, x] - 0.5) < 1e-9 and chances[k, x + 0.1] > 0.999
+              for k, x in limites.items()), str(chances))
+    check("à 19 % (le jardin moyen de l'an 10), aucune des cinq",
+          not any(chances[k, 0.19] for k in limites))
     # La lumière compte une deuxième fois, à la levée : même graine, même terre, deux lumières.
     levees = {}
     for lum in (1.0, 0.15):

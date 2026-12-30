@@ -10,7 +10,7 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_r
 | 2 | `03_gel_et_menu.md` | **re-figé** `1d723f99…` → `de264f49…`, population `cd64e005…` → `f2bbf3db…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 3 | `01_graines_et_places.md` | **re-figé** `de264f49…` → `cb09c404…`, population `f2bbf3db…` → `9d1f5b81…` ; vigueur INCHANGÉE | fait (2026-12-25) |
 | 4 | `04_dix_ans_et_faune.md` | INCHANGÉ (golden, population, vigueur) : aucun réglage n'a changé | fait (2026-12-25), **EX-2 non tenue la dixième année** |
-| joué AVANT le 05 | `08_apres_dix_ans.md` | **re-figé** si un réglage change (annoncé, DEC-57) | à faire |
+| joué AVANT le 05 | `08_apres_dix_ans.md` | **re-figé** `cb09c404…` → `04c5c9cd…` ; population et vigueur INCHANGÉES | fait (2026-12-30), **visé non atteint : 29 vivaces sur 36 l'an 25, il manque des clairières** |
 | 5 | `05_pont_et_bancs.md` | INCHANGÉ | à faire |
 | 6 | `06_vue_godot.md` | INCHANGÉ | à faire |
 | 7 (joué avant le 06) | `07_vitesse.md` | INCHANGÉ | à faire |
@@ -332,9 +332,77 @@ Dixième année, millisecondes par semaine [moyenne des trois graines, 52 semain
   une feuille cueillie qui nourrit mieux, parce que la terre est plus riche. La faune est exactement la même.
 - **Il perd** : un jardin deux fois moins rempli la première année ; des orties et des bambous toujours plus nombreux s'il ne bêche jamais ; thym, armoise et trèfle qui se raréfient quand le jardin se referme ; près d'une plante sur deux rougie l'été vers l'an 5, faute de phosphore.
 
+## Tronçon 08 : fait (2026-12-30), visé non atteint
+**La cause, en une phrase** : le jardin devient un bois, et les graines tombent à l'ombre. Les parcelles à plus de 35 % du plein jour passent de 29, 25 et 16 % l'an 1 à 3, 6 et 8 % l'an 10, puis à 0,3, 0,4 et 0 % l'an 25 [graines 42, 7 et 2026, une partie chacune, comme tout ce qui suit].
+La lumière supposée au kickoff est donc la bonne cause, et **ce sont les arbres** : retirés du calcul l'an 13, 76 et 64 % des parcelles repassent au-dessus de 35 % [42 et 2026] ; retirer l'ortie ou le bambou n'en rend que 0,1 à 1,4 point.
+
+**Où la lignée casse**, somme des trois graines :
+| | Graines tombées sur une tuile, perdues faute de clair, ans 2-4 → 9-12 | Jeunes nés de graine, par mère et par an, ans 2-4 → 9-12 → 13-26 |
+|---|---|---|
+| Trèfle | 59 → 80 % | 0,99 → 0,59 → 0,50 [24 mères sur la fin] |
+| Achillée | 82 → 82 % | 0,68 → 0,34 → 0,19 |
+| Thym | 69 → 97 % | 0,28 → 0 → 0 [2 mères sur la fin] |
+| Lavande | 49 → 88 % | 0,34 → 0,06 → 0 [19 mères sur la fin] |
+| Armoise | 70 → 100 % | 0,12 → 0 → 0 [2 mères sur la fin] |
+| Menthe (témoin, sans besoin de clair) | 0 → 0 % | 0,50 → 0,47 → 0,44 |
+- **Ce n'est ni la fécondation** (0,3 à 0,8 des fleurs, sans pente), **ni le mulot** (il mange 73 % des graines de menthe après l'an 9, 4 à 12 % des leurs), **ni la place, l'eau, la chaleur** : ces freins de la levée ne bougent pas avec les ans. L'allée prend 7 à 46 % des graines selon l'espèce et la période.
+- **À la levée**, la lumière coûte une deuxième fois : elle divise la chance par deux environ. Le facteur « terre remuée » la divise aussi par deux, mais il est le même toute la partie.
+- **Les plus fragiles l'étaient dès le départ** : thym, lavande et armoise n'ont que 2 à 3 graines par pied et par an ; l'armoise n'a eu que 5 jeunes de graine en 26 ans.
+
+**Changé** : les seuls seuils `clair_requis`, marqués « supposés », dans les cinq fiches. Ils suivent maintenant le chiffre de lumière d'Ellenberg [Tichý et al. 2023, zenodo 7427088] : la part du plein jour sous laquelle l'espèce ne se trouve plus guère l'été.
+| Espèce | Ellenberg | Avant : rien, puis à tout coup | Après |
+|---|---|---|---|
+| Achillée, trèfle | 7,9 et 7,7, comptés 8 : rares sous 40 % | 35, 70 % | 30, 50 % |
+| Thym, lavande | 8 et 8,5, comptés 8 | 40, 80 % | 30, 50 % |
+| Armoise | 7 (médiane) : jusque vers 30 % | 35, 70 % | 20, 40 % |
+
+La largeur, dix points de chaque côté, reste supposée. **Les cinq ont été réglées ensemble, pas une à la fois** comme le demandait le kickoff : c'est une seule règle lue dans une seule source. Au fond du bois (19 % en moyenne l'an 10), aucune des cinq ne prend, comme avant.
+
+**Avant et après, 25 ans, sans jardiner** [après : lancé plus tard, les temps ne se comparent pas] :
+| Fin de l'année | An 5 | An 10 | An 15 | An 20 | An 25 |
+|---|---|---|---|---|---|
+| Vivaces et arbres posés, sur 36 | 36, 36, 36 → 36, 36, 36 | 35, 34, 35 → 35, 35, 35 | 29, 31, 32 → 34, 33, 34 | 27, 29, 29 → 33, 30, 30 | **26, 29, 27 → 29, 29, 29** |
+| Plantes | 310, 305, 276 → 325, 340, 296 | 315, 336, 352 → 352, 378, 351 | 342, 352, 470 → 375, 375, 478 | 296, 418, 475 → 344, 486, 477 | 462, 551, 550 → 452, 567, 539 |
+| Première espèce, pieds | trèfle 39, minette 46, minette 26 → trèfle 53, 75, 42 | bambou 58, 56, 58 → 58, 55, 58 | ortie 90, bambou 63, 119 → bambou 77, 82, 119 | bambou 85, 96, 142 → ortie 96, bambou 102, 146 | ortie 215, violette 173, bambou 161 → 182, 130, 162 |
+| Trèfle | 39, 38, 22 → 53, 75, 42 | 4, 22, 6 → 32, 48, 13 | 0, 0, 2 → 18, 28, 4 | 0, 0, 0 → 7, 31, 0 | 0, 0, 0 → 2, 19, 0 |
+| Achillée | 18, 17, 13 → 15, 21, 12 | 11, 11, 13 → 7, 14, 11 | 0, 3, 18 → 0, 5, 5 | 0, 0, 3 → 0, 0, 3 | 0, 0, 0 → 0, 0, 0 |
+| Thym | 11, 6, 10 → 15, 8, 16 | 1, 2, 3 → 12, 2, 9 | 0, 0, 0 → 6, 0, 1 | 0, 0, 0 → 4, 0, 0 | 0, 0, 0 → 1, 0, 0 |
+| Lavande | 6, 5, 9 → 4, 6, 9 | 5, 3, 7 → 6, 5, 9 | 1, 1, 1 → 3, 3, 2 | 0, 0, 0 → 1, 0, 0 | 0, 0, 0 → 0, 0, 0 |
+| Armoise | 6, 4, 4 → 13, 6, 7 | 4, 0, 1 → 14, 5, 6 | 0, 0, 0 → 5, 1, 7 | 0, 0, 0 → 3, 0, 3 | 0, 0, 0 → 0, 0, 1 |
+- **Dernier pied** : de 2 ans plus tôt à 16 ans plus tard selon l'espèce et la graine, 3 ans plus tard au milieu [quinze cas]. L'achillée n'y gagne rien.
+- **À dix ans, les exigences tiennent** [partie à part, `mesures/releve_vivaces.py`, avant et après] : **EX-32**, 327 et 132 parcelles au-dessus de 0,05 (7 et 2026), 0,66 et 0,67 au plus fort ; un seul arbre meurt du parasite, un chêne de deux ans déjà malade un mois avant ;
+  **EX-33**, 35, 35 et 35 sur 36 (35, 34, 35 avant) ; **EX-34**, 17, 19 et 17 vivaces basses sur 19 ont un jeune (15, 18, 15 avant) ; **EX-35** tenue, au pire 75 pieds et 22 % (trèfle, graine 7, an 5), contre 64 pieds et 19 % avant.
+- **Après dix ans, EX-35 serait dépassée, avant comme après** (ortie, violette, bambou) : le milieu l'explique, ce sont des plantes d'ombre ou de terre riche. Ce n'est pas un défaut depuis DEC-57, mais c'est à dire à Nico.
+- **Temps** moyen d'une semaine sur dix ans : +2, +6 et +4 % [avant et après lancés presque ensemble, graines 42, 7, 2026].
+
+**Empreintes** : golden `cb09c40432a1c39e26d88b411b495bad2322fe2ac4a6cad02eaa1e8c3b8ac441` → `04c5c9cdff73040009bf642446f34c1e6190d41323df53144e80616ede2945b0`. Raison : le trèfle prend maintenant sur des parcelles à mi-ombre. Preuve : ses anciens seuils
+remis en mémoire redonnent `cb09c404…` au bit près, comme les cinq ensemble. Population `9d1f5b81…` identique, vigueur 137/137.
+
+**Suites** : 211 modules, pont compris, tous sauf `test_epaisseur_500ans`. Rouges : sept, avec exactement les mêmes échecs sur le code d'avant, rejoué : `test_infobulle_vivant`, `test_peripherie`, et dans `bancs` `test_acces_gestes`, `test_liane_relais`, `test_nucleation`, `test_verger_mur` ;
+le septième est l'outil `diag_morts_field`, déjà cassé. Neuf : deux contrôles dans `test_graines_vivaces` (une graine sur deux à la limite, aucune au fond du bois). Pas de C# touché.
+
+### Le deuxième essai : la lumière comptée une seule fois
+Aucun besoin de clair à la chute, seulement à la levée [graines 42 et 7, arrêté l'an 11 : la réponse était là]. Le trèfle monte à 279 et 273 pieds l'an 10, l'achillée à 142 et 284, 39 % du jardin au pire. Les cinq restent, mais elles poussent partout, y compris où il fait sombre. Écarté : la lumière doit compter deux fois.
+
+### Ce qui n'est pas tenu, et ce qu'il faudrait concevoir
+- **30 vivaces sur 36 l'an 25 : 29, 29 et 29.** Les cinq plantes de lumière s'éteignaient dans les trois jardins, quinze fois sur quinze ; il en reste onze. Aucun seuil n'y suffira : cette année-là, 0,2 à 2,4 % des parcelles dépassent 40 % du plein jour.
+- **Il manque des clairières.** Dans la nature, un bois en ouvre ; ici, presque tous les arbres de l'ouverture vivent encore l'an 25. Trois pistes à concevoir avec Nico, aucune essayée :
+  1. des arbres qui tombent (vent, vieillesse, maladie) et ouvrent une trouée ;
+  2. moins de jeunes arbres nés sur place, qui bouchent les derniers trous : l'an 13, sans eux, 20 et 13 % des parcelles seraient claires au lieu de 0,9 et 3,4 % [42 et 2026, calcul de lumière seul, pas une partie]. C'est la piste la plus prometteuse ;
+  3. des graines qui attendent des années en terre. Seule, elle ne sert à rien ; avec une trouée, c'est ce qui fait revenir le trèfle. Le trait existe (`graine_viabilite_ans`, un an par défaut).
+- **En attendant, c'est la main du joueur** qui peut ouvrir une clairière. Pas mesuré.
+
+### À DIRE À NICO
+- **Il gagne** : entre dix et vingt ans, une à six plantes de l'ouverture de plus sont encore là, sur 36 ; trèfle, thym et armoise tiennent mieux et vont un peu à la mi-ombre, comme dans la nature.
+- **Il perd** : plus de trèfle les premières années, jusqu'à 75 pieds au lieu de 46 pour la première espèce ; l'achillée recule dans deux jardins sur trois entre l'an 10 et l'an 15, 18 pieds → 5 au pire, le trèfle prenant sa place [cause supposée]. Aucun effet du jeu n'est débranché.
+- **À lui dire** : au bout de vingt-cinq ans sans jardiner, son jardin est un bois, et les plantes de soleil y disparaissent toujours. Les garder demande des clairières, à concevoir avec lui.
+
+**Scripts** : `mesures/ou_casse_la_lignee.py` (vie de chaque graine, année par année ; `sauver=` et `reprendre=` repartent d'un jardin déjà vieux) et `mesures/qui_fait_l_ombre.py`.
+
 ## §REPRISE
+**Tronçon 08 fait, relu et commité le 2026-12-30.** Le visé (30 sur 36 l'an 25) n'est pas atteint : 29, 29, 29. La suite, des clairières, est à concevoir avec Nico après l'epic (D207).
 Tronçons 02, 03, 01 et 04 faits, relus et commités le 2026-12-25 (172 suites et sections rejouées à la relecture du 04). EX-20 et EX-32 à EX-35 tenues à dix ans ; EX-2 tenue sur dix ans (1,18), pas sur la dixième année (1,29).
 **Choix de `/epic`** : ni le seuil ni le jeu ne changent, on accélère (DEC-3) : tronçon neuf `07_vitesse.md`. La forêt au sud, le bambou et la feuille qui nourrit mieux se regardent à la recette, rien n'est réglé dessus.
-Prochain geste (DEC-57, 2026-12-30) : **`08_apres_dix_ans.md`**, puis `05_pont_et_bancs.md`, puis `07_vitesse.md`, puis `06_vue_godot.md`.
+Prochain geste : `05_pont_et_bancs.md`, puis `07_vitesse.md`, puis `06_vue_godot.md`.
 Scripts : `mesures/releve_vivaces.py` (relève, faune, terre, arbres et temps sur des années ; le mot `pont` ajoute le temps du pont et le rouge ; un réglage s'essaie en mémoire, par exemple `trefle.stolons_par_an=6`) et `mesures/gel_et_menu.py` (EX-37 à EX-39).
 Deux relevés du même jardin peuvent ranger autrement deux espèces disparues la même semaine (`registre`) : c'est l'ordre d'un ensemble dans le script, pas le jeu.

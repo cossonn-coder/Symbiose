@@ -423,7 +423,7 @@ class Mugwort(Asteraceae):
         }
     ]
     vitesse_touffe_cm = 30.0     # souche rampante (`sim/clonal.py`) [supposé]
-    clair_requis = (0.35, 0.7)   # plante de plein soleil [seuils supposés]
+    clair_requis = (0.2, 0.4)    # Ellenberg 7 (`plants/base/familles.py`) ; avant : (0.35, 0.7)
     graines_des_ans = 1.0        # deuxième automne [supposé]
     lasse_adulte = False         # un pied installé vit dix ans sans changer de place
     growth_stages = [

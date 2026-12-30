@@ -24,3 +24,5 @@ Golden inchangé, `test_sim_server` vert, un test par banc. Jouer EX-36 à EX-40
 EX-17, EX-18.
 Marges minces au verdict des champignons, à rejouer aussi : EX-31 (4 tuiles sur 8 la même semaine, pile au seuil, graine 2026) ; EX-49 (15 % pour 10, graine 42) ; EX-29. Les plantains d'EX-29 ne sèment pas par le chemin neuf (01) : si elle bouge,
 chercher ailleurs.
+
+Ajout du 2026-12-30 : le golden de départ est `04c5c9cd…` (tronçon 08, seuils de lumière des cinq plantes de soleil). EX-49 et EX-31 sont à rejouer pour cette raison aussi, le trèfle est plus présent. La version du pont est à relire au code (0.6.59 depuis `sprint_rapports_courts`), pas 0.6.56.

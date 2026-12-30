@@ -105,10 +105,11 @@ class Clover(Fabaceae):
     # une canopée fermée) → auto-limitation. Cf. `sim/clonal.py`, table D65 §2.2.
     clonal_mode = "stolon"
     # Touffe qui court (`sim/clonal.py`) : 13 mm par semaine au bord d'une tache, en saison (FAO),
-    # soit 30 cm par an, par quatre stolons [nombre supposé]. Il lui faut du clair [seuils supposés].
+    # soit 30 cm par an, par quatre stolons [nombre supposé]. Il lui faut du clair : Ellenberg 7,75, compté 8
+    # (`plants/base/familles.py`) ; avant : (0.35, 0.7).
     vitesse_touffe_cm = 30.0
     stolons_par_an = 4
-    clair_requis = (0.35, 0.7)
+    clair_requis = (0.3, 0.5)
     # Quelques pieds fleurissent l'année du semis, pas tous (Garden Organic) : on garde le deuxième
     # automne, comme l'essai de la conception. À 0, il semait dès le premier et prenait le quart du
     # jardin en trois ans, 54 à 82 pieds [n=3 graines].

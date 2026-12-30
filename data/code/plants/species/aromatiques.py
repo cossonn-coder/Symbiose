@@ -127,7 +127,7 @@ class Thyme(Lamiaceae):
     reproduction_rate = 0.10
     fungal_susceptibility = 0.2    # aromatique — peu sensible
     vitesse_touffe_cm = 15.0     # tiges couchées qui s'enracinent (`sim/clonal.py`) [supposé]
-    clair_requis = (0.4, 0.8)    # plante de plein soleil [seuils supposés]
+    clair_requis = (0.3, 0.5)    # Ellenberg 8 (`plants/base/familles.py`) ; avant : (0.4, 0.8)
     graines_des_ans = 1.0        # deuxième automne [supposé]
     lasse_adulte = False         # un pied installé vit huit ans sans changer de place
     growth_stages = [
@@ -187,7 +187,7 @@ class Lavender(Lamiaceae):
     reproduction_rate = 0.08
     fungal_susceptibility = 0.2
     bouturable = True              # bouture d'aoûtement classique du jardinier (palette ②)
-    clair_requis = (0.4, 0.8)    # plante de plein soleil [seuils supposés] ; elle ne court pas
+    clair_requis = (0.3, 0.5)    # Ellenberg 8 (France) ; avant : (0.4, 0.8). Elle ne court pas
     graines_des_ans = 1.0        # deuxième automne [supposé] ; sa taille adulte vient en 2 à 5 ans (RHS)
     lasse_adulte = False         # un pied installé vit douze ans sans changer de place
     growth_stages = [

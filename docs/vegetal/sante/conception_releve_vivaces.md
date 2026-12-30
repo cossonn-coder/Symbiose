@@ -15,6 +15,9 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
    le bambou, qui ne fleurit que tous les 40 à 120 ans. Le trèfle peut fleurir dès l'année du semis ; à zéro an il montait à 54 à 82 pieds en trois ans [n=3 graines], on garde donc le deuxième automne, comme l'essai.
 3. **Le besoin de la graine**, pour une graine comme pour une pousse : achillée, armoise, thym, lavande et trèfle veulent du clair au sol, lu sur la belle saison ; l'ortie veut une terre riche en phosphore (rien sous 0,6 de la
    réserve, plein à 1,1) [seuils supposés].
+   **Réglé au code (tronçon 08, 2026-12-30)** : les seuils de clair suivent le chiffre de lumière d'Ellenberg, la part du plein jour sous laquelle l'espèce ne se trouve plus guère l'été. Achillée, thym, lavande, trèfle : 8, rares sous 40 %, donc
+   rien à 30 % et à tout coup à 50 % ; armoise : 7, jusque vers 30 %, donc 20 et 40 % [largeur de la rampe supposée ; chiffres : Tichý et al. 2023, zenodo 7427088]. Avant : 35 et 70 %, 40 et 80 % pour thym et lavande.
+   La lumière compte toujours deux fois. Comptée une seule, le trèfle monte à 279 et 273 pieds l'an 10 et l'achillée à 284 [graines 42 et 7, une partie chacune, arrêtées l'an 11].
 4. **Les touffes** avancent par leur bord, une fois par an, au printemps, à leur vraie vitesse : table `VITESSE` (15 à 100 cm par an) ; une pousse de moins de trois quarts d'an n'en fait pas ; aucune là où la même espèce est déjà.
    Fraisier et trèfle font trois et quatre stolons. Bambou, ortie, menthe et framboisier passent sous l'allée ; la bêche au bord les coupe.
    **Réglé au code (tronçon 02)** : « un an » était de trop. Un trèfle né en semaine 10 et tiré en semaine 8 a 50 semaines à son premier rendez-vous : refusé, puis mort de vieillesse avant le suivant, et l'espèce s'éteignait. Trois
@@ -35,6 +38,15 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 Vivaces 36, 35 et 32 sur 36 ; 379, 436 et 301 plantes ; bambou 69 pieds au plus [dix ans, graines 42, 7 et 2026]. Sans rien : 25, 22 et 24 [même copie, eau déjà corrigée] ; le jeu au départ de l'epic : 21, 18 et 19 [mêmes graines]. Armoise, myrtille, violette, framboisier ou fraisier manquent encore dans certains jardins.
 
 **Mesuré au code (tronçon 04), dix ans, mêmes graines** : 35, 34 et 35 vivaces sur 36 ; 315, 336 et 352 plantes ; bambou 58 pieds au plus, et il monte encore. Manquent le rossolis (42), l'armoise et le framboisier (7), le fraisier (2026). Aucun réglage n'a été changé pour y arriver.
+
+## Après dix ans (mesuré au tronçon 08)
+**Le jardin devient un bois.** Les parcelles à plus de 35 % du plein jour passent de 29, 25 et 16 % l'an 1 à 3, 6 et 8 % l'an 10, puis à 0,3, 0,4 et 0 % l'an 25 [graines 42, 7 et 2026, une partie chacune]. Ce sont les arbres : retirés du calcul l'an 13, 76 et 64 % des
+parcelles repassent au-dessus [graines 42 et 2026]. Presque tous ceux de l'ouverture vivent encore l'an 25 : seuls manquent le pommier (42 et 2026) et le frêne (7 et 2026) ; leurs fiches leur donnent 60 à 500 ans.
+Les seuils du point 3 retardent la perte sans l'empêcher : le dernier pied tient de 2 ans de moins à 16 ans de plus selon l'espèce et la graine, 3 ans de plus au milieu [quinze cas, une partie par graine]. Vivaces et arbres posés l'an 25 :
+26, 29, 27 avant, 29, 29, 29 après. Il manque des clairières, qui restent **à concevoir**. Trois pistes, à trancher avec Nico, aucune essayée :
+- des arbres qui tombent, par le vent ou la vieillesse, et ouvrent une trouée ;
+- moins de jeunes arbres nés sur place : l'an 13, sans eux, 20 et 13 % des parcelles seraient claires au lieu de 0,9 et 3,4 % [mêmes parties, calcul de lumière seul] ;
+- une réserve de graines qui dure en terre jusqu'à la trouée. Seule, elle ne sert à rien : elle attendrait une lumière qui ne revient pas.
 
 ## La faune endormie (réglé au code, tronçon 04)
 Une espèce hors saison dont personne ne verrait un seul individu ne se calcule plus : son nombre décroît, sans chercher sa nourriture ni son abri. Deux gardes :

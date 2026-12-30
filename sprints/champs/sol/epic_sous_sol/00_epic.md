@@ -28,7 +28,7 @@ Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut do
 | D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
 | D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
 | D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
-| D197, D198, D200, D201, D202, D205, D206 | dehors | nées pendant l'epic |
+| D197, D198, D200, D201, D202, D205, D206, D207 | dehors | nées pendant l'epic |
 | D204 vent, chaleur et ciel qui ne sèchent plus la terre | dans, faite | amendement de Nico, 2026-12-24 (DEC-39) : `sprint_air_qui_seche`, close côté code le 2026-12-25 |
 
 ## Sprints, dans l'ordre
@@ -267,6 +267,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | UC-7 | **Dix ans sans jardiner** : 35, 34 et 35 vivaces sur 36 encore là, contre 21, 18 et 18 avant l'epic ; 34 à 37 espèces contre 19 à 22. Mais thym, armoise et trèfle reculent après l'an 5, quand le jardin se referme (thym 11, 6, 10 pieds → 1, 2, 3), et le bambou monte toujours, 56 à 58 pieds, 100 vers l'an 14 [prolongé à la règle, graines 42, 7, 2026]. Jardin éternel, ou bambou à freiner encore ? | relève 04 |
 | hors use case | **Une feuille cueillie nourrit mieux** : 1,3 fois plus de Vigueur le premier été, 1,7 à 2,5 fois le troisième [par espèce, trois graines], parce que la terre est plus riche ; un fruit, à terre égale, 10 à 12 % de moins. Personne ne l'a demandé, rien n'a été recalé. Trop facile ? Un réglage suffit pour le premier été | relève 04 |
 | UC-6 | **Le parasite des racines s'étend sans jardiner** : 325 et 132 parcelles touchées à dix ans [graines 7 et 2026, une partie chacune], sans tuer un arbre. Les champignons du bois ne protègent pas les souches tout seuls : c'est au joueur de les aider. Est-ce qu'on le comprend en jouant ? | relève 04 |
+| UC-7 | **Le trèfle des ans 3 à 7** : plus présent qu'avant, jusqu'à 75 pieds [graine 7, an 5, une partie]. Trop, ou juste ? Et après vingt-cinq ans sans jardiner, ton jardin est un bois : les plantes de soleil s'y raréfient | relève 08, DEC-57 |
 | UC-6 | **Où se met le violet ?** Tu l'attends au bout des tiges ; aujourd'hui les vieilles feuilles du bas rougissent d'abord, et l'hiver presque toutes. Au choix : (a) moins de feuilles violettes, toujours les vieilles d'abord, comme dehors ; (b) le bout et le bord de chaque feuille. Ne change que le dessin (`visuals/PlantRenderer.Pourpre.cs`) | rapport de Nico, 30/12 |
 | UC-7 | **La terre fatiguée.** Aujourd'hui, thym, lavande, menthe et armoise souffrent de rester des années à la même place. Avec la relève, une plante installée depuis un an n'en souffre plus ; seules ses graines y lèvent mal. Écrit dans la conception du 23/12 (point 8), dit à Nico le 25/12 sans réponse. On garde ? (DEC-56, à confirmer) | relève 01 |
 | UC-7 | **Le réseau ne donne que le phosphore qui manque (DEC-53, à confirmer).** La terre s'épuise moins et rougit moins l'été ; en échange le bambou gagne : 130, 220 et 195 pieds contre 93, 138 et 130 au troisième été [sans jardiner, graines 42, 7, 2026, une partie chacune, avant le sprint de la relève], et rien pour les autres plantes. À regarder après lui. | réseaux, correction 1 |
@@ -318,6 +319,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | relève 03 | 47 % | 61 % | 87 % | 88 % |
 | relève 01 | 62 % | remise | 89 % | 91 % |
 | relève 04 | 2 % | 28 % | 91 % | 94 % |
+| relève 08 | 5 % | 18 % | 6 % | 8 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -463,7 +465,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 
 ## §REPRISE
 **DEC-57 tranchée par Nico le 30/12 : A, corriger maintenant ; une espèce peut envahir si c'est émergent** (DEC-34 assouplie : si EX-35 échoue au verdict et que le milieu l'explique, ce n'est pas une correction, c'est à dire à Nico). Aucune question n'attend. Tri du 30/12 fait.
-**PROCHAIN GESTE** : `sprint_releve_vivaces`, ordre **08** (kickoff `08_apres_dix_ans.md`, golden sans doute re-figé, annoncé), 05, 07, 06. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
+**Tronçon 08 fait et commité le 30/12** (golden `04c5c9cd…`, population inchangée) : 29 vivaces sur 36 l'an 25 sur chaque graine, pour 30 visées ; il manque des clairières, D207 neuve, à concevoir avec Nico après l'epic.
+**PROCHAIN GESTE** : `sprint_releve_vivaces`, ordre **05** (codeur lancé le 30/12 vers 16:50), 07, 06. Entre ce sprint conforme et `sprint_lire_sous_terre` : outils de départ dans l'abri (D149), commit à part ; dire à Nico que le puits peut changer de place dans certains jardins.
 Étape 3. Les six sprints sont figés (32 tronçons). Ligne de base faite le 2026-12-23 : `verif/verdicts_2026-12-23_base.md`. Réponse de Nico le 2026-12-23 : « 1.b 2.b, mais ça dépend du nombre de vivaces au départ, 3.oui » :
 DEC-34 et DEC-35 prises, exigences corrigées (seuils en part des vivaces posées).
 Ligne de base conforme à la deuxième passe : `verif/verdicts_2026-12-23_base_2.md`. Une alerte connue, EX-6, à juger au premier sprint.
