@@ -53,6 +53,12 @@ namespace Symbiose
 		public static readonly Color SymPourpre     = new Color("7a1650"); // pourpre sombre, tirant sur le rouge (manque de phosphore)
 		public static readonly Color SymAsphyxie    = new Color("6e6a4a"); // brun-vert terne (anoxie racinaire)
 		public static readonly Color SymSecheresse  = new Color("b9a87a"); // beige désaturé, flétri
+		// La soif, par famille de plantes (DEC-68, PlantRenderer.Soif.cs) ; les tendres et les feuillus : beige ci-dessus.
+		public static readonly Color SoifPaille = new Color("cdc08e"); // graminée roulée : paille pâle
+		public static readonly Color SoifArgent = new Color("bcc4a4"); // folioles repliées : leur dessous argenté
+		public static readonly Color SoifGris   = new Color("b4b2a8"); // coussin de garrigue : gris cendre
+		public static readonly Color SoifSapin  = new Color("8c8a68"); // sapin terni : olive éteint
+		public static readonly Color SoifBlanc  = new Color("ece8d6"); // sphaigne vidée de son eau : blanche
 		public static readonly Color SymSenescence  = new Color("c4702a"); // jaune-rouge de fin de vie
 		public static readonly Color SymMaladie     = new Color("8a6a4a"); // brun tacheté (cryptogamique)
 		public static readonly Color SymOmbre       = new Color("c2c8a0"); // vert pâle délavé (étiolement)

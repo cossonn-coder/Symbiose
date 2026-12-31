@@ -148,5 +148,34 @@ La première moitié (terre brune, paillis) est commitée à part.
 - L'ancien sol (Maj+F11, splats éteints) dessine toujours des fentes sur le sable : pas touché.
 - Une neige mince se loge dans les rides du sable, en traits : il y en a moins qu'avec les galets, autant que sur la terre [vu sur une capture]. Une flaque naissante sur le sable n'a pas été vue.
 
+## Correction 2, la soif se voit au port (DEC-68, EX-44), codée le 2026-12-31 (vue seule, golden `3dd4c060…` et pont inchangés)
+- **La règle** (`visuals/PlantRenderer.Soif.cs`) : une table, une ligne par famille, deux réglages (« se protège », « cède ») et une teinte. L'intensité du signe `secheresse` interpole : protégée à 0,4, tout cédé à 0,85 [choix, calé sur l'été de `full`, graine 42, une partie : les pieds assoiffés y sont surtout entre 0,3 et 0,9].
+
+| Famille | Espèces | Soif faible | Soif forte |
+|---|---|---|---|
+| Tendres | 20, de la tomate au plantain | feuilles qui descendent, tige penchée | tige en crosse, feuilles pendantes et étroites, beiges |
+| Graminées, bambou, ail | 7 | feuilles en aiguille, dressées, touffe grêle | touffe pâle qui se couche |
+| Légumineuses | 3 | folioles pliées, tapis plus petit | tapis creusé, gris argenté ; le haricot s'affaisse |
+| Garrigue, molène | 4 | presque rien | coussin plus petit et gris cendre |
+| Feuillus, petits fruits, lianes | 16 | feuilles étroites, un peu pâles | feuilles enroulées qui pendent, houppier clairsemé et beige |
+| Sapin | 1 | un peu terne | olive éteint, un peu moins fourni |
+| Sphaigne, rossolis | 2 | pâlit | blanche et rétractée ; le rossolis se referme |
+
+- **Les 53 espèces du catalogue sont dans la table**, comparées par script. Une espèce future absente de la table est traitée comme une tendre.
+- **Quatre crochets** : la mesure du port (`AvecTaille`), la projection (`Iso`, donc fleurs, fruits et clic suivent la tige), la pose d'une pièce de feuille, les gerbes et brins. Une plante tenue par un appui garde sa tige droite. Le bois ne ploie pas.
+- **Coût** : le port n'est recalculé que si les signes changent, puis il est cuit dans l'image. Temps de pinceau sans écart lisible : 3,5 à 6,3 s avant, 3,7 à 5,1 s après, pour les mêmes cuissons [montage de trois scènes, VM chargée, une fois chacune].
+- **Aucun shader touché**, aucune texture ajoutée : pas de reprise à 16 prises.
+- **Plante saine** : mêmes images avant et après, 117 au pixel près sur 156 ; les autres diffèrent d'un décalage d'un pixel, que deux lancements du même code montrent aussi [banc, une fois].
+- **Banc** : `tools/capture_vm.sh -b planche_especes -w 0 -v 0 --soif` (arbres : `-b houppiers`), `--soif-especes`, `--soif-cause gel|brulure|froid|automne` pour comparer à un autre signe (`world/WorldView.BancSoif.cs`).
+- **Confusions vérifiées** sur neuf espèces à ×4 : gel, froid et brûlure ne changent pas le port ; l'automne change la couleur (jaune, orange, rouge), pas le port. Le pourpre reste une teinte de quelques feuilles [au code, pas de capture côte à côte].
+- **Captures** : `captures/soif_argile_NO_x2_avant_apres.png` et `_x4_` (été sec réel, graine 42, vue tournée) ; `soif_tendres.png`, `soif_graminees.png`, `soif_legumineuses.png`, `soif_garrigue_et_tourbiere.png`, `soif_arbres.png` (avant à gauche, après à droite ; sain, 0,4, 1 ; ×2, ×4, ×8).
+
+### Limites
+- **Peu lisible** : le blé et le seigle mûrs, déjà jaunes, ne se distinguent que par la touffe qui penche ; à soif faible, rien ne se voit. La myrtille, le pâturin annuel, la minette et le rossolis sont trop petits pour ×2 : à ×2 on voit qu'ils rapetissent, pas pourquoi.
+- **Garrigue à soif faible** : presque rien, c'est voulu (DEC-68).
+- **Tuile E** : le poivron et l'achillée assoiffés y poussent sous un arbre, qui les cache sous plusieurs angles.
+- L'ail et la carotte penchent d'un trait droit, sans courbe : leur hampe est dessinée d'un seul segment.
+- Splats éteints (Maj+F11), la feuille se resserre et baisse, sans tourner autour de son attache.
+
 ## §REPRISE
-Quatre tronçons commités ; correction 1 de la recette : terre brune, violet et banc moutarde commités ; le sable (DEC-66) codé, à relire et commiter. Ensuite Nico rejoue EX-44 sur le sable et la leçon sur le banc `moutarde_puis_plantain`, et rejuge le violet. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.
+Quatre tronçons commités ; correction 1 commitée (terre brune, violet, banc moutarde, sable). Correction 2 (la soif au port, DEC-68) codée, à relire et commiter. Ensuite Nico rejoue EX-44 sur l'argile en été sec (`full`, à partir de la semaine 6 de l'été), et la leçon sur le banc `moutarde_puis_plantain`. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.

@@ -130,6 +130,9 @@
 #         dessus, puis sans elle (le trou garde son dessin d'avant) et relue une semaine plus tard. LISTE =
 #         `TUILE` (la parcelle la plus dégagée) ou `TUILE:R:C`, séparés par des virgules ; `+eau` à la fin = arrosée d'abord. Verdicts `[BancTrou]` (ÉCHEC → code 1), images
 #         DOSSIER/trou_*.png ; SANS Movie Maker — LIRE SOUS TERRE ④ (ex. -b full -w 12 --trou NE,E+eau,O,E:4:9)
+#     --soif  BANC DE LA SOIF : chaque espèce du banc, saine puis à deux doses du signe `secheresse`, à ×2, ×4 et ×8,
+#         même cadre ; images DOSSIER/ESPECE_xN_iDOSE.png ; `--soif-especes A,B` n'en garde que quelques-unes (noms de
+#         classe) ; `--soif-cause gel` pose un autre signe, pour vérifier qu'on ne les confond pas ; SANS Movie Maker — DEC-68 (ex. -b planche_especes -w 0 -v 0 --soif ; arbres : -b houppiers)
 #     --rapports SEC  BANC DES RAPPORTS : appuie sur Maj+C, C puis Z, SEC s entre chaque ; textes copiés dans
 #         godot.log (`[PressePapier]`), pire image pendant l'attente (`[BancTouches]`). Maj+C écrit deux
 #         vrais fichiers : lancer avec XDG_DATA_HOME=<dossier jetable>. SANS Movie Maker — RAPPORTS COURTS ③
@@ -229,6 +232,9 @@ while [ $# -gt 0 ]; do
     --reseaux) RESEAUXBANC=1; shift ;;
     --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
     --trou) TROUBANC="$2"; shift 2 ;;
+    --soif) SOIFBANC=1; shift ;;
+    --soif-cause) SOIFBANC=1; SOIFCAUSE="$2"; shift 2 ;;
+    --soif-especes) SOIFBANC=1; SOIFESPECES="$2"; shift 2 ;;
     --rapports) TOUCHESRAPPORT="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
@@ -345,6 +351,12 @@ if [ -n "${TROUBANC:-}" ]; then
   ARGS+=(--capture-trou="$(cd "$SORTIE" && pwd)" --capture-trou-liste="$TROUBANC")
   FILM=()
 fi
+if [ -n "${SOIFBANC:-}" ]; then
+  ARGS+=(--capture-soif="$(cd "$SORTIE" && pwd)")
+  [ -n "${SOIFESPECES:-}" ] && ARGS+=(--capture-soif-especes="$SOIFESPECES")
+  [ -n "${SOIFCAUSE:-}" ] && ARGS+=(--capture-soif-cause="$SOIFCAUSE")
+  FILM=()
+fi
 if [ -n "${TOUCHESRAPPORT:-}" ]; then
   ARGS+=(--capture-touches-rapport="$TOUCHESRAPPORT")
   FILM=()
@@ -410,6 +422,9 @@ if [ -n "${INTERIEURBANC:-}" ]; then
 fi
 if [ -n "${INSTRUMENTS:-}" ]; then
   grep -q '\[BancInstruments\] FIN' "$SORTIE/godot.log" && echo "planche $SORTIE/instruments.png"; exit
+fi
+if [ -n "${SOIFBANC:-}" ]; then
+  grep '\[BancSoif\] FIN' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${TOUCHESRAPPORT:-}" ]; then
   grep '\[BancTouches\]' "$SORTIE/godot.log" || true

@@ -111,14 +111,17 @@ namespace Symbiose
 			// Inclinaison au repos : montée du bout (HautZ) sur l'emprise au sol (PointFeuille).
 			float sol = Mathf.Max(fe.Long * (1f - 0.6f * fe.Dressee), 0.01f);
 			return PoserPieceFeuille(recette, PointFeuille(fe, 0f, 0f), Mathf.RadToDeg(Mathf.Atan2(fe.HautZ, sol)),
-				WorldView.WorldToScreenOffset(fe.U.X, fe.U.Y), fe.K, col, fe.Long);
+				WorldView.WorldToScreenOffset(fe.U.X, fe.U.Y), fe.K, col, fe.Long,
+				Mathf.Clamp(fe.BaseZ / Mathf.Max(fe.Long, 1f), 0f, 1f));
 		}
 
 		/// <summary>Pose une feuille-pièce à son attache `ancre` : inclinaison cuite la plus proche
 		/// de `incDeg`, lacet de la direction ÉCRAN `dirEcran`, variante et trou au hash de `k`,
 		/// classe de taille la plus proche de `longCm` (longueur de la feuille, cm au sol).
+		/// `libre`, `centree` : ce que la soif peut faire de la feuille (PoseFeuilleSoif, Soif.cs).
 		/// Partagé par les ports (PoserFeuilleSplat) et le chemin générique (④bis).</summary>
-		private bool PoserPieceFeuille(string recette, Vector2 ancre, float incDeg, Vector2 dirEcran, int k, Color col, float longCm)
+		private bool PoserPieceFeuille(string recette, Vector2 ancre, float incDeg, Vector2 dirEcran, int k, Color col, float longCm,
+			float libre = 1f, bool centree = false)
 		{
 			if (!SplatPlanches.Vues(recette, out int[] incs, out int lacets, out int variantes)) return false;
 			int inc = PlusProche(incs, incDeg);
@@ -130,8 +133,10 @@ namespace Symbiose
 			// Pièce trouée absente → la saine (trou remis à 0) ; les détails ne se posent que sur une saine.
 			if (!SplatPlanches.Trouver(recette, z, e, 0, inc, lacet, v, trou, out var p, out int ep)
 				&& (trou == 0 || !SplatPlanches.Trouver(recette, z, e, 0, inc, lacet, v, (trou = 0), out p, out ep))) return false;
+			_poseSoif = PoseFeuilleSoif(ancre, dirEcran, libre, centree);   // pliée, pendante ou dressée ; null = étalée
 			PoserPieceSplat(p, ancre, PaletteIndexee.Palette(Retournee(k) ? Clair(col) : col));
 			if (trou == 0) PoserDetailsFeuille(recette, ancre, z, ep, inc, lacet, v, col);   // RELIQUATS ③ (SplatsDetails.cs)
+			_poseSoif = null;
 			_feuillesSplat = true;
 			return true;
 		}
@@ -256,8 +261,10 @@ namespace Symbiose
 			}
 			float z = WorldView.ZoomDensite;
 			Vector2 coin = ((ancre * z).Round() - (Vector2)p.Attache) / z;
+			if (_poseSoif is { } pose) DrawSetTransformMatrix(pose);
 			DrawTextureRectRegion(p.Tex, new Rect2(coin, (Vector2)p.Rect.Size / z), (Rect2)p.Rect,
 				PaletteIndexee.ModulatePiece(palette));
+			if (_poseSoif != null) DrawSetTransformMatrix(Transform2D.Identity);
 		}
 
 		// Lacet cuit (degrés) le plus proche d'une direction ÉCRAN : on défait la projection

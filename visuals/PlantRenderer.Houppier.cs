@@ -153,16 +153,21 @@ namespace Symbiose
 				if (palier <= PalierGerbeLoin && Hash01(555, e.Cle, e.Rang) < PartGerbesLoin) continue;
 				float zPied = e.B.Z + (pend ? demi / WorldView.PxPerCmZ : -GerbeDemiCm);
 				Vector2 pied = Iso(e.B.X - c.X, e.B.Y - c.Y, zPied);
-				bool feuille = Hash01(537, e.Cle, e.Rang) < density * GainDensite;
+				Vector2 centre = pied - new Vector2(0f, pend ? 0f : demi);
+				bool feuille = Hash01(537, e.Cle, e.Rang) < density * GainDensite * _soif.Feuillage;
 				int t = Mathf.Min(tons.Length - 1, (int)(Hash01(13, e.Cle, e.Rang) * tons.Length));
 				t = TonArbre(t, tons.Length, hauteurs, e.B.Z, Melange(e.Cle, e.Rang) & 0xFFFFF);
 				int v = (int)(Hash01(539, e.Cle, e.Rang) * GerbeVariantes) % GerbeVariantes;
 				bool miroir = Hash01(541, e.Cle, e.Rang) < 0.5f;
 				// Le bois sous les feuilles serait une forêt de tiges verticales : il ne se montre que nu.
+				// Assoiffé, le bouquet se rétracte autour de son rameau (Soif.cs).
+				bool retracte = feuille && _soif.Gerbe < 1f;
+				if (retracte) DrawSetTransform(centre * (1f - _soif.Gerbe), 0f, Vector2.One * _soif.Gerbe);
 				if (idx) DrawGerbeIndexee(prof.Shape, palier, v, feuille ? CoucheGerbe.Feuilles : CoucheGerbe.Bois, pied, z,
 					feuille ? palFeuilles[t] : palBois, miroir, pend);
 				else DrawGerbeLitterale(prof.Shape, palier, v, feuille ? CoucheGerbe.Feuilles : CoucheGerbe.Bois, pied, z,
 					feuille ? rampes[t] : rampeBois, miroir, pend);
+				if (retracte) DrawSetTransformMatrix(Transform2D.Identity);
 				if (feuille && _snow > 0f && Hash01(77, e.Cle, e.Rang) < _snow * NeigeGerbes)
 				{
 					float d = demi * 0.6f;
@@ -237,7 +242,7 @@ namespace Symbiose
 				int i = Melange(e.Cle, e.Rang) & 0xFFFFF;   // borné : `k` reste positif
 				for (int j = 0; j < n; j++)
 				{
-					if (Hash01(17, i, j) >= density * GainDensite) continue;
+					if (Hash01(17, i, j) >= density * GainDensite * _soif.Feuillage) continue;
 					Vector3 p = e.A.Lerp(e.B, 1f - (j + Hash01(547, i, j)) * 0.7f / n) - pied;
 					p.Z = Mathf.Max(p.Z - LeafDropCm(p.Z), 0.5f);
 					float l = r.LimbeCm * e.Croissance * Mathf.Lerp(0.75f, 1.1f, Hash01(549, i, j));

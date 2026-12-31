@@ -86,6 +86,7 @@ namespace Symbiose
 				: Mathf.Clamp(_structure.PartPortee, DensitePlancher, 1.3f);
 			int n = Mathf.Max(3, Mathf.RoundToInt(f.Feuilles * Mathf.Lerp(0.4f, 1f, g) * dens * loin));
 			float phase = Mathf.Tau * Hash01(301, ig, 0);
+			zf *= 1f + 0.6f * Mathf.Min(_soif.Tourne, 0f);   // la touffe tendre s'ouvre et s'écrase (Soif.cs)
 			_feuillesPort.Clear();
 			for (int k = 0; k < n; k++)
 			{
@@ -148,9 +149,9 @@ namespace Symbiose
 			float d = fe.Dressee;
 			// Niche thermique ⑤ : repliée par la chaleur, la feuille se montre de profil
 			// (limbe étroit) ; par le froid, elle pend (Thermique.cs).
-			Vector2 m = fe.U * (lg * fe.Long * (1f - 0.6f * d)) + v * (lr * fe.Large * (1f - HeatFoldMax * PliThermique));
+			Vector2 m = fe.U * (lg * fe.Long * (1f - 0.6f * d)) + v * (lr * fe.Large * (1f - HeatFoldMax * PliThermique) * _soif.Limbe);
 			float monte = d * lg * (2f - lg) + (1f - d) * lg * lg;
-			float z = fe.BaseZ + 0.4f + HautZThermique(fe.HautZ * monte, lg, fe.Long);
+			float z = fe.BaseZ + 0.4f + HautZThermique(fe.HautZ * monte, lg, fe.Long) + LeveeSoif(lg, fe.Long, fe.BaseZ);
 			if (PendThermique > 0f) z = Mathf.Max(z, 0.2f);   // le bout pendant touche le sol, pas dessous
 			return Iso(fe.Org.X + m.X, fe.Org.Y + m.Y, z * AplatMort);
 		}

@@ -48,7 +48,7 @@ namespace Symbiose
 				int n = Mathf.Max(1, Mathf.RoundToInt(l / RameauAplatiCm));
 				for (int j = 0; j < n; j++)
 				{
-					if (Hash01(17, i, j) >= density * GainDensite) continue;
+					if (Hash01(17, i, j) >= density * GainDensite * _soif.Feuillage) continue;
 					Vector3 a = e.A.Lerp(e.B, 0.15f + 0.8f * (j + Hash01(547, i, j)) / n) - pied;
 					a.Z = Mathf.Max(a.Z - LeafDropCm(a.Z), 0.5f);
 					// Alternés de part et d'autre du brin (rotation autour de la verticale).

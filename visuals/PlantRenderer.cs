@@ -313,7 +313,7 @@ namespace Symbiose
 					if (ColorantTints.TryGetValue(cause, out var tint)
 						&& it * SymptomTintMax > _colorAmount && !(PourpreCede && cause == "pourpre"))
 					{
-						_colorTint = tint;
+						_colorTint = cause == "secheresse" ? TeinteSoif : tint;   // sa famille (Soif.cs)
 						_colorAmount = it * SymptomTintMax;
 					}
 					// TEXTURE/FORME : additifs, lus par cause. Cause inconnue → ignorée.
@@ -337,6 +337,7 @@ namespace Symbiose
 						case "brulure":   _brulureMarque = it; break;
 					}
 				}
+			MajSoif();        // le port de soif de sa famille (Soif.cs)
 			RefreshMeteo();   // la variante canicule suit `secheresse` (T4)
 			Invalidate();
 		}
@@ -465,6 +466,7 @@ namespace Symbiose
 		// (PlantRenderer.Wind.cs) — no-op à flexion nulle, donc dessin inchangé.
 		private Vector2 Iso(float dx, float dy, float dz)
 		{
+			if (_soif.Courbe > 0f && dz > 0f) CourberSoif(ref dx, ref dy, ref dz);   // la tige assoiffée ploie (Soif.cs)
 			if (_bendFlex > 0f && dz > 0f) Bend(ref dx, ref dy, ref dz);
 			// Couché (③) : la hauteur devient une longueur au sol ; il reste un relief
 			// d'épaisseur (GisantRelief) pour que la tige ne se fonde pas dans la terre.

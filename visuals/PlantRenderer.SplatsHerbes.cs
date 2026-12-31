@@ -38,13 +38,13 @@ namespace Symbiose
 			if (AuPalier(PalierOrganesZoom))
 				_lotPrairie.Ligne(Iso(p.X, p.Y, 0f), centre, Ton(col, 1), PixelInterne);
 			return PoserPieceFeuille(recette, centre, 0f, WorldView.WorldToScreenOffset(Mathf.Cos(az), Mathf.Sin(az)),
-				k, col, tailleCm);
+				k, col, tailleCm, centree: true);
 		}
 
 		/// <summary>Un grain de la masse du buisson en `c`, tourné vers `dehors` (direction ÉCRAN, du
 		/// centre du dôme vers le grain) : rameau de thym, ou touffe de lames pour une feuille Ruban.</summary>
 		private bool PoserGrainSplat(bool lames, Vector2 c, Vector2 dehors, Color col, float grainCm, int k) =>
-			SplatsIci && PoserPieceFeuille(lames ? "feuille_lavande" : "feuille_thym", c, 0f, dehors, k, col, grainCm);
+			SplatsIci && PoserPieceFeuille(lames ? "feuille_lavande" : "feuille_thym", c, 0f, dehors, k, col, grainCm, centree: true);
 
 		/// <summary>Panicule de la fétuque au bout de sa tige (`tete`), teinte des épillets roux.</summary>
 		private bool PoserPaniculeFetuqueSplat(Vector2 tete, Color teinte, int graine) =>

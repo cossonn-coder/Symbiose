@@ -28,7 +28,7 @@ namespace Symbiose
 			_structure.Automne = cause == "automne" ? i : 0f;
 			_vitalite = cause == "vitalite" ? 1f - i : 1f;
 			var syms = new Godot.Collections.Array();
-			if (i > 0f && ColorantTints.ContainsKey(cause))
+			if (i > 0f && cause is not ("automne" or "vitalite"))
 				syms.Add(new GDict { ["cause"] = cause, ["intensity"] = i });
 			SetSymptoms(syms);   // pose la teinte + Invalidate (recuisson)
 		}

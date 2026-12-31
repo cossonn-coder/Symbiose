@@ -357,6 +357,7 @@ namespace Symbiose
 			LancerBancTonne();       // --capture-tonne : la tonne à eau, vrai pont puis états forgés (BancTonne.cs, TONNE À EAU ②)
 			LancerBancReseaux();     // --capture-reseaux : fils blancs de la bêche, moutarde ou blé (BancReseaux.cs, RÉSEAUX FONGIQUES ⑤)
 			LancerBancTrou();        // --capture-trou : les parois d'un trou creusé (BancTrou.cs, LIRE SOUS TERRE ④)
+			LancerBancSoif();        // --capture-soif : chaque espèce saine puis assoiffée, même cadre (BancSoif.cs, DEC-68)
 			LancerBancGels();        // --capture-gels : gels simulés, attribution vérifiée (BancGels.cs, RAPPORT DES GELS ④)
 		}
 

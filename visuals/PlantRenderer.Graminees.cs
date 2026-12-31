@@ -48,6 +48,8 @@ namespace Symbiose
 							   float largeurCm, Color teinte, int ton, int orient = PaletteIndexee.OrientPlat)
 		{
 			Color col = Ton(teinte, ton, orient);
+			largeurCm *= _soif.Limbe;                            // roulée en aiguille par la soif (Soif.cs)…
+			port *= 1f - 0.7f * Mathf.Max(_soif.Tourne, 0f);     // … et dressée
 			float zf = AplatMort;
 			Vector2 prec = Iso(x, y, 0f);
 			float l0 = Mathf.Max(largeurCm * WorldView.PxPerCmX, PixelInterne);

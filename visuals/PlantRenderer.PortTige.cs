@@ -159,7 +159,7 @@ namespace Symbiose
 
 		private void PoserAxe(Vector3 a, Vector3 b, float large, Color tige)
 		{
-			int n = _bendFlex > 0f ? 3 : 1;
+			int n = _soif.Courbe > 0f ? 5 : _bendFlex > 0f ? 3 : 1;
 			Color c = Ton(tige, PaletteIndexee.TonBase);
 			Vector2 prec = Iso(a.X, a.Y, a.Z * AplatMort);
 			for (int i = 1; i <= n; i++)

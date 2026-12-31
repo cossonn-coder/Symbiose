@@ -186,6 +186,7 @@ namespace Symbiose
 			brush._gel = _gel;
 			brush._grele = _grele;
 			brush._drought = _drought;
+			brush._soif = _soif;           // port de soif de la famille (Soif.cs)
 			brush._ombre = _ombre;
 			brush._maladie = _maladie;
 			brush._vitalite = _vitalite;

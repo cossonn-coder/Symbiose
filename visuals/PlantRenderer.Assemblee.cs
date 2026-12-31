@@ -141,7 +141,7 @@ namespace Symbiose
 		{
 			var liste = new List<Touffe>();
 			Vector3 c = _structure.ColletCm;
-			float dens = Mathf.Clamp(_structure.DensiteVisible, 0f, 1f);
+			float dens = Mathf.Clamp(_structure.DensiteVisible, 0f, 1f) * _soif.Feuillage;
 			float retombee = RetombeeCm;
 			int autour = RecetteDeLaPlante(out _) ? TouffesAutourArbre : 0;
 			bool feuille = false;

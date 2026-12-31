@@ -61,6 +61,7 @@ namespace Symbiose
 			_appuiHauteurCm = hauteurCm;
 			_appuiDxCm = dxCm;
 			_appuiDyCm = dyCm;
+			MajSoif();             // tenue par un appui, la tige assoiffée ne ploie pas (Soif.cs)
 			MesurerPort();         // le haricot change de hauteur en s'accrochant
 			ComputeStiffness();
 			Invalidate();

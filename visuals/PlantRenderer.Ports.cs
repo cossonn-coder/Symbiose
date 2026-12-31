@@ -34,12 +34,12 @@ namespace Symbiose
 		internal bool TailleAuPied => FicheDeLaPlante != null || PortDeLaPlante != PortPrairie.Aucun;
 
 		// Coupe, pincement (conception §4.4) et repousse après un gel (PlantRenderer.Vivaces.cs) sur la
-		// mesure du port, tous ports confondus.
+		// mesure du port, tous ports confondus. La soif resserre et tasse (Soif.cs).
 		private (float R, float H) AvecTaille((float R, float H) m)
 		{
 			var (r, h) = PartRepoussee();
-			return (m.R * (1f + 0.2f * _structure.Pince) * r,
-				Mathf.Max(1f, m.H * (1f - 0.6f * _structure.Rabattu) * (1f - 0.15f * _structure.Pince) * h));
+			return (m.R * (1f + 0.2f * _structure.Pince) * r * _soif.Rayon,
+				Mathf.Max(1f, m.H * (1f - 0.6f * _structure.Rabattu) * (1f - 0.15f * _structure.Pince) * h * _soif.Hauteur));
 		}
 
 		// ---------------------------------------------------------------------------

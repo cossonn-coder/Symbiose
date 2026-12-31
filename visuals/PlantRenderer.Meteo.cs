@@ -68,8 +68,9 @@ namespace Symbiose
 		}
 
 		/// <summary>Ouverture du limbe (facteur de largeur) : 1 = étalé.</summary>
+		// La soif la referme aussi, selon sa famille (Soif.cs).
 		// La feuille repliée par la chaleur (niche thermique ⑤) se ferme comme à la canicule.
-		private float LeafOpen => 1f - HeatFoldMax * Mathf.Max(_heat, PliThermique);
+		private float LeafOpen => (1f - HeatFoldMax * Mathf.Max(_heat, PliThermique)) * _soif.Limbe;
 
 		/// <summary>Reflet humide : 1-2 pixels clairs côté lumière (sud écran)
 		/// sur une part des feuilles, choisie au hash (les mêmes à chaque cuisson).</summary>
