@@ -42,7 +42,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
-| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | correction 1 | `bd0f7778` |
+| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à vérifier, 1 | `bd0f7778` |
 
 Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
@@ -322,6 +322,7 @@ Au 31/12 à 13:20, il reste quatre choses à regarder : les racines du point 1, 
 | lire 04 | 40 % | 49 % | 23 % | 24 % |
 | correction 1, violet et moutarde | 0 % | 18 % | 31 % | 34 % |
 | correction 1, sable | 18 % | 22 % | 34 % | 34 % |
+| correction 1, soif | 35 % | 49 % | 36 % | 38 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -351,6 +352,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 21 | 31/12 04:10 | 05:42 | 1 h 32 | lire sous terre, avant la vérification | quota de 5 h à 49 %, juste sous la marge demandée (52 %) | réveil automatique, sans Nico |
 | 22 | 31/12 10:20 | 31/12 10:42 | 23 min | lire sous terre, correction 1, avant la seconde moitié | quota de 5 h à 49 %, sous la marge demandée (52 %) | réveil automatique, sans Nico ; la pause a servi à corriger la terre jaune et à écrire la touche S |
 | 23 | 31/12 14:12 | 31/12 14:16 | 4 min | lire sous terre, correction 1, avant la soif | fenêtre `/clear`, contexte bas | Nico a relancé `/epic` |
+| 24 | 31/12 15:04 | prévue 15:42 | 38 min prévues | lire sous terre, avant `/verifier` | quota de 5 h à 49 %, sous la marge demandée (52 %) | réveil automatique |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -470,6 +472,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**31/12, 15:04 : SOIF FAITE, relue, commitée** (golden `3dd4c060…` et build rejoués, captures `sprint_lire_sous_terre/captures/soif_*` regardées : net à ×2 en vrai été sec). État `à vérifier, 1`. **ARRÊT QUOTA** (5 h à 49 %), **reprise à 15:42** par un réveil lancé dans la session ; session fermée, Nico tape `/epic sous-sol`. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`**, puis tri, §3 g, et Nico rejoue EX-44 ; enfin « valides-tu l'epic ? ». À lui dire : peu lisible sur blé et seigle mûrs, minette, myrtille, pâturin, rossolis ; la soif se lit moins quand un arbre cache la plante. Epics suivants : ordre accepté, `BACKLOG.md` « Epics à venir ».
+
 **AUTONOMIE JUSQU'À 14:00 le 31/12** (Nico, 11:48 : « je te laisse en autonomie jusqu'à 14h je vais manger »). D'ici là : ni fenêtre `/clear`, ni attente de 30 minutes ; une question suit le conseil, écrite en `DEC-n` « à confirmer ». Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette et sa validation restent à lui. Ordre : relire et commiter violet et moutarde, codeur neuf sur le sable (DEC-66), `à vérifier, 1`, `/verifier`, puis lui rendre compte. Après 14:00, règles habituelles.
 **RECETTE EN COURS, premiers retours de Nico le 31/12 à 9:00** (`verif/verdicts_2026-12-31_recette.md`). La nuit d'autonomie est finie : règles habituelles.
 - Tranché par lui : vitesse acceptée (DEC-59, « normal qu'en ajoutant des mécanismes ça augmente ») ; violet « comme dans la nature » = moins de feuilles violettes, les vieilles d'abord ; moustiques à corriger, après la validation (D210) ; champignons repensés (D211, dit aussi pour DEC-48, 49, 52, 53, 63) ; bambou et lierre : « les paliers de maîtrise sont loin encore », rien à faire maintenant (D209).
