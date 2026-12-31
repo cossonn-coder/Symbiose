@@ -1,5 +1,5 @@
 # EPIC Sous-sol — état
-**Étape** : 4. Recette (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
+**Étape** : CLOS le 2026-12-31, validé par Nico (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
 **Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception le 2026-12-23 (« 1.a 2.oui », à « d'accord pour tout figer ? ») ; recette le 2026-12-31 (« je valide l'epic c'est bon »).
 **Page** : slug `c0b439c5-bc24-4748-bd20-ae4f95c10f51`, https://claude.ai/artifact/QoAT318oqEfXparRSWNTR2 (privée)
 **Départ** : `23e635f8` (le jeu d'avant l'epic)
@@ -42,7 +42,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
-| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à trier | `bd0f7778` |
+| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | conforme | `bd0f7778` |
 
 Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
@@ -199,6 +199,11 @@ Ce que porte chacun :
 | recette : leçon de la moutarde ratée, plantains posés un an trop tard | réglé dans le sprint, banc `moutarde_puis_plantain` ; à rejuger à la recette, point 4 (EX-29) |
 | recette : 28 vivaces et arbres posés sur 36 à l'an 23, à-coups de zoom, mémoire [PC, graine 42, une partie] | déjà placés : D207 et DEC-57, D205, D206 |
 | Verdict : EX-2 passe, 1,10 la dixième année [n=3 graines ; 1,10 à 1,24 selon la passe] | DEC-59, à confirmer, à la recette (existait), point 8 |
+| **Soif au port (DEC-68), tri du 31/12 :** peu lisible sur blé et seigle mûrs, minette, myrtille, pâturin et rossolis ; cachée sous un arbre ; ail et carotte penchent d'un trait droit ; pas comparée en image au pourpre | `DETTE.md`, D201 (o) (existait, complétée). EX-44 passe, jugée par Nico |
+| soif : une espèce future absente de la table des familles est traitée comme une tendre, sans alerte | `DETTE.md`, D217 (existait, complétée) |
+| soif : garrigue presque muette à soif faible ; feuille simplifiée splats éteints (Maj+F11) | rien : la première est voulue (DEC-68), la seconde ne touche que la comparaison |
+| fin de recette : violet trop abondant, notifications des découvertes, plantes grasses et épineuses | déjà placés : D201 (n), D54 (c), D217 |
+| Dernier verdict : EX-2 rendue « non observable » par le testeur, faute du jeu de départ ; rejouée par l'orchestrateur | `DETTE.md`, D203 (o) (existait, complétée) |
 
 ## Rapports C, Maj+C et Z de Nico, lus le 2026-12-30 : TRIÉ le 2026-12-30
 Texte entier : `mesures/resultats/rapport_nico_162ans.txt`. Monde `full`, graine 42, automate BRANCHÉ, turbo, PC de Nico, 161 bilans [une partie]. Pont 0.6.56, version d'AVANT DEC-53 et d'avant toute la relève : partie lancée vers 13:40 le 25/12 [déduit des heures du rapport, le commit n'y figure pas].
@@ -472,7 +477,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
-**31/12, 16:06 : DERNIÈRE VÉRIFICATION CONFORME** (`verif/verdicts_2026-12-31_sprint_lire_sous_terre_3.md`) : 47 passent, 3 validées par Nico. EN ROUTE : scrummaster mission 4 sur la correction de la soif. Ensuite : §3 g, banc de D115 à rejouer, clôture (§4.3), page, push, puis `/conception petits correctifs D210 a, D201 k, D209 b`.
+**EPIC CLOS le 31/12.** Validé par Nico, dernière vérification conforme (`verif/verdicts_2026-12-31_sprint_lire_sous_terre_3.md`), banc de la prairie rejoué 6/6 [1 fois], golden `3dd4c060…`. Rien à reprendre ici : les suites sont dans `DETTE.md`, les epics suivants dans `BACKLOG.md`. Ce qui suit est l'historique ; les chemins `sprints/champs/…` et `sprints/vegetal/…` de cet epic sont désormais sous `sprints/_clos/`.
 
 **Fenêtre `/clear` ouverte, demandée par Nico le 31/12.** Il veut enchaîner sur le sprint des petits correctifs (D210 a moustiques, D201 k clic décalé, D209 b maîtrise des fruitiers). Session neuve : `/verifier`, clôture de l'epic, PUIS `/conception petits correctifs D210 a, D201 k, D209 b` sans attendre qu'il le redemande. Pas l'inverse : les moustiques changent le moteur et sans doute le golden, la vérification ne jugerait plus la version qu'il a validée.
 

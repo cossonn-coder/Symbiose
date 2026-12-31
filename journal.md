@@ -311,6 +311,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-30 — sprint **RAPPORTS COURTS clos côté code** (outillage) : Maj+C en deux pages et deux fichiers, page « sous-sol » pour juger l'epic, comparaison de parties, version qui tourne, morts par l'automate à part ; golden inchangé `cb09c404…` ; pont 0.6.59 ; F5 attendu](journal/266_2026-12-30_sprint-rapports-courts-CODE.md)
 - [2026-12-30 — sprint **RELÈVE DES VIVACES codé** (epic sous-sol, 6 sur 7) : touffes freinées, souches qui repartent du gel, vraies graines, menu des ravageurs, jeunes plus petites à l'écran ; golden `3dd4c060…` ; pont 0.6.60](journal/267_2026-12-30_sprint-releve-vivaces-CODE.md)
 - [2026-12-31 — sprint **LIRE SOUS TERRE codé** (epic sous-sol, 7 sur 7) : premières fois au carnet, fiches des réseaux et des racines, trou creusé qui montre ses trois étages ; golden inchangé `3dd4c060…` ; pont 0.6.64 ; vérification à venir](journal/268_2026-12-31_sprint-lire-sous-terre-CODE.md)
+- [2026-12-31 — epic **SOUS-SOL CLOS**, validé par Nico : 7 sprints, 50 exigences tenues, dettes D115, D187, D195, D196 et D204 closes ; golden `3dd4c060…`, pont 0.6.65](journal/269_2026-12-31_epic-sous-sol-CLOS.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).
