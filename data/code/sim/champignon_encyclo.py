@@ -216,15 +216,15 @@ FICHES_CHAMPIGNON: dict[str, dict] = {
         "fiche": {
             1: "Chapeau brun noisette, épais, sur un pied ventru clair réticulé ; sous le "
                "chapeau, des tubes serrés comme une éponge au lieu de lames.",
-            2: "Mycorhizien des chênes et des hêtres : son réseau enveloppe les racines, "
-               "échange l'eau et le phosphore contre les sucres de l'arbre. Fructifie de "
-               "l'été à l'automne, après les pluies.",
+            2: "Mycorhizien des chênes et des hêtres : son réseau enveloppe les racines "
+               "et vit des sucres de l'arbre, à qui il donne du phosphore s'il en manque. "
+               "Fructifie de l'été à l'automne, après les pluies.",
             3: "Partie du réseau qui relie les arbres de la lisière. Comestible ; il "
                "partage le pied des mêmes arbres que l'amanite phalloïde mortelle.",
         },
         "carnet": {
             "descriptif": "Sous le grand arbre {l}, un champignon trapu au pied ventru est sorti.",
-            "interprétatif": "Ce champignon {l} ne pousse que lié à l'arbre : il lui porte l'eau et le phosphore, l'arbre le nourrit de sucre.",
+            "interprétatif": "Ce champignon {l} ne pousse que lié à l'arbre : l'arbre le nourrit de sucre, et reçoit du phosphore quand il en manque.",
         },
         "article": ("Le champignon qui a besoin d'un chêne",
                     "Pas de cèpe sans arbre hôte : il ne se cultive pas, il s'invite là "
