@@ -1,0 +1,13 @@
+# 02 — Deux chemins de maîtrise (golden INCHANGÉ)
+**But** : D209 (b). Deux preuves, tranchées par Nico le 2026-12-31 :
+- **Cultiver** : un plant né d'une graine que le joueur a semée donne son premier fruit mûr → une preuve sur l'ESPÈCE. Quatre plants menés en parallèle font quatre preuves. Un arbre du magazine ne compte pas.
+- **Laisser faire** : un arbre germé tout seul arrive à maturité → une preuve sur une AUTRE maîtrise, le concept « succession ».
+## À faire (`data/code/`)
+1. **Origine** : un attribut `origine` sur `PlantInstance` (`plants/base/instance.py`), `None` par défaut. Posé à la naissance : `"joueur"` pour une graine plantée (`_lever_grains_en_attente` avec `grain.origine == "joueur"`, et `planter_conteneur`) ; l'origine du grain (`chute`, `merle`, `geai`…) ou `"spontane"` pour une levée sans joueur (`sim/succession.py`, `sim/releve.py`). Les plantes d'ouverture restent à `None` : elles n'ont pas germé au jardin. Boutures, greffes, ramets et rejets restent à `None`. `repiquer` garde l'objet, donc l'origine. Hors digest du golden (`_PLANT_ATTRS`) et jamais lu par le tick.
+2. **Preuve « cultiver »** (`sim/maitrise_detection.py`) : pour les espèces de `recrue_par_fruits` (cerisier, chêne, fraisier, framboisier, hêtre, noisetier, noyer, pommier), balayer l'état après tick : `origine == "joueur"` et un fruit mûr (seuil de `sim/zoochorie.py`) → natures reproduction et optimisation, UNE fois par plante. Pas de geste exigé dans les 4 semaines : semer est le geste. Mémoire dans `_detection`, jamais sur la plante. Les autres espèces gardent la voie « Reproduction » actuelle.
+3. **Preuve « succession »** : ligneux à courbe d'âge, origine ni `None` ni `"joueur"` ni `"magasin"`, `age_years ≥ maturity_years`, une fois par plante. La première fois découvre le concept, les suivantes le créditent.
+4. **Voix** : la fiche « succession » existe (`sim/encyclopedie_corpus/concepts.py`) et le carnet l'emploie ; ajouter le concept à `CONCEPTS` (`encyclopedie_types.py`), vérifier que la fiche s'ouvre. Une note de carnet pour l'arbre venu seul, descriptive puis interprétative.
+5. `docs/joueur/maitrise/02_succes_par_axe.md` §9.2 à §9.4 : écrire les deux chemins. Le « seul endroit où ça pousse tout seul compte » n'est plus vrai.
+## Preuve
+Tests : 4 fraisiers semés portent un fruit mûr → 4 preuves, palier 3 ; le même plant refructifie → rien de plus ; arbre du magasin (`origine = "magasin"`) → rien ; cerisier `merle` mûr → « succession » seule ; plante d'ouverture → rien.
+En jeu, 2 ans : le fraisier passe le palier. **Limite connue de Nico** : les six arbres restent bloqués au palier 2 tant qu'on ne peut pas semer d'arbre (epic Arbres). Ne pas la contourner.

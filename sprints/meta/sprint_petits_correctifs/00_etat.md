@@ -1,5 +1,18 @@
-# Sprint PETITS CORRECTIFS — carnet de conception (D210 a, D201 k, D209 b)
-**Phase A : RIEN n'est figé, premières réponses de Nico reçues le 2026-12-31 (§Décisions), trois précisions demandées (§Questions).** Ouvert le 2026-12-31, après la clôture de l'epic Sous-sol.
+# Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Aucun tronçon codé.**
+
+| Tronçon | Golden | État |
+|---|---|---|
+| `01_moustiques_et_tourbe.md` | re-figé, annoncé (`5c8dec87…` attendu) | à faire |
+| `02_maitrise_fruitiers.md` | inchangé | à faire |
+| `03_jeune_arbre.md` | inchangé | à faire, après 02 (attribut `origine`) |
+| `04_trou_moteur.md` | inchangé | à faire |
+| `05_vue_clic.md` | inchangé | à faire |
+| `06_vue_trou_et_arbre.md` | inchangé | à faire, après 03, 04 et 05 |
+
+## §REPRISE
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire ». À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
@@ -43,10 +56,13 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Trou de bêche** (`mesures/trou.py`) [graines 42 et 7, 3 trous par tuile, 1 an, tourbe d'aujourd'hui]. Parcelles qui prennent l'eau au moins une semaine, sans trou / un coup / deux coups : argile 12, 17, 18 sur 18 (jusqu'à 22 semaines) ; terre 1, 3, 3 sur 18 (jusqu'à 10) ; sable 0, 0, 2 sur 12 (une semaine). La vitesse de la tourbe n'entre pas dans le calcul de l'eau (`ruissellement.py`).
 - **Jeune arbre** (`mesures/jeune.py`) : les briques existent. Commande, livraison S+1, boîte : `sim/catalogue.py` (patron : la tonne, `sim/tonne.py`, 30 Vigueur). Mise en terre : `repiquer` (`sim/actions/conteneurs.py`) accepte un arbre pré-poussé de 2 ans en pot. Un an après, sans soin, 13 espèces plantées serrées, surtout au nord : 6 vivants sur 13 (graine 7), 7 sur 13 (graine 42) [une partie chacune]. Pot de 20 L trop petit : toutes « chignon ». Causes de mort non cherchées ; calibrer pot, âge et place avant de livrer.
 
-## Questions posées à Nico (2026-12-31, second lot)
-1. Trou : l'argile garde l'eau, la terre et le sable la boivent. Conseil : garder.
-2. « Mené à bout » : conseil, un plant semé ou planté par le joueur qui donne ses premiers fruits = une preuve ; un arbre du magazine compte. Autre voie : la graine lève et passe son premier hiver.
-3. Jeune arbre : conseil, les 13 arbres du catalogue dès le départ, 40 Vigueur, 2 ans, livré en pot la semaine suivante.
+## Décisions de Nico, second lot (2026-12-31)
+1. Trou : l'argile garde l'eau, la terre et le sable la boivent, **ok**. En plus : le trou reste visible, ses plantes disparaissent, sa terre va sur une parcelle à côté, l'eau finit par l'effondrer et le combler avec la terre des voisines.
+2. Mené à bout = **quand il fait un fruit**. L'arbre du magazine **ne compte pas**. Un arbre germé tout seul qui arrive à maturité compte, « mais c'est une autre maîtrise vu que le chemin est différent ».
+3. Les 13 arbres dès le départ, 40 Vigueur, 2 ans, en pot : **ok**.
 
-## §REPRISE
-Lire `CLAUDE.md` et ce fichier. Reste : ces trois réponses, puis figer. Découpage pressenti : 01 moustiques et tourbe (golden re-figé, annoncé ; test « un trou dans l'argile se remplit »), 02 preuve des fruitiers (golden intact), 03 jeune arbre au magazine, moteur et pont (golden intact), 04 vue Godot : le clic et le jeune arbre au magazine.
+## Mes choix, dits à Nico, à confirmer au F5
+- Un gros arbre arrête la bêche au lieu de disparaître.
+- L'« autre maîtrise » est le concept « succession », qui a déjà sa fiche.
+- Un trou seul se referme avant de devenir marais ; une mare large aux berges plantées tient.
+- Les six arbres fruitiers restent au palier 2 jusqu'à l'epic Arbres, faute de pouvoir semer un arbre.

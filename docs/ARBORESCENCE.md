@@ -88,7 +88,7 @@ dans la carte : leur nom est déductible du dossier.
 
 | Thème | Documents |
 |---|---|
-| `sol/` | `conception_decomposition_compost.md`, `conception_epaisseur_sol.md`, `conception_sol_nutriments_npk.md`, `conception_sol_ph.md`, `conception_sol_structure.md`, `etude_sol_vivant.md`, `etude_physicochimie_sol.md`, `etude_sous_sol_racines_mycelium.md` ; epic Sous-sol : `conception_sous_sol_commun.md`, `conception_trois_profondeurs.md`, `conception_nourriture_racines.md`, `conception_reseaux_fongiques.md`, `conception_lire_sous_terre.md` |
+| `sol/` | `conception_decomposition_compost.md`, `conception_epaisseur_sol.md`, `conception_sol_nutriments_npk.md`, `conception_sol_ph.md`, `conception_sol_structure.md`, `etude_sol_vivant.md`, `etude_physicochimie_sol.md`, `etude_sous_sol_racines_mycelium.md` ; epic Sous-sol : `conception_sous_sol_commun.md`, `conception_trois_profondeurs.md`, `conception_nourriture_racines.md`, `conception_reseaux_fongiques.md`, `conception_lire_sous_terre.md` ; `conception_trou_de_beche.md` |
 | `lumiere/` | `conception_eclairement.md` *(extrait au ④ — cf. §5.3)*, `conception_maison_ombre.md` |
 | `eau/` | `conception_hydrologie_marecage.md`, `conception_eau_du_sol.md` |
 | `climat/` | `conception_calendrier_unique.md`, `conception_meteo.md`, `conception_meteo_champs.md`, `conception_thermique_microclimat.md`, `conception_vent_evapotranspiration.md` |
