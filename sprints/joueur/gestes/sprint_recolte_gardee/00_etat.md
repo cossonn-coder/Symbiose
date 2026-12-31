@@ -1,7 +1,8 @@
 # Sprint RÉCOLTE GARDÉE (D137, 1/3) — état et carnet de conception
 
 **CONCEPTION FIGÉE le 2026-12-22 (accord de Nico).** Doc qui fait foi : `docs/joueur/gestes/conception_recolte_gardee.md`.
-**Prérequis : `sprint_economie_vigueur` (D192) CLOS.** Golden `bce813af…` INCHANGÉ à chaque tronçon.
+**Prérequis : `sprint_economie_vigueur` (D192), clos côté code le 2026-12-23.** Golden `5c8dec87…` INCHANGÉ à chaque tronçon (le doc cite encore `bce813af…`, périmé).
+**Kickoffs relus au code le 2026-12-31** : voir « Relecture du 2026-12-31 ».
 
 | Tronçon | Kickoff | État |
 |---|---|---|
@@ -108,11 +109,11 @@ F. Plantes sans fruits comptés : racine/bulbe = plante prise, feuilles = repous
 G. Voit-on le voisin travailler, ou seulement ses traces et sa lettre ? H. Arbre chargé : un clic = un fruit, ou une poignée ?
 
 ## Coût perf estimé
-~0 : un pas hebdo sur les lots de la réserve, hors boucle des plantes. Golden `bce813af…` intact visé.
+~0 : un pas hebdo sur les lots de la réserve, hors boucle des plantes. Golden `5c8dec87…` intact visé.
 
 ## Reprise du 2026-12-22, après D192 figée — constats neufs au code
 - **Les graines arrivent déjà toutes seules** : au tick de récolte, chaque plante vivante, fécondée et fertile dépose une graine dans
-  `player_seed_bank` (`sim/engine/boucle.py`, phase 11), sans geste. Ce don reste (décision 13).
+  `player_seed_bank` (`sim/engine/passe_vivant.py`, « 11. Récolte »), sans geste. Ce don reste (décision 13).
 - La technique `récolte` a déjà un palier, crédité à l'usage (`tools/simserver/actions.py`) : il peut porter la décision 12.
 - Les lettres qui comptent des `recolter` (tomate 4 et 5, basilic 3) resteront valables si le compte se fait par FRUIT ou brin pris.
 - Le sol reçoit déjà un résidu à chaque `recolter` : il faudra le lier à ce qui est pris, sinon cueillir 100 cerises = 100 résidus.
@@ -138,6 +139,19 @@ J. Limite du troc : un panier vaut la somme de ce que ses fruits nourrissent (fi
    Écarté : la formule de faim de D192 appliquée au voisin (20 au plus par panier = un arrosage, trop maigre).
 K. Trois sprints en série au lieu d'un ? Reco : oui.
 
+## Relecture du 2026-12-31 (scrummaster, avant lancement)
+Aucune décision touchée. Ce qui a changé depuis le 2026-12-22 :
+- **D192 codée** : `sim/nourriture.py` (fiches des 11 fruits), `sim/corps.py`, `vigueur.nourrir`. `recolter` rend toujours 15 × maturité sans rien retirer : ① reste entier.
+- **D195 close** (epic Sous-sol) : `qi_local` lit la terre voisine. Les fruits des arbres de bord nourrissent mieux qu'aux mesures de D192 ; à remesurer au ④.
+- **Semer un arbre est impossible** (confirmé au code, reporté à l'epic Arbres par Nico) : « extraire les graines » sert à tomate, courgette, fraisier, framboisier.
+- **Maîtrise des fruitiers** : la preuve est un fruit mûr porté par un pied semé par le joueur, lue avant tout geste de la semaine. Compatible avec la cueillette.
+- **Jeune arbre en pot, brouette** : sans effet ici. La brouette porte outils et terre, pas de récolte ; un pied en pot n'est pas une cible de `recolter`.
+
+Effets que le joueur a aujourd'hui et que la conception retire (doc §3.1, §3.2), à lui redire à la recette :
+- cueillir ne rend plus de Vigueur ; elle revient en mangeant ;
+- une plante dont la fiche dit « rien » ne se cueille plus : aujourd'hui, toute plante sans fruit se récolte et rend de la Vigueur ;
+- une feuille mangée prend un brin, au lieu d'être gratuite et sans fin.
+
 ## §REPRISE
-Vérifier que `sprint_economie_vigueur` est clos. Puis lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
+Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
 Après ce sprint : `/conception D137` pour figer le sprint 2.
