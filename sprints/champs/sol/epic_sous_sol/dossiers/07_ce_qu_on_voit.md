@@ -92,3 +92,10 @@ La vie sous la terre se lit d'abord en surface.
 - **Conseil** : A, c'est la nature : des grains sans argile ne se collent pas, donc ne se fendent pas
 - **Réponse de Nico** : 2026-12-31, A : « du sable sec n'est pas craquelé, il est juste plus volatile et moins agrégé, et pas de la même couleur que du sable humide ». La terre craquelée des autres sols est « satisfaisante », leur couleur est bien.
 
+### DEC-67 — EX-15 : où mesurer que la terre mouillée est plus sombre ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : la mesure se fait pendant qu'il pleut, à travers le voile gris de la pluie. Depuis que la terre sèche est brune (DEC-65), ce voile cache presque tout l'écart : 14,8 et 3,7 % ; sans lui, 46,8 et 37,6 % [2 zones, graine 42].
+- **Options** : A, mesurer sans la couche de pluie, seuil inchangé ; B, alléger la brume de pluie ; C, foncer encore la terre mouillée, presque noire quand la pluie s'arrête
+- **Conseil** : A, le sol fait bien ce qu'on veut, et on ne change rien de ce que Nico a trouvé bien ; B reste possible s'il trouve que la pluie cache trop le sol
+- **Réponse de Nico** : prise par défaut le 2026-12-31 (A), à confirmer à la recette
+

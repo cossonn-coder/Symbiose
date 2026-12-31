@@ -188,8 +188,8 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Sprint** : `sprint_trois_profondeurs`
 - **Genre** : nouveauté
 - **Preuve** : image
-- **Observer** : luminosité moyenne du sol nu, même lieu, juste après la pluie puis trois semaines sèches après
-- **Où** : `tools/capture_vm.sh`, tuile de terre, palier ×8
+- **Observer** : luminosité moyenne du sol nu, même lieu, juste après la pluie puis trois semaines sèches après, sans la couche de pluie et de brume (DEC-67)
+- **Où** : `tools/capture_vm.sh`, tuile de terre, palier ×8, couche `Weather` masquée sur les deux images (`-x Weather`)
 - **Monde** : full
 - **Graines** : 42
 - **Durée** : 4 semaines
