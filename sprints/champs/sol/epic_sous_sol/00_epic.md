@@ -42,7 +42,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
-| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à vérifier, 1 | `bd0f7778` |
+| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à trier | `bd0f7778` |
 
 Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
@@ -472,6 +472,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**31/12, 16:06 : DERNIÈRE VÉRIFICATION CONFORME** (`verif/verdicts_2026-12-31_sprint_lire_sous_terre_3.md`) : 47 passent, 3 validées par Nico. EN ROUTE : scrummaster mission 4 sur la correction de la soif. Ensuite : §3 g, banc de D115 à rejouer, clôture (§4.3), page, push, puis `/conception petits correctifs D210 a, D201 k, D209 b`.
+
 **Fenêtre `/clear` ouverte, demandée par Nico le 31/12.** Il veut enchaîner sur le sprint des petits correctifs (D210 a moustiques, D201 k clic décalé, D209 b maîtrise des fruitiers). Session neuve : `/verifier`, clôture de l'epic, PUIS `/conception petits correctifs D210 a, D201 k, D209 b` sans attendre qu'il le redemande. Pas l'inverse : les moustiques changent le moteur et sans doute le golden, la vérification ne jugerait plus la version qu'il a validée.
 
 **31/12, 15:20 : NICO VALIDE L'EPIC** (« je valide l'epic c'est bon »), avant la dernière vérification, qu'il sait prévue à 15:42. Ne plus lui poser la question. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`** ; conforme → tri, puis clôture (§4.3 : `DETTE.md`, `BACKLOG.md`, `journal.md`, epic et sprints sous `sprints/_clos/`, page, commit, push). Une exigence qui retombe → la lui dire avant de fermer.

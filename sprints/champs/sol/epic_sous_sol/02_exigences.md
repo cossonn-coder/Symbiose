@@ -25,7 +25,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : moyenne des trois rapports ≤ 1,20 sur les dix ans, et ≤ 1,20 sur la seule dixième année
-- **État** : échoue
+- **État** : passe
 
 ### EX-3 — Deux graines de monde donnent deux terrains
 - **Sert** : UC-9
