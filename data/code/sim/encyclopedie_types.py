@@ -16,7 +16,8 @@ dupliquée) :
   - plante     ← clés de `{PLANT_CATALOGUE, PERENNIAL_CATALOGUE}` ;
   - animal     ← clés de `FAUNE_ENCYCLO` (`fields/faune_encyclo.py`) ;
   - champignon ← clés de `REGISTRE_FONGIQUE` (`fields/fongique.py`, 13 espèces —
-                 sol qui respire ⑤ ; remplace l'ancienne clé générique unique) ;
+                 sol qui respire ⑤ ; remplace l'ancienne clé générique unique)
+                 + les réseaux de `fields/sous_sol/fiches_reseaux.py` (`reseau_<nom>`) ;
   - concept    ← concepts transversaux (causes de stagnation + pollinisation) ;
   - technique  ← set explicite (les gestes-savoirs dans `OBJETS_TOUCHES`) ;
   - outil      ← reste des membres de `OBJETS_TOUCHES` MOINS les techniques ;
@@ -36,7 +37,8 @@ from __future__ import annotations
 from plants.catalogue import PLANT_CATALOGUE, PERENNIAL_CATALOGUE
 from fields.faune_encyclo import FAUNE_ENCYCLO
 from fields.fongique import REGISTRE_FONGIQUE
-from sim.maitrise_detection import CONCEPT_PAR_STAGNATION
+from sim.reseau_encyclo import CLES_RESEAUX
+from sim.maitrise_detection import CONCEPT_PAR_STAGNATION, CONCEPT_PROFONDEURS
 from sim.actions.couts import COUTS, OBJETS_TOUCHES
 
 # --- plante : les deux catalogues d'espèces vivantes -------------------------
@@ -45,8 +47,9 @@ PLANTES: frozenset[str] = frozenset({**PLANT_CATALOGUE, **PERENNIAL_CATALOGUE})
 # --- animal : la faune nommée de l'encyclopédie ------------------------------
 ANIMAUX: frozenset[str] = frozenset(FAUNE_ENCYCLO)
 
-# --- champignon : une fiche par espèce du registre fongique (⑤) ---------------
-CHAMPIGNONS: frozenset[str] = frozenset(REGISTRE_FONGIQUE)
+# --- champignon : une fiche par espèce du registre fongique (⑤), et une par réseau (lire
+# sous terre ②), qui n'entre pas dans ce registre : le moteur y tire les espèces qui sortent.
+CHAMPIGNONS: frozenset[str] = frozenset(REGISTRE_FONGIQUE) | frozenset(CLES_RESEAUX)
 
 # --- concept : concepts transversaux (crédités par la détection) -------------
 # Dérivé des causes de stagnation (eau/lumière/météo) + la pollinisation (créditée
@@ -56,8 +59,10 @@ CHAMPIGNONS: frozenset[str] = frozenset(REGISTRE_FONGIQUE)
 # `comestibilité` (D139 caractères ⑤) : même chemin, à la 1ʳᵉ bouchée amère ou
 # toxique (`manger`) — clé de `sim/gout`.
 # `phosphore` (lire sous terre ①) : même chemin, aux premières feuilles pourpres.
+# `profondeurs` (lire sous terre ②) : au premier trou creusé ou à la première soif.
 CONCEPTS: frozenset[str] = (frozenset(CONCEPT_PAR_STAGNATION.values())
-                            | {"pollinisation", "lignée", "comestibilité", "phosphore"})
+                            | {"pollinisation", "lignée", "comestibilité", "phosphore",
+                               CONCEPT_PROFONDEURS})
 
 # --- technique vs outil : on démêle les tuples mélangés de OBJETS_TOUCHES -----
 # `OBJETS_TOUCHES` range dans un même tuple par geste une TECHNIQUE (un savoir-

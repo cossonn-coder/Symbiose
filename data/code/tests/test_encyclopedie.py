@@ -29,6 +29,7 @@ from sim.encyclopedie_corpus import FICHES
 from sim import maitrise
 from sim import encyclopedie_types as ET
 from sim.champignon_encyclo import FICHES_CHAMPIGNON
+from sim.reseau_encyclo import FICHES_RESEAU
 from fields.fongique import REGISTRE_FONGIQUE
 from fields.faune_encyclo import FAUNE_ENCYCLO
 from plants.catalogue import PLANT_CATALOGUE, PERENNIAL_CATALOGUE
@@ -369,7 +370,7 @@ def test_completude_globale():
     sources = {
         "plante":     set(FICHES),
         "animal":     set(FAUNE_ENCYCLO),
-        "champignon": set(FICHES_CHAMPIGNON),
+        "champignon": set(FICHES_CHAMPIGNON) | set(FICHES_RESEAU),
         "concept":    set(encyclopedie.CORPUS_PAR_TYPE["concept"]),
         "technique":  set(encyclopedie.CORPUS_PAR_TYPE["technique"]),
         "outil":      set(encyclopedie.CORPUS_PAR_TYPE["outil"]),

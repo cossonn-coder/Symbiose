@@ -5,8 +5,8 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 ## Tronçons (golden INCHANGÉ partout)
 | | Kickoff | État |
 |---|---|---|
-| 01 | `01_carnet.md` | codé le 2026-12-31, non commité |
-| 02 | `02_encyclopedie.md` | à faire |
+| 01 | `01_carnet.md` | fait, commité le 2026-12-31 |
+| 02 | `02_encyclopedie.md` | codé le 2026-12-31, non commité |
 | 03 | `03_pont_du_trou.md` | à faire |
 | 04 | `04_vue_godot_le_trou.md` | à faire |
 
@@ -49,5 +49,34 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 ### Tailles (code pur)
 `carnet.py` 318 (313 avant) et `tools/simserver/actions.py` 336 (333 avant), déjà en vigilance ; `commands.py` 298.
 
+## Tronçon 02, fait le 2026-12-31 (golden `3dd4c060…` inchangé, pont 0.6.63)
+- **Où** : `sim/reseau_encyclo.py` (quatre fiches de réseau), `sim/concept_corpus.py` (`profondeurs`), `sim/encyclopedie_corpus/racines.py` (la phrase « racines », fabriquée), `tools/simserver/terre_pont.py` (quand les fiches s'ouvrent). Test : `tests/test_encyclopedie_terre.py`.
+- **Voir toutes les fiches sans jouer (EX-42)** : `init`, puis `debug` avec `op: "palier3"`, puis `encyclopedie` (l'index) et `encyclopedie` avec `cle`. Clés : `reseau_racines`, `reseau_bois`, `reseau_humus`, `reseau_parasite`, `profondeurs`, et les 53 espèces, phrase « racines » à la fin du niveau 2. L'encyclopédie « fournie » n'ouvre toujours que les plantes, au niveau 1.
+- `debug palier3` ouvre maintenant tout l'onglet concept et tout l'onglet champignon : un concept rangé seulement dans `CONCEPTS` n'est plus oublié.
+- **Nom affiché** : une fiche porte `titre` ; l'écran montre « le réseau du bois », pas `reseau_bois`. Seule retouche du C# (`EncyclopediePanel.cs`).
+- **La phrase « racines » se lit aussi au magazine**, qui montre les deux premiers niveaux.
+
+### Quand elles s'ouvrent (décidé ici, le kickoff ne le disait qu'en partie)
+- **Un réseau** : au premier de ses champignons survolé, puis un niveau par saison où l'on en revoit un, comme les bêtes. Celui des racines s'ouvre aussi au premier réseau cassé.
+- **Le parasite, seconde porte** : le premier arbre attaqué, et chaque saison d'attaque compte. La fiche s'ouvre alors à la 58e semaine, contre la 119e par le champignon seul [`full`, graine 42, une partie].
+- **Les profondeurs** : au premier trou creusé ou à la première soif ; chaque trou et chaque soif levée est une preuve.
+- **En jeu**, en survolant tous les champignons : les quatre réseaux ouverts entre la 6e et la 58e semaine, complets entre la 44e et la 119e [`full`, graines 42, 7, 2026, une partie chacune].
+- **Coût** : 0,07 à 0,17 ms par semaine, 0,61 ms au pire [mêmes parties, VM chargée].
+
+### Vérifié par la mesure avant de l'écrire
+- Gros arrosage rare : +8,3 % de racines sous le haut sur terre franche, +7,5 % sur fond de sable, −5,1 % sur fond d'argile ; deux doses toutes les deux semaines sur l'argile, +1,9 % [banc `arrosages`, graine 42, une partie].
+- Après la moutarde : 112, 103 et 112 plantains × semaines pourpres contre 6, 0 et 7 après le blé. Même départ, puis le retard se creuse vers la septième ou huitième semaine après le semis, pas la dixième [banc `moutarde_ble`, graines 42, 7, 2026, une partie chacune]. La fiche dit « au bout de deux mois ».
+- Repris sans être remesuré ici : l'azote gardé par la moutarde de septembre (verdict EX-30 du 2026-12-31) et la paille du blé, trois à quatre fois celle de la moutarde (dossiers de l'epic).
+
+### Corrigé en passant, parce que les fiches neuves l'auraient contredit
+- « Pivot profond » retiré du pissenlit (aucune racine au fond) et du tournesol (3 % au fond) ; « racine traçante » de l'achillée devient « traçante » ; la fiche `eau` ne dit plus que les pivots plongent.
+- Les trois textes de la bêche distinguent le réseau du bois, qui lie la terre, et celui des racines, qui aide pour le phosphore.
+
+### Vu, pas touché
+- La fiche et le carnet du cèpe disent que le réseau apporte de l'EAU à l'arbre. Le moteur ne donne que du phosphore.
+- La sphaigne : sa fiche dit qu'elle n'a pas de racines et se tait sur le réseau ; le moteur, lui, l'y associe comme les autres.
+- Le réseau de l'humus ne change rien à la terre dans le moteur : sa fiche dit qu'il MONTRE une terre nourrie, sans lui prêter d'effet.
+- `test_infobulle_vivant` est rouge, et l'était déjà sur le dernier commit (`KeyError: 'seed'`, et une clé attendue de la légende).
+
 ## §REPRISE
-Tronçon 01 et son complément DEC-62 commités. Prochain geste : tronçon 02.
+Tronçons 01 et 02 relus et commités. Prochain geste : tronçon 03. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.

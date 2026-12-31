@@ -21,6 +21,7 @@ from sim.pages_corpus import PAGES
 from sim.signes_corpus import SIGNES
 from fields.faune_encyclo import FAUNE_ENCYCLO
 from fields.fongique import REGISTRE_FONGIQUE
+from sim.encyclopedie_types import CHAMPIGNONS, CONCEPTS
 from sim.champignon_manger import pousser_debug
 from sim.outils_objets import dispenser   # outils d'office au forçage (outils incarnés ①)
 
@@ -47,9 +48,10 @@ def forcer_palier_3(game_state: dict, player: str) -> int:
     d'objets crédités."""
     st = M.ensure_player_maitrise(game_state, player)
     # + la faune nommée (⑥) : son nom se révèle au même seuil (info-bulle ⑦) ;
-    # + les champignons, par espèce (sol qui respire ⑤ : même règle de nom).
+    # + les champignons, par espèce (sol qui respire ⑤ : même règle de nom), et les réseaux ;
+    # + tout l'onglet concept : une fiche neuve s'ouvre ici sans qu'on y pense (EX-42).
     objets = (set(PLANT_CATALOGUE) | set(PERENNIAL_CATALOGUE) | _CONCEPTS
-              | set(FAUNE_ENCYCLO) | set(REGISTRE_FONGIQUE))
+              | CONCEPTS | set(FAUNE_ENCYCLO) | CHAMPIGNONS)
     for objet in objets:
         st["objets"][objet] = {"palier": PALIER_DEBUG, "preuves": 0}
     for concept in _CONCEPTS:

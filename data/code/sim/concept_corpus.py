@@ -34,8 +34,8 @@ FICHES_CONCEPT: dict[str, dict[int, str]] = {
            "capillarité, s'évapore à la surface nue et repart par les feuilles "
            "(transpiration). Une terre couverte — paillis, feuillage — la retient ; "
            "une terre nue la perd. Chaque plante puise dans la réserve à portée de "
-           "ses racines : les pivots plongent au frais du sous-sol, les racines "
-           "traçantes dépendent de la pluie récente.",
+           "ses racines : les plus profondes trouvent encore à boire au fond, "
+           "celles du dessus dépendent de la pluie récente.",
         3: "L'eau est le premier chef d'orchestre du vivant. Ni trop, ni trop peu : "
            "un sol détrempé chasse l'air des racines et les asphyxie, un sol qui "
            "sèche trop longtemps installe un STRESS chronique qui finit par tuer. "
@@ -187,4 +187,28 @@ FICHES_CONCEPT: dict[str, dict[int, str]] = {
            "les nourrit pas, laisse derrière elle une terre où ils ont reculé : la culture "
            "suivante peut rougir.",
     },
+
+    # Les profondeurs (lire sous terre ②, EX-42) : découvertes au premier trou creusé ou à la
+    # première soif (`tools/simserver/terre_pont.py`). Réserves et descente de l'eau :
+    # `fields/sous_sol/eau.py` ; arrosage et fond d'argile : DEC-47.
+    "profondeurs": {
+        1: "Un trou montre trois étages. Le haut, sur la hauteur d'un fer de bêche, porte "
+           "l'humus et la plupart des racines. Le milieu descend jusqu'au genou. Le fond va "
+           "plus bas qu'un homme n'est grand. La surface ne dit pas ce qu'il y a dessous : une "
+           "bonne terre peut reposer sur de l'argile, du sable ou de la roche.",
+        2: "L'air ne sèche que le haut. Le milieu et le fond gardent leur eau tant qu'aucune "
+           "racine ne vient la boire. La terre franche en a le plus à donner. L'argile en tient "
+           "beaucoup mais la serre, et en rend un peu moins ; le sable, bien moins ; la roche, "
+           "presque rien, et les racines s'y arrêtent. L'eau de trop descend : vite dans le "
+           "sable, lentement dans l'argile, où elle prend la place de l'air.",
+        3: "Les racines vont peu à peu vers l'étage qui les nourrit. Un gros arrosage de temps "
+           "en temps descend, et les fait descendre avec lui ; un peu d'eau chaque semaine les "
+           "garde en haut. Sur un fond d'argile, c'est l'inverse : l'eau n'y passe pas, elle "
+           "chasse l'air, et les racines remontent. Mieux vaut y verser moins à la fois. L'eau "
+           "de l'hiver emporte aussi l'azote vers le fond ; une terre couverte à l'automne en "
+           "garde une bonne part.",
+    },
 }
+
+# Nom affiché, quand la clé ne suffit pas.
+TITRES: dict[str, str] = {"profondeurs": "les profondeurs de la terre"}

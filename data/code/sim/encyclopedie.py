@@ -35,7 +35,8 @@ from sim.vision import palier_lu   # vision (⑥) : fiches lues complètes le te
 from sim.encyclopedie_corpus import FICHES
 from sim.encyclopedie_types import type_de
 from sim.champignon_encyclo import FICHES_CHAMPIGNON
-from sim.concept_corpus import FICHES_CONCEPT
+from sim.reseau_encyclo import FICHES_RESEAU
+from sim.concept_corpus import FICHES_CONCEPT, TITRES as _TITRES_CONCEPT
 from sim.technique_corpus import FICHES_TECHNIQUE
 from sim.geste_corpus import FICHES_GESTE
 from sim.outil_corpus import FICHES_OUTIL
@@ -63,6 +64,15 @@ CORPUS_PAR_TYPE: dict[str, dict[str, dict[int, str]]] = {
 }
 
 
+# Noms affichés des clés qui ne se lisent pas seules (lire sous terre ②). Les autres
+# s'affichent telles quelles.
+TITRES = {**{cle: f["titre"] for cle, f in FICHES_RESEAU.items()}, **_TITRES_CONCEPT}
+
+
+def titre_de(cle: str) -> str:
+    return TITRES.get(cle, cle)
+
+
 def _decouverte(game_state: dict, player: str, cle: str) -> bool:
     """Une clé est « découverte » (donc a une entrée) SSI son palier de maîtrise
     est ≥ 1 (kickoff : « pas d'état neuf, palier ≥ 1 ⇒ fiche »). Lecture pure de
@@ -88,7 +98,7 @@ def _cles_du_type(nom_type: str) -> list[str]:
     if nom_type == "animal":
         return list(FAUNE_ENCYCLO)
     if nom_type == "champignon":
-        return list(FICHES_CHAMPIGNON)
+        return [*FICHES_CHAMPIGNON, *FICHES_RESEAU]
     if nom_type == "signe":
         return list(SIGNES)
     return list(CORPUS_PAR_TYPE.get(nom_type, {}))
@@ -101,8 +111,7 @@ def encyclopedie_index(game_state: dict, player: str,
     (les 7 types) — sinon toutes les entrées, dans l'ordre stable des types puis
     des corpus. Sans couche maîtrise ni joueur → `[]` (golden-safe). PUR.
 
-    `titre` = la clé lisible (le joli libellé viendra du corpus au ④⑤ ; ici la clé
-    suffit — l'UI ⑥ affichera le titre). Une clé découverte hors corpus (type
+    `titre` = le nom affiché (`titre_de`) : la clé, sauf pour les fiches de la terre. Une clé découverte hors corpus (type
     `None`) est ignorée (pas de crash)."""
     entrees: list[dict] = []
     for nom_type in _ORDRE_TYPES:
@@ -112,7 +121,7 @@ def encyclopedie_index(game_state: dict, player: str,
             ouverte = (signe_appris(game_state, player, cle) if nom_type == "signe"
                        else _decouverte(game_state, player, cle))
             if ouverte:
-                entrees.append({"cle": cle, "type": nom_type, "titre": cle})
+                entrees.append({"cle": cle, "type": nom_type, "titre": titre_de(cle)})
     return entrees
 
 
@@ -142,9 +151,9 @@ def _lire_mono(cle: str, nom_type: str, meta: dict) -> dict:
 
 def _lire_champignon(cle: str, palier: int) -> dict:
     """Fiche CHAMPIGNON 3 niveaux (sol qui respire ⑤) : voir · cycle · effets
-    écosystémiques, tronquée à `min(palier, 3)`. SANS `interconnexions` (la vue rend
+    écosystémiques, tronquée à `min(palier, 3)`. Un RÉSEAU se lit pareil. SANS `interconnexions` (la vue rend
     alors la fiche en 3 niveaux, pas en graphe mono-niveau)."""
-    fiche = FICHES_CHAMPIGNON[cle]["fiche"]
+    fiche = (FICHES_RESEAU.get(cle) or FICHES_CHAMPIGNON[cle])["fiche"]
     niveau_max = min(palier, NIVEAU_MAX)
     niveaux = {n: fiche[n] for n in range(1, niveau_max + 1)}
     return {"cle": cle, "type": "champignon", "niveau_max": niveau_max, "niveaux": niveaux}
@@ -162,11 +171,17 @@ def _lire_corpus_3n(cle: str, nom_type: str, palier: int) -> dict | None:
 
 
 def encyclopedie_lire(game_state: dict, player: str, cle: str) -> dict | None:
+    """La fiche d'une clé et son nom affiché (`titre`), ou None. Détail : `_lire`."""
+    fiche = _lire(game_state, player, cle)
+    return fiche and {**fiche, "titre": titre_de(cle)}
+
+
+def _lire(game_state: dict, player: str, cle: str) -> dict | None:
     """Fiche d'une clé, DISPATCHÉE par `type_de(cle)` (D60 §5). Renvoie `None` si
     la clé n'est pas découverte (palier 0) ou si son type n'a pas (encore) de
     corpus. Structure de retour (miroir plante enrichi d'un `type`) :
 
-        {"cle": …, "type": …, "niveau_max": …, "niveaux": {1:…, …},
+        {"cle": …, "titre": …, "type": …, "niveau_max": …, "niveaux": {1:…, …},
          "interconnexions": [...]}   # présent seulement pour animal
 
     - plante                      → 3 niveaux, `min(palier, 3)` (inchangé) ;

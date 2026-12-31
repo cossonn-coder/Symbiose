@@ -169,7 +169,8 @@ namespace Symbiose
 
 			var f = fiche.Value.AsGodotDictionary();
 
-			var titre = new Label { Text = f["cle"].AsString() };
+			// Nom affiché (0.6.63) : « le réseau du bois », pas la clé `reseau_bois`.
+			var titre = new Label { Text = f["titre"].AsString() };
 			titre.AddThemeFontSizeOverride("font_size", 22);
 			Contenu.AddChild(titre);
 

@@ -4,7 +4,9 @@ CORPUS de l'ENCYCLOPÉDIE — DONNÉE éditoriale pure (sprint Voix narratives,
 tronçon ④, dette « 4ᵉ voix »).
 Spec de référence : `docs/narration/voix/conception_voix_narratives.md` §6.
 
-Ce paquet ne contient QUE de la donnée (aucune logique, aucun import du moteur).
+Ce paquet ne contient QUE de la donnée (aucune logique, aucun import du moteur), sauf
+`racines.py` : la phrase « racines » du niveau 2 est fabriquée depuis ce que lit le calcul
+(lire sous terre ②), et ajoutée ici à chaque fiche.
 Il est séparé de `sim/encyclopedie.py` (la logique) pour respecter la règle « un
 fichier = une responsabilité » : ici, c'est l'OUVRAGE ; là-bas, le LECTEUR.
 
@@ -31,6 +33,8 @@ côté code.
 """
 from __future__ import annotations
 
+from plants.catalogue import PERENNIAL_CATALOGUE, PLANT_CATALOGUE
+from sim.encyclopedie_corpus.racines import phrase_racines
 from sim.encyclopedie_corpus.potager import FICHES_POTAGER
 from sim.encyclopedie_corpus.fonctionnelles import FICHES_FONCTIONNELLES
 from sim.encyclopedie_corpus.adventices import FICHES_ADVENTICES
@@ -48,5 +52,8 @@ FICHES: dict[str, dict[int, str]] = {
     **FICHES_ADVENTICES,
     **FICHES_LIGNEUX,
 }
+for _cle, _espece in {**PLANT_CATALOGUE, **PERENNIAL_CATALOGUE}.items():
+    if _cle in FICHES:                  # une espèce sans fiche : `test_encyclopedie` le dit
+        FICHES[_cle] = {**FICHES[_cle], 2: f"{FICHES[_cle][2]} {phrase_racines(_cle, _espece)}"}
 
 __all__ = ["FICHES", "CONCEPTS"]

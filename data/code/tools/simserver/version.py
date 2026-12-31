@@ -1240,7 +1240,12 @@ from __future__ import annotations
 #       NEUF, avec sa fiche dans `encyclopedie`), premier réseau cassé à la bêche
 #       (`mycorhize`). Elles ne sortent jamais du carnet. CHANGÉ : `legende.signes.pourpre.
 #       concept` vaut `phosphore`, plus `sol`. Aucune clé neuve. Golden neutre.
-ENGINE_VERSION = "0.6.62"
+# 0.6.63 (LIRE SOUS TERRE ②) : `encyclopedie` gagne quatre fiches à l'onglet `champignon`
+#       (`reseau_racines`, `reseau_bois`, `reseau_humus`, `reseau_parasite`) et le concept
+#       `profondeurs`. Une fiche porte son nom affiché, `titre`, et celui de l'index n'est plus
+#       toujours la clé. `debug palier3` ouvre toutes les fiches de concept et de champignon,
+#       celles-ci comprises. Golden neutre.
+ENGINE_VERSION = "0.6.63"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

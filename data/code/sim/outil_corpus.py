@@ -107,11 +107,13 @@ FICHES_OUTIL: dict[str, dict[int, str]] = {
            "la terre.",
         2: "La bêche sert le BÊCHAGE (retourner et enfouir) et le DÉRACINEMENT "
            "(extraire une plante entière). Elle ameublit vite et fort, mais inverse "
-           "les couches du sol et tranche galeries de vers et RÉSEAU MYCÉLIEN — ce qui "
-           "liait les grumeaux et reliait les racines.",
+           "les couches du sol et tranche galeries de vers et fils des CHAMPIGNONS : "
+           "ceux du bois, qui lient la terre, et ceux des racines, qui aident les plantes à "
+           "trouver leur phosphore.",
         3: "La bêche est la solution facile qui s'use : elle défait en un geste ce "
-           "qu'un sol vivant met des saisons à bâtir. Casser le mycélium coupe le "
-           "wood-wide-web et le transport de phosphore qu'il assurait. Un sol qu'on ne "
+           "qu'un sol vivant met des saisons à bâtir. Sans le réseau des racines, "
+           "une plante qui manque de phosphore peut rougir ; il revient en quelques mois, par "
+           "les bords. Un sol qu'on ne "
            "retourne plus se structure seul, par les racines et les vers ; la grelinette "
            "soulage sans saccager. Le jardinier de sol vivant range la bêche.",
     },

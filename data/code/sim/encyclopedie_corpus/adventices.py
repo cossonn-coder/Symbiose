@@ -40,7 +40,7 @@ FICHES_ADVENTICES: dict[str, dict[int, str]] = {
     },
     "pissenlit": {
         1: "Rosette de feuilles dentées, capitule jaune unique, aigrette ronde.",
-        2: "Vivace à racine pivot profonde, accumulatrice dynamique ; floraison très "
+        2: "Vivace à racine en pivot, accumulatrice dynamique ; floraison très "
            "précoce.",
         3: "Sa racine décompacte le sol et remonte les minéraux ; une des premières "
            "ressources de nectar pour les abeilles au sortir de l'hiver. Indicatrice de "

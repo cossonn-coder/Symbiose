@@ -62,8 +62,8 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
     },
     "tournesol": {
         1: "Grande tige unique, large capitule jaune tourné vers le soleil.",
-        2: "Annuelle héliotrope géante, croissance très rapide ; racine pivotante "
-           "profonde. Graines riches recherchées des oiseaux.",
+        2: "Annuelle héliotrope géante, croissance très rapide ; racine pivotante. "
+           "Graines riches recherchées des oiseaux.",
         3: "Brise-vent éphémère et perchoir ; capitule = garde-manger pollinisateurs "
            "puis oiseaux. Allélopathique modéré — ses racines chargent le sol de "
            "composés qui espacent les voisines sensibles (à ne pas serrer contre un "
@@ -84,7 +84,7 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
     },
     "achillee": {
         1: "Feuillage finement découpé en plumes, corymbes blancs plats.",
-        2: "Vivace rustique, racine traçante, très résistante à la sécheresse ; "
+        2: "Vivace rustique, traçante, très résistante à la sécheresse ; "
            "floraison estivale longue.",
         3: "Aimant à auxiliaires (syrphes, coccinelles, micro-guêpes) grâce à ses "
            "ombelles accessibles ; accumulatrice dynamique, activatrice de compost. "
@@ -146,7 +146,12 @@ FICHES_POTAGER: dict[str, dict[int, str]] = {
         2: "Annuelle à cycle éclair, piquante (glucosinolates) ; monte vite à fleur.",
         3: "Engrais vert biofumigant (assainit le sol en se décomposant) ; couvre-sol "
            "rapide et nectarifère. À ne pas enchaîner avec d'autres Brassicaceae "
-           "(mêmes parasites).",
+           "(mêmes parasites). Semée en plein, elle laisse deux traces. Peu de paille, bien "
+           "moins que le blé : moins d'azote rendu à l'automne. Et une terre où les "
+           "champignons des racines ont reculé : la culture d'après peut rougir, faute de "
+           "phosphore. Le plantain y part aussi bien qu'ailleurs, puis prend du retard au bout "
+           "de deux mois. Semée en septembre, elle garde en revanche une bonne part de l'azote "
+           "que l'hiver laverait.",
     },
 
     # === Potagères & sauvages ===

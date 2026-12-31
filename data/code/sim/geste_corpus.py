@@ -122,12 +122,12 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
            "mottes brisées, la strate du dessus enfouie.",
         2: "Bêcher inverse les couches du sol : la vie de surface, qui aime l'air, se "
            "retrouve enfouie, et l'inverse. Le geste ameublit sur le moment mais "
-           "tranche les galeries des vers et surtout le RÉSEAU MYCÉLIEN qui liait les "
-           "grains de terre et reliait les racines entre elles.",
+           "tranche les galeries des vers et les fils des CHAMPIGNONS : ceux du bois, qui "
+           "lient la terre, et ceux des racines, qui aident les plantes à trouver leur phosphore.",
         3: "Le bêchage est la solution facile qui s'use : il défait ce qu'un sol vivant "
            "met des saisons à bâtir — structure grumeleuse, réseau fongique, étagement "
-           "de la faune. Casser le mycélium coupe le wood-wide-web et prive les plantes "
-           "du transport de phosphore qu'il assurait. Un sol qu'on ne retourne plus se "
+           "de la faune. Sans le réseau des racines, une plante qui manque de phosphore "
+           "peut rougir ; il revient en quelques mois, par les bords. Un sol qu'on ne retourne plus se "
            "structure seul ; l'ameublissement à la grelinette soulage sans saccager. "
            "Bêcher a un coût que le sol paie longtemps.",
     },

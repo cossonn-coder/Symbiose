@@ -35,6 +35,8 @@ from sim.lignee import CONCEPT as CONCEPT_LIGNEE
 from sim.gout import CONCEPT as CONCEPT_GOUT   # D139 caractères ⑤ : « comestibilité »
 from sim.premieres_fois import PREMIERES        # première soif, pourpre, réseau cassé (EX-41)
 from sim.signes import crediter_saison
+from .terre_pont import (CONCEPTS_DU_GESTE, chercher_arbre_attaque, lire_evenement,
+                         voir_champignon)   # fiches de la terre (EX-42)
 from sim.actions.deblocage import (
     evaluer_deblocages,    # palette ① : voie savoir
     marquer_evenement,     # accès aux gestes ② : marqueurs d'OBSERVATION
@@ -96,6 +98,7 @@ def observer_apres_tick(game_state: dict, player: str, log: list[str]) -> None:
     découverte, set de pages) — jamais le cœur écolo (golden intact)."""
     semaine = game_state["week"] - 1
     _observer(game_state, player, log)                          # hook A (découverte)
+    chercher_arbre_attaque(game_state, player, semaine)         # fiche du parasite (EX-42)
     if _grimpante_sans_appui(game_state, player):               # observation (portes ②)
         marquer_evenement(game_state, player, "grimpante_sans_appui")
     zones_creditees: list = []                                  # ③ volet succès
@@ -124,7 +127,7 @@ def _objets_du_geste(verb: str, lame: str | None = None) -> list[str]:
     LAMES BORNÉES ② : `lame` = objet de maîtrise de la lame qui a VRAIMENT servi
     (`coupe-branches`, `scie`) ; il remplace le « sécateur » statique de `couper`
     (une coupe à la scie n'apprend rien du sécateur). None → table telle quelle."""
-    return [verb, *(lame if (lame and o == "sécateur") else o
+    return [verb, *CONCEPTS_DU_GESTE.get(verb, ()), *(lame if (lame and o == "sécateur") else o
                     for o in OBJETS_TOUCHES.get(verb, ()))]
 
 
@@ -211,6 +214,8 @@ def observer_espece(game_state: dict, player: str, nom: str,
     if nom not in FAUNE_ENCYCLO and not champi:
         return False
     nouveau = observer(game_state, player, nom)
+    if champi:
+        voir_champignon(game_state, player, nom, semaine)   # le réseau qu'il montre (EX-42)
     if semaine is not None:
         gagne = crediter_saison(game_state, player, nom, semaine, decouverte=nouveau)
         if champi:
@@ -240,6 +245,7 @@ def _observer(game_state: dict, player: str, log: list[str]) -> None:
             observer(game_state, player, CONCEPT_GOUT)
         elif (ev.kind, ev.cause) in PREMIERES:
             observer(game_state, player, PREMIERES[ev.kind, ev.cause]["concept"])
+            lire_evenement(game_state, player, ev.kind, game_state["week"] - 1)
         elif ev.kind == "frugivorie" and ev.cause == "merle":
             # Le tick a écrit « 🐦 Merle : n fruits pris sur … » (`sim/zoochorie.py`,
             # non touché). On n'en retient qu'un fait : le merle emporte des fruits,

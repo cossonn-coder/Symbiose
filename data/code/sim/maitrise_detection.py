@@ -59,6 +59,8 @@ STAGE_NATURALISATION = 2
 # Concept transversal lié à chaque cause de stagnation (§9.2/§9.3 ; clés §10.2).
 # Lever un `⏸ sec` prouve l'eau, un `🌑 ombre` la lumière, un `❄ froid` la météo.
 CONCEPT_PAR_STAGNATION = {"sec": "eau", "ombre": "lumière", "froid": "météo"}
+# Lire sous terre ② : une soif levée apprend aussi quel étage de la terre avait séché.
+CONCEPT_PROFONDEURS = "profondeurs"
 
 # Nature de preuve REQUISE pour franchir chaque palier d'une ESPÈCE (§9.2). Un
 # succès détecté ne crédite l'espèce que si sa nature figure parmi celles que
@@ -218,6 +220,8 @@ def detecter(game_state: dict, player: str, log: list[str], semaine: int,
                 if espece:
                     crediter(espece, {"stagnation"})
                 crediter(CONCEPT_PAR_STAGNATION[stag[1]], {"stagnation"})
+                if stag[1] == "sec":
+                    crediter(CONCEPT_PROFONDEURS, {"stagnation"})
                 signaler_zone(zone, stag[0])                # geste imputé → poids fort (③)
                 del det["stagnations"][zone]                # consommée (pas de re-crédit)
 
