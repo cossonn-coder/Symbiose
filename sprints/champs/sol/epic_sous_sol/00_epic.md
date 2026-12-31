@@ -28,7 +28,7 @@ Nico, 2026-12-24 : « on amendera l'epic si besoin ». Une de ces dettes peut do
 | D41 mort par carence, D143 plante repiquée qui meurt, D132 relève du verger, D137 récolte | dehors | cahier des charges |
 | D194 (a) eau du toit comptée deux fois, D148 (3) arroser un pot mouille la terre dessous | dehors | défauts d'avant, sans exigence ici |
 | D158 relief et érosion, D159 crue de la rivière | dehors | autre système |
-| D197, D198, D200, D201, D202, D205, D206, D207 | dehors | nées pendant l'epic |
+| D197, D198, D200, D201, D202, D205, D206, D207, D209 | dehors | nées pendant l'epic |
 | D204 vent, chaleur et ciel qui ne sèchent plus la terre | dans, faite | amendement de Nico, 2026-12-24 (DEC-39) : `sprint_air_qui_seche`, close côté code le 2026-12-25 |
 
 ## Sprints, dans l'ordre
@@ -41,7 +41,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
-| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | à trier | `c5e1e4da` |
+| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
 | `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à faire | |
 
 Ce que porte chacun :
@@ -166,6 +166,17 @@ Ce que porte chacun :
 | 30/12, le parasite prend 9 à 45 % des parcelles l'an 25 [graines 42, 7, 2026, une partie chacune] | rien à régler : déjà 325 parcelles sur 1188 à dix ans, graine 7, relevé au 04 ; à la recette, UC-6 (existait) |
 | 30/12, la bêche (UC-5) ne se mesure dans aucune partie, l'automate ne bêche pas | rien à faire : elle se juge aux bancs, EX-23 à EX-27, et EX-36 au `sprint_releve_vivaces` 05 (existait) |
 | 30/12, avec l'automate le jardin a moins soif ; le rapport C ne disait pas quelle version tourne | rien à faire ; réglé par `sprint_rapports_courts` |
+| **relève, tri du 31/12 : le premier pourpre ne tient plus qu'à un fil.** Compte refait : en 40 semaines, l'écran ne montre un pourpre qu'une fois, une phacélie, semaine 33, contre 13 plantes-semaines le 25/12 [graine 42, une partie, règle de la vue rejouée en Python] | dans l'epic, EX-41 : `sprint_lire_sous_terre` 01, consigne mise à jour. S'il tombe à zéro, arrêt : le dire à `/epic` |
+| relève, DEC-58 : thym, menthe et violette ont souvent soif après les arbres, ou jamais ; des vivaces courent sans être « clonales » | dans l'epic, EX-42 : `sprint_lire_sous_terre` 02 |
+| relève, correction 1 : sans chenille, l'écart après la moutarde ne bouge plus ; le retard du plantain commence en semaine 10, pas au départ | dans l'epic, EX-42 : `sprint_lire_sous_terre` 02 ; le titre d'EX-29 (« démarre moins bien ») est à dire à Nico, le seuil ne change pas |
+| relève 06 : l'ombre du moteur est celle d'une adulte pour une jeune vivace ; relève 01 : un fruitier ne donne plus la preuve « reproduction » de sa maîtrise (d'avant ce sprint) ; correction 1 : blé et seigle absents du menu de la limace | `DETTE.md`, D209 (neuve) |
+| relève 01 : bambou et lierre ne naissent plus d'une graine avant 40 et 10 ans, leur maîtrise attend d'autant | `DETTE.md`, D209 (neuve) ; à dire à Nico |
+| relève 06 : tuile sud presque toute pourpre à dix ans [graine 42, une capture]. Cause cherchée au tri : la terre pauvre, pas le froid ; 61 plantes sur 79 y portent le signe l'été de l'an 11, contre 0 à 20 sur les autres tuiles [graine 42, semaine 530, une partie] | à la recette, UC-6 (existait). EX-20 passe au banc |
+| Verdicts, marges minces : EX-2 (1,21 puis 1,14 la dixième année, pour 1,20), EX-14, EX-23, EX-31, EX-49, EX-50 | EX-2 : DEC-59, à confirmer, à la recette (existait) ; les autres passent, rejouées d'office à la vérification de `sprint_lire_sous_terre` |
+| Verdict : EX-48 juge la tuile NO sur 6 à 14 plantes, contre 119 à 171 le 25/12 [graines 42, 7, 2026, ans 2 et 3] ; EX-32 suppose le parasite compté sous « maladie » ; le testeur sème dix-huit plantains, le banc neuf | `DETTE.md`, D203 (k) et (n) (existait, complétée) |
+| relève 03 et 08 : `tests.diag_morts_field` ne démarre pas ; six suites rouges, toutes connues | `DETTE.md`, D199 (existait, complétée) |
+| relève 04, 05, 07 et 08 : vieux jardin qui devient un bois, forêt au sud, parasite, pommiers, feuille cueillie, EX-10, dixième année | déjà placés : D207, DEC-57 à DEC-59, et la recette (UC-3, UC-6, UC-7) |
+| relève 02, 03, 01 et 06 : trèfle éteint par l'âge ou le gel, places à l'ombre, vieux jardin qui ne s'ouvrait pas, tomate rasée | réglés dans le sprint |
 
 ## Rapports C, Maj+C et Z de Nico, lus le 2026-12-30 : TRIÉ le 2026-12-30
 Texte entier : `mesures/resultats/rapport_nico_162ans.txt`. Monde `full`, graine 42, automate BRANCHÉ, turbo, PC de Nico, 161 bilans [une partie]. Pont 0.6.56, version d'AVANT DEC-53 et d'avant toute la relève : partie lancée vers 13:40 le 25/12 [déduit des heures du rapport, le commit n'y figure pas].
@@ -479,7 +490,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 **Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.
 **Fenêtre du 30/12 à 20:35 refermée** : Nico a relancé `/epic` à 20:45 dans une session neuve.
 **DEC-59 = A, prise par défaut le 30/12 à 22:35** (sans réponse de Nico au bout des deux heures, à confirmer à la recette) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine] ; on continue, le seuil reste, remesure après D207. Aucune question n'attend.
-**Tronçon 06 fait, relu et commité le 30/12** (vue ; golden et pont inchangés). Sprint clos côté code, journal 267 écrit. **Vérifié le 31/12** (`verif/verdicts_2026-12-31_sprint_releve_vivaces.md`) : 43 exigences sur 46 tenues, EX-26 attend Nico, EX-2 au bord (1,21 pour 1,20, DEC-59), **EX-29 échoue** (9,15 % pour 10, graine 42). **Correction 1 faite, relue et commitée le 31/12** (DEC-60, golden `3dd4c060…`, population et vigueur inchangées). **Deuxième passe conforme le 31/12**, 45 exigences sur 46, EX-26 attend Nico (`verif/verdicts_2026-12-31_sprint_releve_vivaces_2.md`) ; EX-2 à 1,14 cette fois, au bord. §3 g fait : rien de perdu en silence. **PROCHAIN GESTE** : tri (scrummaster mission 4, en route), puis D149, puis `sprint_lire_sous_terre`. EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction. **À DIRE à Nico** : tuile sud presque toute pourpre à dix ans ; un vieux jardin pouvait s'ouvrir en erreur à cause d'un jeune sapin, corrigé.
+**Tronçon 06 fait, relu et commité le 30/12** (vue ; golden et pont inchangés). Sprint clos côté code, journal 267 écrit. **Vérifié le 31/12** (`verif/verdicts_2026-12-31_sprint_releve_vivaces.md`) : 43 exigences sur 46 tenues, EX-26 attend Nico, EX-2 au bord (1,21 pour 1,20, DEC-59), **EX-29 échoue** (9,15 % pour 10, graine 42). **Correction 1 faite, relue et commitée le 31/12** (DEC-60, golden `3dd4c060…`, population et vigueur inchangées). **Deuxième passe conforme le 31/12**, 45 exigences sur 46, EX-26 attend Nico (`verif/verdicts_2026-12-31_sprint_releve_vivaces_2.md`) ; EX-2 à 1,14 cette fois, au bord. §3 g fait : rien de perdu en silence. Trié, sprint `conforme`. **PROCHAIN GESTE** : D149 (outils de départ dans l’abri, codeur lancé le 31/12 vers 1:50, commit à part), puis `sprint_lire_sous_terre` sans fenêtre (nuit d’autonomie) : mission 3, puis `/sprint-auto`. EX-2 échouera sur la dixième année : c'est DEC-59, pas une correction. **À DIRE à Nico** : tuile sud presque toute pourpre à dix ans ; un vieux jardin pouvait s'ouvrir en erreur à cause d'un jeune sapin, corrigé.
 - **Règle neuve de Nico, 30/12** : avant CHAQUE nouveau sprint, le prévenir qu'il a une fenêtre pour `/clear` et `/epic sous-sol` (skill `/epic` §3 h). Prochaine : avant `sprint_lire_sous_terre`.
 - **Surveiller un codeur** : une commande en arrière-plan qui regarde chaque minute l'âge de son fichier de sortie, réveil après 45 minutes de silence.
 - **Après le 06** : `/verifier` (tests à reprendre : EX-10 et gel, voir plus bas), tri, puis outils de départ dans l'abri (D149), puis `sprint_lire_sous_terre`.

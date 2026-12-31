@@ -17,7 +17,7 @@ Une des fiches de la terre le dit : un gros arrosage rare fait descendre les rac
 
 ## Ajout du 2026-12-25 (relevé des réseaux 04, DEC-50)
 - **La moutarde laisse deux traces, à ne pas confondre** (corrigé le même jour, correction 1). Elle laisse peu de paille : le blé en laisse trois à quatre fois plus, qui rend son azote tout l'automne, et la culture d'après y pousse mieux. Et elle laisse une terre sans champignons des racines, ce qui fait rougir la culture d'après faute de phosphore [banc, graines 42, 7, 2026, une partie chacune].
-  Une troisième, plus petite depuis que chaque ravageur a son menu (DEC-55) : la moutarde attire un papillon, dont les chenilles goûtent à la culture d'après.
+  Pas de troisième : les chenilles que la moutarde attirait ne pèsent plus sur la culture d'après, sans elles l'écart est le même [8 graines, une partie chacune, 2026-12-31]. Ne pas en parler.
   Ne pas écrire que l'absence de champignons lui fait perdre des sucres, ni que la moutarde a pris tout l'azote.
 - **La même moutarde semée en septembre garde l'azote** que l'hiver laverait : 47 à 48 % de moins descendu au milieu [mêmes graines].
 - **Cela vaut pour une moutarde semée en plein.** À neuf pieds par carré au lieu de quarante-neuf, l'écart de sucres tombait à 4, 15 et 8 % [mêmes graines, avant DEC-53].
@@ -28,3 +28,9 @@ Une des fiches de la terre le dit : un gros arrosage rare fait descendre les rac
 - **Une souche à moitié prise par les champignons du bois n'est qu'à moitié défendue** du parasite (DEC-51).
 - **La fiche du parasite peut ne jamais s'ouvrir** : dans un jardin sans forêt, aucun armillaire en deux ans [graine 42, une partie]. Lui prévoir une seconde porte, par exemple le premier arbre attaqué, et dire laquelle dans `00_etat.md`.
 - **Trois textes ne connaissent qu'un seul réseau**, qui lie la terre et relie les racines à la fois : `becher` (`sim/geste_corpus.py`), la bêche (`sim/outil_corpus.py`), le bêchage (`sim/technique_corpus.py`). Ils sont quatre maintenant : le phosphore vient de celui des racines, la terre se lie par celui du bois (`fields/ecofields/mycelium.py`). Les accorder aux fiches neuves.
+
+## Ajout du 2026-12-31 (tri de la relève, EX-42)
+- **« Racines courtes » ne veut pas dire « première à avoir soif »** (DEC-58) : au sec, achillée, fraisier et pissenlit flétrissent avant les arbres ; le thym presque jamais, la menthe et la violette à l'ombre tard ou jamais. La phrase dit où vont les racines, pas quand la plante a soif.
+- **Les touffes qui courent** se lisent sur `vitesse_touffe_cm` (plus de 0), pas sur `clonal_mode` : achillée, ortie, thym, armoise, lierre, myrtille, sphaigne et rossolis courent avec un `clonal_mode` à « none ».
+- **`racines_possibles(espece.racines_etages)`** rend un tuple rangé par nombre d'étages : lire l'indice 3, terre profonde ; l'indice 0 vaut `None`.
+- **Le plantain d'après la moutarde** ne démarre pas moins bien : il prend du retard à partir de la dixième semaine. L'écrire ainsi.
