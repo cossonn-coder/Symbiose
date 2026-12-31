@@ -337,7 +337,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : sans objet
 - **Durée** : le temps du geste
 - **Seuil** : Nico voit les fils blancs sans qu'on les lui montre, et n'en voit pas en terre déjà bêchée
-- **État** : à jouer par Nico
+- **État** : passe
 
 ### EX-27 — La grelinette laisse le réseau en place
 - **Sert** : UC-5
@@ -571,7 +571,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : sans objet
 - **Durée** : 12 semaines d'été sec
 - **Seuil** : Nico dit sans info-bulle quelle plante a soif et quelle terre garde l'eau
-- **État** : à jouer par Nico
+- **État** : échoue
 
 ### EX-45 — Le parasite gêne un arbre affaibli, et laisse un arbre sain tranquille
 - **Sert** : UC-5

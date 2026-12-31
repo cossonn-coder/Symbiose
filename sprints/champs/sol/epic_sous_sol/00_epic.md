@@ -454,6 +454,15 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**RECETTE EN COURS, premiers retours de Nico le 31/12 à 9:00** (`verif/verdicts_2026-12-31_recette.md`). La nuit d'autonomie est finie : règles habituelles.
+- Tranché par lui : vitesse acceptée (DEC-59, « normal qu'en ajoutant des mécanismes ça augmente ») ; violet « comme dans la nature » = moins de feuilles violettes, les vieilles d'abord ; moustiques à corriger, après la validation (D210) ; champignons repensés (D211, dit aussi pour DEC-48, 49, 52, 53, 63) ; bambou et lierre : « les paliers de maîtrise sont loin encore », rien à faire maintenant (D209).
+- Envies neuves en dette : D211 champignons, D212 bêche, D213 journal du psilocybe, D214 orties.
+- DEC-40 : il n'a pas compris ; DEC-46 : il doute. Expliquées dans la conversation, sa réponse manque. Les autres décisions de l'annexe n'ont pas été contestées.
+- EX-26 passe ; **EX-44 échoue**, la litière cache la terre craquelée ; EX-43 (trou), moutarde (point 4) : pas encore jouées ou rien dit.
+**PROCHAIN GESTE** : sa réponse à la question « comment la terre sèche se montre sous la litière ? » (A, conseil : litière plus discrète, qui laisse voir les fentes l'été ; B : fentes dessinées par-dessus). Puis `sprint_lire_sous_terre` repasse en `correction 1`, départ = commit de ce verdict, avec : terre craquelée visible et effet paillé (capture d'abord, ×1 à ×8, tuile ouest comparée aux autres), et le violet (`visuals/PlantRenderer.Pourpre.cs`). Vue seule, golden intact.
+**Fenêtre `/clear` ouverte le 31/12 vers 9:10**, contexte bas. Aucun agent en route.
+
+Plus ancien :
 **Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.
 **Fenêtre du 30/12 à 20:35 refermée** : Nico a relancé `/epic` à 20:45 dans une session neuve.
 **DEC-59 = A, prise par défaut le 30/12 à 22:35** (sans réponse de Nico au bout des deux heures, à confirmer à la recette) : EX-2 tient sur dix ans (1,08), pas sur la dixième année (1,24 pour 1,20) [une partie par graine] ; on continue, le seuil reste, remesure après D207. Aucune question n'attend.
