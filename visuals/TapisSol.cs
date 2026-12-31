@@ -230,11 +230,13 @@ namespace Symbiose
 
 		/// <summary>E5 : une géométrie par famille de sol, la palette fait la teinte.
 		/// RETOURS F5 ③ (D146 c) : la terre NUE est de la terre FINE (la motteuse la faisait
-		/// paraître paillée partout ; elle reste au compost et aux pots) ; les allées
+		/// paraître paillée partout ; elle reste au compost et aux pots) ; le sable est une POUDRE
+		/// (DEC-66), sans les galets du gravier ; les allées
 		/// (WorldView.PoserAllees) sont du gravier (géométrie sable_gravier, palette pierre).</summary>
 		private static string GeometrieSol(string sol) => sol switch
 		{
-			"sable" or WorldView.SolAllee => "sable_gravier",
+			"sable" => "sable_fin",
+			WorldView.SolAllee => "sable_gravier",
 			_ => "terre_fine",
 		};
 

@@ -26,7 +26,7 @@ namespace Symbiose
 		public static readonly string[] Geometries =
 		{
 			"terre_fine", "terre_motteuse", "sable_gravier", "herbe_rase", "feuilles_mortes",
-			"paille", "brf", "aiguilles", "neige", "flanc", "craquele",
+			"paille", "brf", "aiguilles", "neige", "flanc", "craquele", "sable_fin",
 		};
 
 		// Les tores, empilés dans UNE texture à étages (`Jeu.Tores`) : l'étage d'une géométrie est son
@@ -38,7 +38,7 @@ namespace Symbiose
 		private static readonly string[] OrdreTores =
 		{
 			"terre_fine", "sable_gravier", "herbe_rase", "feuilles_mortes", "paille", "brf",
-			"aiguilles", "neige", "craquele",
+			"aiguilles", "neige", "craquele", "sable_fin",
 		};
 		/// <summary>Étage d'une géométrie dans `Jeu.Tores`.</summary>
 		public static int Couche(string geometrie) => System.Array.IndexOf(OrdreTores, geometrie);

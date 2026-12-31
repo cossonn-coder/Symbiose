@@ -105,9 +105,11 @@ namespace Symbiose
 			["argile_nue"] = Hex("432213", "61351f", "774429", "834d2f", "8d5737"),
 			["argile_seche"] = Hex("3f1f10", "714326", "966040", "a46c4a", "ad7753"),
 			["argile_mouillee"] = Hex("2b160d", "3a1f13", "472718", "512e1d", "593522"),
-			["sable_nu"] = Hex("4e3f28", "6e5b3c", "84704b", "917c55", "9c8760"),
-			["sable_sec"] = Hex("4a3b26", "7d6a4b", "9c8863", "a8946f", "b09d79"),
-			["sable_mouille"] = Hex("33291a", "433622", "50412a", "5b4b31", "645338"),
+			// Le sable (DEC-66) : beige, pâle quand il est sec, presque deux fois plus sombre mouillé. Ses tons se
+			// touchent, sans creux noir : une poudre n'a pas de fentes.
+			["sable_nu"] = Hex("6b563c", "836b4b", "97805c", "a28a66", "ad9670"),
+			["sable_sec"] = Hex("a08868", "b59d7a", "c6af8b", "d0ba97", "dac6a5"),
+			["sable_mouille"] = Hex("4b3d27", "5f4e34", "715e42", "7a674a", "83704f"),
 		};
 
 		/// <summary>Trait d'un petit objet (règle 7) : le ton le plus sombre de SA rampe.</summary>

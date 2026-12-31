@@ -135,5 +135,18 @@ La première moitié (terre brune, paillis) est commitée à part.
 - **À l'écran** : `captures/lecon_moutarde_plantain_x4.png` (deux ou trois feuilles pourpres par pied, toutes vertes en face) et `_x2.png` (les deux carrés entiers ; à ×4 ils débordent).
 - **Limite** : la plante est petite à cet âge ; à ×2 le pourpre se voit, mais il faut regarder.
 
+## Correction 1, le sable (DEC-66), codée le 2026-12-31 (vue seule, golden `3dd4c060…` et pont inchangés)
+- **La règle** : le sable ne se fend jamais. Sec, il pâlit et garde son relief ; mouillé, il est nettement plus sombre ; entre les deux, un beige moyen. La limite entre pâle et sombre suit les rides du sable.
+- **Une matière à lui** : `sable_fin` (`tools/splat/recettes/tapis_sable_fin.js`), grain fin, petits tas, rides interrompues. Avant, il partageait les galets de l'allée. L'allée, elle, n'a pas bougé.
+- **Où** : `visuals/tapis_eau.gdshaderinc` (pâlir sans fendre), `tapis_sol.gdshader` (le flanc du sable sec pâlit aussi, sinon chaque parcelle avait l'air d'une dalle), `RampesDa.cs` (`sable_nu`, `sable_sec`, `sable_mouille`), `TapisMateriaux.cs` et `TapisSol.cs` (la matière neuve, un étage de plus dans `tores`).
+- **Aucune prise de texture ajoutée**. Refait à 16 prises (`prises 32 -> 16`) : même image, à une plante animée près.
+- **Argile et terre inchangées** : sur la tuile E sèche à ×8, seule une abeille diffère entre avant et après [une image comparée].
+- **Captures** (graine 42, avant à gauche) : `captures/sable_sec_x1_avant_apres.png`, `sable_sec_x8_avant_apres.png`, `sable_x4_avant_apres.png` (sec en haut, mouillé en bas) ; après seulement : `sable_mare_et_mixte_apres.png` (ombres coupées et arbres pâlis pour voir le sol).
+
+### Limites
+- À l'ombre d'un arbre, le sable sec tire vers le gris et se rapproche de l'allée, elle aussi à l'ombre : c'est le grain qui les sépare, moins la couleur, surtout à ×0,5.
+- L'ancien sol (Maj+F11, splats éteints) dessine toujours des fentes sur le sable : pas touché.
+- Une neige mince se loge dans les rides du sable, en traits : il y en a moins qu'avec les galets, autant que sur la terre [vu sur une capture]. Une flaque naissante sur le sable n'a pas été vue.
+
 ## §REPRISE
-Quatre tronçons commités ; correction 1 de la recette : première moitié commitée, seconde codée, à relire et commiter. Ensuite Nico rejoue la leçon sur le banc `moutarde_puis_plantain` et rejuge le violet. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.
+Quatre tronçons commités ; correction 1 de la recette : terre brune, violet et banc moutarde commités ; le sable (DEC-66) codé, à relire et commiter. Ensuite Nico rejoue EX-44 sur le sable et la leçon sur le banc `moutarde_puis_plantain`, et rejuge le violet. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.

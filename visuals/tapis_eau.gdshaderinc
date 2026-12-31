@@ -1,7 +1,8 @@
 // SYMBIOSE — tapis_eau.gdshaderinc (sprint SOL & MÉTÉO EN SPLATS ④)
 // L'EAU du tapis du sol, incluse par tapis_sol.gdshader (après octet_code) :
 //   · SOUS-COUCHES (sous le tapis vert) : terre mouillée (même grain, palette plus sombre,
-//     creux d'abord), craquelé (plots secs, sa géométrie remplace la terre), marais
+//     creux d'abord), craquelé (plots secs, sa géométrie remplace la terre ; le sable, lui,
+//     pâlit sans se fendre), marais
 //     (palette TOURBE, creux d'abord), berge de mare (palette VASE) ;
 //   · EAU (au-dessus du paillis, sous la neige) : la lame remplit les CREUX du dessus
 //     (lame mince = creux seuls, puis les creux se rejoignent) ; pixel d'eau = palette
@@ -40,7 +41,12 @@ int code_plat(int ton) { return 128 | (clamp(ton, 0, 4) << 4) | 8; }
 // plaques craquelées, creux d'abord pour les sols mouillés ou gorgés d'eau).
 void sous_couches(vec4 e, float mouille, ivec2 t, inout int code, inout int pal, inout float h) {
 	if (mouille > 0.004 && (mouille >= 0.98 || mouille > h)) pal = pal_mouille;
-	if (e.b > 0.004) {
+	if (couche_terre == COUCHE_SABLE) {
+		// Le sable ne se fend pas (DEC-66) : sans argile, ses grains secs ne se collent plus. Il garde
+		// son relief et pâlit, les bosses d'abord : au bord d'un plot sec, la limite suit les rides.
+		// 0,45 : dès PlancherSec tout le plot est pâle, sinon ses creux bruns ont l'air de miettes.
+		if (e.b > 0.45 * (1.0 - h)) pal = pal_sec;
+	} else if (e.b > 0.004) {
 		int cs = octet_code(texelFetch(tores, ivec3(t, COUCHE_CRAQUELE), 0));
 		float hs = hauteur(cs);
 		// Les FENTES d'abord, dès qu'un plot est sec ; ses plaques ne pâlissent qu'ensuite, avec

@@ -59,6 +59,7 @@ const int COUCHE_BRF = 5;
 const int COUCHE_AIGUILLES = 6;
 const int COUCHE_NEIGE = 7;
 const int COUCHE_CRAQUELE = 8;
+const int COUCHE_SABLE = 9;
 
 const float SEUIL = 0.3;
 const float SEUIL_ECLAT = 0.8;
@@ -93,6 +94,8 @@ void fragment() {
 		code = octet_code(texelFetch(mat_flanc, ivec2(col, row), 0));
 		ivec2 plot = ivec2(id / 2 % 64, id / 128);
 		pal = texelFetch(carte_q, plot, 0).a > 0.5 ? pal_mouille : pal_terre;   // fonce avec son dessus
+		// Le flanc du sable sec pâlit aussi (DEC-66) : brun, il encadrait chaque parcelle comme une dalle.
+		if (couche_terre == COUCHE_SABLE && texelFetch(carte_e, plot, 0).b > SEUIL_FENTE) pal = pal_sec;
 		decalage = -1;
 	} else {
 		vec2 monde = UV;

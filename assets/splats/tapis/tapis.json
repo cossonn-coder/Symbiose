@@ -1845,6 +1845,146 @@
      "ton_moyen": 2.43
     }
    }
+  },
+  "sable_fin": {
+   "recette": "tapis_sable_fin",
+   "paliers": {
+    "x0_5": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_sable_fin_x0_5.png",
+     "cellule_px": [
+      39,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      19.5,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 3520,
+     "ecart_variantes": 0,
+     "ecart_sur": 231,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      86,
+      4778,
+      1220,
+      0
+     ],
+     "ton_moyen": 2.186
+    },
+    "x1": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_sable_fin_x1.png",
+     "cellule_px": [
+      78,
+      39
+     ],
+     "variantes": 4,
+     "origine_px": [
+      39,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 5080,
+     "ecart_variantes": 0,
+     "ecart_sur": 462,
+     "vides": 0,
+     "hist_tons": [
+      0,
+      544,
+      8918,
+      2700,
+      6
+     ],
+     "ton_moyen": 2.178
+    },
+    "x2": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_sable_fin_x2.png",
+     "cellule_px": [
+      156,
+      78
+     ],
+     "variantes": 4,
+     "origine_px": [
+      78,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 20320,
+     "ecart_variantes": 0,
+     "ecart_sur": 1848,
+     "vides": 0,
+     "hist_tons": [
+      12,
+      3386,
+      33882,
+      11154,
+      238
+     ],
+     "ton_moyen": 2.169
+    },
+    "x4": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_sable_fin_x4.png",
+     "cellule_px": [
+      312,
+      156
+     ],
+     "variantes": 4,
+     "origine_px": [
+      156,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 81280,
+     "ecart_variantes": 0,
+     "ecart_sur": 9216,
+     "vides": 0,
+     "hist_tons": [
+      58,
+      13542,
+      130800,
+      48560,
+      1728
+     ],
+     "ton_moyen": 2.197
+    },
+    "x8": {
+     "periode_cm": 100,
+     "pas_cm": 0.4,
+     "planche": "tapis_sable_fin_x8.png",
+     "cellule_px": [
+      624,
+      312
+     ],
+     "variantes": 2,
+     "origine_px": [
+      312,
+      0
+     ],
+     "couture_texels": 0,
+     "couture_sur": 158184,
+     "ecart_variantes": 0,
+     "ecart_sur": 11072,
+     "vides": 0,
+     "hist_tons": [
+      228,
+      39756,
+      262168,
+      84158,
+      3066
+     ],
+     "ton_moyen": 2.129
+    }
+   }
   }
  }
 }
