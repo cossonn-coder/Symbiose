@@ -472,6 +472,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**Fenêtre `/clear` ouverte, demandée par Nico le 31/12.** Il veut enchaîner sur le sprint des petits correctifs (D210 a moustiques, D201 k clic décalé, D209 b maîtrise des fruitiers). Session neuve : `/verifier`, clôture de l'epic, PUIS `/conception petits correctifs D210 a, D201 k, D209 b` sans attendre qu'il le redemande. Pas l'inverse : les moustiques changent le moteur et sans doute le golden, la vérification ne jugerait plus la version qu'il a validée.
+
 **31/12, 15:20 : NICO VALIDE L'EPIC** (« je valide l'epic c'est bon »), avant la dernière vérification, qu'il sait prévue à 15:42. Ne plus lui poser la question. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`** ; conforme → tri, puis clôture (§4.3 : `DETTE.md`, `BACKLOG.md`, `journal.md`, epic et sprints sous `sprints/_clos/`, page, commit, push). Une exigence qui retombe → la lui dire avant de fermer.
 
 **31/12, retour de Nico sur la soif : « ok stylé tout est vérifié » → EX-44 passe.** Tous les points de la recette sont jugés. Reste `/verifier` (reprise à 15:42), le tri, puis lui demander « valides-tu l'epic ? » : son message ne vaut pas ce oui.
