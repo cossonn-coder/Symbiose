@@ -6,7 +6,7 @@
 
 | Tronçon | Kickoff | État |
 |---|---|---|
-| ① prendre pour de vrai | `01_prendre.md` | à faire |
+| ① prendre pour de vrai | `01_prendre.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
 | ② la réserve vit | `02_reserve.md` | à faire |
 | ③ l'automate sait faire | `03_automate.md` | à faire |
 | ④ pont, banc, calibrage | `04_pont_banc.md` | à faire |
@@ -152,6 +152,44 @@ Effets que le joueur a aujourd'hui et que la conception retire (doc §3.1, §3.2
 - une plante dont la fiche dit « rien » ne se cueille plus : aujourd'hui, toute plante sans fruit se récolte et rend de la Vigueur ;
 - une feuille mangée prend un brin, au lieu d'être gratuite et sans fin.
 
+## Tronçon ① — fait le 2026-12-31
+**Code neuf** : `sim/recolte_fiches.py` (une ligne par espèce), `sim/reserve.py` (lots), `sim/actions/recolte.py` (la règle ; `disponible(plant, semaine)`
+= la seule question « y a-t-il quelque chose à prendre ? », pour le joueur, `manger` et l'automate), `tools/simserver/recolte_pont.py` (visée, mots, quêtes).
+Tests : `tests/test_recolte.py`. Pont resté en 0.6.70 : `target.fruit` et `target.brin` déjà acceptés par `recolter`, `target.brin` par `manger` ; version à monter au ④.
+
+**Mesure** : l'automate a fait 491 récoltes, toutes réussies [monde full, 1 seed, 60 semaines, profil LIBRE, palier 0 = une pièce par clic], surtout basilic,
+thym, menthe, haricot. Une pièce y rend peu : basilic 0,39, pomme 0,46 [même run, moyenne par lot, 1 seule pomme] : à regarder au ④.
+
+**Placeholders à régler au ④**
+- `recolte_fiches.py` : `EFFORT_BRIN` 0,05 ; `EFFORT_PIED` 0,5 ; `EFFORT_MOISSON` 1 ; efforts poivron 0,15, haricot 0,03, myrtille 0,02 ; ce que nourrissent
+  brin 1,5 (= `FEUILLE`), poivron 1,2, haricot 0,3, myrtille 0,1, carotte 2, ail 1, grains 3 ; gardes brin 1, poivron, haricot et myrtille 3, carotte 12, ail 26,
+  grains 52 (fruits : doc §3.3) ; brins par pied de 4 (poivron) à 20 (myrtille).
+- `recolte.py` : `PAR_CLIC` 1, 1, 3, 10, 30, puis tout (paliers 0 à 5). Le trèfle à quatre feuilles coûte `EFFORT_BRIN`.
+
+**Choix faits au code** (à trancher par Nico s'il n'est pas d'accord)
+- Fleurs à cueillir (lavande, achillée, violette, jasmin) : seulement quand la plante est en fleur. Vivace dormante : rien en hiver.
+- Carotte et ail : à prendre une fois le stade de la racine accompli, pas dès qu'il commence.
+- Fruit visé vert ou brin visé déjà pris : refus, on ne prend pas le voisin.
+- La moisson ne laisse que sa paille au stock, aucun chaume au sol.
+
+**Écarts au kickoff** : aucun sur les décisions. L'automate lit `a_cueillir` au lieu de la maturité de la plante ; `percevoir` et `but_satisfait` reçoivent la semaine.
+
+**Attentes de tests changées** : `vigueur/gestes.py` A6 (récolter coûte et ne rend rien, le fruit part) et A9 (le pied porte un fruit) ; `maitrise_seam.py`
+(la maîtrise ne baisse plus le prix d'une récolte, décision 12) ; `test_quatre_feuilles` (la façade rend une `Prise` ; la seconde récolte est refusée) ;
+`test_automate_planif` et `_troncon2` (signature, champ de perception).
+
+**Découvertes, non corrigées**
+- `tools/jardinier_auto/planification.py` l. 105 passe la semaine ABSOLUE à `saison_de`, qui attend 1 à 52 : dès l'an 2, le planificateur se croit toujours en
+  hiver. Même défaut corrigé dans la perception semiologique, puisque sa signature changeait.
+- Le budget de l'automate (`_couper_au_budget`) compte encore 5 par récolte, le comptage des morts prend une carotte tirée pour une morte, et un objectif avance
+  de 1 par geste et non par pièce : tronçon ③.
+- L'en-tête de `world/WorldView.Recolte.cs` décrit l'ancienne règle, et la vue n'envoie pas encore le fruit cliqué : tronçon ⑥.
+
+**Ce que le joueur perd dès maintenant** : récolter ne rend plus de Vigueur, et la réserve n'est pas encore visible ni mangeable (②, ⑥) ; les espèces « rien » ne se
+récoltent plus ; une feuille mangée prend un brin, et se refuse s'il n'y en a plus ; un poivron mangé remplace sa feuille toxique ; carotte, ail, blé et seigle
+disparaissent quand on les récolte, par l'automate aussi ; la maîtrise et l'état du sécateur ne changent plus le prix d'une récolte ; l'automate bridé perd ce revenu de Vigueur.
+
 ## §REPRISE
+Tronçon ① fait. Prochain : `02_reserve.md`.
 Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
 Après ce sprint : `/conception D137` pour figer le sprint 2.

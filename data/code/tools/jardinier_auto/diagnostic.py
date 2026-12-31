@@ -12,7 +12,7 @@
 #   - "concurrence_ferale"  : férales dans les racines → deraciner (désherbage §4)
 #   - "sol_compacte"        : structure basse        → grelinette
 #   - "sol_nu"              : couverture basse        → pailler (ravitaillement §5)
-#   - "organe_mur"          : cycle mûr (opportunité) → recolter
+#   - "organe_mur"          : organe mûr à prendre    → recolter
 #
 # Les SEUILS sont des constantes nommées, à CALIBRER après les premiers bancs (§5,
 # banc ⑤) — ce ne sont PAS des vérités écologiques figées.
@@ -40,9 +40,6 @@ STRUCTURE_BASSE = 0.35
 # Paillage [0,1] sous lequel le sol est jugé NU (évaporation, levée férale libre).
 PAILLAGE_BAS = 0.15
 
-# Maturité [0,1] à partir de laquelle un organe est jugé récoltable.
-MATURITE_MUR = 0.95
-
 
 def facteur_limitant(percept) -> str | None:
     """Renvoie le nom du facteur limitant dominant, ou None si rien à faire.
@@ -58,7 +55,7 @@ def _facteur_limitant_omni(percept: Perception) -> str | None:
     Ordre de dominance (Liebig, §5) : l'eau (déficit ou excès) bride la croissance
     en premier ; vient ensuite la lumière (ombrage), puis la concurrence, puis
     l'état du sol (compaction, couverture), et enfin l'OPPORTUNITÉ de récolte —
-    une plante saine et mûre bascule sur `organe_mur`."""
+    une plante saine qui porte un organe mûr bascule sur `organe_mur`."""
     if percept.reserve < RESERVE_BASSE:
         return "hydrique"
     if percept.reserve > RESERVE_HAUTE:
@@ -71,7 +68,7 @@ def _facteur_limitant_omni(percept: Perception) -> str | None:
         return "sol_compacte"
     if percept.paillage < PAILLAGE_BAS:
         return "sol_nu"
-    if percept.maturite >= MATURITE_MUR:
+    if percept.a_cueillir:
         return "organe_mur"
     return None
 
@@ -84,7 +81,7 @@ def facteur_limitant_semio(percept: PerceptionSemio) -> str | None:
       - `exces_eau`  ← signe foliaire `asphyxie` (feuillage terne d'engorgement) ;
       - `ombrage`    ← signe `ombre` (étiolement) ET voisin dominant VISIBLE ;
       - `concurrence_ferale` ← adventices VISIBLES dans l'empreinte racinaire ;
-      - `organe_mur` ← fruit MÛR visible (seuil de maturité).
+      - `organe_mur` ← organe MÛR visible.
 
     ABSENTS À DESSEIN — `sol_compacte` et `sol_nu` n'ont AUCUN signe foliaire : la
     compaction et la nudité du sol ne se lisent pas sur la plante. Le profil
@@ -102,6 +99,6 @@ def facteur_limitant_semio(percept: PerceptionSemio) -> str | None:
         return "ombrage"
     if percept.ferale_cible is not None:
         return "concurrence_ferale"
-    if percept.maturite >= MATURITE_MUR:
+    if percept.a_cueillir:
         return "organe_mur"
     return None

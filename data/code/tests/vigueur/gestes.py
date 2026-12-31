@@ -17,9 +17,11 @@ class _TournesolASquelette(Sunflower):
 class _BasilicASquelette(Basil):
     fruitier = True   # idem
 from fields import DENSITE_PAR_SPRITE, VITALITE_STEP
+from plants.base import Fruit
 from sim.growth import grow_plant, f_lignification, COUPE_NETTE, SEUIL_DEGAT
 from sim import vigueur as V
 from sim import actions as ACT
+from sim.recolte_fiches import FICHES
 
 from .harness import check, SEED, _minimal_state, _gs_with, _construire
 
@@ -53,26 +55,26 @@ def test_primitives_spend_gain():
 
 
 # ---------------------------------------------------------------------------
-# A6. recolter — action graduée : net positif sur mûr, plante vivante, Qi exporté
+# A6. recolter — coûte l'effort des fruits pris, ne rend plus de Vigueur (D137)
 # ---------------------------------------------------------------------------
 
 def test_recolter():
-    print("\n[A6] recolter : net positif sur mûr, plante vivante, Qi exporté")
+    print("\n[A6] recolter : coûte, ne rend rien, le fruit quitte la plante")
     gs = _minimal_state()
     tile = gs["tiles"][0]; eco = gs["eco"]["T0"]
     plant = tile.plants[0]
     plant.current_stage = len(plant.plant_class.growth_stages) - 1   # pleinement mûr
+    plant.fruits = [Fruit(0, 1.0, 0.05)]
     V.ensure_player(gs, "joueur_1")["courante"] = 50.0
     om_avant = eco.summary()["om_fresh"]
-    ratio = ACT.recolter(gs, "joueur_1", plant, eco)
+    prise = ACT.recolter(gs, "joueur_1", plant, eco)
     cour = gs["vigueur"]["joueur_1"]["courante"]
-    attendu = 50.0 - ACT.HARVEST_VIGUEUR_COST + ACT.HARVEST_GAIN_FULL * 1.0
-    check("effort plein (ratio 1.0)", ratio == 1.0, f"ratio={ratio}")
-    check("récolte mûre = net positif", cour == attendu and cour > 50.0,
+    attendu = 50.0 - FICHES["tomate"].effort
+    check("une tomate prise", prise.nombre == 1 and plant.fruits == [], f"{prise}")
+    check("l'effort est débité, rien n'est rendu", abs(cour - attendu) < 1e-9,
           f"courante={cour} attendu={attendu}")
     check("plante reste vivante", plant.is_alive)
-    check("Qi exporté → résidu déposé (om_fresh ↑)",
-          eco.summary()["om_fresh"] > om_avant)
+    check("un fruit pris ne laisse pas de résidu", eco.summary()["om_fresh"] == om_avant)
 
 
 # ---------------------------------------------------------------------------
@@ -330,6 +332,7 @@ def test_actions_hors_tick():
     # plantes vivantes au-delà de la cible explicitement déracinée.
     n_avant = sum(1 for p in tile.plants if p.is_alive)
     week_avant = gs["week"]
+    tile.plants[0].fruits = [Fruit(0, 1.0, 0.05)]
     ACT.recolter(gs, "joueur_1", tile.plants[0], eco)   # cible vivante
     ACT.ecraser(gs, "joueur_1", eco, 0, 0, urgence=True)   # cible un plot
     check("la récolte ne tue pas la cible", n_avant ==

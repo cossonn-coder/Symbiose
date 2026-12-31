@@ -16,9 +16,11 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
+from calendrier import saison_de, wiy_de
 from fields.sous_sol import part_reserve
-from sim.vigueur_plante import maturite, qi_local
+from sim.vigueur_plante import qi_local
 from sim.semiologie import leaf_symptoms
+from sim.actions.recolte import disponible   # « y a-t-il quelque chose à prendre ? » (D137)
 from sim.actions.paillage import TISSUS_GLANABLES   # tissus glanables → mulch (③, canal 1)
 from .tutelle import est_ferale
 
@@ -38,7 +40,7 @@ class Perception:
 
     position: tuple      # (row, col) plot-foyer, cible des gestes de milieu
     vitalite: float      # santé continue [0,1] (D75)
-    maturite: float      # avancement du cycle [0,1] — mûr → récolte possible
+    a_cueillir: bool     # la plante porte un organe mûr, qu'on peut prendre (D137)
     reserve: float       # eau du haut au plot-foyer, en part de réserve pleine (1 = pleine)
     lumiere: float       # lumière reçue par la canopée [0,1] (1 = plein soleil)
     qi: float            # Qi territorial puisé sous l'empreinte racinaire [0,1]
@@ -60,15 +62,14 @@ class PerceptionSemio:
       - `ferale_cible` / `voisin_ombrageant` : entités VISIBLES à l'écran (sprites
         d'adventices dans le rang, voisin manifestement plus haut) — mêmes helpers
         que l'omniscient (une mauvaise herbe et un voisin dominant SE VOIENT) ;
-      - `maturite` : proxy du seul fait visible « il y a un organe MÛR » (le fruit
-        apparaît sur la plante) — le diagnostic n'en lit que le seuil, pas la valeur.
+      - `a_cueillir` : « il y a un organe MÛR », ce qui se voit sur la plante.
     Volontairement plus PAUVRE que l'omniscient : un facteur sans signe (sol nu, sol
     compacté) est INVISIBLE → non diagnosticable → défaut de sémiologie #5 mesurable."""
 
     position: tuple             # (row, col) plot-foyer
     etat: str                   # "sain" | "affaibli" | "malade" | "mort"
     signes: frozenset           # causes de symptômes foliaires visibles (leaf_symptoms)
-    maturite: float             # avancement du cycle — proxy du fruit mûr VISIBLE
+    a_cueillir: bool            # organe mûr VISIBLE
     ferale_cible: object        # adventice visible à arracher | None
     voisin_ombrageant: object   # voisin dominant visible | None
 
@@ -105,7 +106,7 @@ def _voisin_ombrageant(plant, voisins):
     return max(candidats, key=lambda v: (v.current_height, -v.y_cm, -v.x_cm))
 
 
-def _percevoir_semio(plant, eco, voisins, tile_id, cultivees, seuil, saison):
+def _percevoir_semio(plant, eco, voisins, tile_id, cultivees, seuil, saison, semaine):
     """Perception SÉMIOLOGIQUE (§9) : ne lit QUE les signes visibles. Les symptômes
     foliaires passent par `sim.semiologie.leaf_symptoms` — EXACTEMENT la liste que la
     vue Godot affiche sur le feuillage (ombre/secheresse/asphyxie…). On n'en garde
@@ -119,25 +120,26 @@ def _percevoir_semio(plant, eco, voisins, tile_id, cultivees, seuil, saison):
         position=(r, c),
         etat=plant.etat,
         signes=signes,
-        maturite=maturite(plant),
+        a_cueillir=disponible(plant, semaine)[0] > 0,
         ferale_cible=_ferale_cible(plant, voisins, tile_id, cultivees, seuil),
         voisin_ombrageant=_voisin_ombrageant(plant, voisins),
     )
 
 
-def percevoir(plant, eco, profil, voisins, tile_id, cultivees, saison=None):
+def percevoir(plant, eco, profil, voisins, tile_id, cultivees, semaine):
     """Construit la perception d'une `plant` cultivée selon le `profil`, en incluant
     son voisinage (`voisins` = plantes de la même tuile, `cultivees` = zones
     cultivées). `omniscient` : lecture directe des champs continus. `semiologique`
-    (⑦) : ne lit que les signes visibles (`saison` requis pour `leaf_symptoms`)."""
+    (⑦) : ne lit que les signes visibles. `semaine` : absolue, pour la saison des signes
+    et les brins qui repoussent."""
     if profil.perception == "semiologique":
         return _percevoir_semio(plant, eco, voisins, tile_id, cultivees,
-                                profil.seuil_concurrence(), saison)
+                                profil.seuil_concurrence(), saison_de(wiy_de(semaine)), semaine)
     r, c = plant.position
     return Perception(
         position=(r, c),
         vitalite=plant.vitalite,
-        maturite=maturite(plant),
+        a_cueillir=disponible(plant, semaine)[0] > 0,
         reserve=part_reserve(eco, r, c),
         lumiere=eco.lumiere.light_received(plant),
         qi=qi_local(plant, eco),

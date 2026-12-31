@@ -19,7 +19,6 @@
 from __future__ import annotations
 import argparse
 
-from sim.engine.calendrier import saison_de
 from tools.jardinier_auto import LIBRE, marquer_jardin_cultive
 from tools.jardinier_auto.profil import ProfilAutomate
 from tools.jardinier_auto.perception import percevoir
@@ -61,7 +60,6 @@ def _confusion(engine, player, weeks):
     conf: dict[tuple, int] = {}
     for _ in range(weeks):
         engine.tick_semaine()
-        saison = saison_de(engine.week)
         cultivees = zones_cultivees(engine.game_state, player)
         for tile in engine.tiles:
             eco = engine._eco(tile)
@@ -69,9 +67,10 @@ def _confusion(engine, player, weeks):
             for plant in tile.plants:
                 if not sous_tutelle(plant, tile.tile_id, cultivees):
                     continue
-                p_omni = percevoir(plant, eco, OMNI, voisins, tile.tile_id, cultivees)
+                p_omni = percevoir(plant, eco, OMNI, voisins, tile.tile_id, cultivees,
+                                   engine.week)
                 p_semio = percevoir(plant, eco, SEMIO, voisins, tile.tile_id,
-                                    cultivees, saison)
+                                    cultivees, engine.week)
                 cle = (facteur_limitant(p_omni), facteur_limitant(p_semio))
                 conf[cle] = conf.get(cle, 0) + 1
     return conf

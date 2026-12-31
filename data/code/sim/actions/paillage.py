@@ -126,9 +126,15 @@ def recolter_paille(game_state: dict, player: str, plant, eco) -> float:
         return 0.0                            # pas une plante à paille → rien à récolter en mulch
     cost = cout_action(game_state, player, "recolter", _objets_action("recolter", plant))
     ratio = spend(game_state, player, cost)
+    return crediter_paille(game_state, plant, ratio)
+
+
+def crediter_paille(game_state: dict, plant, part: float = 1.0) -> float:
+    """Verse au stock la paille de `plant` (une source de mulch), × `part`, et renvoie la
+    quantité. Partagé par `recolter_paille` et la moisson (`sim/actions/recolte.py`)."""
     biomass = (plant.current_stage + 1.0) * 0.4   # même barème que le tick récolte
-    credit = biomass * ratio * RECOLTE_MULCH_RENDEMENT
-    mulch_stock(game_state)[nature] += credit
+    credit = biomass * part * RECOLTE_MULCH_RENDEMENT
+    mulch_stock(game_state)[plant.plant_class.mulch_source] += credit
     return credit
 
 

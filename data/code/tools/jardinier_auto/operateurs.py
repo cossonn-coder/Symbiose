@@ -20,10 +20,9 @@
 from __future__ import annotations
 from typing import NamedTuple
 
+from sim.actions.recolte import disponible
 from sim.magazine import magazine_offres, COUT_MAGAZINE
 from sim.vigueur import MAX_BASE
-from sim.vigueur_plante import maturite
-from .diagnostic import MATURITE_MUR
 from .objectifs import classe_cible
 from .tutelle import sous_tutelle
 
@@ -36,12 +35,6 @@ PRIO_CREATIF = 5
 # proposition.py). ≠ un facteur limitant de Liebig : c'est « faire ADVENIR la cible »,
 # distinct du registre réactif « maintenir le vivant » — le tri de ③ les départage.
 FACTEUR_ADVENIR = "advenir"
-
-# Maturité d'un fruit à partir de laquelle il est jugé MÛR (récoltable). Le moteur
-# fait mûrir un fruit jusqu'à 1.0, puis le laisse sur-mûrir jusqu'à MATURITE_CHUTE
-# (1.3) avant chute (fields/ecofields/constants : FRUIT_DMAT « atteint 1.0 (mûr) »).
-# On LIT ce repère du moteur, on n'ajoute AUCUNE donnée aux espèces (kickoff ②).
-FRUIT_MUR = 1.0
 
 
 class CibleCreative(NamedTuple):
@@ -60,20 +53,16 @@ class CibleCreative(NamedTuple):
 # POST-condition TERMINALE de l'objectif — « récoltable » TYPÉ ORGANE (C2, §2.1)
 # ---------------------------------------------------------------------------------
 
-def but_satisfait(plant, sp) -> bool:
+def but_satisfait(plant, sp, semaine: int) -> bool:
     """La cible `recolter sp` est-elle ADVENUE sur `plant` (une cultivée vivante de
-    `sp`) ? Post-condition TYPÉE ORGANE selon le profil reproducteur (C2) :
-      - `fruitier=True`  → un FRUIT mûr présent (`fruits` avec `maturite ≥ FRUIT_MUR`) ;
-      - `fruitier=False` → maturité VÉGÉTATIVE atteinte (`maturite(plant) ≥
-        MATURITE_MUR`, = l'opportunité `organe_mur` que `recolter` sert déjà
-        réactivement — diagnostic.py).
+    `sp`) ? Post-condition TYPÉE ORGANE (C2) : l'organe que la fiche de l'espèce nomme
+    (`sim/recolte_fiches`) est là, mûr et encore à prendre — la même question que
+    `organe_mur` (diagnostic.py) et que le geste du joueur, `recolte.disponible`.
     Lecture PURE. `sp` sert de garde-fou : mauvaise espèce ou plante morte → False."""
     cls = classe_cible(sp)
     if cls is None or plant.plant_class is not cls or not plant.is_alive:
         return False
-    if getattr(plant.plant_class, "fruitier", False):
-        return any(f.maturite >= FRUIT_MUR for f in plant.fruits)
-    return maturite(plant) >= MATURITE_MUR
+    return disponible(plant, semaine)[0] > 0
 
 
 # ---------------------------------------------------------------------------------

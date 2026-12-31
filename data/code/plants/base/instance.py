@@ -191,6 +191,11 @@ class PlantInstance:
     # ③) : ouvre la fenêtre de REPRISE où la croissance lit le gène `repousse`
     # (`sim/growth/phases.grow_plant`). -1 = jamais. Hors `_PLANT_ATTRS` du golden.
     semaine_reprise: int = -1
+    # BRINS CUEILLIS (récolte gardée ①, D137) : {place: semaine de la cueillette}. Une plante
+    # à feuilles, à fleurs ou à gousses offre un nombre fixe de places (`sim/recolte_fiches`) ;
+    # une place prise se rouvre quand le brin a repoussé (`sim/actions/recolte.py`). Aucune
+    # loi du tick ne le lit : hors `_PLANT_ATTRS` du golden.
+    brins_pris: dict = field(default_factory=dict)
     # QUI L'A SEMÉE (petits correctifs ②), posé à la levée et gardé à vie : "joueur" (graine
     # plantée), "chute"/"merle"/"geai"/"ecureuil"/"mulot"/"ceinture"/"mere" (l'origine du grain
     # sauvage), "spontane" (levée sans grain suivi), "magasin" (arbre acheté). None = n'a pas

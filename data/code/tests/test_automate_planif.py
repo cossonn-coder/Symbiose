@@ -182,19 +182,19 @@ def test_pas_de_favoriser_si_non_fruitier():
 def test_but_satisfait():
     tom_mur = PlantInstance(plant_class=PLANT_CATALOGUE["tomate"], position=(0, 0))
     tom_mur.fruits = [Fruit(0, 1.0, 0.1)]
-    check("E. fruitier + fruit mûr → satisfait", but_satisfait(tom_mur, "tomate"))
+    check("E. fruitier + fruit mûr → satisfait", but_satisfait(tom_mur, "tomate", 5))
     tom_vert = PlantInstance(plant_class=PLANT_CATALOGUE["tomate"], position=(0, 0))
     tom_vert.fruits = [Fruit(0, 0.5, 0.1)]
-    check("E. fruitier + fruit vert → NON satisfait", not but_satisfait(tom_vert, "tomate"))
+    check("E. fruitier + fruit vert → NON satisfait", not but_satisfait(tom_vert, "tomate", 5))
 
     n = len(PLANT_CATALOGUE["poivron"].growth_stages)
     poi_mur = PlantInstance(plant_class=PLANT_CATALOGUE["poivron"], position=(0, 0),
                             current_stage=n - 1)
     check("E. non-fruitier + maturité végétative → satisfait",
-          but_satisfait(poi_mur, "poivron"))
+          but_satisfait(poi_mur, "poivron", 5))
     poi_semis = PlantInstance(plant_class=PLANT_CATALOGUE["poivron"], position=(0, 0),
                               current_stage=0)
-    check("E. non-fruitier + semis → NON satisfait", not but_satisfait(poi_semis, "poivron"))
+    check("E. non-fruitier + semis → NON satisfait", not but_satisfait(poi_semis, "poivron", 5))
 
 
 def main():

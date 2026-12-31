@@ -125,8 +125,8 @@ def test_recolte() -> None:
     st = V.ensure_player(gs, J)
     st["courante"] = 20.0
     genes, vit, stade = dict(p.genes), p.vitalite, p.current_stage
-    ratio = ACT.recolter(gs, J, p, eco)
-    check("effort plein", ratio == 1.0)
+    prise = ACT.recolter(gs, J, p, eco)
+    check("cueilli", prise.nombre == 1 and prise.refus is None)
     check("Vigueur au plafond", st["courante"] == V.vigueur_max(gs, J), f"{st['courante']}")
     check("une page ouverte", len(pages.pages_trouvees(gs, J)) == 1)
     notes = [e for e in carnet_lire(gs, J) if "quatre feuilles" in e["texte"]]
@@ -137,7 +137,8 @@ def test_recolte() -> None:
     check("pied marqué", p.quatre_feuilles_cueilli and not est_quatre_feuilles(p, SEED))
     st["courante"] = 20.0
     ACT.recolter(gs, J, p, eco)
-    check("bonus unique : seconde récolte ordinaire", st["courante"] < V.vigueur_max(gs, J)
+    # D137 : un trèfle ordinaire ne donne rien à cueillir → refus sans dépense.
+    check("bonus unique : la seconde récolte ne prend rien", st["courante"] == 20.0
           and len(pages.pages_trouvees(gs, J)) == 1, f"{st['courante']}")
     # Corpus épuisé : la Vigueur reste versée, la page se tait.
     gs, tile, eco = _monde()
@@ -156,7 +157,7 @@ def test_hors_recolte() -> None:
     _placer_a_quatre_feuilles(p)
     st = V.ensure_player(gs, J)
     st["courante"] = 0.0
-    check("à Vigueur nulle : rien de cueilli", ACT.recolter(gs, J, p, eco) == 0.0
+    check("à Vigueur nulle : rien de cueilli", ACT.recolter(gs, J, p, eco).nombre == 0
           and not p.quatre_feuilles_cueilli and "pages" not in gs)
     st["courante"] = 50.0
     ACT.deraciner(gs, J, p, eco)

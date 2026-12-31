@@ -1,8 +1,9 @@
 """
 SYMBIOSE — sim/actions/gestes.py
 Les gestes JOUEUR sur le MILIEU et sur le VIVANT (D11) : manger, planter, arroser,
-récolter, déraciner, tailler, écraser (vivant/plante), favoriser un auxiliaire,
+déraciner, tailler, écraser (vivant/plante), favoriser un auxiliaire,
 bêcher, grelinette. Coûts/gains de Vigueur via le seam `couts.cout_action`.
+Récolter vit à part (`recolte.py`).
 
 Principe directeur (spec §0/§5) : ces actions sont event-driven, AU-DESSUS du
 tick écologique déterministe. Le golden ÉCOLOGIQUE (`tests/test_golden.py`) est
@@ -10,7 +11,7 @@ une succession spontanée pure — il n'appelle JAMAIS ces fonctions, donc son h
 ne peut pas bouger. Si il bouge, c'est un bug (fuite dans le tick).
 
 Solde insuffisant (décision actée) : on « dépense ce qu'on a » via le ratio
-d'effort de `vigueur.spend`. Une action GRADUÉE (récolte) en sort tronquée (gain
+d'effort de `vigueur.spend`. Une action GRADUÉE (broyer) en sort tronquée (effet
 ∝ ratio) ; une action BINAIRE destructrice (déraciner/écraser) ne produit son
 effet QUE si le coût est intégralement payé — forcer le vivant à vide draine la
 Vigueur et n'accomplit rien (philo #1/#6, sans sermon).
@@ -18,11 +19,11 @@ Vigueur et n'accomplit rien (philo #1/#6, sans sermon).
 from __future__ import annotations
 
 from sim.vigueur import spend, gain, nourrir
-from sim.vigueur_plante import maturite, vigueur_plante, sante, qi_local   # facteurs partagés (mutualisés, pas dupliqués)
+from sim.vigueur_plante import maturite, vigueur_plante   # facteurs partagés (mutualisés, pas dupliqués)
 from sim.growth import (atteindre_segment,   # seam de perturbation §F (sim→sim, pas de cycle : growth n'importe pas actions)
                         f_lignification, INTENSITE_PIED, SEUIL_DEGAT, COUPE_NETTE)  # calibrage écrasement (volet 2)
 from sim.lignee import ligne_semis   # voix « lignée » : ressemis d'une graine récoltée (D139 ④)
-from sim import nourriture   # ce que nourrit un fruit, une feuille (D192)
+from sim import nourriture   # ce que nourrit une feuille (D192)
 from sim import gout   # goût de l'organe mangé : valeur signée + note du carnet (D139 caractères ②)
 from sim.souche import noter_perte_couronne   # taille sévère = recépage émergent (rejets ③)
 from sim.effects import deposer_mort   # mort → squelette persistant (②B), point d'entrée unique
@@ -41,11 +42,12 @@ from fields.ecofields import DRAINER_ASSECHE   # terrassement joueur (hydrologie
 from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu = un quantum » (D31.3 §5)
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
 from fields.seedbank import GrainEnAttente          # dépôt de `planter` (germination différée, distinct de la banque-sol)
-from sim.quatre_feuilles import cueillir   # trèfle à quatre feuilles : bonus de la récolte
 from sim.coup_de_beche import deplacer_terre, refus_de_creuser   # la terre, ses plantes et ses graines vont à côté
-from .couts import cout_action, _cle_espece, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
+from .couts import cout_action, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
 from .paillage import stock_disponible, prelever_stock   # matériau du mulch (④) : stock par nature
 from .autopaillage import auto_pailler   # couplage planter+pailler par maîtrise (⑦, D12)
+from .recolte import (disponible, fiche_de, nourrit_fruit, nourrit_organe, prendre_brins,
+                      tuile_de)   # manger prend le même fruit, le même brin que récolter (D137)
 from .taille_herbacee import deposer_rabattu   # coupe d'une espèce sans squelette (formes ⑤)
 
 # Malus de microbiome local du bêchage (CONCEPTION_VIGUEUR §3.2, « biner/bêcher :
@@ -54,7 +56,8 @@ from .taille_herbacee import deposer_rabattu   # coupe d'une espèce sans squele
 # retire ~1/6 localement — perceptible sans être brutal.
 BECHAGE_MICROBIOME_MALUS = 0.5
 
-# Gain brut d'une récolte d'organe pleinement mûr (× maturité × effort).
+# Valeur de référence d'un organe pleinement mûr : base du gain de `tailler` et de la perte
+# d'une bouchée toxique. Récolter n'en rend plus rien depuis D137.
 HARVEST_GAIN_FULL = 15.0
 
 # Fraction de `HARVEST_GAIN_FULL · maturité` rendue par `tailler` (décision #3) :
@@ -63,11 +66,12 @@ HARVEST_GAIN_FULL = 15.0
 GAIN_TAILLE_RATIO = 0.3
 
 
-def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> float:
-    """Manger un organe nourricier mûr (spec §3.3, première ligne) — le pendant
-    « ressourcement GRATUIT » de recolter. Coût **NUL** (§3.3) : aucune dépense.
+def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None,
+           brin=None) -> float | None:
+    """Manger un organe nourricier mûr, à même la plante (spec §3.3, première ligne). Coût
+    **NUL** (§3.3) : aucune dépense.
 
-    Deux modes (③ absorbe D19) :
+    Trois modes (③ absorbe D19) :
 
     • CIBLÉ (`fruit_index` fourni) — on consomme UN fruit traçable précis
       (`plant.fruits[fruit_index]`, un fruit de la cohorte). Gain ∝ **maturité de CE fruit** : un fruit
@@ -77,15 +81,15 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> fl
       (santé × Qi × gène) mais SUBSTITUE la maturité de l'organe à celle de la
       plante. Index hors-borne ⇒ repli sur le mode générique (no-op de sécurité).
 
-    • GÉNÉRIQUE (legacy, `fruit_index=None`) — pas de fruit ciblé : on inaugure la
+    • BRIN (D137) — pas de fruit ciblé, et l'espèce se cueille par brins (basilic,
+      menthe, poivron…) : la bouchée PREND un brin, celui de la place `brin` d'abord. Plus
+      rien à prendre (trop jeune, tout pris, hiver) → None, rien n'est mangé.
+
+    • GÉNÉRIQUE (toute autre espèce sans fruit ciblé) — une feuille : on inaugure la
       façade `vigueur_plante` comme MODULATEUR DE VALEUR (spec §1), santé ×
       maturité-plante × Qi × gène. C'est le chemin historique (carnet/tests
-      vigueur D1-D4) — conservé pour les organes non encore tracés (feuille,
-      fleur) et la rétro-compatibilité.
-
-    (recolter reste, lui, sur `maturite` seule : il met en BANQUE un produit mûr,
-    tandis que manger ABSORBE la vitalité — sémantiques distinctes, recâblage de
-    recolter sur la façade différé pour préserver sa propriété « net positif ».)
+      vigueur D1-D4) — conservé pour les feuilles que personne ne cueille (tomate,
+      lierre…).
 
     No-op écolo (philo #2) : la plante reste VIVANTE (≠ déraciner) et **aucun
     champ n'est touché**. L'organe est entièrement consommé par le joueur → rien
@@ -108,7 +112,7 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> fl
     coûte pareil, faim ou pas, et ne rassasie pas (sa perte reste sur `HARVEST_GAIN_FULL`).
 
     Renvoie la valeur SIGNÉE de la bouchée (gain après la faim, avant plafonnement ;
-    négative = Vigueur perdue)."""
+    négative = Vigueur perdue), ou None s'il n'y avait aucun brin à prendre."""
     if fruit_index is not None and 0 <= fruit_index < len(plant.fruits):
         # Cohorte (VERGER VIVANT ③) : on mange UN fruit ; la cohorte disparaît avec
         # son dernier fruit (déplétion réelle D19, index des suivants décalé comme avant).
@@ -116,12 +120,19 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None) -> fl
         fruit.nombre -= 1
         if fruit.nombre <= 0:
             plant.fruits.pop(fruit_index)
-        base = (nourriture.fiche(_cle_espece(plant)).nourrit * sante(plant) * fruit.maturite
-                * qi_local(plant, eco) * plant.gene("vigueur") * plant.gene("taille_fruit"))
-        organe, appetence = gout.FRUIT, plant.gene("appetence_fruit")
+        base = nourrit_fruit(plant, eco, fruit)
+        organe = gout.FRUIT
+    elif fiche_de(plant).brins:
+        semaine = game_state.get("week", 0)
+        if disponible(plant, semaine)[1] is not None:
+            return None
+        base = nourrit_organe(plant, eco)
+        organe = fiche_de(plant).gout
+        prendre_brins(plant, semaine, vise=brin)
     else:
         base = nourriture.FEUILLE * vigueur_plante(plant, eco)
-        organe, appetence = gout.FEUILLE, plant.gene("appetence_feuille")
+        organe = gout.FEUILLE
+    appetence = plant.gene(f"appetence_{organe}")
     valeur = gout.valeur_bouchee(base, appetence, HARVEST_GAIN_FULL)
     if valeur >= 0.0:
         valeur = nourrir(game_state, player, valeur)   # coût NUL → pas de spend
@@ -146,9 +157,8 @@ def _noter_gout(game_state: dict, player: str, plant, cause) -> None:
     if cle in deja:
         return
     deja.append(cle)
-    tile_id = next((t.tile_id for t in game_state.get("tiles") or ()
-                    if any(p is plant for p in t.plants)), None)
-    log.append(gout.ligne_gout(tile_id, *plant.position, plant.name, cause))
+    tile = tuile_de(game_state, plant)
+    log.append(gout.ligne_gout(tile.tile_id if tile else None, *plant.position, plant.name, cause))
 
 
 def planter(game_state: dict, player: str, tile, eco, species: str,
@@ -277,26 +287,6 @@ def arroser(game_state: dict, player: str, eco, r: int, c: int,
         # transiente lue par `_update_physiology` puis effacée par le tick.
         eco.aspersion_last.set(r, c, DOSE_ARROSAGE * part)
     return True
-
-
-def recolter(game_state: dict, player: str, plant, eco) -> float:
-    """Récolte sélective d'un organe mûr (spec §3.3) — action GRADUÉE.
-    Coût FAIBLE ; gain `+ ∝ maturité` ; le Qi est exporté vers le joueur
-    (`harvested=True`, §4) tandis qu'une fraction de résidu retourne au sol. La
-    plante reste VIVANTE. Si la Vigueur ne couvre pas le coût, l'effort est
-    tronqué : gain ET résidu × ratio (récolte partielle). Sur du mûr, net positif
-    (gain ≫ coût) — le canal de ressourcement légitime.
-    Un trèfle à quatre feuilles rapporte en plus son bonus unique, dès qu'il y a eu
-    un effort : à Vigueur nulle (ratio 0) rien n'est cueilli, il reste pour plus tard.
-    Renvoie le ratio d'effort réalisé ∈ [0, 1]."""
-    cost = cout_action(game_state, player, "recolter", _objets_action("recolter", plant))
-    ratio = spend(game_state, player, cost)
-    gain(game_state, player, HARVEST_GAIN_FULL * maturite(plant) * ratio)
-    biomass = (plant.current_stage + 1.0) * 0.4   # même barème que le tick récolte
-    eco.add_necromass(*plant.position, biomass * ratio, harvested=True)
-    if ratio > 0.0:
-        cueillir(game_state, player, plant, eco)
-    return ratio
 
 
 def deraciner(game_state: dict, player: str, plant, eco) -> bool:

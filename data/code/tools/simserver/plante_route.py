@@ -5,7 +5,8 @@ Routage des gestes sur une PLANTE VIVANTE désignée par position continue
 une responsabilité). Huit verbes, tous résolus sur la même plante-cible :
 
   - `manger` (organe/fruit ciblé, gain Vigueur ∝ maturité, D19),
-  - `recolter` / `deraciner` (récolte, arrachage racinaire),
+  - `recolter` (ce que porte la plante, vers la réserve : route dans `recolte_pont`),
+  - `deraciner` (arrachage racinaire),
   - `couper` (LE geste de lame : segment désigné, borné et nommé par le moteur,
     LAMES BORNÉES ②, route dans `lames_pont`),
   - `pincer` / `arracher` (gestes MANUELS de BASE, acquisition des moyens d'agir ① :
@@ -30,6 +31,7 @@ from sim import quetes as Q       # hook de comptage des quêtes joueur (D79 ①
 from .champignon_route import route_carpophore   # `manger` un carpophore (sol qui respire ⑥)
 from .lames_pont import route_couper   # `couper` borné et nommé (LAMES BORNÉES ②)
 from .main_pont import route_tirer, route_pincer   # la MAIN (GESTES DE MAIN ②, 0.6.40)
+from .recolte_pont import phrase_refus, route_recolter, visee_invalide   # récolte gardée ① (D137)
 from .mots import repas_en_mots   # gain dit en ressenti, pas en chiffre (0.6.14)
 
 VERBES = ("manger", "recolter", "deraciner", "tailler", "couper",
@@ -53,6 +55,10 @@ def route_plante(gs: dict, player: str, verb: str,
     if plant is None:
         return bilan(False, 0.0, 0.0,
                      "aucune plante vivante à cette position")
+    # Récolter compte les PIÈCES prises pour les quêtes, et coûte selon leur nombre : routé
+    # avant l'enrobage ci-dessous (un geste = 1) et avant le coût nominal.
+    if verb == "recolter":
+        return route_recolter(gs, player, plant, eco, target, bilan)
     # Hook QUÊTES (D79 ①) : on ENROBE `bilan` pour notifier le système de quêtes
     # APRÈS un geste RÉUSSI (applied truthy). Rebind LOCAL du nom → toutes les
     # branches ci-dessous appellent la version enrobée SANS changer une ligne (les
@@ -81,28 +87,17 @@ def route_plante(gs: dict, player: str, verb: str,
         # Validé AVANT la façade — un index invalide ne mange rien (et,
         # côté actions, retombe sur le mode générique). NB : bool < int.
         fidx = target.get("fruit")
-        if fidx is not None:
-            if not isinstance(fidx, int) or isinstance(fidx, bool):
-                return bilan(False, 0.0, 0.0,
-                             f"fruit non entier : {fidx!r}")
-            if not 0 <= fidx < len(plant.fruits):
-                return bilan(False, 0.0, 0.0,
-                             f"fruit hors structure : {fidx} "
-                             f"(la plante porte {len(plant.fruits)} fruits)")
-        g = A.manger(gs, player, plant, eco, fruit_index=fidx)
+        invalide = visee_invalide(plant, target)
+        if invalide:
+            return bilan(False, 0.0, 0.0, invalide)
+        g = A.manger(gs, player, plant, eco, fruit_index=fidx, brin=target.get("brin"))
+        if g is None:      # plus de brin à prendre (D137)
+            return bilan(False, 0.0, 0.0,
+                         phrase_refus(plant, A.disponible(plant, gs["week"])[1]))
         # Gain DANS le message (retour F5 Nico : « rien ne se passe » = organe
         # immature, gain ≈ 0 — qu'on le LISE), dit en mots depuis 0.6.14.
         cible = "un fruit" if fidx is not None else plant.name
         return bilan(True, 0.0, g, f"mangé : {cible} — {repas_en_mots(gs, player, g)}")
-    if verb == "recolter":
-        deja = plant.quatre_feuilles_cueilli
-        ratio = A.recolter(gs, player, plant, eco)
-        msg = ("récolté : " + plant.name if ratio >= 1.0
-               else f"récolte partielle, le bras manque de force : {plant.name}")
-        # Quatre feuilles (TRÈFLE DOMINANT ③) : le retour du geste, seul signe à la cueillette.
-        if plant.quatre_feuilles_cueilli and not deja:
-            msg = "un trèfle à quatre feuilles !"
-        return bilan(ratio > 0.0, cost, 0.0, msg)
     if verb == "deraciner":
         ok = A.deraciner(gs, player, plant, eco)
         return bilan(ok, cost, 0.0,

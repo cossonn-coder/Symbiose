@@ -148,11 +148,14 @@ def _sert_recolte_cumulee(condition: tuple, verbe: str, plant) -> bool:
 
 
 # --- Le HOOK : comptage sur le geste joueur (F2) -----------------------------
-def notifier_geste(game_state: dict, player: str, verbe: str, plant) -> None:
+def notifier_geste(game_state: dict, player: str, verbe: str, plant,
+                   nombre: int = 1) -> None:
     """HOOK appelé APRÈS un geste JOUEUR RÉUSSI (depuis le dispatch du pont,
     `tools/simserver/plante_route.py`). Pour chaque quête `recolte_cumulee` ACTIVE
-    servie par ce geste : +1 sur la progression ; à l'atteinte de la `quantite`, la
-    quête se CLÔT (`semaine_fin`) et un événement est ÉMIS au ledger (`_consigner`).
+    servie par ce geste : +`nombre` sur la progression, sans dépasser la `quantite` ; une
+    fois celle-ci atteinte, la quête se CLÔT (`semaine_fin`) et un événement est ÉMIS au
+    ledger (`_consigner`). `nombre` = 1 par geste, sauf `recolter` (D137) : les pièces
+    PRISES, car un seul clic peut en cueillir dix.
 
     Comptage par hook, PAS par re-parse du ledger (F2). No-op strict si aucune quête
     (opt-in) → golden intact. `player` est accepté pour la symétrie avec les hooks
@@ -171,7 +174,7 @@ def notifier_geste(game_state: dict, player: str, verbe: str, plant) -> None:
             continue                       # ② branchera ses tags ici
         if not _sert_recolte_cumulee(cond, verbe, plant):
             continue
-        rec["progression"] += 1
+        rec["progression"] = min(cond[2], rec["progression"] + nombre)
         if rec["progression"] >= cond[2]:
             rec["semaine_fin"] = game_state.get("week", 0)
             _consigner_accomplissement(game_state, rec["quete"])

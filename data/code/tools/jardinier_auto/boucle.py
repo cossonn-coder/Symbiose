@@ -20,7 +20,6 @@ from sim.actions.couts import cout_action
 from sim.magazine import COUT_MAGAZINE
 from sim import vigueur as V
 from sim import eau_arrosoir as EA
-from sim.engine.calendrier import saison_de
 
 from .perception import percevoir
 from sim.quatre_feuilles import est_quatre_feuilles
@@ -78,7 +77,6 @@ class JardinierAutomate:
           - impasses: `(cle_tri, tile_id, Impasse)` — trous de gameplay (§7)."""
         plans, impasses = [], []
         gs = engine.game_state
-        saison = saison_de(engine.week)   # requis par la perception semiologique (⑦)
         for tile in engine.tiles:
             eco = engine._eco(tile)
             voisins = tile.plants                      # voisinage LOCAL (même tuile)
@@ -86,7 +84,7 @@ class JardinierAutomate:
                 if not sous_tutelle(plant, tile.tile_id, cultivees):
                     continue
                 percept = percevoir(plant, eco, self.profil, voisins,
-                                    tile.tile_id, cultivees, saison)
+                                    tile.tile_id, cultivees, engine.week)
                 facteur = facteur_limitant(percept)
                 if facteur is None:
                     continue

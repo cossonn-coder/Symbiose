@@ -29,15 +29,6 @@ from sim.traces_sol import SORTE_DU_VERBE, ecrire_trace
 _SUR_CIBLE = frozenset(("broyer", "recolter_paille", "deraciner", "tailler"))
 
 
-def _ratio(r: float) -> str:
-    """Normalise un ratio d'effort ∈ [0,1] en résultat de trace."""
-    if r >= 1.0:
-        return "ok"
-    if r <= 0.0:
-        return "echec"
-    return "tronque"
-
-
 def point_vise(plant, plan):
     """GESTES LISIBLES ⑤ — le point `(x_cm, y_cm)` TUILE-LOCAL que vise le geste :
     la plante touchée (sa position continue), ou le centre du plot d'un `planter`
@@ -103,7 +94,8 @@ def _jouer(game_state: dict, player: str, eco, plant, plan) -> str:
         return "ok" if ACT.glaner(game_state, player, eco, r, c) > 0.0 else "echec"
 
     if v == "recolter":
-        return _ratio(ACT.recolter(game_state, player, plant, eco))
+        # Même façade que le joueur : ce qui est pris va dans la même réserve (D137).
+        return "ok" if ACT.recolter(game_state, player, plant, eco).nombre else "echec"
 
     if v == "broyer":
         # GRADUÉ : crédit de BRF ∝ effort. >0 = du bois a été broyé (ravitaillement).

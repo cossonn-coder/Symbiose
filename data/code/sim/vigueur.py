@@ -73,6 +73,19 @@ def regen_rate(game_state: dict, player: str) -> float:
 
 
 # --- Primitives de transaction (D11, sous-sprint 2) ------------------------
+def _infinie(game_state: dict, player: str) -> bool:
+    """Le réglage de test « Vigueur infinie » est-il allumé (cf. `spend`) ?"""
+    return game_state.get("options", {}).get(player, {}).get("vigueur_infinie", False)
+
+
+def combien_payables(game_state: dict, player: str, effort: float, voulu: int) -> int:
+    """Combien de pièces à `effort` (> 0) chacune le solde couvre, au plus `voulu`. Lecture
+    seule. L'epsilon absorbe l'arrondi : 0,3 de Vigueur paie bien trois fois 0,1."""
+    if _infinie(game_state, player):
+        return voulu
+    return min(voulu, int(ensure_player(game_state, player)["courante"] / effort + 1e-9))
+
+
 def spend(game_state: dict, player: str, cost: float, *,
           travail: bool = True) -> float:
     """Débite la Vigueur du joueur et renvoie le RATIO d'effort réalisé : 1.0 si
@@ -93,7 +106,7 @@ def spend(game_state: dict, player: str, cost: float, *,
     même sur un geste qui échoue faute de Vigueur (on s'y est usé pour rien)."""
     if cost <= 0:
         return 1.0
-    if game_state.get("options", {}).get(player, {}).get("vigueur_infinie", False):
+    if _infinie(game_state, player):
         return 1.0
     st = ensure_player(game_state, player)
     courante = st["courante"]

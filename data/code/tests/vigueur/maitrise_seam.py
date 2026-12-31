@@ -6,9 +6,11 @@ G. Seam cout_action (D12·i3) : la maîtrise allège le coût des gestes
    (CONCEPTION_MAITRISE §4.2/§10.4) — neutre à vide, décroissant, plancher > 0.
 Event-driven hors tick, déterministe sans RNG.
 """
+from plants.base import Fruit
 from sim import vigueur as V
 from sim import actions as ACT
 from sim import maitrise as M   # D12·i2 : le pont maîtrise→Vigueur (palier_bonus + gains §4.3)
+from sim.recolte_fiches import FICHES
 
 from .harness import check, _minimal_state
 
@@ -87,10 +89,12 @@ def test_seam_cout_action():
     # Coût NUL préservé (§10.5) : manger renvoie 0 sans rien lire, même avec maîtrise.
     check("manger : coût NUL préservé (base 0 → 0, même avec maîtrise)",
           ACT.cout_action(gs, "joueur_1", "manger") == 0.0)
-    # Effet de bout-en-bout : une vraie récolte coûte MOINS de Vigueur avec maîtrise.
+    # Récolter est sorti de ce seam (D137) : le prix est l'effort du fruit × le nombre, la
+    # maîtrise fait gagner des clics et non de la Vigueur.
     eco = gs["eco"]["T0"]; plant.current_stage = len(plant.plant_class.growth_stages) - 1
     st = gs["vigueur"]["joueur_1"]; st["max_base"] = 1000.0; st["courante"] = 500.0
-    ACT.recolter(gs, "joueur_1", plant, eco)
-    debit = 500.0 - st["courante"] + ACT.HARVEST_GAIN_FULL   # net = gain − coût ; on isole le coût
-    check("récolte branchée : coût payé < HARVEST_VIGUEUR_COST (maîtrise active)",
-          debit < ACT.HARVEST_VIGUEUR_COST, f"coût payé={debit:.3f}")
+    plant.fruits = [Fruit(0, 1.0, 0.05, 50)]
+    n = ACT.recolter(gs, "joueur_1", plant, eco).nombre
+    debit = 500.0 - st["courante"]
+    check("récolter : même prix par fruit malgré la maîtrise",
+          n > 0 and abs(debit - n * FICHES["tomate"].effort) < 1e-9, f"{n} pour {debit:.3f}")

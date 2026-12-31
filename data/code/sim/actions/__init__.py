@@ -32,10 +32,12 @@ from .progression import GAIN_DECOUVERTE, GAIN_SUCCES, observer, crediter_succes
 from .gestes import (
     DOSE_ARROSAGE, BECHAGE_MICROBIOME_MALUS, HARVEST_GAIN_FULL, GAIN_TAILLE_RATIO,
     BECHAGE_MALUS, GRELINETTE_GAIN, PAILLAGE_DOSE, PINCER_INTENSITE,
-    manger, planter, arroser, recolter, deraciner, tailler, pincer, arracher,
+    manger, planter, arroser, deraciner, tailler, pincer, arracher,
     ecraser, ecraser_plante, favoriser_auxiliaire, becher, grelinette, pailler,
     creuser, drainer,
 )
+# Récolter : prendre pour de vrai, vers la réserve (récolte gardée ①, D137).
+from .recolte import Prise, disponible, recolter
 # Coupe à la LAME (lames bornées ①, D165) : borne de l'outil, coût ∝ travail, nom
 # taillé/coupé. Façade joueur de `couper` ; `tailler` reste la façade interne.
 from .coupe import DIAM_TAILLE_CM, couper, lame_qui_sert, facteur_travail, nom_coupe
@@ -123,6 +125,7 @@ __all__ = [
     "GAIN_DECOUVERTE", "GAIN_SUCCES", "observer", "crediter_succes",
     "DOSE_ARROSAGE", "BECHAGE_MICROBIOME_MALUS", "HARVEST_GAIN_FULL", "GAIN_TAILLE_RATIO",
     "BECHAGE_MALUS", "GRELINETTE_GAIN", "PAILLAGE_DOSE", "PINCER_INTENSITE",
+    "Prise", "disponible",
     "manger", "planter", "arroser", "recolter", "deraciner", "tailler", "pincer", "arracher",
     "ecraser", "ecraser_plante", "favoriser_auxiliaire", "becher", "grelinette", "pailler",
     "creuser", "porter_terre", "drainer",

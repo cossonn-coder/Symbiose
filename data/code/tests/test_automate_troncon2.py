@@ -39,7 +39,7 @@ def check(name, cond, detail=""):
 
 def _percept(**over):
     """Une perception neutre (rien à faire) surchargée par `over`."""
-    base = dict(position=(3, 4), vitalite=1.0, maturite=0.0, reserve=0.8,
+    base = dict(position=(3, 4), vitalite=1.0, a_cueillir=False, reserve=0.8,
                 lumiere=1.0, qi=1.0, paillage=1.0, structure=1.0,
                 litiere_tendre=0.0,
                 ferale_cible=None, voisin_ombrageant=None)
