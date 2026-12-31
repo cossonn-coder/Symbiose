@@ -54,3 +54,8 @@ Commit joué : `178a3d10`, monde complet, graine 42, jusqu'à l'automne de l'an 
 - **Violet : « ok pour le moment, même si ça me semble trop abondant par rapport à ce que je vois dans mon jardin isérois à la même époque ».** Accepté pour l'epic ; à réduire plus tard, D201 (n).
 - **Trou creusé à ×8 : « nickel ». EX-43 passe.**
 - **Moutarde** : il voit la différence (« le plantain de la tuile de gauche est plus violet que celui de la tuile de droite ») mais demande pourquoi : l'image se lit, la cause non. Expliqué dans la conversation ; pas encore dit si la leçon lui paraît claire.
+
+## Retour de 14:35
+- **EX-44, la soif** : A, avec un port de soif par famille (DEC-68) : « la feuille doit aussi se refermer et se redresser, avoir moins de surface d'évaporation, chaque plante a sa stratégie ». C'est le verdict que reçoit le codeur : dire sans info-bulle quelle plante a soif, dès ×2.
+- **Moutarde : « ok ».** Envie neuve : un système de notifications des découvertes (D54 c). Plantes grasses et épineuses : D217.
+- **Brume de pluie : « on la laisse ».** DEC-67 confirmée.

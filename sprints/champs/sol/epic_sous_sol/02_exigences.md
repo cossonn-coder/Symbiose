@@ -566,7 +566,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Genre** : nouveauté
 - **Preuve** : Nico
 - **Observer** : la couleur de la terre et le port des plantes, semaine après semaine
-- **Où** : écran de jeu, palier ×8
+- **Où** : écran de jeu, paliers ×2, ×4 et ×8 (DEC-68)
 - **Monde** : full
 - **Graines** : sans objet
 - **Durée** : 12 semaines d'été sec

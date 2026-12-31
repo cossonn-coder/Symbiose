@@ -97,5 +97,22 @@ La vie sous la terre se lit d'abord en surface.
 - **Pourquoi** : la mesure se fait pendant qu'il pleut, à travers le voile gris de la pluie. Depuis que la terre sèche est brune (DEC-65), ce voile cache presque tout l'écart : 14,8 et 3,7 % ; sans lui, 46,8 et 37,6 % [2 zones, graine 42].
 - **Options** : A, mesurer sans la couche de pluie, seuil inchangé ; B, alléger la brume de pluie ; C, foncer encore la terre mouillée, presque noire quand la pluie s'arrête
 - **Conseil** : A, le sol fait bien ce qu'on veut, et on ne change rien de ce que Nico a trouvé bien ; B reste possible s'il trouve que la pluie cache trop le sol
-- **Réponse de Nico** : prise par défaut le 2026-12-31 (A), à confirmer à la recette
+- **Réponse de Nico** : prise par défaut le 2026-12-31 (A), confirmée le même jour : « on la laisse »
+
+### DEC-68 — Comment voir qu'une plante a soif ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : le signe était porté par la feuille, quelques pixels à ×4 : « impossible de voir la soif sur les feuilles, la résolution est trop faible »
+- **Options** : A, tout le pied change de port et pâlit, lisible à la silhouette dès ×2 ; B, garder le signe sur la feuille, à ×8 ; C, un repère dessiné au-dessus de la plante
+- **Conseil** : A
+- **Réponse de Nico** : 2026-12-31, A, et mieux : « la feuille doit aussi se refermer et se redresser, avoir moins de surface d'évaporation. chaque plante a sa stratégie, après il y a aussi les plantes grasses, les épineux ». Donc un port de soif par famille, sur tout le pied, détaillé ci-dessous
+
+Le port de soif par famille (DEC-68). Soif légère : la plante se protège. Soif forte : elle cède, tout s'affaisse et pâlit.
+
+- Herbes à feuilles larges et tendres (tomate, courgette, basilic, consoude, ortie, menthe, violette) : les feuilles pendent, la tige se courbe.
+- Graminées et bambou : la feuille se roule en aiguille et se dresse, la touffe devient grêle.
+- Légumineuses (trèfle, minette, haricot) : les folioles se replient l'une contre l'autre et se dressent, le tapis se creuse.
+- Gris de garrigue (lavande, thym, armoise) : presque rien, le coussin se resserre et grisonne, en dernier.
+- Arbres feuillus : feuilles enroulées, houppier plus maigre et plus pâle ; le sapin ternit.
+- Sphaigne et rossolis : la sphaigne blanchit et se rétracte.
+- Aucune plante grasse ni épineuse au catalogue : D217.
 
