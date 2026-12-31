@@ -38,3 +38,6 @@ data/code/tools/*.svg.import
 
 # Dumps runtime des pires ticks (capture perf, demande Nico 2026-07-05)
 perf_dumps/
+
+# Photos de l'écran (touche S) : elles partent seules sur la branche `captures`, jamais sur `main`
+captures_jeu/

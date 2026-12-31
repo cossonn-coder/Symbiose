@@ -94,7 +94,7 @@ namespace Symbiose
 				switch (k.Keycode)
 				{
 					case Key.Space:    TogglePhase();  break;
-					// (S, B, N — graine, substrat, paillis — ne sont plus des touches :
+					// (Graine, substrat, paillis — ex-touches S, B, N — n'ont plus de touche :
 					//  ces choix se cliquent dans la rangée de réglages, WorldView.Reglages.cs.)
 					case Key.Q:        BasculerTiroir(); break; // tiroir des gestes (tous, par familles)
 					// Monde anti-horaire = la CAMÉRA orbite vers la droite
@@ -117,6 +117,7 @@ namespace Symbiose
 						else CopyPerfReport();
 						break;
 					case Key.Z:        CopierRapportZoom(); break; // à-coups de zoom (RapportPartie.cs)
+					case Key.S:        PhotographierEcran(); break; // photo de l'écran, envoyée à Claude (PhotoEcran.cs)
 					// E = banc d'étalonnage perf (PERF VUE ①) ; Maj+E = banc ACCÉLÉRÉ
 					// (×8, continu 3 s/semaine — PLANTE ASSEMBLÉE ③). Re-E = abandon.
 					case Key.E:        ToggleEtalonnage(k.ShiftPressed); break;
