@@ -167,4 +167,24 @@ FICHES_CONCEPT: dict[str, dict[int, str]] = {
            "le goût ; en laissant faire le milieu, ce sont les brouteurs qui "
            "trient, et la défense revient.",
     },
+
+    # Phosphore (lire sous terre ①, DEC-28) : découvert aux premières feuilles pourpres. Ses
+    # deux causes, et rien de plus que ce que le moteur fait : terre froide, terre pauvre, et
+    # le réseau des racines qui n'en apporte que s'il en manque (DEC-53).
+    "phosphore": {
+        1: "À la fin de l'hiver, des feuilles tournent au pourpre, les plus vieilles "
+           "d'abord, sans tache ni trou. Sur certaines plantes la couleur s'en va avec les "
+           "beaux jours ; sur d'autres elle reste, et la plante grandit peu.",
+        2: "Ces plantes manquent de phosphore, dont elles ont besoin pour faire du tissu "
+           "neuf. Les sucres qu'elles n'emploient plus se changent en pigments rouges. Le "
+           "phosphore voyage très mal dans la terre : la racine doit aller le toucher. Une "
+           "terre froide le retient, et il suffit qu'elle se réchauffe ; une terre vidée "
+           "n'en a plus à donner, et le beau temps n'y change rien.",
+        3: "Le phosphore tourne en rond : la plante le prend, ses feuilles mortes et le "
+           "compost le rendent. Là où il manque, les champignons des racines vont le "
+           "chercher plus loin qu'elles, contre des sucres ; en terre riche, la plante s'en "
+           "passe. Une bêche qui retourne la terre coupe ces fils, et la moutarde, qui ne "
+           "les nourrit pas, laisse derrière elle une terre où ils ont reculé : la culture "
+           "suivante peut rougir.",
+    },
 }

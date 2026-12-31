@@ -45,6 +45,7 @@ from sim import maitrise as M
 from sim.evenements import _evenements
 from sim.lignee import CONCEPT as CONCEPT_LIGNEE, lire_semis   # D139 ④ (module pur)
 from sim.gout import CONCEPT as CONCEPT_GOUT, lire_gout       # D139 caractères ⑤ (module pur)
+from sim.premieres_fois import concept_de_ligne           # premières fois (EX-41, module pur)
 
 # --- Placeholders nommés — *calibrage D12.4 post-test* ----------------------
 # Largeur de la fenêtre d'imputation (§9.6) : un geste joueur en semaine t peut
@@ -246,6 +247,8 @@ def detecter(game_state: dict, player: str, log: list[str], semaine: int,
             crediter(CONCEPT_LIGNEE, {"reproduction"})
         elif lire_gout(line):
             crediter(CONCEPT_GOUT, {"observation"})
+        elif concept := concept_de_ligne(line):
+            crediter(concept, {"observation"})   # première soif, pourpre, réseau cassé
 
     # Naturalisation férale (§9.4(b)) + conjonction palier 5 : balayage de l'état
     # post-tick. Une recrue FÉRALE (zone non `replante`) qui s'établit (stade ≥

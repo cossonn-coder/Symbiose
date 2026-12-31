@@ -42,7 +42,7 @@ import math
 #   chlorose plein : PH_MAX — plafond physique du champ pH (rampe 7.6 → 8.5)
 from fields.ecofields import (CHLOROSE_PH, SEUIL_ACIDOPHILE, PH_MAX,
                              ASPHYXIE_HEALTH_SEUIL)
-from fields.sous_sol import PH_HORS, moyenne_racines
+from fields.sous_sol import PH_HORS, lire_eau, moyenne_racines, racines_de
 from sim.nutrition_plante import NUTRITION_SEUIL_PLEIN
 # Début PROPRE du déclin sénescent : MÊME conversion que le moteur (D139 ③).
 from sim.tempo import onset_senescence
@@ -78,6 +78,8 @@ RONGEUR_RACINAIRE_FLOOR = 0.05
 # (`sim/bilan.f_eau` : pleine à 0,6 d'eau reçue, nulle à 0,3).
 SOIF_VISIBLE = 0.4
 SOIF_PLEINE = 0.7
+# Un étage de terre est sec quand il offre moins de la moitié de ce qu'il peut.
+SOIF_AU_FOND = 0.5
 
 # Part de phosphore reçue où les feuilles commencent à virer au pourpre : celle où la
 # croissance d'une plante qui réclame surtout du phosphore se met à ralentir. En dessous
@@ -168,6 +170,23 @@ def secheresse(plant, eco, saison) -> float:
         return max(_ramp(plant.drought_memory, DROUGHT_DAMAGE_THRESHOLD, 1.0),
                    _ramp(plant.embolie, 0.0, SEUIL_EMBOLIE))
     return _ramp(1.0 - plant.eau_recue * conduction(plant), SOIF_VISIBLE, SOIF_PLEINE)
+
+
+def soif_fond(plant, eco) -> bool:
+    """La plante a soif, et la terre n'a presque plus d'eau tout en bas non plus : arroser
+    le dessus ne suffira pas longtemps.
+
+    « En bas » = le dernier étage de TERRE sous chaque racine : le fond, ou ce qui le
+    remplace quand la roche commence plus haut. Une terre gorgée n'est pas sèche, même si
+    des racines ordinaires n'y prennent rien : on lit l'offre des plantes de marais."""
+    if plant.eau_recue is None or 1.0 - plant.eau_recue <= SOIF_VISIBLE:
+        return False
+    offre = 0.0
+    racines = racines_de(plant, eco)
+    for cellule, poids in racines:
+        _, gorgee, etages, *_ = lire_eau(eco.sous_sol.sous_sol, cellule)
+        offre += poids * gorgee[etages - 1]
+    return offre < SOIF_AU_FOND
 
 
 def ombre(plant, eco, saison) -> float:

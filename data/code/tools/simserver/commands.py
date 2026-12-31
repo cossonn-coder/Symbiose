@@ -54,6 +54,7 @@ from .gc_pont import regler_gc       # ramasse-miettes du serveur (PARTAGE ①)
 from .maitrise_pont import observer_apres_tick  # chaîne de maîtrise après tick (voix ①)
 from sim.vision import clore_si_echue as clore_vision   # fin de vision (sol qui respire ⑥)
 from sim.fanaison import noter_fanaisons   # fleurs fanées sans graines → carnet (D139 caractères ⑤)
+from .premieres_pont import premieres_de_la_semaine   # première soif, premier pourpre (EX-41)
 from . import perf   # capture des pires ticks + dump diagnostique (demande Nico 2026-07-05)
 from .perf_fenetre import SuiviTicks       # ticks propres / contaminés + fenêtre d'un an (D147)
 from .perf_tick import SONDE_TICK         # où passe le temps d'un tick
@@ -416,6 +417,7 @@ class CommandsMixin:
         # Fleurs fanées sans graines (D139 caractères ⑤) : lignes écrites HORS tick,
         # AVANT `consigner` (le carnet et la maîtrise les lisent dans le même log).
         gs["log"].extend(noter_fanaisons(gs, self._fanaisons))
+        premieres_de_la_semaine(gs)
         # Stress au bilan ⑤ : une mort de famine est consignée sous la cause qui a
         # miné la plante (gel, grêle, maladie…) — morts du tick tenues par la chronique.
         morts = self._chronique.morts_du_tick()

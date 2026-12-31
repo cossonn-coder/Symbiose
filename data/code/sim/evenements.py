@@ -42,6 +42,7 @@ from sim.lignee import lire_semis   # ressemis d'une graine récoltée (D139 ④
 from sim.repiquage import lire_repiquage   # repiquage pot → pleine terre (D140 C.5, ④)
 from sim.gout import lire_gout     # bouchée amère/toxique du jardinier (D139 caractères ②), module pur
 from sim.fanaison import lire_fanaison   # fleurs fanées sans graines (D139 caractères ⑤), module pur
+from sim.premieres_fois import lire_premiere   # première soif, pourpre, réseau cassé (EX-41)
 
 # --- Type partagé (doc §1.2) -------------------------------------------------
 # Un événement typé issu d'UNE ligne de log. `pos` = (r, c) plot-foyer ou None ;
@@ -320,6 +321,13 @@ def _lire(log: tuple) -> list[Evenement]:
         if fanee:
             t, pos_f, nom, cause = fanee
             out.append(Evenement("fanaison", t, pos_f, _CLE_DE_NOM.get(nom.strip()), cause))
+            continue
+        # PREMIÈRE FOIS (lire sous terre ①, `sim/premieres_fois.py`) : ligne écrite hors tick,
+        # tuile dans la ligne ; le genre d'événement y est aussi, une seule fois par joueur.
+        premiere = lire_premiere(line)
+        if premiere:
+            t, pos_p, kind, cause, nom = premiere
+            out.append(Evenement(kind, t, pos_p, _CLE_DE_NOM.get(nom), cause))
             continue
 
         # Ravageur de saison : header global, SANS @pos ni espèce (aléa) — §5.0.

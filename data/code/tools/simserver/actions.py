@@ -33,6 +33,7 @@ from .main_pont import verbe_effectif   # GESTES DE MAIN ② : `tirer` → verbe
 from .outils_pont import refus_sans_outil, apres_geste   # outils incarnés ①② (0.6.30-31)
 from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots, drainage_en_mots   # dit en mots, pas en chiffres (0.6.14)
+from .premieres_pont import reseau_a_noter, reseau_casse   # premier réseau cassé (EX-41)
 from .reseaux_pont import coupe_a_venir   # réseaux fongiques ④ (0.6.56)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
@@ -340,12 +341,14 @@ class ActionsMixin:
                              else "Vigueur insuffisante — rien écrasé")
             cost = A.cout_action(gs, player, "becher", A.OBJETS_TOUCHES["becher"])
             coupe = coupe_a_venir(eco, r, c)
+            premiere = reseau_a_noter(gs, player, tile, eco, r, c)
             ok = A.becher(gs, player, eco, r, c)
             b = bilan(ok, cost, 0.0,
                       "bêché, la terre est retournée" if ok
                       else "Vigueur insuffisante — rien bêché")
             if ok:
                 b["reseau_coupe"] = coupe
+                reseau_casse(gs, player, premiere)
             return b
 
         if verb == "favoriser_auxiliaire":

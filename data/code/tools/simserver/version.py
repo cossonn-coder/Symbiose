@@ -1235,7 +1235,12 @@ from __future__ import annotations
 #       `jardin` ; leur `provenance` passe de `jardin` à `depart`, et la valeur `jardin`
 #       n'existe plus. `saisir_outil` les prend dès l'ouverture, comme avant. Le puits, qui
 #       évitait les outils posés dehors, peut changer de place dans de rares jardins. Golden neutre.
-ENGINE_VERSION = "0.6.61"
+# 0.6.62 (LIRE SOUS TERRE ①) : trois notes neuves dans la réponse de `carnet`, une fois chacune
+#       par joueur : première soif (concept `eau`), premier pourpre (`phosphore`, concept
+#       NEUF, avec sa fiche dans `encyclopedie`), premier réseau cassé à la bêche
+#       (`mycorhize`). Elles ne sortent jamais du carnet. CHANGÉ : `legende.signes.pourpre.
+#       concept` vaut `phosphore`, plus `sol`. Aucune clé neuve. Golden neutre.
+ENGINE_VERSION = "0.6.62"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

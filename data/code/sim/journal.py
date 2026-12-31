@@ -31,10 +31,13 @@ REPLIÉE dans `resume` (incrément du compteur `(kind, cause)`) avant d'être re
 — exactement comme la morphogénèse borne ses segments. Le `resume` survit au save,
 le détail ancien non (« je me souviens *qu'il a souvent fait sec ici*, plus du
 détail de chaque semaine »).
+Exception : les PREMIÈRES FOIS (`sim/premieres_fois.py`, trois par joueur au plus) ne se
+replient jamais. On les comprend des années après, au palier : il faut qu'elles y soient encore.
 """
 from __future__ import annotations
 
 from sim.evenements import evenements
+from sim.premieres_fois import KINDS as DURABLES   # notes qui échappent au repli
 
 # --- Calibrage (PLACEHOLDER NOMMÉ, à régler post-test D12.4) ------------------
 # Nombre maximal d'entrées détaillées conservées par joueur. Au-delà, la plus
@@ -50,6 +53,12 @@ def ensure_player(game_state: dict, player: str) -> dict:
     l'appelle indirectement via `consigner()` ; le golden ne l'appelle jamais."""
     journal = game_state.setdefault("journal", {})
     return journal.setdefault(player, {"entries": [], "resume": {}})
+
+
+def premieres_notees(game_state: dict, player: str) -> list[str]:
+    """Les premières fois que ce joueur a déjà notées, à compléter par qui en écrit une. Tenue
+    à part des entrées : la bêche note la sienne au geste, une semaine avant qu'elle y entre."""
+    return ensure_player(game_state, player).setdefault("premieres", [])
 
 
 # --- Consignation hors tick (§1.4) -------------------------------------------
@@ -90,10 +99,11 @@ def _appender(st: dict, entree: dict) -> None:
     `JOURNAL_MAX`, replie la PLUS ANCIENNE dans `resume[(kind, cause)] += 1` avant
     de la retirer. Le résumé agrège ce qu'on « se souvient en gros » ; le détail
     récent reste consultable. Bornage par la TÊTE (FIFO) : on perd le vieux, on
-    garde le frais."""
+    garde le frais. Une note DURABLE est sautée et garde sa place dans l'ordre."""
     entries = st["entries"]
     entries.append(entree)
     while len(entries) > JOURNAL_MAX:
-        vieux = entries.pop(0)
+        vieux = entries.pop(next(i for i, e in enumerate(entries)
+                                 if e["kind"] not in DURABLES))
         cle = (vieux["kind"], vieux["cause"])
         st["resume"][cle] = st["resume"].get(cle, 0) + 1

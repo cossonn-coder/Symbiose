@@ -60,7 +60,7 @@ SIGNES: dict[str, dict] = {
     # violettes, ici elles restent dressées et sont pourpres.
     "pourpre": {
         "vu": "feuilles pourpres, bien dressées",
-        "concept": "sol",
+        "concept": "phosphore",   # le même que la première fois au carnet : tout se comprend ensemble
         "carnet": {
             _D: "J'ai vu des feuilles pourpres, bien dressées, sur {e} {l}, semaine {s}.",
             _I: "{e} {l} n'a pas son phosphore : si la terre est froide, elle reverdira avec les beaux jours ; sinon, c'est que cette terre n'en a plus assez.",

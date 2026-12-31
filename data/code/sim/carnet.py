@@ -33,6 +33,7 @@ from sim import maitrise
 from sim.vision import palier_lu   # vision (sol qui respire ⑥) : lecture transcendante le temps de l'effet
 from sim.signes_corpus import SIGNES
 from sim.champignon_encyclo import FICHES_CHAMPIGNON
+from sim.premieres_fois import PREMIERES
 
 # --- Calibrage (PLACEHOLDER NOMMÉ, à régler post-test D12.4) ------------------
 # Palier du CONCEPT à partir duquel la note bascule en interprétatif (décision B
@@ -462,6 +463,13 @@ for _cle, _fiche in FICHES_CHAMPIGNON.items():
     CONCEPT_DE[("fructification", _cle)] = _fiche["concept"]
     for _reg, _gabarit in _fiche["carnet"].items():
         GABARIT[("fructification", _cle, _reg)] = _gabarit
+
+# PREMIÈRES FOIS (lire sous terre ①, `sim/premieres_fois.py`) : soif, pourpre, réseau cassé.
+# Même versement ; ces notes-là ne se replient jamais (`sim/journal.py`).
+for (_kind, _cause), _fiche in PREMIERES.items():
+    CONCEPT_DE[(_kind, _cause)] = _fiche["concept"]
+    for _reg in (_D, _I):
+        GABARIT[(_kind, _cause, _reg)] = _fiche[_reg]
 
 # Gabarit générique quand la paire (kind, cause) n'a pas de texte dédié (§5.0 ne
 # tabule pas tous les croisements possibles). Jamais un crash, jamais une chaîne

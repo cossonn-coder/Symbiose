@@ -16,12 +16,10 @@ Lecture : ni plante ni champ n'est modifié.
 """
 from __future__ import annotations
 
-from fields.sous_sol import lire_eau, racines_de
 from fields.sous_sol.eau import etages_dessous, parts_du_haut
-from sim.semiologie import SOIF_VISIBLE
+from sim.semiologie import soif_fond
 
 CHAMPS_EAU = ("eau_haut", "eau_milieu", "eau_fond")
-SOIF_AU_FOND = 0.5       # le fond offre moins de la moitié de ce qu'il peut
 
 
 def carte_eau(eco, champ: str, decimales: int) -> list[list[float]]:
@@ -47,20 +45,3 @@ def marquer_eau_pot(base: dict, plant) -> None:
     """En pot : un seul étage, que le sous-sol ne sert pas ; le gain de la semaine, lui, y est."""
     base["eau_recue"] = None
     base["bilan"] = round(plant.bilan_net, 4)
-
-
-def soif_fond(plant, eco) -> bool:
-    """La plante a soif, et la terre n'a presque plus d'eau tout en bas non plus : arroser
-    le dessus ne suffira pas longtemps.
-
-    « En bas » = le dernier étage de TERRE sous chaque racine : le fond, ou ce qui le
-    remplace quand la roche commence plus haut. Une terre gorgée n'est pas sèche, même si
-    des racines ordinaires n'y prennent rien : on lit l'offre des plantes de marais."""
-    if plant.eau_recue is None or 1.0 - plant.eau_recue <= SOIF_VISIBLE:
-        return False
-    offre = 0.0
-    racines = racines_de(plant, eco)
-    for cellule, poids in racines:
-        _, gorgee, etages, *_ = lire_eau(eco.sous_sol.sous_sol, cellule)
-        offre += poids * gorgee[etages - 1]
-    return offre < SOIF_AU_FOND

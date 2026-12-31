@@ -55,8 +55,9 @@ CHAMPIGNONS: frozenset[str] = frozenset(REGISTRE_FONGIQUE)
 # créditée à chaque ressemis suivant (`maitrise_detection`) — clé de `sim/lignee`.
 # `comestibilité` (D139 caractères ⑤) : même chemin, à la 1ʳᵉ bouchée amère ou
 # toxique (`manger`) — clé de `sim/gout`.
+# `phosphore` (lire sous terre ①) : même chemin, aux premières feuilles pourpres.
 CONCEPTS: frozenset[str] = (frozenset(CONCEPT_PAR_STAGNATION.values())
-                            | {"pollinisation", "lignée", "comestibilité"})
+                            | {"pollinisation", "lignée", "comestibilité", "phosphore"})
 
 # --- technique vs outil : on démêle les tuples mélangés de OBJETS_TOUCHES -----
 # `OBJETS_TOUCHES` range dans un même tuple par geste une TECHNIQUE (un savoir-
