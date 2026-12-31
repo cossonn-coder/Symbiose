@@ -57,7 +57,7 @@ de garder ses vivaces et ses arbres dix ans, sans jardinier.
 ### UC-6 — La moutarde, puis le plantain
 - **Situation** : deux carrés de terre pauvre en phosphore ; un an de moutarde sur l'un, de blé sur l'autre.
 - **Nico fait** : il y met ensuite du plantain.
-- **Nico voit** : le réseau est plus faible après la moutarde, et le plantain y démarre moins bien.
+- **Nico voit** : le réseau est plus faible après la moutarde, et le plantain y démarre moins bien. (Il rougit faute de champignons ; s'il pousse un peu moins, c'est la paille : DEC-64, à confirmer.)
 - **Exigences** : EX-20, EX-28, EX-29, EX-30, EX-41
 
 ### UC-7 — Dix ans sans jardinier

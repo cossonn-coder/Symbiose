@@ -372,7 +372,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Preuve** : machine
 - **Observer** : signe pourpre des plantains, semaines 4 à 26 de l'an 2, compté en plantains × semaines ; les sucres gagnés, pour information seulement (DEC-64)
 - **Où** : `plants[].bilan`, `plants[].leaf_symptoms` ; même banc, à ajouter au pont par `sprint_reseaux_fongiques`
-- **Monde** : banc `moutarde_ble`
+- **Monde** : banc `moutarde_ble`, dix-huit plantains par carré, trois rangs à un mètre ; le seuil ne vaut que pour ce semis
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
 - **Seuil** : au moins 100 plantains × semaines pourpres de plus après la moutarde qu'après le blé, sur chaque graine
