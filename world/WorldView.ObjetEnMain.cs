@@ -38,7 +38,6 @@ namespace Symbiose
 		private readonly Dictionary<(string, bool), ImageTexture> _objetTextures = new();
 		// Pot porté : son nœud et le décalage écran déjà appliqué (à défaire au lâcher).
 		private ContainerStructure _potPorte;
-		private List<PlantRenderer> _potPortePlantes;
 		private Vector2 _potDecalage;
 
 		// Le geste dont un objet est en main, ou null.
@@ -146,23 +145,21 @@ namespace Symbiose
 			return false;
 		}
 
-		// Le pot saisi suit la souris au sol (et ses plantes avec lui) ; à demi transparent
+		// Le pot saisi suit la souris au sol (ses plantes, enfants du pot, avec lui) ; à demi transparent
 		// hors tuile. Lâché ou posé : il revient à sa place, le snapshot suivant le redessine
 		// là où le moteur l'a mis.
 		private void SuivrePotPorte(bool porte, bool valide)
 		{
 			ContainerStructure node = null;
-			List<PlantRenderer> plantes = null;
 			Vector2 ici = Vector2.Zero;
 			if (porte)
 				foreach (var c in _containers)
 					if (c.Index == _grabbedContainer && IsInstanceValid(c.Node))
-					{ node = c.Node; plantes = c.Plants; ici = WorldToScreen(c.XCm, c.YCm); }
+					{ node = c.Node; ici = WorldToScreen(c.XCm, c.YCm); }
 			if (node != _potPorte)
 			{
 				DeplacerPot(-_potDecalage, 1f);   // l'ancien revient à sa place, opaque
 				_potPorte = node;
-				_potPortePlantes = plantes;
 				_potDecalage = Vector2.Zero;
 			}
 			if (node == null) return;
@@ -176,8 +173,6 @@ namespace Symbiose
 			if (_potPorte == null || !IsInstanceValid(_potPorte)) return;
 			_potPorte.Position += delta;
 			_potPorte.Modulate = new Color(1f, 1f, 1f, alpha);
-			foreach (var p in _potPortePlantes)
-				if (IsInstanceValid(p)) { p.Position += delta; p.Modulate = new Color(1f, 1f, 1f, alpha); }
 		}
 
 		/// <summary>Échap / clic droit : repose l'objet en main. False s'il n'y en avait pas

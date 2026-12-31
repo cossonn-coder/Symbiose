@@ -96,7 +96,7 @@ namespace Symbiose
 			await ClicheTrou($"{nom}_2_sans_beche");
 			double ferme = await TempsImage();
 			GD.Print($"[BancTrou] {nom} ×8, temps d'image : {ferme:F1} ms sans le trou, {ouvert:F1} ms avec ; dessin refait en {_parois.DernierDessinMs:F1} ms.");
-			Verdict($"{nom}, sans la bêche : plus rien", !_parois.Visible);
+			Verdict($"{nom}, sans la bêche : plus de racines", !_parois.Visible);
 			ReponseOutilDepuisPanneau(_bridge.SaisirOutil("beche"));
 			await AttenteTrou(1.0);
 			Verdict($"{nom}, la bêche reprise : le trou se relit", _parois.Visible);
@@ -156,7 +156,7 @@ namespace Symbiose
 			Input.WarpMouse(new Vector2(200f, 200f));
 			ResemerSouris();
 			await AttenteTrou(1.0);
-			Verdict("la souris ailleurs : plus rien", !_parois.Visible);
+			Verdict("la souris ailleurs : plus de racines", !_parois.Visible);
 		}
 
 		// La parcelle de la tuile la plus loin de toute plante à l'écran, celles de devant comptant

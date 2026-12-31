@@ -38,7 +38,7 @@ namespace Symbiose
 		private static readonly string[] OrdreTores =
 		{
 			"terre_fine", "sable_gravier", "herbe_rase", "feuilles_mortes", "paille", "brf",
-			"aiguilles", "neige", "craquele", "sable_fin",
+			"aiguilles", "neige", "craquele", "sable_fin", "terre_motteuse",
 		};
 		/// <summary>Étage d'une géométrie dans `Jeu.Tores`.</summary>
 		public static int Couche(string geometrie) => System.Array.IndexOf(OrdreTores, geometrie);

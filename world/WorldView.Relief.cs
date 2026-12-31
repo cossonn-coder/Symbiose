@@ -58,6 +58,7 @@ namespace Symbiose
 			public readonly Color Flanc;
 			public readonly List<ReliefPlot> Plots = new();
 			public float[] Rises;
+			public float[] Remuee;    // trou (cm, négatif) ou tas (px, positif), cf. RemueeEn
 			public float RiseMax;     // le plus haut de la tuile (px) : borne la recherche de PointSol
 			public int Rows, Cols;    // Plots est rangé ligne par ligne : parcelle (r, c) = r * Cols + c
 			public Vector2 Origine;   // coin monde (cm) de la tuile : UV du tapis (SOL EN SPLATS ③)
@@ -108,7 +109,7 @@ namespace Symbiose
 		// plat sans humus (démo, binaire ancien) reste au niveau du sol, aucun crash.
 		private float EpaisseurPxAt(string tile, int r, int c)
 			=> (GridCmAt(_altitudeCm, tile, r, c) + GridCmAt(_epaisseurCm, tile, r, c))
-			   * PxPerCmZ * ReliefExaggeration;
+			   * PxPerCmZ * ReliefExaggeration + SurplusTas(tile, r, c);
 
 		// Lecture bornée d'une grille dense cm par tuile (altitude ou épaisseur) :
 		// 0 si le champ n'est pas encore connu ou (r,c) hors grille (repli plat).
@@ -126,7 +127,13 @@ namespace Symbiose
 		// la position LOCALE (lx, ly) cm dans `tile`. Résout le plot-foyer
 		// (floor(/PlotCm)), comme le moteur. Partie C — même conversion que le sol.
 		private float ReliefRisePx(string tile, float lxCm, float lyCm)
-			=> EpaisseurPxAt(tile, (int)(lyCm / PlotCm), (int)(lxCm / PlotCm));
+		{
+			int r = (int)(lyCm / PlotCm), c = (int)(lxCm / PlotCm);
+			float rise = EpaisseurPxAt(tile, r, c), tas = RemueeEn(tile, r, c, rise);
+			if (tas <= 0f) return rise;
+			float dx = Mathf.Abs(lxCm / PlotCm - c - 0.5f), dy = Mathf.Abs(lyCm / PlotCm - r - 0.5f);
+			return HauteurButte(rise, tas, 2f * Mathf.Max(dx, dy));   // sur la pente du tas
+		}
 
 		/// <summary>Offset de relief (px, vers le HAUT) au plot (r,c) d'une tuile —
 		/// accesseur public pour les calques de sol qui doivent se poser SUR la
@@ -187,21 +194,23 @@ namespace Symbiose
 			{
 				int n = tuile.Plots.Count;
 				bool change = tuile.Rises == null || tuile.Rises.Length != n;
-				if (change) tuile.Rises = new float[n];
+				if (change) { tuile.Rises = new float[n]; tuile.Remuee = new float[n]; }
 				tuile.RiseMax = 0f;
 				for (int i = 0; i < n; i++)
 				{
 					var p = tuile.Plots[i];
 					float rise = EpaisseurPxAt(p.Tile, p.R, p.C);
 					if (rise != tuile.Rises[i]) { tuile.Rises[i] = rise; change = true; }
+					float remuee = RemueeEn(p.Tile, p.R, p.C, rise);
+					if (remuee != tuile.Remuee[i]) { tuile.Remuee[i] = remuee; change = true; }
 					tuile.RiseMax = Mathf.Max(tuile.RiseMax, rise);
 				}
 				if (change) tuile.Noeud.Mesh = TapisSol.Actif ? MaillageTuileTapis(tuile) : MaillageTuile(tuile);
 			}
 		}
 
-		// Émet les triangles d'une tuile dans l'ORDRE DE PEINTURE d'avant T2 :
-		// pour chaque plot (ordre de BuildGround), le flanc PUIS le dessus.
+		// Émet les triangles d'une tuile dans l'ORDRE DE PEINTURE : du fond vers l'avant
+		// dans la vue courante (OrdrePeinture), pour chaque plot le flanc PUIS le dessus.
 		private static readonly SolMaillage _maillageReutilise = new();
 
 		private static ArrayMesh MaillageTuile(SolTuile tuile)
@@ -209,7 +218,7 @@ namespace Symbiose
 			const float hw = TileWPx / 2f, hh = TileHPx / 2f;
 			var m = _maillageReutilise;   // fil principal seul (PERF VUE ④)
 			m.Vider();
-			for (int i = 0; i < tuile.Plots.Count; i++)
+			foreach (int i in OrdrePeinture(tuile))
 			{
 				var p = tuile.Plots[i];
 				float rise = tuile.Rises[i];

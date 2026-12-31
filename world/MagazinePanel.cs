@@ -89,10 +89,21 @@ namespace Symbiose
 			var titre = new Label { Text = "Catalogue d'objets (livrés à la boîte aux lettres)" };
 			titre.AddThemeFontSizeOverride("font_size", 22);
 			Contenu.AddChild(titre);
+			bool arbres = false;
 			foreach (var ov in objets)
 			{
 				var o = ov.AsGodotDictionary();
 				string cle = o["objet"].AsString();
+				// Les jeunes arbres viennent en dernier : leur propre rubrique, et le conseil du pont.
+				if (o["type"].AsString() == "jeune_arbre" && !arbres)
+				{
+					arbres = true;
+					Contenu.AddChild(new HSeparator());
+					var rubrique = new Label { Text = "Jeunes arbres de deux ans, livrés en pot" };
+					rubrique.AddThemeFontSizeOverride("font_size", 22);
+					Contenu.AddChild(rubrique);
+					Contenu.AddChild(new Label { Text = o["conseil"].AsString() });
+				}
 				string rachat = o["rachat"].AsBool() ? " — remplacer l'ancien" : "";
 				var b = new Button
 				{

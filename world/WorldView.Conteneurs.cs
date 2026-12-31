@@ -116,9 +116,7 @@ namespace Symbiose
 		{
 			foreach (var c in _containers)
 			{
-				if (IsInstanceValid(c.Node)) c.Node.QueueFree();
-				foreach (var pr in c.Plants)
-					if (IsInstanceValid(pr)) pr.QueueFree();
+				if (IsInstanceValid(c.Node)) c.Node.QueueFree();   // ses plantes partent avec lui
 			}
 			_containers.Clear();
 
@@ -166,7 +164,7 @@ namespace Symbiose
 				// Plante(s) du mini-sol → PlantRenderer ancré autour du centre du
 				// conteneur (offset local − demi-grille, projeté en OFFSET → tourne
 				// avec la vue). On réutilise le diff/rendu PlantRenderer standard.
-				var plantNodes = BuildContainerPlants(ct, cx, cy, rows, cols, z);
+				var plantNodes = BuildContainerPlants(node, ct, cx, cy, rows, cols);
 				_containers.Add((idx, id, cx, cy, node, plantNodes,
 								 ReadInfo(ct, kind, substrat, volume, fondOuvert)));
 				idx++;
@@ -178,8 +176,11 @@ namespace Symbiose
 		// la position MONDE de la plante = centre du conteneur + offset de cellule.
 		// Pas de fondu (reconstruction pleine) ; pas de diff par clé (les conteneurs
 		// sont peu nombreux → on recrée). Tolérant à un conteneur sans plante.
-		private List<PlantRenderer> BuildContainerPlants(GDict ct, float cx, float cy,
-														 int rows, int cols, int z)
+		// 📖 Les plantes sont ENFANTS du pot, le pied posé sur sa terre : l'YSort trie le pot et elles
+		// d'un bloc, sur le pied du pot. Posées au niveau du sol, elles se peignaient devant lui
+		// (PETITS CORRECTIFS ⑥).
+		private List<PlantRenderer> BuildContainerPlants(ContainerStructure pot, GDict ct, float cx, float cy,
+														 int rows, int cols)
 		{
 			var nodes = new List<PlantRenderer>();
 			if (!ct.ContainsKey("plants")) return nodes;
@@ -194,16 +195,13 @@ namespace Symbiose
 				// mini-sol − centre de la grille). Local : x=c·50+25, y=r·50+25.
 				float lx = (float)p["x_cm"].AsDouble() - cols * PlotCm / 2f;
 				float ly = (float)p["y_cm"].AsDouble() - rows * PlotCm / 2f;
-				Vector2 worldPos = WorldToScreen(cx, cy)
-					+ WorldToScreenOffset(lx, ly);
 
 				var renderer = new PlantRenderer
 				{
-					Position = worldPos,
-					ZIndex = z,   // même plan que son conteneur (D112 ②)
+					Position = WorldToScreenOffset(lx, ly) - new Vector2(0f, pot.SurfaceCm * PxPerCmZ),
 					Name = $"potplant_{_plantSeq++}",
 				};
-				_objects.AddChild(renderer);
+				pot.AddChild(renderer);
 				renderer.SetStructure(structure);
 				renderer.SetWindAnchor(cx + lx, cy + ly, 1f);   // onde de vent (T3)
 				// Squelette si morte (le snapshot conteneur n'expose pas `stade_mort`

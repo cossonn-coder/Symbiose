@@ -60,6 +60,12 @@ def offre(game_state: dict) -> list[dict]:
              "rachat": False, "conseil": CONSEIL} for cle in PERENNIAL_CATALOGUE]
 
 
+def nom_article(article: dict) -> str:
+    """Le nom d'un article dans les phrases du joueur : « chêne », pas la clé `chene`."""
+    return (PERENNIAL_CATALOGUE[article["objet"]].name.lower() if article["type"] == TYPE_COLIS
+            else article["objet"])
+
+
 # --- Où poser le pot --------------------------------------------------------------
 def _dist2_segment(x: float, y: float, a, b) -> float:
     """Carré de la distance au segment [a, b], parallèle à un axe (le chemin l'est)."""

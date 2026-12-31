@@ -106,34 +106,37 @@ namespace Symbiose
 		}
 
 		// Maillage d'une tuile en mode tapis : pour chaque plot, flanc (2 faces) puis dessus.
-		private static ArrayMesh MaillageTuileTapis(SolTuile tuile)
+		private ArrayMesh MaillageTuileTapis(SolTuile tuile)
 		{
 			const float hw = TileWPx / 2f, hh = TileHPx / 2f;
 			var m = _maillageReutilise;   // fil principal seul (PERF VUE ④)
 			m.Vider();
 			Color blanc = Colors.White;
-			for (int i = 0; i < tuile.Plots.Count; i++)
+			foreach (int i in OrdrePeinture(tuile))
 			{
 				var p = tuile.Plots[i];
-				float rise = tuile.Rises[i];
+				float rise = tuile.Rises[i], remuee = tuile.Remuee[i];
+				float bloc = rise - Mathf.Max(0f, remuee);   // sous un tas, le sol d'avant
 				Vector2 b = p.BaseScreen;
-				if (rise != 0f)
+				if (bloc > 0f)
 				{
 					// UV = (−1 − face − 2 × n° de plot, profondeur sous l'arête du dessus) ; arête = 0.
 					// Le n° de plot (64 par rang) laisse le flanc foncer avec la terre mouillée du dessus.
 					float g = -1f - 2f * (64 * p.R + p.C), d = g - 1f;   // face gauche, face droite
 					Vector2 w = b + new Vector2(-hw, 0f), s = b + new Vector2(0f, hh), e = b + new Vector2(hw, 0f);
-					Vector2 up = new(0f, -rise);
-					m.AjouterQuad(w + up, s + up, s, w, new(g, 0f), new(g, 0f), new(g, rise), new(g, rise), blanc);
-					m.AjouterQuad(s + up, e + up, e, s, new(d, 0f), new(d, 0f), new(d, rise), new(d, rise), blanc);
+					Vector2 up = new(0f, -bloc);
+					m.AjouterQuad(w + up, s + up, s, w, new(g, 0f), new(g, 0f), new(g, bloc), new(g, bloc), blanc);
+					m.AjouterQuad(s + up, e + up, e, s, new(d, 0f), new(d, 0f), new(d, bloc), new(d, bloc), blanc);
 				}
 				// Dessus : les 4 coins MONDE du plot, projetés et remontés du relief.
 				float x0 = tuile.Origine.X + p.C * PlotCm, y0 = tuile.Origine.Y + p.R * PlotCm;
 				float x1 = x0 + PlotCm, y1 = y0 + PlotCm;
+				if (remuee > 0f) { EmettreTas(m, p, new Vector2(x0 + x1, y0 + y1) / 2f, rise, remuee); continue; }
 				Vector2 h = new(0f, -rise);
 				m.AjouterQuad(WorldToScreen(x0, y0) + h, WorldToScreen(x1, y0) + h,
 					WorldToScreen(x1, y1) + h, WorldToScreen(x0, y1) + h,
 					new(x0, y0), new(x1, y0), new(x1, y1), new(x0, y1), blanc);
+				if (remuee < 0f) EmettreTrou(m, tuile, p, rise, -remuee);
 			}
 			return m.Construire();
 		}

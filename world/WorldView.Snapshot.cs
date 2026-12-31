@@ -141,6 +141,7 @@ namespace Symbiose
 			ApplyCeinture(snap.ContainsKey("ceinture")
 				? snap["ceinture"].AsGodotArray() : null);
 
+			LireTerreRemuee(snap);   // trous et tas : dessinés avec le relief (PETITS CORRECTIFS ⑥)
 			if (snap.ContainsKey("altitude"))
 				ApplyAltitude(snap["altitude"].AsGodotDictionary());
 			if (snap.ContainsKey("epaisseur"))
@@ -391,7 +392,7 @@ namespace Symbiose
 						? snap["eau_surface"].AsGodotDictionary() : null,
 					snap.ContainsKey("marais")
 						? snap["marais"].AsGodotDictionary() : null,
-					_origins);
+					_origins, _trousDeMare);
 			if (_puddleLayer != null) _tapisSol?.SetEau(_puddleLayer.PlotsAuSol());   // SOL EN SPLATS ④
 
 			if (snap.ContainsKey("litiere"))

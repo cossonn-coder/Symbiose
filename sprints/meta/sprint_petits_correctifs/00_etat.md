@@ -1,5 +1,5 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 05 codés le 2026-12-31, reste le 06.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Les neuf tronçons sont codés le 2026-12-31. Reste l'essai de Nico (« Points F5 pour Nico »).**
 
 | Tronçon | Golden | État |
 |---|---|---|
@@ -11,10 +11,10 @@
 | `04c_deplacer_la_terre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04d_terre_dans_la_brouette.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `05_vue_clic.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
-| `06_vue_trou_et_arbre.md` | inchangé | à faire |
+| `06_vue_trou_et_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`06_vue_trou_et_arbre.md`** (lire aussi « Pour le 06 » des tronçons 03, 04, 04 b, 04 c, 04 d et 05). Les deux questions du 04 sont tranchées par Nico et codées au 04 b. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Tout est codé, rien n'est commité pour le 06. Golden : `5c8dec87…`. **Clôture à faire** : fermer D210 (a), D201 (k), D209 (b) ; ouvrir la dette « le mélange de la brouette ne change que le relief » ; mettre à jour `BACKLOG.md` et `journal.md` ; donner à Nico les « Points F5 pour Nico » et les « À trancher par Nico », plus bas.
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -164,6 +164,71 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Autres bancs** : `--trou` passe, après un changement : il visait le coin du losange, que la terre haute de devant recouvre, et ce coin désigne maintenant cette terre. Plan `gestes_lisibles` : 24 gestes sur 25, comme avant ; `recolter` était déjà refusé (fruits pas mûrs).
 - **Ce qui change pour le joueur** : le dessin du trou se referme quand la bêche passe sur le bord avant du trou, là où la terre de devant le recouvre. Avant, il restait ouvert alors que le clic visait ailleurs.
 - **Pour le 06** : (1) un tas de 60 cm perd son sommet dans les vues 1 à 3 (écart 2) : à corriger dans `BuildGround` si le tas doit s'y lire. `PointSol` lit `Plots` au rang `r * Cols + c` et suppose cet ordre de peinture : changer l'un oblige à changer l'autre, et `--clic` doit repasser. (2) Pots, compost, tuteurs et supports sont dessinés au niveau 0 : sur un tas de 60 cm, ils paraissent ~12 px internes trop bas. L'arbre en pot est concerné. (3) `PointDessine(w)` donne le point écran d'un point posé sur la terre ; un banc qui clique passe par `PointACliquer`. (4) Le trou dessiné en permanence doit être recouvert par la terre haute de devant, comme le sol, sinon on verra un trou là où le clic prend la voisine.
+
+## Tronçon 06, fait (2026-12-31)
+- **Fait** : trous et tas toujours dessinés, bêche en main ou non, à tous les zooms (`world/WorldView.TerreRemuee.cs`, neuf). Magazine : les 13 jeunes arbres dans leur rubrique, avec le conseil de plantation et leurs noms français. Golden inchangé, pont inchangé (0.6.70). `dotnet build` sans avertissement.
+- **Écart 1, pas de calque neuf** : trou et tas sont des triangles du maillage du sol, posés au rang de leur parcelle. La terre haute de devant les cache donc comme elle cache le sol, et le clic, qui suit ce maillage, reste juste. Un calque posé par-dessus aurait montré des trous là où le clic prend la voisine. Aucune prise de texture de plus : `terre_motteuse` entre dans le tableau existant. Refait seulement si le registre, le relief ou la vue change.
+- **Trou** : deux parois au fond, hautes de la profondeur ouverte, plafonnées à 30 cm ; pas de paroi entre deux trous voisins. Bêche en main au survol, `ParoisTrou` prend la place, comme avant. L'eau s'étale au fond, sans dire si elle est haute ou basse.
+- **Mare** : un trou au champ `mare` est dessiné avec la mare, même à sec.
+- **Tas** : à sa vraie hauteur, alors que le reste du relief est dessiné à moitié. À la même échelle que le sol, 15 cm ne se voyaient pas.
+- **Ordre de peinture corrigé** : dans les vues 1 à 3, la parcelle de derrière était peinte sur le haut de celle de devant. Chaque tuile se peint maintenant du fond vers l'avant dans les quatre vues ; `PointSol` suit le même ordre.
+- **Écart 2, plantes en pot** : elles étaient dessinées au niveau du sol, devant leur pot, tronc sur la terre cuite. Elles sont maintenant posées sur la terre du pot (enfants du nœud pot). Vaut pour tous les pots et bacs, pas seulement l'arbre.
+- **Écart 3, moteur** : « chene commandé » devient « chêne commandé » (`nom_article`, `sim/jeune_arbre.py`). Messages seuls.
+- **Banc `ToutPosseder`** : il ne commande plus les jeunes arbres.
+- **Bancs** [graine 42, une partie chacun] : `--terre` (neuf, `WorldView.BancTerre.cs`) : vrai trou et son tas ; berge gagnée par la mare en 5 semaines ; trou d'argile en eau après 21 semaines ; pommier commandé, reçu en pot, repiqué par deux vrais clics. `--clic` : dans les quatre vues, 0 point à côté sur ~29 400 [un tous les 4 px], relief du jardin puis tas de 60 cm. `--trou NE,E,SE` et `--brouette` : aucun échec. Seize prises de texture simulées (`tools/seize_prises.c`) : mêmes images à l'œil.
+- **Tests Python** : golden, `test_jeune_arbre` 23 sur 23, `test_catalogue_objets` 46 sur 46, `test_tonne` 50 sur 50, `test_etabli` 58 sur 58, `test_brouette` 41 sur 41, `test_accroche_pont`. Pont : 528 sur 528. Les autres suites n'ont pas été relancées : le moteur n'a changé que par ces messages.
+- **À l'œil** (`planche/`) : le trou se lit dès ×4, et encore à ×1. Son eau aussi. Le tas de 15 cm est ce qui se lit le moins bien : à ×4 on voit une terre sombre et sans fissures, le bombé ne vient qu'à ×8.
+- **Défauts restants** : (1) à l'automne et en hiver, les feuilles mortes recouvrent le tas et une partie du trou. (2) Une branche ou un caillou tombé sur la parcelle est dessiné au fond du trou, en entier. (3) Un tas de 60 cm cache la parcelle derrière lui : 140 à 146 centres couverts sur 1188 quand une parcelle sur sept porte un tel tas [tas forgés] ; il faut tourner la vue. (4) Pots, composts et tuteurs restent dessinés au niveau 0 : sur un tas, ils paraissent enfoncés. (5) L'arbre en pot garde ses feuilles vertes l'hiver : le pot n'a pas de saison dans le moteur ; repiqué, il les perd aussitôt.
+- **Taille** : `WorldView.Snapshot.cs` reste à 318 lignes de code, en zone de vigilance (317 avant). Les deux fichiers neufs sont sous 160.
+
+## Points F5 pour Nico (tronçons 01 à 06)
+**Le trou et sa terre**
+1. Creuse une parcelle à la bêche, puis range la bêche. Le trou reste visible, avec un tas de terre à côté. Le vois-tu bien à ×4 ? Le tas ressemble-t-il à de la terre ?
+2. Creuse une parcelle où poussent de petites plantes. Elles disparaissent.
+3. Creuse au pied d'un gros arbre. La bêche refuse et dit pourquoi, sans prendre de Vigueur.
+4. Tourne la vue quatre fois autour d'un trou. Il reste un trou dans chaque vue.
+5. Creuse sur la tuile d'argile (E) et laisse passer l'automne. L'eau finit par venir au fond.
+6. Laisse un trou ouvert plusieurs saisons. Il devient moins profond. Le rythme te plaît-il ?
+7. Bêche en main, clique le tas, puis clique ailleurs sur la même tuile. La terre a changé de place.
+8. Verse un tas dans un trou. Le trou se rebouche.
+
+**La mare**
+9. Creuse le bord de la mare, plusieurs coups si besoin, et laisse passer quelques semaines. L'eau gagne le trou, la mare est plus grande.
+10. Verse deux pelletées dans la mare. À cet endroit, elle n'a plus d'eau une bonne partie de l'année.
+11. L'été, regarde l'argile loin de la mare. Plus de moustiques là où il n'y a plus d'eau ; il en reste à la mare.
+
+**La brouette**
+12. Bêche en main, clique un tas puis la brouette. Elle se charge.
+13. Clique la brouette puis une parcelle d'une autre tuile. La terre s'y pose.
+14. Charge du sable, puis de la terre. En passant la souris dessus, le bandeau dit le mélange.
+
+**Le clic**
+15. Passe la souris sur une terre haute ou sur un tas, dans les quatre vues. Le losange est bien sur la terre que tu montres, et le geste tombe là.
+
+**Le jeune arbre et la maîtrise**
+16. Ouvre le Magazine et descends. Les treize jeunes arbres ont leur rubrique. Commandes-en un.
+17. La semaine suivante, prends le colis à la boîte. L'arbre est là, planté dans son pot.
+18. Choisis « repiquer », clique le pot, puis une parcelle claire. L'arbre est en terre.
+19. Regarde tes autres pots et tes bacs. Les plantes sortent bien de la terre du pot.
+20. Sème des fraisiers et mène-les jusqu'au fruit. La maîtrise du fraisier dépasse le palier 2. Compte de 35 à 85 semaines [3 parties].
+21. Si un arbre venu tout seul arrive à maturité, la fiche « succession » s'ouvre. C'est long : 6 à 8 ans dans mes essais [3 parties].
+
+## À trancher par Nico
+Rien ici n'est accepté : ce sont mes choix, les plus simples.
+1. **Le cercle de mottes** qui restait six semaines autour d'un trou n'est plus dessiné : le trou et son tas le remplacent. C'est un effet retiré.
+2. **Le tas à sa vraie hauteur**, deux fois plus haut que le reste du relief ne l'est à l'écran. Un très gros tas cache la parcelle derrière.
+3. **Les parois du trou s'arrêtent à 30 cm** à l'écran, même si le trou est plus profond.
+4. **L'eau d'un trou** couvre tout le fond, qu'il y en ait peu ou beaucoup.
+5. **Les feuilles mortes** tombent aussi sur le tas et dans le trou, et les cachent en partie. Faut-il les en écarter ?
+6. **Pots, composts et tuteurs posés sur un tas** paraissent enfoncés. À corriger, ou est-ce rare ?
+7. **Un gros arbre arrête la bêche** au lieu de disparaître.
+8. **La brouette offre 12 places** : sans terre dedans, tous les outils y tiennent, on ne choisit plus.
+9. **Charger et verser la brouette coûtent chacun une pelletée** de Vigueur (15 au départ).
+10. **Une parcelle de la mare remontée à 12 cm** ne reçoit plus l'eau de la nappe.
+11. **Un trou sur une bosse ne se referme jamais**, faute de terre plus haute autour.
+12. **« L'autre maîtrise » est « succession »**, dont la fiche ne parle que d'herbes.
+13. **Un fruit mûri avant le palier 2** n'use pas la preuve de la plante, qui pourra compter plus tard.
+14. **Le pot de 200 L reste au joueur** une fois l'arbre planté.
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
 - **Cause, relue au code** : `_eau_stagnante_grid` et `_mare_habitat_grid` (`data/code/fields/population/resources.py`) lisent `marais_memory`. Cette mémoire monte et descend de 5 % par semaine (`MARAIS_LERP`, `fields/ecofields/constants.py`) ; un hiver de flaques suffit donc à la charger.

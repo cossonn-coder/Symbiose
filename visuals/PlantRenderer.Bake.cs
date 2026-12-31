@@ -66,7 +66,8 @@ namespace Symbiose
 			get
 			{
 				if (_empriseSale) { _emprise = StraightBounds(); _empriseSale = false; }
-				return new Rect2(Position + _emprise.Position, _emprise.Size);
+				Vector2 pot = GetParent() is ContainerStructure c ? c.Position : Vector2.Zero;   // enfant de son pot
+				return new Rect2(pot + Position + _emprise.Position, _emprise.Size);
 			}
 		}
 

@@ -12,6 +12,7 @@
 //     les plots qui les partagent → le shader voit un champ CONTINU, le dégradé eau
 //     profonde → vase ne suit plus la grille des plots. RIVE de vase (trait littéral)
 //     sur les arêtes qui ne touchent pas la mare.
+//     Un trou de bêche GAGNÉ par la mare en est, même à sec et sans tourbe encore.
 //   · BERGE = plot marécageux (voile de tourbe) hors mare, voisin (8-connexité) d'un
 //     plot de mare → terre humide (rampe `vase`), piquée de mousse (sphaigne).
 //   · Snapshot 0.6.1 (lame absente) : ancienne règle (installé ET flaque exportée).
@@ -60,7 +61,7 @@ namespace Symbiose
 
 		// Après lecture des deux blocs : les plots de mare quittent _flaques/_marais ;
 		// un plot marais voisin d'une mare passe de _marais à _berge.
-		private void ClasserMare()
+		private void ClasserMare(HashSet<(string Tile, int R, int C)> gagnes, Dictionary<string, Vector2> origins)
 		{
 			_mareIdx.Clear();
 			bool lameExportee = false;
@@ -83,6 +84,16 @@ namespace Symbiose
 						m.Lame = w.Depth * LameMax;
 						_mareIdx[(w.TileId, w.R, w.C)] = m;
 					}
+			foreach (var (tuile, r, c) in gagnes)
+			{
+				if (_mareIdx.ContainsKey((tuile, r, c)) || !origins.TryGetValue(tuile, out Vector2 o)) continue;
+				// Le marais dit lame et glace ; sinon la flaque dit la lame ; sinon il est à sec.
+				Wet w = MakeWet(tuile, o, r, c, 0f, true);
+				bool Ici(Wet x) => x.TileId == tuile && x.R == r && x.C == c;
+				if (_marais.FindIndex(Ici) is var m and >= 0 && _marais[m].Lame >= 0f) w = _marais[m];
+				else if (_flaques.FindIndex(Ici) is var f and >= 0) w.Lame = _flaques[f].Depth * LameMax;
+				_mareIdx[(tuile, r, c)] = w;
+			}
 			if (_mareIdx.Count == 0) return;
 			_flaques.RemoveAll(w => _mareIdx.ContainsKey((w.TileId, w.R, w.C)));
 			_marais.RemoveAll(w => _mareIdx.ContainsKey((w.TileId, w.R, w.C)));

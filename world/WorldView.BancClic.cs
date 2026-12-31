@@ -68,30 +68,50 @@ namespace Symbiose
 		{
 			var s = snap.Duplicate();
 			var alt = s["altitude"].AsGodotDictionary().Duplicate(true);
+			GDict tas = new(), trous = new();   // les mêmes parcelles sont de vrais tas et de vrais trous
 			foreach (var k in alt.Keys)
 			{
+				Godot.Collections.Array ta = new(), tr = new();
+				tas[k] = ta;
+				trous[k] = tr;
 				var g = alt[k].AsGodotArray();
 				for (int r = 0; r < g.Count; r++)
 				{
 					var ligne = g[r].AsGodotArray();
 					for (int c = 0; c < ligne.Count; c++)
-						if ((3 * r + 5 * c) % 7 is var m && m < 2) ligne[c] = m == 0 ? 60.0 : 0.0;
+						if ((3 * r + 5 * c) % 7 is var m && m < 2)
+						{
+							ligne[c] = m == 0 ? 60.0 : 0.0;
+							if (m == 0) ta.Add(new Godot.Collections.Array { r, c, 60.0 });
+							else tr.Add(new Godot.Collections.Array { r, c, 15.0, r, c, false });
+						}
 				}
 			}
 			s["altitude"] = alt;
+			s["tas_de_terre"] = tas;
+			s["trous"] = trous;
 			return s;
 		}
 
 		// --- Le juge ---------------------------------------------------------------------------
 
 		// Sommets (triangles, dans l'ordre de peinture) d'une tuile, et le rang de parcelle de chacun :
-		// une parcelle à plat émet 6 sommets (le dessus), une parcelle haute 18 (deux flancs, dessus).
-		private static (SolTuile T, Vector2[] S, int[] Rang) MaillagePeint(SolTuile t)
+		// 6 sommets par quadrilatère, dans l'ordre de peinture : le dessus et, si le sol est haut, deux
+		// flancs ; un tas : ses huit pentes et son dessus ; un trou, en plus : son fond et ses parois.
+		private (SolTuile T, Vector2[] S, int[] Rang) MaillagePeint(SolTuile t)
 		{
 			// Godot rend les sommets d'un maillage 2D en 3D (z = 0).
 			var s = t.Noeud.Mesh.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Vertex].AsVector3Array().Select(v => new Vector2(v.X, v.Y)).ToArray();
 			var rang = new List<int>();
-			for (int i = 0; i < t.Plots.Count; i++) rang.AddRange(Enumerable.Repeat(i, t.Rises[i] != 0f ? 18 : 6));
+			foreach (int i in OrdrePeinture(t))
+			{
+				float remuee = t.Remuee[i];
+				var p = t.Plots[i];
+				bool Creux(int dr, int dc) => RemueeEn(p.Tile, p.R + dr, p.C + dc, 0f) < 0f;
+				int quads = (t.Rises[i] - Mathf.Max(0f, remuee) > 0f ? 2 : 0)
+					+ (remuee > 0f ? 9 : 1) + (remuee < 0f ? 1 + (Creux(0, -SensX) ? 0 : 1) + (Creux(-SensY, 0) ? 0 : 1) : 0);
+				rang.AddRange(Enumerable.Repeat(i, quads * 6));
+			}
 			if (rang.Count != s.Length) throw new System.Exception($"maillage {s.Length} sommets, {rang.Count} attendus");
 			return (t, s, rang.ToArray());
 		}

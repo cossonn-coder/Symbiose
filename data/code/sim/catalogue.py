@@ -117,11 +117,12 @@ def commander(game_state: dict, player: str, objet: str) -> tuple[bool, str]:
                    None)
     if article is None:
         return False, f"{objet} : pas au catalogue (ou déjà commandé)"
+    nom = jeune_arbre.nom_article(article)
     if vigueur.spend(game_state, player, article["cout_vigueur"], travail=False) < 1.0:
-        return False, f"{objet} : trop las pour passer commande"
+        return False, f"{nom} : trop las pour passer commande"
     etat(game_state, player)["en_route"].append(
         {"objet": objet, "type": article["type"]})
-    return True, f"{objet} commandé — le colis arrivera la semaine prochaine"
+    return True, f"{nom} commandé — le colis arrivera la semaine prochaine"
 
 
 def livrer_colis(game_state: dict) -> None:
@@ -169,6 +170,7 @@ def prendre_colis(game_state: dict, player: str) -> tuple[bool, str, list[str]]:
     if not b or not b["colis"]:
         return False, "pas de colis dans la boîte", []
     pris = [a["objet"] for a in b["colis"]]
+    noms = [jeune_arbre.nom_article(a) for a in b["colis"]]
     for article in b["colis"]:
         if article["type"] == "outil":
             _recevoir_outil(game_state, player, article["objet"])
@@ -181,4 +183,4 @@ def prendre_colis(game_state: dict, player: str) -> tuple[bool, str, list[str]]:
             mulch_stock(game_state)[spec["nature"]] += spec["dose"]
     b["colis"] = []
     evaluer_deblocages(game_state, player)
-    return True, "colis pris : " + ", ".join(pris), pris
+    return True, "colis pris : " + ", ".join(noms), pris

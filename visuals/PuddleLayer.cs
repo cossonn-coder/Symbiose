@@ -100,9 +100,11 @@ namespace Symbiose
 		/// <summary>Applique les blocs `marais` (0.5.27) PUIS `eau_surface` (0.5.18)
 		/// d'un snapshot. Reconstruction simple (inerte entre snapshots, pas de
 		/// diff/fondu à tenir) ; `origins` = origin_cm par tuile (cache partagé).
-		/// L'un ou l'autre bloc peut être absent (snapshot ancien) → liste vide.</summary>
+		/// L'un ou l'autre bloc peut être absent (snapshot ancien) → liste vide.
+		/// `gagnes` = trous de bêche que la mare a pris (WorldView.TerreRemuee.cs).</summary>
 		public void SetWater(GDict eauSurface, GDict marais,
-							 Dictionary<string, Vector2> origins)
+							 Dictionary<string, Vector2> origins,
+							 HashSet<(string Tile, int R, int C)> gagnes)
 		{
 			_flaques.Clear();
 			_marais.Clear();
@@ -144,7 +146,7 @@ namespace Symbiose
 						_flaques.Add(MakeWet(tileId, o, r, c, lame, false));
 					}
 				}
-			ClasserMare();
+			ClasserMare(gagnes, origins);
 			QueueRedraw();
 		}
 

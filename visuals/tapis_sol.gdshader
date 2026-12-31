@@ -20,6 +20,9 @@
 // UV des sommets du DESSUS = coordonnées MONDE (cm, non tournées) ; celles d'un
 // FLANC = (−1 − face − 2 × (64 × rang + colonne), profondeur sous l'arête en px ×1),
 // face 0 = gauche, 1 = droite.
+// COULEUR de sommet = consigne (WorldView.TerreRemuee.cs), blanc = rien : G = tons d'ombre en
+// quarts ; B = 0,5 terre nue (fond d'un trou), 0 terre en mottes (tas), sans herbe, litière, paillis
+// ni fentes ; R et A = alors la ligne et la colonne de la parcelle, dont on lit l'eau.
 // Déterministe (hash ; seule horloge : les ronds de pluie ④), purement visuel : golden non concerné.
 
 shader_type canvas_item;
@@ -60,6 +63,7 @@ const int COUCHE_AIGUILLES = 6;
 const int COUCHE_NEIGE = 7;
 const int COUCHE_CRAQUELE = 8;
 const int COUCHE_SABLE = 9;
+const int COUCHE_MOTTES = 10;
 
 const float SEUIL = 0.3;
 const float SEUIL_ECLAT = 0.8;
@@ -83,7 +87,7 @@ void vertex() {
 void fragment() {
 	int code;
 	int pal;
-	int decalage = 0;   // flanc : un ton plus sombre (le pas du relief reste lisible, D57)
+	int decalage = -int(round((1.0 - v_mod.g) * 4.0));   // ombre demandée par le sommet
 	if (UV.x < 0.0) {
 		// FLANC : bande vue de face, cisaillée (profondeur sous l'arête), colonnes
 		// continues d'un plot à l'autre (abscisse écran), face droite = 2ᵉ bande.
@@ -96,21 +100,24 @@ void fragment() {
 		pal = texelFetch(carte_q, plot, 0).a > 0.5 ? pal_mouille : pal_terre;   // fonce avec son dessus
 		// Le flanc du sable sec pâlit aussi (DEC-66) : brun, il encadrait chaque parcelle comme une dalle.
 		if (couche_terre == COUCHE_SABLE && texelFetch(carte_e, plot, 0).b > SEUIL_FENTE) pal = pal_sec;
-		decalage = -1;
+		decalage -= 1;   // flanc : un ton plus sombre (le pas du relief reste lisible, D57)
 	} else {
+		bool nue = v_mod.b < 0.75;
 		vec2 monde = UV;
 		ivec2 t = texel_tore(monde);
-		vec2 plot = (monde - origine_cm) / PLOT_CM;
+		vec2 plot = nue ? round(v_mod.ar * 255.0) + 0.5 : (monde - origine_cm) / PLOT_CM;
 		vec4 q = texture(carte_q, plot / taille_plots);
 		ivec4 c = ivec4(round(texelFetch(carte_c,
 			clamp(ivec2(floor(plot)), ivec2(0), ivec2(taille_plots) - 1), 0) * 255.0));
-		code = octet_code(texelFetch(tores, ivec3(t, couche_terre), 0));
+		code = octet_code(texelFetch(tores, ivec3(t, v_mod.b < 0.25 ? COUCHE_MOTTES : couche_terre), 0));
 		pal = pal_terre;
 		float h = float((code >> 4) & 7) / 4.0;
 		vec4 e = texture(carte_e, plot / taille_plots);
+		if (nue && couche_terre != COUCHE_SABLE) e.b = 0.0;   // une terre remuée ne se fend pas
+		if (nue && v_mod.b > 0.25 && e.r > 0.004) e.r = 1.0;   // au fond d'un trou, l'eau s'étale d'un bord à l'autre
 		sous_couches(e, q.a, t, code, pal, h);   // ④ : terre mouillée, craquelé, marais, berge
 		// Couvertures, bas → haut : chaque couche mord le dessous par ses bosses.
-		for (int k = 0; k < 3; k++) {
+		for (int k = 0; k < 3 && !nue; k++) {
 			float qq = k == 0 ? q.r : (k == 1 ? q.g : q.b);
 			if (qq <= 0.004) continue;
 			vec4 m;
@@ -154,5 +161,5 @@ void fragment() {
 	}
 	ton = clamp(ton, 0, 4);
 	ivec2 px = ivec2((pal % 64) * 8 + ton, pal / 64);
-	COLOR = vec4(texelFetch(lut, px, 0).rgb, 1.0) * v_mod;
+	COLOR = vec4(texelFetch(lut, px, 0).rgb, 1.0);
 }

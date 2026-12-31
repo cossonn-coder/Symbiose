@@ -55,6 +55,17 @@ namespace Symbiose
 
 		private string Matiere() => SubstratMatiere.TryGetValue(_substrat, out var m) ? m : "terre_fine";
 
+		/// <summary>Hauteur (cm) de la terre au-dessus du pied : là où ses plantes prennent racine.</summary>
+		internal float SurfaceCm
+		{
+			get
+			{
+				if (_kind == "bac") return BacWallCm - 2f;
+				float h = StructuresSplats.Dim(RPot, "hauteurs", ClassePot());
+				return h - Mathf.Min(1.5f, 0.2f * h);
+			}
+		}
+
 		private void PotSplats(PiecesSol.Jeu j)
 		{
 			string classe = ClassePot();
@@ -64,7 +75,7 @@ namespace Symbiose
 			StructuresSplats.Poser(_passes.Lot(j.Tex), j, RPot, classe, Vector2.Zero, _ => PotTerreCuite, 1f, "arriere");
 			// Surface : disque DANS la paroi (rayon − débord de lèvre 0,9 − paroi 1 cm, structure_pot.js),
 			// 1,5 cm sous la lèvre au plus — le contrôle ② prenait −0,9 : la lèvre arrière disparaissait.
-			Vector2 s = new(0f, -(h - Mathf.Min(1.5f, 0.2f * h)) * WorldView.PxPerCmZ);
+			Vector2 s = new(0f, -SurfaceCm * WorldView.PxPerCmZ);
 			float r = levre - 1.9f;
 			var disque = new Vector2[32];
 			for (int i = 0; i < 32; i++)
@@ -139,7 +150,7 @@ namespace Symbiose
 				(0f, -H, pX), (0f, H, pX), (-H, 0f, pY), (H, 0f, pY) })
 				modules.Add((WorldView.WorldToScreenOffset(x, y), e));
 			modules.Sort((a, b) => a.Off.Y.CompareTo(b.Off.Y));
-			Vector2 up = new(0f, -(BacWallCm - 2f) * WorldView.PxPerCmZ);
+			Vector2 up = new(0f, -SurfaceCm * WorldView.PxPerCmZ);
 			var cells = new List<Vector2>();
 			for (int r = 0; r < _rows; r++)
 				for (int c = 0; c < _cols; c++)

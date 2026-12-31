@@ -89,6 +89,8 @@ namespace Symbiose
 				}
 				foreach (var t in Traces)
 				{
+					// Le trou et son tas se voient dans le sol (WorldView.TerreRemuee.cs) : pas de seconde terre.
+					if (t.Sorte == "creuser" && TapisSol.Actif) continue;
 					// Les traces au PLOT (bêche, grelinette…) se centrent sur le plot ; le
 					// pas reste au point cliqué (le moteur fournit les deux).
 					bool auPoint = t.Sorte == "pas";

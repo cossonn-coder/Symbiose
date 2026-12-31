@@ -12,9 +12,8 @@
 //
 // 📖 Pédagogie — une parcelle haute est, à l'écran, une COLONNE : son losange glissé vers le haut,
 // plus le flanc qu'il découvre. Un pixel appartient à la DERNIÈRE colonne peinte qui le couvre ;
-// on suit donc l'ordre de peinture du maillage (ligne, puis colonne), pas la profondeur. Les deux
-// coïncident dans la vue de départ, pas dans les trois autres : là, une parcelle de derrière est
-// peinte par-dessus le haut de celle de devant.
+// on suit donc l'ordre de peinture du maillage (OrdrePeinture, du fond vers l'avant). Un tas n'est
+// pas une colonne mais une butte : à ses coins on voit, et on prend, la parcelle de derrière.
 
 using Godot;
 
@@ -36,13 +35,14 @@ namespace Symbiose
 				Vector2 b = (ScreenToWorld(canvas + new Vector2(0f, tuile.RiseMax)) - tuile.Origine) / PlotCm;
 				int r0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.Y, b.Y))), r1 = Mathf.Min(tuile.Rows - 1, Mathf.FloorToInt(Mathf.Max(a.Y, b.Y)));
 				int c0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(a.X, b.X))), c1 = Mathf.Min(tuile.Cols - 1, Mathf.FloorToInt(Mathf.Max(a.X, b.X)));
-				for (int r = r0; r <= r1; r++)
-					for (int c = c0; c <= c1; c++)
+				int sx = SensX, sy = SensY;   // l'ordre de OrdrePeinture
+				for (int r = sy > 0 ? r0 : r1; r >= r0 && r <= r1; r += sy)
+					for (int c = sx > 0 ? c0 : c1; c >= c0 && c <= c1; c += sx)
 					{
-						int i = r * tuile.Cols + c;   // rang de peinture (BuildGround)
+						int i = r * tuile.Cols + c;
 						Vector2 e = canvas - tuile.Plots[i].BaseScreen;
-						float demi = hh * (1f - Mathf.Abs(e.X) / hw);   // demi-hauteur du losange à cette abscisse
-						if (demi < 0f || e.Y > demi || e.Y < -demi - tuile.Rises[i]) continue;
+						float part = Mathf.Abs(e.X) / hw, demi = hh * (1f - part);   // demi-hauteur du losange à cette abscisse
+						if (demi < 0f || e.Y > demi || -e.Y > SommetColonne(tuile.Rises[i], tuile.Remuee[i], part)) continue;
 						Vector2 p = ScreenToWorld(canvas + new Vector2(0f, Mathf.Min(tuile.Rises[i], demi - e.Y)));
 						// Le bord d'une parcelle est aussi celui de sa voisine : rester 1 mm dedans.
 						Vector2 coin = tuile.Origine + new Vector2(c, r) * PlotCm, bord = new(0.1f, 0.1f);

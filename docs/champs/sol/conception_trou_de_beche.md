@@ -48,6 +48,8 @@ Conçu avec Nico le 2026-12-31 (`sprints/meta/sprint_petits_correctifs/`). Sa de
 ## 3. Ce qui se voit
 Le trou est dessiné tant qu'il est ouvert, sans rien en main, moins profond à mesure qu'il se comble, avec son eau dedans, et son tas à côté. Racines et fils restent réservés à la bêche en main (`conception_lire_sous_terre.md`).
 
+Trous et tas font partie du maillage du sol (`world/WorldView.TerreRemuee.cs`) : la terre haute de devant les cache, et le clic tombe sur ce qu'on voit. Le tas est à sa vraie hauteur, le reste du relief à moitié. Un trou gagné par la mare est dessiné avec elle.
+
 ## 4. Eau
 Rien d'ajouté : la pluie remplit le trou sur l'argile, la terre et le sable la boivent (accepté par Nico). Mesuré avant ce sprint, parcelles en eau au moins une semaine dans l'année après un coup : argile 17 sur 18, terre 3 sur 18, sable 0 sur 12 [graines 42 et 7, une partie chacune].
 

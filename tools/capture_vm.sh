@@ -127,12 +127,15 @@
 #         aux semaines 59, 64 et 69. Verdicts `[BancReseaux]` (ÉCHEC → code 1), images DOSSIER/*.png ; SANS
 #         Movie Maker — RÉSEAUX FONGIQUES ⑤ (ex. -b full -w 0 -z 8 --reseaux)
 #     --trou LISTE  BANC DU TROU : chaque parcelle de LISTE est creusée par un vrai clic, vue à ×16 et ×8 la bêche
-#         dessus, puis sans elle (le trou garde son dessin d'avant) et relue une semaine plus tard, puis un tas déplacé en deux clics. LISTE =
+#         dessus, puis sans elle (racines et fils disparaissent, le trou reste) et relue une semaine plus tard, puis un tas déplacé en deux clics. LISTE =
 #         `TUILE` (la parcelle la plus dégagée) ou `TUILE:R:C`, séparés par des virgules ; `+eau` à la fin = arrosée d'abord. Verdicts `[BancTrou]` (ÉCHEC → code 1), images
 #         DOSSIER/trou_*.png ; SANS Movie Maker — LIRE SOUS TERRE ④ (ex. -b full -w 12 --trou NE,E+eau,O,E:4:9)
 #     --clic  BANC DU CLIC SUR TERRE HAUTE : la parcelle, la plante, le pot et le champignon dessinés sous la souris sont-ils
 #         ceux que le clic prend ? 4 vues, relief du jardin puis tas de 60 cm et trous ; juge = le maillage peint. Verdicts
 #         `[BancClic]` (ÉCHEC → code 1), images DOSSIER/clic_*.png ; SANS Movie Maker — PETITS CORRECTIFS ⑤ (ex. -b full --clic)
+#     --terre  BANC DU TROU ET DU TAS VISIBLES, et du JEUNE ARBRE : trou et tas sans rien en main, trou en eau, berge gagnée par
+#         la mare, trou à moitié comblé, 4 vues, arbre en pot puis repiqué. Verdicts `[BancTerre]` (ÉCHEC → code 1), images
+#         DOSSIER/terre_*.png ; SANS Movie Maker — PETITS CORRECTIFS ⑥ (ex. -b full --terre)
 #     --soif  BANC DE LA SOIF : chaque espèce du banc, saine puis à deux doses du signe `secheresse`, à ×2, ×4 et ×8,
 #         même cadre ; images DOSSIER/ESPECE_xN_iDOSE.png ; `--soif-especes A,B` n'en garde que quelques-unes (noms de
 #         classe) ; `--soif-cause gel` pose un autre signe, pour vérifier qu'on ne les confond pas ; SANS Movie Maker — DEC-68 (ex. -b planche_especes -w 0 -v 0 --soif ; arbres : -b houppiers)
@@ -236,13 +239,14 @@ while [ $# -gt 0 ]; do
     --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
     --trou) TROUBANC="$2"; shift 2 ;;
     --clic) CLICBANC=1; shift ;;
+    --terre) TERREBANC=1; shift ;;
     --soif) SOIFBANC=1; shift ;;
     --soif-cause) SOIFBANC=1; SOIFCAUSE="$2"; shift 2 ;;
     --soif-especes) SOIFBANC=1; SOIFESPECES="$2"; shift 2 ;;
     --rapports) TOUCHESRAPPORT="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,131p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,134p' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
@@ -355,6 +359,10 @@ if [ -n "${TROUBANC:-}" ]; then
   ARGS+=(--capture-trou="$(cd "$SORTIE" && pwd)" --capture-trou-liste="$TROUBANC")
   FILM=()
 fi
+if [ -n "${TERREBANC:-}" ]; then
+  ARGS+=(--capture-terre="$(cd "$SORTIE" && pwd)")
+  FILM=()
+fi
 if [ -n "${CLICBANC:-}" ]; then
   ARGS+=(--capture-clic="$(cd "$SORTIE" && pwd)")
   FILM=()
@@ -418,6 +426,10 @@ fi
 if [ -n "${TROUBANC:-}" ]; then
   grep '\[BancTrou\]\|ÉCHEC' "$SORTIE/godot.log" || true
   grep -q '\[BancTrou\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${TERREBANC:-}" ]; then
+  grep '\[BancTerre\]\|ÉCHEC' "$SORTIE/godot.log" || true
+  grep -q '\[BancTerre\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${CLICBANC:-}" ]; then
   grep '\[BancClic\]\|ÉCHEC' "$SORTIE/godot.log" || true
