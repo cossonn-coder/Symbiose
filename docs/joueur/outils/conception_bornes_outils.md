@@ -35,7 +35,7 @@ plante ; la réponse de la plante (rejets, débourrement, bois au sol) reste ém
 
 | Outil | Borne (diamètre du segment) | Acquisition |
 |---|---|---|
-| sécateur | ≤ 2 cm | trouvé au jardin (inchangé) |
+| sécateur | ≤ 2 cm | au départ, rangé à l'abri (D149, 2026-12-31) |
 | coupe-branches (neuf) | ≤ 4,5 cm | catalogue (colis) |
 | scie (neuve) | sans plafond (le tronc entier reste `abattre`, hache) | catalogue (colis) |
 

@@ -3,8 +3,9 @@ SYMBIOSE — tests/test_outils_objets.py
 Sprint OUTILS INCARNÉS ① (D149) : l'outil devient un OBJET à saisir.
 
 Couvre (kickoff `sprints/joueur/outils/sprint_outils_incarnes/01_objets_outils.md`) :
-  1. Départ : arrosoir, sécateur, bêche au jardin ; positions déterministes par seed,
-     hors de la maison, dans le monde ; deux seeds → positions différentes.
+  1. Départ, monde SANS abri : arrosoir, sécateur, bêche au jardin ; positions
+     déterministes par seed, hors de la maison, dans le monde ; deux seeds → positions
+     différentes. Monde de JEU (Nico, 2026-12-30) : rangés à l'abri, voir 7 et 10.
   2. Saisir / reposer / ranger : un seul outil en main, reposé au dernier clic,
      rangé à l'atelier contre un peu de Vigueur ; marqueur `posseder_*` au ramassage.
   3. Gate : un geste à outil sans l'outil en main est refusé SANS Vigueur dépensée
@@ -50,7 +51,7 @@ def _gs(seed):
 
 
 def test_depart():
-    print("\n[1] départ : trois outils au jardin, placés par le seed")
+    print("\n[1] départ sans abri : trois outils au jardin, placés par le seed")
     gs = _gs(42)
     objs = OO.objets(gs, J)
     check("trois outils, tous au jardin",
@@ -160,8 +161,9 @@ def test_pont():
           and V.ensure_player(gs, J)["courante"] == v0, r)
     snap = srv.cmd_snapshot({})["snapshot"]["player"]
     # ABRI DE JARDIN ① (D185) : + la pierre à aiguiser du kit, rangée à l'abri.
-    check("snapshot : trois outils au jardin (+ pierre à l'abri) + table gestes_outil",
-          [o["id"] for o in snap["outils"]] == ["secateur", "arrosoir", "beche", "pierre"]
+    check("snapshot : trois outils et la pierre, tous à l'abri + table gestes_outil",
+          [(o["id"], o["lieu"], o["x_cm"]) for o in snap["outils"]]
+          == [(o, "abri", None) for o in ("secateur", "arrosoir", "beche", "pierre")]
           and snap["gestes_outil"]["arroser"] == "arrosoir", snap["outils"])
     check("snapshot : arroser reste SU (palette honnête)",
           "arroser" in snap["gestes_debloques"])
@@ -253,6 +255,29 @@ def test_pont_inventaire():
     check("le posé au jardin rouille", OO.objets(gs, J)["secateur"]["pieces"] != sec0)
 
 
+def test_depart_abri():
+    print("\n[10] monde de jeu : prendre à l'abri ouvre les mêmes droits qu'au jardin")
+    for config in ("full", "propre"):
+        srv = SimServer()
+        with contextlib.redirect_stdout(sys.stderr):
+            srv.cmd_init({"config": config, "seed": 7})
+        gs = srv.engine.game_state
+        check(f"{config} : les trois outils du départ à l'abri, aucun marqueur posé",
+              all(OO.objets(gs, J)[o]["lieu"] == "abri" for o in OO.OUTILS_DEPART)
+              and not any(f"posseder_{o}" in gs["actions_faites"][J] for o in OO.OUTILS_DEPART)
+              and not D.est_debloque(gs, J, "couper"))
+        v0 = V.ensure_player(gs, J)["courante"]
+        pris = [srv.cmd_saisir_outil({"outil": o})["result"]["applied"]
+                for o in ("arrosoir", "secateur")]
+        srv.cmd_ranger_outil({"outil": "arrosoir"})
+        pris.append(srv.cmd_saisir_outil({"outil": "beche"})["result"]["applied"])
+        check(f"{config} : saisir_outil les accepte dès l'ouverture, marqueurs posés, couper ouvert",
+              pris == [True] * 3 and D.est_debloque(gs, J, "couper")
+              and all(f"posseder_{o}" in gs["actions_faites"][J] for o in OO.OUTILS_DEPART), pris)
+        check(f"{config} : prendre est gratuit (seul le rangement a coûté)",
+              abs(V.ensure_player(gs, J)["courante"] - (v0 - OO.COUT_RANGER)) < 1e-9)
+
+
 def main():
     test_depart()
     test_saisir_reposer_ranger()
@@ -261,6 +286,7 @@ def main():
     test_pont()
     test_inventaire()
     test_pont_inventaire()
+    test_depart_abri()
     n_ok = sum(1 for _, ok in _results if ok)
     n = len(_results)
     print(f"\n{n_ok}/{n} OK")

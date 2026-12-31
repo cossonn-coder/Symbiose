@@ -32,7 +32,7 @@ from sim.bois_initial import poser_bois_initial   # D111 ②bis : bois mort dès
 # l'âge de leur 1ʳᵉ fructification, graines semées, départ semaine 10.
 from sim.monde_complet import ouvrir_monde_complet, pots_interieur, SEMAINE_OUVERTURE
 from sim.actions.deblocage import marquer_action, evaluer_deblocages   # godets de la fabrique (départ ⑤)
-from sim.outils_objets import init_outils_depart   # outils trouvés au jardin (outils incarnés ①)
+from sim.outils_objets import init_outils_depart   # outils du départ, à l'abri (D149)
 from sim.appentis import etat as appentis_etat     # appentis des bois (outils incarnés ③)
 from sim.catalogue import etat as boite_etat       # boîte aux lettres (outils incarnés ④)
 from sim.appentis_lieu import poser as poser_appentis   # appentis au pignon (D153 §3)
@@ -291,19 +291,19 @@ class CommandsMixin:
         # Le golden écolo reste intact : il n'init jamais via ce serveur.
         V.ensure_player(game_state, game_state["current_player"])
         V.ensure_corps(game_state, game_state["current_player"])   # D192 : forme, repos, faim
-        # OUTILS INCARNÉS ① (D149) : dans les mondes de JEU, aucun outil au départ —
-        # arrosoir, sécateur et bêche traînent au jardin près de la maison (hash du
-        # seed). Même périmètre que la ceinture : smoke (golden) et bancs n'ont pas
+        # OUTILS INCARNÉS ① (D149) : dans les mondes de JEU, aucun outil en main au départ —
+        # arrosoir, sécateur et bêche sont RANGÉS à l'abri de jardin (Nico, 2026-12-30).
+        # Même périmètre que la ceinture : smoke (golden) et bancs n'ont pas
         # d'outils-objets → aucune exigence d'outil en main, comportement d'avant.
         if config in ("full", "propre"):
-            init_outils_depart(game_state, game_state["current_player"])
             appentis_etat(game_state, game_state["current_player"])   # ③ : l'appentis, vide
             boite_etat(game_state, game_state["current_player"])      # ④ : la boîte, vide
             poser_appentis(game_state)   # APPENTIS VISIBLE ① : le lieu, contre un pignon
             abri_lieu.poser(game_state)  # ABRI DE JARDIN ① : l'autre pignon, lieu des outils
+            init_outils_depart(game_state, game_state["current_player"])  # après l'abri : ils y sont
             abri_lieu.equiper(game_state, game_state["current_player"])   # la pierre, à l'abri
-            # EAU DE L'ARROSOIR ① : le puits, posé en dernier pour éviter la boîte et les
-            # outils qui traînent (troncs et mares : `sim/puits.py` les lit lui-même).
+            # EAU DE L'ARROSOIR ① : le puits, posé en dernier pour éviter la boîte et un
+            # outil laissé dehors (troncs et mares : `sim/puits.py` les lit lui-même).
             b = BAL.geometrie(game_state)
             puits.poser(game_state, [(b["x_cm"], b["y_cm"])] + [
                 (o["x_cm"], o["y_cm"]) for o in

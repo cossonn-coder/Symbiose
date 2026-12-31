@@ -46,7 +46,7 @@ Le registre `OUTILS` (`sim/outils.py`) est étendu : pour chaque outil, ses **ge
 
 | Provenance | Outils | Gestes servis (indicatif, à vérifier au code) |
 |---|---|---|
-| **Trouvé au jardin** au départ | arrosoir, sécateur, bêche | `arroser` · `couper`/`tailler`/`bouturer` · `becher`/`creuser`/`drainer` |
+| **Rangé à l'abri** au départ (Nico, 2026-12-30 ; avant : trouvé au jardin) | arrosoir, sécateur, bêche | `arroser` · `couper`/`tailler`/`bouturer` · `becher`/`creuser`/`drainer` |
 | **Commandé au catalogue** (§5) | grelinette, hache, serpe, pioche, broyeur, greffoir, voile, pots, composteur, girouette | `grelinette` · `abattre` · `receper` · `entailler` · `broyer` · `greffer` · … |
 | **Construit à l'Atelier** (§4.3) | panier d'osier, tuteurs, manche de rechange | `glaner` (le panier en porte davantage) · `poser_tuteur` · réparation |
 
@@ -68,7 +68,9 @@ Chaque outil possédé a un **lieu** :
 
 L'état est persistant dans le save (JSON lisible), sous la couche joueur.
 
-- **Outils de départ** : arrosoir, sécateur et bêche sont posés au jardin, à quelques mètres de la
+- **Outils de départ** : ⚠️ depuis le 2026-12-31 (D149), rangés à l'abri de jardin à l'ouverture.
+  Ce qui suit ne vaut plus que pour un monde sans abri (tests) :
+  arrosoir, sécateur et bêche sont posés au jardin, à quelques mètres de la
   maison, à des positions tirées d'un hash du seed (philo #7). Ils sont trouvables vite et jamais
   sous l'emprise de la maison.
 - **Saisir** :

@@ -4,7 +4,7 @@ COMMANDER au catalogue, recevoir un COLIS (sprint OUTILS INCARNÉS ④, dette D1
 Spec : `docs/joueur/outils/conception_outils_incarnes.md` §5.
 
 Le catalogue, c'est le magazine (`sim/magazine.py`) étendu aux OBJETS : on y
-commande les outils qu'on ne trouve pas au jardin et qu'on ne construit pas à
+commande les outils qu'on n'a pas au départ et qu'on ne construit pas à
 l'Atelier (provenance `catalogue` du registre `sim/outils.py`), et les matériaux
 (botte de paille). La Vigueur paie la commande, comme au magazine.
 
@@ -25,8 +25,8 @@ RACHAT (règle tranchée au ④) : un outil possédé ne se recommande pas, SAUF
 métal est très rouillé (`metal < SEUIL_RACHAT` : l'arrosoir percé). Le neuf
 REMPLACE l'ancien à la prise du colis (l'ancien est jeté).
 
-MONDE SANS OUTILS INCARNÉS (smoke, bancs : pas d'état `outils_objets`) : rien ne se
-trouve au jardin ni ne se construit → le catalogue offre AUSSI les outils `jardin` /
+MONDE SANS OUTILS INCARNÉS (smoke, bancs : pas d'état `outils_objets`) : rien n'est
+rangé à l'abri ni ne se construit → le catalogue offre AUSSI les outils `depart` /
 `atelier` (comportement d'avant : tout s'obtenait contre Vigueur).
 
 État JSON lisible, par avatar : `game_state["boite"][player]` = {`en_route`: [...],
@@ -88,7 +88,7 @@ def _outil_offert(game_state: dict, player: str, outil: str, spec: dict) -> bool
         return _rachetable(game_state, player, outil)
     if spec.get("offre"):
         return True
-    # Monde sans outils incarnés : on n'y trouve ni ne construit rien.
+    # Monde sans outils incarnés : ni kit de départ, ni construction.
     return OO.objets(game_state, player) is None and spec["cout_vigueur"] > 0
 
 

@@ -1230,7 +1230,12 @@ from __future__ import annotations
 # 0.6.60 (RELÈVE DES VIVACES ⑤) : `plants[].cycle` = `vivace` | `annuelle` | `bisannuelle`,
 #       toujours, plantes mortes comprises (pas dans `containers`). Un arbre est une vivace.
 #       Bancs neufs `touffes_allee` et `menu_ravageurs`. Golden neutre.
-ENGINE_VERSION = "0.6.60"
+# 0.6.61 (D149, les outils du départ à l'abri) : dans `full` et `propre`, l'arrosoir, le
+#       sécateur et la bêche s'ouvrent au lieu `abri` (`x_cm`, `y_cm` null), plus au
+#       `jardin` ; leur `provenance` passe de `jardin` à `depart`, et la valeur `jardin`
+#       n'existe plus. `saisir_outil` les prend dès l'ouverture, comme avant. Le puits, qui
+#       évitait les outils posés dehors, peut changer de place dans de rares jardins. Golden neutre.
+ENGINE_VERSION = "0.6.61"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

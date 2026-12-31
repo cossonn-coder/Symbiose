@@ -3,8 +3,8 @@ SYMBIOSE — tools/simserver/outils_pont.py
 Pont des OUTILS INCARNÉS (sprint OUTILS INCARNÉS ①, D149, protocole 0.6.30).
 
 Trois commandes neuves, mixin de `SimServer` :
-  - `saisir_outil {outil}` : met l'outil en main (clic sur l'objet au jardin, ou
-    clic dans la palette s'il est rangé à l'Atelier) — 0 Vigueur ;
+  - `saisir_outil {outil}` : met l'outil en main (clic sur l'objet au jardin ou dans
+    la pièce où il est rangé, ou clic dans la palette) — 0 Vigueur ;
   - `reposer_outil`        : repose l'outil tenu au point du dernier clic de son geste
     (la vue l'envoie quand on arme un geste qui demande un autre outil, ou les mains) ;
   - `ranger_outil`         : range l'outil tenu à l'Atelier (coût Vigueur faible).

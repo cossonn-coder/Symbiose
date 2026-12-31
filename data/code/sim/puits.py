@@ -74,7 +74,7 @@ def _libre(game_state: dict, x: float, y: float, points) -> bool:
 
 def poser(game_state: dict, points=()) -> dict | None:
     """OPT-IN, appelé par le pont à l'init d'un monde de jeu : fixe le puits.
-    `points` = ce qui est déjà posé en repère MONDE (boîte, outils). No-op (None) sans
+    `points` = ce qui est déjà posé en repère MONDE (la boîte ; un outil laissé dehors). No-op (None) sans
     maison. Les huit bras pris → le bras tiré quand même (il faut de l'eau)."""
     house = game_state.get("house")
     if house is None:

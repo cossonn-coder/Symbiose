@@ -52,7 +52,7 @@ namespace Symbiose
 			GD.Print($"[BancReseaux] parcelle {tuile} ({r},{c}), réseau {densite:F2}, semaine {_lastSnap["week"].AsInt32()}.");
 			PoserCamera(System.Array.IndexOf(ZoomSteps, CurrentZoom), canvas);
 			if (_curseurTemoin == null) PoserTemoinCurseur();
-			ReponseOutilDepuisPanneau(_bridge.SaisirOutil("beche"));   // elle attend au jardin
+			ReponseOutilDepuisPanneau(_bridge.SaisirOutil("beche"));   // rangée à l'abri
 			SelectGeste(IndexDuVerbe("becher"));
 			await ToSignal(GetTree().CreateTimer(3.0), SceneTreeTimer.SignalName.Timeout);
 			await ClicheReseaux("beche_0_avant");

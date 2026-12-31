@@ -136,6 +136,7 @@ def test_affuter():
     gs = srv.engine.game_state
     sec = OO.objets(gs, J)["secateur"]
     sec["pieces"].update(lame=0.2, metal=0.5)
+    sec.update(lieu="jardin", x_cm=300.0, y_cm=300.0)   # le départ est à l'abri (D149)
     r = srv.cmd_affuter({"outil": "secateur"})["result"]
     check("au jardin : refus (à ranger d'abord)", not r["applied"] and sec["pieces"]["lame"] == 0.2)
     OO.saisir(gs, J, "secateur")
@@ -154,6 +155,8 @@ def test_affuter():
 def _run_semaines(seed, n):
     srv = _srv(seed)
     gs = srv.engine.game_state
+    for outil in OO.OUTILS_DEPART:   # laissés dehors : ils s'ouvrent à l'abri (D149)
+        OO.objets(gs, J)[outil].update(lieu="jardin", x_cm=300.0, y_cm=300.0)
     with contextlib.redirect_stdout(sys.stderr):
         for _ in range(n):
             srv.cmd_step_week({})

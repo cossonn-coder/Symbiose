@@ -52,15 +52,17 @@ from sim.outils import OUTILS, OUTILS_DU_GESTE, outil_servant
 from sim.outils import _possede   # possession par marqueur (INTÉRIEUR APPENTIS ①)
 from sim.outils_usure import etat_lisible, huile_lisible   # usure par pièce (②) : états lus à l'œil
 from sim.outils_usure import migrer_lieux   # lieux anciens (APPENTIS VISIBLE ①)
+from sim.outils_usure import ABRI, abri_present      # outils de départ à l'abri (D149)
 from sim.outils_usure import lieu_rangement          # abri / Atelier bâti / appentis (ABRI DE JARDIN ①)
 from sim.outils_usure import refus_lieu              # « Ranger ici » (INTÉRIEUR APPENTIS ①, ABRI ①)
 
 CLE = "outils_objets"
 
-# Les trois outils TROUVÉS au jardin à l'ouverture (décision D5).
+# Les trois outils du départ. Rangés à l'abri dans un monde de jeu (Nico, 2026-12-30 ;
+# remplace la décision D5, « trouvés au jardin », gardée pour un monde sans abri).
 OUTILS_DEPART: tuple[str, ...] = ("arrosoir", "secateur", "beche")
 
-# Distance au MUR de la maison où ils traînent : « à quelques mètres », jamais
+# Sans abri, distance au MUR de la maison où ils traînent : « à quelques mètres », jamais
 # dessous. Placeholders de calibrage F5 (trouvables vite, pas collés au mur).
 DISTANCE_MUR_CM = (100.0, 300.0)
 MARGE_MONDE_CM = 50.0      # jamais au ras du bord du monde
@@ -209,7 +211,7 @@ def _etendue_monde(game_state: dict) -> tuple[float, float]:
 
 
 def position_depart(seed: int, rang: int, house, monde: tuple[float, float]):
-    """Point (x_cm, y_cm) MONDE d'un outil de départ : un côté de la maison, un point
+    """Monde SANS abri : point (x_cm, y_cm) MONDE d'un outil de départ : un côté de la maison, un point
     le long de ce mur, une distance au mur — trois tirages de hash du seed (philo #7 :
     deux jardins n'ont pas leurs outils au même endroit). Hors de l'emprise de la
     maison par construction (on part du mur vers l'extérieur), puis borné au monde."""
@@ -237,15 +239,20 @@ def position_depart(seed: int, rang: int, house, monde: tuple[float, float]):
 
 
 def init_outils_depart(game_state: dict, player: str) -> dict:
-    """OPT-IN : crée l'état des outils de l'avatar et pose les trois outils de départ
-    au jardin. Idempotent (un outil déjà présent n'est pas déplacé). Le marqueur
-    `posseder_*` n'est PAS posé ici : un outil qui traîne au jardin n'est à soi
-    qu'une fois ramassé (voir `saisir`)."""
+    """OPT-IN : crée l'état des outils de l'avatar et les trois outils de départ, RANGÉS
+    à l'abri de jardin (D149 ; appeler APRÈS `abri_lieu.poser`) ; monde sans abri → au
+    jardin, comme avant. Idempotent (un outil déjà présent n'est pas déplacé). Le marqueur
+    `posseder_*` n'est PAS posé ici : un outil n'est à soi, et n'ouvre ses gestes, qu'une
+    fois pris (voir `saisir`), à l'abri comme au jardin."""
     objs = game_state.setdefault(CLE, {}).setdefault(player, {})
     seed = int(game_state.get("seed", 0))
     monde = _etendue_monde(game_state)
     for rang, outil in enumerate(OUTILS_DEPART):
-        if outil not in objs:
+        if outil in objs:
+            continue
+        if abri_present(game_state):
+            objs[outil] = _objet(outil, ABRI)
+        else:
             x, y = position_depart(seed, rang, game_state.get("house"), monde)
             objs[outil] = _objet(outil, "jardin", x, y)
     return objs

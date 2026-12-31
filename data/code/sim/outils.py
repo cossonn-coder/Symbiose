@@ -46,9 +46,9 @@ OUTILS: dict[str, dict] = {
     "secateur": {
         "marqueur": "posseder_secateur",
         "cout_vigueur": 40.0,   # placeholder, calibrage F5
-        "offre": False,         # ④ : trouvé au jardin, plus vendu
+        "offre": False,         # ④ : du kit de départ, plus vendu
         "gestes": ("couper", "bouturer"), "en_main": True,
-        "pieces": ("lame", "metal"), "provenance": "jardin",
+        "pieces": ("lame", "metal"), "provenance": "depart",
         "bornes": {"diam_max_cm": 2.0},   # placeholder F5 (D165 §2)
     },
     # --- LAMES de coupe (sprint LAMES BORNÉES ①, D165, conception
@@ -174,26 +174,26 @@ OUTILS: dict[str, dict] = {
     # --- Outils INCARNÉS (sprint OUTILS INCARNÉS ①, D149, conception
     # `docs/joueur/outils/conception_outils_incarnes.md` §2.2) ------------------
     # Quatre entrées neuves. L'arrosoir et la bêche ne s'achètent pas (`offre`
-    # False) : ils sont TROUVÉS au jardin, comme le sécateur (posés à l'ouverture
-    # par `sim/outils_objets.py`). Leurs marqueurs ne sont lus par aucune table :
+    # False) : ils sont là au départ, comme le sécateur, rangés à l'abri de jardin
+    # (`sim/outils_objets.init_outils_depart`). Leurs marqueurs ne sont lus par aucune table :
     # ils ne servent qu'à dire « possédé » de la même façon que les autres.
     # La grelinette et le composteur se COMMANDENT au catalogue (④). Le composteur
     # est l'objet qui sert `poser_bac` (geste inchangé : il reste ouvert par la
     # maîtrise du compostage) ; il n'est pas tenu en main.
     "arrosoir": {
         "marqueur": "posseder_arrosoir",
-        "cout_vigueur": 25.0,   # trouvé ; prix du RACHAT s'il est percé (④), placeholder F5
+        "cout_vigueur": 25.0,   # au départ ; prix du RACHAT s'il est percé (④), placeholder F5
         "offre": False,
         "gestes": ("arroser",), "en_main": True,
-        "pieces": ("metal",), "provenance": "jardin",
+        "pieces": ("metal",), "provenance": "depart",
     },
     "beche": {
         "marqueur": "posseder_beche",
-        "cout_vigueur": 40.0,   # trouvée ; prix du RACHAT (④), placeholder F5
+        "cout_vigueur": 40.0,   # au départ ; prix du RACHAT (④), placeholder F5
         "offre": False,
         "gestes": ("becher", "creuser", "drainer", "endiguer", "deriver"),
         "en_main": True,
-        "pieces": ("lame", "manche", "metal"), "provenance": "jardin",
+        "pieces": ("lame", "manche", "metal"), "provenance": "depart",
     },
     "grelinette": {
         "marqueur": "posseder_grelinette",
@@ -295,8 +295,8 @@ OUTILS: dict[str, dict] = {
 #                    la girouette, qui restent gérés comme avant (posséder suffit) ;
 #   - `pieces`     : `lame` / `manche` / `metal`, usées par `sim/outils_usure.py` (②).
 #                    Toute lame porte aussi `metal` : elle rouille dehors (doc §3) ;
-#   - `provenance` : `jardin` (trouvé), `catalogue` (commandé, ④), `atelier` (construit, ③),
-#                    `depart` (kit de départ rangé à l'abri : la pierre, ABRI DE JARDIN ①).
+#   - `provenance` : `depart` (kit de départ rangé à l'abri : arrosoir, sécateur, bêche, D149 ;
+#                    la pierre), `catalogue` (commandé, ④), `atelier` (construit, ③).
 # Clés optionnelles de BROUETTE ① (lues par `sim/brouette.py` et `sim/outils_objets.py`) :
 #   - `places` : places d'inventaire occupées (défaut 1) ;
 #   - `pousse` : machine à pousser, transportable seulement avec la brouette ;

@@ -12,7 +12,8 @@ l'appentis : rectangle ~300×150 cm PRIS SUR L'EMPRISE de la maison →
   - aucun obstacle neuf pour la lumière ou le vent (dans le volume de la maison,
     que `world/building.py` ombre déjà) → rien à brancher dans les champs, coût tick nul.
 
-La pierre à aiguiser du kit de départ y est rangée (`equiper`) : elle est requise pour
+Les trois outils du départ s'y trouvent rangés (`sim/outils_objets.init_outils_depart`,
+D149), et la pierre à aiguiser du kit (`equiper`) : elle est requise pour
 affûter dans un monde à abri (`sim/outils_usure.affuter`).
 
 OPT-IN : `game_state["abri_lieu"]` n'est posé que par le pont dans les mondes de JEU
@@ -74,7 +75,7 @@ def lire(game_state: dict) -> dict | None:
 
 
 def equiper(game_state: dict, player: str) -> bool:
-    """OPT-IN, à l'init d'un monde de jeu (après `init_outils_depart` et `poser`) : la
+    """OPT-IN, à l'init d'un monde de jeu (après `poser` et `init_outils_depart`) : la
     pierre à aiguiser du kit de départ, RANGÉE à l'abri (elle ne traîne pas au
     jardin) et possédée (marqueur). Idempotent ; False sans abri ni outils incarnés."""
     if lire(game_state) is None or not livrer(game_state, player, PIERRE, ABRI):
