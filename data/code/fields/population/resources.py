@@ -171,46 +171,51 @@ def _mycelium_signal(eco, tile, plants) -> list[list[float]]:
 # ---------------------------------------------------------------------------
 # FAUNE DE MARE (hydrologie ④, docs/champs/eau/conception_hydrologie_marecage.md §4)
 # ---------------------------------------------------------------------------
-# La mini-chaîne aquatique se greffe sur les DEUX champs hydriques du sprint :
-#   - `eau_surface` (lame d'eau de surface, ②) = l'eau LIBRE où le moustique pond
-#     (larves aquatiques) → sa ressource DOMINANTE, à effet immédiat ;
-#   - `marais_memory` (mémoire de marécage, ③) = l'eau stagnante PERSISTANTE →
-#     un plancher qui maintient l'insecte même entre deux averses (une mare vive
-#     grouille plus qu'une flaque d'orage éphémère).
-# `resource_fn` du moustique = combinaison des deux, normalisée. `habitat_fn` =
-# proximité de l'eau stagnante (flaque OU marais) : le moustique se tient AU-DESSUS
-# de l'eau, la libellule y chasse en vol stationnaire et s'y reproduit (larve
-# aquatique elle aussi). Lecture PURE des champs (la faune ne touche pas l'eau —
-# c'est le CHAMP qui fait tout, philo #2). Invariant golden : `eau_surface` sous
-# SEUIL_FLAQUE partout ET `marais_memory` nulle (repos du smoke, aucune flaque) ⇒
-# ressource ET habitat nuls ⇒ densité moustique/libellule nulle → golden NEUTRE.
+# La mini-chaîne aquatique se greffe sur les DEUX champs hydriques du sprint, mais
+# chaque bête n'y lit pas la même chose (petits correctifs ①, D210 a) :
+#   - le MOUSTIQUE ne lit que `eau_surface` (lame d'eau de surface, ②), pour sa
+#     ressource ET pour son habitat : il pond dans l'eau LIBRE. Plus d'eau, plus de
+#     moustique ;
+#   - la LIBELLULE lit aussi `marais_memory` (mémoire de marécage, ③) pour son
+#     habitat : elle reste près d'une mare qui baisse. Sa ressource est le moustique.
+# 📖 Pourquoi le moustique ne lit plus la mémoire : elle garde la trace de l'eau des mois
+# après son départ. Un hiver de flaques sur l'argile suffisait à la charger, et des nuées
+# dansaient tout l'été sur une terre sèche.
+# Lecture PURE des champs (la faune ne touche pas l'eau — c'est le CHAMP qui fait
+# tout, philo #2). Invariant golden : `eau_surface` nulle partout ET `marais_memory`
+# nulle ⇒ ressource ET habitat nuls ⇒ densité moustique/libellule nulle.
 # Placeholders, calibrage F5 (comme les autres guildes, §5.6).
-MOUSTIQUE_SURFACE_W = 1.0   # poids de la lame d'eau LIBRE (ponte immédiate) dans la ressource
-MOUSTIQUE_MARAIS_W  = 0.6   # poids de la mémoire de marais (mare vive persistante)
-EAU_SURFACE_REF     = 1.0   # lame d'eau/plot (au-delà de SEUIL_FLAQUE) saturant la ressource
-MARE_HABITAT_W      = 0.8   # bump d'habitat au-dessus de l'eau stagnante (flaque/marais)
+MOUSTIQUE_SURFACE_W = 1.0   # poids de la lame d'eau LIBRE (ponte) dans la ressource
+EAU_SURFACE_REF     = 1.0   # lame d'eau/plot saturant la ressource et l'habitat
+MARE_HABITAT_W      = 0.8   # bump d'habitat au-dessus de l'eau (lame ; et marais pour la libellule)
+
+
+def _lame_grid(eco, poids: float) -> list[list[float]]:
+    """`poids` × la lame d'eau libre, ramenée à [0,1]. Grille NEUVE à chaque appel :
+    `avec_tonnes` ajoute l'eau des tonnes dedans."""
+    surf = getattr(eco, "eau_surface", None)
+    if surf is None:                        # robustesse pré-② (jamais en prod)
+        return _zero_grid(eco.rows, eco.cols)
+    return [[_clamp01(poids * min(1.0, lame / EAU_SURFACE_REF)) for lame in rang]
+            for rang in surf.data]
 
 
 def _eau_stagnante_grid(eco, tile, plants) -> list[list[float]]:
-    """Ressource du MOUSTIQUE (④) = eau stagnante où pondre : lame d'eau LIBRE
-    (`eco.eau_surface`, ponte immédiate) DOMINANTE + plancher de mémoire de marais
-    (`eco.marais_memory`, mare vive persistante). Lecture PURE des deux champs
-    hydriques (②③). Sans flaque ni marais → grille nulle (golden NEUTRE)."""
-    surf = getattr(eco, "eau_surface", None)
-    mem = getattr(eco, "marais_memory", None)
-    rien = _zero_grid(eco.rows, eco.cols)
-    if surf is None:                        # robustesse pré-② (jamais en prod)
-        return rien
-    return [[_clamp01(MOUSTIQUE_SURFACE_W * min(1.0, lame / EAU_SURFACE_REF)
-                      + MOUSTIQUE_MARAIS_W * marais) for lame, marais in zip(*rangs)]
-            for rangs in zip(surf.data, rien if mem is None else mem.data)]
+    """Ressource du MOUSTIQUE (④) = la lame d'eau libre où pondre (`eco.eau_surface`).
+    Sans eau → grille nulle, quelle que soit la mémoire de marais."""
+    return _lame_grid(eco, MOUSTIQUE_SURFACE_W)
+
+
+def _lame_habitat_grid(eco, tile, plants) -> list[list[float]]:
+    """Habitat du MOUSTIQUE = au-dessus de la lame d'eau, et seulement là : le sol
+    tourbeux d'une mare à sec ne le retient pas."""
+    return _lame_grid(eco, MARE_HABITAT_W)
 
 
 @partagee
 def _mare_habitat_grid(eco, tile, plants) -> list[list[float]]:
-    """Habitat de la faune de mare (moustique ET libellule, ④) = proximité de
-    l'eau stagnante (flaque > SEUIL_FLAQUE OU marais). Terme-source uniquement là
-    où l'eau dort : le moustique s'y agglutine, la libellule y chasse en vol
+    """Habitat de la LIBELLULE (④) = proximité de l'eau stagnante (lame d'eau OU
+    marais). Terme-source uniquement là où l'eau dort : elle y chasse en vol
     stationnaire et y dépose ses œufs (larve aquatique). Sans eau stagnante →
     grille nulle → golden NEUTRE."""
     surf = getattr(eco, "eau_surface", None)

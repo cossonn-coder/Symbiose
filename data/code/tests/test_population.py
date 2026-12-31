@@ -401,7 +401,7 @@ _PLUVIEUX = {"Pluie prolongée", "Orage", "Grêle", "Neige"}   # apports d'eau d
 
 def test_moustique_nul_sans_flaque():
     """Sans eau de surface ni marais (repos du smoke), le moustique ne décolle
-    jamais : sa ressource (`_eau_stagnante_grid`) ET son habitat (`_mare_habitat_grid`)
+    jamais : sa ressource (`_eau_stagnante_grid`) ET son habitat (`_lame_habitat_grid`)
     sont nuls → densité nulle. Prouve que la faune de mare est bien gatée par l'eau
     stagnante (golden de population NEUTRE hors flaque).
 
