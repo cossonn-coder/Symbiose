@@ -77,3 +77,10 @@ La vie sous la terre se lit d'abord en surface.
 - **Options** : A, chaque espèce DIFFÉRENTE que l'écran montre pourpre pour la première fois compte pour une preuve : on comprend en reconnaissant le même signe sur plusieurs plantes ; B, laisser ainsi, et attendre D95 ; C, expliquer le pourpre tout de suite, sans palier
 - **Conseil** : A. C'est la méthode du jeu, observer puis recouper ; les seuils ne bougent pas, ni le jardin. Ce que ça coûte : un détecteur de plus, regardé chaque semaine tant que le sujet n'est pas compris.
 - **Réponse de Nico** : pas encore vue ; conseil A suivi pendant la nuit d'autonomie qu'il a donnée, **à confirmer à la recette**.
+
+### DEC-65 — La terre craquelée ne se voit pas, et le sol a l'air paillé : comment le montrer ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : à la recette, Nico n'a vu aucune terre craquelée pendant l'été, et trouve au sol des traînées jaunes qui ressemblent à de la paille. La litière et le paillis sont dessinés par-dessus les fentes.
+- **Options** : A, une litière plus discrète, qui laisse voir les fentes ; B, des fentes dessinées par-dessus la litière
+- **Conseil** : A
+- **Réponse de Nico** : 2026-12-31, ni l'une ni l'autre telle quelle : « il faut refaire le splat d'une tuile de terre pour qu'il n'y ait pas ces traînées jaunes qui ressemblent à de la paille par défaut. De la terre c'est de la terre, à la limite il peut y avoir de l'herbe dessus ou du chiendent, mais sinon c'est de la terre marron ». Donc : terre brune par défaut, sans traînées jaunes ; seul un vrai paillis posé garde l'air paillé.

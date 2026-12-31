@@ -42,7 +42,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
-| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | conforme | `ce1a2d11` |
+| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | correction 1 | `e53ed79c` |
 
 Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
@@ -459,8 +459,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 - Envies neuves en dette : D211 champignons, D212 bêche, D213 journal du psilocybe, D214 orties.
 - DEC-40 : il n'a pas compris ; DEC-46 : il doute. Expliquées dans la conversation, sa réponse manque. Les autres décisions de l'annexe n'ont pas été contestées.
 - EX-26 passe ; **EX-44 échoue**, la litière cache la terre craquelée ; EX-43 (trou), moutarde (point 4) : pas encore jouées ou rien dit.
-**PROCHAIN GESTE** : sa réponse à la question « comment la terre sèche se montre sous la litière ? » (A, conseil : litière plus discrète, qui laisse voir les fentes l'été ; B : fentes dessinées par-dessus). Puis `sprint_lire_sous_terre` repasse en `correction 1`, départ = commit de ce verdict, avec : terre craquelée visible et effet paillé (capture d'abord, ×1 à ×8, tuile ouest comparée aux autres), et le violet (`visuals/PlantRenderer.Pourpre.cs`). Vue seule, golden intact.
-**Fenêtre `/clear` ouverte le 31/12 vers 9:10**, contexte bas. Aucun agent en route.
+- Réponses du 31/12, seconde vague : DEC-40 oui ; DEC-46 à remesurer (jeu d'aujourd'hui) ; DEC-53 à refaire, le réseau porte phosphore, azote, zinc, cuivre et eau (D211) ; **DEC-65 : de la terre brune, sans traînées jaunes, au plus de l'herbe dessus**.
+**EN ROUTE** : `correction 1`, départ `e53ed79c`, codeur neuf sur la terre (DEC-65, EX-44). Ensuite, dans la même correction, un codeur neuf sur le violet (moins de feuilles, les vieilles d'abord). Puis DEC-46 à remesurer, `/verifier`, et Nico rejoue l'été sec. Attendus de lui : trou creusé (EX-43), moutarde ; a-t-il rallumé l'automate (16 semaines éteint au rapport) ?
 
 Plus ancien :
 **Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.

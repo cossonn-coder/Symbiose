@@ -86,7 +86,7 @@ Elles s'enchevêtrent sous tout le jardin, et chacune prend ce qu'elle trouve su
 - **Pourquoi** : la conception promettait qu'aucune des deux ne gagne partout, le terrain trie. Mesuré : sous le ciel ordinaire, la courte gagne 12 à 16 % de sucres de plus, sable compris ; un été sans pluie renverse tout, la profonde gagne nettement sur le sable [banc, 24 plantains de chaque, graines 42, 7, 2026, une partie chacune]. Au jardin, en cinq ans, les plantes du sable ne descendent pas leurs racines d'une génération à l'autre [mêmes graines]. **Corrigé le même jour au 04** : au pied des arbres, sur le sable, la profonde gagne 25, 43 et 15 % de sucres de plus par temps ordinaire [`full`, tuile SO, semaines 10 à 26, mêmes graines] ; le terrain trie donc bien, là où l'eau manque.
 - **Options** : A, garder : ce sont les étés secs qui trient, pas le terrain seul ; B, baisser le prix des racines profondes (10 % de la production) ; C, rendre les étés secs plus fréquents
 - **Conseil** : A. Le prix ne peut pas baisser sans casser EX-19, qui veut que la courte gagne au moins 5 % en terre arrosée et n'a pas de marge. Les étés sont le sujet de la canicule (D107), à concevoir à part ; ils donneront sa valeur à ce gène.
-- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**.
+- **Réponse de Nico** : absent jusqu'au matin (« sois autonome d'ici là », 2026-12-24) : conseil suivi, **à confirmer à la recette**. **Recette, 2026-12-31 : il doute, « ok, remesurons »** : à rejouer avec le jeu d'aujourd'hui, champignons et relève compris.
 
 ### DEC-47 — Sur un fond d'argile, un gros arrosage rare fait remonter les racines : on corrige ?
 - **État** : prise le 2026-12-25
