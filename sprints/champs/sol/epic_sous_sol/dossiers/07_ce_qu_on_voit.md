@@ -84,3 +84,11 @@ La vie sous la terre se lit d'abord en surface.
 - **Options** : A, une litière plus discrète, qui laisse voir les fentes ; B, des fentes dessinées par-dessus la litière
 - **Conseil** : A
 - **Réponse de Nico** : 2026-12-31, ni l'une ni l'autre telle quelle : « il faut refaire le splat d'une tuile de terre pour qu'il n'y ait pas ces traînées jaunes qui ressemblent à de la paille par défaut. De la terre c'est de la terre, à la limite il peut y avoir de l'herbe dessus ou du chiendent, mais sinon c'est de la terre marron ». Donc : terre brune par défaut, sans traînées jaunes ; seul un vrai paillis posé garde l'air paillé.
+
+### DEC-66 — Le sable sec : comment le distinguer ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : à la recette, une fois la terre brune, Nico trouve que le sable ne se distingue pas bien des autres terres. Le jeu lui dessine les mêmes fentes qu'à l'argile, dans un brun voisin.
+- **Options** : A, le sable ne se fend jamais : sec, il est pâle et meuble, mouillé, nettement plus sombre ; B, garder les fentes et n'éclaircir que la couleur
+- **Conseil** : A, c'est la nature : des grains sans argile ne se collent pas, donc ne se fendent pas
+- **Réponse de Nico** : 2026-12-31, A : « du sable sec n'est pas craquelé, il est juste plus volatile et moins agrégé, et pas de la même couleur que du sable humide ». La terre craquelée des autres sols est « satisfaisante », leur couleur est bien.
+
