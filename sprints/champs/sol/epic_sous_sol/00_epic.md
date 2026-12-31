@@ -308,6 +308,7 @@ Dix points, à jouer ou à trancher. Le reste, à lire si l'envie vient : [`rece
 | lire 02 | 28 % | 36 % | 22 % | 23 % |
 | lire 03 | 36 % | 40 % | 23 % | 23 % |
 | lire 04 | 40 % | 49 % | 23 % | 24 % |
+| correction 1, violet et moutarde | 0 % | 18 % | 31 % | 34 % |
 
 ## Arrêts de l'epic
 Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la session qui rendra l'epic entièrement automatique (D203). Compté depuis son accord pour dérouler (2026-12-23, 17:31). Un arrêt = plus aucun agent au travail. **Une ligne à chaque arrêt, même bref, et l'heure de reprise dès qu'elle est connue.**
@@ -462,6 +463,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 - DEC-40 et DEC-46 confirmées. Les autres décisions de l'annexe n'ont pas été contestées.
 - EX-26 passe ; **EX-44 échoue**, la litière cache la terre craquelée ; EX-43 (trou), moutarde (point 4) : pas encore jouées ou rien dit.
 - Réponses du 31/12, seconde vague : DEC-40 oui ; DEC-46 à remesurer (jeu d'aujourd'hui) ; DEC-53 à refaire, le réseau porte phosphore, azote, zinc, cuivre et eau (D211) ; **DEC-65 : de la terre brune, sans traînées jaunes, au plus de l'herbe dessus**.
+**31/12, 12:15 : violet et banc `moutarde_puis_plantain` FAITS, relus, commités** (`4b318c3c`, pont 0.6.65) : golden, population, vigueur (137/137), banc (48/48) et build rejoués par moi. Arbre vu en entier : bas du houppier pourpre, haut vert ; de près, à ×4, le bas reste très violet, à dire à Nico. Un printemps de l'an 10 n'a pas pu être capturé (aucune image produite, pas élucidé). **EN COURS : codeur du SABLE (DEC-66)**, lancé vers 12:15, 5 h à 18 %, semaine à 34 % au départ. Ensuite : relire, golden, commit, `à vérifier, 1`, `/verifier`.
 **`correction 1` EN COURS, départ `e53ed79c`. Première moitié FAITE, relue et commitée le 31/12** : terre brune et fentes visibles (DEC-65, vue seule, golden et pont inchangés ; captures `sprint_lire_sous_terre/captures/terre_*`). Cause : la litière d'herbe sèche peinte en jaune paille, le bois mort en ocre, des couleurs de terre trop claires. Perdu, à dire à Nico : à ×0,5 et ×1 le bois mort ne se voit plus au sol, ni les restes infimes de fruits et de fleurs. Jardin de 21 ans pas vu en image.
 **PROCHAIN GESTE** (session neuve, après son `/clear` et `/epic sous-sol`) : seconde moitié, un codeur neuf sur le **violet** « comme dans la nature » : moins de feuilles violettes, toujours les vieilles d'abord, l'hiver compris (`visuals/PlantRenderer.Pourpre.cs`, vue seule, captures avant et après, golden intact). Puis `à vérifier, 1`, `/verifier`, et Nico rejoue l'été sec (EX-44).
 Attendus de Nico : trou creusé (EX-43), moutarde (point 4), expliqués le 31/12. Vrai paillis du potager sud : **on le garde** (Nico, 31/12).
