@@ -7,8 +7,8 @@
 | Tronçon | Kickoff | État |
 |---|---|---|
 | ① prendre pour de vrai | `01_prendre.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
-| ② la réserve vit | `02_reserve.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, à commiter |
-| ③ l'automate sait faire | `03_automate.md` | à faire |
+| ② la réserve vit | `02_reserve.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
+| ③ l'automate sait faire | `03_automate.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, à commiter |
 | ④ pont, banc, calibrage | `04_pont_banc.md` | à faire |
 | ⑤ étagères en splats | `05_etageres_splats.md` | à faire |
 | ⑥ vue Godot, F5 | `06_vue_f5.md` | à faire |
@@ -226,7 +226,54 @@ Un lot a un champ de plus, `depuis` : la semaine d'entrée dans son état (`frai
 
 **Ce que le joueur perd avec le ②** : rien. Ce qui se gâte n'était encore ni visible ni mangeable.
 
+## Tronçon ③ — fait le 2026-12-31
+**Code neuf** : `tools/jardinier_auto/reserve_auto.py` (compost, manger, sécher, graines). Ailleurs, le branchement : `boucle.py` (budget au prix réel, réserve tenue après les
+gestes au jardin), `recolte.devis` (le prix, lu par la façade ET par le budget), `executer` rend aussi le nombre de pièces, `chronique.py` et `comptabilite.py` (plante cueillie
+entière ≠ morte). Tests : `tests/test_automate_reserve.py`. Aucun C#.
+**Pour ④ et ⑥** : une ligne `geste` du journal de l'automate a une clé de plus, `nombre` (null hors récolte et réserve) ; version du pont à monter au ④. La vue ne l'affiche pas encore.
+Verbes de réserve au journal : `manger`, `secher`, `graines`, `compost`, tuile « - », sans point. Impasse neuve : `sans_bac`.
+
+**Mesures** [monde full, seed 42, 60 semaines, palier 0]
+| | sans bac | un bac ajouté pour la mesure |
+|---|---|---|
+| LIBRE : lots gâtés sur l'étagère à la fin | 151 [sur 554 ; 550 avant ce tronçon] | 0 |
+| LIBRE : lots au plus fort | 554 [même run] | 519 [même run] |
+| LIBRE : mis à sécher / portés au compost | 547 / 0 [même run] | 547 / 151 [même run] |
+| LIBRE : impasse au journal | 1 fois [même run] | 0 [même run] |
+| BRIDE : récoltes / lignes « manger » | 150 / 150 [même run] | 150 / 150 [même run] |
+- **Le critère « moins de 100 lots » du ④ n'est pas tenu en LIBRE**, même avec un bac : un lot par pied et par semaine, et le séché se garde 40 semaines. À trancher au ④.
+- En BRIDE dans ce monde, il mange tout ce qu'il cueille le jour même [150 pièces en 60 semaines] : ni séchage, ni compost, ni graines. Le circuit complet en BRIDE n'est prouvé que sur
+  la tuile d'essai du test. Il ne cueille guère que des brins (basilic, menthe, ortie, thym).
+- Prendre les graines n'apparaît pas en monde full [LIBRE et BRIDE, même run] ; prouvé sur la tuile d'essai.
+- Paille en double (moisson et `recolter_paille`) : 0 pied sur les 4 qui donnent de la paille [LIBRE, même run]. Le blé et le seigle n'y sont jamais moissonnés. Rien n'empêche le double.
+  À côté : ces 4 pieds donnent de la paille 72 fois [même run], sans jamais s'épuiser ; défaut d'avant ce sprint.
+- Saison de l'an 2 (`planification.py`) : corrigée, test qui échoue sans la correction. Effet en jeu : aucun, mêmes semis semaine par semaine pour 13 espèces [smoke, 1 seed, objectif poussé en
+  an 2, 2 ans d'automate]. La saison ne sert qu'à réarmer un semis raté au MÊME endroit, et la première place libre change presque toujours avant.
+
+**Placeholders à régler au ④** : `reserve_auto.py`, `FAIM_NETTE` 0,5 (il mange à partir de là et s'arrête en dessous), `PART_AVANT_SECHER` 0,5.
+
+**Écarts au kickoff**, aucun sur les décisions
+- Les gestes de réserve ne passent pas par le tri commun des plans : ils se décident un par un après la cueillette, sur l'état réel. Un brin cueilli est gâté la semaine suivante, il faut le sécher dans
+  le même passage. Ils n'ont donc que la Vigueur qui reste ; un geste impayable attend.
+- « Seconde moitié de sa garde » ne suffit pas : avec une garde de 1 semaine, le brin et la fraise n'en ont pas. Règle ajoutée : ce qui sera gâté la semaine prochaine sèche aussi.
+- La plante cueillie quitte la chronique sans être une mort ; si c'était la dernière de l'espèce, le registre dit « recolte ».
+
+**Choix faits au code** (à trancher par Nico s'il n'est pas d'accord)
+- L'automate ne goûte rien d'amer, même un peu. Un lot amer sèche puis finit au compost.
+- L'impasse « pas de bac » se redit seulement si un bac a existé entre-temps.
+- « Récolter 5 tomates » compte les pièces : un objectif s'accomplit en moins de gestes dès le palier 2.
+
+**Attentes de tests changées** : `test_automate_visible` et `test_eau_arrosoir` (`executer` rend un couple), `test_chronique` (le faux automate a une liste `cueillies`).
+Les bancs d'objectifs n'ont pas eu à changer : au palier 0, une récolte vaut une pièce.
+
+**Découvertes, non corrigées**
+- En LIBRE, le solde géant se perd en cours de passage : tout geste qui rend de la Vigueur (`vigueur.gain`, par exemple `tailler`) le ramène au plafond du joueur. 426 tailles y échouent
+  [même run, avec bac] ; 0 quand le solde est maintenu [essai de mesure, non gardé]. La réserve s'en protège, les gestes au jardin non.
+- La chronique compte encore comme mort (`joueur`) la carotte tirée par le JOUEUR ; le kickoff ne visait que l'automate.
+
+**Ce que le joueur perd avec le ③** : rien n'est débranché. À savoir : un automate BRIDE mange la réserve du joueur, comme prévu au doc §3.5 (« il mange aussi dans la réserve »).
+
 ## §REPRISE
-Tronçons ① et ② faits. Prochain : `03_automate.md`.
+Tronçons ①, ② et ③ faits. Prochain : `04_pont_banc.md` (lire d'abord « Mesures » du ③ : le critère des 100 lots).
 Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
 Après ce sprint : `/conception D137` pour figer le sprint 2.

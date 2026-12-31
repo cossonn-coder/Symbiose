@@ -24,6 +24,9 @@ FACTEUR_INVISIBLE = "facteur_invisible"        # facteur RÉEL sans signe diég�
 CHAINON_MANQUANT = "chainon_manquant"          # ni graine en banque ni offre magazine
 NICHE_DEFAVORABLE = "niche_defavorable"        # semis répété sans levée, conditions inchangées
 
+# Impasse de la RÉSERVE (D137) : une récolte gâtée attend, et le jardin n'a aucun bac.
+SANS_BAC = "sans_bac"
+
 # Facteurs limitants qui n'émettent AUCUN signe foliaire → INVISIBLES au profil
 # semiologique (§9, ⑦). Un joueur humain ne peut pas les diagnostiquer non plus : ce
 # sont des « trous de sémiologie » à remonter (philo #5), pas à masquer en ajoutant un

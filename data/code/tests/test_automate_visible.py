@@ -60,7 +60,7 @@ def test_journal():
     plant = next(p for p in tile.plants if p.vitalite > 0.0)
     plan = Plan("arroser", "milieu", None, None, "eau", 10)
     V.ensure_player(gs, gs["current_player"])["courante"] = 1e6
-    res = executer(gs, gs["current_player"], gs["eco"][tile.tile_id], plant, plan)
+    res, _ = executer(gs, gs["current_player"], gs["eco"][tile.tile_id], plant, plan)
     x, y = point_vise(plant, plan)
     derniere = gs.get("traces_sol", [{}])[-1]
     check("l'arrosage de l'automate laisse sa trace au point visé",

@@ -77,7 +77,8 @@ def rendre(ligne: dict) -> str:
     tete = f"S{sem} [{cat}]"
 
     if cat == "geste":
-        return (f"{tete} {ligne.get('geste')} → {ligne.get('cible')} "
+        pieces = f" ×{ligne['nombre']}" if ligne.get("nombre") else ""
+        return (f"{tete} {ligne.get('geste')}{pieces} → {ligne.get('cible')} "
                 f"(facteur {ligne.get('facteur_limitant')}) = {ligne.get('resultat')}")
     if cat == "impasse":
         return (f"{tete} {ligne.get('cause')} : {ligne.get('cible')} "

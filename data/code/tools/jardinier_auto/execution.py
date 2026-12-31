@@ -47,11 +47,12 @@ def point_vise(plant, plan):
     return (round(float(cible.x_cm), 1), round(float(cible.y_cm), 1))
 
 
-def executer(game_state: dict, player: str, eco, plant, plan) -> str:
+def executer(game_state: dict, player: str, eco, plant, plan) -> tuple[str, int | None]:
     """Joue le geste puis, s'il a porté, laisse sa TRACE au sol (GESTES LISIBLES ⑤ :
     l'automate passe par les façades, pas par la route du pont qui écrit celle du
     joueur — sans ceci ses gestes ne marqueraient pas le sol). Hors tick, comme
-    le reste de l'automate → golden neutre. Renvoie "ok" | "tronque" | "echec"."""
+    le reste de l'automate → golden neutre. Renvoie `(resultat, nombre)` : "ok" |
+    "tronque" | "echec", et les pièces cueillies (None pour tout autre geste)."""
     # OUTILS INCARNÉS ① : l'automate va chercher l'outil du geste s'il le possède
     # (où qu'il traîne). Il appelle les façades, pas le pont : la règle « en main »
     # ne le bloque pas : un geste dont il n'a pas l'outil, il le joue comme avant
@@ -61,7 +62,13 @@ def executer(game_state: dict, player: str, eco, plant, plan) -> str:
     # le joueur ; trop las → l'arrosage échoue, comme tout geste impayable).
     if plan.verbe == "arroser" and EA.a_vide(game_state, player):
         EA.remplir(game_state, player, "puits")
-    resultat = _jouer(game_state, player, eco, plant, plan)
+    nombre = None
+    if plan.verbe == "recolter":
+        # Même façade que le joueur : ce qui est pris va dans la même réserve (D137).
+        nombre = ACT.recolter(game_state, player, plant, eco).nombre
+        resultat = "ok" if nombre else "echec"
+    else:
+        resultat = _jouer(game_state, player, eco, plant, plan)
     if resultat != "echec":
         user_au_geste(game_state, player, plan.verbe)
     sorte = SORTE_DU_VERBE.get(plan.verbe)
@@ -70,12 +77,12 @@ def executer(game_state: dict, player: str, eco, plant, plan) -> str:
         x, y = point
         ecrire_trace(game_state, eco.tile_id, int(y // PLOT_CM), int(x // PLOT_CM),
                      x, y, sorte)
-    return resultat
+    return resultat, nombre
 
 
 def _jouer(game_state: dict, player: str, eco, plant, plan) -> str:
-    """Joue le `verbe` du `plan`. `plant` = la cultivée en cours ; `plan.cible_obj` =
-    la plante visée pour un geste sur le vivant (deraciner/tailler/broyer/
+    """Joue le `verbe` du `plan` (tout sauf `recolter`, qui compte ses pièces).
+    `plant` = la cultivée en cours ; `plan.cible_obj` = la plante visée pour un geste sur le vivant (deraciner/tailler/broyer/
     recolter_paille). Renvoie "ok" | "tronque" | "echec"."""
     v = plan.verbe
     if v == "arroser":
@@ -92,10 +99,6 @@ def _jouer(game_state: dict, player: str, eco, plant, plan) -> str:
         # plot-foyer de `plant` → stock `feuilles`. >0 = de la matière a été glanée.
         r, c = plant.position
         return "ok" if ACT.glaner(game_state, player, eco, r, c) > 0.0 else "echec"
-
-    if v == "recolter":
-        # Même façade que le joueur : ce qui est pris va dans la même réserve (D137).
-        return "ok" if ACT.recolter(game_state, player, plant, eco).nombre else "echec"
 
     if v == "broyer":
         # GRADUÉ : crédit de BRF ∝ effort. >0 = du bois a été broyé (ravitaillement).

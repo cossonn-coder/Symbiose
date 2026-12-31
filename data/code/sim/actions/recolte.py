@@ -111,6 +111,17 @@ def disponible(plant, semaine: int) -> tuple[int, str | None]:
     return (n, None) if n else (0, R_REPOUSSE)
 
 
+def devis(game_state: dict, player: str, plant, dispo: int,
+          solde: float | None = None) -> tuple[int, float]:
+    """`(pièces, Vigueur)` d'un clic sur ce pied, qui en porte `dispo` : ce que permet le
+    palier de « récolte », et ce que le solde peut payer. Lu par le geste, et par l'automate
+    qui répartit sa Vigueur avant d'agir (`solde` = ce qu'il lui reste à cet instant)."""
+    effort = fiche_de(plant).effort
+    par_clic = PAR_CLIC.get(maitrise.palier(game_state, player, "récolte"), dispo)
+    n = combien_payables(game_state, player, effort, min(dispo, par_clic), solde)
+    return n, effort * n
+
+
 # --- Ce que vaut une pièce ------------------------------------------------------------
 def nourrit_fruit(plant, eco, fruit) -> float:
     """Ce que rend UN fruit de cette cohorte, ventre vide : la fiche de l'espèce (D192) ×
@@ -215,11 +226,9 @@ def recolter(game_state: dict, player: str, plant, eco, *,
         refus = R_REPOUSSE
     if refus is not None:
         return Prise(espece, f.organe, refus=refus)
-    par_clic = PAR_CLIC.get(maitrise.palier(game_state, player, "récolte"), dispo)
-    n = combien_payables(game_state, player, f.effort, min(dispo, par_clic))
+    n, effort = devis(game_state, player, plant, dispo)
     if n == 0:
         return Prise(espece, f.organe, refus=R_FATIGUE)
-    effort = f.effort * n
     spend(game_state, player, effort)
 
     tile = tuile_de(game_state, plant)

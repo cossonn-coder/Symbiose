@@ -456,7 +456,7 @@ class CommandsMixin:
         # privilégiée, philo #2) ; leur effet est visible au snapshot ci-dessous.
         if self._automate is not None:
             self._automate.jouer_tick(self.engine)
-            self._chronique.apres_automate(self.engine)   # ces morts-là sont de lui
+            self._chronique.apres_automate(self.engine, self._automate.cueillies)   # ses morts à lui
         # Rapport des gels ① (D154) : chrono de CONSTRUCTION du snapshot ; sa mise en
         # JSON + ses octets sont mesurés par la boucle de server.py (là où la ligne naît).
         _t1 = time.perf_counter()

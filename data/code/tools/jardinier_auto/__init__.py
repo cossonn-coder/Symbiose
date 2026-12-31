@@ -19,6 +19,7 @@
 #   - objectifs    : objectifs (geste, quantité, cible) + biais/comptage (④)
 #   - operateurs   : catalogue des 3 opérateurs créatifs (pré/post sondées, D87 ②)
 #   - planification: chaînage arrière borné + état automate_plans (D87 ②)
+#   - reserve_auto : manger, sécher, prendre les graines, porter au compost (D137)
 #   - onglet       : projection scopée du journal + log sur un objectif (④)
 #   - boucle       : JardinierAutomate.jouer_tick (5 étapes)
 #

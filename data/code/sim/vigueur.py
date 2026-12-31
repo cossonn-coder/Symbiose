@@ -78,12 +78,16 @@ def _infinie(game_state: dict, player: str) -> bool:
     return game_state.get("options", {}).get(player, {}).get("vigueur_infinie", False)
 
 
-def combien_payables(game_state: dict, player: str, effort: float, voulu: int) -> int:
+def combien_payables(game_state: dict, player: str, effort: float, voulu: int,
+                     solde: float | None = None) -> int:
     """Combien de pièces à `effort` (> 0) chacune le solde couvre, au plus `voulu`. Lecture
-    seule. L'epsilon absorbe l'arrondi : 0,3 de Vigueur paie bien trois fois 0,1."""
+    seule. L'epsilon absorbe l'arrondi : 0,3 de Vigueur paie bien trois fois 0,1.
+    `solde` : celui d'un budget en cours de calcul (automate) ; par défaut, le vrai."""
     if _infinie(game_state, player):
         return voulu
-    return min(voulu, int(ensure_player(game_state, player)["courante"] / effort + 1e-9))
+    if solde is None:
+        solde = ensure_player(game_state, player)["courante"]
+    return min(voulu, int(solde / effort + 1e-9))
 
 
 def spend(game_state: dict, player: str, cost: float, *,

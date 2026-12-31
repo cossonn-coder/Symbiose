@@ -211,7 +211,7 @@ def test_qui_a_tue():
         return sum(cs.get(cause, 0) for b in [*brut["annees"], brut["en_cours"]]
                    for cs in b["morts"].values())
 
-    srv._automate = NS(jouer_tick=arracher)          # seul le geste compte ici
+    srv._automate = NS(jouer_tick=arracher, cueillies=())   # seul le geste compte ici
     srv.automate_block = lambda gs: {}
     assert srv.cmd_step_week({}).get("ok")
     srv._automate = None

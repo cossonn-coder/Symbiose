@@ -82,15 +82,19 @@ def snapshot_paliers(game_state: dict, player: str) -> dict:
     return {objet: o["palier"] for objet, o in objets.items()}
 
 
+def cle_plante(tile, plant) -> tuple:
+    """Clé totale stable d'une plante : positions continues uniques, pas d'uid (§2.1)."""
+    return (tile.tile_id, plant.y_cm, plant.x_cm, plant.name)
+
+
 def snapshot_vivantes(engine) -> set:
-    """Ensemble des plantes VIVANTES (`is_alive`), identifiées par une clé totale
-    stable `(tile_id, y_cm, x_cm, name)` — positions continues uniques, pas d'uid
-    (§2.1). Sert de référence `avant` pour détecter les morts sur le tick."""
+    """Ensemble des plantes VIVANTES (`is_alive`), identifiées par `cle_plante`. Sert
+    de référence `avant` pour détecter les morts sur le tick."""
     vivantes = set()
     for tile in engine.tiles:
         for plant in tile.plants:
             if plant.is_alive:
-                vivantes.add((tile.tile_id, plant.y_cm, plant.x_cm, plant.name))
+                vivantes.add(cle_plante(tile, plant))
     return vivantes
 
 
@@ -110,12 +114,13 @@ def consequences_maitrise(game_state: dict, player: str, paliers_avant: dict) ->
     return conseq
 
 
-def consequences_morts(vivantes_avant: set, vivantes_apres: set) -> list:
+def consequences_morts(vivantes_avant: set, vivantes_apres: set, cueillies: set) -> list:
     """Morts survenues PENDANT les gestes de l'automate (diff `avant - après` des
     plantes vivantes). Corrèle une mort à un geste du même tick — typiquement
     `deraciner` (§6). La mortalité du tick moteur (succession, stress) est le domaine
-    du golden, hors de la causalité de l'automate → non tracée ici. Renvoie
-    `[("mort", detail), …]` trié par clé totale (déterminisme)."""
-    morts = sorted(vivantes_avant - vivantes_apres)
+    du golden, hors de la causalité de l'automate → non tracée ici. `cueillies` : les
+    plantes parties avec la récolte (carotte, ail, blé, seigle), qui ne sont pas des morts.
+    Renvoie `[("mort", detail), …]` trié par clé totale (déterminisme)."""
+    morts = sorted(vivantes_avant - vivantes_apres - cueillies)
     return [("mort", f"{name}@({tile_id}:{y:.0f},{x:.0f})")
             for (tile_id, y, x, name) in morts]

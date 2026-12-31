@@ -167,7 +167,7 @@ def test_automate():
     tile = gs["tiles"][0]
     plant = next(p for p in tile.plants if p.is_alive)
     plan = SimpleNamespace(verbe="arroser", cible_obj=None, nature=None)
-    res = executer(gs, J, gs["eco"][tile.tile_id], plant, plan)
+    res, _ = executer(gs, J, gs["eco"][tile.tile_id], plant, plan)
     check("vide : il remplit au puits puis arrose",
           res == "ok" and _eau(gs) == EA.CONTENANCE - 1, res)
     cout = ACT.cout_action(gs, J, "arroser", None)

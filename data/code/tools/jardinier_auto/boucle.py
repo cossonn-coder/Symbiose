@@ -7,7 +7,8 @@
 #   2. Diagnostiquer  (diagnostic.facteur_limitant — loi de Liebig)
 #   3. Proposer       (proposition.proposer → Plan jouable OU Impasse §7)
 #   4. Prioriser      (part_recoltee, puis tri stable, puis budget de Vigueur)
-#   5. Exécuter       (execution.executer) + consigner (trace : gestes ET impasses)
+#   5. Exécuter       (execution.executer) + consigner (trace : gestes ET impasses),
+#                     puis tenir la réserve (reserve_auto)
 #
 # DÉTERMINISME (philo #3, §10) : itération sur des LISTES (engine.tiles, puis
 # tile.plants), jamais sur un set ni un dict pour un tri ; tout tri final porte une
@@ -17,12 +18,14 @@
 from __future__ import annotations
 
 from sim.actions.couts import cout_action
+from sim.actions.recolte import devis, disponible, fiche_de
 from sim.magazine import COUT_MAGAZINE
 from sim import vigueur as V
 from sim import eau_arrosoir as EA
 
 from .perception import percevoir
 from sim.quatre_feuilles import est_quatre_feuilles
+from sim.recolte_fiches import MOISSON, PIED
 from .diagnostic import facteur_limitant
 from .proposition import proposer
 from .impasses import Impasse, GESTE_VERROUILLE, OBJECTIF_INATTEIGNABLE
@@ -33,11 +36,13 @@ from .tutelle import zones_cultivees, sous_tutelle
 from .planification import avancer_plans, marquer_veille_signalee
 from .operateurs import FACTEUR_ADVENIR
 from .repiquage import proposer_repiquages
+from .reserve_auto import tenir_reserve
 from . import comptabilite as CPT
 from . import objectifs as OBJ
 
 # Verbes dont la clé de coût diffère du nom (budget) : `recolter_paille` est tarifé
-# comme `recolter`. Tous les autres verbes SONT des clés de `COUTS`.
+# comme `recolter`. Tous les autres verbes SONT des clés de `COUTS`. `recolter` lui-même n'y
+# passe plus : son prix dépend du nombre de pièces (`recolte.devis`, D137).
 _COUT_KEY = {"recolter_paille": "recolter"}
 
 
@@ -69,6 +74,9 @@ class JardinierAutomate:
 
     def __init__(self, profil):
         self.profil = profil
+        # Plantes parties avec la récolte du dernier passage : la chronique du pont ne doit
+        # pas les compter comme des morts (D137).
+        self.cueillies = []
 
     def _collecter(self, engine, cultivees):
         """Étapes 1→3 : perçoit, diagnostique et propose pour chaque CULTIVÉE (tutelle
@@ -124,8 +132,15 @@ class JardinierAutomate:
             # `acheter_magazine` n'est pas un geste `sim.actions` (pas dans `COUTS`) :
             # il débite `COUT_MAGAZINE` via `acheter_au_magazine` (③). Coût pris ICI en
             # amont pour la cohérence budget (survie mieux priorisée passe d'abord).
-            cout = (COUT_MAGAZINE if verbe == "acheter_magazine"
-                    else cout_action(gs, player, _COUT_KEY.get(verbe, verbe), None))
+            if verbe == "acheter_magazine":
+                cout = COUT_MAGAZINE
+            elif verbe == "recolter":
+                # Le prix que le geste demandera, pour ce que le solde permet de cueillir.
+                n, cout = devis(gs, player, p[3], disponible(p[3], gs["week"])[0], solde)
+                if n == 0:
+                    continue
+            else:
+                cout = cout_action(gs, player, _COUT_KEY.get(verbe, verbe), None)
             # Arrosoir vide à ce point de la file : l'arrosage coûte aussi l'aller au puits.
             a_sec = verbe == "arroser" and eau == 0
             if a_sec:
@@ -155,7 +170,7 @@ class JardinierAutomate:
         cr = plan.cible_obj
         tile_id = cr.tile.tile_id if cr.tile is not None else "-"
         oid = _oid_pour_espece(actifs, cr.espece)
-        resultat = executer(gs, player, eco, None, plan)
+        resultat, _ = executer(gs, player, eco, None, plan)
         consigner(gs, entree(semaine, tile_id, f"{cr.espece}@{tile_id}",
                              plan.facteur, plan.verbe, resultat, oid,
                              point=point_vise(None, plan)))
@@ -223,22 +238,41 @@ class JardinierAutomate:
         # porte son `objectif_id` et, s'il RÉUSSIT, incrémente la progression des
         # objectifs qu'il sert (④, §8). Un geste CRÉATIF (advenir) est exécuté à part :
         # il ne compte JAMAIS dans la progression (seul `recolter` le fait).
+        self.cueillies = []
+        cles_cueillies = set()
         for _cle, tile, eco, plant, plan in plans:
             if plan.facteur == FACTEUR_ADVENIR:
                 self._executer_creatif(gs, player, semaine, eco, plan, actifs)
                 continue
             cible = f"{plant.name}@{plant.position}"
-            resultat = executer(gs, player, eco, plant, plan)
+            resultat, nombre = executer(gs, player, eco, plant, plan)
+            if nombre and fiche_de(plant).organe in (PIED, MOISSON):
+                self.cueillies.append(plant)
+                cles_cueillies.add(CPT.cle_plante(tile, plant))
             servis = OBJ.objectifs_servis(actifs, plan.verbe, plant)
             oid = servis[0].id if servis else None
             consigner(gs, entree(semaine, tile.tile_id, cible, plan.facteur,
                                  plan.verbe, resultat, oid,
-                                 point=point_vise(plant, plan)))
+                                 point=point_vise(plant, plan), nombre=nombre))
             if resultat != "echec":
                 for o in servis:
-                    if OBJ.incrementer(gs, o.id):
+                    if OBJ.incrementer(gs, o.id, nombre or 1):
                         consigner(gs, entree_consequence(semaine, "objectif",
                                                          f"{o.id}:accompli"))
+        # La RÉSERVE (D137), une fois la cueillette rentrée : un brin cueilli aujourd'hui est
+        # gâté la semaine prochaine, il faut le faire sécher dans le même passage. Elle se
+        # sert de la Vigueur qui reste ; aucun gating : ces gestes sont de base.
+        # 📖 En mode libre, on lui prête le solde géant : tout geste qui rend de la Vigueur
+        # (`vigueur.gain`) l'a ramené au plafond normal du joueur. On rend ensuite ce solde
+        # tel quel, pour ne pas laisser au joueur une Vigueur sans fin de plus.
+        if self.profil.paie_vigueur:
+            tenir_reserve(gs, player, self.profil, semaine)
+        else:
+            st = V.ensure_player(gs, player)
+            solde = st["courante"]
+            CPT.assurer_solde_libre(gs, player)
+            tenir_reserve(gs, player, self.profil, semaine)
+            st["courante"] = solde
         # Gestes CRÉATIFS COUPÉS au budget (mode payé) : la survie, mieux priorisée, a
         # consommé la Vigueur → l'advenir est REPORTÉ. Trace `geste_coupe` (cause budget)
         # pour rendre la préemption visible, ordre stable de la clé de départage.
@@ -281,7 +315,8 @@ class JardinierAutomate:
         conseq = []
         if self.profil.credite_maitrise:
             conseq += CPT.consequences_maitrise(gs, player, paliers_avant)
-        conseq += CPT.consequences_morts(vivantes_avant, CPT.snapshot_vivantes(engine))
+        conseq += CPT.consequences_morts(vivantes_avant, CPT.snapshot_vivantes(engine),
+                                         cles_cueillies)
         for type_, detail in conseq:
             consigner(gs, entree_consequence(semaine, type_, detail))
         CPT.rendre_effort(gs, player, effort_joueur)

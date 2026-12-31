@@ -18,7 +18,7 @@
 
 from __future__ import annotations
 
-from sim.engine.calendrier import saison_de
+from sim.engine.calendrier import saison_de, wiy_de
 
 from .proposition import Plan
 from .objectifs import classe_cible, progression as _progression
@@ -102,7 +102,7 @@ def avancer_plans(engine, actifs: list, profil):
     gs = engine.game_state
     player = gs["current_player"]
     semaine = engine.week
-    saison = saison_de(semaine)
+    saison = saison_de(wiy_de(semaine))
     cultivees = zones_cultivees(gs, player)
     plans, veilles = [], []
 

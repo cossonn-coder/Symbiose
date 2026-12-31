@@ -25,6 +25,8 @@ Trois recensements par semaine, pour ne pas mélanger les morts :
     `non_consignee` si le moteur n'a rien écrit (annélation par le campagnol, qui
     pose `vitalite = 0` sans ligne de log) ;
   - `apres_automate` : ce que le jardinier automate vient de faire → cause `automate`.
+    Une plante qu'il a cueillie entière n'est pas une mort : elle quitte les vivants sans
+    entrer dans les morts, et `recolte` n'apparaît qu'au registre si c'était la dernière.
 Avant le 2026-12-30, `joueur` et `automate` étaient confondus sous `hors_tick` : c'est
 le mot des rapports plus anciens.
 
@@ -49,6 +51,7 @@ _NOM_DE_CLE = {cle: cls.name for d in (PLANT_CATALOGUE, PERENNIAL_CATALOGUE)
 
 JOUEUR = "joueur"                  # mort entre deux ticks, par un geste du joueur
 AUTOMATE = "automate"              # mort par un geste du jardinier automate
+RECOLTE = "recolte"                # partie avec la récolte (carotte, ail, blé, seigle)
 NON_CONSIGNEE = "non_consignee"    # mort pendant le tick sans ligne de log
 PAS_TABLEAU = 10                   # une ligne de tableau tous les 10 ans
 
@@ -106,10 +109,12 @@ class Chronique:
         # tombent dans le même bilan annuel que leur accumulateur).
         self._appliquer(maintenant, {}, engine.game_state["week"], JOUEUR)
 
-    def apres_automate(self, engine) -> None:
+    def apres_automate(self, engine, cueillies=()) -> None:
         """Juste après `jouer_tick` : ce qui a bougé depuis `apres_tick` est de lui.
-        Même semaine de rattachement que les gestes du joueur (cf. `avant_tick`)."""
-        self._appliquer(self._recenser(engine), {}, engine.game_state["week"], AUTOMATE)
+        Même semaine de rattachement que les gestes du joueur (cf. `avant_tick`).
+        `cueillies` : les plantes parties avec sa récolte."""
+        self._appliquer(self._recenser(engine), {}, engine.game_state["week"], AUTOMATE,
+                        {id(p) for p in cueillies})
 
     def morts_du_tick(self) -> dict:
         """{(tuile, plot, clé espèce): plante} des plantes VIVANTES au dernier
@@ -147,7 +152,7 @@ class Chronique:
             self._cloturer(semaine)
 
     def _appliquer(self, maintenant: dict, causes: dict, semaine: int,
-                   defaut: str) -> None:
+                   defaut: str, cueillies=frozenset()) -> None:
         """Différence entre deux recensements → morts (avec cause), levées, puis
         disparitions et retours d'espèces."""
         avant, an = self._vivants, self._annee
@@ -164,9 +169,12 @@ class Chronique:
             # (il entre dans le golden).
             pile = causes.get((tuile, p.position, esp)) or causes.get((None, p.position, esp))
             cause, raison = pile.pop(0) if pile else (defaut, None)
-            an["morts"][esp][cause] += 1
-            if p.age_years < 1.0:
-                an["morts_jeunes"][esp][cause] += 1
+            if i in cueillies:
+                cause = RECOLTE
+            else:
+                an["morts"][esp][cause] += 1
+                if p.age_years < 1.0:
+                    an["morts_jeunes"][esp][cause] += 1
             if raison:
                 an["autres"][raison] += 1
             self._effectifs[esp] -= 1

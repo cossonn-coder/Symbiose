@@ -138,6 +138,20 @@ def test_re_semis_arme_saison_avancee():
     check("B. 2e tentative comptée", etat["tentatives_semaille"] == 2)
 
 
+def test_re_semis_arme_saison_an_2():
+    """Le planificateur lit la saison de la semaine ABSOLUE : dès l'an 2, il doit la ramener
+    à son rang dans l'année, sinon tout est « hiver » et la saison ne réarme plus rien."""
+    obj = Objectif("recolter", 3, "poivron", "obj_poi")
+    engine, _ = _monde(obj, graines=["poivron"], semaine=52 + 5)
+    _tick(engine)                                # an 2, semaine 5 : semis, printemps
+    etat = engine.game_state[CLE_PLANS]["obj_poi"]
+    check("B. an 2 : le semis est noté au printemps", etat["essai_precedent"][0] == "printemps",
+          etat["essai_precedent"][0])
+    _avancer(engine, 52 + 14)                    # an 2, été
+    plans, _ = _tick(engine)
+    check("B. an 2 : saison avancée → re-semis armé", [p.verbe for p in plans] == ["planter"])
+
+
 def test_re_semis_arme_autre_plot():
     obj = Objectif("recolter", 3, "poivron", "obj_poi")
     engine, tile = _monde(obj, graines=["poivron"])
@@ -248,6 +262,7 @@ def main():
     test_attente_dans_la_fenetre()
     test_niche_defavorable_signature_inchangee()
     test_re_semis_arme_saison_avancee()
+    test_re_semis_arme_saison_an_2()
     test_re_semis_arme_autre_plot()
     test_garde_fou_tentatives()
     test_reveil_chainon_manquant()

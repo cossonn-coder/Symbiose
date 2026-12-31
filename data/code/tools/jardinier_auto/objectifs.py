@@ -5,7 +5,8 @@
 # (« phase de planification » = temps figé côté automate). Effet double :
 #   1. BIAIS de priorisation — un geste servant un objectif actif passe devant les
 #      soins de routine (biais, PAS exclusivité : le jardin reste tenu, cf. boucle).
-#   2. COMPTAGE de progression — chaque geste-cible réussi incrémente l'objectif ;
+#   2. COMPTAGE de progression — chaque geste-cible réussi incrémente l'objectif, une
+#      récolte autant de fois qu'elle a pris de pièces (D137) ;
 #      à `quantite` atteinte → accompli (consigné en conséquence, §6).
 #
 # État opt-in sous `game_state["automate_objectifs"]` : un dict `{id: record}` où
@@ -35,7 +36,8 @@ BONUS_OBJECTIF = 100
 @dataclass(frozen=True)
 class Objectif:
     """Un objectif donné à l'automate. `geste` = verbe visé (ex. "recolter") ;
-    `quantite` = nombre de gestes-cible réussis à atteindre ; `cible` = clé d'espèce
+    `quantite` = nombre de gestes-cible réussis à atteindre (pour "recolter" : de PIÈCES
+    cueillies) ; `cible` = clé d'espèce
     du catalogue (ou, à terme, type de structure — D79) ; `id` = identifiant stable
     et unique (clé d'état + filtre de l'onglet). Frozen : un objectif est une
     constante ; sa PROGRESSION vit à part dans `game_state` (philo #3)."""
@@ -97,14 +99,15 @@ def est_accompli(game_state: dict, obj_id: str) -> bool:
     return bool(rec) and rec["semaine_fin"] is not None
 
 
-def incrementer(game_state: dict, obj_id: str) -> bool:
-    """+1 sur la progression d'un objectif actif. Renvoie True SSI ce geste vient de
+def incrementer(game_state: dict, obj_id: str, nombre: int = 1) -> bool:
+    """+`nombre` sur la progression d'un objectif actif (une récolte compte ses pièces,
+    comme les lettres ; tout autre geste compte pour un). Renvoie True SSI ce geste vient de
     l'ACCOMPLIR (franchit `quantite`) — l'appelant consigne alors la conséquence.
     No-op (False) sur un objectif inconnu ou déjà accompli."""
     rec = game_state.get(CLE_OBJECTIFS, {}).get(obj_id)
     if rec is None or rec["semaine_fin"] is not None:
         return False
-    rec["progression"] += 1
+    rec["progression"] += nombre
     if rec["progression"] >= rec["objectif"].quantite:
         rec["semaine_fin"] = game_state.get("week", 0)
         return True
