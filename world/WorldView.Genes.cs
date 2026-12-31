@@ -80,7 +80,7 @@ namespace Symbiose
 		private void UpdateGenesHover()
 		{
 			if (!_genesHoverOn || _genesLabel == null || !_survolSale) return;
-			var node = FindPlant(_sourisMonde, HoverRadiusCm);
+			var node = FindPlant(_sourisCanvas, HoverRadiusCm);
 			if (node == null || !IsInstanceValid(node) || !node.HasMeta(LectureSnap.Meta("genes")))
 			{
 				_genesLabel.Text = "[gènes] survole une plante";

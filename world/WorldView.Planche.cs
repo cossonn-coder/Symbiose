@@ -54,8 +54,8 @@ namespace Symbiose
 			_plancheGen++;
 			if (PlancheActive) { ArreterPlanche(); return; }
 			if (_camera == null) return;
-			_plancheCible = (parSouris ? FindPlant(_sourisMonde, PlancheRayonCm) : null)
-				?? FindPlant(ScreenToWorld(_camera.Position), 1e5f);
+			_plancheCible = (parSouris ? FindPlant(_sourisCanvas, PlancheRayonCm) : null)
+				?? FindPlant(_camera.Position, 1e5f);
 			if (_plancheCible == null) { GD.Print("[Planche] aucune plante."); return; }
 			_plancheCamAvant = _camera.Position;
 			_plancheZoomAvant = _zoomIndex;

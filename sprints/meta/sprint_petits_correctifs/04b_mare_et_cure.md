@@ -1,0 +1,11 @@
+# 04b — La mare s'agrandit, le centre se cure (golden INCHANGÉ)
+À faire après le 05 et avant le 06. Réponses de Nico (2026-12-31) aux deux questions du 04 :
+1. Creuser au bord de la mare : « la mare doit remplir le trou à côté de la mare et la mare est ainsi agrandie ».
+2. Centre d'une mare 3×3, dont les quatre voisines sont des trous : « ok » au conseil « porter la terre sur la parcelle libre la plus proche, un peu plus loin ».
+## À faire (`data/code/`)
+1. **Place du tas** (`_place_du_tas`, `sim/coup_de_beche.py`) : jamais dans l'eau. D'abord les 4 voisines, avec l'ordre actuel ; si aucune ne convient, la parcelle libre la plus proche dans la tuile, choix déterministe. Refus seulement si la tuile n'en a aucune. Définir « dans l'eau » pour qu'une mare à sec quelques semaines l'été ne redevienne pas une décharge (le fond a une source, `eco.sources` ; la berge aussi, plus faible : elle, on doit pouvoir y poser de la terre ou la creuser).
+2. **La mare remplit le trou.** Mesurer d'abord ce que fait le ruissellement actuel : une berge est à 12 cm, le fond à 2, un coup la met à 0. L'eau y vient-elle, combien de semaines par an, et que devient l'eau du reste de la mare ? N'ajouter une règle que si la mesure montre que ça ne suffit pas, et alors un flux d'eau, jamais une lame posée par script.
+3. **La mare reste agrandie.** L'effondrement (`sim/trous.py`) refermerait ce trou en un ou deux ans et la mare rétrécirait. Intention : un trou qui touche la mare et en a pris l'eau en fait partie, et les creux de la mare « ne bougent pas » (conception, point 2). Il ne s'effondre donc plus. Lecture confirmée par Nico (« c'est ça », 2026-12-31). De proche en proche : un trou qui touche une parcelle ainsi gagnée compte aussi.
+4. Mettre à jour `docs/champs/sol/conception_trou_de_beche.md`, la fiche du geste (`sim/geste_corpus.py`) si elle devient fausse, `version.py` si le format du pont change.
+## Preuve
+Tests : 16 berges sur 16, aucune terre dans la mare ; centre d'un 3×3 déjà creusé, creusable, somme des altitudes égale ; berge creusée en eau après quelques semaines ; elle l'est encore après deux ans et le trou n'est pas refermé ; un trou loin de la mare s'effondre toujours. Mesure en jeu, graines 42, 7, 2026, 2 ans : semaines en eau de la parcelle gagnée ET de la mare, avec et sans le trou ; l'ancienne mare ne doit pas se vider.

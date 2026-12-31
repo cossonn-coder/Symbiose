@@ -13,24 +13,32 @@ namespace Symbiose
 {
 	public partial class WorldView : Node2D
 	{
-		/// <summary>Plante affichée la plus proche du point MONDE (cm), dans
-		/// `radiusCm`, ou null. ~170 nœuds : recherche linéaire, pas de quadtree
-		/// à inventer (leçon perf : mesurer avant d'optimiser).</summary>
-		private PlantRenderer FindPlant(Vector2 w, float radiusCm)
+		/// <summary>Plante affichée dont le pied DESSINÉ est le plus proche du point
+		/// `canvas`, dans `radiusCm`, ou null. ~170 nœuds : recherche linéaire, pas de
+		/// quadtree à inventer (leçon perf : mesurer avant d'optimiser).</summary>
+		private PlantRenderer FindPlant(Vector2 canvas, float radiusCm)
 		{
 			PlantRenderer best = null;
 			float bestD = radiusCm * radiusCm;
 			foreach (var node in _plantNodes.Values)
 			{
-				float dx = (float)node.GetMeta(LectureSnap.Meta("wx")).AsDouble() - w.X;
-				float dy = (float)node.GetMeta(LectureSnap.Meta("wy")).AsDouble() - w.Y;
-				float d = dx * dx + dy * dy;
+				float d = CarreAuPiedCm(node, canvas);
 				// Pied à quatre feuilles : ses feuilles couvrent un disque où d'autres
 				// collets sont plus proches. Viser une de ces feuilles, c'est le viser.
 				if (node.QuatreFeuillesSous(d)) d = 0f;
 				if (d < bestD) { bestD = d; best = node; }
 			}
 			return best;
+		}
+
+		// Distance au sol (cm, au carré) du pied dessiné au point `canvas`. Le pied est déjà
+		// remonté du relief : mesurer depuis lui est juste sur terre haute comme sur plat, dans
+		// les quatre vues (un quart de tour ne change pas une longueur).
+		private static float CarreAuPiedCm(PlantRenderer node, Vector2 canvas)
+		{
+			Vector2 e = canvas - node.Position;
+			float x = e.X / PxPerCmX, y = e.Y / PxPerCmY;   // = dx − dy et dx + dy, en cm
+			return (x * x + y * y) / 2f;
 		}
 
 		/// <summary>Port dessiné sous le curseur, quand aucun collet n'est à portée : la
@@ -108,14 +116,11 @@ namespace Symbiose
 			segIndex = -1;
 			PlantRenderer best = null;
 			float bestD = SegmentPickTolPx();
-			Vector2 w = ScreenToWorld(canvasMouse);
 			foreach (var node in _plantNodes.Values)
 			{
 				if (node.TailleAuPied) continue;   // port dessiné : on vise la plante, pas un segment
-				float dx = (float)node.GetMeta(LectureSnap.Meta("wx")).AsDouble() - w.X;
-				float dy = (float)node.GetMeta(LectureSnap.Meta("wy")).AsDouble() - w.Y;
 				float ext = node.PickExtentCm;
-				if (dx * dx + dy * dy > ext * ext) continue;
+				if (CarreAuPiedCm(node, canvasMouse) > ext * ext) continue;
 				AppliquerSiEnAttente(node);   // segments à jour avant l'index visé (T4)
 				int seg = node.FindSegmentNear(canvasMouse, bestD, out float d);
 				if (seg >= 0 && d < bestD) { bestD = d; best = node; segIndex = seg; }
@@ -142,7 +147,7 @@ namespace Symbiose
 			{
 				if (_mainActive) return;   // pendant l'appui, MajMain tient la surbrillance
 				node = FindSegmentGlobal(_sourisCanvas, out _)
-					?? FindPlant(_sourisMonde, PickRadiusCm) ?? FindPortSous(_sourisCanvas);
+					?? FindPlant(_sourisCanvas, PickRadiusCm) ?? FindPortSous(_sourisCanvas);
 				seg = node?.ApexPres(_sourisCanvas) ?? -1;
 			}
 			if (_highlightNode != null && _highlightNode != node

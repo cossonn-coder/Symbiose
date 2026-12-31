@@ -35,7 +35,7 @@ namespace Symbiose
 				if (a.Length > 1)
 				{
 					string[] p = a[1].Split(',');
-					TryAction(WorldToScreen(ParseFloat(p[0]), ParseFloat(p[1])), false);
+					TryAction(PointACliquer(new Vector2(ParseFloat(p[0]), ParseFloat(p[1]))), false);
 				}
 				GD.Print($"[ObjetEnMain] {a[0]} : en main = {VerbeEnMain() ?? "rien"} · « {_lastActionMsg} »");
 				if (CaptureSouris == null) return;
@@ -56,7 +56,7 @@ namespace Symbiose
 				GD.Print($"[ObjetEnMain] choix → {_reglagesPastilles.Count} pastille(s), graine {_seeds[_seedIndex].Key}");
 				if (point == null) return;
 				string[] p = point.Split(',');
-				TryAction(WorldToScreen(ParseFloat(p[0]), ParseFloat(p[1])), false);
+				TryAction(PointACliquer(new Vector2(ParseFloat(p[0]), ParseFloat(p[1]))), false);
 				GetTree().CreateTimer(2f).Timeout += () =>
 					GD.Print($"[ObjetEnMain] planter sur le pot → « {_lastActionMsg} »");
 			};

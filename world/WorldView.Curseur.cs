@@ -212,8 +212,7 @@ namespace Symbiose
 			// Respiration (geste armé) : son rythme propre, hors clé de survol.
 			_plotHover.Modulate = new Color(1f, 1f, 1f, AlphaLosange());
 			if (!_survolSale) return;   // position du losange inchangée (T3)
-			Vector2 w = _sourisMonde;
-			if (_origins == null || !FindPlot(w, out string tile, out int r, out int c)
+			if (_origins == null || !FindPlot(_sourisSol, out string tile, out int r, out int c)
 				|| !_origins.TryGetValue(tile, out Vector2 org))
 			{
 				_plotHover.Visible = false;

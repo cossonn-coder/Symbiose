@@ -19,6 +19,9 @@
 //
 // Chaque résolveur rend true quand la cible est prête (2e clic valide) ; false quand
 // il attend le 2e clic ou refuse (le message est déjà au HUD).
+//
+// Deux points (WorldView.PointSol.cs) : `w`, au niveau 0, pour les pots et les tas ; `sol`, sur la
+// terre dessinée, pour la parcelle. Une plante se vise au point `canvas`.
 
 using Godot;
 using GDict = Godot.Collections.Dictionary;
@@ -44,7 +47,7 @@ namespace Symbiose
 		/// <summary>ÉPANDRE (mycélium ⑥, §3.2) : 1er clic = le bac/pile source, 2e clic =
 		/// le plot à amender, sur la tuile du tas (le moteur écrit le sol de CETTE tuile).
 		/// params.q omis ⇒ tout le mûr.</summary>
-		private bool ResoudreEpandre(Vector2 w, out GDict target)
+		private bool ResoudreEpandre(Vector2 w, Vector2 sol, out GDict target)
 		{
 			target = null;
 			if (_grabbedBac < 0)
@@ -57,7 +60,7 @@ namespace Symbiose
 				SaisieDeuxTemps("pelletée prise — cliquez le plot à amender");
 				return false;
 			}
-			if (!FindPlot(w, out string eTile, out int er, out int ec))
+			if (!FindPlot(sol, out string eTile, out int er, out int ec))
 			{ RefusDeuxTemps("épandre : aucune tuile ici (chemin/maison)"); return false; }
 			if (eTile != _grabbedBacTile)
 			{ RefusDeuxTemps("épandre : la cible doit être sur la tuile du tas"); return false; }
@@ -90,7 +93,7 @@ namespace Symbiose
 		/// <summary>REPIQUER (départ du jardin ⑥) : 1er clic = le pot (sa plante sort avec
 		/// sa motte), 2e clic = le PLOT {tile, r, c} de pleine terre. Le pot reste en place,
 		/// vidé. Refus (pot vide, plot hors tuile, Vigueur) rendus par le serveur.</summary>
-		private bool ResoudreRepiquer(Vector2 w, out GDict target)
+		private bool ResoudreRepiquer(Vector2 w, Vector2 sol, out GDict target)
 		{
 			target = null;
 			if (_grabbedRepiquage < 0)
@@ -101,7 +104,7 @@ namespace Symbiose
 				SaisieDeuxTemps("plant sorti avec sa motte — cliquez le plot où le mettre en terre");
 				return false;
 			}
-			if (!FindPlot(w, out string rTile, out int rr, out int rc))
+			if (!FindPlot(sol, out string rTile, out int rr, out int rc))
 			{ RefusDeuxTemps("repiquer : cliquez un plot de tuile (pas le chemin ni la maison)"); return false; }
 			target = new GDict { ["container"] = _grabbedRepiquage, ["tile"] = rTile, ["r"] = rr, ["c"] = rc };
 			_grabbedRepiquage = -1;   // saisie consommée
@@ -111,19 +114,19 @@ namespace Symbiose
 		/// <summary>BOUTURER (②) : 1er clic = la plante-mère, 2e clic = le PLOT cible de la
 		/// MÊME tuile (le moteur enracine le clone dans l'eco de la mère). Le serveur route
 		/// la mère par target.x_cm/y_cm et la cible par params.r/c.</summary>
-		private bool ResoudreBouture(Vector2 w, GDict prms, out GDict target, out PlantRenderer node)
+		private bool ResoudreBouture(Vector2 canvas, Vector2 sol, GDict prms, out GDict target, out PlantRenderer node)
 		{
 			target = null;
 			node = null;
 			if (_grabbedMother == null)
 			{
-				PlantRenderer mere = FindPlant(w, PickRadiusCm);
+				PlantRenderer mere = FindPlant(canvas, PickRadiusCm);
 				if (mere == null) { RefusDeuxTemps("bouturer : aucune plante-mère à portée du clic"); return false; }
 				_grabbedMother = mere;
 				SaisieDeuxTemps("bouture prélevée — cliquez le plot où l'enraciner");
 				return false;
 			}
-			if (!FindPlot(w, out string cutTile, out int cutR, out int cutC))
+			if (!FindPlot(sol, out string cutTile, out int cutR, out int cutC))
 			{ RefusDeuxTemps("bouturer : aucune tuile ici (chemin/maison)"); return false; }
 			if (cutTile != _grabbedMother.GetMeta("tile").AsString())
 			{ RefusDeuxTemps("bouturer : le plot doit être sur la tuile de la mère"); return false; }
@@ -143,10 +146,10 @@ namespace Symbiose
 		/// <summary>GREFFER (③) : 1er clic = le GREFFON (mémorisé en params.scion_x_cm/y_cm),
 		/// 2e clic = le PORTE-GREFFE (cible primaire), MÊME tuile (le serveur résout un seul
 		/// `eco`). La façade Python fait foi (compatibilité, gates).</summary>
-		private bool ResoudreGreffe(Vector2 w, GDict prms, out GDict target, out PlantRenderer node)
+		private bool ResoudreGreffe(Vector2 canvas, GDict prms, out GDict target, out PlantRenderer node)
 		{
 			target = null;
-			node = FindPlant(w, PickRadiusCm);
+			node = FindPlant(canvas, PickRadiusCm);
 			if (_grabbedScion == null)
 			{
 				if (node == null) { RefusDeuxTemps("greffer : aucun greffon à portée du clic"); return false; }

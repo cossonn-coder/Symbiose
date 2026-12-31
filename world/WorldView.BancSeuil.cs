@@ -52,7 +52,7 @@ namespace Symbiose
 		{
 			if (CapturePalette && !PaletteSnes.Actif) PaletteSnes.Basculer();
 			if (CaptureSeuil == null && CaptureSeuilPose == null) return;
-			_seuilTemoin = FindPlant(ScreenToWorld(_camera.Position), 1e5f);
+			_seuilTemoin = FindPlant(_camera.Position, 1e5f);
 			if (_seuilTemoin == null) { GD.Print("[Seuil] aucune plante."); GetTree().Quit(); return; }
 			string sp = _seuilTemoin.GetMeta(LectureSnap.Meta("species"), "?").AsString();
 			GD.Print($"[Seuil] témoin {sp} en {_seuilTemoin.Position} · palette SNES {(PaletteSnes.Actif ? "ON" : "OFF")}");

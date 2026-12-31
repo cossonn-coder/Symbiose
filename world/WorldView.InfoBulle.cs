@@ -143,7 +143,7 @@ namespace Symbiose
 		private void UpdateInfoBulle()
 		{
 			if (_infoBulle == null || !_survolSale) return;
-			var plante = _plantNodes.Count > 0 ? FindPlant(_sourisMonde, HoverRadiusCm) : null;
+			var plante = _plantNodes.Count > 0 ? FindPlant(_sourisCanvas, HoverRadiusCm) : null;
 			if (plante != null && !IsInstanceValid(plante)) plante = null;
 			MajRacines(plante);   // F6 « racines » : même plante survolée (WorldView.Racines.cs)
 			string signe = plante != null ? SigneDominant(plante) : null;

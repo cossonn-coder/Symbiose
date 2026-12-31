@@ -42,7 +42,7 @@ namespace Symbiose
 		private void ObserveHoveredPlant()
 		{
 			if (_bridge == null || _plantNodes.Count == 0 || !_survolSale) return;
-			var node = FindPlant(_sourisMonde, HoverRadiusCm);
+			var node = FindPlant(_sourisCanvas, HoverRadiusCm);
 			if (node == null || !IsInstanceValid(node)) return;
 			string species = node.GetMeta(LectureSnap.Meta("species"), "").AsString();
 			if (species.Length == 0 || !_especesObservees.Add(species)) return;

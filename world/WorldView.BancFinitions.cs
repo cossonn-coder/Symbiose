@@ -61,7 +61,7 @@ namespace Symbiose
 				best = d; cible = n; clic = p;
 			}
 			if (cible == null) { GD.Print("[BancFinitions] aucune plante cliquable : ramassage sauté"); return; }
-			Vector2 pied = ScreenToWorld(cible.Position);
+			Vector2 pied = PointSol(cible.Position);
 			await CommandeOutilBanc(() => _bridge.PoserOutil("secateur", pied.X + 20f, pied.Y), "poser secateur");
 			GD.Print($"[BancFinitions] sécateur posé à 20 cm de la plante ({pied.X:F0}, {pied.Y:F0}) : {_outils["secateur"].Lieu}");
 			SelectGeste(tailler);

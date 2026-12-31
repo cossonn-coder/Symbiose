@@ -26,7 +26,9 @@ namespace Symbiose
 			}
 
 			var (verb, nom, kind) = Gestes[_gesteIndex];
-			Vector2 w = ScreenToWorld(canvasPos);
+			// Deux points (WorldView.PointSol.cs) : `sol` = la terre dessinée sous le clic ; `w` = au
+			// niveau 0, pour ce qui y est dessiné (pots, tas, champignons, bêtes).
+			Vector2 w = ScreenToWorld(canvasPos), sol = PointSol(canvasPos);
 			GDict target = null;
 			var prms = new GDict();
 			PlantRenderer node = null;
@@ -42,7 +44,7 @@ namespace Symbiose
 					// Récolter vise le FRUIT mûr dessiné (GESTES LISIBLES ④, WorldView.Recolte.cs).
 					if (verb == "recolter")
 					{
-						if (!CibleRecolte(canvasPos, w, out node, out target)) return;
+						if (!CibleRecolte(canvasPos, out node, out target)) return;
 						break;
 					}
 					// Manger un CHAMPIGNON (⑧) : un carpophore tout près du clic passe
@@ -53,7 +55,7 @@ namespace Symbiose
 						node = FindSegmentGlobal(canvasPos, out segIdx);
 					if (verb == "manger") node = FindFruitPortSous(canvasPos);
 					if (node == null)
-						node = FindPlant(w, PickRadiusCm) ?? FindPortSous(canvasPos);
+						node = FindPlant(canvasPos, PickRadiusCm) ?? FindPortSous(canvasPos);
 					if (node == null)
 					{
 						if (verb == "manger" && CibleCarpophore(w, MacroPickRadiusCm, out target)) break;
@@ -93,7 +95,7 @@ namespace Symbiose
 					// serveur route DÉJÀ par la forme de la cible (x_cm ⇒ plante,
 					// sinon espèce au plot) — la vue n'a qu'à choisir la
 					// désignation. Le verbe reste "ecraser" dans les deux cas.
-					node = FindPlant(w, PickRadiusCm);
+					node = FindPlant(canvasPos, PickRadiusCm);
 					if (node != null)
 						target = new GDict
 						{
@@ -101,7 +103,7 @@ namespace Symbiose
 							["x_cm"] = node.GetMeta("lx"),
 							["y_cm"] = node.GetMeta("ly"),
 						};
-					else if (FindPlot(w, out string xTile, out int xr, out int xc))
+					else if (FindPlot(sol, out string xTile, out int xr, out int xc))
 					{
 						// ESPÈCE du sprite sous le curseur (protocole ⑥, target.espece) :
 						// on écrase ce qu'on VOIT (puceron, limace…). Sans sprite à
@@ -130,7 +132,7 @@ namespace Symbiose
 					// envoyé dépend donc du Maj — d'où la réaffectation de `verb`.
 					// (GESTES LISIBLES ⑥ : la grelinette partait SANS cible, que le
 					// pont refusait « tuile introuvable » — il attend {tile, r, c}.)
-					if (!FindPlot(w, out string aTile, out int ar, out int ac))
+					if (!FindPlot(sol, out string aTile, out int ar, out int ac))
 					{
 						_lastActionMsg = $"{nom} : aucune tuile ici (chemin/maison)";
 						UpdateActionHud(); FlashActionLabel();
@@ -141,7 +143,7 @@ namespace Symbiose
 					break;
 
 				case 't':   // tuile entière (favoriser auxiliaire)
-					if (!FindPlot(w, out string tTile, out _, out _))
+					if (!FindPlot(sol, out string tTile, out _, out _))
 					{
 						_lastActionMsg = $"{nom} : aucune tuile ici (chemin/maison)";
 						UpdateActionHud(); FlashActionLabel();
@@ -161,7 +163,7 @@ namespace Symbiose
 						verb = "planter_conteneur";
 						break;
 					}
-					if (!FindPlot(w, out string mTile, out _, out _))
+					if (!FindPlot(sol, out string mTile, out _, out _))
 					{
 						_lastActionMsg = $"{nom} : aucune tuile ici (chemin/maison)";
 						UpdateActionHud(); FlashActionLabel();
@@ -171,8 +173,8 @@ namespace Symbiose
 					target = new GDict
 					{
 						["tile"] = mTile,
-						["x_cm"] = w.X - mo.X,
-						["y_cm"] = w.Y - mo.Y,
+						["x_cm"] = sol.X - mo.X,
+						["y_cm"] = sol.Y - mo.Y,
 					};
 					if (verb == "planter")
 					{
@@ -199,7 +201,7 @@ namespace Symbiose
 					// n'est pas un nœud pickable (ZIndex négatif) et n'a pas besoin de
 					// l'être : la résolution est géométrique (FindSecteur), comme
 					// FindPlot, et les deux domaines sont disjoints (dedans/dehors).
-					if (!TryCibleSecteur(nom, w, out target)) return;
+					if (!TryCibleSecteur(nom, sol, out target)) return;
 					break;
 
 				case 'q':   // POSER une structure (compost ⑤) : plot {tile, r, c}.
@@ -212,10 +214,10 @@ namespace Symbiose
 					// target. On tente donc le secteur AVANT d'exiger une tuile.
 					if (verb == "creuser")
 					{
-						target = CibleSecteur(w);
+						target = CibleSecteur(sol);
 						if (target != null) break;
 					}
-					if (!FindPlot(w, out string qTile, out int qr, out int qc))
+					if (!FindPlot(sol, out string qTile, out int qr, out int qc))
 					{
 						_lastActionMsg = $"{nom} : aucune tuile ici (chemin/maison)";
 						UpdateActionHud(); FlashActionLabel();
@@ -233,7 +235,7 @@ namespace Symbiose
 					//    d'un plot indépendant du plot de la structure (actions/compost).
 					//  · retourner = on clique la STRUCTURE elle-même.
 					// (épandre est passé en kind 'E' à 2 temps, cf. ci-dessous.)
-					if (!FindPlot(w, out string sTile, out int sr, out int sc))
+					if (!FindPlot(verb is "composter" or "empiler_bois" ? sol : w, out string sTile, out int sr, out int sc))
 					{
 						_lastActionMsg = $"{nom} : aucune tuile ici (chemin/maison)";
 						UpdateActionHud(); FlashActionLabel();
@@ -268,7 +270,7 @@ namespace Symbiose
 					break;
 
 				case 'E':   // ÉPANDRE à 2 temps : le tas, puis le plot (WorldView.DeuxTemps.cs).
-					if (!ResoudreEpandre(w, out target)) return;
+					if (!ResoudreEpandre(w, sol, out target)) return;
 					break;
 
 				case 'P':   // POSER un conteneur (pot/bac ⑥b) au point MONDE du clic.
@@ -305,7 +307,7 @@ namespace Symbiose
 					// Repiquer = 2 temps : le pot, puis le plot (départ du jardin ⑥).
 					if (verb == "repiquer")
 					{
-						if (!ResoudreRepiquer(w, out target)) return;
+						if (!ResoudreRepiquer(w, sol, out target)) return;
 						break;
 					}
 					// planter_conteneur : 1 clic = désigner le conteneur + graine du
@@ -331,7 +333,7 @@ namespace Symbiose
 					// Geste sur le MILIEU au plot cliqué ; params.nature = matériau du
 					// cycle N. Le serveur consomme le stock de cette nature et refuse en
 					// amont s'il est vide (on relaie son message).
-					if (!FindPlot(w, out string uTile, out int ur, out int uc))
+					if (!FindPlot(sol, out string uTile, out int ur, out int uc))
 					{
 						_lastActionMsg = $"{nom} : aucune tuile ici (chemin/maison)";
 						UpdateActionHud(); FlashActionLabel();
@@ -345,7 +347,7 @@ namespace Symbiose
 					// plante (x_cm/y_cm), mais la cible est une plante MORTE ligneuse : le
 					// serveur (_skeleton_at) ne retient que les morts porteurs de bois. On
 					// désigne le nœud le plus proche (les squelettes sont dans _plantNodes).
-					node = FindPlant(w, PickRadiusCm);
+					node = FindPlant(canvasPos, PickRadiusCm);
 					if (node == null)
 					{
 						_lastActionMsg = $"{nom} : aucun bois à broyer ici (visez un squelette)";
@@ -361,11 +363,11 @@ namespace Symbiose
 					break;
 
 				case 'b':   // BOUTURER à 2 temps : la mère, puis le plot (WorldView.DeuxTemps.cs).
-					if (!ResoudreBouture(w, prms, out target, out node)) return;
+					if (!ResoudreBouture(canvasPos, sol, prms, out target, out node)) return;
 					break;
 
 				case 'g':   // GREFFER à 2 temps : le greffon, puis le porte-greffe (DeuxTemps).
-					if (!ResoudreGreffe(w, prms, out target, out node)) return;
+					if (!ResoudreGreffe(canvasPos, prms, out target, out node)) return;
 					break;
 
 				// '-' : grelinette, pas de cible.

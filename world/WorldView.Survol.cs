@@ -40,8 +40,9 @@ namespace Symbiose
 {
 	public partial class WorldView : Node2D
 	{
-		// Souris de la frame courante, en canvas du SubViewport et en cm monde.
-		private Vector2 _sourisCanvas, _sourisMonde;
+		// Souris de la frame courante : canvas du SubViewport, cm monde au niveau 0, et cm monde
+		// sur la terre dessinée (lequel prendre : WorldView.PointSol.cs).
+		private Vector2 _sourisCanvas, _sourisMonde, _sourisSol;
 		// Vrai quand le survol doit être recalculé cette frame (clé changée).
 		private bool _survolSale = true;
 		// Compteur bumpé à chaque application (partielle) d'un snapshot.
@@ -82,12 +83,13 @@ namespace Symbiose
 				|| _orientation != _cleOrientation || _survolVersion != _cleVersion
 				|| _gesteIndex != _cleGeste || _labelMode != _cleLabels
 				|| _genesHoverOn != _cleGenes;
-			if (!_survolSale) return;   // _sourisCanvas/_sourisMonde d'avant tiennent
+			if (!_survolSale) return;   // la souris d'avant tient
 			_clePx = px; _cleCamera = cam; _cleOrientation = _orientation;
 			_cleVersion = _survolVersion; _cleGeste = _gesteIndex;
 			_cleLabels = _labelMode; _cleGenes = _genesHoverOn;
 			_sourisCanvas = SourisVersCanvas(px, cam);
 			_sourisMonde = ScreenToWorld(_sourisCanvas);
+			_sourisSol = PointSol(_sourisCanvas);
 		}
 	}
 }

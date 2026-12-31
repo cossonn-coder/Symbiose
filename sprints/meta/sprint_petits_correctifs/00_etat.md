@@ -1,5 +1,5 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 04 codés le 2026-12-31.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 05 codés le 2026-12-31.**
 
 | Tronçon | Golden | État |
 |---|---|---|
@@ -7,11 +7,12 @@
 | `02_maitrise_fruitiers.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `03_jeune_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04_trou_moteur.md` | inchangé, vérifié | **codé**, un critère de vitesse à moitié tenu, F5 à la fin du sprint |
-| `05_vue_clic.md` | inchangé | à faire |
-| `06_vue_trou_et_arbre.md` | inchangé | à faire, après 03, 04 et 05 |
+| `04b_mare_et_cure.md` | inchangé | à faire, avant le 06 (ajouté le 2026-12-31) |
+| `05_vue_clic.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
+| `06_vue_trou_et_arbre.md` | inchangé | à faire |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`05_vue_clic.md`**. Deux questions du 04 attendent Nico (« À trancher », section du tronçon 04). Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04b_mare_et_cure.md`**, puis `06_vue_trou_et_arbre.md` (lire aussi « Pour le 06 » des tronçons 03, 04 et 05). Les deux questions du 04 sont tranchées par Nico : réponses dans `04b_mare_et_cure.md`. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -80,6 +81,27 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Non touché** : bac, ruche, tuteur posés sur la parcelle creusée ou sur celle du tas restent en place ; la banque de graines du sol (`seed_bank`) ne voyage pas, seules les graines en attente suivent.
 - **Pour le 06** : (1) `trous` du snapshot = `{tuile: [[r, c, profondeur_cm, r_tas, c_tas], …]}`, profondeur au dixième ; trou refermé absent, clé absente s'il n'y en a plus. (2) `altitude` baisse au trou et monte au tas, donc le relief dessiné bouge déjà ; ne pas creuser deux fois. Une parcelle peut atteindre 60 cm, l'échelle de la carte de debug s'arrête à 40. (3) `r_tas, c_tas` = la DERNIÈRE pelletée ; cette parcelle peut être devenue un trou depuis, et le tas s'use sans que ces champs changent. (4) La trace `creuser` (`traces_sol`, rebord de terre autour) existe toujours, six semaines : à accorder avec le tas. (5) Les refus arrivent dans `message`. (6) `--trou` de `capture_vm.sh` peut désormais tomber sur un refus.
 - **Tests** : `tests/test_trou_beche.py` neuf, 44 sur 44. Pont 527 sur 527. 224 suites `tests/` et `tests/bancs/` lancées, sauf `test_epaisseur_500ans` : les six échecs d’avant, sorties identiques à celles du commit précédent, aucun nouveau.
+
+## Tronçon 05, fait (2026-12-31)
+- **Fait** : `world/WorldView.PointSol.cs` neuf. La souris donne deux points : `PointSol` (`_sourisSol`), la terre dessinée ; `ScreenToWorld` (`_sourisMonde`), inchangé, pour ce qui est dessiné au niveau 0. `TrouSousLaBeche` s'en sert à la place de son propre test. Vue seule : golden `5c8dec87…`, pont inchangé.
+- **Qui prend quoi.** Terre dessinée : parcelle visée par un geste, losange de survol, point à planter / arroser / tuteurer, outil posé au sol, bord du jardin, seconde moitié d'épandre, repiquer et bouturer. Niveau 0 : pots (poser, prendre, déplacer, survoler), compost et ruche (prendre, retourner, miel), champignons, bêtes, butineurs, piqûre, rivière, murs des tonnes, pose de l'Atelier, brouette garée.
+- **Écart 1, les plantes** : le point corrigé ne leur suffit pas, il change d'un coup au bord d'une parcelle. `FindPlant` et le préfiltre des branches (`FindSegmentGlobal`, oublié par le kickoff) mesurent maintenant jusqu'au pied DESSINÉ.
+- **Écart 2, l'ordre de peinture** : dans la vue de départ, la parcelle de devant couvre celle de derrière. Dans les trois autres, `BuildGround` peint dans le même ordre, donc celle de DERRIÈRE est peinte par-dessus le haut de celle de devant. Le clic suit ce qui est peint. Défaut de dessin d'avant ce sprint, non touché.
+- **Preuve** : `tools/capture_vm.sh -b full --clic` (`world/WorldView.BancClic.cs`), 2 min 30. Juge = les triangles du maillage peint. À côté, avant → après [graine 42, semaine 12, une partie ; tas forgés côté vue, une parcelle sur sept à 60 cm, une à 0] :
+
+| | vue 0 | vue 1 | vue 2 | vue 3 |
+|---|---|---|---|---|
+| Jardin : centres, sur 1188 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| Jardin : points du sol, sur ~29 350 [un tous les 4 px] | 10350 → 0 | 6571 → 0 | 1066 → 0 | 5261 → 0 |
+| Jardin : pieds de plante, sur 147 à 149 | 5 → 0 | 3 → 0 | 3 → 0 | 1 → 0 |
+| Tas de 60 cm : centres non couverts | 174 → 0 sur 1066 | 66 → 0 sur 990 | 7 → 0 sur 1021 | 22 → 0 sur 998 |
+| Tas de 60 cm : points du sol, sur ~29 600 [un tous les 4 px] | 11940 → 0 | 7884 → 0 | 1255 → 0 | 5832 → 0 |
+| Tas de 60 cm : pieds de plante, sur 147 | 24 → 0 | 23 → 0 | 24 → 0 | 22 → 0 |
+
+  Hors des tuiles, aucun point changé. Un vrai coup de bêche par vue, deux pots et un champignon : justes.
+- **Autres bancs** : `--trou` passe, après un changement : il visait le coin du losange, que la terre haute de devant recouvre, et ce coin désigne maintenant cette terre. Plan `gestes_lisibles` : 24 gestes sur 25, comme avant ; `recolter` était déjà refusé (fruits pas mûrs).
+- **Ce qui change pour le joueur** : le dessin du trou se referme quand la bêche passe sur le bord avant du trou, là où la terre de devant le recouvre. Avant, il restait ouvert alors que le clic visait ailleurs.
+- **Pour le 06** : (1) un tas de 60 cm perd son sommet dans les vues 1 à 3 (écart 2) : à corriger dans `BuildGround` si le tas doit s'y lire. `PointSol` lit `Plots` au rang `r * Cols + c` et suppose cet ordre de peinture : changer l'un oblige à changer l'autre, et `--clic` doit repasser. (2) Pots, compost, tuteurs et supports sont dessinés au niveau 0 : sur un tas de 60 cm, ils paraissent ~12 px internes trop bas. L'arbre en pot est concerné. (3) `PointDessine(w)` donne le point écran d'un point posé sur la terre ; un banc qui clique passe par `PointACliquer`. (4) Le trou dessiné en permanence doit être recouvert par la terre haute de devant, comme le sol, sinon on verra un trou là où le clic prend la voisine.
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
 - **Cause, relue au code** : `_eau_stagnante_grid` et `_mare_habitat_grid` (`data/code/fields/population/resources.py`) lisent `marais_memory`. Cette mémoire monte et descend de 5 % par semaine (`MARAIS_LERP`, `fields/ecofields/constants.py`) ; un hiver de flaques suffit donc à la charger.

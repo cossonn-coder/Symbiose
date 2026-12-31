@@ -82,7 +82,7 @@ namespace Symbiose
 			{
 				PoserCamera(System.Array.IndexOf(ZoomSteps, z), Ecran());
 				await Images(2);
-				Input.WarpMouse(CanvasVersSouris(Ecran() + new Vector2(16f, 0f)));   // la bêche au bord, le dessin dégagé
+				Input.WarpMouse(CanvasVersSouris(Ecran() + new Vector2(8f, -3f)));   // la bêche de côté ; plus bas, la terre haute de devant couvre
 				ResemerSouris();
 				await AttenteTrou(4.0);
 				await ClicheTrou($"{nom}_1_x{z}");

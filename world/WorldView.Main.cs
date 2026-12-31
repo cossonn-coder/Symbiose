@@ -75,7 +75,7 @@ namespace Symbiose
 			if (node == null)
 			{
 				seg = -1;
-				node = FindPlant(ScreenToWorld(canvas), PickRadiusCm) ?? FindPortSous(canvas);
+				node = FindPlant(canvas, PickRadiusCm) ?? FindPortSous(canvas);
 			}
 			if (node == null)
 			{

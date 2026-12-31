@@ -21,13 +21,13 @@ namespace Symbiose
 	{
 		/// <summary>Résout la cible de `recolter` (cf. en-tête). False = refus déjà dit
 		/// au HUD, rien à envoyer.</summary>
-		private bool CibleRecolte(Vector2 canvasPos, Vector2 w, out PlantRenderer node, out GDict target)
+		private bool CibleRecolte(Vector2 canvasPos, out PlantRenderer node, out GDict target)
 		{
 			target = null;
 			node = FruitMurSous(canvasPos);
 			if (node == null)
 			{
-				PlantRenderer plante = FindFruitPortSous(canvasPos) ?? FindPlant(w, PickRadiusCm)
+				PlantRenderer plante = FindFruitPortSous(canvasPos) ?? FindPlant(canvasPos, PickRadiusCm)
 					?? FindPortSous(canvasPos);
 				string refus = plante == null ? "récolter : aucune plante à portée du clic"
 					: plante.NombreFruits == 0 ? null   // cas 3 : la plante entière

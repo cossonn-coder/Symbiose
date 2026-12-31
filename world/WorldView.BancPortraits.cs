@@ -72,7 +72,7 @@ namespace Symbiose
 					RepiquerDepuisOnglet(g.Index);
 					GD.Print($"[Semis] repiquer godet {g.Index} : en main = {VerbeEnMain() ?? "rien"}, onglet fermé = {_consultation == null}");
 					string[] p = point.Split(',');
-					TryAction(WorldToScreen(ParseFloat(p[0]), ParseFloat(p[1])), false);
+					TryAction(PointACliquer(new Vector2(ParseFloat(p[0]), ParseFloat(p[1]))), false);
 					GetTree().CreateTimer(3.0).Timeout += () =>
 						GD.Print($"[Semis] après le clic au plot : « {_lastActionMsg} » · godets restants : "
 							+ string.Join(", ", LireGodets().ConvertAll(x => $"{x.Index}:{x.Nom ?? "vide"}")));

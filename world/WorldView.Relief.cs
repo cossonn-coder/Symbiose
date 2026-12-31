@@ -58,6 +58,8 @@ namespace Symbiose
 			public readonly Color Flanc;
 			public readonly List<ReliefPlot> Plots = new();
 			public float[] Rises;
+			public float RiseMax;     // le plus haut de la tuile (px) : borne la recherche de PointSol
+			public int Rows, Cols;    // Plots est rangé ligne par ligne : parcelle (r, c) = r * Cols + c
 			public Vector2 Origine;   // coin monde (cm) de la tuile : UV du tapis (SOL EN SPLATS ③)
 			public SolTuile(MeshInstance2D noeud, Color flanc) { Noeud = noeud; Flanc = flanc; }
 		}
@@ -92,7 +94,7 @@ namespace Symbiose
 				Material = MateriauSol(tileId, soilName, origine, rows, cols),
 			};
 			ground.AddChild(noeud);
-			var tuile = new SolTuile(noeud, SoilColor(soilName).Darkened(0.4f)) { Origine = origine };
+			var tuile = new SolTuile(noeud, SoilColor(soilName).Darkened(0.4f)) { Origine = origine, Rows = rows, Cols = cols };
 			_solTuiles.Add(tuile);
 			return tuile;
 		}
@@ -186,11 +188,13 @@ namespace Symbiose
 				int n = tuile.Plots.Count;
 				bool change = tuile.Rises == null || tuile.Rises.Length != n;
 				if (change) tuile.Rises = new float[n];
+				tuile.RiseMax = 0f;
 				for (int i = 0; i < n; i++)
 				{
 					var p = tuile.Plots[i];
 					float rise = EpaisseurPxAt(p.Tile, p.R, p.C);
 					if (rise != tuile.Rises[i]) { tuile.Rises[i] = rise; change = true; }
+					tuile.RiseMax = Mathf.Max(tuile.RiseMax, rise);
 				}
 				if (change) tuile.Noeud.Mesh = TapisSol.Actif ? MaillageTuileTapis(tuile) : MaillageTuile(tuile);
 			}

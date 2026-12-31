@@ -25,8 +25,7 @@ namespace Symbiose
 			if (!CaptureCueillette) return;
 			GetTree().CreateTimer(CueilletteAttenteSec).Timeout += () =>
 			{
-				Vector2 centre = ScreenToWorld(_camera.Position);
-				PlantRenderer plante = FindPlant(centre, 1e4f);
+				PlantRenderer plante = FindPlant(_camera.Position, 1e4f);
 				if (plante == null) { GD.Print("[Cueillette] aucune plante."); GetTree().Quit(); return; }
 				int n = plante.NombreFruits;
 				GD.Print($"[Cueillette] {plante.Espece} : {n} fruits à ×{CurrentZoom}.");

@@ -133,7 +133,7 @@ namespace Symbiose
 
 		private void PoserOutilAuPoint(string outil, Vector2 canvas)
 		{
-			Vector2 monde = ScreenToWorld(canvas);
+			Vector2 monde = PointSol(canvas);   // un outil posé est dessiné sur la terre
 			CommandeOutil(() => _bridge.PoserOutil(outil, monde.X, monde.Y), $"poser {outil} ({monde.X:F0}, {monde.Y:F0})");
 		}
 

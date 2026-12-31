@@ -130,6 +130,9 @@
 #         dessus, puis sans elle (le trou garde son dessin d'avant) et relue une semaine plus tard. LISTE =
 #         `TUILE` (la parcelle la plus dégagée) ou `TUILE:R:C`, séparés par des virgules ; `+eau` à la fin = arrosée d'abord. Verdicts `[BancTrou]` (ÉCHEC → code 1), images
 #         DOSSIER/trou_*.png ; SANS Movie Maker — LIRE SOUS TERRE ④ (ex. -b full -w 12 --trou NE,E+eau,O,E:4:9)
+#     --clic  BANC DU CLIC SUR TERRE HAUTE : la parcelle, la plante, le pot et le champignon dessinés sous la souris sont-ils
+#         ceux que le clic prend ? 4 vues, relief du jardin puis tas de 60 cm et trous ; juge = le maillage peint. Verdicts
+#         `[BancClic]` (ÉCHEC → code 1), images DOSSIER/clic_*.png ; SANS Movie Maker — PETITS CORRECTIFS ⑤ (ex. -b full --clic)
 #     --soif  BANC DE LA SOIF : chaque espèce du banc, saine puis à deux doses du signe `secheresse`, à ×2, ×4 et ×8,
 #         même cadre ; images DOSSIER/ESPECE_xN_iDOSE.png ; `--soif-especes A,B` n'en garde que quelques-unes (noms de
 #         classe) ; `--soif-cause gel` pose un autre signe, pour vérifier qu'on ne les confond pas ; SANS Movie Maker — DEC-68 (ex. -b planche_especes -w 0 -v 0 --soif ; arbres : -b houppiers)
@@ -232,6 +235,7 @@ while [ $# -gt 0 ]; do
     --reseaux) RESEAUXBANC=1; shift ;;
     --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
     --trou) TROUBANC="$2"; shift 2 ;;
+    --clic) CLICBANC=1; shift ;;
     --soif) SOIFBANC=1; shift ;;
     --soif-cause) SOIFBANC=1; SOIFCAUSE="$2"; shift 2 ;;
     --soif-especes) SOIFBANC=1; SOIFESPECES="$2"; shift 2 ;;
@@ -351,6 +355,10 @@ if [ -n "${TROUBANC:-}" ]; then
   ARGS+=(--capture-trou="$(cd "$SORTIE" && pwd)" --capture-trou-liste="$TROUBANC")
   FILM=()
 fi
+if [ -n "${CLICBANC:-}" ]; then
+  ARGS+=(--capture-clic="$(cd "$SORTIE" && pwd)")
+  FILM=()
+fi
 if [ -n "${SOIFBANC:-}" ]; then
   ARGS+=(--capture-soif="$(cd "$SORTIE" && pwd)")
   [ -n "${SOIFESPECES:-}" ] && ARGS+=(--capture-soif-especes="$SOIFESPECES")
@@ -410,6 +418,10 @@ fi
 if [ -n "${TROUBANC:-}" ]; then
   grep '\[BancTrou\]\|ÉCHEC' "$SORTIE/godot.log" || true
   grep -q '\[BancTrou\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${CLICBANC:-}" ]; then
+  grep '\[BancClic\]\|ÉCHEC' "$SORTIE/godot.log" || true
+  grep -q '\[BancClic\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${TONNEBANC:-}" ]; then
   grep '\[BancTonne\]\|ÉCHEC' "$SORTIE/godot.log" || true

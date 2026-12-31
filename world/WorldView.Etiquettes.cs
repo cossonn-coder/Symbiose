@@ -42,7 +42,7 @@ namespace Symbiose
 				if (_labelMode == LabelMode.Survol)
 				{
 					// Seule la plante la plus proche du curseur (défaut, demande Nico).
-					var best = FindPlant(_sourisMonde, HoverRadiusCm);
+					var best = FindPlant(_sourisCanvas, HoverRadiusCm);
 					if (best != null) n = PlaceLabel(n, best);
 				}
 				else   // Toutes

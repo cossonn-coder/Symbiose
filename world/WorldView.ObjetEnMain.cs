@@ -61,12 +61,13 @@ namespace Symbiose
 		/// <summary>Le point visé est-il une cible valide pour l'objet en main ?</summary>
 		private bool CibleValideEnMain(string verbe)
 		{
-			if (!FindPlot(_sourisMonde, out string tuile, out _, out _)) return false;
+			// Le pot porté est dessiné au niveau 0, comme les pots posés (WorldView.PointSol.cs).
+			if (!FindPlot(verbe == "deplacer_pot" ? _sourisMonde : _sourisSol, out string tuile, out _, out _)) return false;
 			return verbe switch
 			{
 				"deplacer_pot" => true,
 				"repiquer" => true,   // n'importe quel plot de tuile (le moteur juge)
-				"greffer" => FindPlant(_sourisMonde, PickRadiusCm) is { } p
+				"greffer" => FindPlant(_sourisCanvas, PickRadiusCm) is { } p
 							 && p.GetMeta("tile").AsString() == _grabbedScionTile,
 				_ => tuile == TuileEnMain(verbe),
 			};

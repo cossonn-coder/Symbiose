@@ -75,25 +75,15 @@ namespace Symbiose
 			_pendingCoupe = Task.Run(() => _bridge.Coupe(tuile, r, c));
 		}
 
-		// La parcelle que le clic viserait, si elle est creusée ; sinon le trou DESSINÉ sous la souris.
-		// Les deux diffèrent là où la terre est haute : le clic vise au niveau du sol de base, alors
-		// que le trou, lui, est peint à la hauteur de sa parcelle.
+		// La parcelle dessinée sous la souris, celle que le clic viserait, si elle est creusée.
 		private (string, int, int)? TrouSousLaBeche()
 		{
 			if (_lastSnap == null || !_lastSnap.ContainsKey("trous") || !BecheEnMain()) return null;
-			FindPlot(_sourisMonde, out string visee, out int r, out int c);
-			(string, int, int)? vu = null;
-			foreach (var kv in _lastSnap["trous"].AsGodotDictionary())
-				foreach (var t in kv.Value.AsGodotArray())
-				{
-					string tuile = kv.Key.AsString();
-					int tr = t.AsGodotArray()[0].AsInt32(), tc = t.AsGodotArray()[1].AsInt32();
-					if (tuile == visee && tr == r && tc == c) return (tuile, tr, tc);
-					Vector2 o = _origins[tuile] + new Vector2(tc + 0.5f, tr + 0.5f) * PlotCm;
-					Vector2 e = _sourisCanvas - WorldToScreen(o.X, o.Y) + new Vector2(0f, ReliefRiseAtPlot(tuile, tr, tc));
-					if (Mathf.Abs(e.X) / TileWPx + Mathf.Abs(e.Y) / TileHPx < 0.5f) vu = (tuile, tr, tc);
-				}
-			return vu;
+			var trous = _lastSnap["trous"].AsGodotDictionary();
+			if (!FindPlot(_sourisSol, out string tuile, out int r, out int c) || !trous.ContainsKey(tuile)) return null;
+			foreach (var t in trous[tuile].AsGodotArray())
+				if (t.AsGodotArray()[0].AsInt32() == r && t.AsGodotArray()[1].AsInt32() == c) return (tuile, r, c);
+			return null;
 		}
 
 		// L'outil de `creuser` est dans la main, ou c'est lui que montre le curseur (geste armé).

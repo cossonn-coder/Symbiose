@@ -76,7 +76,7 @@ namespace Symbiose
 				if (_plotHover != null) _plotHover.Visible = false;
 			}
 			else if (_surligneCle != null && _plotHover != null)   // l'objet quitté rend la main au plot
-				_plotHover.Visible = _origins != null && FindPlot(_sourisMonde, out _, out _, out _);
+				_plotHover.Visible = _origins != null && FindPlot(_sourisSol, out _, out _, out _);
 			_surligneCle = cle;
 		}
 	}
