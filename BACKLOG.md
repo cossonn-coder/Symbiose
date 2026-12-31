@@ -135,6 +135,20 @@ vivace déjà enracinée par vraie croissance, structure gratuite ; outil diffé
 (Sprints clos plus anciens : voir [`journal.md`](journal.md) — mémoire d'inoculum
 du sol D10, migration des arbres D91, lisibilité du décor D83…)
 
+## Epics à venir (Nico, 2026-12-31)
+
+But rappelé par Nico : « l'idée du jeu est de simuler un hobby de jardinier et chaque détail compte ». Un epic = un seul thème. Aucun n'est cadré ni conçu ; les mots de Nico font foi, les « lié à » viennent des dettes. Ordre : à confirmer avec lui.
+
+- **Faune vivante** (« un énorme epic ») : « voir les animaux bouger dans le jardin à la recherche de nourriture, fuyant des prédateurs, cherchant à s'abriter, et cherchant des partenaires pour s'accoupler. Chaque animal sera une instance d'un objet de son espèce avec sa propre perception de son environnement » ; chacun a « son intention et sa mission de vie ». Rouvre le modèle du 2026-06-04 (champ de densité + sprites échantillonnés, `fields/population/`). Lié à D119, D135, D160, D162, D180, D184.
+- **La plante émerge de sa génétique** : « l'ensemble des comportements d'une plante émerge de sa génétique. taille des branches, des racines, couleur, quantité d'auxine, défense contre les prédateurs » ; « le catalogue génétique est trop petit ». Point de départ : 33 caractères (`GENE_NAMES`, `plants/genetics.py`). Lié à D215, D216.
+- **Les gestes et leurs mini-jeux** : « chaque geste a sa maîtrise et doit être réalisé correctement par le joueur », « autant dans la précision, le séquençage que le timing ». Étudier et décortiquer CHAQUE geste, juger s'il mérite un mini-jeu et lequel ; retravailler la palette. Exemples : bouture, semis. Lié à D152, D168, D174, D176, D189, D190, D198, D212.
+- **Ergonomie et game feel** : passage entre les zooms, résolution d'affichage, fluidité des gestes, « qu'avec sa propre aisance il puisse agir sans frustration et de manière efficace » ; reconsidérer au besoin des choix déjà faits. Commencer par des recherches approfondies sur l'ergonomie des jeux de gestion. Lié à D54, D136 (i), D201 (k), D205.
+- **Équilibre du jardin** : D207, D214, D132, D200, D201 (h).
+- **De vrais arbres** : D216.
+- **Champignons** : D211, D197, D210 (b)(c), D142.
+
+Avant eux : petits correctifs (D210 a, D201 k, D209 b), puis outils (D203 avec D199, puis D213).
+
 ## Backlog par thème
 
 | Thème | Fragment |
