@@ -1245,7 +1245,13 @@ from __future__ import annotations
 #       `profondeurs`. Une fiche porte son nom affiché, `titre`, et celui de l'index n'est plus
 #       toujours la clé. `debug palier3` ouvre toutes les fiches de concept et de champignon,
 #       celles-ci comprises. Golden neutre.
-ENGINE_VERSION = "0.6.63"
+# 0.6.64 (LIRE SOUS TERRE ③) : commande `coupe {tile, r, c}` → `{coupe}`, ce que laissent voir les
+#       parois d'un trou : trois étages (`terre`, `eau`, `gorge`, `racines`) et quatre `reseaux`
+#       (format : `trou_pont.py`). Parcelle jamais creusée : `coupe` null, `refus:
+#       "terre_fermee"`. `creuser` réussi dans une tuile joint la même `coupe` à son `result`.
+#       Snapshot : clé `trous` = {tuile: [[r, c], …]}, absente tant que rien n'est creusé.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.64"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

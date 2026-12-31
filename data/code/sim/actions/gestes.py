@@ -42,6 +42,7 @@ from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu =
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
 from fields.seedbank import GrainEnAttente          # dépôt de `planter` (germination différée, distinct de la banque-sol)
 from sim.quatre_feuilles import cueillir   # trèfle à quatre feuilles : bonus de la récolte
+from sim.trous import marquer_trou   # une parcelle ouverte laisse voir ses étages (lire sous terre ③)
 from .couts import cout_action, _cle_espece, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
 from .paillage import stock_disponible, prelever_stock   # matériau du mulch (④) : stock par nature
 from .autopaillage import auto_pailler   # couplage planter+pailler par maîtrise (⑦, D12)
@@ -761,6 +762,7 @@ def creuser(game_state: dict, player: str, eco, r: int, c: int) -> bool:
     alt = eco.altitude.at_plot(r, c)
     eco.altitude.set(r, c, max(0.0, alt - CREUSER_DELTA))   # cuvette (borné ≥ 0)
     eco.microbiome.add(r, c, -BECHAGE_MICROBIOME_MALUS)     # perturbation du sol (comme becher)
+    marquer_trou(game_state, eco, r, c)       # la terre est ouverte : on y voit ses étages
     return True
 
 

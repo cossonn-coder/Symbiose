@@ -35,6 +35,7 @@ from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots, drainage_en_mots   # dit en mots, pas en chiffres (0.6.14)
 from .premieres_pont import reseau_a_noter, reseau_casse   # premier réseau cassé (EX-41)
 from .reseaux_pont import coupe_a_venir   # réseaux fongiques ④ (0.6.56)
+from .trou_pont import coupe_du_trou   # ce que le trou laisse voir (0.6.64)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
 from .maitrise_pont import (
@@ -481,9 +482,12 @@ class ActionsMixin:
             cost = A.cout_action(gs, player, verb, A.OBJETS_TOUCHES[verb])
             if verb == "creuser":
                 ok = A.creuser(gs, player, eco, r, c)
-                return bilan(ok, cost, 0.0,
-                             "une cuvette se creuse, la terre rejetée autour" if ok
-                             else "Vigueur insuffisante — rien creusé")
+                b = bilan(ok, cost, 0.0,
+                          "une cuvette se creuse, la terre rejetée autour" if ok
+                          else "Vigueur insuffisante — rien creusé")
+                if ok:
+                    b["coupe"] = coupe_du_trou(gs, tile.tile_id, r, c)
+                return b
             fait = drainage_en_mots(eco, r, c)     # lu AVANT : après, l'eau est partie
             ok = A.drainer(gs, player, eco, r, c)
             return bilan(ok, cost, 0.0,

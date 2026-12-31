@@ -6,8 +6,8 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 | | Kickoff | État |
 |---|---|---|
 | 01 | `01_carnet.md` | fait, commité le 2026-12-31 |
-| 02 | `02_encyclopedie.md` | codé le 2026-12-31, non commité |
-| 03 | `03_pont_du_trou.md` | à faire |
+| 02 | `02_encyclopedie.md` | fait, commité le 2026-12-31 |
+| 03 | `03_pont_du_trou.md` | codé le 2026-12-31, non commité |
 | 04 | `04_vue_godot_le_trou.md` | à faire |
 
 ## Vérifié au code le 2026-12-23
@@ -78,5 +78,17 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 - Le réseau de l'humus ne change rien à la terre dans le moteur : sa fiche dit qu'il MONTRE une terre nourrie, sans lui prêter d'effet.
 - `test_infobulle_vivant` est rouge, et l'était déjà sur le dernier commit (`KeyError: 'seed'`, et une clé attendue de la légende).
 
+## Tronçon 03, codé le 2026-12-31 (golden `3dd4c060…` inchangé, pont 0.6.64)
+- **Où** : `tools/simserver/trou_pont.py` (la coupe, son format en tête de fichier), `sim/trous.py` (la marque), posée par `creuser` dans `sim/actions/gestes.py`. Test : `tests/simserver/trou.py`, section 38 de `test_sim_server`.
+- **La commande** : `coupe` avec `tile`, `r`, `c`. Parcelle jamais creusée : `coupe` null et `refus: "terre_fermee"`, en `ok: true`, pour que la vue ne crie pas à l'erreur. `creuser` réussi dans une tuile joint la même `coupe` ; rien dans la ceinture.
+- **Ajouté au kickoff** : la clé `trous` du snapshot, `{tuile: [[r, c], …]}`, absente tant que rien n'est creusé. Sans elle, la vue ne saurait pas où un trou existe et devrait interroger chaque parcelle survolée.
+- **Ajouté au kickoff** : chaque plante d'un étage porte sa place et `ligneux`, pas seulement l'espèce et la densité ; le 04 en a besoin pour le côté d'entrée et l'épaisseur du trait.
+- **« Gorgé »** : les seuils existants des racines, `HUM_EXCES` en haut, `lire_eau` dessous. `eau_en_trop` ne convenait pas : il mêle le haut et le milieu, et ignore le fond.
+- **Une salade a des racines au fond**, contrairement au kickoff : 3 sur 100 pour la mâche, contre 12 pour le pommier. Le fraisier n'en a aucune. Le test dit donc : fraisier aucune, mâche moins de la moitié de l'arbre à son pied.
+- **En jeu** [`full`, graine 42, une partie, huit trous au pied d'un arbre] : au creusement (semaine 11), le haut est entre 0,03 et 0,87 de sa réserve, le fond presque plein ; une semaine après, sept hauts sur huit sont à 0 ; treize semaines après, sept milieux sur huit aussi, les fonds de terre entre 0,41 et 0,81.
+- **Coût** : 1,1 à 1,3 ms par coupe, 1,7 ms au pire ; environ 0,56 ko dans la réponse de `creuser`. Le snapshot gagne 103 octets pour huit trous, sur 662 ko, sans temps mesurable [même partie].
+- Rien ne rebouche un trou dans le jeu : la marque ne s'efface pas.
+- **Suites** : 80 vertes sur 82 ; `test_infobulle_vivant` et `test_peripherie` (« toutes les autres guildes restent à 0.0 ») sont rouges, et l'étaient déjà sur le dernier commit, mêmes lignes.
+
 ## §REPRISE
-Tronçons 01 et 02 relus et commités. Prochain geste : tronçon 03. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.
+Tronçons 01, 02 et 03 relus et commités. Prochain geste : tronçon 04. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.

@@ -26,6 +26,7 @@ from .etabli_pont import EtabliCmdMixin
 from .atelier_pont import AtelierCmdMixin
 from .catalogue_pont import CatalogueCmdMixin
 from .tonne_pont import TonneCmdMixin
+from .trou_pont import TrouCmdMixin
 from .segments_pont import SegmentsVue
 from .pont_delta import DeltaPont
 from .perf import EmissionStep
@@ -35,7 +36,7 @@ class SimServer(CommandsMixin, ActionsMixin, CiblesMixin, SerializeMixin, VoixMi
                 CourrierMixin, MaitriseCmdsMixin, PaletteCmdMixin, AutomateCmdMixin,
                 VisionCmdsMixin, LettreActionMixin, OutilsCmdMixin, AppentisCmdMixin,
                 CatalogueCmdMixin, AtelierCmdMixin, EtabliCmdMixin,
-                TonneCmdMixin):
+                TonneCmdMixin, TrouCmdMixin):
     """État du serveur : un Engine (ou None avant `init`). Dispatch des commandes."""
 
     def __init__(self):
@@ -64,6 +65,8 @@ def main() -> int:
                 "perf_report": server.cmd_perf_report,
                 "action": server.cmd_action,
                 "fields": server.cmd_fields,
+                # Lire sous terre ③ (0.6.64) : les parois d'un trou, sur une parcelle creusée.
+                "coupe": server.cmd_coupe,
                 "list_bancs": server.cmd_list_bancs,
                 # Voix narratives (read-only, sprint UI voix ①) : consultation des
                 # 4 dispositifs. LECTURE seule — l'achat magazine passe par `action`.

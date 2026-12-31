@@ -697,6 +697,8 @@ class SerializeMixin:
         ceinture = ceinture_block(gs)
         if ceinture is not None:
             snap["ceinture"] = ceinture
+        if "trous" in gs:   # où l'on peut demander une `coupe` (lire sous terre ③, 0.6.64)
+            snap["trous"] = gs["trous"]
         if sous_sol:   # après les plantes : leurs racines font naître les cellules
             snap["sous_sol"] = bloc_sous_sol(gs)
         # Jardinier automate (sprint jardinier_auto ⑥) : bloc OPT-IN. Présent UNIQUEMENT
