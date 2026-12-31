@@ -376,7 +376,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
 - **Seuil** : au moins 100 plantains × semaines pourpres de plus après la moutarde qu'après le blé, sur chaque graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6

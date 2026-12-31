@@ -128,12 +128,13 @@ def ex28_29():
     rendre("EX-28", verdict(all(b > 0 and m <= b / 2 for m, b in reseau.values())),
            "réseau après moutarde / après blé : " + ", ".join(
                f"{g} → {m:.2f}/{b:.2f}" for g, (m, b) in reseau.items()), GRAINES)
-    moins = {g: 1 - p["Moutarde"]["sucres"] / p["Blé"]["sucres"] for g, p in parties.items()}
+    # Les sucres ne jugent pas : ils sont donnés pour information (DEC-64).
+    sucres = {g: (p["Moutarde"]["sucres"], p["Blé"]["sucres"]) for g, p in parties.items()}
     pourpres = {g: (p["Moutarde"]["pourpres"], p["Blé"]["pourpres"]) for g, p in parties.items()}
-    rendre("EX-29", verdict(min(moins.values()) >= 0.1 and all(m > b for m, b in pourpres.values())),
-           "après moutarde : " + ", ".join(
-               f"{g} → {moins[g]:.0%} de sucres en moins, plantains-semaines pourpres "
-               f"{pourpres[g][0]} contre {pourpres[g][1]}" for g in GRAINES), GRAINES)
+    rendre("EX-29", verdict(all(m - b >= 100 for m, b in pourpres.values())),
+           "plantains × semaines pourpres après moutarde / après blé : " + ", ".join(
+               f"{g} → {m}/{b}, soit {m - b:+d} (sucres, pour information : "
+               f"{sucres[g][0]:.1f}/{sucres[g][1]:.1f})" for g, (m, b) in pourpres.items()), GRAINES)
 
 
 def ex30():
