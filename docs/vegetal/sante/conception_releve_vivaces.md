@@ -25,6 +25,7 @@ Sans jardinier, un jardin garde ses vivaces dix ans et des jeunes poussent parmi
 5. **Le rossolis** fait des rosettes filles, 15 cm par an [supposé].
 6. **Le menu** : chaque ravageur a ses plantes préférées (`fields/population/menu.py` [parts supposées]), et ne vit que d'elles. Le goût d'une plante pour Nico ne compte plus pour eux ; le parfum, les feuilles coriaces et l'écart de la lignée
    au goût de son espèce, si. La tomate et le poivron ont leur part à eux (0,4 pour le doryphore, 0,4 aussi pour la limace sur la tomate) : sans l'ancien goût, ils étaient rasés avant leurs fruits [réglé au 03, 2026-12-25].
+   Le plantain aussi (0,3 pour la limace, qui le refuse : Dirzo 1980) : oublié, il cachait l'effet de la moutarde [correction 1, 2026-12-31].
 7. **Le gel de printemps** brûle les feuilles d'une vivace basse ; la souche ne meurt que 12 °C sous la limite de ses feuilles [d'après le fraisier des bois, −15 à −20 °C].
    La paille compte dans le froid de la nuit, comme la litière : jusqu'à 4,8 °C pour une dose. Pour le voir, le gel imposé des mesures est à −14 °C, pas −18 °C, où tout brûle [réglé au 03].
 8. **Terre lasse** : une plante en place depuis un an ne souffre plus de sa propre espèce (thym, lavande, menthe, armoise).

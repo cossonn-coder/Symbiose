@@ -544,7 +544,53 @@ Un sapin semé de trois ans n'a qu'une flèche, de rayon presque nul ; `PlantRen
 - Une plante gelée n'est plus noire pendant des semaines après avoir refait ses feuilles : le noir s'efface à mesure qu'elle repousse.
 - Les vivaces paraissent un peu plus petites à l'ouverture du jardin, et finissent de s'étoffer la deuxième année.
 
+## Correction 1 : EX-29 (2026-12-31), faite, golden re-figé (DEC-60)
+**Où** : `data/code/fields/population/menu.py`, une ligne : la limace prend 0,3 au plantain, et non plus 1. Textes remis à jour : `bancs/reseaux.py`, `tests/bancs/test_moutarde_ble.py`, `docs/vegetal/sante/conception_releve_vivaces.md`.
+
+**La cause, mesurée** avec la partie du testeur (18 plantains sur trois rangs), moteur sorti à chaque commit :
+| Sucres du plantain après la moutarde [graines 42, 7, 2026, une partie chacune] | |
+|---|---|
+| `420390a3`, puis tronçon 02 | −20, −31, −21 % |
+| tronçon 03 (`cf2635a1`), 01, 08, et `ac9c0c99` | −9, −14, −15 %, sans changement ensuite |
+
+1. **Le tronçon 03 a tout fait** : le menu a retiré les chenilles de la moutarde, qui mangeaient le plantain (DEC-55, déjà su).
+2. **Neuf : la limace cachait l'écart qui reste.** Elle prend plus au plantain d'après le blé qu'à celui d'après la moutarde. Sans elle : −13, −18, −18 %, et −12 % graine 11, où l'écart s'inversait. Sans chenille ou sans puceron, rien ne bouge [8 graines, une partie chacune].
+3. **Le menu oubliait le plantain**, resté à la part par défaut (1, comme une laitue). Dirzo 1980, tableau 1 (lu en entier) : la limace n'en mange RIEN, 0 pour 1 de laitue, deux années de suite. Le trèfle y vaut 0,04 et notre menu lui donne 0,3 : même part pour le plantain. Le chiffre vient de là, pas de l'exigence. D'autres limaces le mangent davantage [autres études, lues par extraits].
+
+**EX-29, par la partie du testeur** (copie de `ex_champignons.py`, 16 graines, une partie chacune) : 13 tenaient, **16 tiennent**.
+| Graine | 42 | 7 | 2026 | 1 | 3 | 5 | 11 | 99 | 123 | 314 | 1000 | 17 | 23 | 64 | 777 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Avant, % | −9,1 | −14,2 | −15,0 | −19,3 | −13,9 | −10,2 | **+2,3** | −10,3 | −11,2 | −17,0 | −11,2 | −15,1 | −14,3 | −11,6 | −14,6 | −9,5 |
+| Après, % | −12,4 | −17,4 | −17,9 | −21,1 | −16,2 | −12,5 | −10,5 | −14,6 | −13,4 | −20,2 | −14,5 | −17,1 | −17,6 | −17,3 | −16,1 | −11,7 |
+
+Pourpre inchangé : 203 à 270 plantains × semaines contre 0 à 23. À neuf pieds espacés, 14 graines sur 16 tenaient, 16 tiennent [pire −10,2 %, graine 11]. En semis serré, 12 sur 12 [pire −11,5 %] : la réserve de DEC-55 sur les semis serrés tombe. À 0,4, la graine 11 manquait encore (−7 %) ; marge mince donc, à cette graine-là.
+
+**Empreintes** : golden **BOUGE**, `04c5c9cd…` → `3dd4c06040f6897158e30dd36c7f3de0ccf0e914165bafe6d18f332c982734e5`, re-figé par l'orchestrateur (DEC-60). Un seul plantain levé tout seul, à partir de la semaine 82 : 24 lignes de journal sur 3900, la limace lui prend moins. Population et vigueur INCHANGÉES.
+
+**Au jardin** [`full`, sans automate, graines 42, 7, 2026, une partie chacune, avant et après lancés ensemble] :
+| Fin de l'année | An 3 | An 5 | An 10 |
+|---|---|---|---|
+| Plantes | 276, 303, 192 → pareil | 325, 340, 296 → 327, 340, 295 | 352, 378, 351 → 333, 385, 360 |
+| Vivaces d'ouverture perdues | 0, 0, 0 → pareil | 0, 0, 0 → pareil | 1, 1, 1 → les mêmes (rossolis, framboisier, fraisier) |
+| Pourpres l'été, % | 21, 20, 9 → pareil | 46, 54, 53 → 46, 54, 54 | 39, 51, 36 → 35, 51, 38 |
+| Trèfle | 43, 48, 27 → pareil | 53, 75, 42 → 52, 75, 41 | 32, 48, 13 → 20, 50, 14 |
+| Bambou | 6, 6, 4 → pareil | 17, 14, 12 → pareil | 58, 55, 58 → pareil |
+| Plantain | 8, 4, 6 → pareil | 14, 8, 8 → 18, 9, 8 | 10, 12, 12 → 14, 14, 20 |
+
+Limaces : 2 % de moins au pire. Temps par semaine, pont compris, l'an 10 : 1305, 1301, 1366 → 1292, 1265, 1335 ms, EX-2 n'est pas touchée.
+
+**Suites** : `test_moutarde_ble` 42/42, `test_echange`, `test_gel_et_menu`, `test_menu_ravageurs` (EX-37) et 12 autres sur les plantes, plus 37 qui parlent de limace, de population ou d’herbivorie (`test_sim_server` 501/501) : toutes vertes, sauf le golden. Aucun seuil déplacé.
+
+### Découvertes
+- **Le blé et le seigle ne sont pas au menu de la limace non plus**, alors que l'en-tête de `menu.py` dit qu'elle laisse les graminées. Mis à 0,4, ils ne changent rien à EX-29 [6 graines] : laissés tels quels.
+- **Le testeur sème dix-huit pieds, le banc et DEC-55 disent neuf.** Sans suite : l'exigence tient aux deux.
+
+### À DIRE À NICO
+- **Il gagne** : la leçon de la moutarde se voit aussi quand on sème serré ; un peu plus de plantains après cinq ans.
+- **Il perd** : rien de visible au jardin. Le trèfle finit plus bas à dix ans dans une partie sur trois (32 → 20).
+
 ## §REPRISE
+**Correction 1 (EX-29) faite, relue et commitée le 2026-12-31** (DEC-60, golden `3dd4c060…`). Prochain geste : `/verifier`, deuxième passe, par `/epic`.
 **Tronçon 06 fait, relu et commité le 2026-12-30.** Tous les tronçons sont joués. Prochain geste : vérification du sprint par `/epic`.
 **Tronçon 07 fait, relu et commité le 2026-12-30.** EX-2 : 1,08 sur dix ans (tenue), 1,24 sur la dixième année (NON tenue, seuil 1,20). Question à Nico : DEC-59 (`epic_sous_sol/dossiers/01_calcul.md`). Prochain geste : sa réponse, puis `06_vue_godot.md`.
 **Tronçon 05 fait, relu et commité le 2026-12-30.** EX-10 tranchée : DEC-58 (`epic_sous_sol/dossiers/03_eau.md`), la mesure est précisée, le jeu ne change pas ; détail par `mesures/soif_par_pied.py`. Suite : le 07, ci-dessus.

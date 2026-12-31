@@ -21,7 +21,8 @@ DEUX LECTEURS, une seule table :
 
 Parts [supposées ; l'essai de départ a tourné dix ans, graines 42, 7 et 2026]. Sources, lues par extraits :
 insectes spécialistes, Forister 2015 ; chenille du paon-du-jour et ortie, PMC4416804 ; escargots et
-thymol, Linhart et Thompson 1995 ; limaces et trèfle à cyanure, Dirzo et Harper 1982.
+thymol, Linhart et Thompson 1995 ; limaces et trèfle à cyanure, Dirzo et Harper 1982 ; limaces et
+trente plantes des prés, Dirzo 1980 (J. Ecol. 68, lu en entier).
 Module pur : une table et une lecture, zéro RNG.
 """
 
@@ -54,7 +55,12 @@ MENU: dict[str, Menu] = {
                         consoude=0.7, trefle=0.3, violette=0.3, fraisier=0.4, framboisier=0.5,
                         tomate=0.4,        # feuille velue et toxique (absente de l'essai)
                         myrtille=0.3, lierre=0.2, jasmin=0.3, bambou=0.3, paturin=0.4,
-                        dactyle=0.4, fetuque=0.4, drosera=0.1, sphaigne=0.05)),
+                        dactyle=0.4, fetuque=0.4, drosera=0.1, sphaigne=0.05,
+                        # Feuille coriace, que la limace refuse : 0 pour 1 de laitue, comme le
+                        # trèfle (0,04), donc même part (Dirzo 1980, tableau 1). Oublié d'abord, il
+                        # valait 1 : la limace, plus nombreuse sous la paille du blé, y cachait ce
+                        # que la moutarde coûte au plantain d'après (EX-29).
+                        plantain=0.3)),
     "puceron": Menu(1.0, {},
                     dict(thym=0.3, lavande=0.3, menthe=0.7, violette=0.3, drosera=0.1,
                          sphaigne=0.05)),

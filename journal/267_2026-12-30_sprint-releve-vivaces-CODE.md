@@ -24,4 +24,7 @@ Détail et mesures : `sprints/vegetal/sante/sprint_releve_vivaces/00_etat.md`.
 - Regarder un vieux jardin à l'écran a trouvé un bogue que rien d'autre ne montrait : un jeune sapin empêchait la vue de s'ouvrir.
 
 ## Reste
-Vérification par le testeur, tri des découvertes, DEC-58 et DEC-59 à confirmer à la recette.
+## Correction 1 (2026-12-31) : EX-29
+La limace refuse le plantain, oublié au menu (DEC-60) : golden `3dd4c060…`, population et vigueur inchangées. L'effet de la moutarde tient sur 16 graines sur 16 [une partie chacune], contre 13.
+
+Tri des découvertes ; DEC-58, DEC-59 et DEC-60 à confirmer à la recette.

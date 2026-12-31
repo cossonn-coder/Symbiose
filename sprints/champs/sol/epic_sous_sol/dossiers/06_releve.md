@@ -171,3 +171,11 @@ Une vivace vieillit et meurt. Le jardin ne dure que si des jeunes prennent la pl
 - **Options** : A, un tronçon de plus, `08_apres_dix_ans`, avant celui de la vitesse : relever le clair au sol, puis régler les valeurs marquées « supposé », en deux essais de 25 ans au plus ; le golden sera sans doute re-figé ; si cela ne suffit pas, une dette ; B, s'en tenir à dix ans, avec une dette, et le dire à la recette ; C, une conception à part, après l'epic
 - **Conseil** : A. Le jardin est éternel, et mesurer la vitesse ou jouer la recette sur un jardin qui changera ensuite serait à refaire. Un seul commit, qui se défait.
 - **Réponse de Nico** : le 2026-12-30, « c'est ok qu'une espèce envahi si les conditions lui sont propices et que c'est un comportement émergent. corrige maintenant. » Donc A pour les vivaces qui s'éteignent ; l'espèce qui domine n'est pas à freiner (DEC-34 assouplie).
+
+### DEC-60 — La limace refuse le plantain : on change le jeu, et son empreinte de référence ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : EX-29 échouait, 9 % de sucres en moins après la moutarde pour 10 demandés [graine 42]. Cause mesurée : le menu des ravageurs avait oublié le plantain, que la limace mangeait donc comme une laitue, surtout sous la paille du blé, ce qui cachait l'effet de la moutarde. Une étude de 1980 dit que la limace n'en mange pas (Dirzo, Journal of Ecology 68 [lue par le codeur, non relue par l'orchestrateur]). Avec la part du trèfle, 0,3 : 12, 17 et 18 % sur les graines de l'exigence, et 16 graines sur 16 au lieu de 13 [une partie par graine], la pire à 10,5 %.
+- **Au jardin** : rien ne change avant l'an 5 ; à dix ans, plantes 352, 378, 351 puis 333, 385, 360 ; trèfle 32, 48, 13 puis 20, 50, 14 ; plantain 10, 12, 12 puis 14, 14, 20 ; vivaces perdues et bambou pareils [`full`, sans automate, graines 42, 7, 2026, une partie chacune].
+- **Options** : A, garder le changement et re-figer le golden (`04c5c9cd…` → `3dd4c060…`, un seul plantain en cause, population et vigueur intactes) ; B, l'annuler, EX-29 reste rouge
+- **Conseil** : A. C'est un oubli réparé, une ligne, qui se défait aussi vite. Les réserves de DEC-55 sur les semis serrés tombent aussi [12 graines, une partie chacune].
+- **Réponse de Nico** : pas encore vue ; conseil A suivi pendant la nuit d'autonomie qu'il a donnée, **à confirmer à la recette**.

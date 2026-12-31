@@ -19,6 +19,8 @@ semaines à 21 / 2 / 29.
 Depuis la relève des vivaces ③ (chaque ravageur a son menu), les sucres perdus tombent à 11 / 15 /
 15 % : une part venait des chenilles que la moutarde attire et qui mangeaient le plantain. Sans
 aucune chenille, l'ancien moteur donne 14 / 17 / 13 %. Les parts citées plus haut datent d'avant.
+La limace, plus nombreuse sous la paille du blé, cachait une autre part de l'écart, jusqu'à
+l'inverser graine 11 ; elle ne touche plus guère au plantain (part 0,3 à son menu) : 13 / 18 / 17 %.
 
 Lancement (depuis data/code/) :  python3 -m tests.bancs.test_moutarde_ble [graine …]
 (les trois graines des exigences par défaut : 42 7 2026 ; `echange` en premier argument joue
