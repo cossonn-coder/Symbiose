@@ -31,6 +31,7 @@ Nom en minuscules, sans accent, `_` pour les séparateurs (« sous-sol » → `e
 | tous `conforme`, pas d'`audit/audit_*.md` commité après le dernier sprint | étape 4, audit |
 | audit fait, pas d'accord sur la recette | étape 4, recette |
 
+**Epic de la suite** (`sprints/meta/direction/00_direction.md` le liste) : `/direction` remplace `/epic <nom>` dans tout message de reprise donné à Nico, et la clôture se termine par son §2, le passage.
 Les fichiers font foi, pas le souvenir de la conversation ; la ligne « Étape » se corrige d'après ce tableau. **`00_epic.md` est le seul état** : mis à jour et commité à
 chaque pas, §REPRISE dit toujours le prochain geste. Il remplace `HANDOFF.md`, comme dans `/conception` §0bis.
 
