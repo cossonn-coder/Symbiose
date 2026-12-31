@@ -1260,7 +1260,15 @@ from __future__ import annotations
 #       pose un pot par arbre près de la boîte : une entrée de plus dans `containers`, `id`
 #       `jeune_<espèce>_…`, 200 L, un arbre de deux ans dedans, que `repiquer` met en terre.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.66"
+# 0.6.67 (PETITS CORRECTIFS ④) : `trous` du snapshot = {tuile: [[r, c, profondeur_cm, r_tas, c_tas],
+#       …]}. Les deux premiers champs n'ont pas bougé. `profondeur_cm` (au dixième) = ce qui reste
+#       ouvert, il baisse les semaines mouillées ; `r_tas`, `c_tas` = la parcelle où la dernière
+#       pelletée a été posée. Un trou refermé quitte la liste, une tuile sans trou quitte la clé,
+#       et la clé disparaît avec le dernier. `creuser` : la terre monte la parcelle voisine
+#       (`altitude`), les plantes de la parcelle ont disparu du snapshot. Trois refus neufs, sans
+#       Vigueur, la raison dans `message` : gros tronc, fond atteint, aucune place pour la terre.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.67"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

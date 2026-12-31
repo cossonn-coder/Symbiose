@@ -317,6 +317,13 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, ReseauxMixin, Mort
         # rassasie). Grains du joueur intacts. Aucun grain sauvage → no-op.
         log += mulot_mange(self.game_state, seed, week)
 
+        # 17a-quinquies. Les trous de bêche s'effondrent (petits correctifs ④) : l'eau de la
+        # semaine a coulé, le relief qui change sert la semaine suivante. GARDÉ par la clé
+        # `trous` (absente tant que rien n'est creusé) → no-op golden ; import paresseux.
+        if "trous" in self.game_state:
+            from sim.trous import tick_trous
+            log += tick_trous(self.game_state, averse=pluie_event > 0.0)
+
         # 17b. Conteneurs (sprint pots/bacs ②+③) — pots/bacs posés par le joueur,
         # chacun un mini-sol `EcoFields` qui ticke SA chimie ISOLÉE (drainage du
         # substrat, décompo de la litière pré-chargée, pH/structure/soil_memory,

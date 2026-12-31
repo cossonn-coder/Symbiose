@@ -1,6 +1,7 @@
 """
 SYMBIOSE — tests/simserver/trou.py
-Section 38 : ce que le TROU laisse voir (lire sous terre ③, EX-43, protocole 0.6.64).
+Section 38 : ce que le TROU laisse voir (lire sous terre ③, EX-43, protocole 0.6.64) et la
+forme de `trous` (petits correctifs ④, 0.6.67) ; le geste lui-même est dans `test_trou_beche.py`.
 
   - une terre fermée ne se lit pas, même au fond de la mare d'ouverture ; une cible fausse non plus ;
   - `creuser` joint la coupe à sa réponse et note le trou ; rien quand il est refusé ou qu'il vise
@@ -71,9 +72,17 @@ def _verifie_terres(srv, gs) -> None:
                          for nom in FICHES} and k["reseaux"]["racines"] > 0.0
         for tuile, k in coupes.items()))
     snap = srv.cmd_snapshot({})["snapshot"]
-    check("le snapshot dit où sont les trous", snap["trous"] == {t: [[3, 3]] for t in TERRES})
-    _creuser(srv, tile="O", r=3, c=3)
-    check("creuser deux fois au même endroit : un seul trou noté", gs["trous"]["O"] == [[3, 3]])
+    ouverts = [t for liste in snap["trous"].values() for t in liste]
+    check("le snapshot dit où sont les trous, leur profondeur et leur tas",
+          set(snap["trous"]) == set(TERRES) and len(ouverts) == 3
+          and all(t[:2] == [3, 3] and 1.0 <= t[2] <= 15.0
+                  and abs(t[3] - 3) + abs(t[4] - 3) == 1 for t in ouverts), snap["trous"])
+    # Une terre haute : le deuxième coup trouve encore de quoi creuser.
+    gs["eco"]["O"].altitude.set(3, 3, 20.0)
+    avant = gs["trous"]["O"][0][2]
+    encore = _creuser(srv, tile="O", r=3, c=3)
+    check("creuser deux fois au même endroit : un seul trou, plus profond", encore["applied"]
+          and len(gs["trous"]["O"]) == 1 and gs["trous"]["O"][0][2] == avant + 15.0, gs["trous"]["O"])
 
 
 def _verifie_gorge(srv, gs) -> None:
@@ -103,17 +112,22 @@ def _verifie_racines(srv, gs) -> None:
     check("… et son identité est celle du snapshot", all(
         (p["tile"], p["species"], p["x_cm"], p["y_cm"]) in pieds for p in fond))
 
-    # Les deux herbes au pied d'un arbre, sur trois étages sans roche.
+    # Un trou à côté d'un arbre, sur trois étages sans roche, puis deux herbes qui y poussent :
+    # la bêche a emporté celles d'avant, et un gros tronc l'aurait arrêtée.
     arbre = next(p for t in gs["tiles"] if t.tile_id == "S" for p in t.plants
                  if p.is_alive and getattr(p.plant_class, "ligneux", False))
     r, c = arbre.position
+    r = r - 1 if r > 0 else r + 1
+    gs["eco"]["S"].altitude.set(r, c, 20.0)
+    fait = _creuser(srv, tile="S", r=r, c=c)
+    check("creuser à côté d'un arbre passe", fait["applied"], fait["message"])
     sud = next(t for t in gs["tiles"] if t.tile_id == "S")
     noms = {}
     for cle in ("fraisier", "mache"):
         herbe = sud.add_plant(PLANT_CATALOGUE[cle], r, c)
         herbe.current_stage = 1
         noms[cle] = herbe.plant_class.__name__
-    etages = _creuser(srv, tile="S", r=r, c=c)["coupe"]["etages"]
+    etages = _coupe(srv, "S", r, c)["coupe"]["etages"]
     haut, _, fond = [{p["species"]: p["densite"] for p in e["racines"]} for e in etages]
     bois = arbre.plant_class.__name__
     check("un fraisier a des racines en haut, aucune au fond",
@@ -145,7 +159,9 @@ def _verifie_gestes(srv, gs) -> None:
     srv.cmd_step_week({})
     apres = _coupe(srv, "E", 3, 3)["coupe"]
     check("une semaine après, le trou se lit encore, et la terre a changé",
-          apres is not None and apres != avant and json.dumps(gs["trous"]) == trous)
+          apres is not None and apres != avant
+          and {t: [x[:2] for x in v] for t, v in gs["trous"].items()}
+          == {t: [x[:2] for x in v] for t, v in json.loads(trous).items()})
 
 
 def test_trou_pont():

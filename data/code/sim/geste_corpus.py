@@ -516,16 +516,18 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
            "descend à cet endroit et la terre est remuée.",
         2: "Creuser façonne une CUVETTE : un point bas vers lequel l'eau de surface des "
            "alentours converge d'elle-même. On n'ajoute pas d'eau, on donne au terrain "
-           "une forme qui la retient — la flaque, puis la mare, se remplissent seules "
-           "les semaines suivantes. Retourner la terre a un prix : la vie du sol y est "
-           "brassée et met du temps à revenir. Le même geste, appliqué à un bord de "
-           "terrain, y ouvre une mare de bordure.",
-        3: "Une excavation est une FORME donnée au terrain, pas un ouvrage à entretenir : "
-           "elle ne se comble pas, elle ne rompt pas, elle reste. C'est pourquoi creuser "
-           "est le geste d'eau le plus durable — et le plus peuplé : une eau qui dort "
-           "appelle tout un cortège (larves, demoiselles, amphibiens) qui régule ensuite "
-           "le jardin entier. Le corollaire vaut d'être su : la flaque qui s'attarde au "
-           "bas du jardin n'est pas un défaut à corriger.",
+           "une forme qui la retient, et une terre lourde la garde mieux qu'un sable. "
+           "La terre retirée se pose à côté, en tas, avec ce qui poussait là. Retourner "
+           "la terre a un prix : la vie du sol y est brassée et met du temps à revenir. "
+           "Le même geste, appliqué à un bord de terrain, y ouvre une mare de bordure.",
+        3: "Un trou n'est pas une forme acquise : c'est l'eau qui lui donne son intérêt, "
+           "et c'est elle qui le rebouche. À chaque pluie un peu de berge glisse au fond, le "
+           "tas d'abord, et en un an ou deux un trou laissé seul a souvent disparu. Une vraie mare "
+           "est LARGE, bordée de plantes dont les racines tiennent la terre, et on la cure "
+           "de temps en temps. À ce prix elle devient le lieu le plus peuplé du jardin : "
+           "une eau qui dort appelle tout un cortège (larves, demoiselles, amphibiens) qui "
+           "régule ensuite le terrain entier. Et la flaque qui s'attarde au bas du jardin "
+           "n'est pas un défaut à corriger.",
     },
     "drainer": {
         1: "Ouvrir une saignée pour évacuer l'eau qui stagne. La lame d'eau disparaît "

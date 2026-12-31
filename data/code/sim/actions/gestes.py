@@ -37,12 +37,12 @@ from fields.ecofields import PAILLAGE_DOSE   # dose de mulch d'un geste `pailler
 from fields.ecofields.constants import DOSE_ARROSAGE   # ce qu'un arrosage pose sur le FEUILLAGE (réf. de normalisation de l'aspersion ③) — bas de couche, évite le cycle engine→actions
 from fields.sous_sol import DOSE_MM, verser   # ce qu'il verse dans la TERRE, en mm (trois profondeurs ④)
 from fields.sous_sol import ressuyer   # `drainer` : l'eau des gros trous s'en va (l'air qui sèche ③)
-from fields.ecofields import CREUSER_DELTA, DRAINER_ASSECHE   # terrassement joueur (hydrologie ⑦, event-driven)
+from fields.ecofields import DRAINER_ASSECHE   # terrassement joueur (hydrologie ⑦, event-driven)
 from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu = un quantum » (D31.3 §5)
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
 from fields.seedbank import GrainEnAttente          # dépôt de `planter` (germination différée, distinct de la banque-sol)
 from sim.quatre_feuilles import cueillir   # trèfle à quatre feuilles : bonus de la récolte
-from sim.trous import marquer_trou   # une parcelle ouverte laisse voir ses étages (lire sous terre ③)
+from sim.coup_de_beche import deplacer_terre, refus_de_creuser   # la terre, ses plantes et ses graines vont à côté
 from .couts import cout_action, _cle_espece, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
 from .paillage import stock_disponible, prelever_stock   # matériau du mulch (④) : stock par nature
 from .autopaillage import auto_pailler   # couplage planter+pailler par maîtrise (⑦, D12)
@@ -738,31 +738,31 @@ def grelinette(game_state: dict, player: str, eco, r: int, c: int) -> bool:
     return True
 
 
-def creuser(game_state: dict, player: str, eco, r: int, c: int) -> bool:
+def creuser(game_state: dict, player: str, tile, eco, r: int, c: int) -> bool:
     """Creuser — façonner une CUVETTE au plot cliqué (sprint hydrologie & marécages ⑦) —
-    geste sur le MILIEU (philo #1), TERRASSEMENT coûteux. Canon philo #2 : on n'écrit
-    QUE des champs du milieu, jamais un attribut de plante. Deux écritures :
-      1) `altitude ← max(0, altitude − CREUSER_DELTA)` : le plot descend. `altitude`
-         cesse d'être purement déterministe — le JOUEUR la modifie (event-driven, hors
-         tick → golden neutre). La cuvette devient un MINIMUM local de la surface
-         hydraulique (`altitude + epaisseur_sol`) → au `tick_ruissellement` (②) l'eau
-         des voisins CONVERGE ici et y stagne : la mare se remplit d'elle-même, aucun
-         effet scripté (philo #6, on n'ajoute pas d'eau, on creuse la forme).
+    geste sur le MILIEU (philo #1), TERRASSEMENT coûteux. Trois effets :
+      1) la terre change de place (`sim/coup_de_beche.py`) : `CREUSER_DELTA` cm au plus
+         quittent la parcelle et montent une voisine d'autant, les plantes déterrées et les
+         graines en attente avec elle. Le relief change hors tick → golden neutre. La cuvette
+         devient un MINIMUM local de la surface hydraulique (`altitude + epaisseur_sol`) → au
+         `tick_ruissellement` (②) l'eau des voisins CONVERGE ici et y stagne : la mare se
+         remplit d'elle-même (philo #6, on n'ajoute pas d'eau, on creuse la forme).
       2) `microbiome −= BECHAGE_MICROBIOME_MALUS` : retourner la terre PERTURBE la vie
          du sol (comme `becher`) — creuser n'est pas gratuit écologiquement.
+      3) la parcelle entre au registre des trous (`sim/trous.py`) : on y voit ses étages, et
+         l'eau la rebouchera si personne ne l'entretient.
 
-    Coût ÉLEVÉ (terrassement, phase planification). Binaire tout-ou-rien (modèle
-    `becher`) : altitude ET microbiome ne bougent QUE si le coût est intégralement
-    payé — forcer le geste à vide draine la Vigueur sans rien creuser.
-    `GridField.set`/`.add` bornent déjà (altitude ≥ 0, microbiome ≥ 0).
+    Un gros tronc, un fond déjà atteint ou aucune place pour la terre : refus sans Vigueur
+    (`refus_de_creuser` dit lequel). Sinon coût ÉLEVÉ, binaire tout-ou-rien (modèle `becher`) :
+    rien ne bouge si le coût n'est pas intégralement payé.
     Renvoie True si le geste a été pleinement payé (et donc appliqué)."""
+    if refus_de_creuser(game_state, tile, eco, r, c) is not None:
+        return False                          # aucune Vigueur dépensée
     cost = cout_action(game_state, player, "creuser", OBJETS_TOUCHES["creuser"])
     if spend(game_state, player, cost) < 1.0:
         return False                          # Vigueur insuffisante → relief ET sol intacts
-    alt = eco.altitude.at_plot(r, c)
-    eco.altitude.set(r, c, max(0.0, alt - CREUSER_DELTA))   # cuvette (borné ≥ 0)
+    deplacer_terre(game_state, tile, eco, r, c)
     eco.microbiome.add(r, c, -BECHAGE_MICROBIOME_MALUS)     # perturbation du sol (comme becher)
-    marquer_trou(game_state, eco, r, c)       # la terre est ouverte : on y voit ses étages
     return True
 
 

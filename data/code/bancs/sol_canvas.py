@@ -108,11 +108,13 @@ def sol_canvas():
     return monde([tuile, plein], {NOM: eco, NOM_PLEIN: eco_plein})
 
 
-def _jouer(gs: dict, player: str, verbe: str, eco, r: int, c: int) -> bool:
+def _jouer(gs: dict, player: str, verbe: str, tuile, eco, r: int, c: int) -> bool:
     """Le geste par sa façade (même chemin que le pont)."""
     if verbe == "epandre":
         bac = next(s for s in eco.structures if s.kind == "bac")
         return COMPOST.epandre(gs, player, eco, r, c, bac, q=2.0) > 0.0
+    if verbe == "creuser":
+        return G.creuser(gs, player, tuile, eco, r, c)
     return bool(getattr(G, verbe)(gs, player, eco, r, c))
 
 
@@ -129,7 +131,7 @@ def post_init(game_state: dict, player: str) -> None:
     G.deraciner(game_state, player, plante, eco)
     semaine = game_state.get("week", 0)
     for verbe, (r, c), age in GESTES:
-        if not _jouer(game_state, player, verbe, eco, r, c):
+        if not _jouer(game_state, player, verbe, tuile, eco, r, c):
             raise RuntimeError(f"banc sol_canvas : {verbe} refusé en ({r}, {c})")
         ecrire_trace(game_state, NOM, r, c, (c + 0.5) * PLOT_CM, (r + 0.5) * PLOT_CM,
                      verbe)       # ces six verbes laissent la sorte de leur nom

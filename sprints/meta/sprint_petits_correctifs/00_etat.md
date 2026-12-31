@@ -1,17 +1,17 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01, 02 et 03 codés le 2026-12-31.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 04 codés le 2026-12-31.**
 
 | Tronçon | Golden | État |
 |---|---|---|
 | `01_moustiques_et_tourbe.md` | re-figé comme annoncé : `3dd4c060…` → `5c8dec87…` | **codé**, F5 à la fin du sprint |
 | `02_maitrise_fruitiers.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `03_jeune_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
-| `04_trou_moteur.md` | inchangé | à faire |
+| `04_trou_moteur.md` | inchangé, vérifié | **codé**, un critère de vitesse à moitié tenu, F5 à la fin du sprint |
 | `05_vue_clic.md` | inchangé | à faire |
 | `06_vue_trou_et_arbre.md` | inchangé | à faire, après 03, 04 et 05 |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04_trou_moteur.md`**. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`05_vue_clic.md`**. Deux questions du 04 attendent Nico (« À trancher », section du tronçon 04). Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -59,6 +59,27 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Effet de bord** : le pot de 200 L reste au joueur, vide, après le repiquage.
 - **Pour le 06** : (1) article `{objet: "pommier", type: "jeune_arbre", cout_vigueur, rachat, conseil}` ; les 13 boutons apparaissent déjà dans `MagazinePanel`, en noms de clé (`chene`, `hetre`, `frene` sans accent) : compléter `NomObjet`, afficher `conseil`. (2) Pot : entrée de `containers`, `id` `jeune_<espèce>_…`, 200 L ; la vue prend le plus grand pot cuit (75 L). Arbres de 64 à 167 cm [graine 42]. (3) Le banc `ToutPosseder` (`WorldView.BancPieceReel.cs`) commande tout sauf la tonne : il recevrait treize pots, l'écarter par `type`. (4) Les messages du moteur disent la clé (« chene commandé »), comme pour les outils.
 - **Tests** : `tests/test_jeune_arbre.py` neuf, 23 sur 23. Suites `tests/` et `tests/bancs/`, 223 lancées, sauf `test_epaisseur_500ans` : les six échecs d’avant, aucun nouveau. Pont 526 sur 526.
+
+## Tronçon 04, fait (2026-12-31)
+- **Fait** : `sim/coup_de_beche.py` neuf (refus, place du tas, plantes, graines) ; `sim/trous.py` tient le registre `[r, c, profondeur_cm, r_tas, c_tas]`, l'effondrement et sa voix ; `creuser` reçoit la tuile. Pont 0.6.67. Golden inchangé, `5c8dec87…`. Aucun C# touché : `TrouSousLaBeche` ne lit que les deux premiers champs de `trous`, relu au code.
+- **Règle retenue** : une semaine mouillée (lame d'eau, ou pluie prolongée, orage, tempête, grêle) comble `GLISSE_CM` = 0,5 cm, partagé entre les voisines plus hautes au prorata du dénivelé ; une berge couverte retient 90 % de sa part (`TENUE_COUVERT`). Premier essai écarté : une part fixe du dénivelé, où le relief naturel décidait seul de la vitesse.
+- **Critère « un trou seul dans l'argile se referme en un à deux ans » : à moitié tenu.** `mesures/effondrement.py seuls` [graines 42, 7, 2026, une partie chacune, 3 ans, sans soin], trous d'argile de 15 cm (14,9 au moins) : 9 sur 16 refermés, tous entre les semaines 56 et 96 ; 7 sur 16 encore ouverts à 3 ans, de 1,9 à 15 cm. Ceux-là sont sur des bosses : leurs voisines passent sous le fond du trou et « aucune voisine plus haute : rien ne tombe ». Changer la vitesse n'y fait rien (mêmes trous bloqués à 0,4 et 0,6) [graines 42 et 7]. Les trous moins profonds (sol à moins de 15 cm du plancher) se referment plus vite : 9 sur 10 en moins d'un an.
+- **Sable** : plus lent, comme demandé. 5 trous de 15 cm sur 17 refermés en 3 ans, semaines 90 à 147 [mêmes parties].
+- **Critère de la mare 3×3 : tenu par rapport à l'effondrement, pas par rapport à la météo.** Carré creusé jusqu'au fond sur chaque tuile d'argile, semaines d'hiver en eau au centre la 3e année, sur 13 [mêmes parties, couverture des berges FORCÉE à 1 ou 0] :
+
+| Tuile | 42 NO, E, SE | 7 NO, E, SE | 2026 NO, E, SE |
+|---|---|---|---|
+| berges couvertes | 3, 13, 13 | 0, 0, 2 | 10, 3, 2 |
+| témoin sans effondrement | 5, 4, 8 | 0, 0, 3 | 9, 5, 2 |
+| berges nues | 1, 13, 13 | 0, 0, 0 | 1, 4, 5 |
+
+  Le centre reste en eau une partie de l'hiver dans 7 mares sur 9 ; les deux à sec le sont aussi sans effondrement. Il perd 2 à 4 cm en 3 ans entre des berges couvertes, 13 à 21 entre des berges nues [profondeur de départ : 4 à 36 cm sous le sol d'origine ; les centres les moins profonds se sont refermés avant, un sur 9 couvert, trois sur 9 nus]. En jeu, sans rien planter, les berges d'un trou ne sont couvertes qu'à 0 à 25 % : il faudra vraiment les planter.
+- **À trancher par Nico** (règles appliquées telles qu'écrites) : (1) creuser au bord de la mare d'ouverture verse la terre DEDANS, car la voisine « la plus basse » est la mare : 12 parcelles de berge sur 16 [graines 42, 7, 2026]. (2) Le centre d'une mare 3×3 ne se cure pas : ses quatre voisines sont des trous, donc « aucune place à côté ». Il faut le creuser en premier.
+- **Ajouts non prévus** : deux refus sans Vigueur, « la bêche ne descend pas plus bas » (moins d'1 cm à retirer, 29 à 32 parcelles par monde [mêmes graines]) et voisines au plafond du relief (60 cm), sinon de la terre se perdait. Une berge qui est elle-même un trou se creuse de ce qu'elle donne.
+- **Mare et nappe** (écart du 01) : le code n'y ajoute rien. Un trou devenu marais sur la tuile de la mare recevra la nappe, comme toute parcelle ; cas non mesuré.
+- **Non touché** : bac, ruche, tuteur posés sur la parcelle creusée ou sur celle du tas restent en place ; la banque de graines du sol (`seed_bank`) ne voyage pas, seules les graines en attente suivent.
+- **Pour le 06** : (1) `trous` du snapshot = `{tuile: [[r, c, profondeur_cm, r_tas, c_tas], …]}`, profondeur au dixième ; trou refermé absent, clé absente s'il n'y en a plus. (2) `altitude` baisse au trou et monte au tas, donc le relief dessiné bouge déjà ; ne pas creuser deux fois. Une parcelle peut atteindre 60 cm, l'échelle de la carte de debug s'arrête à 40. (3) `r_tas, c_tas` = la DERNIÈRE pelletée ; cette parcelle peut être devenue un trou depuis, et le tas s'use sans que ces champs changent. (4) La trace `creuser` (`traces_sol`, rebord de terre autour) existe toujours, six semaines : à accorder avec le tas. (5) Les refus arrivent dans `message`. (6) `--trou` de `capture_vm.sh` peut désormais tomber sur un refus.
+- **Tests** : `tests/test_trou_beche.py` neuf, 44 sur 44. Pont 527 sur 527. 224 suites `tests/` et `tests/bancs/` lancées, sauf `test_epaisseur_500ans` : les six échecs d’avant, sorties identiques à celles du commit précédent, aucun nouveau.
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
 - **Cause, relue au code** : `_eau_stagnante_grid` et `_mare_habitat_grid` (`data/code/fields/population/resources.py`) lisent `marais_memory`. Cette mémoire monte et descend de 5 % par semaine (`MARAIS_LERP`, `fields/ecofields/constants.py`) ; un hiver de flaques suffit donc à la charger.

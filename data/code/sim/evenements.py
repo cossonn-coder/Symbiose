@@ -44,6 +44,7 @@ from sim.gout import lire_gout     # bouchée amère/toxique du jardinier (D139 
 from sim.fanaison import lire_fanaison   # fleurs fanées sans graines (D139 caractères ⑤), module pur
 from sim.premieres_fois import lire_premiere   # première soif, pourpre, réseau cassé (EX-41)
 from sim.arbre_venu_seul import KIND as VENU_SEUL, lire_venu_seul   # petits correctifs ②
+from sim.trous import KIND as TROU_REFERME, lire_referme   # petits correctifs ④
 
 # --- Type partagé (doc §1.2) -------------------------------------------------
 # Un événement typé issu d'UNE ligne de log. `pos` = (r, c) plot-foyer ou None ;
@@ -336,6 +337,12 @@ def _lire(log: tuple) -> list[Evenement]:
         if venu:
             t, pos_v, cle, _rang = venu
             out.append(Evenement(VENU_SEUL, t, pos_v, cle if cle in _CATALOGUE else None, None))
+            continue
+
+        # TROU REFERMÉ (petits correctifs ④, `sim/trous.py`) : la tuile est dans la ligne.
+        referme = lire_referme(line)
+        if referme:
+            out.append(Evenement(TROU_REFERME, *referme, None, None))
             continue
 
         # Ravageur de saison : header global, SANS @pos ni espèce (aléa) — §5.0.

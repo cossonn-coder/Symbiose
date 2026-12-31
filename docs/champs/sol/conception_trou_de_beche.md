@@ -27,3 +27,6 @@ Rien d'ajouté : la pluie remplit le trou sur l'argile, la terre et le sable la 
 
 ## Limites
 Seule l'altitude bouge : les minéraux, le pH et la vie du sol ne voyagent pas avec la terre. Coût : quelques parcelles par semaine, rien sans trou.
+
+## Codé (moteur, 2026-12-31)
+Points 1 et 2 dans `sim/coup_de_beche.py` et `sim/trous.py`. Deux refus ajoutés, sans Vigueur : moins d'1 cm à retirer, et voisines déjà au plafond du relief. Une berge qui est un trou se creuse de ce qu'elle donne. Un trou sur une bosse ne se referme pas (« aucune voisine plus haute »). Mesures et questions ouvertes : `sprints/meta/sprint_petits_correctifs/00_etat.md`, tronçon 04.
