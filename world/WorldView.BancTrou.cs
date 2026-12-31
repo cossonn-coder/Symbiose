@@ -29,6 +29,7 @@ namespace Symbiose
 				foreach (string mot in CaptureTrouListe.Split(',')) await BancUnTrou(mot);
 				await BancTrouForge();
 				await BancTrouSemaine();
+				await BancPelletee();
 			}
 			catch (System.Exception e) { GD.Print($"[BancTrou] ÉCHEC : {e}"); }
 			GD.Print($"[BancTrou] FIN → {CaptureTrou}");

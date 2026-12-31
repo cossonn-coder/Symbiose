@@ -27,7 +27,7 @@ FAMILLES: tuple[str, ...] = (
 # C'est la forme lisible (celle de la conception §3.5) ; `FAMILLE_GESTE` en dérive.
 _GESTES_PAR_FAMILLE: dict[str, tuple[str, ...]] = {
     "main":       ("recolter", "manger", "glaner", "ecraser", "favoriser_auxiliaire"),
-    "sol":        ("becher", "grelinette", "creuser", "drainer", "deraciner"),
+    "sol":        ("becher", "grelinette", "creuser", "porter_terre", "drainer", "deraciner"),
     "semis":      ("planter", "bouturer", "greffer", "planter_conteneur", "repiquer"),
     "taille":     ("pincer", "arracher", "couper", "tailler"),
     "eau":        ("arroser",),

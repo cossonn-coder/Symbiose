@@ -1272,7 +1272,15 @@ from __future__ import annotations
 #       faux) : la mare d'ouverture l'a rempli, il en fait partie et ne se comblera plus. Les cinq
 #       premiers n'ont pas bougé, mais `r_tas`, `c_tas` peut être plus loin qu'une voisine.
 #       `message` de `creuser` le dit. La terre ne va plus jamais dans l'eau. Golden neutre.
-ENGINE_VERSION = "0.6.68"
+# 0.6.69 (PETITS CORRECTIFS ④ c) : verbe `porter_terre`, `target` {tile, r, c} = un tas, `params`
+#       {r, c} = l'arrivée sur la même tuile. Une pelletée de 15 cm au plus ; refus sans Vigueur,
+#       la raison dans `message`. Il est ouvert avec `creuser` et demande la bêche.
+#       Snapshot : clé `tas_de_terre` = {tuile: [[r, c, cm], …]}, absente sans tas ; c'est elle
+#       qui dit où il reste de la terre, `r_tas`, `c_tas` de `trous` ne disent que la dernière
+#       pelletée. `creuser` sur un tas enlève d'abord le tas : sans rien de plus à creuser, ni
+#       trou, ni `coupe`. Un trou gagné par la mare que l'on remonte au-dessus de l'eau
+#       repasse `mare` à faux. Golden neutre.
+ENGINE_VERSION = "0.6.69"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

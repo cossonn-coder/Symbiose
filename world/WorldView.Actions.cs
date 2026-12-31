@@ -257,6 +257,7 @@ namespace Symbiose
 			_grabbedContainer = -1;
 			_grabbedRepiquage = -1;
 			_grabbedBac = -1;
+			_grabbedTas = null;
 			_grabbedMother = null;
 			_grabbedScion = null;
 			GD.Print($"[WorldView] geste : {Gestes[idx].Nom} [{idx + 1}].");
@@ -278,6 +279,7 @@ namespace Symbiose
 			_grabbedContainer = -1;
 			_grabbedRepiquage = -1;
 			_grabbedBac = -1;
+			_grabbedTas = null;
 			_grabbedMother = null;
 			_grabbedScion = null;
 			GD.Print("[WorldView] geste désarmé (clic droit).");

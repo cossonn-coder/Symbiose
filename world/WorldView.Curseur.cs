@@ -210,7 +210,8 @@ namespace Symbiose
 				AddWorld(_plotHover);
 			}
 			// Respiration (geste armé) : son rythme propre, hors clé de survol.
-			_plotHover.Modulate = new Color(1f, 1f, 1f, AlphaLosange());
+			SuivreTasVise();         // sur un tas, la bêche le prend au lieu de creuser (WorldView.Pelletee.cs)
+			_plotHover.Modulate = new Color(_tasVise ? LosangeTas : Colors.White, AlphaLosange());
 			if (!_survolSale) return;   // position du losange inchangée (T3)
 			if (_origins == null || !FindPlot(_sourisSol, out string tile, out int r, out int c)
 				|| !_origins.TryGetValue(tile, out Vector2 org))

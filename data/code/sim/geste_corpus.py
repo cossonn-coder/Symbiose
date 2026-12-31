@@ -532,6 +532,21 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
            "régule ensuite le terrain entier. Et la flaque qui s'attarde au bas du jardin "
            "n'est pas un défaut à corriger.",
     },
+    "porter_terre": {
+        1: "Prendre à la bêche une pelletée d'un tas de terre et la poser ailleurs. Le tas "
+           "baisse là où on puise, le sol monte là où on verse.",
+        2: "La terre rejetée d'un trou reste MEUBLE : la reprendre fatigue moins que creuser. "
+           "Rien ne se crée ni ne se perd, le relief change de place, et l'eau de surface suit "
+           "la nouvelle pente. Versée dans un trou, la terre le rebouche ; sur un sol "
+           "plein, elle fait un nouveau tas. Les graines qui attendaient dans la pelletée "
+           "voyagent avec elle. Ce qui avait pris racine sur le tas, en revanche, est déterré.",
+        3: "Un tas laissé au bord d'un trou y retourne à la première pluie : l'éloigner, c'est "
+           "garder son trou plus longtemps. Bien placée, la même terre sert deux fois, une "
+           "cuvette ici qui retient l'eau, une butte là qui s'égoutte et garde de l'air pour les "
+           "racines qui craignent l'excès. Versée dans une mare, elle la comble, et avec "
+           "l'eau s'en va tout ce qui en vivait. Le vieux jardinier ne se demande pas où "
+           "jeter sa terre, il sait où elle manque.",
+    },
     "drainer": {
         1: "Ouvrir une saignée pour évacuer l'eau qui stagne. La lame d'eau disparaît "
            "aussitôt du plot.",

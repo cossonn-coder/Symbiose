@@ -93,6 +93,26 @@ namespace Symbiose
 				"................",
 				"................",
 			},
+			// Pelletée de terre : une motte en dôme, brune, un caillou clair ; ni vert ni tas étalé.
+			["porter_terre"] = new[]
+			{
+				"................",
+				"................",
+				"................",
+				"................",
+				"......KKKK......",
+				"....KKBCBBKK....",
+				"...KBCBBBBBBK...",
+				"..KBBBBBSBBBBK..",
+				"..KBCBBBBBTBBK..",
+				".KBBBBTBBBBBTBK.",
+				".KBTBBBBBTBBBTK.",
+				"..KTTBTBTBTTTK..",
+				"...KKKKKKKKKK...",
+				"................",
+				"................",
+				"................",
+			},
 		};
 	}
 }

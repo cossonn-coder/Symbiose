@@ -214,6 +214,14 @@ namespace Symbiose
 					// target. On tente donc le secteur AVANT d'exiger une tuile.
 					if (verb == "creuser")
 					{
+						// Sur un TAS, la bêche se charge ; chargée, elle verse (WorldView.Pelletee.cs).
+						if (_grabbedTas != null)
+						{
+							if (!ResoudreVerser(sol, prms, out target)) return;
+							verb = "porter_terre";
+							break;
+						}
+						if (PrendrePelletee(sol)) return;
 						target = CibleSecteur(sol);
 						if (target != null) break;
 					}

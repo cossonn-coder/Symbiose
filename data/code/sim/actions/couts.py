@@ -73,6 +73,7 @@ COUTS = {
     "deplacer_pot":         MODERE,            # déplace un pot — effort joueur SEUL (pots/bacs ④ §4)
     "repiquer":             MODERE,            # pot → pleine terre, motte comprise (départ du jardin ④)
     "creuser":              ELEVE,             # façonne une cuvette (terrassement, hydrologie ⑦) — coût ÉLEVÉ
+    "porter_terre":         MODERE,            # une pelletée d'un tas à une autre parcelle (< creuser : terre déjà meuble)
     "drainer":              MODERE,            # assèche flaque/marais (hydrologie ⑦) — MODÉRÉ-élevé (< creuser, palier existant le plus proche)
     # Couvertures climatiques (effondrement météo ③) — pose en PLANIFICATION, coût
     # MODÉRÉ (philo #1 : préparer coûte moins que réagir dans l'urgence). Placeholders F5.
@@ -138,6 +139,7 @@ OBJETS_TOUCHES = {
     "deplacer_pot":         ("jardinage_hors_sol",),
     "repiquer":             ("jardinage_hors_sol",),      # + l'espèce repiquée (cible vivante, _objets_action)
     "creuser":              ("terrassement", "bêche"),         # technique + outil ; on écrit un CHAMP (altitude), pas de cible vivante — sans état moteur → atténuation neutre 1.0
+    "porter_terre":         ("terrassement", "bêche"),
     "drainer":              ("terrassement", "bêche"),         # technique + outil ; on écrit des CHAMPS (eau_surface/marais_memory), pas de cible vivante
     # Couvertures climatiques (effondrement météo ③) : le savoir-faire `protection-
     # climatique` (technique, comme `paillage`/`terrassement`) — AUCUNE cible vivante

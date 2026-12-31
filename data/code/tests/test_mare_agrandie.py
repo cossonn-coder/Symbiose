@@ -69,9 +69,11 @@ def test_place():
     gs, tile, eco = _monde(mare=False)
     centre, total = (5, 5), eco.altitude.total()
     for p in [(r, c) for r in (4, 5, 6) for c in (4, 5, 6) if (r, c) != centre]:
-        deplacer_terre(gs, tile, eco, *p)
+        while not T.est_un_trou(gs, "T0", *p):       # le tas d'un trou voisin s'enlève d'abord
+            deplacer_terre(gs, tile, eco, *p)
     check("centre d'un 3×3 : la bêche entre", refus_de_creuser(gs, tile, eco, *centre) is None)
-    deplacer_terre(gs, tile, eco, *centre)
+    while not T.est_un_trou(gs, "T0", *centre):
+        deplacer_terre(gs, tile, eco, *centre)
     tas = tuple(T.trou_en(gs, "T0", *centre)[3:5])
     check("… la terre va à deux parcelles, hors des trous",
           abs(tas[0] - 5) + abs(tas[1] - 5) == 2 and not T.est_un_trou(gs, "T0", *tas), tas)

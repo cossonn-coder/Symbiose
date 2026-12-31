@@ -77,7 +77,7 @@ SEUIL_HUILE = 0.35     # au-dessous, l'huile « s'en va » (mot lu)
 DURETE = {
     "couper": 1.0, "tailler": 1.0, "bouturer": 0.5, "greffer": 0.5,
     "receper": 3.0, "eteter": 3.0, "abattre": 6.0,
-    "becher": 1.0, "creuser": 2.0, "drainer": 1.5, "endiguer": 2.0, "deriver": 2.0,
+    "becher": 1.0, "creuser": 2.0, "porter_terre": 1.0, "drainer": 1.5, "endiguer": 2.0, "deriver": 2.0,
     "entailler": 4.0, "grelinette": 1.0, "broyer": 2.0, "arroser": 0.0,
 }
 

@@ -1,7 +1,8 @@
 // SYMBIOSE — WorldView.ObjetEnMain.cs (partial de WorldView, GESTES LISIBLES ④)
 // L'OBJET EN MAIN (conception §6, D136 d) : entre les deux clics d'un geste à deux
 // temps, on VOIT ce qu'on tient et où on peut le poser.
-//  - bouture (`bouturer`), greffon (`greffer`), pelletée de compost (`epandre`) : une
+//  - bouture (`bouturer`), greffon (`greffer`), pelletée de compost (`epandre`) ou de terre
+//    (`porter_terre`) : une
 //    petite image portée à côté du curseur (grilles `visuals/icones/ObjetsEnMain.cs`) ;
 //  - le POT (`deplacer_pot`) : c'est le pot lui-même, avec sa terre et ses plantes, qui
 //    suit la souris au sol ;
@@ -43,6 +44,7 @@ namespace Symbiose
 		// Le geste dont un objet est en main, ou null.
 		private string VerbeEnMain() =>
 			_grabbedBac >= 0 ? "epandre"
+			: _grabbedTas != null ? "porter_terre"
 			: _grabbedContainer >= 0 ? "deplacer_pot"
 			: _grabbedRepiquage >= 0 ? "repiquer"
 			: _grabbedMother != null && IsInstanceValid(_grabbedMother) ? "bouturer"
@@ -53,6 +55,7 @@ namespace Symbiose
 		private string TuileEnMain(string verbe) => verbe switch
 		{
 			"epandre" => _grabbedBacTile,
+			"porter_terre" => _grabbedTas.Value.Tuile,
 			"bouturer" => _grabbedMother.GetMeta("tile").AsString(),
 			"greffer" => _grabbedScionTile,
 			_ => null,
@@ -62,10 +65,11 @@ namespace Symbiose
 		private bool CibleValideEnMain(string verbe)
 		{
 			// Le pot porté est dessiné au niveau 0, comme les pots posés (WorldView.PointSol.cs).
-			if (!FindPlot(verbe == "deplacer_pot" ? _sourisMonde : _sourisSol, out string tuile, out _, out _)) return false;
+			if (!FindPlot(verbe == "deplacer_pot" ? _sourisMonde : _sourisSol, out string tuile, out int r, out int c)) return false;
 			return verbe switch
 			{
 				"deplacer_pot" => true,
+				"porter_terre" => tuile == _grabbedTas.Value.Tuile && (r, c) != (_grabbedTas.Value.R, _grabbedTas.Value.C),
 				"repiquer" => true,   // n'importe quel plot de tuile (le moteur juge)
 				"greffer" => FindPlant(_sourisCanvas, PickRadiusCm) is { } p
 							 && p.GetMeta("tile").AsString() == _grabbedScionTile,
@@ -181,6 +185,7 @@ namespace Symbiose
 		{
 			if (VerbeEnMain() == null) return false;
 			_grabbedBac = -1;
+			_grabbedTas = null;
 			_grabbedContainer = -1;
 			_grabbedRepiquage = -1;
 			_grabbedMother = null;

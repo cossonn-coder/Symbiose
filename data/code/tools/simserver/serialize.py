@@ -104,7 +104,7 @@ from .accroche_pont import marquer_accroche
 from .eau_pont import marquer_eau, marquer_eau_pot   # trois profondeurs ⑤ (0.6.52)
 from .mineraux_pont import marquer_pourpre   # nourriture et racines ④ (0.6.55)
 from .racines_pont import bloc_sous_sol, marquer_racines, nourriture_pot, veut_sous_sol   # 0.6.51
-from .trou_pont import trous_du_snapshot   # trous ouverts, profondeur et tas (0.6.67)
+from .trou_pont import tas_du_snapshot, trous_du_snapshot   # trous ouverts, tas de terre (0.6.67-69)
 from .cycle_pont import cycle_pont   # relève des vivaces ⑤ (0.6.60)
 from .genes_pont import TABLE_CARACTERES   # D139 ④ : unités des caractères + seuils de F
 from .genes_pont import plage_thermique   # D139 ⑤ : plage vivable en °C (survol G)
@@ -700,6 +700,8 @@ class SerializeMixin:
             snap["ceinture"] = ceinture
         if "trous" in gs:   # où l'on peut demander une `coupe` (lire sous terre ③, 0.6.64)
             snap["trous"] = trous_du_snapshot(gs)
+        if "tas_de_terre" in gs:   # où `porter_terre` peut puiser (0.6.69)
+            snap["tas_de_terre"] = tas_du_snapshot(gs)
         if sous_sol:   # après les plantes : leurs racines font naître les cellules
             snap["sous_sol"] = bloc_sous_sol(gs)
         # Jardinier automate (sprint jardinier_auto ⑥) : bloc OPT-IN. Présent UNIQUEMENT

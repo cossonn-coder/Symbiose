@@ -11,6 +11,16 @@ Conçu avec Nico le 2026-12-31 (`sprints/meta/sprint_petits_correctifs/`). Sa de
 - **Exception, choix de conception à confirmer au F5** : un ligneux au collet plus gros que ce que le coupe-branches peut couper arrête la bêche. Refus en clair, sans Vigueur. Sinon un coup de bêche ferait disparaître un chêne.
 - La voisine garde ses plantes.
 
+## 1 bis. Déplacer un tas (04 c, demande de Nico)
+« Cliquer le tas de terre avec la bêche met la terre dans la bêche et permet de la déplacer. »
+- Le jeu retient **où il reste de la terre rejetée, et combien** (`sim/tas_de_terre.py`). Une parcelle est un trou, un tas, ou aucun des deux.
+- Une pelletée prend 15 cm au plus et se pose sur une autre parcelle de la même tuile. Un seul geste, `porter_terre`, payé à la pose, moins cher que creuser.
+- Versée dans un trou, elle le rebouche ; le surplus au-dessus du sol d'origine fait un tas. Versée ailleurs : un tas. Le joueur peut la verser dans l'eau, le tas automatique de `creuser` n'y va toujours pas.
+- Ce qui pousse sur le tas est déterré comme sous un coup de bêche (un gros tronc refuse), les graines en attente suivent ; ce qui pousse à l'arrivée reste.
+- Creuser sur un tas enlève d'abord le tas : il n'y a trou que sous le sol d'origine.
+- Un trou voisin use le tas en s'effondrant. Loin de tout trou, un tas ne bouge plus.
+- **Combler la mare** : remonté à hauteur de berge (12 cm), le fond ne reçoit plus que le suintement d'une berge, sinon la nappe jaillirait au sommet du tas. Recreusé, il la retrouve. Un trou gagné remonté au-dessus de l'eau quitte la mare et peut de nouveau s'effondrer.
+
 ## 2. L'effondrement
 - Un trou garde sa **profondeur ouverte**, en cm. Chaque semaine où il est mouillé (lame d'eau au-dessus de `SEUIL_FLAQUE`, ou événement de pluie), il perd un peu de profondeur. Une semaine sèche ne fait rien : c'est l'eau qui l'abat.
 - La matière vient des 4 voisines plus hautes que lui, au prorata du dénivelé : elles baissent, il monte, la somme des altitudes de la tuile ne change pas. Le tas de terre, le plus haut, rend donc le plus.
@@ -36,4 +46,4 @@ Rien d'ajouté : la pluie remplit le trou sur l'argile, la terre et le sable la 
 Seule l'altitude bouge : les minéraux, le pH et la vie du sol ne voyagent pas avec la terre. Coût : quelques parcelles par semaine, rien sans trou.
 
 ## Codé (moteur, 2026-12-31)
-Points 1 et 2 dans `sim/coup_de_beche.py` et `sim/trous.py`. Deux refus ajoutés, sans Vigueur : moins d'1 cm à retirer, et voisines déjà au plafond du relief. Une berge qui est un trou se creuse de ce qu'elle donne. Un trou sur une bosse ne se referme pas (« aucune voisine plus haute »). Point 2 bis dans `sim/mare_agrandie.py`. Mesures : `sprints/meta/sprint_petits_correctifs/00_etat.md`, tronçons 04 et 04 b.
+Points 1, 1 bis et 2 dans `sim/coup_de_beche.py`, `sim/tas_de_terre.py` et `sim/trous.py`. Deux refus ajoutés, sans Vigueur : moins d'1 cm à retirer, et voisines déjà au plafond du relief. Une berge qui est un trou se creuse de ce qu'elle donne. Un trou sur une bosse ne se referme pas (« aucune voisine plus haute »). Point 2 bis dans `sim/mare_agrandie.py`. Mesures : `sprints/meta/sprint_petits_correctifs/00_etat.md`, tronçons 04 et 04 b.

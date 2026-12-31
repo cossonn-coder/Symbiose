@@ -62,7 +62,7 @@ GESTES_BASE: frozenset[str] = frozenset({
 # Deux informations distinctes donc : « je sais le faire » (ce module) et « j'ai
 # l'outil en main » (`outils_objets.refus_outil`), exposées séparément au pont.
 GESTES_SU_SANS_MAITRISE: frozenset[str] = frozenset({
-    "arroser", "becher", "grelinette", "creuser", "drainer",
+    "arroser", "becher", "grelinette", "creuser", "porter_terre", "drainer",
 })
 
 # Gestes ouverts au savoir dès le 1ᵉ avatar = mains nues ∪ gestes à outil sans maîtrise.

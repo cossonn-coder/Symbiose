@@ -127,7 +127,7 @@
 #         aux semaines 59, 64 et 69. Verdicts `[BancReseaux]` (ÉCHEC → code 1), images DOSSIER/*.png ; SANS
 #         Movie Maker — RÉSEAUX FONGIQUES ⑤ (ex. -b full -w 0 -z 8 --reseaux)
 #     --trou LISTE  BANC DU TROU : chaque parcelle de LISTE est creusée par un vrai clic, vue à ×16 et ×8 la bêche
-#         dessus, puis sans elle (le trou garde son dessin d'avant) et relue une semaine plus tard. LISTE =
+#         dessus, puis sans elle (le trou garde son dessin d'avant) et relue une semaine plus tard, puis un tas déplacé en deux clics. LISTE =
 #         `TUILE` (la parcelle la plus dégagée) ou `TUILE:R:C`, séparés par des virgules ; `+eau` à la fin = arrosée d'abord. Verdicts `[BancTrou]` (ÉCHEC → code 1), images
 #         DOSSIER/trou_*.png ; SANS Movie Maker — LIRE SOUS TERRE ④ (ex. -b full -w 12 --trou NE,E+eau,O,E:4:9)
 #     --clic  BANC DU CLIC SUR TERRE HAUTE : la parcelle, la plante, le pot et le champignon dessinés sous la souris sont-ils

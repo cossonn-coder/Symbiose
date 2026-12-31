@@ -76,8 +76,11 @@ def test_terre():
     creuser(gs, J1, tile, eco, *P)
     check("sans plante d'abord, puis la plus basse", gs["trous"]["T0"][0][3:5] == [*OUEST])
     gs, tile, eco = _monde()
+    tile.plots_couverts = frozenset((P,))
+    creuser(gs, J1, tile, eco, *SUD)                     # son tas ne va pas en P
     tile.plots_couverts = frozenset((NORD, OUEST))
-    creuser(gs, J1, tile, eco, *SUD)
+    check("le trou du sud est ouvert, P n'a pas reçu sa terre", T.est_un_trou(gs, "T0", *SUD)
+          and eco.altitude.at_plot(*P) == 20.0)
     creuser(gs, J1, tile, eco, *P)
     check("jamais sous un bâtiment ni dans un trou", gs["trous"]["T0"][1][3:5] == [*EST])
 
@@ -231,7 +234,7 @@ def test_annee():
           and "plus bas" in plein["message"], plein)
     centre = [srv.cmd_action({"verb": "creuser", "target": {"tile": "SO", "r": r, "c": c},
                               "params": {}})["result"]
-              for r, c in ((5, 4), (4, 5), (5, 6), (6, 5), (5, 5))][-1]
+              for r, c in ((5, 4), (4, 5), (5, 6), (6, 5), (5, 5), (5, 5))][-1]   # son tas d'abord
     check("terre portée plus loin : le message le dit", centre["applied"]
           and "plus loin" in centre["message"], centre["message"])
     profondeur = sum(x[2] for v in gs["trous"].values() for x in v)

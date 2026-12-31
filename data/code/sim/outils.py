@@ -191,7 +191,7 @@ OUTILS: dict[str, dict] = {
         "marqueur": "posseder_beche",
         "cout_vigueur": 40.0,   # au départ ; prix du RACHAT (④), placeholder F5
         "offre": False,
-        "gestes": ("becher", "creuser", "drainer", "endiguer", "deriver"),
+        "gestes": ("becher", "creuser", "porter_terre", "drainer", "endiguer", "deriver"),
         "en_main": True,
         "pieces": ("lame", "manche", "metal"), "provenance": "depart",
     },

@@ -324,6 +324,8 @@ namespace Symbiose
 					geste += _grabbedMother != null
 						? " : mère saisie → cliquez le plot cible"
 						: " (cliquez la mère, puis le plot cible)";
+				else if (g.Verb == "creuser")
+					geste += RappelCreuser();   // sur un tas, ou la bêche chargée (WorldView.Pelletee.cs)
 				else if (g.Verb == "greffer")
 					geste += _grabbedScion != null
 						? " : greffon saisi → cliquez le porte-greffe"

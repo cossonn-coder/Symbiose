@@ -9,6 +9,8 @@ Ce que le TROU laisse voir (lire sous terre ③, EX-43, 0.6.64) : de quoi dessin
   - `trous` du snapshot, `{tuile: [[r, c, profondeur_cm, r_tas, c_tas, mare], …]}` : où l'on
     peut demander une coupe, ce qui reste ouvert, la parcelle où la terre a été posée (une voisine,
     ou plus loin), et si la mare a gagné ce trou : il ne se comblera plus. Un trou refermé en sort ; clé absente tant qu'aucun n'est ouvert (`sim/trous.py`).
+  - `tas_de_terre` du snapshot, `{tuile: [[r, c, cm], …]}` (0.6.69) : où il reste de la terre
+    rejetée, et combien ; c'est là que `porter_terre` peut puiser. Même règle d'absence.
 
 La coupe : `etages`, trois, de haut en bas (0-20, 20-60, 60-200 cm), et `reseaux`, les quatre
 réseaux de champignons, de 0 à 1 ; ils ne vivent que dans le haut. Un étage :
@@ -49,6 +51,12 @@ def trous_du_snapshot(gs: dict) -> dict:
     """Les trous ouverts, en copie : le registre, lui, change au fil des semaines."""
     return {tuile: [[r, c, round(cm, 1), *reste] for r, c, cm, *reste in liste]
             for tuile, liste in gs["trous"].items()}
+
+
+def tas_du_snapshot(gs: dict) -> dict:
+    """Les tas de terre, en copie."""
+    return {tuile: [[r, c, round(cm, 1)] for r, c, cm in liste]
+            for tuile, liste in gs["tas_de_terre"].items()}
 
 
 def _elle_meme(plante):

@@ -63,6 +63,8 @@ from .ruche import (
     CONCEPT_ABEILLES, SEUIL_EQUIPEMENT, MIEL_VIGUEUR_RATIO, RECOLTE_SANS_EQUIP,
     poser_ruche, equipe, recolter_miel,
 )
+# Une pelletée d'un tas de terre à une autre parcelle (petits correctifs ④ c).
+from .terre import porter_terre
 # Conteneurs (pots/bacs ④) : la façade `conteneurs.poser_bac` (BAC DE CULTURE) est
 # ré-exportée sous `poser_bac_culture` pour ne PAS écraser `compost.poser_bac` (BAC
 # À COMPOST) — deux objets distincts, un seul espace de noms `ACT.*`.
@@ -123,7 +125,7 @@ __all__ = [
     "BECHAGE_MALUS", "GRELINETTE_GAIN", "PAILLAGE_DOSE", "PINCER_INTENSITE",
     "manger", "planter", "arroser", "recolter", "deraciner", "tailler", "pincer", "arracher",
     "ecraser", "ecraser_plante", "favoriser_auxiliaire", "becher", "grelinette", "pailler",
-    "creuser", "drainer",
+    "creuser", "porter_terre", "drainer",
     "DIAM_TAILLE_CM", "couper", "lame_qui_sert", "facteur_travail", "nom_coupe",
     "BORNES_MAIN", "tirer", "resistance", "ancrage", "tige", "cohesion_sol",
     "pincer_aimante", "apex_aimante",

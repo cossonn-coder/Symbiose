@@ -35,8 +35,7 @@ from .appentis_pont import masse_bois_mele   # outils incarnés ③ (0.6.32)
 from .mots import quantite_en_mots, drainage_en_mots   # dit en mots, pas en chiffres (0.6.14)
 from .premieres_pont import reseau_a_noter, reseau_casse   # premier réseau cassé (EX-41)
 from .reseaux_pont import coupe_a_venir   # réseaux fongiques ④ (0.6.56)
-from sim.coup_de_beche import refus_de_creuser   # gros tronc, fond atteint, pas de place (0.6.67)
-from .trou_pont import coupe_du_trou, ou_va_la_terre   # ce que le trou laisse voir (0.6.64)
+from .terre_route import route_terre, VERBES as TERRE_VERBES   # creuser, porter_terre (0.6.69)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
 from .maitrise_pont import (
@@ -461,14 +460,18 @@ class ActionsMixin:
                          "sol ameubli à la grelinette" if ok
                          else "Vigueur insuffisante")
 
-        # Terrassement (sprint hydrologie & marécages ⑦) : gestes sur le MILIEU au PLOT
-        # {tile, r, c}, patron `grelinette`. `creuser` déplace la terre à côté (cuvette qui
-        # accumule l'eau au ruissellement ②) + perturbe le microbiome ; `drainer` vide la
+        # La terre qui change de place : `creuser` (à côté) et `porter_terre` (d'un tas à une
+        # autre parcelle). Routage délégué à `terre_route` (garde ce routeur court).
+        if verb in TERRE_VERBES:
+            return route_terre(gs, player, verb, target, params, bilan)
+
+        # Terrassement (sprint hydrologie & marécages ⑦) : geste sur le MILIEU au PLOT
+        # {tile, r, c}, patron `grelinette`. `drainer` vide la
         # flaque (`eau_surface`) et l'eau en trop de la terre (l'air qui sèche ③), et fait
-        # reculer `marais_memory` (assèchement forcé ③). Les
-        # façades `A.creuser`/`A.drainer` font foi (coût, effet, bornes des champs). Message
+        # reculer `marais_memory` (assèchement forcé ③). La
+        # façade `A.drainer` fait foi (coût, effet, bornes des champs). Message
         # DIAGNOSTIC en lecture pure (avant/après du champ agi), on lit ce que le geste a fait.
-        if verb in ("creuser", "drainer"):
+        if verb == "drainer":
             tile, eco = tile_cible()
             if tile is None:
                 return bilan(False, 0.0, 0.0,
@@ -481,17 +484,6 @@ class ActionsMixin:
                 return bilan(False, 0.0, 0.0,
                              f"plot hors tuile : r={r!r}, c={c!r}")
             cost = A.cout_action(gs, player, verb, A.OBJETS_TOUCHES[verb])
-            if verb == "creuser":
-                refus = refus_de_creuser(gs, tile, eco, r, c)
-                if refus is not None:              # rien dépensé, la raison en clair
-                    return bilan(False, 0.0, 0.0, refus)
-                ok = A.creuser(gs, player, tile, eco, r, c)
-                b = bilan(ok, cost, 0.0,
-                          f"une cuvette se creuse, {ou_va_la_terre(gs, tile.tile_id, r, c)}" if ok
-                          else "Vigueur insuffisante — rien creusé")
-                if ok:
-                    b["coupe"] = coupe_du_trou(gs, tile.tile_id, r, c)
-                return b
             fait = drainage_en_mots(eco, r, c)     # lu AVANT : après, l'eau est partie
             ok = A.drainer(gs, player, eco, r, c)
             return bilan(ok, cost, 0.0,

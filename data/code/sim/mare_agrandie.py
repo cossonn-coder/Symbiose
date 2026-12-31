@@ -16,7 +16,7 @@ trou ; sans effet sur une tuile sans mare d'ouverture. Aucune eau n'est créée 
 from __future__ import annotations
 
 from fields.ecofields.constants import SEUIL_FLAQUE
-from sim.mare_initiale import DEBIT_BERGE
+from sim.mare_initiale import ALT_BERGE, DEBIT_BERGE, DEBIT_FOND, MARE_FOND
 
 COTES = ((-1, 0), (1, 0), (0, -1), (0, 1))   # nord, sud, ouest, est
 # Hauteur d'eau d'une lame de 1, en cm. Dans le sable de la mare, les gros pores du haut (17,7 mm)
@@ -31,6 +31,18 @@ def fond_de_mare(eco) -> set[tuple[int, int]]:
     """Le fond de la mare d'ouverture : là où la nappe pousse plus que le suintement des berges
     (`sim/mare_initiale.py`). Vide sur toutes les autres tuiles."""
     return {(r, c) for r, c, debit in eco.sources or () if debit > DEBIT_BERGE}
+
+
+def recaler_source(eco, p: tuple[int, int]) -> None:
+    """Le fond de la mare vient de changer de hauteur en `p` : ce que la nappe y pousse suit.
+
+    📖 Une nappe a un NIVEAU. Le fond l'affleure ; remonté à hauteur de berge, il n'en reçoit plus
+    que le suintement d'une berge, et cette parcelle n'est plus la mare. Sans cela l'eau
+    jaillirait au sommet d'un tas, et on ne pourrait pas combler une mare. Recreusé, le fond
+    retrouve la nappe. Sans effet hors du fond d'ouverture."""
+    if eco.sources and p in MARE_FOND:
+        debit = DEBIT_BERGE if eco.altitude.at_plot(*p) >= ALT_BERGE else DEBIT_FOND
+        eco.sources = [(r, c, debit if (r, c) == p else d) for r, c, d in eco.sources]
 
 
 def _mare(eco, liste: list) -> set[tuple[int, int]]:
@@ -91,8 +103,17 @@ def gagner(eco, liste: list) -> set[tuple[int, int]]:
 def _a_pris_l_eau(eco, mare: set, p: tuple[int, int]) -> bool:
     """Le trou est-il dans la mare, ou contre elle, en eau, et plus bas que la surface de cette
     mare ? Plus haut, son eau ne serait que de la pluie."""
-    if p in mare:
-        return True
-    return eco.eau_surface.at_plot(*p) > SEUIL_FLAQUE and any(
-        v in mare and _fond_cm(eco, p) < _surface_cm(eco, v)
-        for v in ((p[0] + dr, p[1] + dc) for dr, dc in COTES))
+    return p in mare or (eco.eau_surface.at_plot(*p) > SEUIL_FLAQUE
+                         and _plus_bas_que_l_eau(eco, mare, p))
+
+
+def _plus_bas_que_l_eau(eco, mare: set, p: tuple[int, int]) -> bool:
+    """Le fond de `p` est-il sous la surface d'une parcelle de la mare qui le touche ?"""
+    return any(v in mare and _fond_cm(eco, p) < _surface_cm(eco, v)
+               for v in ((p[0] + dr, p[1] + dc) for dr, dc in COTES))
+
+
+def sous_l_eau(eco, liste: list, p: tuple[int, int]) -> bool:
+    """Un trou gagné où l'on vient de verser de la terre est-il encore de la mare ? Remonté
+    au-dessus d'elle, non. S'il l'a quittée trop tôt, un été sec, `gagner` l'y remettra."""
+    return p in fond_de_mare(eco) or _plus_bas_que_l_eau(eco, _mare(eco, liste), p)

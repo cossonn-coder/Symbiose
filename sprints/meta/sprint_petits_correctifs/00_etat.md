@@ -1,5 +1,5 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 05 codés le 2026-12-31.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 04 c et 05 codés le 2026-12-31.**
 
 | Tronçon | Golden | État |
 |---|---|---|
@@ -8,13 +8,13 @@
 | `03_jeune_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04_trou_moteur.md` | inchangé, vérifié | **codé**, un critère de vitesse à moitié tenu, F5 à la fin du sprint |
 | `04b_mare_et_cure.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
-| `04c_deplacer_la_terre.md` | inchangé | à faire |
+| `04c_deplacer_la_terre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04d_terre_dans_la_brouette.md` | inchangé | à faire |
 | `05_vue_clic.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `06_vue_trou_et_arbre.md` | inchangé | à faire |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04c_deplacer_la_terre.md`** (lire « Pour le 04c » du 04 b), puis `04d_terre_dans_la_brouette.md`, puis `06_vue_trou_et_arbre.md` (lire aussi « Pour le 06 » des tronçons 03, 04, 04 b et 05). Les deux questions du 04 sont tranchées par Nico et codées au 04 b. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04d_terre_dans_la_brouette.md`** (lire « Pour le 04d » du 04 c), puis `06_vue_trou_et_arbre.md` (lire aussi « Pour le 06 » des tronçons 03, 04, 04 b, 04 c et 05). Les deux questions du 04 sont tranchées par Nico et codées au 04 b. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -111,6 +111,25 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Pour le 04c** : (1) de la terre reversée dans un trou gagné doit lui retirer `mare` s'il remonte au-dessus de l'eau ; aujourd'hui `mare` ne s'efface jamais. (2) Le tas peut être à plus d'une parcelle du trou.
 - **Pour le 06** : (1) `trous` = `[r, c, profondeur_cm, r_tas, c_tas, mare]`. `mare` vrai : dessiner de la mare (son eau, sa rive), pas un trou de bêche aux parois sèches, même les semaines où l'eau manque ; il ne se comblera plus. (2) L'eau du trou gagné est dans `eau_surface`, comme celle de la mare ; sa tourbe (`marais`) ne vient qu'après des mois. (3) `r_tas, c_tas` peut être à plusieurs parcelles : ne pas supposer un tas contre le trou.
 - **Tests** : `tests/test_mare_agrandie.py` neuf, 23 sur 23 ; `test_trou_beche.py` 45 sur 45 ; pont 527 sur 527. 226 modules de `tests/` et `tests/bancs/` lancés, sauf `test_epaisseur_500ans` : les six échecs d’avant, aucun nouveau, plus `diag_morts_field`, un outil de diagnostic qui plante sur une signature de météo que ce tronçon n'a pas touchée.
+
+## Tronçon 04 c, fait (2026-12-31)
+- **Fait** : `sim/tas_de_terre.py` neuf (registre `[r, c, cm]` par tuile), geste `porter_terre` (`sim/actions/terre.py`, règles dans `sim/coup_de_beche.py`), route `tools/simserver/terre_route.py` (avec `creuser`, sorti d'`actions.py`), pont 0.6.69. Vue : `world/WorldView.Pelletee.cs`. Golden inchangé. Le nom `deplacer_terre` était pris par la fonction interne de `creuser`, d'où `porter_terre`.
+- **À l'écran** : `creuser` armé, clic sur un tas = pelletée en main (motte au curseur), second clic = versée. Au survol d'un tas, le losange devient ocre et le bandeau le dit. Échap, clic droit ou autre geste : rien ne bouge, rien n'est payé. Pas de bouton neuf dans la palette.
+- **Ce qui change pour le joueur** : cliquer sur un tas ne le creuse plus. Au bord d'un trou, une parcelle qui a reçu de la terre se débarrasse d'abord de son tas, puis se creuse. Avant, ce premier coup ne faisait que retirer le tas, mais la parcelle était notée « trou ».
+- **Écart, la mare ne se comblait pas** : la nappe poussait son eau au sommet du tas. Deux pelletées au centre (fond à 32 cm) : encore 47 semaines en eau sur 52 [graine 42, une partie]. `recaler_source` (`sim/mare_agrandie.py`) : à hauteur de berge, 12 cm, le fond ne reçoit plus que le suintement d'une berge ; recreusé, il retrouve la nappe. Ajout non prévu au kickoff, à dire à Nico. Mesure (`mesures/combler.py`) [une partie par case, 1 an, terre venue de nulle part] :
+
+| Semaines en eau sur 52, puis lame moyenne | 42 | 7 | 2026 |
+|---|---|---|---|
+| Centre de la mare, intact | 52 ; 2,84 | 52 ; 1,18 | 52 ; 2,61 |
+| Le même, deux pelletées | 22 ; 0,17 | 21 ; 0,13 | 27 ; 0,22 |
+| Les neuf parcelles comblées, parcelles × semaines sur 468 (intactes) | 180 (440) | 136 (404) | 224 (457) |
+
+  Une parcelle comblée garde donc une fine lame l'hiver, comme une berge (19, 10 et 23 semaines la 1re année, tronçon 04 b). Elle reste « marais » toute la première année : la tourbe s'en va lentement.
+- **Limites** : (1) reboucher un trou gagné qui en reliait un autre à la mare laisse cet autre noté `mare`. (2) Un reste de moins d'1 cm n'est plus un tas, mais sa hauteur demeure. (3) Bac, ruche ou tuteur sur le tas restent en place, comme au 04. (4) Avec `ameublir` armé, un clic sur un tas l'ameublit ; seul `creuser` le prend.
+- **Tests corrigés** : trois mises en place de `test_trou_beche.py` et `test_mare_agrandie.py` creusaient une parcelle qui venait de recevoir un tas ; elles enlèvent maintenant ce tas d'abord. Ce qu'elles vérifient n'a pas changé.
+- **Pour le 04d** : (1) dans `sim/coup_de_beche.py`, prendre (`_refus_de_prendre`, `_pelletee_cm`) et poser (`_refus_de_poser`, `_poser`) ne se connaissent pas : la brouette remplace l'une ou l'autre moitié. `_poser` prend des cm, d'où qu'ils viennent. (2) `porter_pelletee` déterre et porte les graines vers l'arrivée : à la brouette, il faut un autre lieu pour elles. (3) Pont : `target` = le tas, `params` = l'arrivée. (4) Vue : `_grabbedTas` = la source ; `PrendrePelletee` et `ResoudreVerser` sont les deux clics. La brouette passe AVANT `TryAction` dans `WorldView.Controls.cs`, mais `ClicSurOutil` rend la main dès qu'un geste est armé. (5) `ResoudreVerser` refuse une autre tuile : à garder pour la bêche seule. (6) `ActionDispatch.cs` est à 298 lignes de code, `Hud.cs` à 313 : passer par un fichier à part.
+- **Pour le 06** : (1) dessiner les tas depuis `tas_de_terre` = `{tuile: [[r, c, cm], …]}`, au dixième, clé absente sans tas. `r_tas, c_tas` de `trous` ne sert plus qu'au message. (2) `altitude` contient déjà le tas : le bloc monte, il manque l'aspect de terre meuble. (3) Un tas peut être dans la mare, ou loin de tout trou. (4) La trace `creuser` (cercle de mottes) reste autour d'un trou rebouché jusqu'à six semaines.
+- **Tests** : `tests/test_tas_de_terre.py` neuf, 40 sur 40 ; `test_trou_beche.py` 46 sur 46 ; `test_mare_agrandie.py` 23 sur 23 ; pont 528 sur 528. `dotnet build` sans avertissement. `--trou` (étendu aux deux clics, `WorldView.BancPelletee.cs`) et `--clic` verts. 227 modules de `tests/` et `tests/bancs/` lancés, sauf `test_epaisseur_500ans` : les six échecs d’avant et `diag_morts_field`, les mêmes qu'au commit précédent, rejoués côte à côte ; aucun nouveau.
 
 ## Tronçon 05, fait (2026-12-31)
 - **Fait** : `world/WorldView.PointSol.cs` neuf. La souris donne deux points : `PointSol` (`_sourisSol`), la terre dessinée ; `ScreenToWorld` (`_sourisMonde`), inchangé, pour ce qui est dessiné au niveau 0. `TrouSousLaBeche` s'en sert à la place de son propre test. Vue seule : golden `5c8dec87…`, pont inchangé.
