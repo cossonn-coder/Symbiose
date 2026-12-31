@@ -1,5 +1,5 @@
 # 02 — Mesurer ce que l'epic Sous-sol promet (Python, golden INCHANGÉ)
-**Pourquoi** (Nico, 2026-12-30, accordé) : « il faut que les outils permettent de mesurer les résultats de l'epic sous-sol surtout, car il y aura forcément des choses à retravailler ». Le rapport dit quelles espèces vivent et meurent, rien de la terre. Use cases : `sprints/champs/sol/epic_sous_sol/01_cahier_des_charges.md`.
+**Pourquoi** (Nico, 2026-12-30, accordé) : « il faut que les outils permettent de mesurer les résultats de l'epic sous-sol surtout, car il y aura forcément des choses à retravailler ». Le rapport dit quelles espèces vivent et meurent, rien de la terre. Use cases : `sprints/_clos/epic_sous_sol/01_cahier_des_charges.md`.
 Tout se lit APRÈS le tick, dans `data/code/tools/simserver/`, dans un fichier neuf (`chronique.py` est déjà à 238 lignes). **N'écris rien dans `verif/` de l'epic**, et ne reprends pas ses scripts : le testeur doit rester indépendant.
 ## 1. La page « sous-sol »
 Un relevé par saison, gardé par année ; texte de **4 Ko au plus**, aux années 1, 5, 10, puis tous les dix ans, et la dernière. Une clé à elle dans la réponse de `cmd_perf_report`, texte et brut, comme `chronique`.
@@ -21,4 +21,4 @@ Le brut doit donc suffire à lui seul : conditions, chronique, page sous-sol.
 - Mondes sans sous-sol, pots, plantes sans mémoire de phosphore : ne jamais échouer.
 ## Preuve
 Golden, population et vigueur inchangés. Deux ans de `full`, graine 42, avec et sans la page : mêmes plantes, mêmes champs, bit à bit. Page sous 4 Ko pour 160 ans fabriqués. Une plante assoiffée, une pourpre, une parcelle bêchée posées à la main sont comptées. `comparer_parties` rejoué sur deux petites parties de la VM.
-Puis la première vraie mesure, trois parties en parallèle : `full`, 25 ans, graines 42, 7 et 2026, sans automate. Bruts et pages rangés dans `sprints/champs/sol/epic_sous_sol/mesures/resultats/`. C'est le point de départ de ce qui sera retravaillé.
+Puis la première vraie mesure, trois parties en parallèle : `full`, 25 ans, graines 42, 7 et 2026, sans automate. Bruts et pages rangés dans `sprints/_clos/epic_sous_sol/mesures/resultats/`. C'est le point de départ de ce qui sera retravaillé.

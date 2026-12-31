@@ -5,10 +5,10 @@
 **Départ** : `23e635f8` (le jeu d'avant l'epic)
 
 ## Matière déjà là : elle entre dans l'epic, elle ne se refait pas
-- **Racines et champignons (D195)** : `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md` (14 décisions de Nico, prototypes mesurés),
+- **Racines et champignons (D195)** : `sprints/_clos/sprint_racines_sous_terre/00_etat.md` (14 décisions de Nico, prototypes mesurés),
   étude `docs/champs/sol/etude_sous_sol_racines_mycelium.md` (sources, profondeur des racines par espèce).
-- **Eau du sol (D187, 1er volet)** : `docs/champs/eau/conception_eau_du_sol.md`, `sprints/champs/eau/sprint_eau_du_sol/`. Suspendu, à rouvrir pour trois profondeurs.
-- **Relève des vivaces (D187, 2e volet)** : `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md` (diagnostic, deux prototypes au critère NON tenu),
+- **Eau du sol (D187, 1er volet)** : `docs/champs/eau/conception_eau_du_sol.md`, `sprints/_clos/sprint_eau_du_sol/`. Suspendu, à rouvrir pour trois profondeurs.
+- **Relève des vivaces (D187, 2e volet)** : `sprints/_clos/sprint_jardin_perenne/00_etat.md` (diagnostic, deux prototypes au critère NON tenu),
   scripts dans son dossier `prototype/`.
 - **Réseau fongique qui ne reçoit pas les sucres payés par la plante** : D142 (a).
 
@@ -36,13 +36,13 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 
 | Sprint | Dossier | État | Commit de départ |
 |---|---|---|---|
-| `sprint_sous_sol_commun` | `sprints/champs/sol/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
-| `sprint_trois_profondeurs` | `sprints/champs/sol/sprint_trois_profondeurs/` | conforme | `04696ce2` |
-| `sprint_air_qui_seche` | `sprints/champs/sol/sprint_air_qui_seche/` | conforme | `e615d0e2` |
-| `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
-| `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
-| `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
-| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | conforme | `bd0f7778` |
+| `sprint_sous_sol_commun` | `sprints/_clos/sprint_sous_sol_commun/` | conforme | `8a7f46a3` |
+| `sprint_trois_profondeurs` | `sprints/_clos/sprint_trois_profondeurs/` | conforme | `04696ce2` |
+| `sprint_air_qui_seche` | `sprints/_clos/sprint_air_qui_seche/` | conforme | `e615d0e2` |
+| `sprint_nourriture_racines` | `sprints/_clos/sprint_nourriture_racines/` | conforme | `70a42251` |
+| `sprint_reseaux_fongiques` | `sprints/_clos/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
+| `sprint_releve_vivaces` | `sprints/_clos/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
+| `sprint_lire_sous_terre` | `sprints/_clos/sprint_lire_sous_terre/` | conforme | `bd0f7778` |
 
 Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.

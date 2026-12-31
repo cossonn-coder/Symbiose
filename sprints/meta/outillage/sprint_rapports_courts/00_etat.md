@@ -2,7 +2,7 @@
 **CLOS côté code le 2026-12-30.** F5 de Nico attendu (§F5).
 **Accord de Nico le 2026-12-30** (« oui ») : petit sprint d'outillage, quatre points et pas plus, joué à la reprise de l'epic Sous-sol, AVANT le tronçon 05 de la relève.
 **Pourquoi** : le collage de 162 ans fait 247 Ko, presque tout en chronique ; il ne dit pas quelle version tourne ; `hors_tick` mêle le joueur et l'automate, sans âge ; la mémoire est un pic sans détail.
-Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_nico_162ans.txt`. Second cas, version à jour, 22 ans : `rapport_nico_22ans_1bdc3c23.txt`, même dossier.
+Cas d'essai réel : `sprints/_clos/epic_sous_sol/mesures/resultats/rapport_nico_162ans.txt`. Second cas, version à jour, 22 ans : `rapport_nico_22ans_1bdc3c23.txt`, même dossier.
 
 | Tronçon | Golden | État |
 |---|---|---|
@@ -73,7 +73,7 @@ Cas d'essai réel : `sprints/champs/sol/epic_sous_sol/mesures/resultats/rapport_
 **Poids** : le brut prend environ 20 Ko par année de jeu, 0,5 Mo pour 25 ans, soit ~3 Mo pour 160 ans [extrapolé de 25 ans]. À savoir pour le 03 : c'est la réponse du pont à la touche du rapport qui grossit d'autant.
 
 ## La première mesure : 25 ans de `full`, sans automate
-Graines 42, 7 et 2026, dans `sprints/champs/sol/epic_sous_sol/mesures/resultats/` : `partie_25ans_<graine>.json` (bruts) et `sous_sol_25ans_<graine>.txt` (pages). Commit `3d66bd8b` plus les fichiers de ce tronçon, qui ne touchent pas au moteur. Les fourchettes vont de la plus petite à la plus grande des trois parties [n=3, une par graine].
+Graines 42, 7 et 2026, dans `sprints/_clos/epic_sous_sol/mesures/resultats/` : `partie_25ans_<graine>.json` (bruts) et `sous_sol_25ans_<graine>.txt` (pages). Commit `3d66bd8b` plus les fichiers de ce tronçon, qui ne touchent pas au moteur. Les fourchettes vont de la plus petite à la plus grande des trois parties [n=3, une par graine].
 - **Relève, à dix ans** : 34 à 35 des 36 espèces de vivaces et d'arbres posées sont encore là, 16 ou 17 avec un pied de moins d'un an. Des 62 pieds posés, il reste 20 ou 21 : les 14 arbres, et 6 ou 7 autres plantes.
 - **Relève, à vingt-cinq ans** : 26 à 29 espèces sur 36, 12 à 13 des 14 arbres posés. Achillée, armoise, lavande, thym et trèfle ont disparu dans les trois parties.
 - **Une espèce prend de la place** : la plus nombreuse fait 10 à 11 % des plantes l'an 1, 17 à 18 % l'an 10, 31 à 49 % l'an 25. Ce n'est pas la même partout : ortie (42), violette (7), bambou (2026).

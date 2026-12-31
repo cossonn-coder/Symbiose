@@ -1,5 +1,5 @@
 # Sprint RÉSEAUX FONGIQUES — état
-Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 5 sur 7, après `sprint_nourriture_racines`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
+Dans l'epic `sprints/_clos/epic_sous_sol` (sprint 5 sur 7, après `sprint_nourriture_racines`). Conception : `docs/champs/sol/conception_reseaux_fongiques.md`.
 **Exigences** : EX-23 à EX-31, EX-45 ; EX-20 à rejouer (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
 ## Correction 1 (2026-12-25, après la vérification) : EX-23 et EX-29 tenues

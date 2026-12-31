@@ -1,5 +1,5 @@
 # Conception — quatre réseaux de champignons
-**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/champs/sol/sprint_reseaux_fongiques/`. Prolonge `conception_mycelium_interconnexions.md`.
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/_clos/sprint_reseaux_fongiques/`. Prolonge `conception_mycelium_interconnexions.md`.
 Décisions : DEC-19 à DEC-23, DEC-30, DEC-53 (`epic_sous_sol/dossiers/05_champignons.md`, sources comprises). Exigences : EX-23 à EX-31, EX-45 ; EX-20 à rejouer.
 
 ## Ce que ça change

@@ -1,5 +1,5 @@
 # Conception — un seul sous-sol pour tout le jardin
-**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/champs/sol/sprint_sous_sol_commun/`.
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/_clos/sprint_sous_sol_commun/`.
 Décisions : DEC-13, DEC-14, DEC-16 (`epic_sous_sol/dossiers/04_racines.md`), DEC-3, DEC-4 (`01_calcul.md`). Exigences : EX-1, EX-4, EX-5, EX-6, EX-7.
 
 ## Ce que ça change

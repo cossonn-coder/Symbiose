@@ -1,6 +1,6 @@
 """Essai hors moteur livré (dossier 06, relève) : dix ans, automate éteint, monde `full`.
 À lancer depuis une copie du moteur portant l'eau corrigée et la tourbe (commit 7a3bf107 +
-`sprints/champs/eau/sprint_eau_du_sol/mesures/prototype.diff`) :  python3 -B releve_vraie_vitesse.py <graine> <semaines> [ref]
+`sprints/_clos/sprint_eau_du_sol/mesures/prototype.diff`) :  python3 -B releve_vraie_vitesse.py <graine> <semaines> [ref]
 `ref` : ce même moteur sans rien changer. `graines=15` : moins de graines par pied (60 sinon). `lasse` : la terre se lasse d'une
 espèce là où elle pousse (pleine en deux ans, moitié oubliée en deux ans) et ses graines et pousses y prennent d'autant moins.
 `an2` : une plante de moins d'un an ne sème pas. `tapis` : la terre se lasse seulement là où l'espèce est SERRÉE (4 voisines à moins d'un

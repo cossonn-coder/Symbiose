@@ -1,5 +1,5 @@
 # Sprint LIRE SOUS TERRE — état
-Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_releve_vivaces`). Conception : `docs/champs/sol/conception_lire_sous_terre.md`.
+Dans l'epic `sprints/_clos/epic_sous_sol` (sprint 7 sur 7, après `sprint_releve_vivaces`). Conception : `docs/champs/sol/conception_lire_sous_terre.md`.
 **Exigences** : EX-41 à EX-44 (`epic_sous_sol/02_exigences.md`) ; EX-43 et EX-44 se jouent à la recette. Ne rien écrire dans `epic_sous_sol/verif/`.
 
 ## Tronçons (golden INCHANGÉ partout)

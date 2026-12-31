@@ -1,5 +1,5 @@
 # Sprint SOUS-SOL COMMUN — état
-Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 1 sur 6). Conception : `docs/champs/sol/conception_sous_sol_commun.md`. Remplace le « sprint 1 » de `sprint_racines_sous_terre`.
+Dans l'epic `sprints/_clos/epic_sous_sol` (sprint 1 sur 6). Conception : `docs/champs/sol/conception_sous_sol_commun.md`. Remplace le « sprint 1 » de `sprint_racines_sous_terre`.
 **Exigences** : EX-1, EX-4, EX-5, EX-6, EX-7 (`epic_sous_sol/02_exigences.md`). Le banc `pied_arbre` sert aussi à EX-8 (sprint `sprint_nourriture_racines`) : le tronçon 05 le livre prêt pour elle. Ne rien écrire dans `epic_sous_sol/verif/`.
 
 ## Tronçons

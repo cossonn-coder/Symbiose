@@ -1,5 +1,5 @@
 # Conception — la relève des vivaces
-**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/vegetal/sante/sprint_releve_vivaces/`. Remplace `sprint_jardin_perenne`.
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/_clos/sprint_releve_vivaces/`. Remplace `sprint_jardin_perenne`.
 Décisions : DEC-25, DEC-26, DEC-27, DEC-31, DEC-32 (`epic_sous_sol/dossiers/06_releve.md`, sources comprises), DEC-4 (`01_calcul.md`). Exigences : EX-2, EX-32 à EX-40.
 
 ## Ce que ça change

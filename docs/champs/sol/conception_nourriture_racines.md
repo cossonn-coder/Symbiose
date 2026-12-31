@@ -1,5 +1,5 @@
 # Conception — la nourriture et les racines vivantes
-**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/champs/sol/sprint_nourriture_racines/`.
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/_clos/sprint_nourriture_racines/`.
 Décisions : DEC-7, DEC-33 (`epic_sous_sol/dossiers/02_terre.md`), DEC-17, DEC-24 (`04_racines.md`), DEC-28 (`07_ce_qu_on_voit.md`). Exigences : EX-8, EX-19 à EX-22. Sources : ces dossiers.
 
 ## Ce que ça change

@@ -1,8 +1,8 @@
 # CONCEPTION — L'eau du sol : réserve, drainage, rivière, flétrissement
 
 > **Statut : FIGÉE le 2026-12-23** (skill `/conception`, D187 1er volet ; modèle validé par Nico
-> le 2026-12-22). Sprint : `sprints/champs/eau/sprint_eau_du_sol/`. Le 2e volet de D187 (relève
-> des vivaces) vient APRÈS : `sprints/vegetal/sante/sprint_jardin_perenne/00_etat.md`.
+> le 2026-12-22). Sprint : `sprints/_clos/sprint_eau_du_sol/`. Le 2e volet de D187 (relève
+> des vivaces) vient APRÈS : `sprints/_clos/sprint_jardin_perenne/00_etat.md`.
 > Complète `conception_hydrologie_marecage.md` (relief, flaques, marais), qui reste valable.
 
 ## §1 — Le problème mesuré

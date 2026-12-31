@@ -1,6 +1,6 @@
 # Étude — le sous-sol : racines, trois profondeurs, mycélium (D195)
 
-> Étude préparatoire, 2026-12-23. Rien n'est figé. Décisions et questions : `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.
+> Étude préparatoire, 2026-12-23. Rien n'est figé. Décisions et questions : `sprints/_clos/sprint_racines_sous_terre/00_etat.md`.
 > Sources lues par extraits de recherche, pas en texte intégral. « À vérifier » = connaissance générale, sans source consultée.
 
 ## 1. Ce que fait le moteur aujourd'hui (lu au code)

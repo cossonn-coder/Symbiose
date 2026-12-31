@@ -1,5 +1,5 @@
 # Sprint JARDIN PÉRENNE (D187) — carnet de conception
-> **Remplacé le 2026-12-23** par l'epic `sprints/champs/sol/epic_sous_sol/`, `sprint_releve_vivaces`. Gardé pour ses mesures et ses prototypes : ne pas l'exécuter.
+> **Remplacé le 2026-12-23** par l'epic `sprints/_clos/epic_sous_sol/`, `sprint_releve_vivaces`. Gardé pour ses mesures et ses prototypes : ne pas l'exécuter.
 
 **Phase A : diagnostic puis arbitrages. RIEN N'EST FIGÉ, aucun kickoff.** Ouvert le 2026-12-22 (`/conception D187`).
 
@@ -142,7 +142,7 @@ Vérifications au code avant de figer (version propre = `/tmp/claude-1000/s/3296
 - Validation 10 ans en cours : `/tmp/claude-1000/s/329609108172/scratchpad/out/r10_eau_*.txt` contre `r10_ref_*.txt`.
 
 ### Eau du sol : CONÇUE et figée le 2026-12-23
-`docs/champs/eau/conception_eau_du_sol.md`, `sprints/champs/eau/sprint_eau_du_sol/` (4 tronçons). Validation 10 ans : sol sain dans
+`docs/champs/eau/conception_eau_du_sol.md`, `sprints/_clos/sprint_eau_du_sol/` (4 tronçons). Validation 10 ans : sol sain dans
 les 3 seeds, mais 28-29 vivaces sur 36 seulement [n=1 run par seed] : la RELÈVE reste à concevoir.
 
 ## Pour la conception RELÈVE (après le sprint eau)

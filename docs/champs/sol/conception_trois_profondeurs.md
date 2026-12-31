@@ -1,5 +1,5 @@
 # Conception — l'eau sur trois profondeurs
-**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/champs/sol/sprint_trois_profondeurs/`. Remplace `docs/champs/eau/conception_eau_du_sol.md`.
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/_clos/sprint_trois_profondeurs/`. Remplace `docs/champs/eau/conception_eau_du_sol.md`.
 Décisions : DEC-5, DEC-6 (`epic_sous_sol/dossiers/02_terre.md`), DEC-8 à DEC-12 (`03_eau.md`), DEC-15 (`04_racines.md`). Exigences : EX-3, EX-9 à EX-18. Sources : dossiers 02 et 03.
 
 ## Ce que ça change

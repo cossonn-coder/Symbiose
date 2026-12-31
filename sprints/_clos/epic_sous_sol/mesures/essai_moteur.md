@@ -10,7 +10,7 @@ But : vérifier les 30 décisions ENSEMBLE avant de figer. Dix ans, automate ét
 arbres ; semaines gorgées et sèches par nature de sol ; part des plantes limitées en N, P, K ; calcul total contre la référence (DEC-3 : +20 % au plus).
 
 ## Copie de travail
-`git archive 7a3bf107 data/code | tar -x -C <copie>`, puis dans la copie `patch -p0 < sprints/champs/eau/sprint_eau_du_sol/mesures/prototype.diff` (chemins sans `a/ b/`, donc `-p0`).
+`git archive 7a3bf107 data/code | tar -x -C <copie>`, puis dans la copie `patch -p0 < sprints/_clos/sprint_eau_du_sol/mesures/prototype.diff` (chemins sans `a/ b/`, donc `-p0`).
 Le jeu actuel (HEAD) a 47 fichiers de plus (vigueur), même golden. Pas de numpy dans le moteur. Lancer avec `setsid nohup nice`, un guetteur de fin en arrière-plan.
 Écrire un seul module `proto_sol.py` (remplacements à chaud), chargé par une option `sol` de `releve_vraie_vitesse.py`, qui porte déjà toute la relève.
 

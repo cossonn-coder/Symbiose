@@ -91,4 +91,4 @@ Mini-epic : `sprints/_clos/epic_essai_a_blanc/` (détail : `resultat_essai.md`).
 
 ## §REPRISE
 **Sprint CLOS côté code le 2026-12-23**, golden `bce813af…` inchangé. Reste à Nico : regarder la page d'exemple sur son téléphone. Suite : `/epic sous-sol`, premier epic
-(D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/champs/sol/sprint_racines_sous_terre/00_etat.md`.
+(D195 + `sprint_eau_du_sol` + D187), matière déjà prête dans `sprints/_clos/sprint_racines_sous_terre/00_etat.md`.

@@ -1,5 +1,5 @@
 # L'air qui sèche, et l'air des racines
-> **Statut : FIGÉE le 2026-12-24.** Epic `sprints/champs/sol/epic_sous_sol`. DEC-39 vient de Nico ; DEC-41 et DEC-42 suivies en son absence, à confirmer à la recette. Essayée dans une copie du moteur avant d'être écrite.
+> **Statut : FIGÉE le 2026-12-24.** Epic `sprints/_clos/epic_sous_sol`. DEC-39 vient de Nico ; DEC-41 et DEC-42 suivies en son absence, à confirmer à la recette. Essayée dans une copie du moteur avant d'être écrite.
 > Complète `conception_trois_profondeurs.md` et remet en service l'accord de juin, `docs/champs/climat/conception_vent_evapotranspiration.md` (D37).
 
 ## 1. Ce que la nature fait

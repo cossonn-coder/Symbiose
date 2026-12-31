@@ -1,5 +1,5 @@
 # Conception — lire ce qui vit sous la terre
-**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/champs/sol/sprint_lire_sous_terre/`.
+**Figée le 2026-12-23** (accord de Nico sur l'epic Sous-sol). Sprint : `sprints/_clos/sprint_lire_sous_terre/`.
 Décisions : DEC-2 (`epic_sous_sol/dossiers/01_calcul.md`), DEC-28, DEC-29 (`07_ce_qu_on_voit.md`). Exigences : EX-41 à EX-44. Voix : `docs/narration/voix/conception_voix_narratives.md`.
 
 ## Ce que ça change

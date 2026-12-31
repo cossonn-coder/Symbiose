@@ -32,7 +32,7 @@
 > Il vit, mais pousse moins : 0,71, 0,70 et 0,76 de sa vitesse la cinquième année, contre 0,85, 0,91 et 0,89. C'est le phosphore qui lui manque. **La cause est l'allée pauvre, presque seule** : la même terre à trois étages, avec l'allée lue pleine comme avant, le laisse à 0,71, 0,69 et 0,90 au plus bas [trois ans, mêmes graines ; avec l'allée pauvre, 0,59, 0,56 et 0,76 sur les mêmes trois ans].
 > DEC-14 veut que l'allée pauvre se sente ; UC-1 promet qu'un arbre n'est pas affamé du seul fait d'être au bord. **Tranché par DEC-44** (conseil suivi sans Nico) : on garde 0,4, on remesure après `sprint_reseaux_fongiques`, et l'allée passe à 0,6 s'il reste sous 0,6. Ne rien régler ici.
 
-Dans l'epic `sprints/champs/sol/epic_sous_sol`, après `sprint_trois_profondeurs` et `sprint_air_qui_seche` (DEC-39). Conception : `docs/champs/sol/conception_nourriture_racines.md`.
+Dans l'epic `sprints/_clos/epic_sous_sol`, après `sprint_trois_profondeurs` et `sprint_air_qui_seche` (DEC-39). Conception : `docs/champs/sol/conception_nourriture_racines.md`.
 **Exigences** : EX-8, EX-19 à EX-22 (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
 ## Tronçons

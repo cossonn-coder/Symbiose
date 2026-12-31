@@ -1,5 +1,5 @@
 # Sprint RELÈVE DES VIVACES — état
-Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 6 sur 7, après `sprint_reseaux_fongiques`). Conception : `docs/vegetal/sante/conception_releve_vivaces.md`.
+Dans l'epic `sprints/_clos/epic_sous_sol` (sprint 6 sur 7, après `sprint_reseaux_fongiques`). Conception : `docs/vegetal/sante/conception_releve_vivaces.md`.
 **Exigences** : EX-2, EX-32 à EX-40 (`epic_sous_sol/02_exigences.md`), EX-20 à relever. Ne rien écrire dans `epic_sous_sol/verif/`.
 
 ## Tronçons, dans l'ordre où on les joue

@@ -1,5 +1,5 @@
 # Sprint TROIS PROFONDEURS (l'eau) — état
-Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 2 sur 6, après `sprint_sous_sol_commun`). Conception : `docs/champs/sol/conception_trois_profondeurs.md`. Remplace `sprints/champs/eau/sprint_eau_du_sol`.
+Dans l'epic `sprints/_clos/epic_sous_sol` (sprint 2 sur 6, après `sprint_sous_sol_commun`). Conception : `docs/champs/sol/conception_trois_profondeurs.md`. Remplace `sprints/_clos/sprint_eau_du_sol`.
 **Exigences** : EX-3, EX-9 à EX-18 (`epic_sous_sol/02_exigences.md`). Ne rien écrire dans `epic_sous_sol/verif/`.
 
 ## Tronçons
@@ -141,7 +141,7 @@ Plantes en soif à la mi-juillet : 2 à 6 % [cinq ans, n=3 graines]. « En soif 
 - **Toutes les suites** lancées : neuf rouges, ceux de D199. Aucun rouge neuf restant.
 
 ### Découvertes du 04
-- **Kickoff incomplet** : il ne donnait que deux réglages du rossolis. Le reste (froid, goût, noyade, `photo_max` de la sphaigne, aulnes au nord, tourbe au sud) vient de `sprints/champs/eau/sprint_eau_du_sol/03_tourbe.md`, validé ENSEMBLE (DEC-11).
+- **Kickoff incomplet** : il ne donnait que deux réglages du rossolis. Le reste (froid, goût, noyade, `photo_max` de la sphaigne, aulnes au nord, tourbe au sud) vient de `sprints/_clos/sprint_eau_du_sol/03_tourbe.md`, validé ENSEMBLE (DEC-11).
   Les arbres et la tourbe du monde `full` ont donc **changé de place** autour de la mare.
 - **La berge s'essuie l'été** : 0,5 à 1,5 d'humidité moyenne, contre 2,1 à 2,5 toute l'année au début du sprint ; au plus bas 0,23 [graine 42]. La tourbe y tient. `DEBIT_BERGE` laissé à 0,03 : 0,4 la garde humide mais ajoute des marais (25 à 27 parcelles contre 13 à 19).
 - **D202 à relire** : elle dit que la mare ne baisse jamais l'été. C'est faux depuis le 03, à cause des racines, pas de l'air. L'évaporation de l'eau libre, elle, ne suit toujours pas la saison.
