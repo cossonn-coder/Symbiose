@@ -70,3 +70,10 @@ La vie sous la terre se lit d'abord en surface.
 - **Options** : A, garder 40 semaines, et juger sur un pourpre que personne ne verrait ; B, 52 semaines, une année entière ; C, comme B, et le carnet ne note que le pourpre bien visible
 - **Conseil** : B. Le seuil ne bouge pas, le jeu non plus. Ce que ça coûte : le carnet peut noter un premier pourpre très pâle quelques semaines avant qu'on le remarque. C reste possible après la recette, si cela gêne.
 - **Réponse de Nico** : pas encore vue ; conseil B suivi pendant la nuit d'autonomie qu'il a donnée (règle « mesure mal posée »), **à confirmer à la recette**.
+
+### DEC-62 — En jouant, le joueur ne peut jamais comprendre le pourpre : comment le gagne-t-il ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : le carnet explique une première fois quand le sujet est compris (EX-41). Il faut six preuves, et le phosphore n'en reçoit qu'une, le premier pourpre. Sans réglage d'aide, la cause ne serait jamais dite, comme pour les sujets de D95.
+- **Options** : A, chaque espèce DIFFÉRENTE que l'écran montre pourpre pour la première fois compte pour une preuve : on comprend en reconnaissant le même signe sur plusieurs plantes ; B, laisser ainsi, et attendre D95 ; C, expliquer le pourpre tout de suite, sans palier
+- **Conseil** : A. C'est la méthode du jeu, observer puis recouper ; les seuils ne bougent pas, ni le jardin. Ce que ça coûte : un détecteur de plus, regardé chaque semaine tant que le sujet n'est pas compris.
+- **Réponse de Nico** : pas encore vue ; conseil A suivi pendant la nuit d'autonomie qu'il a donnée, **à confirmer à la recette**.
