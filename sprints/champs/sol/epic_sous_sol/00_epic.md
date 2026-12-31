@@ -472,6 +472,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**31/12, retour de Nico sur la soif : « ok stylé tout est vérifié » → EX-44 passe.** Tous les points de la recette sont jugés. Reste `/verifier` (reprise à 15:42), le tri, puis lui demander « valides-tu l'epic ? » : son message ne vaut pas ce oui.
+
 **31/12, 15:04 : SOIF FAITE, relue, commitée** (golden `3dd4c060…` et build rejoués, captures `sprint_lire_sous_terre/captures/soif_*` regardées : net à ×2 en vrai été sec). État `à vérifier, 1`. **ARRÊT QUOTA** (5 h à 49 %), **reprise à 15:42** par un réveil lancé dans la session ; session fermée, Nico tape `/epic sous-sol`. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`**, puis tri, §3 g, et Nico rejoue EX-44 ; enfin « valides-tu l'epic ? ». À lui dire : peu lisible sur blé et seigle mûrs, minette, myrtille, pâturin, rossolis ; la soif se lit moins quand un arbre cache la plante. Epics suivants : ordre accepté, `BACKLOG.md` « Epics à venir ».
 
 **AUTONOMIE JUSQU'À 14:00 le 31/12** (Nico, 11:48 : « je te laisse en autonomie jusqu'à 14h je vais manger »). D'ici là : ni fenêtre `/clear`, ni attente de 30 minutes ; une question suit le conseil, écrite en `DEC-n` « à confirmer ». Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette et sa validation restent à lui. Ordre : relire et commiter violet et moutarde, codeur neuf sur le sable (DEC-66), `à vérifier, 1`, `/verifier`, puis lui rendre compte. Après 14:00, règles habituelles.

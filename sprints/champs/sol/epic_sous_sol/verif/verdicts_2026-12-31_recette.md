@@ -59,3 +59,6 @@ Commit joué : `178a3d10`, monde complet, graine 42, jusqu'à l'automne de l'an 
 - **EX-44, la soif** : A, avec un port de soif par famille (DEC-68) : « la feuille doit aussi se refermer et se redresser, avoir moins de surface d'évaporation, chaque plante a sa stratégie ». C'est le verdict que reçoit le codeur : dire sans info-bulle quelle plante a soif, dès ×2.
 - **Moutarde : « ok ».** Envie neuve : un système de notifications des découvertes (D54 c). Plantes grasses et épineuses : D217.
 - **Brume de pluie : « on la laisse ».** DEC-67 confirmée.
+
+## Retour après la correction de la soif (`c9b215d6`)
+- **EX-44, la soif : passe.** Réponse à « sans info-bulle, vois-tu quelles plantes ont soif ? » : « ok stylé tout est vérifié ». Graine, tuile et zoom non dits. Ce n'est pas la validation de l'epic : la question ne lui a pas encore été posée.

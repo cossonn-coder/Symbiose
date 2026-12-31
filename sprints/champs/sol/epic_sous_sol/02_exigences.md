@@ -571,7 +571,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : sans objet
 - **Durée** : 12 semaines d'été sec
 - **Seuil** : Nico dit sans info-bulle quelle plante a soif et quelle terre garde l'eau
-- **État** : échoue
+- **État** : passe
 
 ### EX-45 — Le parasite gêne un arbre affaibli, et laisse un arbre sain tranquille
 - **Sert** : UC-5
