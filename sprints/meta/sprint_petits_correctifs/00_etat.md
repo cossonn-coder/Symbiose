@@ -7,12 +7,14 @@
 | `02_maitrise_fruitiers.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `03_jeune_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04_trou_moteur.md` | inchangé, vérifié | **codé**, un critère de vitesse à moitié tenu, F5 à la fin du sprint |
-| `04b_mare_et_cure.md` | inchangé | à faire, avant le 06 (ajouté le 2026-12-31) |
+| `04b_mare_et_cure.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
+| `04c_deplacer_la_terre.md` | inchangé | à faire |
+| `04d_terre_dans_la_brouette.md` | inchangé | à faire |
 | `05_vue_clic.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `06_vue_trou_et_arbre.md` | inchangé | à faire |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04b_mare_et_cure.md`**, puis `06_vue_trou_et_arbre.md` (lire aussi « Pour le 06 » des tronçons 03, 04 et 05). Les deux questions du 04 sont tranchées par Nico : réponses dans `04b_mare_et_cure.md`. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04c_deplacer_la_terre.md`** (lire « Pour le 04c » du 04 b), puis `04d_terre_dans_la_brouette.md`, puis `06_vue_trou_et_arbre.md` (lire aussi « Pour le 06 » des tronçons 03, 04, 04 b et 05). Les deux questions du 04 sont tranchées par Nico et codées au 04 b. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -75,12 +77,40 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 | berges nues | 1, 13, 13 | 0, 0, 0 | 1, 4, 5 |
 
   Le centre reste en eau une partie de l'hiver dans 7 mares sur 9 ; les deux à sec le sont aussi sans effondrement. Il perd 2 à 4 cm en 3 ans entre des berges couvertes, 13 à 21 entre des berges nues [profondeur de départ : 4 à 36 cm sous le sol d'origine ; les centres les moins profonds se sont refermés avant, un sur 9 couvert, trois sur 9 nus]. En jeu, sans rien planter, les berges d'un trou ne sont couvertes qu'à 0 à 25 % : il faudra vraiment les planter.
-- **À trancher par Nico** (règles appliquées telles qu'écrites) : (1) creuser au bord de la mare d'ouverture verse la terre DEDANS, car la voisine « la plus basse » est la mare : 12 parcelles de berge sur 16 [graines 42, 7, 2026]. (2) Le centre d'une mare 3×3 ne se cure pas : ses quatre voisines sont des trous, donc « aucune place à côté ». Il faut le creuser en premier.
+- **Tranché par Nico, codé au 04 b** ; à l'époque du 04 : (1) creuser au bord de la mare d'ouverture verse la terre DEDANS, car la voisine « la plus basse » est la mare : 12 parcelles de berge sur 16 [graines 42, 7, 2026]. (2) Le centre d'une mare 3×3 ne se cure pas : ses quatre voisines sont des trous, donc « aucune place à côté ». Il faut le creuser en premier.
 - **Ajouts non prévus** : deux refus sans Vigueur, « la bêche ne descend pas plus bas » (moins d'1 cm à retirer, 29 à 32 parcelles par monde [mêmes graines]) et voisines au plafond du relief (60 cm), sinon de la terre se perdait. Une berge qui est elle-même un trou se creuse de ce qu'elle donne.
 - **Mare et nappe** (écart du 01) : le code n'y ajoute rien. Un trou devenu marais sur la tuile de la mare recevra la nappe, comme toute parcelle ; cas non mesuré.
 - **Non touché** : bac, ruche, tuteur posés sur la parcelle creusée ou sur celle du tas restent en place ; la banque de graines du sol (`seed_bank`) ne voyage pas, seules les graines en attente suivent.
 - **Pour le 06** : (1) `trous` du snapshot = `{tuile: [[r, c, profondeur_cm, r_tas, c_tas], …]}`, profondeur au dixième ; trou refermé absent, clé absente s'il n'y en a plus. (2) `altitude` baisse au trou et monte au tas, donc le relief dessiné bouge déjà ; ne pas creuser deux fois. Une parcelle peut atteindre 60 cm, l'échelle de la carte de debug s'arrête à 40. (3) `r_tas, c_tas` = la DERNIÈRE pelletée ; cette parcelle peut être devenue un trou depuis, et le tas s'use sans que ces champs changent. (4) La trace `creuser` (`traces_sol`, rebord de terre autour) existe toujours, six semaines : à accorder avec le tas. (5) Les refus arrivent dans `message`. (6) `--trou` de `capture_vm.sh` peut désormais tomber sur un refus.
 - **Tests** : `tests/test_trou_beche.py` neuf, 44 sur 44. Pont 527 sur 527. 224 suites `tests/` et `tests/bancs/` lancées, sauf `test_epaisseur_500ans` : les six échecs d’avant, sorties identiques à celles du commit précédent, aucun nouveau.
+
+## Tronçon 04 b, fait (2026-12-31)
+- **Fait** : la terre ne va plus dans l'eau, et va plus loin s'il le faut (`_place_du_tas`, `sim/coup_de_beche.py`). `sim/mare_agrandie.py` neuf : la mare gagne les trous creusés contre elle. Sixième champ `mare` au registre `trous`, pont 0.6.68. Message de `creuser`, fiche du geste et conception mis à jour. Aucun C# touché.
+- **« Dans l'eau »** = une flaque, un marais, ou le fond de la mare d'ouverture, reconnu à sa source : à sec l'été, il reste la mare. Les berges reçoivent la terre et se creusent.
+- **La pente suffit contre la mare** : la berge creusée tombe à 0 cm, sous le fond (2 cm), et l'eau y vient dès la première semaine. Aucune règle ajoutée pour cela.
+- **Règle ajoutée pour la suite** : d'un trou plein à un trou aussi profond, rien ne coulait (deuxième trou d'une file : 13, 5, 51 semaines en eau la 1re année, 0, 1, 43 la 2e [graines 2026, 7, 42]). `partager` met l'eau de niveau entre la mare et ses trous, sans en créer. Après : 51, 51, 51 puis 52, 52, 42.
+- **Mesure** (`mesures/mare.py`) [graines 42, 7, 2026, une partie par case, 2 ans, trous creusés à l'ouverture] :
+
+| Semaines en eau, 1re et 2e année sur 52 | 42 | 7 | 2026 |
+|---|---|---|---|
+| Berge ouest (8,3) intacte | 19, 14 | 10, 9 | 23, 10 |
+| La même, creusée | 44, 34 | 41, 52 | 52, 52 |
+| Un trou par côté, le moins mouillé des quatre | 44, 34 | 41, 52 | 52, 52 |
+
+| Ancienne mare, parcelles × semaines en eau sur 936 | 42 | 7 | 2026 |
+|---|---|---|---|
+| Sans trou | 826 | 863 | 917 |
+| Un trou | 825 | 863 | 915 |
+| Un trou par côté | 825 | 842 | 913 |
+| Les 16 berges creusées au fond | 765 | 828 | 911 |
+
+  Lame totale de l'ancienne mare, 1re et 2e année, sans trou → un trou par côté → 16 berges : 16,1 et 14,1 → 13,8 et 12,6 → 8,6 et 8,3 (42) ; 13,0 et 15,7 → 11,0 et 13,1 → 7,7 et 8,3 (7) ; 17,4 et 15,1 → 14,6 et 13,4 → 9,7 et 9,5 (2026). Elle garde donc ses semaines d'eau mais baisse, d'environ moitié avec 16 trous. Entièrement à sec : jamais, sauf une semaine avec 16 trous [graine 42]. Une fois gagné, un trou ne perd plus de profondeur.
+- **Limite : la mare ne grandit pas sans fin.** Le troisième trou d'une file vers l'est ne se remplit pas : 2, 8, 3 semaines en eau la 1re année, 0 la 2e [graines 42, 2026, 7], bien qu'il soit creusé au fond [vérifié graine 7]. Le sable boit le peu qui arrive ; il s'effondre donc comme un autre. Nappe inchangée : c'est la même eau pour une mare plus large.
+- **À savoir** : creuser une berge pose souvent la terre sur la berge voisine, la plus basse. Celle-ci demande alors deux ou trois coups pour descendre sous l'eau. Un trou resté plus haut que l'eau de la mare n'est pas gagné et s'effondre : en donnant un seul coup à chacune des 16 berges, 6, 7 et 6 sont gagnées [graines 42, 7, 2026, avant l'ajout de `partager`].
+- **Seule la mare d'ouverture gagne des trous.** Une mare que le joueur creuse ailleurs s'effondre toujours, comme au 04.
+- **Pour le 04c** : (1) de la terre reversée dans un trou gagné doit lui retirer `mare` s'il remonte au-dessus de l'eau ; aujourd'hui `mare` ne s'efface jamais. (2) Le tas peut être à plus d'une parcelle du trou.
+- **Pour le 06** : (1) `trous` = `[r, c, profondeur_cm, r_tas, c_tas, mare]`. `mare` vrai : dessiner de la mare (son eau, sa rive), pas un trou de bêche aux parois sèches, même les semaines où l'eau manque ; il ne se comblera plus. (2) L'eau du trou gagné est dans `eau_surface`, comme celle de la mare ; sa tourbe (`marais`) ne vient qu'après des mois. (3) `r_tas, c_tas` peut être à plusieurs parcelles : ne pas supposer un tas contre le trou.
+- **Tests** : `tests/test_mare_agrandie.py` neuf, 23 sur 23 ; `test_trou_beche.py` 45 sur 45 ; pont 527 sur 527. 226 modules de `tests/` et `tests/bancs/` lancés, sauf `test_epaisseur_500ans` : les six échecs d’avant, aucun nouveau, plus `diag_morts_field`, un outil de diagnostic qui plante sur une signature de météo que ce tronçon n'a pas touchée.
 
 ## Tronçon 05, fait (2026-12-31)
 - **Fait** : `world/WorldView.PointSol.cs` neuf. La souris donne deux points : `PointSol` (`_sourisSol`), la terre dessinée ; `ScreenToWorld` (`_sourisMonde`), inchangé, pour ce qui est dessiné au niveau 0. `TrouSousLaBeche` s'en sert à la place de son propre test. Vue seule : golden `5c8dec87…`, pont inchangé.

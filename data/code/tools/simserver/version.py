@@ -1268,7 +1268,11 @@ from __future__ import annotations
 #       (`altitude`), les plantes de la parcelle ont disparu du snapshot. Trois refus neufs, sans
 #       Vigueur, la raison dans `message` : gros tronc, fond atteint, aucune place pour la terre.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.67"
+# 0.6.68 (PETITS CORRECTIFS ④ b) : chaque trou de `trous` gagne un sixième champ, `mare` (vrai ou
+#       faux) : la mare d'ouverture l'a rempli, il en fait partie et ne se comblera plus. Les cinq
+#       premiers n'ont pas bougé, mais `r_tas`, `c_tas` peut être plus loin qu'une voisine.
+#       `message` de `creuser` le dit. La terre ne va plus jamais dans l'eau. Golden neutre.
+ENGINE_VERSION = "0.6.68"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

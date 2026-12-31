@@ -36,7 +36,7 @@ from .mots import quantite_en_mots, drainage_en_mots   # dit en mots, pas en chi
 from .premieres_pont import reseau_a_noter, reseau_casse   # premier réseau cassé (EX-41)
 from .reseaux_pont import coupe_a_venir   # réseaux fongiques ④ (0.6.56)
 from sim.coup_de_beche import refus_de_creuser   # gros tronc, fond atteint, pas de place (0.6.67)
-from .trou_pont import coupe_du_trou   # ce que le trou laisse voir (0.6.64)
+from .trou_pont import coupe_du_trou, ou_va_la_terre   # ce que le trou laisse voir (0.6.64)
 from .structures_route import route_structure, VERBES as STRUCTURE_VERBES
 from .supports_route import route_support, VERBES as SUPPORT_VERBES
 from .maitrise_pont import (
@@ -487,7 +487,7 @@ class ActionsMixin:
                     return bilan(False, 0.0, 0.0, refus)
                 ok = A.creuser(gs, player, tile, eco, r, c)
                 b = bilan(ok, cost, 0.0,
-                          "une cuvette se creuse, la terre posée à côté" if ok
+                          f"une cuvette se creuse, {ou_va_la_terre(gs, tile.tile_id, r, c)}" if ok
                           else "Vigueur insuffisante — rien creusé")
                 if ok:
                     b["coupe"] = coupe_du_trou(gs, tile.tile_id, r, c)

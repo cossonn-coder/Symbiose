@@ -8,9 +8,12 @@ l'altitude ne dit pas QUI l'a baissée : elle naît d'un bruit, et la mare d'ouv
 aussi (`sim/mare_initiale.py`). Un creux naturel est une terre fermée, aux bords tassés depuis
 toujours : on ne voit pas dedans, et il ne s'effondre pas.
 
-État : `game_state["trous"]` = `{tuile: [[r, c, profondeur_cm, r_tas, c_tas], …]}`, prêt pour le
-JSON, dans l'ordre où ils ont été creusés. `profondeur_cm` = ce qui reste ouvert ; le tas = la
-parcelle où la dernière pelletée a été posée. La clé n'existe pas tant qu'aucun trou n'est ouvert.
+État : `game_state["trous"]` = `{tuile: [[r, c, profondeur_cm, r_tas, c_tas, mare], …]}`, prêt
+pour le JSON, dans l'ordre où ils ont été creusés. `profondeur_cm` = ce qui reste ouvert ; le tas =
+la parcelle où la dernière pelletée a été posée ; `mare` = la mare l'a gagné. La clé n'existe pas
+tant qu'aucun trou n'est ouvert.
+
+Un trou que la mare a gagné (`sim/mare_agrandie.py`) en fait partie : il ne s'effondre plus.
 
 L'EFFONDREMENT : chaque semaine MOUILLÉE (de l'eau dans le trou, ou une averse), les parcelles
 plus hautes qui le bordent y glissent, chacune au prorata de son dénivelé, moins l'herbe la tient.
@@ -22,8 +25,8 @@ from __future__ import annotations
 import re
 
 from fields.ecofields.constants import SEUIL_FLAQUE
+from sim.mare_agrandie import COTES, gagner, partager
 
-COTES = ((-1, 0), (1, 0), (0, -1), (0, 1))   # nord, sud, ouest, est
 FERME_CM = 1.0         # moins profond que cela, un trou est refermé
 # Profondeur que des berges NUES comblent en une semaine mouillée, en cm [calé sur les mesures
 # du tronçon 04, `sprints/meta/sprint_petits_correctifs/00_etat.md`].
@@ -49,9 +52,9 @@ def marquer_trou(game_state: dict, tuile: str, r: int, c: int, retire_cm: float,
     trou = trou_en(game_state, tuile, r, c)
     if trou is None:
         game_state.setdefault("trous", {}).setdefault(tuile, []).append(
-            [r, c, retire_cm, *tas])
+            [r, c, retire_cm, *tas, False])
     else:
-        trou[2:] = [trou[2] + retire_cm, *tas]
+        trou[2:5] = [trou[2] + retire_cm, *tas]
 
 
 # --- Effondrement ------------------------------------------------------------------------
@@ -60,10 +63,12 @@ def tick_trous(game_state: dict, averse: bool) -> list[str]:
     tombé une vraie pluie. Rend une ligne de log par trou refermé."""
     log, trous = [], game_state["trous"]
     for tuile, liste in trous.items():
-        _glisser(game_state["eco"][tuile], liste, averse)
-        log += [ligne_referme(tuile, t[0], t[1]) for t in liste if t[2] < FERME_CM]
+        eco = game_state["eco"][tuile]
+        partager(eco, liste)
+        _glisser(eco, liste, averse, gagner(eco, liste))
+        log += [ligne_referme(tuile, t[0], t[1]) for t in liste if _referme(t)]
     ouverts = {tuile: reste for tuile, liste in trous.items()
-               if (reste := [t for t in liste if t[2] >= FERME_CM])}
+               if (reste := [t for t in liste if not _referme(t)])}
     if ouverts:
         game_state["trous"] = ouverts
     else:
@@ -71,8 +76,13 @@ def tick_trous(game_state: dict, averse: bool) -> list[str]:
     return log
 
 
-def _glisser(eco, liste: list, averse: bool) -> None:
-    """La terre qui tombe cette semaine dans les trous d'une tuile.
+def _referme(trou: list) -> bool:
+    return trou[2] < FERME_CM and not trou[5]
+
+
+def _glisser(eco, liste: list, averse: bool, mare: set) -> None:
+    """La terre qui tombe cette semaine dans les trous d'une tuile. Les parcelles de la `mare`
+    n'en reçoivent ni n'en donnent.
 
     📖 Tout est calculé sur l'état du DÉBUT, puis appliqué d'un coup : l'ordre des trous ne
     décide rien. Une berge peut être elle-même un trou, moins profond : elle se creuse alors
@@ -80,12 +90,12 @@ def _glisser(eco, liste: list, averse: bool) -> None:
     alt = eco.altitude
     glisse: dict[tuple[int, int], float] = {}
     for r, c, profondeur, *_ in liste:
-        if not (averse or eco.eau_surface.at_plot(r, c) > SEUIL_FLAQUE):
+        if (r, c) in mare or not (averse or eco.eau_surface.at_plot(r, c) > SEUIL_FLAQUE):
             continue
         deniveles = {}
         for dr, dc in COTES:
             berge = r + dr, c + dc
-            if not (0 <= berge[0] < eco.rows and 0 <= berge[1] < eco.cols):
+            if not (0 <= berge[0] < eco.rows and 0 <= berge[1] < eco.cols) or berge in mare:
                 continue
             if (d := alt.at_plot(*berge) - alt.at_plot(r, c)) > 0.0:
                 deniveles[berge] = d

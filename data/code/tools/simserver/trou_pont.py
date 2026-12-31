@@ -6,9 +6,9 @@ Ce que le TROU laisse voir (lire sous terre ③, EX-43, 0.6.64) : de quoi dessin
     `coupe` null et `refus: "terre_fermee"`, on ne voit pas sous une terre fermée ;
   - `coupe` dans la réponse de `creuser`, quand le geste a réussi dans une tuile : la vue n'a pas
     à redemander. Rien dans la ceinture : `creuser` y vise un secteur, pas une parcelle ;
-  - `trous` du snapshot, `{tuile: [[r, c, profondeur_cm, r_tas, c_tas], …]}` : où l'on peut
-    demander une coupe, ce qui reste ouvert, et la parcelle où la terre a été posée. Un trou
-    refermé en sort ; clé absente tant qu'aucun n'est ouvert (`sim/trous.py`).
+  - `trous` du snapshot, `{tuile: [[r, c, profondeur_cm, r_tas, c_tas, mare], …]}` : où l'on
+    peut demander une coupe, ce qui reste ouvert, la parcelle où la terre a été posée (une voisine,
+    ou plus loin), et si la mare a gagné ce trou : il ne se comblera plus. Un trou refermé en sort ; clé absente tant qu'aucun n'est ouvert (`sim/trous.py`).
 
 La coupe : `etages`, trois, de haut en bas (0-20, 20-60, 60-200 cm), et `reseaux`, les quatre
 réseaux de champignons, de 0 à 1 ; ils ne vivent que dans le haut. Un étage :
@@ -33,14 +33,21 @@ from fields.sous_sol.eau import eau_et_air, etages_dessous
 from fields.sous_sol.fiches_reseaux import FICHES
 from fields.sous_sol.presence import relever
 from fields.sous_sol.service import lire_eau
-from sim.trous import est_un_trou
+from sim.trous import est_un_trou, trou_en
 
 PLANTES_PAR_ETAGE = 3
 
 
+def ou_va_la_terre(gs: dict, tuile: str, r: int, c: int) -> str:
+    """Après un coup de bêche : la terre est-elle contre le trou, ou a-t-il fallu la porter ?"""
+    r_tas, c_tas = trou_en(gs, tuile, r, c)[3:5]
+    return ("la terre posée à côté" if abs(r_tas - r) + abs(c_tas - c) == 1
+            else "la terre portée un peu plus loin")
+
+
 def trous_du_snapshot(gs: dict) -> dict:
     """Les trous ouverts, en copie : le registre, lui, change au fil des semaines."""
-    return {tuile: [[r, c, round(cm, 1), *tas] for r, c, cm, *tas in liste]
+    return {tuile: [[r, c, round(cm, 1), *reste] for r, c, cm, *reste in liste]
             for tuile, liste in gs["trous"].items()}
 
 

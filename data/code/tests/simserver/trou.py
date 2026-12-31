@@ -1,7 +1,7 @@
 """
 SYMBIOSE — tests/simserver/trou.py
 Section 38 : ce que le TROU laisse voir (lire sous terre ③, EX-43, protocole 0.6.64) et la
-forme de `trous` (petits correctifs ④, 0.6.67) ; le geste lui-même est dans `test_trou_beche.py`.
+forme de `trous` (petits correctifs ④ et ④ b, 0.6.68) ; le geste lui-même est dans `test_trou_beche.py`.
 
   - une terre fermée ne se lit pas, même au fond de la mare d'ouverture ; une cible fausse non plus ;
   - `creuser` joint la coupe à sa réponse et note le trou ; rien quand il est refusé ou qu'il vise
@@ -76,7 +76,8 @@ def _verifie_terres(srv, gs) -> None:
     check("le snapshot dit où sont les trous, leur profondeur et leur tas",
           set(snap["trous"]) == set(TERRES) and len(ouverts) == 3
           and all(t[:2] == [3, 3] and 1.0 <= t[2] <= 15.0
-                  and abs(t[3] - 3) + abs(t[4] - 3) == 1 for t in ouverts), snap["trous"])
+                  and abs(t[3] - 3) + abs(t[4] - 3) == 1 and t[5] is False for t in ouverts),
+          snap["trous"])
     # Une terre haute : le deuxième coup trouve encore de quoi creuser.
     gs["eco"]["O"].altitude.set(3, 3, 20.0)
     avant = gs["trous"]["O"][0][2]

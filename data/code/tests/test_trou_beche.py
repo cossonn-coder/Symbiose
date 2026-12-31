@@ -63,10 +63,10 @@ def test_terre():
           and eco.altitude.at_plot(*NORD) == 20 + CREUSER_DELTA)
     check("somme des altitudes égale", abs(eco.altitude.total() - total) < 1e-9)
     check("registre : parcelle, profondeur, tas",
-          gs["trous"] == {"T0": [[*P, CREUSER_DELTA, *NORD]]}, gs["trous"])
+          gs["trous"] == {"T0": [[*P, CREUSER_DELTA, *NORD, False]]}, gs["trous"])
     creuser(gs, J1, tile, eco, *P)
     check("deuxième coup : 5 cm seulement restaient, le tas passe à la voisine la plus basse",
-          gs["trous"] == {"T0": [[*P, 20.0, *SUD]]} and eco.altitude.at_plot(*SUD) == 25.0
+          gs["trous"] == {"T0": [[*P, 20.0, *SUD, False]]} and eco.altitude.at_plot(*SUD) == 25.0
           and abs(eco.altitude.total() - total) < 1e-9, gs["trous"])
 
     gs, tile, eco = _monde()
@@ -74,12 +74,12 @@ def test_terre():
     tile.add_plant(CAT["mache"], *EST)
     eco.altitude.set(*OUEST, 18.0)
     creuser(gs, J1, tile, eco, *P)
-    check("sans plante d'abord, puis la plus basse", gs["trous"]["T0"][0][3:] == [*OUEST])
+    check("sans plante d'abord, puis la plus basse", gs["trous"]["T0"][0][3:5] == [*OUEST])
     gs, tile, eco = _monde()
     tile.plots_couverts = frozenset((NORD, OUEST))
     creuser(gs, J1, tile, eco, *SUD)
     creuser(gs, J1, tile, eco, *P)
-    check("jamais sous un bâtiment ni dans un trou", gs["trous"]["T0"][1][3:] == [*EST])
+    check("jamais sous un bâtiment ni dans un trou", gs["trous"]["T0"][1][3:5] == [*EST])
 
 
 def test_vivant():
@@ -129,10 +129,11 @@ def test_refus():
         return pose
     check("un tronc plus gros que le coupe-branches arrête la bêche", refuse(tronc(borne + 0.1)))
     check("à la borne, elle passe", not refuse(tronc(borne)))
-    check("aucune voisine libre", refuse(
-        lambda _g, t, _e: setattr(t, "plots_couverts", frozenset((NORD, SUD, OUEST, EST)))))
-    check("voisines au plus haut du relief : la terre serait perdue", refuse(
-        lambda _g, _t, e: [e.altitude.set(*v, e.altitude.max_val) for v in (NORD, SUD, OUEST, EST)]))
+    ailleurs = [(r, c) for r in range(8) for c in range(8) if (r, c) != P]
+    check("aucune parcelle libre dans la tuile", refuse(
+        lambda _g, t, _e: setattr(t, "plots_couverts", frozenset(ailleurs))))
+    check("toutes au plus haut du relief : la terre serait perdue", refuse(
+        lambda _g, _t, e: [e.altitude.set(*v, e.altitude.max_val) for v in ailleurs]))
     check("fond atteint", refuse(lambda _g, _t, e: e.altitude.set(*P, 0.5)))
     gs, tile, eco = _monde()
     gs["vigueur"][J1]["courante"] = 1.0
@@ -228,6 +229,11 @@ def test_annee():
                                 "params": {}})["result"]
     check("au fond, le refus remonte en clair", not plein["applied"] and plein["cost"] == 0.0
           and "plus bas" in plein["message"], plein)
+    centre = [srv.cmd_action({"verb": "creuser", "target": {"tile": "SO", "r": r, "c": c},
+                              "params": {}})["result"]
+              for r, c in ((5, 4), (4, 5), (5, 6), (6, 5), (5, 5))][-1]
+    check("terre portée plus loin : le message le dit", centre["applied"]
+          and "plus loin" in centre["message"], centre["message"])
     profondeur = sum(x[2] for v in gs["trous"].values() for x in v)
     ecart = 0.0
     for _ in range(52):

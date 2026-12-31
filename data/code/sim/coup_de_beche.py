@@ -14,10 +14,11 @@ sont intactes et lèveront là-bas.
 from __future__ import annotations
 
 from constants import PLOT_CM
-from fields.ecofields.constants import CREUSER_DELTA
+from fields.ecofields.constants import CREUSER_DELTA, SEUIL_FLAQUE
 from fields.ecofields.litiere import BOIS_DIAM_DEFAUT
 from sim.effects import deposer_mort
-from sim.trous import COTES, FERME_CM, est_un_trou, marquer_trou
+from sim.mare_agrandie import COTES, fond_de_mare
+from sim.trous import FERME_CM, est_un_trou, marquer_trou
 
 
 def _retire_cm(eco, r: int, c: int) -> float:
@@ -25,16 +26,28 @@ def _retire_cm(eco, r: int, c: int) -> float:
     return min(CREUSER_DELTA, eco.altitude.at_plot(r, c))
 
 
+def _dans_l_eau(eco, r: int, c: int) -> bool:
+    """On n'y jette pas de terre : une flaque, un marais, ou le fond de la mare d'ouverture.
+    Ce fond se reconnaît à sa source, pas à son eau : à sec l'été, il reste la mare."""
+    return (eco.eau_surface.at_plot(r, c) > SEUIL_FLAQUE or eco.est_marais(r, c)
+            or (r, c) in fond_de_mare(eco))
+
+
 def _place_du_tas(game_state: dict, tile, eco, r: int, c: int) -> tuple[int, int] | None:
-    """La voisine qui reçoit la terre : sans plante vivante d'abord, puis la plus basse, puis
-    l'ordre de `COTES`. Ni trou, ni bâtiment, ni parcelle déjà au plus haut du relief."""
+    """La parcelle qui reçoit la terre : une des quatre voisines, sinon la plus proche de la
+    tuile. À même distance : sans plante vivante d'abord, puis la plus basse, puis l'ordre de
+    `COTES` (au-delà, celui des lignes). Ni trou, ni bâtiment, ni eau, ni parcelle déjà au plus
+    haut du relief."""
     plantees = {p.position for p in tile.plants if p.is_alive}
     plafond = eco.altitude.max_val - _retire_cm(eco, r, c)
-    places = [v for v in ((r + dr, c + dc) for dr, dc in COTES)
-              if tile.is_valid_plot(*v) and v not in tile.plots_couverts
+    cotes = [(r + dr, c + dc) for dr, dc in COTES]
+    places = [v for v in (*cotes, *((i, j) for i in range(eco.rows) for j in range(eco.cols)))
+              if v != (r, c) and tile.is_valid_plot(*v) and v not in tile.plots_couverts
               and not est_un_trou(game_state, tile.tile_id, *v)
+              and not _dans_l_eau(eco, *v)
               and eco.altitude.at_plot(*v) <= plafond]
-    return min(places, key=lambda v: (v in plantees, eco.altitude.at_plot(*v)), default=None)
+    return min(places, key=lambda v: ((v[0] - r) ** 2 + (v[1] - c) ** 2, v in plantees,
+                                      eco.altitude.at_plot(*v)), default=None)
 
 
 def refus_de_creuser(game_state: dict, tile, eco, r: int, c: int) -> str | None:
@@ -47,7 +60,7 @@ def refus_de_creuser(game_state: dict, tile, eco, r: int, c: int) -> str | None:
     if _retire_cm(eco, r, c) < FERME_CM:
         return "la bêche ne descend pas plus bas ici"
     if _place_du_tas(game_state, tile, eco, r, c) is None:
-        return "aucune place à côté pour poser la terre"
+        return "aucune place sur cette tuile pour poser la terre"
     return None
 
 
