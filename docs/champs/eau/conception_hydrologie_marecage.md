@@ -95,8 +95,9 @@ anti-emballement 500 ans, écoulement bien orienté (une cuvette accumule).
 sol scripté. Miroir de `asphyxie_memory`/`drought_memory` déjà en place.
 
 - `marais_memory : GridField` (∈ [0,1], `max_val=1`) intègre lentement la présence
-  de flaque : `marais_memory += (cible − marais_memory)·MARAIS_LERP` où `cible = 1`
-  si `eau_surface > SEUIL_FLAQUE` sinon `0`. Intégration LENTE (une flaque doit
+  de flaque : `marais_memory += (cible − marais_memory)·vitesse` où `cible = 1`
+  si `eau_surface > SEUIL_FLAQUE` sinon `0` ; `vitesse` = `MARAIS_MONTEE` sous l'eau,
+  `MARAIS_DESCENTE` à sec (une seule vitesse jusqu'au 2026-12-31). Intégration LENTE (une flaque doit
   **durer** des semaines pour faire un marais).
 - **Hystérèse** : le plot est « marais » quand `marais_memory > MARAIS_ON` ; il en
   sort quand `marais_memory < MARAIS_OFF` (`MARAIS_OFF < MARAIS_ON`) → pas de
@@ -125,7 +126,8 @@ sol scripté. Miroir de `asphyxie_memory`/`drought_memory` déjà en place.
 du registre existant (`fields/population/registry.py`).
 
 - **`moustique`** (category `ravageur` ou `aquatique` — au choix d'impl., neutre) :
-  `resource_fn` = `eau_surface`/`marais_memory` (prolifère sur l'eau stagnante) ;
+  `resource_fn` = `eau_surface` seule depuis le 2026-12-31, habitat compris (il pond dans
+  l'eau libre ; avant : aussi `marais_memory`) ;
   `habitat_fn` = flaque ; `predators = ("libellule",)` + **puits carnivore** (§5).
   Fenêtre photopériode estivale (chaleur). Larves aquatiques → adultes volants.
 - **`libellule`** (category `auxiliaire`) : `resource_fn` = `_espece_grid("moustique")`

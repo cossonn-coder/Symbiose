@@ -1239,7 +1239,8 @@ SEUIL_FLAQUE          = 0.10   # lame au-dessus de laquelle on perçoit une flaq
 # `MARAIS_ON`, sortie basse `MARAIS_OFF`) décide de l'état `est_marais` — sans quoi
 # un plot au seuil clignoterait à chaque oscillation de la lame (marais/pas-marais).
 #   cible          = 1.0 if eau_surface > SEUIL_FLAQUE else 0.0
-#   marais_memory += (cible − marais_memory) · MARAIS_LERP        (LENT, semaines)
+#   marais_memory += (cible − marais_memory) · vitesse            (LENT, semaines)
+#   vitesse        = MARAIS_MONTEE sous la flaque, MARAIS_DESCENTE à sec
 #   est_marais     = mémoire franchit MARAIS_ON (entrée) puis reste jusqu'à MARAIS_OFF
 # EFFETS du marécage (émergents, jamais scriptés) :
 #  - DÉCOMPO ANAÉROBIE : la vitesse de décomposition est rabotée
@@ -1248,12 +1249,16 @@ SEUIL_FLAQUE          = 0.10   # lame au-dessus de laquelle on perçoit une flaq
 #    déjà la MO via `tick_epaisseur`). Couple D40.
 #  - ACIDIFICATION : la cible de dérive du pH est poussée vers `PH_TOURBE` ∝
 #    `marais_memory` (terme additif borné, dans `tick_ph`) → tourbière acide.
-# MARAIS_LERP est LENT (bascule en ~une saison de flaque continue) : un marais ne
-# naît pas d'une averse. L'écart ON/OFF garantit qu'un assèchement passager ne le
-# fait pas ressortir aussitôt (persistance). `marais_memory` NULLE au repos (aucune
-# flaque durable) → tous les termes neutres (×1.0, +0.0) → golden NEUTRE hors banc.
-# PLACEHOLDERS, calibrage F5 / banc `tourbiere`.
-MARAIS_LERP         = 0.05   # intégration lente de la mémoire de marais (semaines → bascule ~saison)
+# Les deux vitesses sont LENTES : sous une eau continue, la première tourbe se voit
+# (mémoire > MARAIS_OFF) à ~24 semaines et le marais s'installe (MARAIS_ON) à ~60 [calcul].
+# 📖 Pourquoi monter moins vite qu'on ne descend : la tourbe naît d'une eau qui reste, pas
+# d'un hiver de flaques. À vitesses égales (0,05 jusqu'au 2026-12-31), chaque hiver chargeait
+# les argiles plus que l'été ne les vidait, et la tourbe s'y voyait en pleine terre sèche
+# (D210 a). L'écart ON/OFF garantit qu'un assèchement passager ne fait pas ressortir un
+# marais aussitôt (persistance). `marais_memory` NULLE (aucune flaque) → tous les termes
+# neutres (×1.0, +0.0).
+MARAIS_MONTEE       = 0.015  # par semaine, tant que la flaque est là
+MARAIS_DESCENTE     = 0.03   # par semaine, à sec
 MARAIS_ON           = 0.60   # seuil HAUT d'entrée en marais (hystérèse)
 MARAIS_OFF          = 0.30   # seuil BAS de sortie de marais (hystérèse, < MARAIS_ON)
 MARAIS_DECOMP_MALUS = 0.6    # part max de vitesse de décompo rabotée à marais plein (anaérobie)

@@ -20,7 +20,8 @@ flaque durable) → golden NEUTRE hors banc.
 
 from __future__ import annotations
 
-from .constants import SEUIL_FLAQUE, MARAIS_LERP, MARAIS_ON, MARAIS_OFF
+from .constants import (SEUIL_FLAQUE, MARAIS_MONTEE, MARAIS_DESCENTE,
+                        MARAIS_ON, MARAIS_OFF)
 
 
 class MaraisMixin:
@@ -28,8 +29,9 @@ class MaraisMixin:
 
     def tick_marais(self) -> None:
         """Un tick d'intégration de `marais_memory` vers sa cible (1 sous flaque,
-        0 sinon), au rythme LENT `MARAIS_LERP` (bascule en ~une saison de flaque
-        continue — un marais ne naît pas d'une averse). Met à jour ENSUITE l'état
+        0 sinon) : `MARAIS_MONTEE` sous l'eau, `MARAIS_DESCENTE` à sec, deux rythmes
+        LENTS (marais après ~60 semaines d'eau continue [calcul] — il ne naît ni d'une
+        averse, ni d'un hiver de flaques). Met à jour ENSUITE l'état
         binaire `marais_etat` par HYSTÉRÈSE : un plot ENTRE en marais quand la mémoire
         franchit MARAIS_ON (haut) et n'en RESSORT que sous MARAIS_OFF (bas). Entre
         les deux seuils l'état PRÉCÉDENT est CONSERVÉ (zone morte anti-clignotement).
@@ -44,7 +46,7 @@ class MaraisMixin:
                 cible = 1.0 if self.eau_surface.data[r][c] > SEUIL_FLAQUE else 0.0
                 cur = mem.data[r][c]
                 if cible != 0.0 or cur != 0.0:
-                    cur = cur + (cible - cur) * MARAIS_LERP
+                    cur = cur + (cible - cur) * (MARAIS_MONTEE if cible else MARAIS_DESCENTE)
                     mem.set(r, c, cur)             # GridField borne [0,1]
                     cur = mem.data[r][c]           # relit la valeur bornée
                 # Hystérèse : franchir ON entre, passer sous OFF sort, sinon on garde.

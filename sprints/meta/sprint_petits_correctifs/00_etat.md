@@ -1,9 +1,9 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Aucun tronçon codé.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçon 01 codé le 2026-12-31.**
 
 | Tronçon | Golden | État |
 |---|---|---|
-| `01_moustiques_et_tourbe.md` | re-figé, annoncé (`5c8dec87…` attendu) | à faire |
+| `01_moustiques_et_tourbe.md` | re-figé comme annoncé : `3dd4c060…` → `5c8dec87…` | **codé**, F5 à la fin du sprint |
 | `02_maitrise_fruitiers.md` | inchangé | à faire |
 | `03_jeune_arbre.md` | inchangé | à faire, après 02 (attribut `origine`) |
 | `04_trou_moteur.md` | inchangé | à faire |
@@ -11,9 +11,19 @@
 | `06_vue_trou_et_arbre.md` | inchangé | à faire, après 03, 04 et 05 |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire ». À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`02_maitrise_fruitiers.md`**. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
+
+## Tronçon 01, fait (2026-12-31)
+- **Moustique** : ressource et habitat lus sur la seule lame d'eau (`resources.py`, `registry.py`) ; golden intact à cette étape. **Tourbe** : `MARAIS_MONTEE` 0,015 et `MARAIS_DESCENTE` 0,03 remplacent `MARAIS_LERP`.
+- **Vrai code, 104 semaines** [graines 42, 7, 2026, une partie chacune], avant → après : moustiques plus de 3 semaines après l'eau hors NE 1585, 943, 2257 → 0, 0, 0 ; semaines avec moustiques à la mare 52, 54, 52, inchangé ; libellules à la mare 794, 724, 994 → 468, 404, 485 ; tourbe hors NE en l'an 2 1585, 479, 2208 → 9, 0, 102 parcelles × semaines ; mémoire la plus basse d'une parcelle de la mare 0,36, 0,41, 0,75 → 0,44, 0,55, 0,76 ; rossolis 3, 2, 3, inchangé.
+- **Cause du golden, confirmée** : décomposition et pH coupés tous les deux de la mémoire de marais, l'ancienne et la nouvelle vitesse donnent le même hash ; un seul coupé, le hash diffère encore. Ce sont donc les deux seuls canaux, et les deux comptent.
+- **Trous de bêche** (`mesures/trou.py`) [graines 42 et 7, 1 an] : mêmes semaines en eau avant et après, partout ; une lame maximale change de 0,01.
+- **Écart au carnet** : « la vitesse de la tourbe n'entre pas dans le calcul de l'eau » est vrai sauf sur la tuile de la mare. `fields/sous_sol/eau.py` y donne la nappe aux parcelles en marais (`mare and marais`) : un trou creusé là la recevra après ~60 semaines d'eau continue, contre ~18 avant [calcul]. À savoir pour le tronçon 04.
+- **Rive endiguée** : le bord devient marais au tick 83 au lieu de 40 (`tests/peripherie/flux.py`, qui attendait 80 ticks ; porté à 100, oublié par le kickoff).
+- **Échecs d'avant le tronçon, laissés tels quels** : `bancs.test_acces_gestes`, `bancs.test_liane_relais`, `bancs.test_nucleation`, `bancs.test_verger_mur`, `test_infobulle_vivant`, `test_peripherie` (un contrôle : guildes muettes).
+- **À trancher** : l'encyclopédie donne encore « marais » comme milieu du moustique (`fields/faune_encyclo.py`), il ne lit plus que l'eau.
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
 - **Cause, relue au code** : `_eau_stagnante_grid` et `_mare_habitat_grid` (`data/code/fields/population/resources.py`) lisent `marais_memory`. Cette mémoire monte et descend de 5 % par semaine (`MARAIS_LERP`, `fields/ecofields/constants.py`) ; un hiver de flaques suffit donc à la charger.

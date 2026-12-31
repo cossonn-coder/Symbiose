@@ -103,7 +103,7 @@ def _apport_nul(secteur):
 
 
 # --- J. Nappe de berge (§3.4) ---------------------------------------------
-def _berge(ligne_eau, ticks=80, **meteo):
+def _berge(ligne_eau, ticks=100, **meteo):
     """Une tuile-monde soumise à une rivière au NORD, après N ticks d'hydrologie
     complète (berge → hydro → ruissellement → marais), sol de départ mi-humide.
     `meteo` : la semaine et l'événement de `tick_hydrology`, beau temps par défaut."""
