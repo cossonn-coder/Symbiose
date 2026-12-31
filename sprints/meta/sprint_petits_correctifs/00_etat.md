@@ -1,17 +1,17 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 et 02 codés le 2026-12-31.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01, 02 et 03 codés le 2026-12-31.**
 
 | Tronçon | Golden | État |
 |---|---|---|
 | `01_moustiques_et_tourbe.md` | re-figé comme annoncé : `3dd4c060…` → `5c8dec87…` | **codé**, F5 à la fin du sprint |
 | `02_maitrise_fruitiers.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
-| `03_jeune_arbre.md` | inchangé | à faire (l'attribut `origine` existe) |
+| `03_jeune_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04_trou_moteur.md` | inchangé | à faire |
 | `05_vue_clic.md` | inchangé | à faire |
 | `06_vue_trou_et_arbre.md` | inchangé | à faire, après 03, 04 et 05 |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`03_jeune_arbre.md`**. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04_trou_moteur.md`**. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -36,6 +36,29 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Remarque** : la fiche « succession » ne parle que d'herbes, alors qu'un arbre la découvre. Texte non touché.
 - **Taille** : `sim/succession.py` passe de 300 à 302 lignes de code, en zone de vigilance.
 - **Tests** : `tests/test_deux_chemins.py` neuf, 28 sur 28. Mêmes six échecs que ceux d'avant le tronçon, aucun nouveau (toutes les suites `tests/` et `tests/bancs/`, sauf `test_epaisseur_500ans`).
+
+## Tronçon 03, fait (2026-12-31)
+- **Fait** : `sim/jeune_arbre.py` neuf, branché dans `sim/catalogue.py` ; 13 articles à 40 Vigueur, mondes de jeu seulement, autant qu'on veut. Colis S+1 ; pris à la boîte, chaque arbre arrive dans son pot, posé à la place libre la plus proche (80 cm de la boîte, du chemin, du puits, des troncs et des autres pots, jamais dans l'eau ni dans la maison). Gènes et port propres à chaque arbre. `repiquer` s'ouvre à la réception. Pont 0.6.66.
+- **De quoi ils meurent** : du chignon. À l'étroit, un arbre perd 70 % de ses radicelles au repiquage, boit au tiers de sa soif et paie leur repousse ; ses réserves de deux ans n'y suffisent pas toujours. Ni gel, ni sécheresse, ni maladie. Le même sapin sans racines coupées vit très bien [graine 42, 30 semaines].
+- **Réglage** : pot de 200 L au lieu de 20. Le moteur juge « à l'étroit » en comparant la hauteur de l'arbre (0,6 à 1,7 m) aux litres, d'où ce grand volume. À 20 L le critère passait déjà, mais le sapin mourait à tout coup.
+
+| Vivants un an après, sur 13 [une partie par graine] | 42 | 7 | 2026 |
+|---|---|---|---|
+| **200 L, commandé semaine 11 (réglage livré)** | 13 | 13 | 13, dont un sapin à bout |
+| 200 L, semaine 14 | 13 | 13 | 11 |
+| 20 L, semaine 11 | 11 | 12 | 12 |
+| 200 L, semaine 11, sans arrosage [pots à 60 cm] | 13 | 13 | 13 |
+| 200 L, semaines 1 puis 6 de l'an 2 [pots à 60 cm] | 13, 13 | 13, 13 | 11, 11 |
+| 200 L, semaine 30 [pots à 60 cm] | 13 | 12 | 10 |
+| 200 L, semaine 41 [pots à 60 cm] | 13 | 10 | 8 |
+
+  Arbres à 2 m les uns des autres et de tout ligneux, places les plus claires d'abord, une dose d'eau par semaine l'été (`mesures/an_arbre.py`). L'espacement des pots change les gènes tirés, donc un peu les chiffres. **Sapins seuls, en pleine lumière**, vivants sur 12 [3 graines, 4 chacune, pots à 60 cm] : 20 L 0, 40 L 0, 80 L 1, 100 L 2, 120 L 6, 150 L 11, 200 L 12.
+- **Saison conseillée** : printemps. Planté en été ou en automne, l'arbre refait feuilles et racines aux premières semaines froides, à l'ombre des voisins qui feuillent, et y laisse ses réserves. Le conseil part avec l'article, clé `conseil`.
+- **En pot** : un arbre n'y meurt pas et n'y vieillit pas (`Container.tick` n'a ni bilan, ni gel, ni âge), comme les godets. Lumière et pluie de fond lui arrivent où qu'il soit, tuile ou allée ; il boit cette pluie à mesure, son humidité reste à 0. Repiqué après 51 semaines d'attente : 13, 13, 9 vivants sur 13 [graines 42, 7, 2026, une partie chacune, pots à 60 cm].
+- **Contre-intuitif, à savoir** : à l'automne, saison de plantation des vrais jardiniers, le jeu punit. Les racines ne repoussent pas en dormance (`sim/repiquage.py`). Non touché, à verser à l'epic Arbres.
+- **Effet de bord** : le pot de 200 L reste au joueur, vide, après le repiquage.
+- **Pour le 06** : (1) article `{objet: "pommier", type: "jeune_arbre", cout_vigueur, rachat, conseil}` ; les 13 boutons apparaissent déjà dans `MagazinePanel`, en noms de clé (`chene`, `hetre`, `frene` sans accent) : compléter `NomObjet`, afficher `conseil`. (2) Pot : entrée de `containers`, `id` `jeune_<espèce>_…`, 200 L ; la vue prend le plus grand pot cuit (75 L). Arbres de 64 à 167 cm [graine 42]. (3) Le banc `ToutPosseder` (`WorldView.BancPieceReel.cs`) commande tout sauf la tonne : il recevrait treize pots, l'écarter par `type`. (4) Les messages du moteur disent la clé (« chene commandé »), comme pour les outils.
+- **Tests** : `tests/test_jeune_arbre.py` neuf, 23 sur 23. Suites `tests/` et `tests/bancs/`, 223 lancées, sauf `test_epaisseur_500ans` : les six échecs d’avant, aucun nouveau. Pont 526 sur 526.
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
 - **Cause, relue au code** : `_eau_stagnante_grid` et `_mare_habitat_grid` (`data/code/fields/population/resources.py`) lisent `marais_memory`. Cette mémoire monte et descend de 5 % par semaine (`MARAIS_LERP`, `fields/ecofields/constants.py`) ; un hiver de flaques suffit donc à la charger.

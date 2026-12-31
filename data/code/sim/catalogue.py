@@ -17,7 +17,8 @@ Le chemin d'un objet commandé, en trois temps :
                         pose vont à l'abri, ceux de l'ÉTABLI (meule, étau…, clé
                         `rangement`) à l'Atelier, la girouette sur la cheminée (rien
                         que son marqueur), la matière va au stock de mulch, la tonne
-                        à eau attend d'être posée (`sim/tonne.py`).
+                        à eau attend d'être posée (`sim/tonne.py`), un jeune arbre
+                        attend dans son pot, près de la boîte (`sim/jeune_arbre.py`).
 L'outil n'est À SOI (marqueur `posseder_*`, chaîne de déblocage) qu'une fois le
 colis pris — pas à la commande.
 
@@ -30,7 +31,8 @@ rangé à l'abri ni ne se construit → le catalogue offre AUSSI les outils `dep
 `atelier` (comportement d'avant : tout s'obtenait contre Vigueur).
 
 État JSON lisible, par avatar : `game_state["boite"][player]` = {`en_route`: [...],
-`colis`: [...], `lues`: [...]} ; un article = {`objet`, `type`: outil|materiau|a_poser}.
+`colis`: [...], `lues`: [...]} ; un article = {`objet`, `type`: outil|materiau|a_poser|
+jeune_arbre}.
 `lues` (lettres déjà ouvertes) est tenu par `sim/boite_aux_lettres.py`.
 
 COUCHES : niveau `sim`, au-dessus du tick ; le hook de la boucle l'importe
@@ -42,7 +44,7 @@ from __future__ import annotations
 from sim import maitrise, vigueur
 from sim.actions.deblocage import marquer_action, evaluer_deblocages, condition_remplie
 from sim.actions.paillage import mulch_stock
-from sim import tonne
+from sim import jeune_arbre, tonne
 from sim.outils import OUTILS, MATERIAUX, _possede, est_objet, rangement_pret
 from sim import outils_objets as OO
 from sim.brouette import trop_lourd
@@ -94,7 +96,7 @@ def _outil_offert(game_state: dict, player: str, outil: str, spec: dict) -> bool
 
 def offre_objets(game_state: dict, player: str) -> list[dict]:
     """Les objets à commander, ordre du registre (outils puis matériaux) :
-    {objet, type, cout_vigueur, rachat}, puis la tonne à eau. Lecture pure."""
+    {objet, type, cout_vigueur, rachat}, puis la tonne à eau et les jeunes arbres. Lecture pure."""
     offre = [{"objet": o, "type": "outil", "cout_vigueur": spec["cout_vigueur"],
               "rachat": _possede(game_state, player, spec["marqueur"])}
              for o, spec in OUTILS.items() if _outil_offert(game_state, player, o, spec)]
@@ -104,7 +106,7 @@ def offre_objets(game_state: dict, player: str) -> list[dict]:
     if tonne.offerte(game_state):       # TONNE À EAU ① : autant qu'on veut
         offre.append({"objet": tonne.OBJET, "type": tonne.TYPE_COLIS,
                       "cout_vigueur": tonne.COUT_COMMANDE, "rachat": False})
-    return offre
+    return offre + jeune_arbre.offre(game_state)     # autant qu'on veut, de la même espèce aussi
 
 
 # --- Commande et livraison --------------------------------------------------------
@@ -172,6 +174,8 @@ def prendre_colis(game_state: dict, player: str) -> tuple[bool, str, list[str]]:
             _recevoir_outil(game_state, player, article["objet"])
         elif article["type"] == tonne.TYPE_COLIS:
             tonne.recevoir(game_state, player)
+        elif article["type"] == jeune_arbre.TYPE_COLIS:
+            jeune_arbre.recevoir(game_state, player, article["objet"])
         else:
             spec = MATERIAUX[article["objet"]]
             mulch_stock(game_state)[spec["nature"]] += spec["dose"]

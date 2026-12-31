@@ -1253,7 +1253,14 @@ from __future__ import annotations
 #       Golden neutre.
 # 0.6.65 (LIRE SOUS TERRE, retours de recette) : banc neuf `moutarde_puis_plantain`. Son `init` joue
 #       58 semaines, donc répond en ~4 s [VM] ; le premier snapshot est à la semaine 59. Golden neutre.
-ENGINE_VERSION = "0.6.65"
+# 0.6.66 (PETITS CORRECTIFS ③) : jeunes arbres au catalogue, mondes de jeu seulement. `magazine.
+#       objets` gagne treize articles `type: "jeune_arbre"`, `objet` = clé d'espèce (`pommier`…),
+#       avec la clé `conseil` (phrase), absente des autres articles ; plusieurs commandes de la
+#       même espèce sont permises. Colis dans `player.boite` comme les autres. `prendre_colis`
+#       pose un pot par arbre près de la boîte : une entrée de plus dans `containers`, `id`
+#       `jeune_<espèce>_…`, 200 L, un arbre de deux ans dedans, que `repiquer` met en terre.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.66"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les
