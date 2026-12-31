@@ -44,3 +44,7 @@ Commit joué : `178a3d10`, monde complet, graine 42, jusqu'à l'automne de l'an 
 - **Soif, l'été de l'an 23** : 38 % des plantes hors mare ; les argiles d'abord, NO 57, E 58, SE 62 %. C'est là qu'il faut regarder pour EX-44.
 - **Violet** : l'hiver, 68 % des plantes en feuilles sont pourpres, la moitié d'entre elles au-dessus de 90 %, dont 69 % par le froid. C'est ce que corrige le travail en cours.
 - **Vitesse** : semaine médiane 1474 ms l'an 10, 1819 l'an 22 [PC] ; 20 à 25 images par seconde de ×0,5 à ×4 ; à-coups de zoom de 0,1 à 0,4 s, jusqu'à 1,2 s vers ×16 et ×32 [PC, 40 changements] : D205, connu. Mémoire du moteur 125 Mo l'an 10, 173 l'an 23 : D206, connu.
+
+## Retour de 14:05 (`b2740439`, graine 42, quatre photos, ans 1 et 2)
+- **EX-44, la soif : ÉCHOUE.** « impossible de voir la soif sur les feuilles. honnêtement la résolution est trop faible ». Sur ses photos à ×0,5 et ×4, aucune plante assoiffée ne se repère à l'œil : une feuille ne fait que quelques pixels, un signe porté par la feuille ne peut pas s'y lire. Le signe devrait porter sur le pied entier (port, silhouette, couleur). Choix visible : à lui demander.
+- **Le sable** : photos bien pâle et sans fentes au sec, sombre là où il a plu ; il n'a pas encore donné son avis.
