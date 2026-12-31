@@ -7,6 +7,7 @@ pourpre, premier réseau cassé.
   B. Textes : chaque note a son concept et deux textes, sans chiffre ; la ligne se relit.
   C. Semaine : la plante la plus atteinte est notée, une fois ; ni une plante flétrie en terre
      fraîche, ni un pourpre que l'écran ne montre pas.
+     Puis une preuve par espèce vue pourpre, sans note de plus, jusqu'au palier 3 (DEC-62).
   D. Bêche : une fois, au carnet la semaine suivante, datée du geste ; rien sans réseau.
   E. Durée : après plus de 200 lignes, les trois notes sont là, à leur place, et s'expliquent
      au palier. Une preuve de maîtrise chacune.
@@ -19,6 +20,7 @@ from pathlib import Path
 
 from sim import journal as J
 from sim import maitrise as M
+from sim import premieres_fois as PF
 from sim import vigueur as V
 from sim.carnet import CONCEPT_DE, GABARIT, carnet_lire
 from sim.evenements import evenements
@@ -26,6 +28,8 @@ from sim.premieres_fois import (KINDS, POURPRE, PREMIERES, RESEAU, SOIF, ligne_p
                                 lire_premiere, noter_semaine)
 from sim.signes_visibles import (DEGATS_AVANT_POURPRE, SAISONS_FROIDES, SEUIL_TEINTE,
                                  pourpre_visible)
+from tools.simserver.maitrise_pont import observer_apres_tick
+from tools.simserver.premieres_pont import CLE_RECONNUES, premieres_de_la_semaine
 from tools.simserver.server import SimServer
 
 _results = []
@@ -114,27 +118,80 @@ def test_semaine():
         p.eau_recue, p.eau_etages, p.embolie = 1.0, (1.0, 1.0, 1.0), 0.0
         p.phosphore_memoire, p.symptom_marks = (1.0, 1.0), {}
     vues: list = []
-    check("rien à noter", noter_semaine(gs, vues, "ete") == [] and vues == [])
+    especes: list = []
+    check("rien à noter", noter_semaine(gs, vues, "ete", especes, False) == [] and vues == [])
     (_, a), (tb, b) = plantes[0], plantes[-1]
     b.eau_recue = 0.35
     check("flétrie en terre fraîche : pas une soif de la terre",
-          noter_semaine(gs, vues, "ete") == [])
+          noter_semaine(gs, vues, "ete", especes, False) == [])
     a.eau_recue, a.eau_etages = 0.5, (0.3, 0.3, 0.3)
     b.eau_etages = (0.3, 0.3, 0.3)
-    lignes = noter_semaine(gs, vues, "ete")
+    lignes = noter_semaine(gs, vues, "ete", especes, False)
     lu = lire_premiere(lignes[0]) if len(lignes) == 1 else None
     check("la plus assoiffée des deux", lu and lu[0] == tb.tile_id and lu[1] == b.position
           and lu[2] == SOIF and lu[4] == b.name, lignes)
-    check("pas deux fois", noter_semaine(gs, vues, "ete") == [] and vues == [SOIF])
+    check("pas deux fois", noter_semaine(gs, vues, "ete", especes, False) == [] and vues == [SOIF])
     b.eau_recue = 1.0
     a.eau_recue, a.phosphore_memoire = 1.0, (0.4, 0.9)
     a.symptom_marks = {"maladie": 0.3}
-    check("pourpre caché par la maladie : rien", noter_semaine(gs, vues, "ete") == [])
+    check("pourpre caché par la maladie : rien", noter_semaine(gs, vues, "ete", especes, False) == [])
     a.symptom_marks = {}
-    lignes = noter_semaine(gs, vues, "printemps")
+    lignes = noter_semaine(gs, vues, "printemps", especes, False)
     check("il se montre : noté, avec sa cause", len(lignes) == 1
           and lire_premiere(lignes[0])[2:4] == (POURPRE, "froid"), lignes)
-    check("pas deux fois non plus", noter_semaine(gs, vues, "printemps") == [])
+    check("pas deux fois non plus", noter_semaine(gs, vues, "printemps", especes, False) == [])
+
+
+def test_especes_pourpres():
+    print("\n[C bis] une espèce vue pourpre, une preuve (DEC-62)")
+    srv, gs = _serveur()
+    srv.cmd_step_week({})
+    joueur = gs["current_player"]
+    par_nom = {}
+    for t in gs["tiles"]:
+        for p in t.plants:
+            p.eau_recue, p.eau_etages, p.embolie = 1.0, (1.0, 1.0, 1.0), 0.0
+            p.phosphore_memoire, p.symptom_marks = (1.0, 1.0), {}
+            if p.is_alive and p.segments:
+                par_nom.setdefault(p.name, []).append(p)
+    noms = list(par_nom)[:3]
+
+    def rougir(*lesquelles):
+        for nom, plantes in par_nom.items():
+            for p in plantes:
+                p.phosphore_memoire = (0.4, 0.9) if nom in lesquelles else (1.0, 1.0)
+
+    def semaine():
+        premieres_de_la_semaine(gs)
+        lignes = list(gs["log"])
+        J.consigner(gs, joueur, lignes, gs["week"] - 1)
+        observer_apres_tick(gs, joueur, lignes)
+        gs["log"].clear()
+        return lignes
+    etat = lambda: dict(gs["maitrise"][joueur]["objets"].get("phosphore", {}))
+    gs["log"].clear()
+    gs["week"] = 14                              # l'été : le plus fort gagne
+    rougir(*noms[:2])
+    lignes = semaine()
+    check("deux espèces d'un coup : une note, deux preuves", len(lignes) == 2
+          and len(_notes(gs, POURPRE)) == 1 and etat() == {"palier": 2, "preuves": 0.0},
+          (lignes, etat()))
+    check("les mêmes la semaine d'après : rien", semaine() == [])
+    rougir(*noms)
+    check("une troisième : une preuve, pas de note", len(semaine()) == 1
+          and len(_notes(gs, POURPRE)) == 1 and etat() == {"palier": 2, "preuves": 1.0}, etat())
+    M.enregistrer_preuve(gs, joueur, "phosphore", poids=3.0)
+    gs["maitrise"][joueur][CLE_RECONNUES].clear()
+    lues = []
+    vrai, PF._pourpre = PF._pourpre, lambda *a: lues.append(a) or 0.0
+    try:
+        check("palier 3 : plus rien de regardé", etat()["palier"] == 3 and semaine() == []
+              and not lues)
+        J.premieres_notees(gs, joueur).remove(POURPRE)
+        semaine()
+        check("… sauf tant que la première note n'est pas écrite", lues)
+    finally:
+        PF._pourpre = vrai
 
 
 def test_beche_et_duree():
@@ -208,6 +265,7 @@ if __name__ == "__main__":
     test_miroir()
     test_textes()
     test_semaine()
+    test_especes_pourpres()
     test_beche_et_duree()
     ok = sum(c for _, c in _results)
     print(f"\n{ok}/{len(_results)} vérifications")

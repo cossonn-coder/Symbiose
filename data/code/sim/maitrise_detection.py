@@ -248,7 +248,7 @@ def detecter(game_state: dict, player: str, log: list[str], semaine: int,
         elif lire_gout(line):
             crediter(CONCEPT_GOUT, {"observation"})
         elif concept := concept_de_ligne(line):
-            crediter(concept, {"observation"})   # première soif, pourpre, réseau cassé
+            crediter(concept, {"observation"})   # première soif, réseau cassé, espèce vue pourpre
 
     # Naturalisation férale (§9.4(b)) + conjonction palier 5 : balayage de l'état
     # post-tick. Une recrue FÉRALE (zone non `replante`) qui s'établit (stade ≥

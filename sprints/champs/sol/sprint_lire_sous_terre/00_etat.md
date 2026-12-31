@@ -35,8 +35,12 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 - **Seul le réseau des racines compte pour le réseau cassé.** `reseau_coupe` prend le plus dense des trois ; ceux du bois et de l'humus n'aident personne à trouver son phosphore.
 - **Le signe `pourpre` passe du concept `sol` à `phosphore`** (`signes_corpus.py`) : sinon la note du carnet et l'info-bulle se seraient expliquées à deux moments différents. C'est aussi ce qui fait ouvrir le concept par `debug palier3`.
 
-### À décider : le palier du phosphore ne se gagne pas en jouant
-La première fois découvre le concept et donne une preuve ; il en faut six pour le palier 3, et rien d'autre n'en donne. Hors `debug palier3`, vision ou réglage « carnet interprétatif anticipé », la note du pourpre ne dira donc jamais sa cause. Même trou que D95 (le concept `sol`, d'avant, l'avait aussi). L'eau se gagne par les soifs qu'on lève, la mycorhize en nommant les champignons. Combien de pourpres faut-il avoir vus pour comprendre ? C'est un choix de pédagogie, laissé à `/epic`.
+### Le pourpre se comprend en jouant (DEC-62, complément du 2026-12-31)
+- **La règle** : chaque espèce que l'écran montre pourpre pour la première fois donne une preuve au concept `phosphore`, une fois par joueur, sans note de plus. L'espèce de la première note compte pour une. Le palier d'un concept ne demande qu'un nombre de preuves, ni nature ni espèces différentes : aucun seuil n'a bougé.
+- **Où** : `_pourpres` (`sim/premieres_fois.py`), une ligne de log `Pourpre reconnu` que seule la maîtrise lit. Espèces vues : `maitrise[joueur]["_pourpres_vus"]`. Au palier 3 on ne regarde plus rien, sauf si la première note n'est pas encore écrite (cas du raccourci `debug palier3`).
+- **En jeu** [`full`, graines 42, 7, 2026, une partie chacune] : palier 3 à la 43e semaine jouée sur les trois, la première du printemps ; la note du pourpre dit alors sa cause.
+- **Coût** : 0,8 à 0,9 ms par semaine en moyenne, 3,0 ms au pire, moins de 0,1 ms une fois compris [mêmes parties, VM chargée ; soif et pourpre ensemble].
+- **Limite, debug seulement** : après `debug reset`, la première note n'est pas réécrite et le concept reste inconnu ; le pourpre ne se regagne alors que par `palier3`.
 
 ### Pour le 02
 - La fiche de concept `phosphore` est écrite (`sim/concept_corpus.py`) ; ne pas la refaire.
@@ -46,4 +50,4 @@ La première fois découvre le concept et donne une preuve ; il en faut six pour
 `carnet.py` 318 (313 avant) et `tools/simserver/actions.py` 336 (333 avant), déjà en vigilance ; `commands.py` 298.
 
 ## §REPRISE
-Tronçon 01 relu et commité. En route : le complément DEC-62 (une espèce vue pourpre = une preuve). Puis tronçon 02.
+Tronçon 01 et son complément DEC-62 commités. Prochain geste : tronçon 02.

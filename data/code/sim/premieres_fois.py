@@ -6,6 +6,7 @@ note de chaque par joueur, avec l'espèce et le lieu. Conception :
 `docs/champs/sol/conception_lire_sous_terre.md`, point 1.
 
   - `noter_semaine` : la soif et le pourpre, lus sur les plantes une fois la semaine jouée ;
+    puis, sans note, chaque AUTRE espèce vue pourpre : une preuve de plus (DEC-62) ;
   - `noter_beche`   : le réseau cassé, au moment du geste ;
   - la LIGNE DE LOG, écrite et relue ici (patron `sim/fanaison.py`) : `sim/evenements.py` la
     passe au carnet, `sim/maitrise_detection.py` y lit une preuve ;
@@ -18,7 +19,7 @@ notes échappent au repli des vieilles pages (`sim/journal.py`).
 
 HORS TICK : le golden hache le log du moteur, une ligne de plus le ferait bouger. C'est le
 pont qui appelle (`tools/simserver/premieres_pont.py`). Aucun hasard ; la seule écriture est
-la liste `notees`, que l'appelant possède.
+les listes `notees` et `reconnues`, que l'appelant possède.
 """
 from __future__ import annotations
 
@@ -104,36 +105,70 @@ def _pourpre(plante, eco, saison) -> float:
     return pourpre_visible(leaf_symptoms(plante, eco, saison), saison)
 
 
-_LECTURES = (
-    (SOIF, _soif, lambda plante, eco: "fond" if soif_fond(plante, eco) else "haut"),
-    (POURPRE, _pourpre, lambda plante, eco: cause_pourpre(plante)),
-)
+def _dessinees(game_state: dict):
+    """(tuile, sol, plante) de chaque plante vivante que l'écran dessine, tuile par tuile."""
+    for tile in game_state.get("tiles") or ():
+        eco = game_state["eco"][tile.tile_id]
+        for plante in tile.plants:
+            if plante.is_alive and plante.segments:
+                yield tile, eco, plante
 
 
-def noter_semaine(game_state: dict, notees: list, saison: str) -> list[str]:
+def noter_semaine(game_state: dict, notees: list, saison: str, reconnues: list,
+                  compris: bool) -> list[str]:
     """Lignes à ajouter au log de la semaine jouée. La plante notée est celle qui montre le
     signe le plus fort : celle que le joueur a le plus de chances d'avoir vue. À égalité, la
-    première dans l'ordre des tuiles. `notees` = les premières fois déjà écrites, complétée
-    ici. `saison` = celle du snapshot qui suit. Ne coûte plus rien une fois les deux notées."""
+    première dans l'ordre des tuiles. `notees` = les premières fois déjà écrites, `reconnues`
+    = les espèces déjà vues pourpres ; complétées ici. `saison` = celle du snapshot qui suit.
+    Ne coûte plus rien une fois les deux premières fois notées et le pourpre `compris`."""
     lignes = []
-    for kind, lire, cause in _LECTURES:
-        if kind in notees:
-            continue
-        fort, vue = 0.0, None
-        for tile in game_state.get("tiles") or ():
-            eco = game_state["eco"][tile.tile_id]
-            for plante in tile.plants:
-                if not plante.is_alive or not plante.segments:      # rien n'est dessiné
-                    continue
-                x = lire(plante, eco, saison)
-                if x > fort:
-                    fort, vue = x, (tile, plante, eco)
-        if vue:
-            tile, plante, eco = vue
-            notees.append(kind)
-            lignes.append(ligne_premiere(tile.tile_id, *plante.position, kind,
-                                         cause(plante, eco), plante.name))
+    if SOIF not in notees:
+        lignes += _premiere_soif(game_state, notees, saison)
+    if POURPRE not in notees or not compris:
+        lignes += _pourpres(game_state, notees, saison, reconnues, compris)
     return lignes
+
+
+def _premiere_soif(game_state: dict, notees: list, saison: str) -> list[str]:
+    fort, vue = 0.0, None
+    for tile, eco, plante in _dessinees(game_state):
+        x = _soif(plante, eco, saison)
+        if x > fort:
+            fort, vue = x, (tile, eco, plante)
+    if vue is None:
+        return []
+    tile, eco, plante = vue
+    notees.append(SOIF)
+    return [ligne_premiere(tile.tile_id, *plante.position, SOIF,
+                           "fond" if soif_fond(plante, eco) else "haut", plante.name)]
+
+
+def _pourpres(game_state: dict, notees: list, saison: str, reconnues: list,
+              compris: bool) -> list[str]:
+    """La première note, puis une ligne par espèce vue pourpre pour la première fois.
+
+    📖 Pédagogie (DEC-62) — une plante pourpre ne prouve rien : c'est peut-être sa couleur.
+    Le même pourpre sur la menthe, le thym et la carotte, voilà un signe. Chaque espèce neuve
+    est donc une preuve ; la même revue dix fois n'apprend rien de plus."""
+    premiere = POURPRE not in notees
+    fort, vue, neuves = 0.0, None, []
+    for tile, eco, plante in _dessinees(game_state):
+        if not premiere and plante.name in reconnues:
+            continue
+        x = _pourpre(plante, eco, saison)
+        if x > 0.0 and plante.name not in reconnues:
+            reconnues.append(plante.name)
+            neuves.append(plante.name)
+        if x > fort:
+            fort, vue = x, (tile, plante)
+    lignes = []
+    if premiere and vue:
+        tile, plante = vue
+        notees.append(POURPRE)
+        neuves.remove(plante.name)              # la note est déjà la preuve de cette espèce
+        lignes.append(ligne_premiere(tile.tile_id, *plante.position, POURPRE,
+                                     cause_pourpre(plante), plante.name))
+    return lignes if compris else lignes + [f"  {RECONNU}{nom}" for nom in neuves]
 
 
 # --- Le réseau cassé, au moment du geste --------------------------------------------------
@@ -159,6 +194,8 @@ def noter_beche(tile, eco, r: int, c: int, notees: list) -> list[str]:
 # `  🔎 Première fois [S] @(9, 13) : premier_pourpre, froid, Phacélie`
 # Tuile DANS la ligne (écrite hors tick) ; espèce = nom affiché, vide s'il n'y en a pas.
 MARQUEUR = "🔎"
+# `  🔎 Pourpre reconnu : Menthe` : une preuve de plus, sans note au carnet (DEC-62).
+RECONNU = f"{MARQUEUR} Pourpre reconnu : "
 _RE = re.compile(r"🔎 Première fois \[([^\]]*)\] @\((\d+), (\d+)\) : ([a-z_]+), ([a-z_]+), (.*)$")
 
 
@@ -177,7 +214,9 @@ def lire_premiere(line: str):
 
 
 def concept_de_ligne(line: str) -> str | None:
-    """Le concept dont une première fois est une preuve ; None pour toute autre ligne."""
+    """Le concept dont une ligne d'ici est une preuve ; None pour toute autre ligne."""
+    if RECONNU in line:
+        return PREMIERES[POURPRE, "froid"]["concept"]
     lu = lire_premiere(line)
     fiche = lu and PREMIERES.get((lu[2], lu[3]))
     return fiche["concept"] if fiche else None
