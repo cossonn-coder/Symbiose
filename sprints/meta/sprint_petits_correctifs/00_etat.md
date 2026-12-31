@@ -14,9 +14,7 @@
 | `06_vue_trou_et_arbre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 
 ## §REPRISE
-Tout est codé, rien n'est commité pour le 06. Golden : `5c8dec87…`. **Clôture à faire** : fermer D210 (a), D201 (k), D209 (b) ; ouvrir la dette « le mélange de la brouette ne change que le relief » ; mettre à jour `BACKLOG.md` et `journal.md` ; donner à Nico les « Points F5 pour Nico » et les « À trancher par Nico », plus bas.
-
-Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
+**CLOS côté code le 2026-12-31.** Reste le F5 de Nico (« Points F5 pour Nico ») et ses choix (« À trancher par Nico »). Reliquats : D218. Golden `5c8dec87…`, pont 0.6.70.
 
 ## Tronçon 01, fait (2026-12-31)
 - **Moustique** : ressource et habitat lus sur la seule lame d'eau (`resources.py`, `registry.py`) ; golden intact à cette étape. **Tourbe** : `MARAIS_MONTEE` 0,015 et `MARAIS_DESCENTE` 0,03 remplacent `MARAIS_LERP`.
