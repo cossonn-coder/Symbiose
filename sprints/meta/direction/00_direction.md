@@ -4,7 +4,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Mandat** : autonome, depuis le 2026-12-31 (« tu es autonome jusqu'à nouvel ordre. fait au mieux dans chaque branche en attendant que je tranche »).
 
 ## §REPRISE
-Rien en cours. Prochain geste : ouvrir le chantier 2, `/epic outils`, par son cadrage. Passage du chantier 1 fait le 2026-12-31.
+Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, jamais pris à sa place. En attendant (skill §3) : relire puis lancer `sprint_recolte_gardee`. Passage du chantier 1 fait le 2026-12-31.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -12,7 +12,7 @@ Rien en cours. Prochain geste : ouvrir le chantier 2, `/epic outils`, par son ca
 | N° | Chantier | Voie | Dettes principales | État |
 |---|---|---|---|---|
 | 1 | Petits correctifs | `sprint-auto`, [`sprint_petits_correctifs`](../sprint_petits_correctifs/00_etat.md) | D210 a, D201 k, D209 b | `fini` côté code, passage fait le 2026-12-31 ; à essayer |
-| 2 | Outils | `epic` | D203 avec D199, puis D213 ; brouette D164 (question 1) | `à venir` |
+| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213 ; brouette D164 (question 1) | `attend Nico` : accord sur le cadre |
 | 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `à venir` |
 | 4 | Ergonomie | `epic` | D54, D136 i, D205, D169, D175 | `à venir` |
 | 5 | Génétique | `epic` | D215 | `à venir` |
@@ -47,7 +47,7 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 **À trancher**
 1. **La brouette dans quel epic ?** L'epic « outils » porte sur nos outils de travail (automatisme, tests, journal des plantes). La brouette et le rangement des outils du jardin (D164, D191) y ont été mis le 2026-12-31 par erreur de ma part, alors qu'« un epic = un seul thème ». Conseil : les passer à l'epic Gestes, avec l'inventaire (D168). Sans réponse : posé au cadrage de l'epic outils.
 2. **D206, la mémoire du moteur** : dans l'epic outils ? Conseil : oui, un jardin éternel ne peut pas grossir sans fin.
-3. Quatorze choix du chantier 1, tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
+3. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
 
 **À essayer en jeu**
 - Chantier 1 : 21 points, « Points F5 pour Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
