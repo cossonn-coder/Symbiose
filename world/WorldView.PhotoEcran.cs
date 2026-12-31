@@ -9,6 +9,10 @@
 // main, avec un index JETABLE (GIT_INDEX_FILE) : ni ses fichiers, ni `main`, ni son index ne
 // bougent. La branche `captures` est remplacée à chaque envoi par tout le contenu du dossier.
 // Un échec (pas de réseau, git absent) ne coûte rien : la photo reste dans le dossier.
+//
+// EFFACER UNE FOIS LUES (Nico, 2026-12-31) : Claude supprime la branche quand il a lu
+// (`tools/lire_photos.sh`). Une photo partie est rangée dans `envoyees/` ; à la photo suivante, si
+// la branche n'existe plus, tout ce qui est dans `envoyees/` a été lu et s'efface.
 
 using System;
 using System.Diagnostics;
@@ -20,7 +24,7 @@ namespace Symbiose
 {
 	public partial class WorldView
 	{
-		private const string DossierPhotos = "captures_jeu", BranchePhotos = "captures";
+		private const string DossierPhotos = "captures_jeu", BranchePhotos = "captures", Envoyees = "envoyees";
 		private const int DelaiGitMs = 60_000;
 
 		private bool _photoEnVol;
@@ -63,14 +67,20 @@ namespace Symbiose
 
 		private static void EnvoyerPhotos(string racine)
 		{
+			string dossier = Path.Combine(racine, DossierPhotos), parties = Path.Combine(dossier, Envoyees);
+			Directory.CreateDirectory(parties);
 			string index = Path.Combine(Path.GetTempPath(), $"symbiose_photos_{Guid.NewGuid():N}");
 			try
 			{
+				if (Git(racine, index, "ls-remote", "origin", $"refs/heads/{BranchePhotos}") == "")
+					foreach (string lue in Directory.GetFiles(parties, "photo_*.png")) File.Delete(lue);
 				Git(racine, index, "add", "-f", "--", DossierPhotos);
 				string arbre = Git(racine, index, "write-tree");
 				string commit = Git(racine, index, "-c", "user.name=Symbiose", "-c", "user.email=jeu@localhost",
 					"commit-tree", arbre, "-m", "Photos de l'écran du jeu (touche S)");
 				Git(racine, index, "push", "--quiet", "--force", "origin", $"{commit}:refs/heads/{BranchePhotos}");
+				foreach (string photo in Directory.GetFiles(dossier, "photo_*.png"))
+					File.Move(photo, Path.Combine(parties, Path.GetFileName(photo)));
 			}
 			finally { File.Delete(index); }
 		}
