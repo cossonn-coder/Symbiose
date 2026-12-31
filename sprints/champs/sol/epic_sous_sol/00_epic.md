@@ -335,6 +335,7 @@ Demandé par Nico le 2026-12-24 : noter chaque arrêt et sa raison, pour la sess
 | 19 | 30/12 14:51 | 15:00 | 9 min | relève des vivaces, avant le tronçon 05 | question DEC-57 : la relève s'arrête après dix ans, ce que la mesure de l'epic, bornée à dix ans, ne pouvait pas voir | réponse de Nico |
 | 20 | 30/12 20:35 | 22:35 | 2 h | relève des vivaces, après le tronçon 07 | fenêtre `/clear` demandée par Nico (2 heures), et question DEC-59 : la dixième année à +24 % pour 20 % | délai écoulé, sans Nico : conseil A suivi |
 | 21 | 31/12 04:10 | 05:42 | 1 h 32 | lire sous terre, avant la vérification | quota de 5 h à 49 %, juste sous la marge demandée (52 %) | réveil automatique, sans Nico |
+| 22 | 31/12 10:20 | 31/12 10:42 (prévu) | en cours | lire sous terre, correction 1, avant la seconde moitié | quota de 5 h à 49 %, sous la marge demandée (52 %) | réveil programmé |
 
 Total des sept premiers : 8 h 19 d'arrêt en 17 h 30 [heures relevées dans l'historique des sessions, à la minute] : questions 5 h 55, SSH coupé 2 h 14, le reste 10 min. Six arrêts sur sept ont demandé Nico.
 Deux compactages automatiques, en plein travail (23/12 17:36 et 18:31), n'ont rien arrêté : reprise en 7 secondes chacun. L'arrêt n° 7 vient donc de notre règle, pas d'une limite de l'outil. **Règle changée le 2026-12-24 avec l'accord de Nico** (« oui fait le compact auto et relance l'epic auto ») : contexte bas = écrire l'état et continuer.
@@ -465,7 +466,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 Attendus de Nico : trou creusé (EX-43), moutarde (point 4), expliqués le 31/12. Vrai paillis du potager sud : **on le garde** (Nico, 31/12).
 **Automate** : Nico dit ne pas l'avoir rallumé après l'an 19, le rapport compte 1056 semaines sur 1072 avec lui. Lu au code : seule la touche A le branche ou le débranche (plus la mesure d'étalonnage, `WorldView.Etalonnage.cs`) ; fermer son onglet le laisse tourner, c'est voulu, mais trompeur. Cause probable, pas prouvée. Nico rejoue **25 ans sans automate** avec la nouvelle version : lire son rapport Maj+C (ligne « sans automate »), les orties (D214) et la terre craquelée.
 **Moutarde jouée, leçon NON passée** : pourpre des deux côtés, plantains posés au moins un an trop tard (détail au verdict de recette). À faire avec le violet, dans `correction 1`, sauf refus de Nico : un banc prêt à regarder, `moutarde_puis_plantain`, ouvert à la semaine 59 avec les plantains en place (`data/code/bancs/reseaux.py`, golden neutre), puis Nico rejuge le point 4.
-**Fenêtre `/clear` ouverte le 31/12 vers 10:15**, à sa demande. Aucun agent en route, arbre propre.
+Fenêtre `/clear` du 31/12 refermée : Nico a relancé `/epic` vers 10:19. **ARRÊT QUOTA à 10:20** (5 h à 49 %, marge 52 %), **reprise à 10:42** par un réveil lancé dans la session ; session fermée, Nico tape `/epic sous-sol`. Aucun agent en route, arbre propre, aucune question.
 
 Plus ancien :
 **Nico, le 30/12 à 23:14 : « tu peux enchaîner sans attendre une demi-heure jusqu'à 9 h du matin ».** Jusqu'au 31/12 à 9:00 : pas de fenêtre `/clear` ni d'attente de 30 minutes ; une question suit le conseil tout de suite, écrite en `DEC-n` « à confirmer à la recette », et tout lui est dit au réveil. Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette reste à lui. Après 9:00, règles habituelles.
