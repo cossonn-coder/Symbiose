@@ -28,7 +28,7 @@ namespace Symbiose
 		private const float RameauAplatiEcart = 0.45f;  // azimut (rad) de part et d'autre du brin [choix]
 		private const float RameauAplatiPas = 5f;       // cm : pas qui donne la direction à l'écran
 
-		private readonly List<(float Prof, Vector2 Ancre, int Inc, int Lacet, int K)> _rameauxAplatis = new();
+		private readonly List<(float Prof, Vector2 Ancre, int Inc, int Lacet, int K, int Ton)> _rameauxAplatis = new();
 
 		/// <summary>Pose les aiguilles d'un port conique en rameaux aplatis (palier ×8 et plus) ;
 		/// faux = rien posé (autre espèce, interrupteur, recette absente) → aiguilles d'avant.</summary>
@@ -37,6 +37,7 @@ namespace Symbiose
 			if (!OrganesSplatIci || !PortsConiques.Contains(_structure.SpeciesName)
 				|| !SplatPlanches.Vues(RecetteRameauAplati, out int[] incs, out int lacets, out int variantes)) return false;
 			_rameauxAplatis.Clear();
+			var hauteurs = HauteursBois();   // âge des rameaux, pour le pourpre (Pourpre.cs)
 			foreach (var e in BoisDuHouppier())
 			{
 				Vector3 d = e.B - e.A;
@@ -57,13 +58,14 @@ namespace Symbiose
 					int inc = PlusProche(incs, Mathf.RadToDeg(Mathf.Atan2(dr.Z, Mathf.Max(sol, 1e-3f))));
 					int lacet = LacetEcran(WorldView.WorldToScreenOffset(dr.X * RameauAplatiPas, dr.Y * RameauAplatiPas), lacets);
 					float prof = WorldView.WorldToScreenOffset(a.X, a.Y).Y + a.Z * 1e-3f;
-					_rameauxAplatis.Add((prof, Iso(a.X, a.Y, a.Z), inc, lacet, i * 41 + j));
+					_rameauxAplatis.Add((prof, Iso(a.X, a.Y, a.Z), inc, lacet, i * 41 + j,
+						TonArbre((i * 41 + j) % tons.Length, tons.Length, hauteurs, a.Z, i * 41 + j)));
 				}
 			}
 			_rameauxAplatis.Sort(static (x, y) => x.Prof.CompareTo(y.Prof));
 			bool pose = false;
-			foreach (var (_, ancre, inc, lacet, k) in _rameauxAplatis)
-				pose |= PoserCouches(RecetteRameauAplati, ancre, inc, lacet, Variante(k, variantes), tons[k % tons.Length], true, 0f);
+			foreach (var (_, ancre, inc, lacet, k, ton) in _rameauxAplatis)
+				pose |= PoserCouches(RecetteRameauAplati, ancre, inc, lacet, Variante(k, variantes), tons[ton], true, 0f);
 			return pose;
 		}
 	}

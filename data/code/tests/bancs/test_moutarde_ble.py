@@ -7,7 +7,8 @@ EX-29 et EX-30), joués par le pont, gestes compris.
   B. après la moutarde, le réseau des racines est bien plus faible qu'après le blé, et le
      plantain d'après rougit plus, qu'on en plante neuf ou qu'on en serre dix-huit, et sous un
      ciel qui gèle en mars ; à neuf pieds, il gagne aussi moins de sucres ;
-  C. la moutarde semée en septembre garde l'azote que l'hiver laverait.
+  C. la moutarde semée en septembre garde l'azote que l'hiver laverait ;
+  D. `moutarde_puis_plantain` s'ouvre sur la leçon déjà visible, et pour plusieurs semaines.
 
 📖 Ce que B ne dit PAS : d'où viennent les sucres perdus, 22 / 33 / 21 % [neuf plantains, graines
 42, 7, 2026, une partie chacune]. Au printemps de l'an 2, réseau rendu égal des deux côtés,
@@ -31,7 +32,8 @@ import sys
 import bancs
 from bancs import BANCS
 from bancs import reseaux
-from bancs.reseaux import COTE, GELEE, PLANTAINS, SEMAINE_COUVERT, TOUT
+from bancs.reseaux import COTE, GELEE, PLANTAINS, SEMAINE_COUVERT, SEMAINE_LECON, TOUT
+from sim.signes_visibles import pourpre_visible
 from sim.temps_impose import temps_force
 from sim.weather import weather_at, weather_state
 from tools.simserver import SimServer
@@ -200,6 +202,25 @@ def test_couvert(graine):
           milieu["MOUTARDE"] <= SEUIL_EX30 * milieu["NUE"], dire_couvert(lu))
 
 
+def test_lecon(graine):
+    print(f"\n[D] moutarde_puis_plantain, graine {graine}")
+    srv, rep = _monte("moutarde_puis_plantain", graine)
+    snap = srv.cmd_snapshot({})["snapshot"]
+    check("ouvre au printemps de l'an 2, sans attente, plantains seuls en terre",
+          snap["week"] == SEMAINE_LECON + 1 and rep["warmup"] == 0
+          and {p["species"] for p in _vivantes(snap)} == {"PlantainLanceole"},
+          snap["week"])
+    suite = []                        # plantains que l'écran montre pourpres, semaine par semaine
+    for _ in range(10):
+        vus = {"MOUTARDE": 0, "BLE": 0}
+        for p in _vivantes(snap):
+            vus[p["tile"]] += pourpre_visible(p["leaf_symptoms"], snap["season"]) > 0.0
+        suite.append((vus["MOUTARDE"], vus["BLE"]))
+        snap = srv.cmd_step_week({})["snapshot"]
+    check("cinq semaines au moins, tout le carré moutarde est pourpre et rien côté blé",
+          suite[:5] == [(len(PLANTAINS), 0)] * 5, " ".join(f"{m}/{b}" for m, b in suite))
+
+
 def echanger() -> None:
     """Les deux carrés de chaque banc changent de côté, le temps de ce lancement."""
     bancs.BANCS["moutarde_ble"] = lambda: reseaux.moutarde_ble(("BLE", "MOUTARDE"))
@@ -219,6 +240,7 @@ def main(args) -> int:
         test_rotation(graine)
         test_rotation(graine, SERRES)
         test_couvert(graine)
+        test_lecon(graine)
     if len(graines) > 1:
         test_rotation(GRAINE_GEL)
         test_rotation(GRAINE_SERREE, SERRES)

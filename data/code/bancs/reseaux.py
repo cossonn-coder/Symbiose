@@ -1,7 +1,7 @@
 """
 SYMBIOSE — bancs/reseaux.py
 Bancs des RÉSEAUX DE CHAMPIGNONS (sprint réseaux fongiques ④, exigences EX-24, EX-28 à
-EX-30 et EX-45). Quatre bancs, une question chacun. Aucun n'agit en cours de partie : ce
+EX-30 et EX-45). Cinq bancs, une question chacun. Aucun n'agit en cours de partie : ce
 que le joueur doit faire est écrit dans l'« Usage ». Une parcelle = 50 cm ; la parcelle
 (r, c) d'une tuile a son milieu en `x_cm = 50 c + 25`, `y_cm = 50 r + 25`. Les semaines se
 comptent en `step_week` joués depuis l'ouverture.
@@ -29,6 +29,12 @@ comptent en `step_week` joués depuis l'ouverture.
   livre que le phosphore qui manque (DEC-53). Quand il en livrait aussi aux plantes rassasiées, dix-huit
   pieds serrés vidaient le dessus en un été, même après le blé, et l'écart de sucres se refermait
   à certaines graines. Aucune terre de départ n'y changeait rien (quinze essayées).
+
+`moutarde_puis_plantain` — la même leçon, prête à regarder.
+  Usage : `init config="moutarde_puis_plantain"`, puis regarder à ×4 : plantains pourpres sur
+  MOUTARDE, verts sur BLE. C'est `moutarde_ble` joué par le vrai moteur jusqu'à la semaine
+  `SEMAINE_LECON`, gestes 1 et 2 compris, faits à temps. Rien n'est posé à la main : planté un an
+  trop tard, le même essai ne montre plus rien (recette du 2026-12-31).
 
 `moutarde_ble_couvert` — à quoi sert une terre couverte l'hiver ?
   Usage : `init config="moutarde_ble_couvert"` (semaine 24, septembre), 28 semaines sans
@@ -78,6 +84,8 @@ from fields.sous_sol import ouvrir_haut
 from plants import AppleTree, Mustard, Wheat
 from plants.genetics import GENE_NAMES, neutre
 from plants.species import PlantainLanceole
+from sim.actions import deraciner, planter
+from sim.engine import Engine
 from sim.seeds import PlayerSeedBank, Seed
 from sim.weather import fenetre_evenement, weather_at
 from .base import build_banc_tile, monde
@@ -94,6 +102,8 @@ PLANTAINS = [(r, c) for r in (1, 3, 5) for c in (1, 3, 5)]
 PHOSPHORE_DESSOUS = 0.75                 # part de ce que cette terre a d'ordinaire
 GELEE = "Gelée tardive"
 SEMAINE_COUVERT = 24                     # septembre
+SEMAINES_CULTURE = 52                    # la moutarde et le blé ; le plantain suit aussitôt
+SEMAINE_LECON = 58                       # semaines jouées à l'ouverture (l'écran dit 59)
 
 SOUCHE = [(r, c) for r in (2, 3, 4) for c in (2, 3, 4)]
 BORD = [(r, 1) for r in (2, 3, 4)]       # où le parasite attend
@@ -163,6 +173,33 @@ def post_init_moutarde_ble(game_state: dict, player: str) -> None:
                   if any(weather_at(game_state["seed"], semaine + an).kind == GELEE
                          for an in (0, 52))}
     game_state["temps_impose"] = {**sans_gelee, **game_state.get("temps_impose", {})}
+
+
+def post_init_moutarde_puis_plantain(game_state: dict, player: str) -> None:
+    """Joue `moutarde_ble` jusqu'à `SEMAINE_LECON` : une année de culture, ce qui vit encore
+    arraché, neuf plantains par carré plantés dans la foulée, puis l'attente.
+
+    📖 Pourquoi ici et pas dans la fabrique ? Le temps qu'il fait dépend de la graine de la
+    partie, et la fabrique ne la connaît pas ; elle n'existe qu'à ce point de l'`init`. Le
+    `Engine` d'ici ne garde rien pour lui : tout l'état est dans `game_state`, que celui du
+    serveur reprend tel quel."""
+    post_init_moutarde_ble(game_state, player)
+    moteur = Engine(game_state)
+    for _ in range(SEMAINES_CULTURE):
+        moteur.tick_semaine()
+        game_state["log"].clear()                        # comme le serveur, chaque semaine
+    for tile in game_state["tiles"]:
+        eco = game_state["eco"][tile.tile_id]
+        faits = [deraciner(game_state, player, plante, eco)
+                 for plante in list(tile.plants) if plante.is_alive]
+        faits += [planter(game_state, player, tile, eco, "plantain", r, c,
+                          x_cm=(c + 0.5) * PLOT_CM, y_cm=(r + 0.5) * PLOT_CM)
+                  for r, c in PLANTAINS]
+        if not all(faits):
+            raise RuntimeError(f"banc moutarde_puis_plantain : geste refusé sur {tile.tile_id}")
+    for _ in range(SEMAINE_LECON - SEMAINES_CULTURE):
+        moteur.tick_semaine()
+        game_state["log"].clear()
 
 
 def moutarde_ble_couvert(ordre=("MOUTARDE", "NUE")):

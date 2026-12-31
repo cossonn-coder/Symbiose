@@ -39,7 +39,7 @@ namespace Symbiose
 			for (int i = 0; i < _feuillesPort.Count; i++)
 			{
 				FeuillePosee fe = _feuillesPort[i].F;
-				PoserFeuilleTapis(f, fe, FeuillePourpre(col, AgeEpars(fe.K)));
+				PoserFeuilleTapis(f, fe, FeuillePourpre(col, AgeDuBord(fe.K, _feuillesPort.Count)));
 				if (i >= _feuillesPort.Count * 2 / 3)
 					_sitesPrairie.Add((PointFeuille(fe, 0.5f, 0f), fe.Long * 0.7f * WorldView.PxPerCmX, fe.K, fe.BaseZ));
 			}
@@ -131,7 +131,7 @@ namespace Symbiose
 				float s = Mathf.Sqrt((k + 0.5f) / n), d = couvert * 0.92f * s;
 				float z = h * Mathf.Sqrt(1f - s * s * 0.85f) * AplatMort;
 				Vector2 c = Iso(d * Mathf.Cos(a), d * Mathf.Sin(a), z);
-				PoserDisque(c, r, Ton(col, Hash01(437, ig, k) < 0.25f ? 4 : Hash01(437, ig, k) < 0.6f ? PaletteIndexee.TonBase : 3));
+				PoserDisque(c, r, Ton(FeuillePourpre(col, AgeDuBord(k, n)), Hash01(437, ig, k) < 0.25f ? 4 : Hash01(437, ig, k) < 0.6f ? PaletteIndexee.TonBase : 3));
 				if (k % 5 == 0) _sitesPrairie.Add((c, r, k, z));
 				if (!AuPalier(PalierOrganesZoom)) continue;
 				// La petite étoile du capitule, seul détail qu'on lit de près.

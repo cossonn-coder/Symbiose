@@ -108,7 +108,7 @@ namespace Symbiose
 				float arc = k / (float)n;
 				int ton = arc < 0.35f ? 1 : arc < 0.8f ? PaletteIndexee.TonBase : 3;
 				int face = Orientation(WorldView.WorldToScreenOffset(ux, uy));
-				PoserBrin(ux * d, uy * d, ux, uy, rayon * Mathf.Lerp(0.5f, 1f, 1f - arc), hb, LargeurDactyleCm, FeuillePourpre(col, AgeEpars(k)), ton, face);
+				PoserBrin(ux * d, uy * d, ux, uy, rayon * Mathf.Lerp(0.5f, 1f, 1f - arc), hb, LargeurDactyleCm, FeuillePourpre(col, arc), ton, face);
 				if (k % 3 == 0)
 					_sitesPrairie.Add((Iso(ux * rayon * 0.5f, uy * rayon * 0.5f, hb * 0.8f),
 						LargeurDactyleCm * 2f * WorldView.PxPerCmX, k, hb));
@@ -167,7 +167,7 @@ namespace Symbiose
 				float d = rayon * 0.55f * Mathf.Sqrt(Hash01(243, ig, k));
 				float hb = h * Mathf.Lerp(0.55f, 1f, Hash01(245, ig, k));
 				int ton = PaletteIndexee.TonBase + (Hash01(247, ig, k) < 0.35f ? 1 : Hash01(247, ig, k) > 0.75f ? -1 : 0);
-				PoserBrin(ux * d, uy * d, ux, uy, rayon * 0.45f, hb, LargeurFetuqueCm, FeuillePourpre(col, AgeEpars(k)), ton);
+				PoserBrin(ux * d, uy * d, ux, uy, rayon * 0.45f, hb, LargeurFetuqueCm, FeuillePourpre(col, k == 0 ? 0f : 1f - Hash01(243, ig, k)), ton);
 				if (k % 5 == 0)
 					_sitesPrairie.Add((Iso(ux * d, uy * d, hb * 0.7f), 1.2f * WorldView.PxPerCmX, k, hb));
 			}

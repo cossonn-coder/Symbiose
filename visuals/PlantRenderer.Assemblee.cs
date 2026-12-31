@@ -75,16 +75,22 @@ namespace Symbiose
 		{
 			float z = WorldView.ZoomDensite;
 			DrawTigesAssemblees(z);
-			Color[] rampe = RampeKit(c);
-			if (SouthDir().Y < 0f) (rampe[KitOmbre], rampe[KitLumiere]) = (rampe[KitLumiere], rampe[KitOmbre]);
-			int palette = Indexe ? PaletteIndexee.Palette(c) : -1;
+			bool inverse = SouthDir().Y < 0f;
+			// Deux teintes, une seule quand le pied n'est pas pourpre : touffes du bas, puis le reste.
+			Color vieille = FeuillePourpre(c, 0f), jeune = FeuillePourpre(c, 1f);
+			Color[][] rampes = { RampeLitterale(vieille, inverse), RampeLitterale(jeune, inverse) };
+			int[] palettes = Indexe ? new[] { PaletteIndexee.Palette(vieille), PaletteIndexee.Palette(jeune) } : null;
 			if (!LeafProfiles.TryGetValue(_structure.SpeciesName, out var prof)) prof = DefaultLeaf;
 			var touffes = PlacerTouffes(z, TailleTouffe(z));
 			touffes.Sort((a, b) => a.Prof.CompareTo(b.Prof));
+			_hauteurs.Clear();   // âge des touffes, pour le pourpre (Pourpre.cs)
+			foreach (var t in touffes) _hauteurs.Add(-t.Pos.Y);
+			_hauteurs.Sort();
 			foreach (var t in touffes)
 			{
-				if (palette >= 0) DrawPieceIndexee(KitTouffe(prof.Shape, t.Taille, t.Variante), t.Pos, z, palette, -1);
-				else DrawPiece(KitTouffe(prof.Shape, t.Taille, t.Variante), t.Pos, z, rampe, KitContour, KitLumiere);
+				int age = AgeAuRang(_hauteurs, -t.Pos.Y, t.K) <= PartPourpre ? 0 : 1;
+				if (palettes != null) DrawPieceIndexee(KitTouffe(prof.Shape, t.Taille, t.Variante), t.Pos, z, palettes[age], -1);
+				else DrawPiece(KitTouffe(prof.Shape, t.Taille, t.Variante), t.Pos, z, rampes[age], KitContour, KitLumiere);
 				if (_snow > 0f && Hash01(77, t.Seg, t.K) < _snow)
 				{
 					float demi = t.Taille * 0.5f / z;

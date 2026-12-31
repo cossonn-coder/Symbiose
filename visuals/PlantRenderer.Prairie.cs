@@ -228,7 +228,7 @@ namespace Symbiose
 				// Quatre folioles : calées en X. En + les deux horizontales, écrasées par
 				// l'iso, se confondraient. Un petit écart garde le pied naturel.
 				float az = folioles == 4 ? Mathf.Pi * 0.25f + (a0 - Mathf.Pi) * 0.04f : a0;
-				Color cf = FeuillePourpre(col, AgeEpars(k));
+				Color cf = FeuillePourpre(col, AgeDuBord(k, n));
 				if (PoserTrefleSplat(p, taille, folioles, az, cf, k)) { }   // RELIQUATS ④ (SplatsHerbes.cs)
 				else if (zoom < PaliersHautsMinZoom) PoserTacheFeuille(p, taille * 1.05f, cf, ton);
 				// Une seule face par FEUILLE (`teinte`) : le soleil réel l'éclaire entière. Une face

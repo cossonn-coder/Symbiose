@@ -126,6 +126,8 @@ BANCS = {
     # réseaux de champignons ④ : ce que laisse la moutarde ; la terre couverte l'hiver ;
     # la souche déjà prise ; le parasite et quatre pommiers.
     "moutarde_ble": _reseaux.moutarde_ble,
+    # … et la même terre un an plus tard, plantains plantés à temps : rien à faire, regarder.
+    "moutarde_puis_plantain": _reseaux.moutarde_ble,
     "moutarde_ble_couvert": _reseaux.moutarde_ble_couvert,
     "souches": _reseaux.souches,
     "souches_arbres": _reseaux.souches_arbres,
@@ -193,6 +195,8 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "arrosages": _racines.post_init,
                   # réseaux de champignons ④ : pas d'herbes sauvages ; ni gelée tardive, au premier.
                   "moutarde_ble": _reseaux.post_init_moutarde_ble,
+                  # le même monde, joué jusqu'à la semaine 59 par le vrai moteur.
+                  "moutarde_puis_plantain": _reseaux.post_init_moutarde_puis_plantain,
                   "moutarde_ble_couvert": _reseaux.post_init,
                   "souches": _reseaux.post_init,
                   "souches_arbres": _reseaux.post_init,
@@ -306,7 +310,8 @@ BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
                # nourriture et racines ④ : le jour où l'on commence à compter.
                "lignees_racines": 0, "phosphore": 0, "arrosages": 0,
                # réseaux de champignons ④ : semaines comptées depuis l'ouverture.
-               "moutarde_ble": 0, "moutarde_ble_couvert": 0, "souches": 0,
+               "moutarde_ble": 0, "moutarde_puis_plantain": 0,
+               "moutarde_ble_couvert": 0, "souches": 0,
                "souches_arbres": 0,
                # relève des vivaces ⑤ : on bêche avant la première pousse ; idem, on compte.
                "touffes_allee": 0, "menu_ravageurs": 0}

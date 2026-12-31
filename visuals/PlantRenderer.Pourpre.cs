@@ -23,6 +23,14 @@
 // KAKI (les deux couleurs s'annulent, capture ×8 du banc `phosphore`, semaine 2). L'intensité
 // règle donc le NOMBRE de feuilles pourpres. Au printemps, le pied reverdit feuille après feuille.
 //
+// 📖 JAMAIS TOUT LE PIED (recette du 2026-12-31) — la part de feuilles pourpres suit l'intensité,
+// puis SATURE, comme un condensateur qui se charge : une petite faim se voit tout de suite, une
+// grande s'arrête à un gros tiers du pied. Au-delà, ce sont les jeunes feuilles, et la plante les
+// sert les premières : elles restent vertes. Avant, l'hiver, des massifs entiers viraient au violet.
+//
+// Chaque port dit où sont ses VIEILLES feuilles : le bas des tiges et des houppiers, le bord des
+// rosettes, des tapis et des touffes d'herbe, le bas des coussins ligneux. Aucun ne les tire au sort.
+//
 // Rien n'est retiré : le pont envoie tous les signes, Maj+F3 les liste tous, et qui a appris
 // le pourpre lit sa cause dans l'info-bulle même quand la couleur montre autre chose.
 
@@ -63,16 +71,22 @@ namespace Symbiose
 		// Ce qu'une jeune feuille encore verte garde de la teinte : le « vert sombre » de la fiche.
 		private const float PourpreJeune = 0.12f;
 
+		// La part de feuilles pourpres : son plafond, son plancher (une plante qui a faim doit toujours
+		// se distinguer d'une saine), et la vitesse de la montée. À 0,3 d'intensité, 0,3 des feuilles,
+		// comme avant ; à 1, 0,36 au lieu de toutes [choix, jugé en captures ×4 et ×8].
+		private const float PourpreMax = 0.36f, PourpreMin = 0.06f, PourpreMontee = 6f;
+
 		// Part des feuilles pourpres. 0 : la couleur montre autre chose, ou le palier est trop loin.
-		private float PartPourpre => _colorTint == Palette16.SymPourpre && WorldView.CurrentZoom >= PalierSanteZoom
-			&& string.IsNullOrEmpty(_deadStade) ? _colorAmount / SymptomTintMax : 0f;
+		private float PartPourpre => _colorAmount > 0f && _colorTint == Palette16.SymPourpre
+			&& WorldView.CurrentZoom >= PalierSanteZoom && string.IsNullOrEmpty(_deadStade)
+			? Mathf.Max(PourpreMin, PourpreMax * (1f - Mathf.Exp(-PourpreMontee * _colorAmount / SymptomTintMax))) : 0f;
 
 		// Dose de pourpre d'une feuille de cet âge : 0 = la plus vieille, 1 = la plus jeune.
 		private float DosePourpre(float age) => age <= PartPourpre ? SymptomTintMax : PourpreJeune * PartPourpre;
 
 		// Dose de la teinte du pied entier (SymptomTint) : souche, sous-couche, tout ce qui n'est pas
-		// une feuille. Pourpre, c'est celle d'une feuille d'âge moyen : jamais de mélange, donc jamais
-		// de kaki. Les autres signes gardent leur mélange, à leur intensité.
+		// une feuille. Pourpre, c'est celle d'une feuille d'âge moyen, donc verte : la masse du pied ne
+		// vire jamais. Les autres signes gardent leur mélange, à leur intensité.
 		private float DoseTeinte => PartPourpre > 0f ? DosePourpre(0.5f) : _colorAmount;
 
 		/// <summary>Couleur d'UNE feuille, d'après `col`, la teinte du pied entier (SymptomTint), et
@@ -87,20 +101,67 @@ namespace Symbiose
 			return c;
 		}
 
-		// Ports sans ordre d'âge (tapis, touffes, masses) : la suite du nombre d'or répartit les
-		// feuilles pourpres sans paquet ni rangée, et la feuille 0 vire toujours la première.
-		private static float AgeEpars(int k) => Mathf.PosMod(k * 0.618034f, 1f);
+		// Un peu de désordre dans l'âge, sinon la limite du pourpre est un trait net. La suite du
+		// nombre d'or répartit sans paquet ni rangée.
+		private const float DesordreAge = 0.2f;
+		private static float Brouiller(float age, int k) => Mathf.Lerp(age, Mathf.PosMod(k * 0.618034f, 1f), DesordreAge);
 
-		// Ports à tiges : l'âge se lit à la hauteur, du bas vers le haut (`_feuillesPort` remplie).
-		private (float Bas, float Etendue) HauteursFeuilles()
+		// Tapis posés en tournesol, du cœur (k = 0) vers le bord : les vieilles sont au bord, au ras
+		// du sol. La dernière vire toujours la première.
+		private static float AgeDuBord(int k, int n) => k == n - 1 ? 0f : Brouiller(1f - (k + 1f) / n, k);
+
+		// Coussins (thym, lavande) : les vieilles sont en bas. `y` = hauteur à l'écran sur le disque,
+		// de 1 (bas) à −1 (haut). 📖 L'âge est la part du disque située plus bas que ce grain : un
+		// disque est étroit en bas, et la hauteur seule y mettrait trop peu de feuilles pourpres.
+		private static float AgeCoussin(float y, int k)
+			=> Brouiller(0.5f - (y * Mathf.Sqrt(1f - y * y) + Mathf.Asin(y)) / Mathf.Pi, k);
+
+		// Ports à tiges, rameaux vrais (tomate, jeunes arbres) et houppier : les vieilles sont en bas.
+		// Hauteurs de tout ce qui porte une feuille, de la plus basse à la plus haute ; vide si le
+		// pied n'est pas pourpre. Ici, celles de `_feuillesPort`, déjà remplie.
+		private List<float> HauteursFeuilles()
 		{
-			if (PartPourpre <= 0f) return (0f, 1f);
-			float bas = float.MaxValue, haut = 0f;
-			foreach (var (_, fe) in _feuillesPort) { bas = Mathf.Min(bas, fe.BaseZ); haut = Mathf.Max(haut, fe.BaseZ); }
-			return (bas, Mathf.Max(haut - bas, 0.01f));
+			_hauteurs.Clear();
+			if (PartPourpre <= 0f) return _hauteurs;
+			foreach (var (_, fe) in _feuillesPort) _hauteurs.Add(fe.BaseZ);
+			_hauteurs.Sort();
+			return _hauteurs;
+		}
+		private readonly List<float> _hauteurs = new();
+
+		// Les mêmes hauteurs, lues sur le bois.
+		private List<float> HauteursBois()
+		{
+			_hauteurs.Clear();
+			if (PartPourpre <= 0f) return _hauteurs;
+			if (Houppier) foreach (var e in BoisDuHouppier()) _hauteurs.Add(e.B.Z);
+			else foreach (var s in _structure.Segments)
+				for (int j = 0, n = IsLeafy(s) ? NbFeuilles(s) : 0; j < n; j++)
+					_hauteurs.Add(s.Base.Z + s.Dir.Z * s.LengthCm * j / n);
+			_hauteurs.Sort();
+			return _hauteurs;
 		}
 
-		// Arbres : quelques teintes tirées au hash par gerbe. Pourpre, il en faut assez pour un dosage.
+		// 📖 L'âge est un RANG (la part des feuilles plus basses que celle-ci), pas une hauteur : un
+		// seul rameau qui pend suffisait à faire passer tout le reste pour jeune, et un pommier de
+		// 70 cm affamé restait vert. À hauteur égale, le nombre d'or départage.
+		private static float AgeAuRang(List<float> hauteurs, float z, int k)
+		{
+			int n = hauteurs.Count;
+			if (n == 0) return 0f;
+			int sous = 0, fin = n;
+			while (sous < fin) { int m = (sous + fin) / 2; if (hauteurs[m] < z - 1e-3f) sous = m + 1; else fin = m; }
+			int egales = sous;
+			while (egales < n && hauteurs[egales] <= z + 1e-3f) egales++;
+			if (sous == 0 && egales <= 1) return 0f;   // la plus basse vire toujours
+			return Brouiller((sous + (egales - sous) * Mathf.PosMod(k * 0.618034f, 1f)) / n, k);
+		}
+
+		// Arbres : la teinte `t`, tirée au hash, ou celle de l'âge si l'arbre est pourpre.
+		private int TonArbre(int t, int nb, List<float> hauteurs, float z, int k)
+			=> PartPourpre <= 0f ? t : Mathf.Min(nb - 1, (int)(AgeAuRang(hauteurs, z, k) * nb));
+
+		// Arbres : quelques teintes par gerbe. Pourpre, il en faut assez pour un dosage.
 		private int NbTonsArbre(float automne) => PartPourpre > 0f ? 8 : automne > 0f ? 3 : 1;
 
 		// Les mêmes teintes aux paliers bas, où l'arbre n'en a qu'une (×2).

@@ -67,6 +67,7 @@ namespace Symbiose
 		// DrawOrgans.
 		private void DrawMassesFeuillage(Vector3 collet, OrganPalette pal, float automne, float density)
 		{
+			var hauteurs = HauteursBois();   // âge des masses, pour le pourpre (Pourpre.cs)
 			foreach (var s in _structure.Segments)
 			{
 				if (!IsLeafy(s)) continue;
@@ -88,7 +89,7 @@ namespace Symbiose
 					if (vues == 0 || r <= 0f) continue;
 					float rx = boite.Size.X * 0.5f + r * 1.15f;
 					float ry = boite.Size.Y * 0.5f + r * 0.65f * LeafOpen;
-					Color col = FeuillePourpre(Frosted(SymptomTint(LeafColor(pal, automne, Hash01(13, i, j0)))), Hash01(13, i, j0));
+					Color col = FeuillePourpre(Frosted(SymptomTint(LeafColor(pal, automne, Hash01(13, i, j0)))), AgeAuRang(hauteurs, s.Base.Z + s.Dir.Z * s.LengthCm * j0 / n, i * 41 + j0));
 					DrawVolumeEllipse(boite.GetCenter(), rx, ry, col);
 					if (_snow > 0f && Hash01(47, i, j0) < _snow) DrawSnowCrown(boite.GetCenter(), rx, ry);
 				}

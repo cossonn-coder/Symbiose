@@ -146,6 +146,7 @@ namespace Symbiose
 				else rampes[t] = RampeLitterale(tons[t], inverse);
 			Color[] rampeBois = idx ? null : RampeLitterale(WoodRamp(LigRameau), inverse);
 			float demi = GerbeDemiCm * WorldView.PxPerCmZ;
+			var hauteurs = HauteursBois();   // âge des gerbes, pour le pourpre (Pourpre.cs)
 			foreach (var e in BoisDuHouppier())
 			{
 				// De loin, une gerbe sur trois en moins : chaque pose du vent repeint l'arbre à la cuisson.
@@ -154,6 +155,7 @@ namespace Symbiose
 				Vector2 pied = Iso(e.B.X - c.X, e.B.Y - c.Y, zPied);
 				bool feuille = Hash01(537, e.Cle, e.Rang) < density * GainDensite;
 				int t = Mathf.Min(tons.Length - 1, (int)(Hash01(13, e.Cle, e.Rang) * tons.Length));
+				t = TonArbre(t, tons.Length, hauteurs, e.B.Z, Melange(e.Cle, e.Rang) & 0xFFFFF);
 				int v = (int)(Hash01(539, e.Cle, e.Rang) * GerbeVariantes) % GerbeVariantes;
 				bool miroir = Hash01(541, e.Cle, e.Rang) < 0.5f;
 				// Le bois sous les feuilles serait une forêt de tiges verticales : il ne se montre que nu.
@@ -244,9 +246,10 @@ namespace Symbiose
 			}
 			_feuillesPort.Sort(static (a, b) => a.Prof.CompareTo(b.Prof));
 			int compte = 0;
+			var hauteurs = HauteursBois();
 			foreach (var (_, fe) in _feuillesPort)
 			{
-				PoserFeuilleTige(fiche, fe, tons[fe.K % tons.Length]);
+				PoserFeuilleTige(fiche, fe, tons[TonArbre(fe.K % tons.Length, tons.Length, hauteurs, fe.BaseZ, fe.K)]);
 				if (compte++ % SiteDetailsPas == 0)
 					_sitesPrairie.Add((PointFeuille(fe, 0.6f, 0f), Mathf.Max(fe.Large * 0.8f, 1.2f) * WorldView.PxPerCmX, fe.K, fe.BaseZ));
 			}

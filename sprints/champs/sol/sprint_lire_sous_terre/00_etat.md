@@ -111,5 +111,29 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 - Aux paliers ×1 et ×2, on lit les bandes, pas les racines.
 - Carnet et encyclopédie : les textes neufs passent à la ligne ; la plus longue fiche neuve (`profondeurs`, vue à l'écran) tient sans défiler. Le carnet a été vérifié au code, pas à l'écran.
 
+## Correction 1, seconde moitié (recette), codée le 2026-12-31 (golden `3dd4c060…` inchangé, pont 0.6.65)
+La première moitié (terre brune, paillis) est commitée à part.
+
+### A. Le violet comme dans la nature (vue seule)
+- **La règle** (`visuals/PlantRenderer.Pourpre.cs`) : la part de feuilles pourpres suit l'intensité puis sature. À 0,3 d'intensité, 0,3 des feuilles, comme avant ; à 1, 0,36 au lieu de toutes ; jamais moins de 0,06 [choix, jugé en captures]. Sous 0,3, un peu plus qu'avant, pour que la leçon du plantain se lise.
+- **Les vieilles d'abord, partout** : tapis, coussins, touffes et arbres tiraient leurs feuilles pourpres au sort. Maintenant : le bas des tiges, des arbres et des coussins, le bord des rosettes, des tapis et des touffes d'herbe. Les pousses neuves au pied d'un framboisier restent vertes.
+- **L'âge est un rang**, la part des feuilles situées plus bas, pas une hauteur : avec la hauteur, un pommier de 71 cm affamé (0,64 d'intensité) restait tout vert. Vu en capture, corrigé.
+- **La masse ne vire plus** : le dôme de la lavande et le fond du trèfle passaient au violet au-dessus de la moitié ; c'est surtout eux que Nico voyait.
+- **Ajouté pour ne rien perdre** : la sphaigne, et à ×2 la tomate et les jeunes arbres, ne rougissaient que par cette masse. Ils ont maintenant leurs propres feuilles pourpres [au code, pas vus en capture].
+- **L'hiver** : le pourpre cède toujours à l'endurcissement (règle d'avant, inchangée). C'est au PRINTEMPS que les massifs viraient. Monde complet, graine 42, an 10 [une partie] : 0 à 2 plantes pourpres à l'écran en hiver pour environ 220 qui portent le signe, 160 au début du printemps.
+- Captures `captures/pourpre_*.png`, avant à gauche, après à droite. Refaites à 16 prises : même dessin. Aucune texture ajoutée.
+
+### B. Le banc `moutarde_puis_plantain`
+- **Où** : `data/code/bancs/reseaux.py` (`post_init_moutarde_puis_plantain`), inscrit dans `bancs/__init__.py`, donc dans la liste de l'écran de choix. Test : partie D de `tests/bancs/test_moutarde_ble.py`.
+- **Comment** : le monde de `moutarde_ble`, joué par le vrai moteur dans l'`init` ; 52 semaines, neuf plantains par carré plantés par le geste du joueur, 6 semaines encore. Il ouvre semaine 59. Il reste 18 graines de plantain au joueur.
+- **Plantains que l'écran montre pourpres, moutarde/blé, semaines 59 à 68** [une partie par graine] :
+  - graine 42 : 9/0 pendant six semaines, puis 5/0, 3/0, 0/0, 0/0 ;
+  - graine 7 : 9/0 pendant six semaines, puis 6/0, 2/0, 0/0, 0/0 ;
+  - graine 2026 : 9/0 pendant sept semaines, puis 4/0, 0/0, 0/0.
+- **La leçon se lit donc huit semaines, dont six pleines** [mêmes parties]. Le signe du moteur dure deux semaines de plus, caché par un autre.
+- **Ouverture** : environ 4 s de moteur [VM, trois mesures], plus le montage de la vue.
+- **À l'écran** : `captures/lecon_moutarde_plantain_x4.png` (deux ou trois feuilles pourpres par pied, toutes vertes en face) et `_x2.png` (les deux carrés entiers ; à ×4 ils débordent).
+- **Limite** : la plante est petite à cet âge ; à ×2 le pourpre se voit, mais il faut regarder.
+
 ## §REPRISE
-Quatre tronçons relus et commités. Prochain geste : `/verifier`, par `/epic`. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.
+Quatre tronçons commités ; correction 1 de la recette : première moitié commitée, seconde codée, à relire et commiter. Ensuite Nico rejoue la leçon sur le banc `moutarde_puis_plantain` et rejuge le violet. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.

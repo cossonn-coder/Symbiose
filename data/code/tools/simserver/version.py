@@ -1251,7 +1251,9 @@ from __future__ import annotations
 #       "terre_fermee"`. `creuser` réussi dans une tuile joint la même `coupe` à son `result`.
 #       Snapshot : clé `trous` = {tuile: [[r, c], …]}, absente tant que rien n'est creusé.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.64"
+# 0.6.65 (LIRE SOUS TERRE, retours de recette) : banc neuf `moutarde_puis_plantain`. Son `init` joue
+#       58 semaines, donc répond en ~4 s [VM] ; le premier snapshot est à la semaine 59. Golden neutre.
+ENGINE_VERSION = "0.6.65"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

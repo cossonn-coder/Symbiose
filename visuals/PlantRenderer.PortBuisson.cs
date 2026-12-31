@@ -161,7 +161,7 @@ namespace Symbiose
 				Vector2 c = centre + new Vector2(ux * s * rx, uy * s * ry);
 				float h1 = Hash01(467, ig, k);
 				int ton = h1 < 0.55f ? PaletteIndexee.TonBase : h1 < 0.88f ? 3 : 4;
-				Color cf = FeuillePourpre(col, AgeEpars(k)), teinte = Ton(cf, ton, Orientation(new Vector2(ux, uy)));
+				Color cf = FeuillePourpre(col, AgeCoussin(uy * s, k)), teinte = Ton(cf, ton, Orientation(new Vector2(ux, uy)));
 				if (PoserGrainSplat(lameuse, c, new Vector2(ux * rx, uy * ry), cf, b.GrainCm, k)) { }   // RELIQUATS ④ (SplatsHerbes.cs)
 				else if (lames)
 					_lotPrairie.Ligne(c, c + new Vector2(ux * lame * 0.5f, -lame), teinte, Mathf.Max(0.9f * pxx, pix));
