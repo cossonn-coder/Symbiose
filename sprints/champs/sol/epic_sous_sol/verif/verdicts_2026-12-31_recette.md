@@ -48,3 +48,9 @@ Commit joué : `178a3d10`, monde complet, graine 42, jusqu'à l'automne de l'an 
 ## Retour de 14:05 (`b2740439`, graine 42, quatre photos, ans 1 et 2)
 - **EX-44, la soif : ÉCHOUE.** « impossible de voir la soif sur les feuilles. honnêtement la résolution est trop faible ». Sur ses photos à ×0,5 et ×4, aucune plante assoiffée ne se repère à l'œil : une feuille ne fait que quelques pixels, un signe porté par la feuille ne peut pas s'y lire. Le signe devrait porter sur le pied entier (port, silhouette, couleur). Choix visible : à lui demander.
 - **Le sable** : photos bien pâle et sans fentes au sec, sombre là où il a plu ; il n'a pas encore donné son avis.
+
+## Retour de 14:20 (`b2740439`)
+- **Sable : « c'est très bien ».** DEC-66 tenue.
+- **Violet : « ok pour le moment, même si ça me semble trop abondant par rapport à ce que je vois dans mon jardin isérois à la même époque ».** Accepté pour l'epic ; à réduire plus tard, D201 (n).
+- **Trou creusé à ×8 : « nickel ». EX-43 passe.**
+- **Moutarde** : il voit la différence (« le plantain de la tuile de gauche est plus violet que celui de la tuile de droite ») mais demande pourquoi : l'image se lit, la cause non. Expliqué dans la conversation ; pas encore dit si la leçon lui paraît claire.

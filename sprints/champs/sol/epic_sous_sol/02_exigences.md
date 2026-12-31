@@ -558,7 +558,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : sans objet
 - **Durée** : le temps du geste
 - **Seuil** : Nico dit sans aide laquelle est sèche, laquelle a un fond de roche, et où sont les racines
-- **État** : à jouer par Nico
+- **État** : passe
 
 ### EX-44 — La soif et le sol se lisent à l'œil pendant un été sec
 - **Sert** : UC-3, UC-4, UC-9
