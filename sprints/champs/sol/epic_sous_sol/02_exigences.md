@@ -365,18 +365,18 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Seuil** : après moutarde ≤ la moitié d'après blé
 - **État** : passe
 
-### EX-29 — Le plantain démarre moins bien après la moutarde
+### EX-29 — Le plantain rougit après la moutarde, faute de champignons
 - **Sert** : UC-6
 - **Sprint** : `sprint_reseaux_fongiques`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : sucres gagnés et signe pourpre des plantains, semaines 4 à 26 de l'an 2
+- **Observer** : signe pourpre des plantains, semaines 4 à 26 de l'an 2, compté en plantains × semaines ; les sucres gagnés, pour information seulement (DEC-64)
 - **Où** : `plants[].bilan`, `plants[].leaf_symptoms` ; même banc, à ajouter au pont par `sprint_reseaux_fongiques`
 - **Monde** : banc `moutarde_ble`
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
-- **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
-- **État** : passe
+- **Seuil** : au moins 100 plantains × semaines pourpres de plus après la moutarde qu'après le blé, sur chaque graine
+- **État** : à tester
 
 ### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6
