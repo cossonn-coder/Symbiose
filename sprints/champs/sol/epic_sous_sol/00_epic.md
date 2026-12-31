@@ -257,7 +257,7 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | **Zoom** : ×8→×16 1277 ms, ×4→×8 502 ms [un changement chacun] ; pages de dessin remplies à 4 % au zoom ×1 [un relevé] | même dette que les pages |
 
 ## À regarder à la recette
-Au 31/12 à 13:45, il reste quatre choses à regarder : les racines du point 1, les points 3, 4 et 5. Les autres ont leur réponse, notée en tête. Annexe : [`recette_annexe.md`](recette_annexe.md).
+Au 31/12 à 13:20, il reste quatre choses à regarder : les racines du point 1, les points 3, 4 et 5. Les autres ont leur réponse, notée en tête. Annexe : [`recette_annexe.md`](recette_annexe.md).
 
 | Use case | À regarder | Vient de |
 |---|---|---|
@@ -476,7 +476,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 - DEC-40 et DEC-46 confirmées. Les autres décisions de l'annexe n'ont pas été contestées.
 - EX-26 passe ; **EX-44 échoue**, la litière cache la terre craquelée ; EX-43 (trou), moutarde (point 4) : pas encore jouées ou rien dit.
 - Réponses du 31/12, seconde vague : DEC-40 oui ; DEC-46 à remesurer (jeu d'aujourd'hui) ; DEC-53 à refaire, le réseau porte phosphore, azote, zinc, cuivre et eau (D211) ; **DEC-65 : de la terre brune, sans traînées jaunes, au plus de l'herbe dessus**.
-**31/12, 13:45 : epic CONFORME côté machine** (47 passent, EX-26 validée par Nico, EX-43 et EX-44 attendent ses yeux), sprint trié. **PROCHAIN GESTE : à Nico** de jouer les quatre points restants de « À regarder à la recette » après `git pull` ; chaque retour va dans `verif/verdicts_2026-12-31_recette.md`. Tout bon → « valides-tu l'epic ? » (un silence n'est pas un oui). Aucun agent en route ; il peut faire `/clear` puis `/epic sous-sol`.
+**31/12, 13:20 : epic CONFORME côté machine** (47 passent, EX-26 validée par Nico, EX-43 et EX-44 attendent ses yeux), sprint trié. **PROCHAIN GESTE : à Nico** de jouer les quatre points restants de « À regarder à la recette » après `git pull` ; chaque retour va dans `verif/verdicts_2026-12-31_recette.md`. Tout bon → « valides-tu l'epic ? » (un silence n'est pas un oui). Aucun agent en route ; il peut faire `/clear` puis `/epic sous-sol`.
 **31/12, 13:15 : `/verifier` FAIT** (`verif/verdicts_2026-12-31_sprint_lire_sous_terre_2.md`) : 46 passent (EX-2 à 1,10), 3 attendent Nico (EX-26 déjà validée, EX-43, EX-44), EX-15 seule reprise par un testeur : mesure mal posée, DEC-67 = A par défaut, à confirmer. EN ROUTE : ce testeur. Ensuite : finir le verdict, état `à trier`, page, liste à rejouer.
 **31/12, 12:37 : SABLE FAIT, relu, commité** (`f6bec458`) ; golden et build rejoués, captures regardées, `sprint_lire_sous_terre/captures/sable_*`. Réserve : à l'ombre, le sable sec tire vers le gris de l'allée, surtout à ×0,5. `correction 1` finie, état `à vérifier, 1`. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`**, puis rendre compte à Nico et lui faire rejouer sable, violet, moutarde, soif.
 **31/12, 12:15 : violet et banc `moutarde_puis_plantain` FAITS, relus, commités** (`4b318c3c`, pont 0.6.65) : golden, population, vigueur (137/137), banc (48/48) et build rejoués par moi. Arbre vu en entier : bas du houppier pourpre, haut vert ; de près, à ×4, le bas reste très violet, à dire à Nico. Un printemps de l'an 10 n'a pas pu être capturé (aucune image produite, pas élucidé). Codeur du sable lancé vers 12:15 (fini), 5 h à 18 %, semaine à 34 % au départ. Ensuite : relire, golden, commit, `à vérifier, 1`, `/verifier`.
