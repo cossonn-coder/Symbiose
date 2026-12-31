@@ -25,7 +25,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : moyenne des trois rapports ≤ 1,20 sur les dix ans, et ≤ 1,20 sur la seule dixième année
-- **État** : passe
+- **État** : échoue
 
 ### EX-3 — Deux graines de monde donnent deux terrains
 - **Sert** : UC-9
@@ -532,7 +532,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42
 - **Durée** : 52 semaines (DEC-61 : le pourpre se voit nettement à partir de la 43e)
 - **Seuil** : une entrée descriptive par événement ; au palier, l'entrée dit la cause
-- **État** : à tester
+- **État** : passe
 
 ### EX-42 — L'encyclopédie raconte les réseaux, les profondeurs et les racines de chaque plante
 - **Sert** : UC-8
@@ -545,7 +545,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : quatre fiches de réseau ; une phrase sur les racines pour chaque espèce du catalogue
-- **État** : à tester
+- **État** : passe
 
 ### EX-43 — Le trou creusé montre la terre, ses étages, l'eau, les racines et les fils, sans chiffre
 - **Sert** : UC-8

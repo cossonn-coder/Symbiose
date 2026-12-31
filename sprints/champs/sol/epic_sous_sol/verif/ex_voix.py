@@ -1,6 +1,6 @@
 """EX-41 et EX-42 : ce que le carnet note et explique, ce que l'encyclopédie raconte.
 
-Carnet : deux parties jumelles de 40 semaines, l'une sans maîtrise, l'autre au palier dès le
+Carnet : deux parties jumelles de 52 semaines, l'une sans maîtrise, l'autre au palier dès le
 départ (`debug palier3`). On bêche une fois, là où le réseau est le plus fort, et on lit le carnet
 chaque semaine (il ne garde que ses 200 dernières lignes). Un événement est décrit si une ligne
 le note, expliqué si la MÊME ligne (semaine, lieu) passe au registre interprétatif.
@@ -14,7 +14,7 @@ from commun import Absent, geste, juger, signes, verdict, vivantes
 from verdict import moteur_vise, rendre
 
 GRAINES = (42,)
-SEMAINES, BECHE = 40, 30
+SEMAINES, BECHE = 52, 30
 # La soif se reconnaît au sujet de la ligne : ses phrases disent « feuilles molles » ou
 # « desséchée », et une phrase sur la rosée parle de soif sans en être une.
 LIGNES = {"soif": lambda e: e["concept"] == "eau" and re.search(
@@ -25,7 +25,8 @@ moteur = moteur_vise()
 
 
 def tenir_carnet(au_palier):
-    """(événements arrivés, {événement: {(semaine, lieu): registre}}) d'une partie."""
+    """(événements arrivés, {événement: {(semaine, lieu): registres lus}}) d'une partie. On garde
+    tous les registres : le palier peut venir en jouant, et la ligne décrite devient expliquée."""
     with Pont(moteur) as pont:
         pont.init("full", 42, vigueur_infinie=True)
         if au_palier:
@@ -48,15 +49,16 @@ def tenir_carnet(au_palier):
             for ligne in pont.envoyer("carnet")["entrees"]:
                 for evenement, reconnait in LIGNES.items():
                     if reconnait(ligne):
-                        notes[evenement][ligne["semaine"], str(ligne["zone"])] = ligne["registre"]
+                        cle = ligne["semaine"], str(ligne["zone"])
+                        notes[evenement].setdefault(cle, set()).add(ligne["registre"])
         return vus, notes
 
 
 def carnet():
     with ThreadPoolExecutor(2) as fils:
         (vus, avant), (_, apres) = fils.map(tenir_carnet, (False, True))
-    decrit = {e for e in vus if "descriptif" in avant[e].values()}
-    explique = {e for e in decrit if any(r == "interprétatif" and k in avant[e]
+    decrit = {e for e in vus if any("descriptif" in r for r in avant[e].values())}
+    explique = {e for e in decrit if any("interprétatif" in r and "descriptif" in avant[e].get(k, ())
                                          for k, r in apres[e].items())}
     mesure = (f"arrivés dans la partie : {', '.join(vus) or 'aucun'} ; décrits : "
               f"{', '.join(sorted(decrit)) or 'aucun'} ; expliqués au palier : "
