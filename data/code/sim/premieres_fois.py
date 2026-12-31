@@ -4,6 +4,9 @@ Les PREMIÈRES FOIS du carnet (lire sous terre ①, EX-41) : la première plante
 premières feuilles pourpres, le premier réseau de champignons cassé par la bêche. Une seule
 note de chaque par joueur, avec l'espèce et le lieu. Conception :
 `docs/champs/sol/conception_lire_sous_terre.md`, point 1.
+Trois autres viennent de la réserve (récolte gardée ②, D137) : la première récolte gâtée, la
+première séchée, la première graine choisie. Leurs textes sont ici, avec les autres ; elles
+sont guettées par `sim/reserve.py`.
 
   - `noter_semaine` : la soif et le pourpre, lus sur les plantes une fois la semaine jouée ;
     puis, sans note, chaque AUTRE espèce vue pourpre : une preuve de plus (DEC-62) ;
@@ -35,6 +38,9 @@ from sim.signes_visibles import SEUIL_TEINTE, pourpre_visible
 SOIF = "premiere_soif"
 POURPRE = "premier_pourpre"
 RESEAU = "premier_reseau_casse"
+PERTE = "premiere_perte"
+SECHAGE_REUSSI = "premier_sechage"
+GRAINE_CHOISIE = "premiere_graine_choisie"
 
 _D, _I = "descriptif", "interprétatif"      # les deux registres du carnet
 # (événement, cause) → concept qui l'explique, et ses deux textes. Descriptif : ce que je
@@ -81,6 +87,29 @@ PREMIERES: dict[tuple[str, str], dict] = {
         _I: "Mon premier réseau cassé {l} : ma bêche a coupé les champignons qui aident les "
             "racines à trouver leur phosphore, et ils ne reviendront que lentement, par les "
             "bords.",
+    },
+    # La réserve (récolte gardée ②). « Comestibilité » : ce qui se mange, et jusqu'à quand.
+    (PERTE, "garde"): {
+        "concept": "comestibilité",
+        _D: "Pour la première fois, une récolte s'est gâtée sur l'étagère ({e}, {l}) : elle est "
+            "molle et tachée, elle ne se mange plus.",
+        _I: "Ma première récolte perdue ({e}, {l}) : une fois cueillie, elle vivait sur ses "
+            "réserves ; quand elles s'épuisent, les moisissures s'installent. Chaque récolte a "
+            "sa durée, et celle qui est perdue fait encore du compost.",
+    },
+    (SECHAGE_REUSSI, "sans_eau"): {
+        "concept": "comestibilité",
+        _D: "Pour la première fois, une récolte a fini de sécher à l'appentis ({e}, {l}) : la "
+            "voilà ridée, légère, et elle ne s'abîme plus.",
+        _I: "Ma première récolte séchée ({e}, {l}) : sans eau, les moisissures n'y poussent "
+            "pas. Elle nourrit un peu moins, mais elle passera l'hiver.",
+    },
+    (GRAINE_CHOISIE, "fruit"): {
+        "concept": "lignée",
+        _D: "Pour la première fois, j'ai ouvert un fruit pour garder ses graines ({e}, {l}).",
+        _I: "Mes premières graines choisies ({e}, {l}) : elles tiennent de ce pied, et de celui "
+            "qui lui a donné son pollen. Garder les graines du fruit qui me plaît, c'est peser "
+            "sur la lignée.",
     },
 }
 KINDS = frozenset(kind for kind, _ in PREMIERES)

@@ -228,7 +228,7 @@ def recolter(game_state: dict, player: str, plant, eco, *,
     def ranger(nombre, nourrit, masse, graines):
         reserve.ajouter(game_state, player, {
             "espece": espece, "organe": f.organe, "etat": reserve.FRAIS, "pied": pied,
-            "semaine": semaine, "nombre": nombre, "nourrit": nourrit,
+            "semaine": semaine, "depuis": semaine, "nombre": nombre, "nourrit": nourrit,
             "gout": plant.gene(f"appetence_{f.gout}"), "masse": masse, "graines": graines})
 
     if f.organe == FRUIT:

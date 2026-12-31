@@ -38,6 +38,10 @@ from .gestes import (
 )
 # Récolter : prendre pour de vrai, vers la réserve (récolte gardée ①, D137).
 from .recolte import Prise, disponible, recolter
+# La réserve : manger, sécher, prendre les graines, porter au compost (récolte gardée ②).
+from .reserve_gestes import (
+    Geste, extraire_graines, manger_reserve, porter_au_compost, secher,
+)
 # Coupe à la LAME (lames bornées ①, D165) : borne de l'outil, coût ∝ travail, nom
 # taillé/coupé. Façade joueur de `couper` ; `tailler` reste la façade interne.
 from .coupe import DIAM_TAILLE_CM, couper, lame_qui_sert, facteur_travail, nom_coupe
@@ -126,6 +130,7 @@ __all__ = [
     "DOSE_ARROSAGE", "BECHAGE_MICROBIOME_MALUS", "HARVEST_GAIN_FULL", "GAIN_TAILLE_RATIO",
     "BECHAGE_MALUS", "GRELINETTE_GAIN", "PAILLAGE_DOSE", "PINCER_INTENSITE",
     "Prise", "disponible",
+    "Geste", "manger_reserve", "secher", "extraire_graines", "porter_au_compost",
     "manger", "planter", "arroser", "recolter", "deraciner", "tailler", "pincer", "arracher",
     "ecraser", "ecraser_plante", "favoriser_auxiliaire", "becher", "grelinette", "pailler",
     "creuser", "porter_terre", "drainer",

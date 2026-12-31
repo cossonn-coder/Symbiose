@@ -383,6 +383,11 @@ class Engine(CroissanceMixin, PrelevementMixin, ApportsMixin, ReseauxMixin, Mort
         if "tonnes" in self.game_state:
             from sim.tonne import tick_tonnes
             tick_tonnes(self.game_state)
+        # RÉCOLTE GARDÉE ② : la réserve vieillit, sèche, se gâte (même pas hebdo joueur,
+        # GARDÉ par la clé `reserve` → no-op golden ; import paresseux idem).
+        if "reserve" in self.game_state:
+            from sim.reserve import tick_reserve
+            log += tick_reserve(self.game_state)
 
         self.game_state["week"] += 1
         for line in log: self._log(line)

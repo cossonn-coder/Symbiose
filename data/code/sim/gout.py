@@ -36,7 +36,7 @@ CONCEPT = "comestibilité"
 # Sous ce goût, l'organe est TOXIQUE pour le jardinier : la bouchée coûte.
 SEUIL_TOXIQUE = -0.3
 # Perte d'une bouchée de goût −1 = cette fraction de la valeur d'un organe mûr
-# (`perte_ref`, `HARVEST_GAIN_FULL` côté gestes). Placeholder, calibrage F5 : une
+# (`perte_ref`, `HARVEST_GAIN_FULL`, `sim/actions/bouchee.py`). Placeholder, calibrage F5 : une
 # feuille de tomate (−0,6) coûte ≈ 4,5 de Vigueur, une baie de lierre (−0,8) ≈ 6 —
 # moins qu'une demi-semaine de repos, assez pour qu'on s'en souvienne.
 PERTE_TOXIQUE = 0.5

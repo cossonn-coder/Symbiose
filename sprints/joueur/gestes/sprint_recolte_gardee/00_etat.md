@@ -7,7 +7,7 @@
 | Tronçon | Kickoff | État |
 |---|---|---|
 | ① prendre pour de vrai | `01_prendre.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
-| ② la réserve vit | `02_reserve.md` | à faire |
+| ② la réserve vit | `02_reserve.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, à commiter |
 | ③ l'automate sait faire | `03_automate.md` | à faire |
 | ④ pont, banc, calibrage | `04_pont_banc.md` | à faire |
 | ⑤ étagères en splats | `05_etageres_splats.md` | à faire |
@@ -189,7 +189,44 @@ thym, menthe, haricot. Une pièce y rend peu : basilic 0,39, pomme 0,46 [même r
 récoltent plus ; une feuille mangée prend un brin, et se refuse s'il n'y en a plus ; un poivron mangé remplace sa feuille toxique ; carotte, ail, blé et seigle
 disparaissent quand on les récolte, par l'automate aussi ; la maîtrise et l'état du sécateur ne changent plus le prix d'une récolte ; l'automate bridé perd ce revenu de Vigueur.
 
+## Tronçon ② — fait le 2026-12-31
+**Code** : `sim/reserve.py` (garde, fraîcheur lue et non stockée, `tick_reserve` appelé en fin de tick, gardé par la clé), `sim/actions/reserve_gestes.py`
+(`manger_reserve`, `secher`, `extraire_graines`, `porter_au_compost`, par id de lot), `sim/actions/bouchee.py` (goût, faim et note du carnet, partagés avec `manger`,
+sortis de `gestes.py`). Tests : `tests/test_reserve.py`. Aucune commande de pont : c'est le ④, les gestes ne sont donc pas encore jouables.
+**Pour ③ et ④** : `reserve_gestes.refus(game_state, lot, geste)` dit si un geste est possible, sinon pourquoi, déjà en mots ; son prix est dans `EFFORT[geste]`.
+Un lot a un champ de plus, `depuis` : la semaine d'entrée dans son état (`frais`, `qui_seche`, `seche`, `gate`).
+
+**Mesures**
+- L'automate, qui cueille sans tenir la réserve jusqu'au ③, laisse 554 lots, dont 550 gâtés [monde full, seed 42, 60 semaines, profil LIBRE, palier 0]. Le critère « moins de
+  100 lots » du ④ dépend donc du ③.
+- Ce monde full n'a AUCUN bac à compost [même run] : au ③, « sans bac, une impasse » y serait la règle, pas l'exception.
+- Le pas hebdomadaire coûte 0,6 ms [554 lots, 100 passes, VM].
+
+**Placeholders à régler au ④**
+- `reserve.py` : `SECHAGE_SEMAINES` 3, `GARDE_SECHE` 40, `NOURRIT_SECHE` 0,8, `FRAICHEUR_FIN` 0,5 (valeurs du doc §3.3).
+- `reserve_gestes.py` : `EFFORT` 0,5 pour sécher, 0,5 pour les graines, 0,5 pour le compost, par geste et non par pièce ; manger 0.
+
+**Choix faits au code** (à trancher par Nico s'il n'est pas d'accord)
+- Une garde de 1 (fraise, framboise, brins) ne laisse que la semaine de la cueillette : au passage de semaine, c'est gâté.
+- Sécher remet la fraîcheur à neuf : un fruit fatigué, à 0,5, vaut 0,8 une fois sec. C'est le doc §3.3 à la lettre ; à regarder au ④.
+- Un lot se met à sécher en entier, et ne se mange pas pendant ses trois semaines.
+- Graines : seulement d'un vrai fruit compté, frais, qui sèche ou séché. Poivron, haricot, blé et seigle n'en donnent pas (le doc ne parle que des fruits).
+- Sans bac, on peut quand même prendre les graines : la chair reste sur l'étagère, gâtée, sans graines.
+- On peut porter au compost un lot encore bon.
+- Les trois notes du carnet suivent la règle des premières fois : elles ne se replient pas, découvrent leur concept et valent une preuve. « Comestibilité » pour la perte et le
+  séchage, « lignée » pour la graine. Le joueur ouvre donc la fiche « comestibilité » à sa première récolte perdue, plus seulement à sa première bouchée amère.
+
+**Écarts au kickoff** : aucun sur les décisions. `evenements.py` et `carnet.py` ne sont pas touchés : les trois textes sont dans `sim/premieres_fois.py`, que ces deux-là lisent déjà.
+**Attentes de tests changées** : aucune.
+
+**Reliquats et découvertes**
+- Epic Arbres : « prendre les graines » est refusé en mots pour les arbres (pommier, cerisier, noyer, noisetier, chêne, hêtre ; figue stérile). Les lots portent déjà leurs graines : lever
+  `R_ARBRE` suffira le jour où semer un arbre sera possible.
+- Toutes les pièces d'un lot portent les deux mêmes graines (tirées au ①) : ouvrir dix tomates d'un lot donne vingt graines de deux sortes seulement.
+
+**Ce que le joueur perd avec le ②** : rien. Ce qui se gâte n'était encore ni visible ni mangeable.
+
 ## §REPRISE
-Tronçon ① fait. Prochain : `02_reserve.md`.
+Tronçons ① et ② faits. Prochain : `03_automate.md`.
 Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
 Après ce sprint : `/conception D137` pour figer le sprint 2.

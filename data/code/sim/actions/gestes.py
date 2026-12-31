@@ -18,7 +18,7 @@ Vigueur et n'accomplit rien (philo #1/#6, sans sermon).
 """
 from __future__ import annotations
 
-from sim.vigueur import spend, gain, nourrir
+from sim.vigueur import spend, gain
 from sim.vigueur_plante import maturite, vigueur_plante   # facteurs partagés (mutualisés, pas dupliqués)
 from sim.growth import (atteindre_segment,   # seam de perturbation §F (sim→sim, pas de cycle : growth n'importe pas actions)
                         f_lignification, INTENSITE_PIED, SEUIL_DEGAT, COUPE_NETTE)  # calibrage écrasement (volet 2)
@@ -43,6 +43,7 @@ from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu =
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
 from fields.seedbank import GrainEnAttente          # dépôt de `planter` (germination différée, distinct de la banque-sol)
 from sim.coup_de_beche import deplacer_terre, refus_de_creuser   # la terre, ses plantes et ses graines vont à côté
+from .bouchee import HARVEST_GAIN_FULL, avaler   # goût, faim et carnet d'une bouchée (D137)
 from .couts import cout_action, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
 from .paillage import stock_disponible, prelever_stock   # matériau du mulch (④) : stock par nature
 from .autopaillage import auto_pailler   # couplage planter+pailler par maîtrise (⑦, D12)
@@ -55,10 +56,6 @@ from .taille_herbacee import deposer_rabattu   # coupe d'une espèce sans squele
 # post-test : microbiome est sur l'échelle [0, 3] (cf. ecofields), ce malus en
 # retire ~1/6 localement — perceptible sans être brutal.
 BECHAGE_MICROBIOME_MALUS = 0.5
-
-# Valeur de référence d'un organe pleinement mûr : base du gain de `tailler` et de la perte
-# d'une bouchée toxique. Récolter n'en rend plus rien depuis D137.
-HARVEST_GAIN_FULL = 15.0
 
 # Fraction de `HARVEST_GAIN_FULL · maturité` rendue par `tailler` (décision #3) :
 # tailler récupère un PEU de Vigueur (organe coupé), mais reste NET coûteux. Proxy
@@ -132,33 +129,9 @@ def manger(game_state: dict, player: str, plant, eco, *, fruit_index=None,
     else:
         base = nourriture.FEUILLE * vigueur_plante(plant, eco)
         organe = gout.FEUILLE
-    appetence = plant.gene(f"appetence_{organe}")
-    valeur = gout.valeur_bouchee(base, appetence, HARVEST_GAIN_FULL)
-    if valeur >= 0.0:
-        valeur = nourrir(game_state, player, valeur)   # coût NUL → pas de spend
-    else:
-        spend(game_state, player, -valeur, travail=False)  # l'ORGANE coûte, pas le geste
-    _noter_gout(game_state, player, plant, gout.cause(organe, appetence))
-    return valeur
-
-
-def _noter_gout(game_state: dict, player: str, plant, cause) -> None:
-    """Note du carnet d'une bouchée amère ou toxique : une ligne dans le canal `log`
-    du serveur (absent hors serveur → rien), relue par `evenements` (patron du
-    ressemis `ligne_semis`). La tuile est cherchée par identité de la plante.
-    PREMIÈRE FOIS seulement (D139 caractères ⑤) : une note par joueur, espèce et
-    cause (organe × amer/toxique) — la leçon se retient, la Vigueur perdue suffit
-    à la rappeler ensuite."""
-    log = game_state.get("log")
-    if cause is None or log is None:
-        return
-    deja = game_state.setdefault("gouts_notes", {}).setdefault(player, [])
-    cle = f"{plant.name}|{cause}"
-    if cle in deja:
-        return
-    deja.append(cle)
     tile = tuile_de(game_state, plant)
-    log.append(gout.ligne_gout(tile.tile_id if tile else None, *plant.position, plant.name, cause))
+    return avaler(game_state, player, base, plant.gene(f"appetence_{organe}"), organe,
+                  plant.name, tile.tile_id if tile else None, plant.position)
 
 
 def planter(game_state: dict, player: str, tile, eco, species: str,

@@ -31,7 +31,7 @@ REPLIÉE dans `resume` (incrément du compteur `(kind, cause)`) avant d'être re
 — exactement comme la morphogénèse borne ses segments. Le `resume` survit au save,
 le détail ancien non (« je me souviens *qu'il a souvent fait sec ici*, plus du
 détail de chaque semaine »).
-Exception : les PREMIÈRES FOIS (`sim/premieres_fois.py`, trois par joueur au plus) ne se
+Exception : les PREMIÈRES FOIS (`sim/premieres_fois.py`, une poignée par joueur) ne se
 replient jamais. On les comprend des années après, au palier : il faut qu'elles y soient encore.
 """
 from __future__ import annotations
