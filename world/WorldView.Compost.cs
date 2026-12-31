@@ -65,7 +65,7 @@ namespace Symbiose
 			AddWorld(_litterLayer);
 			_deadWoodLayer = new DeadWoodLayer { Name = "DeadWood", ZIndex = 1 };
 			AddWorld(_deadWoodLayer);
-			_leafLitterLayer = new LeafLitterLayer { Name = "LeafLitter", ZIndex = 1 };
+			_leafLitterLayer = new LeafLitterLayer { Name = "LeafLitter", ZIndex = 1, FondTrou = FondTrou };
 			AddWorld(_leafLitterLayer);
 			_strawLitterLayer = new StrawLitterLayer { Name = "StrawLitter", ZIndex = 1 };
 			AddWorld(_strawLitterLayer);

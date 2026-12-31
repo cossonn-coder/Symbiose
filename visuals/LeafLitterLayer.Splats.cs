@@ -33,15 +33,15 @@ namespace Symbiose
 			Vector2 by = WorldView.WorldToScreenOffset(0f, 1f);
 			foreach (var p in _patches)
 			{
-				Vector2 center = WorldView.WorldToScreen(p.Cx, p.Cy);
-				if (!vis.HasPoint(center)) continue;
-				int semis = Mathf.Max(1, Mathf.RoundToInt(MaxFeuilles * p.Sat));
+				var (center, demi, part) = Etendue(p);
+				if (part <= 0f || !vis.HasPoint(center)) continue;
+				int semis = Mathf.Max(1, Mathf.RoundToInt(MaxFeuilles * p.Sat * part));
 				for (int i = 0; i < semis; i++)
 				{
 					// Mêmes tirages que DessinerSemis : la feuille est à la même place.
 					uint h = LeafFallLayer.Melange(p.Hash + (uint)i * 0x9e3779b1u);
-					float dx = SemisDemiCm * ((h & 0xff) / 127.5f - 1f);
-					float dy = SemisDemiCm * ((h >> 8 & 0xff) / 127.5f - 1f);
+					float dx = demi.X * ((h & 0xff) / 127.5f - 1f);
+					float dy = demi.Y * ((h >> 8 & 0xff) / 127.5f - 1f);
 					Color ton = TonsSemis[p.Stade, (h >> 16) % (uint)TonsFrais.Length];
 					float a = (h >> 18 & 0xff) * (Mathf.Tau / 256f);
 					var cle = new PiecesSol.Cle(RecetteFeuille, 100, 0, PiecesSol.Lacet(jeu, RecetteFeuille, a),

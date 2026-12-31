@@ -138,7 +138,11 @@ namespace Symbiose
 			await ClicheTerre("5_moitie_comble", Milieu(TuileArgile, t.R, t.C), 4f, 8f, 16f);
 			ApplySnapshot(Forge((0, 0, -15f, 0.3f), (0, 1, 15f, 0f), (0, 2, -15f, 1.5f), (0, 3, 15f, 0f)), fade: false);
 			await ClicheTerre("6_un_peu_et_beaucoup_d_eau", Milieu(TuileArgile, t.R, t.C - 1), 8f);
-			ApplySnapshot(Forge((0, 0, -15f, 0f), (0, 1, -20f, 0f), (-1, 1, -15f, 0f), (0, 3, 40f, 0f), (-1, 0, 15f, 0f)), fade: false);
+			var vues = Forge((0, 0, -15f, 0f), (0, 1, -20f, 0f), (-1, 1, -15f, 0f), (0, 3, 40f, 0f), (-1, 0, 15f, 0f));
+			// Un plein tapis de feuilles dans deux des trous et sur la terre plate d'à côté : au fond, parois nues.
+			GArray Feuilles(int r, int c) => new() { r, c, "feuille", 0.2f, 2f, 0f, 0f, 0f, 0.2f };
+			vues["litiere"] = new GDict { [TuileArgile] = new GArray { Feuilles(t.R, t.C), Feuilles(t.R, t.C - 1), Feuilles(t.R, t.C - 2) } };
+			ApplySnapshot(vues, fade: false);
 			for (int o = 0; o < 4; o++)
 			{
 				while (_orientation != o) RotateView(+1);

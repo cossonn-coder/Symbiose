@@ -217,13 +217,13 @@ Rien ici n'est accepté : ce sont mes choix, les plus simples.
 2. **Le tas à sa vraie hauteur**, deux fois plus haut que le reste du relief ne l'est à l'écran. Un très gros tas cache la parcelle derrière.
 3. **Les parois du trou s'arrêtent à 30 cm** à l'écran, même si le trou est plus profond.
 4. **L'eau d'un trou** couvre tout le fond, qu'il y en ait peu ou beaucoup.
-5. **Les feuilles mortes** tombent aussi sur le tas et dans le trou, et les cachent en partie. Faut-il les en écarter ?
+5. **Les feuilles mortes** tombent aussi sur le tas et dans le trou, et les cachent en partie. **Tranché par Nico le 2026-12-31 : « elles sont au fond du trou ».** Codé : elles tombent sur le fond, les parois restent nues (`FondTrou`, `world/WorldView.TerreRemuee.cs`). Sur le tas, rien ne change : il n'en a pas parlé.
 6. **Pots, composts et tuteurs posés sur un tas** paraissent enfoncés. À corriger, ou est-ce rare ?
 7. **Un gros arbre arrête la bêche** au lieu de disparaître.
 8. **La brouette offre 12 places** : sans terre dedans, tous les outils y tiennent, on ne choisit plus.
-9. **Charger et verser la brouette coûtent chacun une pelletée** de Vigueur (15 au départ).
+9. **Charger et verser la brouette coûtent chacun une pelletée** de Vigueur (15 au départ). **Nico, 2026-12-31 : « pour l'instant c'est inconséquent »** : inchangé, à revoir avec l'équilibre.
 10. **Une parcelle de la mare remontée à 12 cm** ne reçoit plus l'eau de la nappe.
-11. **Un trou sur une bosse ne se referme jamais**, faute de terre plus haute autour.
+11. **Un trou sur une bosse ne se referme jamais**, faute de terre plus haute autour. **Accepté par Nico le 2026-12-31.**
 12. **« L'autre maîtrise » est « succession »**, dont la fiche ne parle que d'herbes.
 13. **Un fruit mûri avant le palier 2** n'use pas la preuve de la plante, qui pourra compter plus tard.
 14. **Le pot de 200 L reste au joueur** une fois l'arbre planté.

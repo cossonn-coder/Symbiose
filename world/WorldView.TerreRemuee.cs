@@ -136,12 +136,7 @@ namespace Symbiose
 		{
 			int sx = SensX, sy = SensY;
 			float d = Mathf.Min(profondeurCm, ParoiMaxCm), h = d * PxPerCmZ;
-			bool Trou(int dr, int dc) => _terreRemuee.TryGetValue((p.Tile, p.R + dr, p.C + dc), out float cm) && cm < 0f;
-			// Côté d'un trou voisin : ni bord ni paroi, l'ouverture continue.
-			bool paroiU = !Trou(0, -sx), paroiV = !Trou(-sy, 0);
-			float u0 = paroiU ? BordTrouCm : 0f, v0 = paroiV ? BordTrouCm : 0f;
-			float u1 = PlotCm - (Trou(0, sx) ? 0f : BordTrouCm), v1 = PlotCm - (Trou(sy, 0) ? 0f : BordTrouCm);
-			float fu = u0 + (paroiU ? d : 0f), fv = v0 + (paroiV ? d : 0f);   // où commence le fond
+			var (paroiU, paroiV, u0, v0, u1, v1, fu, fv) = Ouverture(p.Tile, p.R, p.C, d);
 			// Paroi au fond de l'axe u : elle regarde vers la droite de l'écran si u y descend à droite.
 			float g = -1f - 2f * (64 * p.R + p.C);
 			bool uDroite = WorldToScreenOffset(sx, 0f).X > 0f;
@@ -155,6 +150,43 @@ namespace Symbiose
 			Vector2 Monde(float u, float v) => tuile.Origine + new Vector2(p.C * PlotCm + (sx > 0 ? u : PlotCm - u), p.R * PlotCm + (sy > 0 ? v : PlotCm - v));
 			Vector2 E(float u, float v) { Vector2 w = Monde(u, v); return WorldToScreen(w.X, w.Y) - new Vector2(0f, rise); }
 			Vector2 F(float u, float v) => Monde(u - d, v - d);
+		}
+
+		// L'ouverture d'un trou, en cm depuis le coin du fond de l'écran : u le long des colonnes, v le long des
+		// lignes. (u0, v0) → (u1, v1) = le bord ; (fu, fv) = où commence le fond, au pied des parois.
+		private (bool ParoiU, bool ParoiV, float U0, float V0, float U1, float V1, float Fu, float Fv) Ouverture(string tuile, int r, int c, float d)
+		{
+			int sx = SensX, sy = SensY;
+			bool Trou(int dr, int dc) => _terreRemuee.TryGetValue((tuile, r + dr, c + dc), out float cm) && cm < 0f;
+			// Côté d'un trou voisin : ni bord ni paroi, l'ouverture continue.
+			bool paroiU = !Trou(0, -sx), paroiV = !Trou(-sy, 0);
+			float u0 = paroiU ? BordTrouCm : 0f, v0 = paroiV ? BordTrouCm : 0f;
+			float u1 = PlotCm - (Trou(0, sx) ? 0f : BordTrouCm), v1 = PlotCm - (Trou(sy, 0) ? 0f : BordTrouCm);
+			return (paroiU, paroiV, u0, v0, u1, v1, u0 + (paroiU ? d : 0f), v0 + (paroiV ? d : 0f));
+		}
+
+		/// <summary>Le fond visible d'un trou, pour ce qui tombe dedans : son centre à l'écran et ses
+		/// demi-côtés le long des colonnes et des lignes (cm). null = pas de trou. Dépend de la vue :
+		/// à lire au moment de dessiner.</summary>
+		private (Vector2 Centre, Vector2 DemiCm)? FondTrou(string tuile, int r, int c)
+		{
+			float rise = EpaisseurPxAt(tuile, r, c), cm = RemueeEn(tuile, r, c, rise);
+			if (cm >= 0f) return null;
+			var (_, _, _, _, u1, v1, fu, fv) = Ouverture(tuile, r, c, Mathf.Min(-cm, ParoiMaxCm));
+			// La parcelle de devant, plus haute, cache le bas du trou : un point levé de n cm se dessine comme un
+			// point du sol n cm plus loin, en u comme en v.
+			float Cache(int rr, int cc)
+			{
+				float h = EpaisseurPxAt(tuile, rr, cc), tas = Mathf.Max(0f, RemueeEn(tuile, rr, cc, h)), max = 0f;
+				foreach (var (part, haut) in ProfilTas)
+					max = Mathf.Max(max, (h - tas + tas * haut - rise) / PxPerCmZ - (1f - part) * PlotCm / 2f);
+				return max;
+			}
+			u1 = Mathf.Max(fu, Mathf.Min(u1, PlotCm - Cache(r, c + SensX)));
+			v1 = Mathf.Max(fv, Mathf.Min(v1, PlotCm - Cache(r + SensY, c)));
+			float u = (fu + u1) / 2f, v = (fv + v1) / 2f;
+			Vector2 w = _origins[tuile] + new Vector2(c * PlotCm + (SensX > 0 ? u : PlotCm - u), r * PlotCm + (SensY > 0 ? v : PlotCm - v));
+			return (WorldToScreen(w.X, w.Y) - new Vector2(0f, rise), new Vector2(u1 - fu, v1 - fv) / 2f);
 		}
 
 		// --- L'ordre de peinture ---------------------------------------------------------------

@@ -124,6 +124,8 @@ namespace Symbiose
 		// la graine déterministe du semis (stable inter-frames et inter-sessions).
 		private struct Patch
 		{
+			public string Tuile;
+			public int R, C;
 			public float Cx, Cy;
 			public Color Col;
 			public int Count;
@@ -131,6 +133,21 @@ namespace Symbiose
 			public int Stade;    // 0 fraîche → NbStades − 1 humus
 			public float Alpha;
 			public uint Hash;
+		}
+
+		/// <summary>Le fond visible d'un trou (WorldView.TerreRemuee) : les feuilles y tombent (Nico, 2026-12-31).</summary>
+		public System.Func<string, int, int, (Vector2 Centre, Vector2 DemiCm)?> FondTrou;
+		// Rayon d'une feuille : au fond d'un trou, elle ne mord pas sur les parois.
+		private const float MargeFondCm = 7f;
+
+		// Où semer les feuilles d'un plot : centre à l'écran, demi-côtés (cm), et part du plot qu'on
+		// voit. Le fond d'un trou est en partie caché par son bord : moins de place, même densité.
+		private (Vector2 Centre, Vector2 DemiCm, float Part) Etendue(in Patch p)
+		{
+			if (FondTrou?.Invoke(p.Tuile, p.R, p.C) is not { } fond)
+				return (WorldView.WorldToScreen(p.Cx, p.Cy), new Vector2(SemisDemiCm, SemisDemiCm), 1f);
+			float part = fond.DemiCm.X * fond.DemiCm.Y / (SemisDemiCm * SemisDemiCm);
+			return (fond.Centre, (fond.DemiCm - new Vector2(MargeFondCm, MargeFondCm)).Max(Vector2.Zero), part);
 		}
 
 		private readonly List<Patch> _patches = new();
@@ -188,6 +205,7 @@ namespace Symbiose
 					{
 						// x = est (colonnes), y = sud (lignes) — convention
 						// FindPlot/WorldToScreen, pas une 2ᵉ (leçon D2).
+						Tuile = tileId, R = r, C = c,
 						Cx = o.X + (c + 0.5f) * WorldView.PlotCm,
 						Cy = o.Y + (r + 0.5f) * WorldView.PlotCm,
 						// Dérive vers l'humus ∝ âge : fraîche = brun-roux vif,
@@ -260,14 +278,14 @@ namespace Symbiose
 			Vector2 by = WorldView.WorldToScreenOffset(0f, 1f);
 			foreach (var p in _patches)
 			{
-				Vector2 center = WorldView.WorldToScreen(p.Cx, p.Cy);
-				if (!vis.HasPoint(center)) continue;
-				int semis = Mathf.Max(1, Mathf.RoundToInt(max * p.Sat));
+				var (center, demi, part) = Etendue(p);
+				if (part <= 0f || !vis.HasPoint(center)) continue;
+				int semis = Mathf.Max(1, Mathf.RoundToInt(max * p.Sat * part));
 				for (int i = 0; i < semis; i++)
 				{
 					uint h = LeafFallLayer.Melange(p.Hash + (uint)i * 0x9e3779b1u);
-					float dx = SemisDemiCm * ((h & 0xff) / 127.5f - 1f);
-					float dy = SemisDemiCm * ((h >> 8 & 0xff) / 127.5f - 1f);
+					float dx = demi.X * ((h & 0xff) / 127.5f - 1f);
+					float dy = demi.Y * ((h >> 8 & 0xff) / 127.5f - 1f);
 					Vector2 c = center + bx * dx + by * dy;
 					Color col = TonsSemis[p.Stade, (h >> 16) % (uint)TonsFrais.Length];
 					if (!feuille) { _lot.Grain(c, GrainPx, col); continue; }
@@ -287,11 +305,11 @@ namespace Symbiose
 		{
 			foreach (var p in _patches)
 			{
-				Vector2 center = WorldView.WorldToScreen(p.Cx, p.Cy);
-				if (!vis.HasPoint(center)) continue;   // hors cadre : rien
+				var (center, demi, part) = Etendue(p);
+				if (part <= 0f || !vis.HasPoint(center)) continue;   // hors cadre : rien
 				Color col = p.Col;
 				col.A = p.Alpha;
-				for (int i = 0; i < p.Count; i++)
+				for (int i = 0; i < Mathf.Max(1, Mathf.RoundToInt(p.Count * part)); i++)
 				{
 					// Semis déterministe : deux tirages du hash (déphasés par i)
 					// → angle + distance dans le plot. Projeté en OFFSET (vecteur)
@@ -300,7 +318,7 @@ namespace Symbiose
 					float ang = (hi & 0xffff) * (Mathf.Tau / 65536f);
 					float dist = SpreadCm * ((hi >> 16 & 0xff) / 255f);
 					Vector2 off = WorldView.WorldToScreenOffset(
-						dist * Mathf.Cos(ang), dist * Mathf.Sin(ang));
+						dist * Mathf.Cos(ang) * demi.X / SemisDemiCm, dist * Mathf.Sin(ang) * demi.Y / SemisDemiCm);
 					// POSE À PLAT : ry = rx × FlatRatio (calotte aplatie, ≥ 2 valeurs
 					// conservées par DrawVolumeEllipse sous-jacent). Espèce vide →
 					// repli Elliptique assumé (§6.3). `seed` = hash du plot dérivé

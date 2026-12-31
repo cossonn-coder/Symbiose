@@ -4,7 +4,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Mandat** : autonome, depuis le 2026-12-31 (« tu es autonome jusqu'à nouvel ordre. fait au mieux dans chaque branche en attendant que je tranche »).
 
 ## §REPRISE
-Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, jamais pris à sa place. En attendant (skill §3) : relire puis lancer `sprint_recolte_gardee`. Passage du chantier 1 fait le 2026-12-31.
+Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, jamais pris à sa place. En attendant (skill §3), Nico absent jusqu’au 2027-01-01 après-midi : `sprint_recolte_gardee` relu puis lancé par `/sprint-auto`, son `00_etat.md` dit où il en est. Passage du chantier 1 fait le 2026-12-31.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -13,7 +13,7 @@ Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, ja
 |---|---|---|---|---|
 | 1 | Petits correctifs | `sprint-auto`, [`sprint_petits_correctifs`](../sprint_petits_correctifs/00_etat.md) | D210 a, D201 k, D209 b | `fini` côté code, passage fait le 2026-12-31 ; à essayer |
 | 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213 ; brouette D164 (question 1) | `attend Nico` : accord sur le cadre |
-| 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `à venir` |
+| 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `en cours`, en attendant l’accord du chantier 2 |
 | 4 | Ergonomie | `epic` | D54, D136 i, D205, D169, D175 | `à venir` |
 | 5 | Génétique | `epic` | D215 | `à venir` |
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
