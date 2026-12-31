@@ -1,5 +1,5 @@
 # Sprint PETITS CORRECTIFS — carnet de conception (D210 a, D201 k, D209 b)
-**Phase A : RIEN n'est figé, trois questions posées à Nico le 2026-12-31 (§Questions).** Ouvert le 2026-12-31, après la clôture de l'epic Sous-sol.
+**Phase A : RIEN n'est figé, premières réponses de Nico reçues le 2026-12-31 (§Décisions), trois précisions demandées (§Questions).** Ouvert le 2026-12-31, après la clôture de l'epic Sous-sol.
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
@@ -33,10 +33,20 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - Le palier 3→4 lit le même événement et demande 8 preuves (2, 4, 8, 16) : la règle choisie vaut pour les deux.
 - Bambou et lierre : tranché par Nico, rien à faire maintenant.
 
-## Questions posées à Nico (2026-12-31)
-1. Tourbe plus lente, 0,015 / 0,03 : une mare creusée montre sa tourbe après ~24 semaines d'eau au lieu de 7, devient marais après ~60 au lieu de 18 [calcul]. Conseil : oui.
-2. Libellules à la mare presque deux fois moins nombreuses, conséquence des deux corrections. Conseil : accepter.
-3. Preuve d'un fruitier. Conseil : (A) un jeune né d'un fruit, si le joueur a soigné un pied de l'espèce dans l'année ; ou une graine récoltée puis semée par lui qui lève. Autre voie : (B) la nouaison d'un arbre soigné dans les 4 semaines, plus rapide mais ce n'est pas encore un petit.
+## Décisions de Nico (2026-12-31)
+1. **Tourbe 0,015 / 0,03 : oui**, « mais un trou fait à la bêche doit pouvoir se remplir d'eau ».
+2. **Libellules moins nombreuses à la mare : oui.**
+3. **Preuve d'un fruitier** : « il faut une trace des fruits du travail fait sur la graine pour avoir la preuve. si 4 graines sont menées à bout en parallèle ça marche ». Donc un travail du joueur mené jusqu'au résultat, et les preuves se cumulent en parallèle. Un jeune né tout seul ne suffit pas. Le sens exact de « mené à bout » est redemandé.
+4. **Semer des arbres : epic Arbres** (à verser à `BACKLOG.md` en figeant). **Pour le moment : commander un jeune arbre au magazine et le planter à la réception** → entre dans CE sprint.
+
+## Mesures sur ces réponses
+- **Trou de bêche** (`mesures/trou.py`) [graines 42 et 7, 3 trous par tuile, 1 an, tourbe d'aujourd'hui]. Parcelles qui prennent l'eau au moins une semaine, sans trou / un coup / deux coups : argile 12, 17, 18 sur 18 (jusqu'à 22 semaines) ; terre 1, 3, 3 sur 18 (jusqu'à 10) ; sable 0, 0, 2 sur 12 (une semaine). La vitesse de la tourbe n'entre pas dans le calcul de l'eau (`ruissellement.py`).
+- **Jeune arbre** (`mesures/jeune.py`) : les briques existent. Commande, livraison S+1, boîte : `sim/catalogue.py` (patron : la tonne, `sim/tonne.py`, 30 Vigueur). Mise en terre : `repiquer` (`sim/actions/conteneurs.py`) accepte un arbre pré-poussé de 2 ans en pot. Un an après, sans soin, 13 espèces plantées serrées, surtout au nord : 6 vivants sur 13 (graine 7), 7 sur 13 (graine 42) [une partie chacune]. Pot de 20 L trop petit : toutes « chignon ». Causes de mort non cherchées ; calibrer pot, âge et place avant de livrer.
+
+## Questions posées à Nico (2026-12-31, second lot)
+1. Trou : l'argile garde l'eau, la terre et le sable la boivent. Conseil : garder.
+2. « Mené à bout » : conseil, un plant semé ou planté par le joueur qui donne ses premiers fruits = une preuve ; un arbre du magazine compte. Autre voie : la graine lève et passe son premier hiver.
+3. Jeune arbre : conseil, les 13 arbres du catalogue dès le départ, 40 Vigueur, 2 ans, livré en pot la semaine suivante.
 
 ## §REPRISE
-Lire `CLAUDE.md` et ce fichier. Reste : les trois réponses de Nico, puis figer. Découpage pressenti : 01 moustiques et tourbe (golden re-figé, annoncé), 02 maîtrise des fruitiers (golden intact), 03 vue Godot, le clic (golden intact).
+Lire `CLAUDE.md` et ce fichier. Reste : ces trois réponses, puis figer. Découpage pressenti : 01 moustiques et tourbe (golden re-figé, annoncé ; test « un trou dans l'argile se remplit »), 02 preuve des fruitiers (golden intact), 03 jeune arbre au magazine, moteur et pont (golden intact), 04 vue Godot : le clic et le jeune arbre au magazine.
