@@ -54,8 +54,10 @@ class FicheReseau:
 
 
 # Les sorties sont réglées sur neuf graines, deux ans chacune, et jugées sur d'autres tirages :
-# que chaque réseau en montre, et le bois autant qu'avant. Les racines des arbres ont le leur
-# presque partout : sans un long repos, le jardin serait couvert de cèpes.
+# que chaque réseau en montre. Le bois en donne environ trois fois moins qu'avant l'epic, mais sur
+# plus de semaines [ans 2 à 7, graines 42, 7 et 2026, une partie chacune] : choix gardé, DEC-63.
+# Les racines des arbres ont leur réseau presque partout : sans un long repos, le jardin serait
+# couvert de cèpes.
 RACINES = FicheReseau("racines", (("sucres", 1.0),), ouverture=0.3,
                       non_hotes=FAMILLES_SANS_MYCORHIZE,
                       sortie=Sortie(0.9, (8.0, 18.0), eau=0.5, repos=104))
