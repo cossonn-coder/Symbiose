@@ -44,7 +44,7 @@ namespace Symbiose
 		// Le geste dont un objet est en main, ou null.
 		private string VerbeEnMain() =>
 			_grabbedBac >= 0 ? "epandre"
-			: _grabbedTas != null ? "porter_terre"
+			: _grabbedTas != null || _grabbedTerre ? "porter_terre"
 			: _grabbedContainer >= 0 ? "deplacer_pot"
 			: _grabbedRepiquage >= 0 ? "repiquer"
 			: _grabbedMother != null && IsInstanceValid(_grabbedMother) ? "bouturer"
@@ -55,7 +55,7 @@ namespace Symbiose
 		private string TuileEnMain(string verbe) => verbe switch
 		{
 			"epandre" => _grabbedBacTile,
-			"porter_terre" => _grabbedTas.Value.Tuile,
+			"porter_terre" => _grabbedTas?.Tuile,   // de la brouette : partout
 			"bouturer" => _grabbedMother.GetMeta("tile").AsString(),
 			"greffer" => _grabbedScionTile,
 			_ => null,
@@ -64,12 +64,13 @@ namespace Symbiose
 		/// <summary>Le point visé est-il une cible valide pour l'objet en main ?</summary>
 		private bool CibleValideEnMain(string verbe)
 		{
+			if (verbe == "porter_terre" && BrouetteDeTerre(_sourisCanvas) != null) return _grabbedTas != null;
 			// Le pot porté est dessiné au niveau 0, comme les pots posés (WorldView.PointSol.cs).
 			if (!FindPlot(verbe == "deplacer_pot" ? _sourisMonde : _sourisSol, out string tuile, out int r, out int c)) return false;
 			return verbe switch
 			{
 				"deplacer_pot" => true,
-				"porter_terre" => tuile == _grabbedTas.Value.Tuile && (r, c) != (_grabbedTas.Value.R, _grabbedTas.Value.C),
+				"porter_terre" => _grabbedTas is not var (deTuile, deR, deC) || (tuile == deTuile && (r, c) != (deR, deC)),
 				"repiquer" => true,   // n'importe quel plot de tuile (le moteur juge)
 				"greffer" => FindPlant(_sourisCanvas, PickRadiusCm) is { } p
 							 && p.GetMeta("tile").AsString() == _grabbedScionTile,
@@ -186,6 +187,7 @@ namespace Symbiose
 			if (VerbeEnMain() == null) return false;
 			_grabbedBac = -1;
 			_grabbedTas = null;
+			_grabbedTerre = false;
 			_grabbedContainer = -1;
 			_grabbedRepiquage = -1;
 			_grabbedMother = null;

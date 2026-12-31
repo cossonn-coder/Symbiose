@@ -2,12 +2,11 @@
 // Scindé de WorldView.Actions.cs (/refactor) : la RÉSOLUTION de désignation et
 // le DISPATCH de l'action joueur. TryAction traduit un clic (canvas + Maj) en
 // {verbe, target, params} selon le Kind du geste courant (plante / plot / tuile
-// / point milieu / structure / conteneur / gestes 2 temps), puis LaunchAction
-// envoie la requête au pont Python. La vue RÉSOUT et TRANSMET ; Python valide.
+// / point milieu / structure / conteneur / gestes 2 temps), puis EnvoyerGeste
+// (WorldView.EnvoiGeste.cs) la remet au pont Python. La vue RÉSOUT et TRANSMET ; Python valide.
 // L'ÉTAT (champs, table Gestes) vit dans WorldView.Actions.cs (même classe).
 
 using Godot;
-using System.Threading.Tasks;
 using GDict = Godot.Collections.Dictionary;
 
 namespace Symbiose
@@ -215,7 +214,7 @@ namespace Symbiose
 					if (verb == "creuser")
 					{
 						// Sur un TAS, la bêche se charge ; chargée, elle verse (WorldView.Pelletee.cs).
-						if (_grabbedTas != null)
+						if (VerbeEnMain() == "porter_terre")
 						{
 							if (!ResoudreVerser(sol, prms, out target)) return;
 							verb = "porter_terre";
@@ -384,27 +383,7 @@ namespace Symbiose
 			AjouterGarderBois(verb, prms);   // réglage « garder le bois » (OUTILS INCARNÉS ⑦)
 			// Signal à la vie macro (PERF VUE ②) : les bêtes proches du geste sursautent.
 			_macroLife?.Signal(w);
-			// Pipe occupé (step, action ou fields en vol) → l'intention est
-			// MÉMORISÉE (une seule, la dernière gagne) et partira dès que le
-			// tube se libère — indispensable en Turbo où le pipe ne dort jamais.
-			if (!PipeFree)
-			{
-				_queuedIntent = (verb, target, prms, node);
-				GD.Print($"[WorldView] pipe occupé — intention {verb} mémorisée.");
-				return;
-			}
-			LaunchAction(verb, target, prms, node);
-		}
-
-		private void LaunchAction(string verb, GDict target, GDict prms, PlantRenderer node)
-		{
-			GD.Print($"[WorldView] → action {verb} "
-					 + (target != null ? Json.Stringify(target) : "(sans cible)")
-					 + (prms != null && prms.Count > 0 ? $" params {Json.Stringify(prms)}" : "") + ".");
-			_actionTargetNode = node;
-			_actionCible = target;   // la réponse ne redit pas la parcelle (WorldView.FilsReseau.cs)
-			var prmsArg = prms != null && prms.Count > 0 ? prms : null;
-			_pendingAction = Task.Run(() => _bridge.Action(verb, target, prmsArg));
+			EnvoyerGeste(verb, target, prms, node);
 		}
 	}
 }

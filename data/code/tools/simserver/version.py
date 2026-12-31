@@ -1280,7 +1280,15 @@ from __future__ import annotations
 #       pelletée. `creuser` sur un tas enlève d'abord le tas : sans rien de plus à creuser, ni
 #       trou, ni `coupe`. Un trou gagné par la mare que l'on remonte au-dessus de l'eau
 #       repasse `mare` à faux. Golden neutre.
-ENGINE_VERSION = "0.6.69"
+# 0.6.70 (PETITS CORRECTIFS ④ d) : la terre dans la brouette. `porter_terre` accepte `params`
+#       {vers: "brouette"} (une pelletée du tas `target` dans la caisse) ou {depuis: "brouette"}
+#       (une pelletée de la caisse sur la parcelle `target`, de n'importe quelle tuile). Refus en
+#       clair dans `message`, sans Vigueur. L'objet brouette de `player.outils` gagne `terre` =
+#       {sortes: {sable: cm, …}, pelletees, libre, mots}, absente sans terre : `pelletees` = places
+#       prises, `libre` = places qui restent dans la caisse, `mots` = le mélange dit en clair.
+#       `capacite_outils` : +10 avec la brouette (au lieu de +3), moins une par pelletée.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.70"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

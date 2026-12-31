@@ -21,6 +21,15 @@ Conçu avec Nico le 2026-12-31 (`sprints/meta/sprint_petits_correctifs/`). Sa de
 - Un trou voisin use le tas en s'effondrant. Loin de tout trou, un tas ne bouge plus.
 - **Combler la mare** : remonté à hauteur de berge (12 cm), le fond ne reçoit plus que le suintement d'une berge, sinon la nappe jaillirait au sommet du tas. Recreusé, il la retrouve. Un trou gagné remonté au-dessus de l'eau quitte la mare et peut de nouveau s'effondrer.
 
+## 1 ter. La brouette (04 d, demande de Nico)
+« Une brouette a dix places », « on peut la charger comme on veut », « sable et terre dans la brouette deviendront un mélange ».
+- **Le même geste**, avec une source et une arrivée de plus : du tas à la brouette, de la brouette à une parcelle. Chacun coûte une pelletée. C'est par elle que la terre change de tuile : le total se conserve sur le jardin entier, brouette comprise.
+- **Dix places**, une par pelletée, même entamée ; un outil en prend une, le broyeur deux. Une machine ne va que dans la caisse, un outil peut rester sur soi. Plus de place : refus en clair, sans Vigueur, dans les deux sens.
+- **Un mélange** : des cm par sorte de sol, celle de la tuile où on a puisé. Chaque pelletée reprise emporte chaque sorte à sa part.
+- Elle garde sa terre laissée, rangée, ou des semaines plus tard. Laissée, on la charge et on la vide à moins de 4 m. Brancards cassés : elle ne se charge plus et ne bouge plus tant qu'elle a de la terre ; on la vide sur place.
+- La plante du tas est déterrée et sa litière reste là, les graines en attente aussi.
+- **Limite** : la sorte de sol vaut pour une tuile entière. Versé, le mélange monte le relief et rien d'autre ; repris, il est de la sorte de sa nouvelle tuile. Son effet sur l'eau, le pH et les minéraux est à concevoir.
+
 ## 2. L'effondrement
 - Un trou garde sa **profondeur ouverte**, en cm. Chaque semaine où il est mouillé (lame d'eau au-dessus de `SEUIL_FLAQUE`, ou événement de pluie), il perd un peu de profondeur. Une semaine sèche ne fait rien : c'est l'eau qui l'abat.
 - La matière vient des 4 voisines plus hautes que lui, au prorata du dénivelé : elles baissent, il monte, la somme des altitudes de la tuile ne change pas. Le tas de terre, le plus haut, rend donc le plus.
@@ -46,4 +55,4 @@ Rien d'ajouté : la pluie remplit le trou sur l'argile, la terre et le sable la 
 Seule l'altitude bouge : les minéraux, le pH et la vie du sol ne voyagent pas avec la terre. Coût : quelques parcelles par semaine, rien sans trou.
 
 ## Codé (moteur, 2026-12-31)
-Points 1, 1 bis et 2 dans `sim/coup_de_beche.py`, `sim/tas_de_terre.py` et `sim/trous.py`. Deux refus ajoutés, sans Vigueur : moins d'1 cm à retirer, et voisines déjà au plafond du relief. Une berge qui est un trou se creuse de ce qu'elle donne. Un trou sur une bosse ne se referme pas (« aucune voisine plus haute »). Point 2 bis dans `sim/mare_agrandie.py`. Mesures : `sprints/meta/sprint_petits_correctifs/00_etat.md`, tronçons 04 et 04 b.
+Points 1, 1 bis et 2 dans `sim/coup_de_beche.py`, `sim/tas_de_terre.py` et `sim/trous.py` ; point 1 ter dans `sim/terre_brouette.py` et `sim/brouette.py`. Deux refus ajoutés, sans Vigueur : moins d'1 cm à retirer, et voisines déjà au plafond du relief. Une berge qui est un trou se creuse de ce qu'elle donne. Un trou sur une bosse ne se referme pas (« aucune voisine plus haute »). Point 2 bis dans `sim/mare_agrandie.py`. Mesures : `sprints/meta/sprint_petits_correctifs/00_etat.md`, tronçons 04 et 04 b.

@@ -3,7 +3,8 @@
 //  1. au VRAI pont : Atelier bâti, bois refusé puis coupé au jardin, brouette montée par de vrais clics sur l'établi,
 //     prise dans la pièce, menée au jardin par un geste, laissée puis reprise d'un clic ; outils et broyeur pris avec elle ;
 //     « broyer » armé sans elle (aucune saisie envoyée), puis refusé au loin ;
-//  2. blocs FORGÉS : vide, outils, broyeur, brancards cassés, aux 4 vues × (×4, ×8) ; inventaires à l'écran.
+//  2. la terre (WorldView.BancTerreBrouette.cs) ;
+//  3. blocs FORGÉS : vide, outils, broyeur, brancards cassés, aux 4 vues × (×4, ×8) ; inventaires à l'écran.
 // Verdicts `[BancBrouette]` (ÉCHEC → code de sortie 1), images DOSSIER/brouette_*.png. Le monde du banc est modifié :
 // jamais un chemin de jeu. Golden non concerné.
 
@@ -42,6 +43,8 @@ namespace Symbiose
 			ToutPosseder();
 			await BatirAtelierBanc();
 			await BrouetteReelle();
+			await TerreReelle();
+			await TerreForgee();
 			await BrouetteForgee();
 		}
 
@@ -63,7 +66,7 @@ namespace Symbiose
 			if (!_outils.ContainsKey(Brouette)) return;
 
 			await ClicObjetPiece("brouette —", "Prendre", "brouette_atelier.png");
-			VerdictBrouette("prise dans l'atelier", BrouetteSuit && !_brouetteAuSol && _capaciteOutils >= 5 && _caseBrouette?.Visible == true, $"capacité {_capaciteOutils}");
+			VerdictBrouette("prise dans l'atelier", BrouetteSuit && !_brouetteAuSol && _capaciteOutils >= 12 && _caseBrouette?.Visible == true, $"capacité {_capaciteOutils}");
 			await ClicObjetPiece("brouette —", null, "brouette_atelier_silhouette.png");
 
 			foreach (string id in new[] { "arrosoir", "beche" }) ReponseOutilDepuisPanneau(_bridge.SaisirOutil(id));
@@ -153,7 +156,7 @@ namespace Symbiose
 			await Images(3);
 		}
 
-		// --- 2. Blocs forgés, 4 vues --------------------------------------------------------
+		// --- 3. Blocs forgés, 4 vues --------------------------------------------------------
 
 		private async Task BrouetteForgee()
 		{
@@ -201,7 +204,7 @@ namespace Symbiose
 				l.Add(o);
 			}
 			l.Add(b);
-			return new GDict { ["outils"] = l, ["capacite_outils"] = sert ? 5 : 2 };
+			return new GDict { ["outils"] = l, ["capacite_outils"] = sert ? 12 : 2 };
 		}
 
 		private async Task ClicheBrouetteEcran(string nom)

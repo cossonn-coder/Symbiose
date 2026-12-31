@@ -17,6 +17,8 @@ Tant qu'elle suit et que ses brancards tiennent (`sert`) :
   - l'inventaire gagne `BONUS_CAPACITE` places ;
   - une machine POUSSÉE (clé `pousse` du registre : le broyeur) se transporte ;
   - la brassée de bois glané double (`facteur_glanage`, cumulable avec le panier).
+Elle porte aussi de la TERRE (petits correctifs ④ d, `sim/terre_brouette.py`) : chaque
+pelletée, même entamée, prend une place de la caisse, donc une place d'inventaire en moins.
 Sans elle, le broyeur reste où il est ; on s'en sert SUR PLACE (`a_portee`).
 
 Elle est en bois et dort dehors avec son maître : ses brancards (pièce `manche`)
@@ -30,6 +32,9 @@ intact. Zéro RNG. COUCHES : niveau `sim`, hors tick ; n'importe pas `sim.outils
 """
 from __future__ import annotations
 
+import math
+
+from fields.ecofields.constants import CREUSER_DELTA
 from sim.appentis_lieu import lire as lire_appentis_lieu
 from sim.atelier_batiment import lire as lire_atelier, rect_monde
 from sim.outils import OUTILS
@@ -40,9 +45,9 @@ BROUETTE = "brouette"
 SUIT = "suit"            # lieu : elle accompagne le joueur
 
 # --- Placeholders de calibrage F5 --------------------------------------------------
-BONUS_CAPACITE = 3       # places d'inventaire en plus
+BONUS_CAPACITE = 10      # places de la caisse, donc d'inventaire en plus (Nico, 2026-12-31)
 FACTEUR_GLANAGE = 2.0    # brassée de bois doublée
-EFFORT_CHARGE = 2.0      # fatigue des brancards par glanage (même échelle que `DURETE`)
+EFFORT_CHARGE = 2.0      # fatigue des brancards par glanage ou pelletée chargée (même échelle que `DURETE`)
 PORTEE_CM = 400.0        # on traîne une branche jusqu'à la machine, pas plus loin
 
 REFUS_LOURD = "trop lourd à porter, il te faudrait une brouette"
@@ -59,8 +64,35 @@ def sert(game_state: dict, player: str) -> bool:
     return obj is not None and obj["lieu"] == SUIT and obj["pieces"]["manche"] > 0.0
 
 
+def terre_cm(obj: dict) -> float:
+    """Les cm de terre dans la caisse, toutes sortes mêlées."""
+    return sum(obj.get("terre", {}).values())
+
+
+def pelletees(cm: float) -> int:
+    """Places que prennent `cm` de terre : une pelletée entamée en prend une entière."""
+    return math.ceil(cm / CREUSER_DELTA - 1e-6)
+
+
 def bonus_capacite(game_state: dict, player: str) -> int:
-    return BONUS_CAPACITE if sert(game_state, player) else 0
+    if not sert(game_state, player):
+        return 0
+    return BONUS_CAPACITE - pelletees(terre_cm(_objs(game_state, player)[BROUETTE]))
+
+
+def places_caisse(game_state: dict, player: str) -> int:
+    """Places libres pour ce qui ne va QUE dans la caisse, une machine ou de la terre. Un
+    outil, lui, peut aussi rester sur soi : c'est `outils_objets.capacite` qui le compte."""
+    objs = _objs(game_state, player)
+    machines = sum(places(o) for o, obj in objs.items()
+                   if est_machine(o) and obj["lieu"] in ("main", "porte"))
+    return BONUS_CAPACITE - pelletees(terre_cm(objs[BROUETTE])) - machines
+
+
+def machine_tient(game_state: dict, player: str, outil: str) -> bool:
+    """La terre laisse-t-elle place à la machine `outil` ? Vrai pour un outil ordinaire."""
+    return (not est_machine(outil) or not sert(game_state, player)
+            or places_caisse(game_state, player) >= places(outil))
 
 
 def facteur_glanage(game_state: dict, player: str) -> float:
@@ -108,6 +140,42 @@ def a_portee(game_state: dict, player: str, outil: str, point) -> bool:
     return dx * dx + dy * dy <= PORTEE_CM * PORTEE_CM
 
 
+# --- La terre dite en mots (philo #5 : jamais de cm à l'écran) -------------------------------
+_DU = {"sable": "du sable", "argile": "de l'argile"}      # sinon « de la terre », « de la roche »
+_DE = {"argile": "d'argile"}                              # sinon « de sable », « de terre »
+_NOMBRES = ("", "une", "deux", "trois", "quatre", "cinq")
+_JUSTESSE = 0.05                  # écart toléré entre la part vraie et la part dite
+
+
+def melange_en_mots(terre: dict) -> str:
+    """« deux parts de sable, une de terre » : le plus petit partage, en six parts au plus, qui
+    ne ment pas de plus de `_JUSTESSE`. Trop inégal pour cela : on nomme ce qui domine."""
+    total = sum(terre.values())
+    sortes = sorted(terre, key=lambda s: (-terre[s], s))
+    noms = [_DE.get(s, f"de {s}") for s in sortes]
+    premiere = _DU.get(sortes[0], f"de la {sortes[0]}")
+    if len(sortes) == 1:
+        return f"rien que {premiere}"
+    for n in range(len(sortes), 7):
+        parts = [round(n * terre[s] / total) for s in sortes]
+        if sum(parts) == n and min(parts) > 0 and all(
+                abs(p / n - terre[s] / total) <= _JUSTESSE for p, s in zip(parts, sortes)):
+            premier = f"{_NOMBRES[parts[0]]} part{'s' if parts[0] > 1 else ''} {noms[0]}"
+            return ", ".join([premier, *(f"{_NOMBRES[p]} {nom}"
+                                         for p, nom in zip(parts[1:], noms[1:]))])
+    return f"surtout {premiere}, un peu {' et '.join(noms[1:])}"
+
+
+def terre_lisible(game_state: dict, player: str) -> dict | None:
+    """La charge pour le pont, None s'il n'y a pas de terre. `libre` = places de la caisse."""
+    obj = _objs(game_state, player).get(BROUETTE)
+    if obj is None or not obj.get("terre"):
+        return None
+    return {"sortes": {s: round(cm, 1) for s, cm in obj["terre"].items()},
+            "pelletees": pelletees(terre_cm(obj)), "libre": places_caisse(game_state, player),
+            "mots": melange_en_mots(obj["terre"])}
+
+
 # --- Écriture -----------------------------------------------------------------
 def suivre(game_state: dict, player: str, verbe: str, point) -> None:
     """Après un geste RÉUSSI du joueur : la brouette qui suit se pose au point MONDE du
@@ -116,9 +184,19 @@ def suivre(game_state: dict, player: str, verbe: str, point) -> None:
     obj = _objs(game_state, player).get(BROUETTE)
     if obj is None or obj["lieu"] != SUIT:
         return
-    if point is not None:
+    # Brancards cassés, la caisse pleine de terre reste où elle est : on la vide sur place.
+    bloquee = (obj["pieces"]["manche"] <= 0.0 and obj.get("terre")
+               and obj["x_cm"] is not None)
+    if point is not None and not bloquee:
         obj.update(x_cm=round(float(point[0]), 1), y_cm=round(float(point[1]), 1))
-    if verbe == "glaner" and obj["pieces"]["manche"] > 0.0:
+    if verbe == "glaner":
+        fatiguer(game_state, player)
+
+
+def fatiguer(game_state: dict, player: str) -> None:
+    """Une charge de plus (bois glané, pelletée) use les brancards."""
+    obj = _objs(game_state, player)[BROUETTE]
+    if obj["pieces"]["manche"] > 0.0:
         _user(obj["pieces"], "manche", U_MANCHE * EFFORT_CHARGE / (0.5 + bois(obj)["chocs"]))
         if obj["pieces"]["manche"] <= 0.0:
             _histoire(game_state, player)["casse"] = True

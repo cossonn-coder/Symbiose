@@ -34,13 +34,14 @@ namespace Symbiose
 		private static float DemiLosange(float w, float h) => w / 2f + h + SurligneMargePx;
 
 		/// <summary>L'objet que le clic gauche prendrait ici ; null sinon. Bâtiments et structures
-		/// (boîte, abri) même outil en main (Nico 2026-12-18) ; outils posés : mains libres seules (R2).</summary>
+		/// (boîte, abri) même outil en main (Nico 2026-12-18) ; outils posés : mains libres seules (R2),
+		/// sauf la brouette quand la bêche peut y puiser ou y verser (WorldView.TerreBrouette.cs).</summary>
 		private ObjetVise? ObjetSous(Vector2 canvas)
 		{
 			if (_outilAPoser != null || _poseTonne) return null;
 			bool mainsLibres = _gesteIndex < 0;
 			if (BoiteSous(canvas) is ObjetVise b) return b;
-			if (mainsLibres && OutilJardinSous(canvas) is OutilNode n)
+			if ((mainsLibres ? OutilJardinSous(canvas) : BrouetteDeTerre(canvas)) is OutilNode n)
 			{
 				Rect2 r = n.Silhouette;
 				return new ObjetVise("outil:" + n.Outil, n.Position + r.GetCenter(),

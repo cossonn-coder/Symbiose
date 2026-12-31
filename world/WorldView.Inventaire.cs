@@ -1,6 +1,6 @@
 // SYMBIOSE — WorldView.Inventaire.cs (partial de WorldView, sprint INVENTAIRE DES OUTILS ②)
 // L'INVENTAIRE VISIBLE (D153 §2) : une rangée discrète de cases sous la palette de gestes,
-// autant que `player.capacite_outils` (2, +1 panier). Chaque case = un outil PORTÉ (lieu
+// autant que `player.capacite_outils` (2, +1 panier, +10 brouette, moins une par pelletée de terre). Chaque case = un outil PORTÉ (lieu
 // `main` ou `porte`) dans son état d'usure ; les cases libres sont dessinées vides. Pas de
 // chiffre (philo #5). FINITIONS INVENTAIRE ① (D3) : plus de surlignage d'outil armé — le
 // seul surlignage est celui du geste dans la palette ; le curseur montre l'outil (D2).
@@ -94,7 +94,7 @@ namespace Symbiose
 		{
 			var c = new CaseOutil { OnMenu = OuvrirMenuCase, OnGlisse = DebutGlisse, OnLache = LacheCase };
 			c.OnGlisseAnnule = () => { if (!_poseAuClic) _outilAPoser = null; };
-			c.OnClic = ArmerOutilPris;   // RELIQUATS INVENTAIRE ① R1 : cliquer sa poche = le prendre en main
+			c.OnClic = id => { if (id != Brouette || !ClicTerreBrouette()) ArmerOutilPris(id); };   // RELIQUATS INVENTAIRE ① R1 : cliquer sa poche = le prendre en main
 			_inventaireBox.AddChild(c);
 			return c;
 		}
@@ -107,6 +107,7 @@ namespace Symbiose
 			if (!BrouetteSuit) return;
 			_inventaireBox.MoveChild(_caseBrouette, -1);
 			_caseBrouette.Poser(Brouette, _outils[Brouette].Etat, poche: false);
+			_caseBrouette.TooltipText = TerreBrouette is { } t ? $"brouette : {t.Mots}" : "brouette";
 		}
 
 		private void DebutGlisse(string outil)

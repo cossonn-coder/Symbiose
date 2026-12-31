@@ -4,7 +4,8 @@
 //    sinon devant), pour ne couvrir ni la plante travaillée ni un bâtiment ; aucun geste encore fait → rien au sol,
 //    seule sa case au bout de l'inventaire dit qu'elle est là ;
 //  • clic dessus, mains libres : au jardin → elle suit ; elle suit → on la laisse où on la voit ;
-//  • chargée (outils sur soi) → la caisse se remplit ; le broyeur y trône.
+//  • chargée (outils sur soi) → la caisse se remplit ; le broyeur y trône ;
+//  • la terre qu'elle porte se voit toujours, laissée ou non (WorldView.TerreBrouette.cs).
 //
 // LE BROYEUR (`places` ≥ 2 = une machine qui se pousse) : sans brouette qui serve, ou bras pleins, on ne le prend pas ;
 // on travaille À CÔTÉ de lui. Armer « broyer » ne demande donc rien au moteur dans ce cas : il dirait « trop lourd »
@@ -102,7 +103,7 @@ namespace Symbiose
 			if (o.Lieu is "main" or "porte" or "boite") return false;
 			int pris = 0;
 			foreach (var p in OutilsPortes()) pris += p.Places;
-			return !BrouetteSert || pris + o.Places > _capaciteOutils;
+			return !BrouetteSert || pris + o.Places > _capaciteOutils || TerreBrouette?.Libre < o.Places;
 		}
 
 		private string MotSurPlace(string id) => $"{NomObjet(id)} : trop lourd à porter, travaille près de lui"

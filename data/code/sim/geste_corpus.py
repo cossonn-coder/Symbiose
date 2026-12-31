@@ -539,7 +539,9 @@ FICHES_GESTE: dict[str, dict[int, str]] = {
            "Rien ne se crée ni ne se perd, le relief change de place, et l'eau de surface suit "
            "la nouvelle pente. Versée dans un trou, la terre le rebouche ; sur un sol "
            "plein, elle fait un nouveau tas. Les graines qui attendaient dans la pelletée "
-           "voyagent avec elle. Ce qui avait pris racine sur le tas, en revanche, est déterré.",
+           "voyagent avec elle. Ce qui avait pris racine sur le tas, en revanche, est déterré. "
+           "À la bêche, on ne va pas loin ; la BROUETTE, elle, porte la terre à l'autre bout du "
+           "jardin, dix pelletées à la fois, et mêle toutes celles qu'on y jette.",
         3: "Un tas laissé au bord d'un trou y retourne à la première pluie : l'éloigner, c'est "
            "garder son trou plus longtemps. Bien placée, la même terre sert deux fois, une "
            "cuvette ici qui retient l'eau, une butte là qui s'égoutte et garde de l'air pour les "

@@ -16,8 +16,8 @@ l'outil n'existait nulle part. Ici chaque outil possédé a un LIEU :
                 de place ; ses effets vivent dans `sim/brouette.py`.
 
 INVENTAIRE (D153 §2, retour F5 de D149) : un outil ramassé RESTE SUR SOI. `main` +
-`porte` = les outils portés, bornés par `capacite` (2, +1 avec un panier, +3 avec
-la brouette ; le broyeur compte pour 2 places, `encombrement`). Saisir un
+`porte` = les outils portés, bornés par `capacite` (2, +1 avec un panier, +10 avec
+la brouette, moins une par pelletée de terre qu'elle porte ; le broyeur compte pour 2 places, `encombrement`). Saisir un
 autre outil ne repose plus rien : l'ancien actif passe `porte`. Armer un geste dont
 l'outil est porté en fait l'actif, sans coût (`armer`). Poser au jardin est un geste
 VOLONTAIRE (`poser`) ; `reposer` ne survit que pour compatibilité (obsolète).
@@ -120,7 +120,8 @@ def encombrement(game_state: dict, player: str) -> int:
 def place_pour(game_state: dict, player: str, outil: str) -> bool:
     """Reste-t-il de quoi prendre `outil` sur soi ? Lecture pure."""
     return (encombrement(game_state, player) + brouette.places(outil)
-            <= capacite(game_state, player))
+            <= capacite(game_state, player)
+            and brouette.machine_tient(game_state, player, outil))
 
 
 def _avec_soi(obj: dict) -> bool:
@@ -293,6 +294,8 @@ def saisir(game_state: dict, player: str, outil: str) -> tuple[bool, str]:
     if obj["lieu"] != "porte":
         if brouette.trop_lourd(game_state, player, outil):
             return False, f"{outil} : {brouette.REFUS_LOURD}"
+        if not brouette.machine_tient(game_state, player, outil):
+            return False, f"{outil} : la terre ne lui laisse pas assez de place dans la brouette"
         if not place_pour(game_state, player, outil):
             return False, "les mains pleines"
         obj["retour"] = obj["lieu"]
@@ -378,7 +381,7 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     chercher (où qu'il soit, hors colis). Il ne reçoit rien qu'il ne possède pas.
     Inventaire plein → il range d'abord à l'abri (sans Vigueur) le porté activé le
     moins récemment, autant de fois qu'il faut : l'automate ne se bloque jamais. Une
-    machine trop lourde (broyeur sans brouette) reste où elle est."""
+    machine trop lourde (broyeur sans brouette, ou brouette pleine de terre) reste où elle est."""
     objs = objets(game_state, player)
     outil = outil_servant(objs, verbe)
     if outil is None or objs is None or outil not in objs:
@@ -386,7 +389,8 @@ def ramasser_pour(game_state: dict, player: str, verbe: str) -> None:
     lieu = objs[outil]["lieu"]
     if lieu in ("main", "boite"):
         return
-    if lieu != "porte" and brouette.trop_lourd(game_state, player, outil):
+    if lieu != "porte" and (brouette.trop_lourd(game_state, player, outil)
+                            or not brouette.machine_tient(game_state, player, outil)):
         return
     while (lieu != "porte" and portes(game_state, player)
            and not place_pour(game_state, player, outil)):
@@ -404,7 +408,7 @@ def bloc_outils(game_state: dict, player: str) -> list[dict]:
     `etat` = mots lus à l'œil (②, ce que la vue affiche) ; `pieces` = nombres bruts,
     réservés au DEBUG (philo #5 : jamais en HUD)."""
     objs = objets(game_state, player) or {}
-    return [{"id": outil, "lieu": objs[outil]["lieu"],
+    bloc = [{"id": outil, "lieu": objs[outil]["lieu"],
              "x_cm": objs[outil]["x_cm"], "y_cm": objs[outil]["y_cm"],
              "provenance": OUTILS[outil]["provenance"],
              "gestes": list(OUTILS[outil]["gestes"]),
@@ -414,6 +418,10 @@ def bloc_outils(game_state: dict, player: str) -> list[dict]:
              "eau": eau_arrosoir.eau_lisible(objs[outil]),   # mot ou None (EAU DE L'ARROSOIR ①)
              "pieces": dict(objs[outil]["pieces"])}
             for outil in OUTILS if outil in objs]
+    terre = brouette.terre_lisible(game_state, player)   # clé absente sans terre
+    if terre is not None:
+        next(o for o in bloc if o["id"] == brouette.BROUETTE)["terre"] = terre
+    return bloc
 
 
 def possedes_sans_objet(game_state: dict, player: str) -> list[str]:

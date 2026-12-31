@@ -64,7 +64,7 @@ from .ruche import (
     poser_ruche, equipe, recolter_miel,
 )
 # Une pelletée d'un tas de terre à une autre parcelle (petits correctifs ④ c).
-from .terre import porter_terre
+from .terre import porter_terre, charger_brouette, vider_brouette
 # Conteneurs (pots/bacs ④) : la façade `conteneurs.poser_bac` (BAC DE CULTURE) est
 # ré-exportée sous `poser_bac_culture` pour ne PAS écraser `compost.poser_bac` (BAC
 # À COMPOST) — deux objets distincts, un seul espace de noms `ACT.*`.

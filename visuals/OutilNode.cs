@@ -17,6 +17,8 @@
 // tête, la pièce `charge` (outils couchés dans la caisse) ou, s'il emmène le broyeur, la pièce du broyeur elle-même
 // reposée au fond de la caisse ; puis `avant`, le côté vu de la caisse, qui en cache le bas.
 //
+// PETITS CORRECTIFS ④ d : la terre qu'elle porte emplit la caisse, sous les outils (OutilNode.Terre.cs).
+//
 // Repli : splats coupés ou planche absente → un trait (manche) et un pavé (tête) en
 // aplats, pour que l'outil reste trouvable. Purement visuel : golden non concerné.
 
@@ -61,6 +63,8 @@ namespace Symbiose
 		private HashSet<string> _etat = new();
 		private string _etatCle = "";
 		private string _charge;   // brouette : null = vide, "outils" ou "broyeur"
+		private int _nOutils;
+		private (Color Couleur, float Part) _terre;   // part de caisse pleine de terre, 0 = aucune
 		private int _signature = int.MinValue;
 		private readonly Passes _passes = new();
 
@@ -77,11 +81,14 @@ namespace Symbiose
 			QueueRedraw();
 		}
 
-		/// <summary>Brouette : ce qu'elle transporte (null = vide, « outils », « broyeur »).</summary>
-		public void PoserCharge(string charge)
+		/// <summary>Brouette : ce qu'elle transporte (null = vide, « outils », « broyeur »), combien
+		/// d'outils, et la terre, sa couleur et la part de caisse qu'elle emplit.</summary>
+		public void PoserCharge(string charge, int nOutils, (Color, float) terre)
 		{
-			if (charge == _charge) return;
+			if (charge == _charge && nOutils == _nOutils && terre == _terre) return;
 			_charge = charge;
+			_nOutils = nOutils;
+			_terre = terre;
 			QueueRedraw();
 		}
 
@@ -106,18 +113,27 @@ namespace Symbiose
 			if (manche != null && poses.ContainsKey(manche))
 				StructuresSplats.Poser(lot, j, r, manche, attache, Teinte);
 			StructuresSplats.Poser(lot, j, r, PoseTete(_etat, poses.ContainsKey("tete_nette")), attache, Teinte);
-			if (_charge != null && poses.ContainsKey("avant")) DessinerCharge(lot, j, r, attache);
+			if ((_charge != null || _terre.Part > 0f) && poses.ContainsKey("avant")) DessinerCharge(j, r, attache);
 			NoterSilhouette(lot.Bornes());
 			_passes.Dessiner(this);
 		}
 
-		// Le contenu de la caisse, puis son côté vu par-dessus.
-		private void DessinerCharge(LotTriangles lot, PiecesSol.Jeu j, string r, Vector2 attache)
+		// Le contenu de la caisse, la terre d'abord et le reste posé dessus, puis son côté vu.
+		private void DessinerCharge(PiecesSol.Jeu j, string r, Vector2 attache)
 		{
+			float leve = _terre.Part > 0f ? DessinerTerre(j) : 0f;
+			Vector2 dessus = new(0f, -leve * WorldView.PxPerCmZ);
+			var lot = _passes.Lot(j.Tex);
+			// Trois outils au plus dans la pièce `charge` ; au-delà, ou derrière le broyeur, leurs fers et
+			// leurs manches une fois de plus, décalés, sans le sac.
+			if (_nOutils > (_charge == "broyeur" ? 1 : 3))
+				foreach (string couche in new[] { "bois", "metal" })
+					StructuresSplats.Poser(lot, j, r, "charge", attache + dessus + Point(10f, 6f, 6f), Teinte, 1f, couche);
 			if (_charge == "broyeur")
 				StructuresSplats.Poser(lot, j, "outil_broyeur", "tete",
-					new Vector2(0f, -(FondCaisseCm + AttacheDebout["broyeur"]) * WorldView.PxPerCmZ), c => TeinteCouche(c, false));
-			else StructuresSplats.Poser(lot, j, r, "charge", attache, Teinte);
+					dessus + new Vector2(0f, -(FondCaisseCm + AttacheDebout["broyeur"]) * WorldView.PxPerCmZ), c => TeinteCouche(c, false));
+			else if (_charge != null)
+				StructuresSplats.Poser(lot, j, r, "charge", attache + dessus, Teinte);
 			StructuresSplats.Poser(lot, j, r, "avant", attache, Teinte);
 		}
 

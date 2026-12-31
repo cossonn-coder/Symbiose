@@ -5,7 +5,7 @@ Test ciblé de la BROUETTE (sprint BROUETTE ①, D153 §5).
 Vérifie, sur un monde `full` monté par le pont :
   1. Recette : refus sans dépense ni débit, puis brouette à l'Atelier, bois et Vigueur payés,
      osier épargné, une seule.
-  2. Suivre : `suit` sans prendre de place, capacité +3, elle avance au geste ; la laisser
+  2. Suivre : `suit` sans prendre de place, capacité +10, elle avance au geste ; la laisser
      chargée est refusé ; brancards cassés → plus d'effet.
   3. Broyeur : 2 places, saisi avec elle seule ; sans elle, sert à portée ; colis à l'abri.
   4. Glanage de bois ×2, cumulable avec le panier, masse conservée.
@@ -111,13 +111,15 @@ def test_suivre():
     r = _srv.cmd_saisir_outil({"outil": "brouette"})
     pl = r["snapshot"]["player"]
     vue = next(o for o in pl["outils"] if o["id"] == "brouette")
-    check("elle suit : 0 Vigueur, rien en main, 5 places",
+    check("elle suit : 0 Vigueur, rien en main, 12 places",
           r["result"]["applied"] and r["result"]["en_main"] is None and _vig(gs) == v
-          and vue["lieu"] == "suit" and pl["capacite_outils"] == 5 and OO.portes(gs, J) == [])
+          and vue["lieu"] == "suit" and pl["capacite_outils"] == 12 and OO.portes(gs, J) == [])
     for o in ("arrosoir", "secateur", "beche", "scie", "serpe"):
         OO.saisir(gs, J, o)
-    check("cinq outils portés, le sixième refusé",
-          len(OO.portes(gs, J)) == 5 and not _saisir_neuf(gs, "hache"))
+    neufs = [_saisir_neuf(gs, o) for o in ("hache", "greffoir", "coupe_branches", "pioche",
+                                           "grelinette", "broyeur")]
+    check("tous les outils du registre tiennent : onze, douze places",
+          all(neufs) and len(OO.portes(gs, J)) == 11 and OO.encombrement(gs, J) == 12)
     t = gs["tiles"][0]
     a = _srv.cmd_action({"verb": "arroser", "target": {"tile": t.tile_id, "x_cm": 60, "y_cm": 70}})
     obj = OO.objets(gs, J)["brouette"]
@@ -127,7 +129,7 @@ def test_suivre():
     for nom, fait in (("poser", OO.poser(gs, J, "brouette", 10, 10)),
                       ("ranger", OO.ranger(gs, J, "brouette"))):
         check(f"{nom} chargée : refus sans Vigueur", not fait[0] and _vig(gs) == v, fait[1])
-    for o in ("arrosoir", "scie", "serpe"):
+    for o in OO.portes(gs, J)[2:]:
         OO.poser(gs, J, o, 10, 10)
     ok, msg = OO.ranger(gs, J, "brouette", "atelier")
     check("vidée : rangée à l'Atelier, capacité 2", ok and OO.capacite(gs, J) == 2, msg)
@@ -176,11 +178,15 @@ def test_broyeur():
     check("tant qu'il est à bord, on ne la laisse pas", not OO.poser(gs, J, "brouette", 0, 0)[0])
     for o in ("secateur", "scie", "serpe"):
         OO.saisir(gs, J, o)
-    check("2 + 3 = plein", not OO.saisir(gs, J, "beche")[0] and OO.encombrement(gs, J) == 5)
     OO.poser(gs, J, "broyeur", px, py)
-    OO.saisir(gs, J, "beche")
-    check("une seule place libre : pas de broyeur",
-          OO.encombrement(gs, J) == 4 and not OO.saisir(gs, J, "broyeur")[0])
+    for o in ("beche", "arrosoir"):
+        OO.saisir(gs, J, o)
+    for o in ("hache", "greffoir", "coupe_branches", "pioche", "grelinette"):
+        _saisir_neuf(gs, o)
+    OO.poser(gs, J, "beche", px, py)
+    OO.objets(gs, J)["brouette"]["terre"] = {"sable": 30.0}   # deux pelletées
+    check("une seule place libre : pas de broyeur", OO.encombrement(gs, J) == 9
+          and OO.capacite(gs, J) == 10 and not OO.saisir(gs, J, "broyeur")[0])
     OO.ramasser_pour(gs, J, "broyer")
     check("l'automate fait de la place", OO.en_main(gs, J) == "broyeur"
           and OO.encombrement(gs, J) <= OO.capacite(gs, J))

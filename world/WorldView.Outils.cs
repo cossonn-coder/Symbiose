@@ -33,7 +33,7 @@ namespace Symbiose
 {
 	public partial class WorldView
 	{
-		private readonly record struct OutilLu(string Id, string Lieu, Vector2 MondeCm, string[] Etat, int Places = 1);
+		private readonly record struct OutilLu(string Id, string Lieu, Vector2 MondeCm, string[] Etat, int Places = 1, TerreLue Terre = null);
 
 		// Gestes qui coupent du bois (doc §4.1, vérifié au ③) : réglage « laisser / garder ».
 		private static readonly HashSet<string> GestesQuiCoupent = new() { "tailler", "couper", "abattre", "receper", "eteter" };
@@ -67,7 +67,7 @@ namespace Symbiose
 					Vector2 p = o["x_cm"].VariantType == Variant.Type.Nil ? Vector2.Zero
 						: new Vector2((float)o["x_cm"].AsDouble(), (float)o["y_cm"].AsDouble());
 					_outils[o["id"].AsString()] = new OutilLu(o["id"].AsString(), o["lieu"].AsString(), p, etat.ToArray(),
-						o.ContainsKey("places") ? o["places"].AsInt32() : 1);
+						o.ContainsKey("places") ? o["places"].AsInt32() : 1, LireTerre(o));
 				}
 			LireGestesOutils(pl);
 			LireCapaciteOutils(pl);
@@ -139,7 +139,7 @@ namespace Symbiose
 				n.Position = WorldToScreen(o.MondeCm.X, o.MondeCm.Y) - new Vector2(0f, leve);
 				n.ZIndex = ZObjet(o.MondeCm.X, o.MondeCm.Y);
 				n.PoserEtat(o.Etat);
-				if (o.Id == Brouette) n.PoserCharge(ChargeBrouette());
+				if (o.Id == Brouette) n.PoserCharge(ChargeBrouette(), OutilsPortes().Count, AspectTerre(o.Terre));
 			}
 		}
 
@@ -162,12 +162,13 @@ namespace Symbiose
 
 		/// <summary>Clic gauche : un outil au jardin sous la souris ? → le saisir.
 		/// RELIQUATS INVENTAIRE ① (R2, Q5) : outil en main = jamais de ramassage — un geste armé
-		/// s'applique là où l'on clique, même sur un outil posé (TryAction) ; pour ramasser, clic
+		/// s'applique là où l'on clique, même sur un outil posé (TryAction), sauf la bêche et la
+		/// terre de la brouette (WorldView.TerreBrouette.cs) ; pour ramasser, clic
 		/// droit (déséquiper) puis clic gauche. R1 : la saisie ACCEPTÉE arme le geste principal de
 		/// l'outil (ApresPriseOutil) ; refusée (« les mains pleines »), l'outil retombe (R4).</summary>
 		private bool ClicSurOutil(Vector2 canvas)
 		{
-			if (_gesteIndex >= 0) return false;
+			if (_gesteIndex >= 0) return BrouetteDeTerre(canvas) != null && ClicTerreBrouette();
 			OutilNode n = OutilJardinSous(canvas);
 			if (n == null) return false;
 			string id = n.Outil;

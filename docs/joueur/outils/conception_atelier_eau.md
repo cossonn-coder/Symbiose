@@ -30,7 +30,7 @@ le cliquer puis d'avoir l'effet. »
   `porte` rend ses gestes **armables directement depuis la palette** : armer le geste =
   l'outil passe « en main » parmi les portés, sans clic sur l'objet au sol.
 - **I2 Capacité bornée** : `CAPACITE_BASE` = 2 outils portés (main + ceinture), +1 avec un
-  **panier** (déjà construit à l'Atelier, D149 ③), +3 avec la **brouette** (sprint ④).
+  **panier** (déjà construit à l'Atelier, D149 ③), +10 avec la **brouette** (sprint ④ ; 3 jusqu'au 2026-12-31, « une brouette a dix places », Nico).
   Plein → ramasser un outil de plus est refusé sans Vigueur, message « les mains
   pleines » ; le joueur choisit quoi poser.
 - **I3 Plus aucun reposé automatique.** Changer de geste ne repose plus rien. **Poser**
@@ -195,6 +195,6 @@ Pont : un bump de `ENGINE_VERSION` par sprint qui touche le protocole (0.6.35 au
 
 ## 11. Placeholders de calibrage F5
 
-Capacité 2 (+1 panier, +3 brouette) ; `USAGE_MIN` 30 ; `N_PERCHES` 6 ; coût Atelier 40 ;
+Capacité 2 (+1 panier, +10 brouette) ; `USAGE_MIN` 30 ; `N_PERCHES` 6 ; coût Atelier 40 ;
 chantier 3 semaines ; récupération 50 % ; arrosoir 4 doses ; tonne 200 L, seuil de gel
 80 % ; plessis porosité 0,5. Tous à juger au F5.

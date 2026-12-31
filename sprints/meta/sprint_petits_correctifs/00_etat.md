@@ -1,5 +1,5 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 04 c et 05 codés le 2026-12-31.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 à 05 codés le 2026-12-31, reste le 06.**
 
 | Tronçon | Golden | État |
 |---|---|---|
@@ -9,12 +9,12 @@
 | `04_trou_moteur.md` | inchangé, vérifié | **codé**, un critère de vitesse à moitié tenu, F5 à la fin du sprint |
 | `04b_mare_et_cure.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `04c_deplacer_la_terre.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
-| `04d_terre_dans_la_brouette.md` | inchangé | à faire |
+| `04d_terre_dans_la_brouette.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `05_vue_clic.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
 | `06_vue_trou_et_arbre.md` | inchangé | à faire |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`04d_terre_dans_la_brouette.md`** (lire « Pour le 04d » du 04 c), puis `06_vue_trou_et_arbre.md` (lire aussi « Pour le 06 » des tronçons 03, 04, 04 b, 04 c et 05). Les deux questions du 04 sont tranchées par Nico et codées au 04 b. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`06_vue_trou_et_arbre.md`** (lire aussi « Pour le 06 » des tronçons 03, 04, 04 b, 04 c, 04 d et 05). Les deux questions du 04 sont tranchées par Nico et codées au 04 b. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -130,6 +130,19 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Pour le 04d** : (1) dans `sim/coup_de_beche.py`, prendre (`_refus_de_prendre`, `_pelletee_cm`) et poser (`_refus_de_poser`, `_poser`) ne se connaissent pas : la brouette remplace l'une ou l'autre moitié. `_poser` prend des cm, d'où qu'ils viennent. (2) `porter_pelletee` déterre et porte les graines vers l'arrivée : à la brouette, il faut un autre lieu pour elles. (3) Pont : `target` = le tas, `params` = l'arrivée. (4) Vue : `_grabbedTas` = la source ; `PrendrePelletee` et `ResoudreVerser` sont les deux clics. La brouette passe AVANT `TryAction` dans `WorldView.Controls.cs`, mais `ClicSurOutil` rend la main dès qu'un geste est armé. (5) `ResoudreVerser` refuse une autre tuile : à garder pour la bêche seule. (6) `ActionDispatch.cs` est à 298 lignes de code, `Hud.cs` à 313 : passer par un fichier à part.
 - **Pour le 06** : (1) dessiner les tas depuis `tas_de_terre` = `{tuile: [[r, c, cm], …]}`, au dixième, clé absente sans tas. `r_tas, c_tas` de `trous` ne sert plus qu'au message. (2) `altitude` contient déjà le tas : le bloc monte, il manque l'aspect de terre meuble. (3) Un tas peut être dans la mare, ou loin de tout trou. (4) La trace `creuser` (cercle de mottes) reste autour d'un trou rebouché jusqu'à six semaines.
 - **Tests** : `tests/test_tas_de_terre.py` neuf, 40 sur 40 ; `test_trou_beche.py` 46 sur 46 ; `test_mare_agrandie.py` 23 sur 23 ; pont 528 sur 528. `dotnet build` sans avertissement. `--trou` (étendu aux deux clics, `WorldView.BancPelletee.cs`) et `--clic` verts. 227 modules de `tests/` et `tests/bancs/` lancés, sauf `test_epaisseur_500ans` : les six échecs d’avant et `diag_morts_field`, les mêmes qu'au commit précédent, rejoués côte à côte ; aucun nouveau.
+
+## Tronçon 04 d, fait (2026-12-31)
+- **Fait** : `sim/terre_brouette.py` neuf (charger, vider, refus) ; la charge vit sur l'objet brouette, `terre` = `{sorte: cm}`, absente sans terre ; `BONUS_CAPACITE` = 10, moins une place par pelletée (`sim/brouette.py`). Verbe `porter_terre` : `params` `{vers: "brouette"}` ou `{depuis: "brouette"}`, `target` reste la parcelle du jardin. Pont 0.6.70. Vue : `world/WorldView.TerreBrouette.cs`, `visuals/OutilNode.Terre.cs`. Golden inchangé.
+- **À l'écran** : `creuser` armé, un tas puis la brouette = chargée ; la brouette puis une parcelle de n'importe quelle tuile = versée. Le survol allume la brouette et le bandeau dit le mélange (« deux parts de sable, une de terre »). Sa case, au bout de l'inventaire, se clique pareil et le dit au survol. Brouette vide et bêche vide : le clic creuse derrière elle, comme avant.
+- **Le broyeur ne va que dans la caisse** : avec lui, huit pelletées. Compter seulement les places d'inventaire en aurait laissé neuf, donc onze places dans une brouette de dix. Un outil, lui, peut rester sur soi : avec la seule bêche, dix pelletées entrent.
+- **Effet de bord, à dire à Nico** : 2 + 10 = 12 places, exactement ce que prennent les onze outils du registre. Avec une brouette sans terre, on ne choisit donc plus ses outils, on les a tous ; « les mains pleines » n'arrive plus.
+- **Prix** : charger et verser coûtent chacun une pelletée (15 de Vigueur, atténué par la maîtrise). Le kickoff ne le disait pas ; à confirmer au F5. Les brancards fatiguent au chargement seulement : ~500 pelletées [calcul, sans la pourriture, bois moyen].
+- **Brancards cassés** : elle ne se charge plus et, tant qu'elle a de la terre, ne suit plus les gestes ; on la vide à moins de 4 m. Reste possible : la poser ailleurs à la main, terre comprise, comme avant pour une brouette cassée.
+- **Écart, taille** : `WorldView.ActionDispatch.cs` passait à 302 lignes ; l'envoi d'un geste au pont en sort (`WorldView.EnvoiGeste.cs`), sans changement.
+- **Limites** : (1) versé, le mélange monte le relief et rien d'autre ; repris, il est de la sorte de sa nouvelle tuile. Dette à ouvrir à la clôture. (2) Dans la pièce de l'atelier, la brouette rangée est dessinée sans sa terre. (3) Au-delà de trois outils, la caisse en montre une seconde brassée, pas un dessin par outil. (4) À peine prise dans un bâtiment, elle n'est au sol qu'après un premier geste : d'ici là, cliquer sa case.
+- **À l'œil** : aucun cas de la caisse ne se confond, sauf deux parts de sable et une de terre, très proche du sable seul ; les mots tranchent.
+- **Tests** : `tests/test_terre_brouette.py` neuf, 57 sur 57 ; `test_brouette.py` 41 sur 41, quatre attentes passées de 5 à 12 places ; `test_tas_de_terre.py` 40, `test_trou_beche.py` 46, `test_mare_agrandie.py` 23 ; pont 528 sur 528. 230 modules de `tests/` et `tests/bancs/` lancés, sauf `test_epaisseur_500ans` : les six échecs d’avant et `diag_morts_field`, sorties identiques au commit précédent, aucun nouveau. `dotnet build` sans avertissement. Bancs `--brouette` (étendu, `WorldView.BancTerreBrouette.cs`), `--trou` et `--clic` verts.
+- **Pour le 06** : (1) un tas peut maintenant naître sur n'importe quelle tuile, loin de tout trou, et monter haut : dix pelletées font 150 cm, mais le relief s'arrête à 60, le surplus est refusé. (2) `AspectTerre` (`WorldView.TerreBrouette.cs`) donne la couleur d'une terre d'après `CouleurSol` ; un tas au sol prend celle de sa tuile, même s'il vient d'un mélange. (3) `terre_motteuse` (`StructuresSplats.Surface`) rend bien la terre meuble : la même matière irait au tas. (4) Bêche armée, la brouette prend le clic avant le trou et le tas qu'elle couvre.
 
 ## Tronçon 05, fait (2026-12-31)
 - **Fait** : `world/WorldView.PointSol.cs` neuf. La souris donne deux points : `PointSol` (`_sourisSol`), la terre dessinée ; `ScreenToWorld` (`_sourisMonde`), inchangé, pour ce qui est dessiné au niveau 0. `TrouSousLaBeche` s'en sert à la place de son propre test. Vue seule : golden `5c8dec87…`, pont inchangé.

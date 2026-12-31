@@ -45,12 +45,13 @@ namespace Symbiose
 		/// <summary>2e clic : la parcelle d'arrivée. Hors cible, on le dit et la terre reste en main.</summary>
 		private bool ResoudreVerser(Vector2 sol, GDict prms, out GDict target)
 		{
+			if (_grabbedTerre) return ResoudreVerserBrouette(sol, prms, out target);
 			target = null;
 			var (deTuile, deR, deC) = _grabbedTas.Value;
 			if (!FindPlot(sol, out string tuile, out int r, out int c))
 			{ RefusDeuxTemps("verser : aucune parcelle ici (chemin/maison)"); return false; }
 			if (tuile != deTuile)
-			{ RefusDeuxTemps("verser : à la bêche, la terre reste sur la tuile du tas"); return false; }
+			{ RefusDeuxTemps("verser : à la bêche, la terre reste sur la tuile du tas ; plus loin, il faut la brouette"); return false; }
 			if (r == deR && c == deC)
 			{ RefusDeuxTemps("verser : elle vient de là, choisissez une autre parcelle"); return false; }
 			target = new GDict { ["tile"] = tuile, ["r"] = deR, ["c"] = deC };
@@ -63,15 +64,19 @@ namespace Symbiose
 		/// <summary>Chaque image (UpdateCurseur) : le bandeau suit quand on entre sur un tas ou en sort.</summary>
 		private void SuivreTasVise()
 		{
-			bool creuse = _gesteIndex >= 0 && Gestes[_gesteIndex].Verb == "creuser" && _grabbedTas == null;
+			bool brouette = BrouetteOffreTerre && (_survolSale ? BrouetteDeTerre(_sourisCanvas) != null : _brouetteVisee);
+			bool creuse = BecheArmee && _grabbedTas == null && !_grabbedTerre && !brouette;
 			bool vise = creuse && (_survolSale ? FindPlot(_sourisSol, out string t, out int r, out int c) && TasEn(t, r, c) : _tasVise);
-			if (vise == _tasVise) return;
+			if (vise == _tasVise && brouette == _brouetteVisee) return;
 			_tasVise = vise;
+			_brouetteVisee = brouette;
 			UpdateActionHud();
 		}
 
 		private string RappelCreuser() =>
-			_grabbedTas != null ? " : terre en main → cliquez où la verser"
+			_grabbedTas != null && _brouetteVisee ? " : la brouette → cliquez pour y mettre la terre"
+			: _grabbedTas != null || _grabbedTerre ? " : terre en main → cliquez où la verser"
+			: _brouetteVisee ? $" : la brouette ({TerreBrouette.Mots}) → cliquez pour en prendre une pelletée"
 			: _tasVise ? " : un tas → cliquez pour prendre une pelletée" : "";
 	}
 }

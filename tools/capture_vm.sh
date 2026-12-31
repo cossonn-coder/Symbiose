@@ -110,9 +110,9 @@
 #         simulé PAR objet, puis au vrai pont « Prendre » / « Ranger ici » pour chaque outil et le
 #         bâtiment vu dehors ; verdicts `[BancPiece]` dans godot.log (ÉCHEC → code de sortie 1), images
 #         DOSSIER/piece_LIEU_*.png ; SANS Movie Maker — D185 (ex. -b full --interieur abri)
-#     --brouette  BANC DE LA BROUETTE : montée, prise, menée, chargée, laissée au vrai pont, puis blocs forgés
+#     --brouette  BANC DE LA BROUETTE : montée, prise, menée, chargée (outils, broyeur, terre), laissée au vrai pont, puis blocs forgés
 #         (vide, outils, broyeur, brancards cassés) aux 4 vues ×4 et ×8 et inventaires ; verdicts
-#         `[BancBrouette]` (ÉCHEC → code 1), images DOSSIER/brouette_*.png ; SANS Movie Maker — BROUETTE ②
+#         `[BancBrouette]` (ÉCHEC → code 1), images DOSSIER/brouette_*.png et terre_*.png ; SANS Movie Maker — BROUETTE ②
 #         (ex. -b full --brouette)
 #     --eau  BANC DE L'EAU DE L'ARROSOIR : arroser jusqu'à vide, remplir au puits et à la rivière par de vrais
 #         clics au vrai pont, puis le puits aux 4 vues ×2, ×4, ×8 ; verdicts `[BancEau]` (ÉCHEC → code 1), images
