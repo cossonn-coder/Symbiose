@@ -2,10 +2,13 @@
 
 Graine 42, tuile O (terre), palier ×8. La pluie tombe en semaine 13 (3 semaines après
 l'ouverture), puis il fait beau jusqu'à la semaine 16 :
-    tools/capture_vm.sh -b full -S 42 -z 8 -c 275,1000 -w 3 -n 40 -f 10 -o DOSSIER_A
-    tools/capture_vm.sh -b full -S 42 -z 8 -c 275,1000 -w 6 -n 40 -f 10 -o DOSSIER_B
+    tools/capture_vm.sh -b full -S 42 -z 8 -c 275,1000 -w 3 -n 40 -f 10 -x Weather -o DOSSIER_A
+    tools/capture_vm.sh -b full -S 42 -z 8 -c 275,1000 -w 6 -n 40 -f 10 -x Weather -o DOSSIER_B
     python3 -B image_sol.py DOSSIER_A/frame00000039.png DOSSIER_B/frame00000039.png
-Le toit sert de témoin : la pluie et la brume voilent toute l'image, pas seulement le sol.
+Une capture après l'autre, et vérifier que chaque dossier a bien ses 40 images.
+La couche de pluie et de brume est masquée des deux côtés (`-x Weather`, DEC-67) : son voile
+gris éclaircit les tons sombres et cache l'écart du sol. Le toit sert de témoin : il ne doit
+presque pas bouger, sinon c'est l'éclairage de l'image qui a changé, pas le sol.
 Si le temps qu'il fait change avec l'epic, reprendre une autre pluie suivie de trois semaines
 sèches (`weather` du snapshot), et vérifier à l'œil que les zones tombent sur du sol nu.
 (PNG lu avec la bibliothèque standard : ni numpy ni PIL sur cette machine.)

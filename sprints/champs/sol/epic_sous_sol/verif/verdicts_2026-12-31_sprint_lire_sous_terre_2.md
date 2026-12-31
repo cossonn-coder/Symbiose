@@ -61,3 +61,9 @@ Tout est comme attendu.
 **Mesure mal posée, preuve de l'orchestrateur** (13:12) : l'image « juste après la pluie » est prise sous la pluie, à travers son voile gris, qui éclaircit les tons sombres et laisse le toit, gris moyen, inchangé : le témoin ne le voyait pas. Même scène, couche `Weather` masquée des deux côtés (`capture_vm.sh -x Weather`) : 46,8 et 37,6 % plus sombre mouillé, toit +1,1 % [mêmes zones, graine 42]. Voir DEC-67. À reprendre par un testeur neuf : EX-15 seule.
 
 **Écart de vitesse, EX-2** : 1,10 sur la dixième année cette fois, 1,24 et 1,14 aux passes d'avant : la mesure varie d'une passe à l'autre, le moteur n'a pas changé entre-temps.
+
+## EX-15 reprise par un testeur neuf, 13:20
+**Sur image, EX-15 : passe.** `images/ex15_lire_sous_terre_3_apres_pluie.png` puis `images/ex15_lire_sous_terre_3_trois_semaines_apres.png`, couche de pluie masquée : 44,8 et 37,6 % plus sombre mouillé, toit +1,1 % [2 zones, graine 42]. Mesure jugée honnête.
+**Réserve du testeur** : le masque n'existe pas en jeu. Sous la pluie, Nico n'a que 14,8 et 3,7 % ; une semaine après, sans masque, 9,0 et -2,4 % dans ces zones, déjà sèches, la terre plus haut dans l'image restant sombre [à l'œil] (`images/ex15_lire_sous_terre_3_une_semaine_apres_sans_masque.png`). À lui montrer avec DEC-67.
+
+**Conclusion : conforme.** 47 passent, 3 attendent Nico (EX-26 déjà validée le 31/12, EX-43, EX-44).
