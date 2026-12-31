@@ -39,7 +39,7 @@ from sim.recolte_fiches import FICHES
 CLE = "reserve"
 FRAIS, QUI_SECHE, SECHE, GATE = "frais", "qui_seche", "seche", "gate"
 
-# --- Placeholders de calibrage (④) ------------------------------------------------
+# --- Gardés après le banc (④, `tools/banc_recolte.py`) ------------------------------------------------
 SECHAGE_SEMAINES = 3          # d'un organe frais à un organe sec
 GARDE_SECHE = 40              # semaines qu'un organe sec se garde
 NOURRIT_SECHE = 0.8           # ce qu'il nourrit encore, en part du frais
@@ -103,6 +103,11 @@ def duree(lot: dict) -> int | None:
     if lot["etat"] == FRAIS:
         return FICHES[lot["espece"]].garde
     return {QUI_SECHE: SECHAGE_SEMAINES, SECHE: GARDE_SECHE}.get(lot["etat"])
+
+
+def reste(lot: dict, semaine: int) -> int:
+    """Semaines avant que le lot change d'état. Pas pour un gâté, qui n'en change plus."""
+    return duree(lot) - (semaine - lot["depuis"])
 
 
 def fraicheur(lot: dict, semaine: int) -> float:

@@ -100,6 +100,8 @@ from sim.traces_sol import traces_par_tuile
 from .vent_pont import wind_block, abri_facteur
 from .quatre_feuilles_pont import marquer_quatre_feuilles
 from .taille_pont import marquer_taille
+from .recolte_pont import PLACES_DE_BRIN   # récolte gardée ④ (0.6.71)
+from .reserve_pont import bloc_reserve     # récolte gardée ④ (0.6.71), en mots
 from .accroche_pont import marquer_accroche
 from .eau_pont import marquer_eau, marquer_eau_pot   # trois profondeurs ⑤ (0.6.52)
 from .mineraux_pont import marquer_pourpre   # nourriture et racines ④ (0.6.55)
@@ -659,6 +661,7 @@ class SerializeMixin:
                            "etabli": bloc_etabli(gs, player),       # intérieur atelier ① (0.6.45)
                            "mains": bloc_mains(gs, player),         # mini-jeux ① (0.6.46)
                            "tonnes": bloc_tonnes(gs, player),       # tonne à eau ① (0.6.49)
+                           "reserve": bloc_reserve(gs, player), "places_de_brin": PLACES_DE_BRIN,
                            "boite": BAL.bloc_boite(gs, player),     # ④ (0.6.33)
                            **bloc_instruments(gs, player)},
                 "perf": perf,

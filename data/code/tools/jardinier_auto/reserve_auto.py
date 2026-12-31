@@ -20,7 +20,7 @@ from sim.recolte_fiches import FICHES
 from .impasses import SANS_BAC
 from .trace import consigner, entree, entree_impasse
 
-# --- Placeholders de calibrage (④) ------------------------------------------------
+# --- Gardés après le banc (④, `tools/banc_recolte.py`) ------------------------------------------------
 FAIM_NETTE = 0.5          # faim [0, 1] à partir de laquelle il mange, et où il s'arrête
 PART_AVANT_SECHER = 0.5   # part de la garde écoulée à partir de laquelle il fait sécher
 
@@ -60,11 +60,6 @@ def _porter_le_gate(game_state, player, semaine) -> None:
         _jouer(game_state, player, semaine, lot, G.COMPOST, GATE, lot["nombre"])
 
 
-def _reste(lot, semaine) -> int:
-    """Semaines avant que le lot, frais ou séché, se gâte."""
-    return reserve.duree(lot) - (semaine - lot["depuis"])
-
-
 def _manger(game_state, player, semaine) -> None:
     """Mange jusqu'à ne plus avoir nettement faim, ce qui va se gâter d'abord. Rien d'amer ni
     de toxique : le goût est écrit sur le lot, et l'automate n'est pas là pour goûter."""
@@ -74,7 +69,7 @@ def _manger(game_state, player, semaine) -> None:
     bons = [l for l in reserve.lots(game_state, player)
             if G.refus(game_state, l, G.MANGER) is None
             and gout.cause(FICHES[l["espece"]].gout, l["gout"]) is None]
-    for lot in sorted(bons, key=lambda l: (_reste(l, semaine), l["id"])):
+    for lot in sorted(bons, key=lambda l: (reserve.reste(l, semaine), l["id"])):
         pris = 0
         while corps["faim"] >= FAIM_NETTE and lot["nombre"] > 0:
             G.manger_reserve(game_state, player, lot["id"])
@@ -87,7 +82,7 @@ def _va_se_perdre(lot, semaine) -> bool:
     """Le lot frais est dans la seconde moitié de sa garde, ou sera gâté la semaine prochaine :
     un brin ne se garde qu'une semaine, il n'a pas de seconde moitié."""
     return (semaine - lot["depuis"] >= PART_AVANT_SECHER * reserve.duree(lot)
-            or _reste(lot, semaine) <= 1)
+            or reserve.reste(lot, semaine) <= 1)
 
 
 def _secher(game_state, player, semaine) -> None:

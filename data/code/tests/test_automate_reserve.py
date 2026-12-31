@@ -321,7 +321,8 @@ def test_comptes():
     gs["vigueur"][J]["corps"]["faim"] = 0.0
     JardinierAutomate(BRIDE).jouer_tick(engine)
     check("compost et séchage payés, l'effort du joueur intact",
-          V.ensure_player(gs, J)["courante"] == avant - 1.0
+          abs(V.ensure_player(gs, J)["courante"]
+              - (avant - G.EFFORT[G.COMPOST] - G.EFFORT[G.SECHER])) < 1e-9
           and gs["vigueur"][J]["corps"]["effort"] == 7.0)
     V.ensure_player(gs, J)["courante"] = 0.0
     _lot(gs, "menthe", 2)

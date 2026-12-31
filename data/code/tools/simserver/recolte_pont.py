@@ -9,14 +9,23 @@ où cela va, et on compte les pièces pour les quêtes.
 """
 from __future__ import annotations
 
+from plants.catalogue import PERENNIAL_CATALOGUE, PLANT_CATALOGUE
 from sim import actions as A
 from sim import quetes as Q
 from sim.actions import recolte as R
 from sim.recolte_fiches import MOISSON
 
-# Un compte dit en mots (philo #5) : borne haute exclue → mots.
-_COMPTES = ((7, "quelques"), (16, "une bonne dizaine de"), (60, "un plein panier de"))
-_AU_DELA = "des paniers entiers de"
+# Récolte gardée ④ (0.6.71) : combien de places de brin porte un pied, par espèce (nom de
+# classe, comme les plantes du snapshot). Constant : une fois par snapshot, pas par plante.
+PLACES_DE_BRIN = {cls.__name__: R.FICHES[cle].brins
+                  for cle, cls in {**PLANT_CATALOGUE, **PERENNIAL_CATALOGUE}.items()
+                  if R.FICHES[cle].organe == R.BRIN}
+
+# Un compte dit en mots (philo #5) : borne haute exclue → mots, et niveau du contenant
+# dessiné sur l'étagère (④). Une seule table : l'image et la phrase ne se contredisent pas.
+_COMPTES = ((7, "quelques", "peu"), (16, "une bonne dizaine de", "moyen"),
+            (60, "un plein panier de", "plein"))
+_AU_DELA = ("des paniers entiers de", "plein")
 
 _REFUS = {
     R.R_RIEN: "rien à cueillir sur cette plante",
@@ -48,13 +57,21 @@ def phrase_refus(plant, raison: str) -> str:
     return f"{plant.name} : {_REFUS[raison]}"
 
 
+def _palier(nombre: int) -> tuple[str, str]:
+    return next(((mot, niveau) for borne, mot, niveau in _COMPTES if nombre < borne), _AU_DELA)
+
+
 def pieces_en_mots(espece: str, nombre: int) -> str:
     """« une pomme », « quelques pommes », « une bonne dizaine de noix »…"""
     f = R.FICHES[espece]
     if nombre == 1:
         return f.un
-    mot = next((m for borne, m in _COMPTES if nombre < borne), _AU_DELA)
-    return f"{mot} {f.plusieurs}"
+    return f"{_palier(nombre)[0]} {f.plusieurs}"
+
+
+def niveau_de(nombre: int) -> str:
+    """Remplissage du contenant : `peu`, `moyen` ou `plein`."""
+    return _palier(nombre)[1]
 
 
 def _phrase_prise(prise) -> str:

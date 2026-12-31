@@ -22,6 +22,7 @@
 #
 # Usage (depuis data/code/) :
 #   python3 -m tools.verif_pont_identique --sortie F [--semaines W] [--seed S] [--gc on|off]
+#       [--sans CLE …]   clés neuves de `player` à retirer avant l'empreinte
 #   puis : diff F_avant F_apres
 
 from __future__ import annotations
@@ -31,13 +32,13 @@ import json
 from collections import Counter
 
 
-def _sans_perf(rep: dict) -> dict:
+def _comparable(rep: dict, sans=()) -> dict:
     """La réponse sans le bloc `perf` du snapshot (durée du tick, pic RSS : des
-    mesures d'instrument, différentes à chaque processus par nature)."""
-    snap = rep.get("snapshot")
-    if isinstance(snap, dict) and "perf" in snap:
-        rep = dict(rep, snapshot={k: v for k, v in snap.items() if k != "perf"})
-    return rep
+    mesures d'instrument, différentes à chaque processus par nature), ni les clés
+    `sans` de `player` (celles qu'un changement de protocole vient d'ajouter)."""
+    snap = {k: v for k, v in rep["snapshot"].items() if k != "perf"}
+    snap["player"] = {k: v for k, v in snap["player"].items() if k not in sans}
+    return dict(rep, snapshot=snap)
 
 
 def _sha(obj) -> str:
@@ -52,6 +53,8 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=1521550718)
     ap.add_argument("--gc", choices=("on", "off"), default="on",
                     help="réglage du ramasse-miettes du serveur (gc_pont)")
+    ap.add_argument("--sans", nargs="*", default=[], metavar="CLE",
+                    help="clés neuves de `player` à ignorer")
     a = ap.parse_args()
 
     from tools.simserver import gc_pont
@@ -71,7 +74,8 @@ def main() -> int:
             gs = srv.engine.game_state
             pops = Counter(p.plant_class.__name__ for t in gs["tiles"]
                            for p in t.plants if p.is_alive)
-            out.write(f"{gs['week'] - 1} {_sha(_sans_perf(rep))} {_sha(_sans_perf(complet))} "
+            out.write(f"{gs['week'] - 1} {_sha(_comparable(rep, a.sans))} "
+                      f"{_sha(_comparable(complet, a.sans))} "
                       f"{json.dumps(sorted(pops.items()), separators=(',', ':'))}\n")
             out.flush()
     print(f"{a.semaines} semaines écrites dans {a.sortie}")

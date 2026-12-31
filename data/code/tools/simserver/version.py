@@ -1288,7 +1288,18 @@ from __future__ import annotations
 #       prises, `libre` = places qui restent dans la caisse, `mots` = le mélange dit en clair.
 #       `capacite_outils` : +10 avec la brouette (au lieu de +3), moins une par pelletée.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.70"
+# 0.6.71 (RÉCOLTE GARDÉE ④) : `player.reserve` = les contenants de l'étagère, [] sans récolte :
+#       {id, espece (nom de classe), organe (fruit|brin|pied|moisson), etat (frais|avance|
+#       qui_seche|seche|gate), niveau (peu|moyen|plein), texte, verbes, refus}. Un contenant
+#       réunit les lots de même espèce et de même état ; `id` = celui à renvoyer. `verbes` = ce
+#       qui est possible, `refus` = {verbe: pourquoi pas, en mots}.
+#       Commande `reserve {verbe: manger|secher|graines|compost, lot: id}` → même réponse que
+#       `saisir_outil`. `manger` et `graines` prennent une pièce, les deux autres tout le contenant.
+#       Plante : `brins_pris` = [places de brin vides], clé absente si aucune ;
+#       `player.places_de_brin` = {nom de classe: nombre de places}, constant. `recolter` et
+#       `manger` acceptent `target.brin` depuis le ①, `target.fruit` aussi.
+#       Journal de l'automate : ligne `geste` avec `nombre` (③). Golden neutre.
+ENGINE_VERSION = "0.6.71"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

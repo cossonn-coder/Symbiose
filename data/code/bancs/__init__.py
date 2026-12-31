@@ -48,6 +48,7 @@ from . import deux_terres as _deux_terres
 from . import racines as _racines
 from . import reseaux as _reseaux
 from . import releve as _releve
+from . import recolte_gardee as _recolte_gardee
 
 BANCS = {
     "secheresse_sable": secheresse_sable,
@@ -134,6 +135,8 @@ BANCS = {
     # relève des vivaces ⑤ : la touffe qui passe l'allée ; ce que mange chaque ravageur.
     "touffes_allee": _releve.touffes_allee,
     "menu_ravageurs": _releve.menu_ravageurs,
+    # récolte gardée ④ (D137) : un pied mûr par organe, un bac, une réserve garnie.
+    "recolte_gardee": _recolte_gardee.recolte_gardee,
 }
 
 # Hook POST-INIT par banc (palette de gestes ⑤) : callback OPTIONNEL `(game_state,
@@ -202,7 +205,9 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "souches_arbres": _reseaux.post_init,
                   # relève des vivaces ⑤ : pas d'herbes sauvages.
                   "touffes_allee": _releve.post_init,
-                  "menu_ravageurs": _releve.post_init}
+                  "menu_ravageurs": _releve.post_init,
+                  # récolte gardée ④ : fruits mûris, appentis et réserve posés.
+                  "recolte_gardee": _recolte_gardee.post_init}
 
 # PLAN DE TEST par banc (gestes lisibles ⑤, `plan_test.py`) : liste ordonnée
 # `(verbe, cible[, cible2])` que la vue déroule comme des clics du joueur (touche B).
@@ -290,7 +295,8 @@ BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
                     "moutarde_ble_couvert": _reseaux.SEMAINE_COUVERT,
                     "souches_arbres": _reseaux.SEMAINE_ARBRES,
                     # relève des vivaces ⑤ : fin mai, le basilic ne gèle plus.
-                    "menu_ravageurs": _releve.SEMAINE_MENU}
+                    "menu_ravageurs": _releve.SEMAINE_MENU,
+                    "recolte_gardee": _recolte_gardee.SEMAINE}
 
 # WARMUP F5 par banc (niche thermique ⑤) : semaines que la vue simule avant le premier
 # dessin, à la place de son défaut (`WorldView.WarmupWeeks`, 12). Le pont le renvoie à
@@ -314,7 +320,9 @@ BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
                "moutarde_ble_couvert": 0, "souches": 0,
                "souches_arbres": 0,
                # relève des vivaces ⑤ : on bêche avant la première pousse ; idem, on compte.
-               "touffes_allee": 0, "menu_ravageurs": 0}
+               "touffes_allee": 0, "menu_ravageurs": 0,
+               # récolte gardée ④ : les fruits mûrs et les fraises de la semaine.
+               "recolte_gardee": 0}
 
 
 def banc_categorie(nom: str) -> str:

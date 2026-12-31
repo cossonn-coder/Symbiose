@@ -15,7 +15,7 @@ Quatre organes, et « rien » :
 (le poivron n'a pas de squelette pour les porter). Le brin donne le même geste au joueur
 sans toucher au tick ; de vrais fruits comptés sont une dette à part.
 
-Tous les nombres sont des PLACEHOLDERS, à régler au tronçon ④ du sprint (banc de récolte).
+Nombres passés au banc de récolte (`tools/banc_recolte.py`, tronçon ④ du sprint).
 L'effort et la valeur des FRUITS ne sont pas ici : ils viennent de `sim/nourriture.py`.
 
 Module de DONNÉES : aucun effet de bord, zéro RNG.
@@ -43,12 +43,15 @@ class FicheRecolte(NamedTuple):
     gout: str = "feuille"     # quel goût de la plante : gène `appetence_<gout>`
 
 
-# --- Placeholders de calibrage (④) ------------------------------------------------
+# --- Réglés au banc (④, `tools/banc_recolte.py`) ; le ressenti reste à juger en jeu ---
+# 📖 La terre du jardin ne donne qu'un quart de sa pleine valeur à un organe (`qi_local`
+# ~0,25 [sol du monde full, 2 seeds]) : une fiche qui ne nourrirait que trois fois son effort
+# ferait perdre de la Vigueur à qui cueille. Le bon ordre de grandeur est six à dix fois.
 EFFORT_BRIN = 0.05
 GARDE_BRIN = 1
 GARDE_FRUIT_BRIN = 3          # poivron, haricot, myrtille
-EFFORT_PIED = 0.5             # tirer une carotte : la terre résiste un peu
-EFFORT_MOISSON = 1.0          # faucher et lier un pied de céréale
+EFFORT_PIED = 0.15            # tirer une carotte : la terre résiste un peu
+EFFORT_MOISSON = 0.3          # faucher et lier un pied de céréale
 NOURRIT_GRAINS = 3.0
 
 
@@ -90,8 +93,8 @@ FICHES: dict[str, FicheRecolte] = {
     "poivron":  _brin("un poivron", "poivrons", 4, "mature", effort=0.15, nourrit=1.2,
                       garde=GARDE_FRUIT_BRIN, gout="fruit"),
     "haricot":  _brin("une gousse de haricot", "gousses de haricot", 12, "mature",
-                      effort=0.03, nourrit=0.3, garde=GARDE_FRUIT_BRIN, gout="fruit"),
-    "myrtille": _brin("une myrtille", "myrtilles", 20, effort=0.02, nourrit=0.1,
+                      effort=0.02, nourrit=0.3, garde=GARDE_FRUIT_BRIN, gout="fruit"),
+    "myrtille": _brin("une myrtille", "myrtilles", 20, effort=0.02, nourrit=0.15,
                       garde=GARDE_FRUIT_BRIN, gout="fruit"),
     # Aromates et feuilles
     "basilic":   _brin("un brin de basilic", "brins de basilic", 8),

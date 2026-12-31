@@ -8,8 +8,8 @@
 |---|---|---|
 | ① prendre pour de vrai | `01_prendre.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
 | ② la réserve vit | `02_reserve.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
-| ③ l'automate sait faire | `03_automate.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, à commiter |
-| ④ pont, banc, calibrage | `04_pont_banc.md` | à faire |
+| ③ l'automate sait faire | `03_automate.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
+| ④ pont, banc, calibrage | `04_pont_banc.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, pont 0.6.71, à commiter |
 | ⑤ étagères en splats | `05_etageres_splats.md` | à faire |
 | ⑥ vue Godot, F5 | `06_vue_f5.md` | à faire |
 
@@ -273,7 +273,95 @@ Les bancs d'objectifs n'ont pas eu à changer : au palier 0, une récolte vaut u
 
 **Ce que le joueur perd avec le ③** : rien n'est débranché. À savoir : un automate BRIDE mange la réserve du joueur, comme prévu au doc §3.5 (« il mange aussi dans la réserve »).
 
+## Tronçon ④ — fait le 2026-12-31
+**Code neuf** : `tools/simserver/reserve_pont.py` (contenants, commande `reserve`), `tools/banc_recolte.py` (mesure), `bancs/recolte_gardee.py` (banc F5), `tests/test_reserve_pont.py`.
+Branchements : `serialize.py` [394 lignes de code pur], `server.py`, `taille_pont.py` (`brins_pris`), `recolte_pont.py` (places, niveaux), `verif_pont_identique.py` (option `--sans`). Aucun C# : la liste des
+bancs vient du serveur, et la version du pont n'est écrite qu'en Python.
+
+### Contrat du pont 0.6.71, pour ⑤ et ⑥
+`snapshot.player.reserve` : liste de **contenants**, `[]` sans récolte. Un contenant réunit les lots de même espèce et de même état ; ordre fixe, par espèce puis par état.
+```json
+{"id": 2, "espece": "AppleTree", "organe": "fruit", "etat": "frais", "niveau": "plein",
+ "texte": "un plein panier de pommes, en pleine fraîcheur",
+ "verbes": ["manger", "secher", "compost"],
+ "refus": {"graines": "une graine d'arbre : tu ne sais pas encore la semer"}}
+```
+| Clé | Valeurs |
+|---|---|
+| `id` | le lot du contenant qui se gâtera le premier. À renvoyer tel quel. Il CHANGE quand ce lot est fini : relire le snapshot, ne pas le garder comme identité (l'identité stable est `espece` + `etat`) |
+| `espece` | nom de classe, comme `plants[].species` : la vue y retrouve la teinte |
+| `organe` | `fruit`, `brin`, `pied`, `moisson` |
+| `etat` | `frais`, `avance` (la fraîcheur baisse), `qui_seche`, `seche`, `gate` |
+| `niveau` | `peu` (moins de 7 pièces), `moyen` (7 à 15), `plein` (16 et plus) ; même table que les mots |
+| `texte` | phrase entière, quantité comprise ; à afficher telle quelle |
+| `verbes` / `refus` | les gestes possibles / pour les autres, pourquoi, en mots. La fatigue n'y est pas : elle se dit à la réponse |
+
+Commande `{"cmd": "reserve", "verbe": "manger"|"secher"|"graines"|"compost", "lot": 2, "delta": true}` → `{ok, result: {applied, message, vigueur, vigueur_max, en_main}, snapshot}`, comme `saisir_outil`.
+Lot parti : `applied: false` et son message. Verbe inconnu ou lot non entier : `ok: false`.
+
+Brins : `player.places_de_brin` = `{"Basil": 8, "Thyme": 10, …}`, constant. Sur la plante, `"brins_pris": [2, 5]` = numéros des places vides (0 à total − 1), clé ABSENTE si aucune ; une place repoussée en sort.
+Cueillir : `recolter` avec `target.fruit` (index dans `plants[].fruits`) ou `target.brin` (numéro de place) ; sans visée, le premier organe mûr. `manger` accepte les deux aussi.
+Automate : verbes de réserve au journal, `nombre` de pièces (voir ③).
+
+### Valeurs retenues, et ce qui les prouve
+Mesures : `python3 -m tools.banc_recolte` [monde full, seeds 42 et 7, 52 semaines dès la semaine 10, bac ajouté, palier 0]. Le jardinier type cueille tout le jardin et ne fait rien d'autre : cas le plus favorable.
+| Nombre | Avant → retenu | Preuve et limite |
+|---|---|---|
+| `EFFORT_PIED` | 0,5 → 0,15 | carotte à 0,5 : 1 sur 3 mangée à perte ; à 0,15 : 0 [3 carottes seed 42, 1 carotte et 1 ail seed 7] |
+| `EFFORT_MOISSON` | 1 → 0,3 | seigle : nourrit 0,85 pour 1 d'effort ; à 0,3 il rend 0,65 à 0,81 [1 pied, seed 42] |
+| effort haricot | 0,03 → 0,02 | bouchées à perte 40 % → 0 % [60 gousses, seed 42], mais 50 % → 50 % [24 gousses, seed 7] |
+| myrtille, nourrit | 0,1 → 0,15 | calcul seul, comme la framboise ; en jeu elle reste à perte, voir critères |
+| sécher, graines, compost | 0,5 → 0,2 | à 0,5, sécher un seul brin (0,17 à 0,46 frais, × 0,8) coûtait plus qu'il ne rend [2 seeds] ; à 0,2 le thym reste juste en dessous |
+| `EFFORT_BRIN` 0,05, poivron 0,15 et 1,2, grains 3, carotte 2, ail 1 | gardés | rendent plus que l'effort en moyenne [2 seeds ; ail et blé : 1 pièce] |
+| gardes, `SECHAGE_SEMAINES` 3, `GARDE_SECHE` 40, `NOURRIT_SECHE` 0,8, `FRAICHEUR_FIN` 0,5 | gardés | les parties passent l'hiver [2 seeds] ; aucune autre valeur essayée |
+| `FAIM_NETTE` 0,5, `PART_AVANT_SECHER` 0,5 | gardés | rien ne se gâte chez qui sèche ni chez l'automate [2 seeds] ; aucune autre valeur essayée |
+| `PAR_CLIC` | gardé, PAS réglé | c'est un nombre de clics : au F5 |
+
+Pourquoi un effort 3 fois plus petit que la valeur ne suffit pas : la terre du jardin ne laisse à un organe qu'un quart de sa fiche (`qi_local` 0,11 à 0,37, souvent 0,25 [semaine 26, 2 seeds, 8 espèces]).
+Les 11 fiches de fruits de D192 ne sont pas touchées.
+
+| Un an [même banc] | cueillies | mangées | gâtées | séchées | travail cueillette + étagère | Vigueur rendue | lots max |
+|---|---|---|---|---|---|---|---|
+| cueille ce qu'il mange, 42 / 7 | 1079 / 883 | 1079 / 883 | 0 | 0 | 64 + 0 / 51 + 0 | 335 / 313 | 0 |
+| cueille tout, 42 / 7 | 4544 / 2754 | 2057 / 1374 | 2487 / 1380 | 0 | 207 + 0 / 130 + 0 | 432 / 322 | 68 / 63 |
+| cueille tout et sèche, 42 / 7 | 4544 / 2754 | 4047 / 2754 | 0 | 2714 / 1428 | 207 + 13 / 130 + 10 | 525 / 520 | 49 / 44 |
+| automate LIBRE, 42 / 7 | 540 / 386 | 0 | 0 | 532 / 378 | 24 + 111 / 17 + 80, offerts | 0 | 519 / 363 |
+| automate BRIDE, 42 / 7 | 144 / 66 | 144 / 63 | 0 | 0 / 3 | 7 + 0 / 3 + 1 | 50 / 20 | 0 / 3 |
+
+### Critères
+1. *Manger rend plus que l'effort, pour chaque organe* : tenu en moyenne pour fruit, brin, pied et moisson [2 seeds]. **Non tenu pour la myrtille**, toujours à perte [40 à 120 baies, 2 seeds] : son unique pied est dans une terre
+   qui ne lui convient pas (`qi_local` 0,04, pH 5,7 [2 seeds]). C'est la terre qui répond ; fiche non gonflée. À perte aussi par moments : poivron 9 à 12 %, haricot et noisette en fin de repas ou sur un pied faible.
+2. *Cueillir tout sans sécher en perd plus de la moitié* : tenu de justesse en pièces, 55 % et 50,1 % [seeds 42 et 7]. **Non tenu en nourriture** : 41 % et 46 % [mêmes parties], car il mange d'abord ce qui presse.
+3. *Sécher permet de manger tout l'hiver* : tenu, 13 semaines sur 13 [2 seeds]. Sans sécher : 12 et 3 sur 13 [seeds 42 et 7] ; pommes et noix suffisent donc certaines années.
+4. *Moins de 100 lots* : tenu pour le joueur (68 au plus) et l'automate BRIDE (3). **Non tenu en LIBRE** : 519 et 363 [seeds 42 et 7].
+
+### Le critère des 100 lots
+Fondre deux lots changerait leur définition (doc §3.3) : ils diffèrent par le pied ou la semaine, donc par l'âge, la valeur, le goût, les graines. Non fait. Le pont regroupe pour la vue : **28 contenants au plus** [LIBRE, seed 7 ;
+27 seed 42], 22 chez un joueur qui cueille tout [seed 42]. Coût des 519 lots [LIBRE, seed 42, VM] : bloc du pont 7,4 ko sur 429 ko de snapshot delta (106 ko si chaque lot partait) ; 1,1 ms par snapshot sur une semaine de 626 ms ;
+151 ko en JSON pour une future sauvegarde [estimation : le jeu ne sauvegarde pas encore].
+**Question pour Nico** : garder un lot par pied et par semaine, et compter le critère en contenants vus (28 au plus) ? Conseil : oui, cela ne coûte presque rien et garde l'âge et les graines de chacun.
+
+### Vérifications
+- Snapshot sans geste identique à celui d'avant, hors `reserve` et `places_de_brin` [monde full, seed 42, 8 semaines, delta et complet].
+- Banc F5 `recolte_gardee` : 7 pieds prêts (pommier, fraisier, tomate, basilic, lavande, carotte, blé), bac, appentis posé, réserve de 5 contenants (dont cerises gâtées, thym sec). Semaine 13, sans semaine d'avance.
+
+### Choix faits au code (à trancher par Nico s'il n'est pas d'accord)
+- « Sécher » et « porter au compost » agissent sur tout le contenant, chaque lot à son prix (0,2) ; si la force manque, on fait ce qu'on peut et on le dit. « Manger » et « graines » prennent une pièce.
+- `avance` et `frais` font deux contenants côte à côte.
+
+### Écarts au kickoff
+- Le total des places de brin est dans une table par espèce, pas sur la plante : sinon la vue l'ignorerait au premier clic, quand la clé est encore absente.
+- La quantité est dans `texte`, pas dans une clé à part ; `refus` ajouté, pour dire « pas de bac » et « graines vides » (doc §3.3).
+
+**Attentes de tests changées** : la version, dans les cinq tests qui la recopient ; `test_automate_reserve` écrivait en dur le prix d'un compost et d'un séchage
+(0,5 chacun), il le lit maintenant dans `EFFORT`.
+
+**Pour ⑥** : la recette F5, point 8 (« les étagères se remplissent »), ne marche pas avec l'automate BRIDE : au banc il mange tout, étagères vides en 2 semaines [1 partie, 12 semaines]. La jouer en LIBRE.
+Les fruits mûrs du banc tombent après 3 semaines : cueillir d'abord.
+
+**Ce que le joueur perd avec le ④** : rien.
+
 ## §REPRISE
-Tronçons ①, ② et ③ faits. Prochain : `04_pont_banc.md` (lire d'abord « Mesures » du ③ : le critère des 100 lots).
+Tronçons ① à ④ faits. Prochain : `05_etageres_splats.md` (lire d'abord « Contrat du pont 0.6.71 » : 28 contenants au plus à placer).
 Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
 Après ce sprint : `/conception D137` pour figer le sprint 2.

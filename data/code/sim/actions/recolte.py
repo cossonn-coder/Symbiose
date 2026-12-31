@@ -38,7 +38,7 @@ from .paillage import crediter_paille
 from .taille_herbacee import semaines_rabattu
 
 # Pièces prises par clic selon le palier de « récolte » ; au palier 5, tout le pied.
-# Placeholder (④).
+# Placeholder : c'est un nombre de clics, à juger en jeu (F5).
 PAR_CLIC = {0: 1, 1: 1, 2: 3, 3: 10, 4: 30}
 
 GRAINES_PAR_FRUIT = 2

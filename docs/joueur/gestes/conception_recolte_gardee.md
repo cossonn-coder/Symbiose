@@ -1,7 +1,7 @@
 # Conception — La récolte gardée, le troc du village, le coup de main (D137)
 
 > Figée le 2026-12-22 avec Nico. Suppose D192 (`docs/joueur/vigueur/conception_economie_vigueur.md`) implémentée : fiches par
-> fruit, faim, effort. Tous les nombres sont des placeholders. Carnet des décisions : `sprints/joueur/gestes/sprint_recolte_gardee/00_etat.md`.
+> fruit, faim, effort. Nombres du §3 réglés au banc le 2026-12-31 [2 seeds, 1 an, sans F5] ; les autres sont des placeholders. Carnet des décisions : `sprints/joueur/gestes/sprint_recolte_gardee/00_etat.md`.
 
 ## 1. L'idée
 Aujourd'hui `recolter` rend de la Vigueur et ne prend rien : le fruit reste sur l'arbre. Demain, ce qu'on cueille quitte la plante, entre
@@ -29,6 +29,9 @@ dans une réserve, se garde un temps, se mange, se sèche, se sème, ou se troqu
 
 ### 3.2 Combien, et à quel prix
 - **Nombre par clic** selon le palier de la technique `récolte` (0-1 → 1, 2 → 3, 3 → 10, 4 → 30, 5 → toute la plante).
+- **Efforts** : fruits, fiches de D192 · brin 0,05 · poivron 0,15 · haricot, myrtille 0,02 · carotte, ail 0,15 · blé, seigle 0,3.
+- **Ce que nourrit une pièce**, belle plante et bonne terre, ventre vide : fruits, D192 · brin 1,5 · poivron 1,2 · haricot 0,3 · myrtille 0,15 · carotte 2 ·
+  ail 1 · grains 3. Dans la terre du jardin, compter le quart.
 - **Prix** : effort de la fiche × nombre pris. La maîtrise fait gagner des clics, pas de la Vigueur : aucune réduction de maîtrise ici.
 - Pas assez de Vigueur → on prend ce qu'on peut payer ; même pas un → refus sans dépense.
 - **Cueillir ne rend plus de Vigueur.** Elle revient en mangeant ou, au sprint 3, par le troc.
@@ -46,6 +49,9 @@ au moment de la cueillette, le goût, la masse de matière et, pour un fruit, se
 - **Manger** depuis la réserve : même faim, mêmes fiches, même goût que sur la plante, × fraîcheur.
 - **Extraire les graines** d'un fruit choisi : une pièce donne 2 graines à la banque, puis sa chair part au compost comme un gâté. Les graines
   sont tirées **à la cueillette**, tant que la mère est là. Fruit stérile : pas de graine, on le dit.
+
+- **Prix** : sécher, prendre les graines, porter au compost : 0,2 par lot, quel que soit le nombre de pièces. Manger : gratuit.
+- **À l'écran**, les lots de même espèce et de même état sont réunis en un seul contenant ; sécher et porter au compost agissent sur tout le contenant.
 
 **Le don automatique de graines à l'automne reste** (Nico). Extraire est un plus : choisir sa lignée, et au sprint 2 semer ce qui vient d'ailleurs.
 

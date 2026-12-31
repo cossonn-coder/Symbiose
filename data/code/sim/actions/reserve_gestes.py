@@ -28,8 +28,9 @@ from .bouchee import avaler
 from .compost import structure_de_tuile
 
 MANGER, SECHER, GRAINES, COMPOST = "manger", "secher", "graines", "compost"
-# Vigueur par geste, quel que soit le nombre de pièces du lot. Placeholders (④).
-EFFORT = {MANGER: 0.0, SECHER: 0.5, GRAINES: 0.5, COMPOST: 0.5}
+# Vigueur par geste, quel que soit le nombre de pièces du lot. Réglé au banc (④) : à 0,5,
+# pendre un seul brin coûtait plus que ce qu'il nourrit une fois sec.
+EFFORT = {MANGER: 0.0, SECHER: 0.2, GRAINES: 0.2, COMPOST: 0.2}
 
 R_ABSENT = "il n'y a plus rien ici"
 R_GATE = "c'est gâté, bon pour le compost"
