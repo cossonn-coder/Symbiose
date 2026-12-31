@@ -1,6 +1,6 @@
 # EPIC Sous-sol — état
 **Étape** : 4. Recette (1 Cadrer · 2 Concevoir · 3 Dérouler · 4 Recette)
-**Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception le 2026-12-23 (« 1.a 2.oui », à « d'accord pour tout figer ? ») ; recette : en attente.
+**Accords de Nico** : cadre le 2026-12-23 (« ok la terre au centre ») ; conception le 2026-12-23 (« 1.a 2.oui », à « d'accord pour tout figer ? ») ; recette le 2026-12-31 (« je valide l'epic c'est bon »).
 **Page** : slug `c0b439c5-bc24-4748-bd20-ae4f95c10f51`, https://claude.ai/artifact/QoAT318oqEfXparRSWNTR2 (privée)
 **Départ** : `23e635f8` (le jeu d'avant l'epic)
 
@@ -472,6 +472,8 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**31/12, 15:20 : NICO VALIDE L'EPIC** (« je valide l'epic c'est bon »), avant la dernière vérification, qu'il sait prévue à 15:42. Ne plus lui poser la question. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`** ; conforme → tri, puis clôture (§4.3 : `DETTE.md`, `BACKLOG.md`, `journal.md`, epic et sprints sous `sprints/_clos/`, page, commit, push). Une exigence qui retombe → la lui dire avant de fermer.
+
 **31/12, retour de Nico sur la soif : « ok stylé tout est vérifié » → EX-44 passe.** Tous les points de la recette sont jugés. Reste `/verifier` (reprise à 15:42), le tri, puis lui demander « valides-tu l'epic ? » : son message ne vaut pas ce oui.
 
 **31/12, 15:04 : SOIF FAITE, relue, commitée** (golden `3dd4c060…` et build rejoués, captures `sprint_lire_sous_terre/captures/soif_*` regardées : net à ×2 en vrai été sec). État `à vérifier, 1`. **ARRÊT QUOTA** (5 h à 49 %), **reprise à 15:42** par un réveil lancé dans la session ; session fermée, Nico tape `/epic sous-sol`. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`**, puis tri, §3 g, et Nico rejoue EX-44 ; enfin « valides-tu l'epic ? ». À lui dire : peu lisible sur blé et seigle mûrs, minette, myrtille, pâturin, rossolis ; la soif se lit moins quand un arbre cache la plante. Epics suivants : ordre accepté, `BACKLOG.md` « Epics à venir ».
