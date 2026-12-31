@@ -19,3 +19,7 @@ Commit joué : `178a3d10`, monde complet, graine 42, jusqu'à l'automne de l'an 
 - plantés à la semaine 104 : réseau 0,02 contre 0,16 à 0,18 ; aucun pourpre des deux côtés de la 4e à la 26e semaine [graines 7 et 2026], 4 à 9 contre 0 à 4 pendant sept semaines [graine 42] ;
 - plus tard dans l'année (semaines 65 et 117), le froid commence à rougir les deux côtés en fin de relevé [graine 42].
 **Lecture** : terre nue un an, le réseau du blé meurt aussi, et l'hiver rougit tout le monde. Le jeu est cohérent, EX-29 reste tenue, mais l'essai est trop facile à rater : la fenêtre ne dure qu'onze semaines, et rien ne dit au joueur qu'il est en retard. On ne sait pas à quelle semaine Nico a regardé.
+
+## Terre et trou, reçus vers 10:24
+- **Terre (DEC-65, EX-44)** : « la terre est jaune partout ». Version jouée, saison et zoom inconnus, demandés. Sur la VM à jour, terre brune au zoom ×1, printemps semaine 13 et automne semaine 3 de l'an 1 [graine 42, une partie] ; jardin plus vieux en cours de capture. EX-44 reste à rejuger.
+- **Trou (EX-43)** : « ya pas de parois dans un trou creusé à la bêche, juste le mycélium qui se rétracte et la terre qui noircit ». C'est ce que fait `bêcher`. Les parois viennent de `creuser`, l'autre geste de la même bêche : probablement pas joué, à confirmer. EX-43 reste à jouer. La confusion compte : un outil, deux gestes, et rien à l'écran n'a dit au joueur lequel ouvre le trou.
