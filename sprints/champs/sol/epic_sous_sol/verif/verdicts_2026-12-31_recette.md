@@ -10,3 +10,12 @@ Commit joué : `178a3d10`, monde complet, graine 42, jusqu'à l'automne de l'an 
 **Cause trouvée pour EX-44, mesurée** : la terre craquelle bien, mais le dessin pose la litière et le paillis PAR-DESSUS (`visuals/tapis_sol.gdshader` : terre, craquelé, puis herbe, litière, paillis), et la moindre trace de litière est montée à 25 % (`PlancherLitiere`, `visuals/TapisSol.cs`). Premier été, sans jardiner : 842 parcelles craquelées sur 1117 ont de la litière ou du paillis en semaine 19, 635 sur 735 en semaine 23 [graine 42, une partie] ; toutes ne sont pas forcément cachées en entier. Script : une lecture de `sol_sec`, `litiere`, `paillage` du snapshot.
 **Même endroit, autre plainte** : « la terre a toujours cet effet paillé pas beau, qui ne disparaît en ×1 que pour la tuile ouest ». Probablement cette litière ; pas encore vu en capture, et le cas de la tuile ouest n'est pas expliqué.
 **À savoir** : le rapport dit 16 semaines seulement sans automate, et « automate BRANCHÉ » à l'automne de l'an 21, alors que Nico dit l'avoir éteint à l'an 19. À éclaircir avec lui.
+
+## Moutarde puis plantain (point 4), joué à 10:12, commit `e0bc8388`
+**Nico a vu** : « c'est pourpre des deux côtés, un peu moins côté blé ». La leçon n'est donc pas passée à l'écran.
+**Son rapport** : aucune plante à la fin de l'an 2, dix-huit plantains à la fin de l'an 3, 100 % de pourpres l'hiver de l'an 5. Il a donc planté au moins un an plus tard que l'épreuve (semaine 52).
+**Rejoué** (`audit/scripts/moutarde_plantee_tard.py`, plantains pourpres sur neuf, moutarde contre blé, une partie par cas) :
+- plantés à temps, semaine 52, graine 42 : 9 contre 0 pendant onze semaines ; réseau 0,08 contre 0,59 ;
+- plantés à la semaine 104 : réseau 0,02 contre 0,16 à 0,18 ; aucun pourpre des deux côtés de la 4e à la 26e semaine [graines 7 et 2026], 4 à 9 contre 0 à 4 pendant sept semaines [graine 42] ;
+- plus tard dans l'année (semaines 65 et 117), le froid commence à rougir les deux côtés en fin de relevé [graine 42].
+**Lecture** : terre nue un an, le réseau du blé meurt aussi, et l'hiver rougit tout le monde. Le jeu est cohérent, EX-29 reste tenue, mais l'essai est trop facile à rater : la fenêtre ne dure qu'onze semaines, et rien ne dit au joueur qu'il est en retard. On ne sait pas à quelle semaine Nico a regardé.
