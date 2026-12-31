@@ -1,0 +1,15 @@
+# 04c — Déplacer un tas de terre à la bêche (golden INCHANGÉ)
+À faire après le 04b et avant le 04d (la brouette). Demande de Nico (2026-12-31) : « cliquer le tas de terre avec la bêche met la terre dans la bêche et permet de la déplacer ». Moteur, pont, et le geste en deux clics côté vue. Le DESSIN du tas reste au 06.
+## Choix de conception, acceptés par Nico le 2026-12-31 (« ça part comme ça »)
+- Un clic prend une pelletée : 15 cm (`CREUSER_DELTA`) au plus, ou ce qu'il reste du tas.
+- Le second clic la pose sur une parcelle de la MÊME tuile, comme `epandre`. Posée dans un trou, elle le rebouche d'autant. Posée dans la mare, elle la comble : c'est voulu par le joueur, on ne l'interdit pas.
+- Prendre et poser font UN geste, payé à la pose, coût MODÉRÉ (moins que `creuser`, la terre est déjà meuble). Lâcher la bêche ou annuler avant la pose : rien ne bouge, rien n'est dépensé.
+- Sans tas sous le clic, la bêche creuse comme aujourd'hui.
+## À faire
+1. **Registre des tas** (`data/code/sim/`, module voisin de `trous.py`) : où il reste de la terre rejetée, et combien de cm. Aujourd'hui `r_tas, c_tas` ne note que la DERNIÈRE pelletée, et rien ne dit ce qui reste : à remplacer ou compléter par ce registre, une seule source pour le 06. Creuser l'augmente ; l'effondrement et une reprise le baissent d'autant ; sous 1 cm (`FERME_CM`) le tas sort du registre. Il survit à la fermeture du trou. Absent tant que rien n'est creusé.
+2. **Geste** `deplacer_terre` (nom à vérifier : `sim/coup_de_beche.py` a déjà une fonction interne de ce nom) : tuile, parcelle du tas, parcelle d'arrivée. Refus AVANT la Vigueur, en clair : plus de terre ici, même parcelle, bâtiment, plafond du relief. Somme des altitudes de la tuile inchangée. Terre posée dans un trou : sa profondeur baisse au registre, il se ferme sous 1 cm ; le surplus au-dessus du niveau d'origine redevient un tas. Terre posée sur une terre fermée : un tas. Les plantes d'arrivée restent, comme au 04 ; les plantes et graines du tas : graines en attente suivent, plantes du tas déterrées comme au coup de bêche, gros ligneux = refus.
+3. **Catalogue des gestes** : coût, technique, porte (ouverte avec `creuser`), fiche (`geste_corpus.py`) avec ses trois niveaux, le tout comme les autres gestes de la bêche. Vérifier les tests qui comptent les gestes.
+4. **Pont** : route, snapshot du registre des tas, `version.py`.
+5. **Vue (C#)** : bêche en main, clic sur un tas = saisie, second clic = pose (patron `ResoudreEpandre`, `world/WorldView.DeuxTemps.cs`) ; `PointSol` pour les deux points. Le survol dit lequel des deux gestes va se faire. Annuler vide la bêche. La terre se voit dans la bêche entre les deux clics si le patron de l'objet en main le permet simplement ; sinon le verser au 06.
+## Preuve
+Tests : somme des altitudes ; tas vidé en plusieurs pelletées, sorti du registre ; trou rebouché ; refus sans Vigueur ; effondrement et registre d'accord pendant 52 semaines ; monde sans trou identique. Vue : `dotnet build` propre, banc du trou étendu aux deux clics, `--clic` toujours vert.

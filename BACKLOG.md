@@ -145,6 +145,7 @@ But rappelé par Nico : « l'idée du jeu est de simuler un hobby de jardinier e
 - **Ergonomie et game feel** : passage entre les zooms, résolution d'affichage, fluidité des gestes, « qu'avec sa propre aisance il puisse agir sans frustration et de manière efficace » ; reconsidérer au besoin des choix déjà faits. Commencer par des recherches approfondies sur l'ergonomie des jeux de gestion. Lié à D54, D136 (i), D201 (k), D205.
 - **Équilibre du jardin** : D207, D214, D132, D200, D201 (h).
 - **De vrais arbres** : D216. Y entre aussi **semer des arbres** (Nico, 2026-12-31) : leurs graines n'entrent jamais dans la réserve du joueur (`_SPECIES_KEY`, `sim/engine/passe_vivant.py`) et le pont refuse de les planter ; tant que c'est fermé, la maîtrise de six arbres fruitiers s'arrête au palier 2.
+- **La brouette porte tout** (Nico, 2026-12-31, idée retenue, rattachée à l'epic outils) : « déplacer des choses lourdes et / ou encombrantes, on peut la charger comme on veut ». Détail en D164.
 - **Champignons** : D211, D197, D210 (b)(c), D142.
 
 ## Backlog par thème
