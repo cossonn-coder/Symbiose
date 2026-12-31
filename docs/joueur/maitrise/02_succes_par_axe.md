@@ -61,9 +61,29 @@ codé). Leur succès est donc fixé ici comme **patron**, pas comme table calibr
 | 3→4 **expertise** | …**optimise** récolte/repro de façon **répétée, fiable, en pleine santé** (tailler les gourmands → récolte ↑) | récolte/repro + `health==3`, répété |
 | 4→5 **transcendant** | **conjonction** (§9.4) | voir §9.4 |
 
+**Deux chemins pour les espèces qui se ressèment par leurs fruits** (Nico, 2026-12-31 ;
+cerisier, chêne, fraisier, framboisier, hêtre, noisetier, noyer, pommier). Leurs jeunes
+lèvent d'un vrai fruit tombé ou emporté, des mois après et souvent ailleurs : aucun geste
+récent ne peut leur être imputé. La preuve se lit donc sur la plante (`sim/maitrise_detection.py`).
+
+- **Cultiver** — une plante née d'une graine que le joueur a semée porte son premier fruit
+  mûr → une preuve sur l'**espèce**, pour 2→3 comme pour 3→4. Semer est le geste, aucun
+  autre n'est exigé. Une preuve par plante et par vie ; plusieurs plantes menées en parallèle
+  se cumulent. Un fruit mûri avant que l'espèce soit au palier 2 ne compte pas, mais la plante
+  pourra compter plus tard.
+- **Laisser faire** — un arbre germé tout seul arrive à maturité → une preuve sur une autre
+  maîtrise, le concept **succession** (§9.3), jamais sur l'espèce.
+
+Ne comptent ni pour l'un ni pour l'autre : les plantes d'ouverture, un arbre du magazine, une
+bouture, une greffe, un ramet, un rejet de souche.
+
+> Limite connue : le joueur ne peut pas encore semer d'arbre. Les six arbres de la liste
+> restent au palier 2 jusqu'à l'epic Arbres.
+
 ## 9.3 Concept transversal — toujours « grâce à ton intervention »
 
-Jamais émergent pur : le stress doit être **levé/prévenu par une action**.
+Jamais émergent pur : le stress doit être **levé/prévenu par une action**. Seule exception,
+la **succession**, qui s'apprend en laissant faire.
 
 | Concept | Succès |
 |---|---|
@@ -72,7 +92,7 @@ Jamais émergent pur : le stress doit être **levé/prévenu par une action**.
 | eau | pailler/drainer → **aucune stagnation hydrique** en saison sèche sur la zone traitée |
 | lumière | tailler/éclaircir → strate basse qui repart (un `🌑` chronique qui se lève) |
 | pollinisation | favoriser auxiliaires → **croisement biparental** (tag, vs autofécondation) |
-| succession | semer/bouturer au bon endroit → recrue **établie** (atteint jeune/adulte) |
+| succession | laisser faire → un arbre que personne n'a semé ni planté arrive à l'**âge de ses premiers fruits** ; le premier découvre le concept, chaque suivant est une preuve (`sim/arbre_venu_seul.py`) |
 
 ## 9.4 Palier 5 (transcendant) = conjonction action **+** naturalisation
 
@@ -88,8 +108,10 @@ fois (les deux principes de CLAUDE.md cessent de s'opposer — l'action est la
   dans le sol/microbiome que le joueur a façonné : « le sol et l'environnement
   l'accueillent **comme si elle était native** ». *L'écosystème tient seul.*
 
-C'est le **seul** endroit où le « ça pousse tout seul » compte — uniquement
-**conjoint** à (a). Seul, l'auto-semis reste « bonnes conditions », pas maîtrise.
+Pour une **espèce**, le « ça pousse tout seul » ne compte qu'ici, et uniquement
+**conjoint** à (a). Seul, l'auto-semis reste « bonnes conditions », pas maîtrise de
+l'espèce. Il compte en revanche, seul, pour le concept **succession** (§9.2, « laisser
+faire ») : c'est une autre maîtrise, parce que le chemin est différent.
 
 > Les concepts transcendent par analogie : (a) une action experte sur le concept
 > (météo : le ~20 % imprévisible géré) **ET** (b) le domaine s'auto-régule sans

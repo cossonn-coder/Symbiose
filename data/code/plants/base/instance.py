@@ -191,6 +191,12 @@ class PlantInstance:
     # ③) : ouvre la fenêtre de REPRISE où la croissance lit le gène `repousse`
     # (`sim/growth/phases.grow_plant`). -1 = jamais. Hors `_PLANT_ATTRS` du golden.
     semaine_reprise: int = -1
+    # QUI L'A SEMÉE (petits correctifs ②), posé à la levée et gardé à vie : "joueur" (graine
+    # plantée), "chute"/"merle"/"geai"/"ecureuil"/"mulot"/"ceinture"/"mere" (l'origine du grain
+    # sauvage), "spontane" (levée sans grain suivi), "magasin" (arbre acheté). None = n'a pas
+    # germé au jardin (plante d'ouverture, cadeau) ou n'est pas née d'une graine (bouture,
+    # greffe, ramet, rejet). Lue par la seule maîtrise, jamais par le tick. Hors `_PLANT_ATTRS`.
+    origine: str | None = None
     # Structure morphologique (croissance procédurale, D29 réorienté, tronçon 1).
     # Vide à la déclaration ⇒ une plante naît avec UN segment apex au collet
     # (cf. __post_init__). INERTE à ce tronçon : poussée par sim/growth.py mais

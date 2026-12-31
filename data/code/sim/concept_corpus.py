@@ -23,6 +23,8 @@ floraison↔fruits…). DONNÉE PURE : aucun import moteur, read-only, golden NE
 """
 from __future__ import annotations
 
+from sim.encyclopedie_corpus.concepts import CONCEPTS as _PHENOMENES
+
 # --- Les 4 concepts transversaux × 3 niveaux ---------------------------------
 FICHES_CONCEPT: dict[str, dict[int, str]] = {
 
@@ -208,6 +210,10 @@ FICHES_CONCEPT: dict[str, dict[int, str]] = {
            "de l'hiver emporte aussi l'azote vers le fond ; une terre couverte à l'automne en "
            "garde une bonne part.",
     },
+
+    # Succession (petits correctifs ②) : découverte au premier arbre venu seul. Sa fiche était
+    # écrite avec les phénomènes, sans jamais s'ouvrir ; on la sert telle quelle.
+    "succession": _PHENOMENES["succession"],
 }
 
 # Nom affiché, quand la clé ne suffit pas.

@@ -343,6 +343,7 @@ def _germer(tile, eco, plant_class: type, r: int, c: int, seed: int, week: int,
     new_plant = tile.add_plant(plant_class, r, c)
     if not new_plant:
         return None
+    new_plant.origine = "spontane"            # lu par la maîtrise seule (`sim/arbre_venu_seul.py`)
     # Placement sous-plot féral (① MODÈLE SPATIAL) — AVANT founder_genes
     # (qui LIT x_cm/y_cm) : la lignée fondatrice suit la position RÉELLE,
     # pas la position centrée. Plot-foyer inchangé (offset borné).
@@ -489,6 +490,7 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
         if new_plant is None:
             continue
         grains.pop(i_grain)                    # le grain levé (le plus ancien éligible)
+        new_plant.origine = grain.origine      # qui l'a semée : lu par la maîtrise seule
         # Placement sous-plot (① MODÈLE SPATIAL) — AVANT toute lecture de
         # root_plots/foliar_plots (mémoïsés sur (x_cm, y_cm, rayon) : écrire la
         # position ici invalide le cache par changement de clé). Un grain PLANTÉ

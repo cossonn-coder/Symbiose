@@ -35,6 +35,7 @@ from sim.lignee import CONCEPT as CONCEPT_LIGNEE
 from sim.gout import CONCEPT as CONCEPT_GOUT   # D139 caractères ⑤ : « comestibilité »
 from sim.premieres_fois import PREMIERES        # première soif, pourpre, réseau cassé (EX-41)
 from sim.signes import crediter_saison
+from sim.arbre_venu_seul import CONCEPT as CONCEPT_SUCCESSION, KIND as VENU_SEUL, noter_venus_seuls
 from .terre_pont import (CONCEPTS_DU_GESTE, chercher_arbre_attaque, lire_evenement,
                          voir_champignon)   # fiches de la terre (EX-42)
 from sim.actions.deblocage import (
@@ -88,6 +89,14 @@ PALIER_PAGE = 3
 #     amélioration écologique attribuée au geste vaut bien plus qu'un simple usage.
 PREUVE_USAGE_LEGER = 0.34   # usage réussi (léger, < 1)
 PREUVE_SUCCES_FORT = 1.0    # succès écologique imputé (fort, ≥ 1)
+
+
+def arbres_venus_seuls(game_state: dict, player: str) -> None:
+    """Après le tick et AVANT `consigner` : écrit dans le log de la semaine les arbres venus
+    seuls arrivés à maturité. Le carnet et la maîtrise lisent la même ligne."""
+    game_state["log"].extend(noter_venus_seuls(
+        game_state, MD.plantes_comptees(game_state, player),
+        decouvert=M.palier(game_state, player, CONCEPT_SUCCESSION) >= 1))
 
 
 def observer_apres_tick(game_state: dict, player: str, log: list[str]) -> None:
@@ -246,6 +255,8 @@ def _observer(game_state: dict, player: str, log: list[str]) -> None:
         elif (ev.kind, ev.cause) in PREMIERES:
             observer(game_state, player, PREMIERES[ev.kind, ev.cause]["concept"])
             lire_evenement(game_state, player, ev.kind, game_state["week"] - 1)
+        elif ev.kind == VENU_SEUL:
+            observer(game_state, player, CONCEPT_SUCCESSION)
         elif ev.kind == "frugivorie" and ev.cause == "merle":
             # Le tick a écrit « 🐦 Merle : n fruits pris sur … » (`sim/zoochorie.py`,
             # non touché). On n'en retient qu'un fait : le merle emporte des fruits,

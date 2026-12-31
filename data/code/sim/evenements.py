@@ -43,6 +43,7 @@ from sim.repiquage import lire_repiquage   # repiquage pot → pleine terre (D14
 from sim.gout import lire_gout     # bouchée amère/toxique du jardinier (D139 caractères ②), module pur
 from sim.fanaison import lire_fanaison   # fleurs fanées sans graines (D139 caractères ⑤), module pur
 from sim.premieres_fois import lire_premiere   # première soif, pourpre, réseau cassé (EX-41)
+from sim.arbre_venu_seul import KIND as VENU_SEUL, lire_venu_seul   # petits correctifs ②
 
 # --- Type partagé (doc §1.2) -------------------------------------------------
 # Un événement typé issu d'UNE ligne de log. `pos` = (r, c) plot-foyer ou None ;
@@ -328,6 +329,13 @@ def _lire(log: tuple) -> list[Evenement]:
         if premiere:
             t, pos_p, kind, cause, nom = premiere
             out.append(Evenement(kind, t, pos_p, _CLE_DE_NOM.get(nom), cause))
+            continue
+        # ARBRE VENU SEUL (petits correctifs ②) : ligne écrite hors tick, tuile dans la ligne.
+        # Le rang (premier ou non) ne regarde que la maîtrise : pas de cause pour le carnet.
+        venu = lire_venu_seul(line)
+        if venu:
+            t, pos_v, cle, _rang = venu
+            out.append(Evenement(VENU_SEUL, t, pos_v, cle if cle in _CATALOGUE else None, None))
             continue
 
         # Ravageur de saison : header global, SANS @pos ni espèce (aléa) — §5.0.

@@ -1,17 +1,17 @@
 # Sprint PETITS CORRECTIFS (D210 a, D201 k, D209 b, trou de bêche, jeune arbre)
-**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçon 01 codé le 2026-12-31.**
+**CONÇU ET FIGÉ le 2026-12-31, accord de Nico (« ok pour la suite »). Tronçons 01 et 02 codés le 2026-12-31.**
 
 | Tronçon | Golden | État |
 |---|---|---|
 | `01_moustiques_et_tourbe.md` | re-figé comme annoncé : `3dd4c060…` → `5c8dec87…` | **codé**, F5 à la fin du sprint |
-| `02_maitrise_fruitiers.md` | inchangé | à faire |
-| `03_jeune_arbre.md` | inchangé | à faire, après 02 (attribut `origine`) |
+| `02_maitrise_fruitiers.md` | inchangé, vérifié | **codé**, F5 à la fin du sprint |
+| `03_jeune_arbre.md` | inchangé | à faire (l'attribut `origine` existe) |
 | `04_trou_moteur.md` | inchangé | à faire |
 | `05_vue_clic.md` | inchangé | à faire |
 | `06_vue_trou_et_arbre.md` | inchangé | à faire, après 03, 04 et 05 |
 
 ## §REPRISE
-Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`02_maitrise_fruitiers.md`**. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
+Lire `CLAUDE.md`, ce fichier, puis le premier tronçon « à faire » : **`03_jeune_arbre.md`**. Golden de départ : `5c8dec87…`. À la clôture : fermer D210 (a), D201 (k), D209 (b), mettre à jour `BACKLOG.md` et `journal.md`, prévenir Nico du F5 (points au 06).
 
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
@@ -23,7 +23,19 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - **Écart au carnet** : « la vitesse de la tourbe n'entre pas dans le calcul de l'eau » est vrai sauf sur la tuile de la mare. `fields/sous_sol/eau.py` y donne la nappe aux parcelles en marais (`mare and marais`) : un trou creusé là la recevra après ~60 semaines d'eau continue, contre ~18 avant [calcul]. À savoir pour le tronçon 04.
 - **Rive endiguée** : le bord devient marais au tick 83 au lieu de 40 (`tests/peripherie/flux.py`, qui attendait 80 ticks ; porté à 100, oublié par le kickoff).
 - **Échecs d'avant le tronçon, laissés tels quels** : `bancs.test_acces_gestes`, `bancs.test_liane_relais`, `bancs.test_nucleation`, `bancs.test_verger_mur`, `test_infobulle_vivant`, `test_peripherie` (un contrôle : guildes muettes).
-- **À trancher** : l'encyclopédie donne encore « marais » comme milieu du moustique (`fields/faune_encyclo.py`), il ne lit plus que l'eau.
+- **Tranché par Nico (2026-12-31)** : « le marais est un lieu du moustique mais pas le seul ». La fiche (`fields/faune_encyclo.py`) cite déjà l'eau ET le marais : rien à changer.
+
+## Tronçon 02, fait (2026-12-31)
+- **Origine** : `PlantInstance.origine`, posée à la levée, lue par la seule maîtrise. Le 03 pose `"magasin"`, déjà écarté des deux chemins.
+- **Cultiver** : `sim/maitrise_detection.py`, une preuve par plante au fruit mûr. **Laisser faire** : module neuf `sim/arbre_venu_seul.py` (ligne de log écrite par le pont avant le carnet, patron `premieres_fois.py`). Le premier arbre découvre « succession », les suivants la créditent.
+- **En jeu** (`mesures/chemins.py`) [graines 42, 7, 2026, une partie chacune, 8 fraisiers semés la première semaine puis aucun geste, palier 2 donné au départ] : fraisier au palier 3 en semaine 35, 65, 85. Premier arbre venu seul en semaine 311, 395, 309, soit la 6e ou la 8e année ; preuves ensuite, en 8 ans : 2, 0, 1.
+- **Écarts au kickoff** : (1) la recrue directe des arbres sans fruits semeurs naît dans `sim/engine/mortalite.py`, oublié : sans lui, bouleau, saule, sapin, charme, aulne et frêne n'auraient jamais compté. (2) La fiche « succession » était écrite dans `encyclopedie_corpus/concepts.py`, que rien ne lit : elle est maintenant servie par `concept_corpus.py`. (3) Un arbre greffé par le joueur perd son origine.
+- **Choix à confirmer** : un fruit mûri avant le palier 2 ne consomme pas la preuve de la plante, qui pourra compter plus tard.
+- **Sauvegarde** : aucune n'existe à ce jour, ni pour les plantes ni pour `_detection`. La mémoire « une fois par plante » garde les plantes elles-mêmes (`comptees`) : une future sauvegarde devra écrire `origine` et ces renvois.
+- **Effet de bord** : « succession » peut désormais monter de palier ; à 3, les notes de levée du carnet, jusqu'ici toujours descriptives, deviennent interprétatives, et une page secrète s'ouvre.
+- **Remarque** : la fiche « succession » ne parle que d'herbes, alors qu'un arbre la découvre. Texte non touché.
+- **Taille** : `sim/succession.py` passe de 300 à 302 lignes de code, en zone de vigilance.
+- **Tests** : `tests/test_deux_chemins.py` neuf, 28 sur 28. Mêmes six échecs que ceux d'avant le tronçon, aucun nouveau (toutes les suites `tests/` et `tests/bancs/`, sauf `test_epaisseur_500ans`).
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
 - **Cause, relue au code** : `_eau_stagnante_grid` et `_mare_habitat_grid` (`data/code/fields/population/resources.py`) lisent `marais_memory`. Cette mémoire monte et descend de 5 % par semaine (`MARAIS_LERP`, `fields/ecofields/constants.py`) ; un hiver de flaques suffit donc à la charger.

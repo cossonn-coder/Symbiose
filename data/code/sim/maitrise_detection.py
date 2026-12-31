@@ -46,6 +46,9 @@ from sim.evenements import _evenements
 from sim.lignee import CONCEPT as CONCEPT_LIGNEE, lire_semis   # D139 ④ (module pur)
 from sim.gout import CONCEPT as CONCEPT_GOUT, lire_gout       # D139 caractères ⑤ (module pur)
 from sim.premieres_fois import concept_de_ligne           # premières fois (EX-41, module pur)
+from sim.arbre_venu_seul import CONCEPT as CONCEPT_SUCCESSION, PREMIER, lire_venu_seul
+from sim.reproduction import recrue_par_fruits
+from sim.zoochorie import MUR                             # seuil « fruit mûr », le même que le merle
 
 # --- Placeholders nommés — *calibrage D12.4 post-test* ----------------------
 # Largeur de la fenêtre d'imputation (§9.6) : un geste joueur en semaine t peut
@@ -74,6 +77,9 @@ NATURE_REQUISE = {1: "stagnation", 2: "reproduction", 3: "optimisation", 4: "con
 # ici on n'a plus besoin que du sens objet → clé, pour la naturalisation férale.)
 _CATALOGUE = {**PLANT_CATALOGUE, **PERENNIAL_CATALOGUE}
 _CLE_DE_CLASSE = {cls: cle for cle, cls in _CATALOGUE.items()}       # objet → clé
+# Espèces dont la relève passe par leurs vrais fruits : elles n'écrivent plus la ligne
+# « 🌰 Reproduction ». Leur preuve se lit sur la plante (`_a_mene_au_fruit`).
+_PAR_FRUITS = frozenset(cls for cls in _CATALOGUE.values() if recrue_par_fruits(cls))
 
 
 # --- État gameplay de la détection (§9.6) — par avatar, au-dessus du tick -----
@@ -95,12 +101,25 @@ def _detection(game_state: dict, player: str) -> dict:
                      qui n'y est pas est FÉRAL (défaut). Pas encore de geste
                      `planter` → l'ensemble reste vide, tout est féral (correct).
     - `naturalise`/`experte` : flags par espèce pour la conjonction palier 5 (§9.4).
+    - `comptees`   : les plantes VIVANTES qui ont déjà donné leur preuve (premier fruit
+                     mûr d'un semis du joueur, ou arbre venu seul) : une par plante et
+                     par vie. On garde l'objet lui-même : `repiquer` déplace la plante sans
+                     en changer, alors qu'une clé « tuile, parcelle » la compterait deux
+                     fois. Une future sauvegarde devra écrire ces renvois (aucune à ce jour).
     """
     slice_j = M.ensure_player_maitrise(game_state, player)
     return slice_j.setdefault("_detection", {
         "gestes": [], "stagnations": {},
-        "replante": set(), "naturalise": set(), "experte": set(),
+        "replante": set(), "naturalise": set(), "experte": set(), "comptees": [],
     })
+
+
+def plantes_comptees(game_state: dict, player: str) -> list:
+    """Les plantes qui ont déjà donné leur preuve, à compléter par qui en compte une. Les
+    mortes sont oubliées au passage : elles ne donneront plus rien."""
+    comptees = _detection(game_state, player)["comptees"]
+    comptees[:] = [p for p in comptees if p.is_alive]
+    return comptees
 
 
 # --- API d'enregistrement des gestes joueur (appelée par le driver/UI) -------
@@ -178,6 +197,13 @@ def _crediter(game_state: dict, player: str, objet: str, natures: set[str]) -> i
     return M.enregistrer_preuve(game_state, player, objet)
 
 
+def _a_mene_au_fruit(plante) -> bool:
+    """Une graine semée par le joueur, menée jusqu'au fruit mûr (§9.2) ? Semer est le geste :
+    aucun autre n'est exigé dans la fenêtre, des mois séparent la graine du fruit."""
+    return (plante.origine == "joueur" and plante.plant_class in _PAR_FRUITS
+            and any(f.maturite >= MUR for f in plante.fruits))
+
+
 # --- Le détecteur principal -------------------------------------------------
 def detecter(game_state: dict, player: str, log: list[str], semaine: int,
              zones_creditees: list | None = None) -> list[tuple]:
@@ -253,6 +279,24 @@ def detecter(game_state: dict, player: str, log: list[str], semaine: int,
             crediter(CONCEPT_GOUT, {"observation"})
         elif concept := concept_de_ligne(line):
             crediter(concept, {"observation"})   # première soif, réseau cassé, espèce vue pourpre
+        elif (venu := lire_venu_seul(line)) and venu[3] != PREMIER:
+            crediter(CONCEPT_SUCCESSION, {"observation"})   # le tout premier, lui, la découvre
+
+    # Fruitiers (§9.2, 2→3 et 3→4) : chaque semis du joueur mené au fruit mûr est une preuve,
+    # une fois par plante. Une plante n'est comptée que si la preuve a servi : un fruit mûri
+    # avant que l'espèce soit au bon palier ne gâche pas les suivants.
+    comptees = plantes_comptees(game_state, player)
+    deja = {id(p) for p in comptees}
+    for tile in game_state.get("tiles", []):
+        for p in tile.plants:
+            if not p.is_alive or id(p) in deja or not _a_mene_au_fruit(p):
+                continue
+            espece, avant = _CLE_DE_CLASSE[p.plant_class], len(credits)
+            crediter(espece, {"reproduction", "optimisation"})
+            if len(credits) > avant:
+                comptees.append(p)
+                if M.palier(game_state, player, espece) >= 3:
+                    det["experte"].add(espece)              # composante (a) du §9.4
 
     # Naturalisation férale (§9.4(b)) + conjonction palier 5 : balayage de l'état
     # post-tick. Une recrue FÉRALE (zone non `replante`) qui s'établit (stade ≥

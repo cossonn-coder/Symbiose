@@ -60,8 +60,11 @@ CHAMPIGNONS: frozenset[str] = frozenset(REGISTRE_FONGIQUE) | frozenset(CLES_RESE
 # toxique (`manger`) — clé de `sim/gout`.
 # `phosphore` (lire sous terre ①) : même chemin, aux premières feuilles pourpres.
 # `profondeurs` (lire sous terre ②) : au premier trou creusé ou à la première soif.
+# `succession` (petits correctifs ②) : au premier arbre venu seul arrivé à maturité
+# (`sim/arbre_venu_seul.py`), créditée à chacun des suivants.
 CONCEPTS: frozenset[str] = (frozenset(CONCEPT_PAR_STAGNATION.values())
                             | {"pollinisation", "lignée", "comestibilité", "phosphore",
+                               "succession",
                                CONCEPT_PROFONDEURS})
 
 # --- technique vs outil : on démêle les tuples mélangés de OBJETS_TOUCHES -----

@@ -123,7 +123,7 @@ def route_conteneur(gs: dict, player: str, verb: str,
     if V.spend(gs, player, cost) < 1.0:
         return bilan(False, cost, 0.0, "Vigueur insuffisante — graine conservée")
     bank.take(species)
-    planter_dans(ctn, PLANT_CATALOGUE[species])
+    planter_dans(ctn, PLANT_CATALOGUE[species]).origine = "joueur"   # semée par lui, même repiquée
     return bilan(True, cost, 0.0, f"{species} planté dans le {ctn.kind}")
 
 

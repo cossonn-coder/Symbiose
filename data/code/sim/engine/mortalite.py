@@ -353,6 +353,7 @@ class MortaliteMixin:
             if best:
                 child = tile.add_plant(cls, *best)
                 if child:
+                    child.origine = "spontane"         # lu par la maîtrise seule
                     child.genes = g_child
                     child.F = f_child
                     child.expression.update(e_child)   # priming direct (mère vivante, ④)

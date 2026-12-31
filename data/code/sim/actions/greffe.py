@@ -149,6 +149,7 @@ def greffer(game_state: dict, player: str, scion, rootstock, eco) -> bool:
     rootstock.plant_class = scion.plant_class   # identité AÉRIENNE (rendu/floraison/fruit)
     rootstock.genes = nouveaux_genes
     rootstock.F = scion.F                       # fleurs du greffon → sa consanguinité (D139 ②)
+    rootstock.origine = None                    # l'arbre greffé est l'œuvre du joueur, plus un semis
     # Âge / stade / racines / position du porte-greffe : INCHANGÉS (établissement
     # conservé → démarrage rapide, D8). On ne ré-initialise RIEN au stade graine.
 

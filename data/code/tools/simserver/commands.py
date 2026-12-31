@@ -51,7 +51,8 @@ from .mineraux_pont import CHAMPS_MINERAUX, carte_mineraux   # N, P, K sous le h
 from .reseaux_pont import CHAMPS_RESEAUX, carte_reseau   # réseaux de champignons (0.6.56)
 from .pont_delta import mode_delta   # segments en delta, opt-in (0.6.0)
 from .gc_pont import regler_gc       # ramasse-miettes du serveur (PARTAGE ①)
-from .maitrise_pont import observer_apres_tick  # chaîne de maîtrise après tick (voix ①)
+from .maitrise_pont import (arbres_venus_seuls,    # preuve « succession » (petits correctifs ②)
+                            observer_apres_tick)   # chaîne de maîtrise après tick (voix ①)
 from sim.vision import clore_si_echue as clore_vision   # fin de vision (sol qui respire ⑥)
 from sim.fanaison import noter_fanaisons   # fleurs fanées sans graines → carnet (D139 caractères ⑤)
 from .premieres_pont import premieres_de_la_semaine   # première soif, premier pourpre (EX-41)
@@ -418,6 +419,7 @@ class CommandsMixin:
         # AVANT `consigner` (le carnet et la maîtrise les lisent dans le même log).
         gs["log"].extend(noter_fanaisons(gs, self._fanaisons))
         premieres_de_la_semaine(gs)
+        arbres_venus_seuls(gs, gs["current_player"])
         # Stress au bilan ⑤ : une mort de famine est consignée sous la cause qui a
         # miné la plante (gel, grêle, maladie…) — morts du tick tenues par la chronique.
         morts = self._chronique.morts_du_tick()
