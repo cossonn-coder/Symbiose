@@ -25,7 +25,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : moyenne des trois rapports ≤ 1,20 sur les dix ans, et ≤ 1,20 sur la seule dixième année
-- **État** : échoue
+- **État** : passe
 
 ### EX-3 — Deux graines de monde donnent deux terrains
 - **Sert** : UC-9
@@ -376,7 +376,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Graines** : 42, 7, 2026
 - **Durée** : 78 semaines
 - **Seuil** : au moins 10 % de sucres en moins après la moutarde ; plus de plantains pourpres
-- **État** : échoue
+- **État** : passe
 
 ### EX-30 — La moutarde semée en septembre garde l'azote de l'hiver
 - **Sert** : UC-6
