@@ -42,7 +42,7 @@ Ordre jugé par le scrummaster (mission 2, 2026-12-23) : « à reprendre », `sp
 | `sprint_nourriture_racines` | `sprints/champs/sol/sprint_nourriture_racines/` | conforme | `70a42251` |
 | `sprint_reseaux_fongiques` | `sprints/champs/sol/sprint_reseaux_fongiques/` | conforme | `a1e2f422` |
 | `sprint_releve_vivaces` | `sprints/vegetal/sante/sprint_releve_vivaces/` | conforme | `c5e1e4da` |
-| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | à trier | `e53ed79c` |
+| `sprint_lire_sous_terre` | `sprints/champs/sol/sprint_lire_sous_terre/` | conforme | `e53ed79c` |
 
 Ce que porte chacun :
 1. **commun** : cellules du monde (tuiles, allées, ceinture), partage entre racines, levée sur le tapis bas.
@@ -187,6 +187,18 @@ Ce que porte chacun :
 | lire : DEC-61 et DEC-62, prises sans Nico | à la recette, UC-6 (existaient), à confirmer |
 | Verdict : EX-2 échoue, 1,24 la dixième année pour 1,20 [n=3 graines ; 1,14 à 1,24 selon la passe] | DEC-59, à confirmer, à la recette (existait) ; remesurer après D207 |
 | Verdict, marges minces : EX-14, EX-23, EX-29, EX-31, EX-49, EX-50 | elles passent ; D203 (n) (existait) dit déjà le risque des réglages tenus de peu |
+| **Correction 1, tri du 31/12 :** à l'ombre, le sable sec tire vers le gris de l'allée, surtout à ×0,5 ; le grain les sépare encore | à la recette, point 3 (EX-44). DEC-66 tient : elle sépare le sable des autres terres, pas de l'allée |
+| correction 1 : de près, à ×4, le bas des grands arbres reste très violet, le haut est vert | à la recette, point 5 (UC-6) : c'est la règle voulue, un gros tiers des feuilles, les plus basses ; à Nico de dire si c'est trop |
+| **correction 1, effet perdu :** à ×0,5 et ×1, le bois mort et les restes infimes de fruits et de fleurs ne se voient plus au sol. Suite de DEC-65 (terre brune) | à la recette, à dire à Nico, point 3 |
+| Verdict : sous la pluie, la brume cache l'écart sec/mouillé, 14,8 et 3,7 % à l'écran contre 44,8 et 37,6 % sans elle [2 zones, graine 42] | DEC-67, à confirmer, à la recette (UC-4). EX-15 passe |
+| correction 1 : sphaigne, tomate et jeunes arbres pourpres non vus en image ; l'ancien sol (Maj+F11) fend encore le sable | `DETTE.md`, D201 (l) et (m) (existait, complétée) |
+| correction 1 : neige en traits dans les rides du sable, flaque naissante sur le sable non vue | `DETTE.md`, D44 (existait, complétée) |
+| correction 1 et verdict : captures coupées quand plusieurs partent ensemble. **Cause trouvée au tri** : elles partagent l'écran virtuel :97, que la première finie éteint | `DETTE.md`, D199 (i) (existait, complétée) |
+| recette : 16 prises de texture sur le PC de Nico, 32 sur la VM ; le garde-fou `tools/seize_prises.c` n'est pas automatique | `DETTE.md`, D199 (j) (existait, complétée) |
+| recette : `bêcher` pris pour `creuser` ; l'automate joue encore, onglet fermé | `DETTE.md`, D212 (d) et D81 (existaient, complétées) |
+| recette : leçon de la moutarde ratée, plantains posés un an trop tard | réglé dans le sprint, banc `moutarde_puis_plantain` ; à rejuger à la recette, point 4 (EX-29) |
+| recette : 28 vivaces et arbres posés sur 36 à l'an 23, à-coups de zoom, mémoire [PC, graine 42, une partie] | déjà placés : D207 et DEC-57, D205, D206 |
+| Verdict : EX-2 passe, 1,10 la dixième année [n=3 graines ; 1,10 à 1,24 selon la passe] | DEC-59, à confirmer, à la recette (existait), point 8 |
 
 ## Rapports C, Maj+C et Z de Nico, lus le 2026-12-30 : TRIÉ le 2026-12-30
 Texte entier : `mesures/resultats/rapport_nico_162ans.txt`. Monde `full`, graine 42, automate BRANCHÉ, turbo, PC de Nico, 161 bilans [une partie]. Pont 0.6.56, version d'AVANT DEC-53 et d'avant toute la relève : partie lancée vers 13:40 le 25/12 [déduit des heures du rapport, le commit n'y figure pas].
@@ -245,20 +257,20 @@ Texte : `mesures/resultats/rapport_nico_31ans_6e7ef052.txt` (C et Z abrégés). 
 | **Zoom** : ×8→×16 1277 ms, ×4→×8 502 ms [un changement chacun] ; pages de dessin remplies à 4 % au zoom ×1 [un relevé] | même dette que les pages |
 
 ## À regarder à la recette
-Dix points, à jouer ou à trancher. Le reste, à lire si l'envie vient : [`recette_annexe.md`](recette_annexe.md).
+Au 31/12 à 13:45, il reste quatre choses à regarder : les racines du point 1, les points 3, 4 et 5. Les autres ont leur réponse, notée en tête. Annexe : [`recette_annexe.md`](recette_annexe.md).
 
 | Use case | À regarder | Vient de |
 |---|---|---|
-| UC-8 | **1. Le trou creusé (EX-43).** Monde complet, graine 42, prendre la bêche dans l'abri, `creuser` (touche 0), palier ×8. Printemps de l'an 1, semaine 13, tuile E, ligne 4, colonne 9 ; puis été, semaine 10, tuile NE. Dis sans aide quelle terre est sèche, laquelle a un fond de roche, où sont les racines. Un tronc placé devant cache le trou : gênant ? | lire 04 |
-| UC-5 | **2. Les fils blancs (EX-26).** Même jardin, « ameublir », palier ×8, une parcelle nue : des fils blancs pendant deux secondes. Recliquer la même : plus aucun. Les vois-tu sans les chercher ? | réseaux |
-| UC-3 | **3. Un été sec (EX-44).** Un été sans arroser. Dis sans info-bulle quelle plante a soif et quelle terre garde l'eau. La terre craquelle sur 48 à 81 % des parcelles le premier été [graines 42, 7, 2026] : trop ? | profondeurs, air |
-| UC-6 | **4. La moutarde, puis le plantain (DEC-64, DEC-60, DEC-53).** Banc `moutarde_ble` : 52 semaines, neuf plantains de chaque côté, regarder aux semaines 59 à 64. Pourpres après la moutarde, verts après le blé. Le rouge vient des champignons qui manquent. Il pousse aussi un peu moins, 12 à 18 % de sucres en moins [graines 42, 7, 2026, une partie chacune], mais pas à cause des champignons : sans doute la paille du blé, qui nourrit l'autre côté. La leçon te paraît-elle claire ? Et gardes-tu les deux changements du jeu nés de cette épreuve : la limace laisse le plantain, le réseau ne donne que le phosphore qui manque ? | audit |
-| UC-6 | **5. Où se met le violet ?** Au bout des tiges, comme tu l'attendais ; aujourd'hui les vieilles feuilles d'abord, et l'hiver presque toutes. (a) moins de feuilles violettes, les vieilles d'abord, comme dehors ; (b) le bout et le bord de chaque feuille. À dix ans, la tuile sud est presque toute pourpre au printemps [graine 42, une capture] : trop ? | relève |
+| UC-8 | *Terre, roche et sable sec bien lus ; reste : où sont les racines ?* **1. Le trou creusé (EX-43).** Monde complet, graine 42, prendre la bêche dans l'abri, `creuser` (touche 0), palier ×8. Printemps de l'an 1, semaine 13, tuile E, ligne 4, colonne 9 ; puis été, semaine 10, tuile NE. Dis sans aide quelle terre est sèche, laquelle a un fond de roche, où sont les racines. Un tronc placé devant cache le trou : gênant ? | lire 04 |
+| UC-5 | *FAIT, validé le 31/12.* **2. Les fils blancs (EX-26).** Même jardin, « ameublir », palier ×8, une parcelle nue : des fils blancs pendant deux secondes. Recliquer la même : plus aucun. Les vois-tu sans les chercher ? | réseaux |
+| UC-3 | **3. Un été sec (EX-44).** Terre craquelée : « satisfaisante » (31/12). Reste : le sable, refait (pâle et meuble, sans fentes ; sombre mouillé ; à l'ombre il tire vers le gris de l'allée) ; quelle plante a soif, sans info-bulle [argiles NO, E, SE : 57 à 62 % l'été de l'an 23, une partie] ; et la brume, qui cache presque tout l'écart entre sec et mouillé tant qu'il pleut : gênant (DEC-67) ? | recette, correction 1 |
+| UC-6 | **4. La moutarde, puis le plantain (DEC-64, DEC-60).** Banc `moutarde_puis_plantain`, déjà joué jusqu'à la semaine 59 : rien à planter, regarder à ×4. Quelques feuilles pourpres après la moutarde, toutes vertes après le blé, pendant huit semaines environ [graines 42, 7, 2026, une partie chacune]. La leçon te paraît-elle claire ? Et gardes-tu la limace qui laisse le plantain ? | recette, correction 1 |
+| UC-6 | **5. Le violet, refait.** Au plus un tiers des feuilles environ, les vieilles d'abord. Regarder un printemps : est-ce juste ? À ×4, le bas des grands arbres reste très violet : trop ? | recette, correction 1 |
 | UC-7 | **6. Dix ans sans jardinier.** Laisser passer dix ans, puis Maj+C : 34 à 37 espèces contre 19 à 22 avant l'epic [graines 42, 7, 2026, une partie chacune]. Mais le jardin se referme en bois et les plantes de soleil reculent : c'est D207, à concevoir avec toi. Et le bambou ? | relève |
-| UC-5 | **7. Les champignons (DEC-63, DEC-49, DEC-52).** Trois fois moins sur le bois mort, mais plus souvent ; dix fois plus de cèpes et d'amanites ; près de deux ans sans rien après un coup de bêche. Petites troupes fréquentes, ou grosses troupes rares ? | audit, réseaux |
-| hors use case | **8. La vitesse (DEC-59).** La dixième année coûte 24 % de plus qu'avant l'epic pour 20 % permis [trois graines, 14 à 24 % selon la passe]. Dix ans entiers tiennent, 11 %. On garde la limite et on remesure après D207 ? Un vieux jardin te paraît-il lent ? | verdicts |
-| hors use case | **9. Maîtriser le bambou et le lierre.** Le troisième palier demande une naissance par graine : 40 et 10 ans de jeu. Aucune n'était arrivée avant l'epic non plus [quatre graines, cinq ans, sans jardiner]. Compter la touffe qui s'étend comme une reproduction ? | audit, D209 |
-| UC-4 | **10. L'argile l'hiver, et l'été d'après.** Elle se gorge et porte des flaques, même loin de la mare : trop ? L'été, des moustiques et des taches de tourbe y restent parfois plus de huit semaines après l'eau : c'est faux, noté en dette. À corriger avant de valider, ou après ? | audit, D210 |
+| UC-5 | *Répondu : à repenser après l'epic, D211.* **7. Les champignons (DEC-63, DEC-49, DEC-52).** Trois fois moins sur le bois mort, mais plus souvent ; dix fois plus de cèpes et d'amanites ; près de deux ans sans rien après un coup de bêche. Petites troupes fréquentes, ou grosses troupes rares ? | audit, réseaux |
+| hors use case | *Répondu : accepté (DEC-59). Dernière mesure : 10 % la dixième année [trois graines, 10 à 24 % selon la passe].* **8. La vitesse (DEC-59).** La dixième année coûte 24 % de plus qu'avant l'epic pour 20 % permis [trois graines, 14 à 24 % selon la passe]. Dix ans entiers tiennent, 11 %. On garde la limite et on remesure après D207 ? Un vieux jardin te paraît-il lent ? | verdicts |
+| hors use case | *Répondu : rien à faire maintenant, D209.* **9. Maîtriser le bambou et le lierre.** Le troisième palier demande une naissance par graine : 40 et 10 ans de jeu. Aucune n'était arrivée avant l'epic non plus [quatre graines, cinq ans, sans jardiner]. Compter la touffe qui s'étend comme une reproduction ? | audit, D209 |
+| UC-4 | *Répondu : moustiques et tourbe après la validation, D210.* **10. L'argile l'hiver, et l'été d'après.** Elle se gorge et porte des flaques, même loin de la mare : trop ? L'été, des moustiques et des taches de tourbe y restent parfois plus de huit semaines après l'eau : c'est faux, noté en dette. À corriger avant de valider, ou après ? | audit, D210 |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -464,6 +476,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
 - DEC-40 et DEC-46 confirmées. Les autres décisions de l'annexe n'ont pas été contestées.
 - EX-26 passe ; **EX-44 échoue**, la litière cache la terre craquelée ; EX-43 (trou), moutarde (point 4) : pas encore jouées ou rien dit.
 - Réponses du 31/12, seconde vague : DEC-40 oui ; DEC-46 à remesurer (jeu d'aujourd'hui) ; DEC-53 à refaire, le réseau porte phosphore, azote, zinc, cuivre et eau (D211) ; **DEC-65 : de la terre brune, sans traînées jaunes, au plus de l'herbe dessus**.
+**31/12, 13:45 : epic CONFORME côté machine** (47 passent, EX-26 validée par Nico, EX-43 et EX-44 attendent ses yeux), sprint trié. **PROCHAIN GESTE : à Nico** de jouer les quatre points restants de « À regarder à la recette » après `git pull` ; chaque retour va dans `verif/verdicts_2026-12-31_recette.md`. Tout bon → « valides-tu l'epic ? » (un silence n'est pas un oui). Aucun agent en route ; il peut faire `/clear` puis `/epic sous-sol`.
 **31/12, 13:15 : `/verifier` FAIT** (`verif/verdicts_2026-12-31_sprint_lire_sous_terre_2.md`) : 46 passent (EX-2 à 1,10), 3 attendent Nico (EX-26 déjà validée, EX-43, EX-44), EX-15 seule reprise par un testeur : mesure mal posée, DEC-67 = A par défaut, à confirmer. EN ROUTE : ce testeur. Ensuite : finir le verdict, état `à trier`, page, liste à rejouer.
 **31/12, 12:37 : SABLE FAIT, relu, commité** (`f6bec458`) ; golden et build rejoués, captures regardées, `sprint_lire_sous_terre/captures/sable_*`. Réserve : à l'ombre, le sable sec tire vers le gris de l'allée, surtout à ×0,5. `correction 1` finie, état `à vérifier, 1`. **PROCHAIN GESTE : `/verifier epic_sous_sol sprint_lire_sous_terre`**, puis rendre compte à Nico et lui faire rejouer sable, violet, moutarde, soif.
 **31/12, 12:15 : violet et banc `moutarde_puis_plantain` FAITS, relus, commités** (`4b318c3c`, pont 0.6.65) : golden, population, vigueur (137/137), banc (48/48) et build rejoués par moi. Arbre vu en entier : bas du houppier pourpre, haut vert ; de près, à ×4, le bas reste très violet, à dire à Nico. Un printemps de l'an 10 n'a pas pu être capturé (aucune image produite, pas élucidé). Codeur du sable lancé vers 12:15 (fini), 5 h à 18 %, semaine à 34 % au départ. Ensuite : relire, golden, commit, `à vérifier, 1`, `/verifier`.
