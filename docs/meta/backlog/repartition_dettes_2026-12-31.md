@@ -1,6 +1,6 @@
 # Répartition des dettes par thème — 31 décembre 2026
 
-> Demande de Nico : ranger toutes les dettes non acquittées dans les thèmes prévus, signaler celles qu'aucun thème ne traite et celles qui sont désuètes. **Rien n'est changé dans `DETTE.md`, `BACKLOG.md` ni le code : ce sont des propositions.** Les thèmes sont ceux de `BACKLOG.md`, « Epics à venir ».
+> Demande de Nico : ranger toutes les dettes non acquittées dans les thèmes prévus, signaler celles qu'aucun thème ne traite et celles qui sont désuètes. **Accord de Nico le 2026-12-31** sur les trois premières questions : « le temps et l'eau » devient un thème, avant l'équilibre ; la récolte gardée passe après les outils, la pergola, la vannerie et le frêne avec les gestes ; les désuètes et les déjà réglées sont fermées. Les autres propositions restent à trancher. Les thèmes sont ceux de `BACKLOG.md`, « Epics à venir ».
 
 ## En bref
 
