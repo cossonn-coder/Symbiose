@@ -1,5 +1,5 @@
 # Sprint PETITS CORRECTIFS — carnet de conception (D210 a, D201 k, D209 b)
-**Phase A : RIEN n'est figé, aucune question encore posée à Nico.** Ouvert le 2026-12-31, après la clôture de l'epic Sous-sol.
+**Phase A : RIEN n'est figé, trois questions posées à Nico le 2026-12-31 (§Questions).** Ouvert le 2026-12-31, après la clôture de l'epic Sous-sol.
 Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie sont à adapter).
 
 ## D210 a — moustiques et tourbe l'été sur l'argile
@@ -15,11 +15,13 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 | 0,015 / 0,03 | 138 | 0 | 33 | 0,40 |
 
 - **Conseil provisoire** : 0,015 / 0,03. Conséquence visible à demander à Nico : une mare creusée par le joueur mettrait environ 24 semaines d'eau continue à montrer sa tourbe et 60 à devenir marais, contre 7 et 18 aujourd'hui [calcul].
-- Golden : non essayé avec ces réglages, à mesurer avant de figer.
+- **Golden, mesuré** (`mesures/gold.py`) : la règle des moustiques le laisse intact ; la tourbe 0,015 / 0,03 le change (`3dd4c060…` → `5c8dec87…` avec ce script). Re-figeage à annoncer au tronçon 01. Cause probable, à confirmer : les flaques du smoke chargent la mémoire (max 0,73 → 0,32), que lisent la décomposition et le pH.
+- **Essai retenu, tout ensemble** (`mesures/moust.py`, variante D : moustique, ressource et habitat sur la lame seule ; libellule, habitat INCHANGÉ ; tourbe 0,015 / 0,03) [graines 42, 7, 2026, 104 semaines, une partie chacune] : moustiques plus de 3 semaines après l'eau hors NE 0, 0, 0 ; semaines avec moustiques à la mare 52, 54, 52, inchangé ; libellules à la mare 794, 724, 994 → 468, 404, 485 ; tourbe hors NE en l'an 2 : 9, 0, 102 parcelles × semaines ; la tourbe de la mare tient ; rossolis 3, 2, 3. Il reste des libellules hors NE plus de 3 semaines après l'eau : 128, 0, 152.
 
 ## D201 k — le clic tombe derrière, sur une terre haute
 - **Cause** : `ScreenToWorld` (`world/WorldView.Projection.cs`) projette au niveau 0, alors que le sol et les plantes sont dessinés remontés de `ReliefRiseAtPlot` (altitude + épaisseur). `FindPlot` et `FindPlant` (`WorldView.ActionPicking.cs`) reçoivent ce point faux ; le losange de survol aussi (`WorldView.Curseur.cs`).
 - **Piste** : corriger le POINT une fois, là où la souris devient un point du monde (`WorldView.Survol.cs`, `WorldView.ActionDispatch.cs`), plutôt que chaque geste ; prendre la parcelle DESSINÉE sous la souris, la plus en avant si deux se couvrent. `TrouSousLaBeche` (`WorldView.Trou.cs`) fait déjà ce calcul pour les trous. Vue seule, golden intact. Rien à trancher avec Nico.
+- **Deux points, pas un** (relu au code) : sol, plantes, outils posés et boîte sont remontés du relief ; conteneurs, champignons, butineurs et bêtes sont dessinés au niveau 0 (`WorldView.Conteneurs.cs`, `CarpophoreLayer.cs`, `ForagerLayer.cs`, `MacroLife.cs`). Le point corrigé sert donc à `FindPlot` et `FindPlant` ; les autres gardent le point actuel. Relief au départ : 0,3 à 40 cm, soit 8 px internes au plus, pour une demi-parcelle de 10 [graine 42].
 - À relever : tous les appels de `ScreenToWorld` (hub, boîte, brouette, atelier, champignon, conteneurs), pour ne pas corriger deux fois.
 
 ## D209 b — la maîtrise des fruitiers bloquée au palier 2
@@ -27,7 +29,14 @@ Scripts de mesure : `mesures/` (essais hors moteur ; leurs chemins de sortie son
 - Espèces touchées : cerisier, chêne, fraisier, framboisier, hêtre, noisetier, noyer, pommier.
 - **Piège** : même lue, la preuve exige un geste du joueur sur la MÊME parcelle dans les 4 semaines d'avant (`FENETRE_IMPUTATION`). Une graine tombée en automne lève au printemps, ailleurs : la preuve n'arriverait presque jamais. **Choix pour Nico** : qu'est-ce qui prouve qu'on a amené un fruitier à se reproduire ?
 - **Mesuré** : ces jeunes existent mais sont rares, sans jardinier, en deux ans [graines 42, 7, 2026, une partie chacune], toutes origines sauf la forêt : cerisier 4, 1, 0 ; pommier 1, 0, 1 ; noisetier 7, 0, 0 ; noyer 1, 2, 2 ; hêtre 0, 0, 4 ; chêne 0, 1, 0 (plus 7 et 4 venus de la forêt, graines 7 et 2026) ; fraisier et framboisier aucun. Le palier demande 4 preuves (`preuves_requises(2)`).
+- **Découvert** (`mesures/recolte.py`, `mesures/arbres.py`) : le joueur ne peut PAS semer un arbre. Leurs graines n'entrent jamais dans sa réserve (`_SPECIES_KEY`, `sim/engine/passe_vivant.py`, ne lit que `PLANT_CATALOGUE`) et le pont refuse de les planter (`tools/simserver/actions.py`). Fraisier et framboisier, si : 17, 34, 32 et 5, 7, 9 graines récoltées en deux ans. Semer des arbres = à verser à l'epic Arbres, pas ici.
+- Le palier 3→4 lit le même événement et demande 8 preuves (2, 4, 8, 16) : la règle choisie vaut pour les deux.
 - Bambou et lierre : tranché par Nico, rien à faire maintenant.
 
+## Questions posées à Nico (2026-12-31)
+1. Tourbe plus lente, 0,015 / 0,03 : une mare creusée montre sa tourbe après ~24 semaines d'eau au lieu de 7, devient marais après ~60 au lieu de 18 [calcul]. Conseil : oui.
+2. Libellules à la mare presque deux fois moins nombreuses, conséquence des deux corrections. Conseil : accepter.
+3. Preuve d'un fruitier. Conseil : (A) un jeune né d'un fruit, si le joueur a soigné un pied de l'espèce dans l'année ; ou une graine récoltée puis semée par lui qui lève. Autre voie : (B) la nouaison d'un arbre soigné dans les 4 semaines, plus rapide mais ce n'est pas encore un petit.
+
 ## §REPRISE
-Lire `CLAUDE.md` et ce fichier. Reste : le golden avec les réglages de la tourbe, puis les questions à Nico (tourbe d'une mare creusée ; preuve des fruitiers), puis figer. Découpage pressenti : 01 moustiques et tourbe (golden re-figé si besoin, annoncé), 02 maîtrise des fruitiers (golden intact), 03 vue Godot, le clic.
+Lire `CLAUDE.md` et ce fichier. Reste : les trois réponses de Nico, puis figer. Découpage pressenti : 01 moustiques et tourbe (golden re-figé, annoncé), 02 maîtrise des fruitiers (golden intact), 03 vue Godot, le clic (golden intact).
