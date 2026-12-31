@@ -455,6 +455,7 @@ Sorties : `mesures/resultats/reglage_releve.txt`. Les trois suspects notés plus
   [même mesure, borne haute], soit 6 % du tick, plus que les 4 points qui manquent à EX-2. `activite` et `faim` (affichage seul) sont à garder justes. Golden inchangé sur ce tronçon.
 
 ## §REPRISE
+**AUTONOMIE JUSQU'À 14:00 le 31/12** (Nico, 11:48 : « je te laisse en autonomie jusqu'à 14h je vais manger »). D'ici là : ni fenêtre `/clear`, ni attente de 30 minutes ; une question suit le conseil, écrite en `DEC-n` « à confirmer ». Ne change pas : un seul codeur à la fois, rien d'irréversible, quota respecté, la recette et sa validation restent à lui. Ordre : relire et commiter violet et moutarde, codeur neuf sur le sable (DEC-66), `à vérifier, 1`, `/verifier`, puis lui rendre compte. Après 14:00, règles habituelles.
 **RECETTE EN COURS, premiers retours de Nico le 31/12 à 9:00** (`verif/verdicts_2026-12-31_recette.md`). La nuit d'autonomie est finie : règles habituelles.
 - Tranché par lui : vitesse acceptée (DEC-59, « normal qu'en ajoutant des mécanismes ça augmente ») ; violet « comme dans la nature » = moins de feuilles violettes, les vieilles d'abord ; moustiques à corriger, après la validation (D210) ; champignons repensés (D211, dit aussi pour DEC-48, 49, 52, 53, 63) ; bambou et lierre : « les paliers de maîtrise sont loin encore », rien à faire maintenant (D209).
 - Envies neuves en dette : D211 champignons, D212 bêche, D213 journal du psilocybe, D214 orties.
