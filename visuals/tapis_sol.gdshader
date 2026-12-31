@@ -33,16 +33,13 @@ uniform vec2 cellule = vec2(78.0, 39.0);      // cellule du tore (px)
 uniform vec2 origine_px = vec2(39.0, 0.0);    // monde (0, 0) dans la cellule
 uniform int variantes = 1;            // variantes côte à côte
 uniform vec2 flanc_taille = vec2(39.0, 32.0); // planche du flanc (2 bandes empilées)
-uniform sampler2D mat_herbe : filter_nearest;
-uniform sampler2D mat_litiere : filter_nearest;
-uniform sampler2D mat_paille : filter_nearest;
-uniform sampler2D mat_brf : filter_nearest;
-uniform sampler2D mat_aiguilles : filter_nearest;
-uniform sampler2D mat_neige : filter_nearest;
+// Les matériaux pavables, UN PAR ÉTAGE d'une seule texture : une seule prise. La carte graphique
+// n'en a parfois que 16, Godot en réserve en partant de la fin : rester à 6 ici, include compris.
+uniform sampler2DArray tores : filter_nearest;
 uniform sampler2D mat_flanc : filter_nearest;
 
 // --- Par tuile -----------------------------------------------------------------
-uniform sampler2D mat_terre : filter_nearest;   // géométrie du type de sol
+uniform int couche_terre = 0;             // étage de la géométrie du type de sol
 uniform sampler2D carte_q : filter_linear, repeat_disable;   // R couv · G litière · B paillis · A terre mouillée
 uniform sampler2D carte_c : filter_nearest, repeat_disable;  // RG palette tapis · B tissu · A nature
 uniform vec2 origine_cm;
@@ -53,6 +50,15 @@ uniform float neige = 0.0;                // manteau de la tuile (scalaire du sn
 uniform int pal_litiere[6];               // par tissu dominant (TapisSol.Tissus)
 uniform int pal_litiere_mouillee[6];      // la même, sur une terre mouillée
 uniform int pal_paillis[5];               // par nature (TapisSol.Natures)
+
+// Étages de `tores` : même ordre que TapisMateriaux.OrdreTores.
+const int COUCHE_HERBE = 2;
+const int COUCHE_LITIERE = 3;
+const int COUCHE_PAILLE = 4;
+const int COUCHE_BRF = 5;
+const int COUCHE_AIGUILLES = 6;
+const int COUCHE_NEIGE = 7;
+const int COUCHE_CRAQUELE = 8;
 
 const float SEUIL = 0.3;
 const float SEUIL_ECLAT = 0.8;
@@ -95,7 +101,7 @@ void fragment() {
 		vec4 q = texture(carte_q, plot / taille_plots);
 		ivec4 c = ivec4(round(texelFetch(carte_c,
 			clamp(ivec2(floor(plot)), ivec2(0), ivec2(taille_plots) - 1), 0) * 255.0));
-		code = octet_code(texelFetch(mat_terre, t, 0));
+		code = octet_code(texelFetch(tores, ivec3(t, couche_terre), 0));
 		pal = pal_terre;
 		float h = float((code >> 4) & 7) / 4.0;
 		vec4 e = texture(carte_e, plot / taille_plots);
@@ -106,16 +112,16 @@ void fragment() {
 			if (qq <= 0.004) continue;
 			vec4 m;
 			int p;
-			if (k == 0) { m = texelFetch(mat_herbe, t, 0); p = c.r + 256 * c.g; }
+			if (k == 0) { m = texelFetch(tores, ivec3(t, COUCHE_HERBE), 0); p = c.r + 256 * c.g; }
 			else if (k == 1) {
-				m = texelFetch(mat_litiere, t, 0);
+				m = texelFetch(tores, ivec3(t, COUCHE_LITIERE), 0);
 				int tis = clamp(c.b, 0, 5);
 				p = q.a > 0.5 ? pal_litiere_mouillee[tis] : pal_litiere[tis];   // fonce avec sa terre
 			}
 			else {
 				int nat = clamp(c.a, 0, 4);
-				m = nat == 1 ? texelFetch(mat_brf, t, 0) : nat == 2 ? texelFetch(mat_aiguilles, t, 0)
-					: nat == 3 ? texelFetch(mat_litiere, t, 0) : texelFetch(mat_paille, t, 0);
+				m = nat == 1 ? texelFetch(tores, ivec3(t, COUCHE_BRF), 0) : nat == 2 ? texelFetch(tores, ivec3(t, COUCHE_AIGUILLES), 0)
+					: nat == 3 ? texelFetch(tores, ivec3(t, COUCHE_LITIERE), 0) : texelFetch(tores, ivec3(t, COUCHE_PAILLE), 0);
 				p = pal_paillis[nat];
 			}
 			int cm = octet_code(m);
@@ -124,14 +130,14 @@ void fragment() {
 		}
 		// ④ Eau : la lame remplit les creux du dessus (liseré mesuré sur la TERRE au nord).
 		if (est_eau(e.r, h)) {
-			float hn = hauteur(octet_code(texelFetch(mat_terre, voisin_nord(t, cellule), 0)));
+			float hn = hauteur(octet_code(texelFetch(tores, ivec3(voisin_nord(t, cellule), couche_terre), 0)));
 			code = code_eau(e.r, h, hn, monde, v_ecran * z_mat, TIME, z_mat);
 			pal = pal_eau;
 			h = e.r;
 		}
 		// Neige : remplit les creux d'abord (manteau mince = creux seuls).
 		if (neige > 0.02 && (neige >= 0.98 || neige > h)) {
-			code = octet_code(texelFetch(mat_neige, t, 0));
+			code = octet_code(texelFetch(tores, ivec3(t, COUCHE_NEIGE), 0));
 			pal = pal_neige;
 		}
 	}

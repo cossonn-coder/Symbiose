@@ -13,7 +13,6 @@
 // Random) et animés par TIME (vue seule) ; leur nombre suit l'intensité de la pluie.
 // La mare n'est PAS ici : eau_mare.gdshader la peint au-dessus (PuddleLayer).
 
-uniform sampler2D mat_craquele : filter_nearest;
 uniform sampler2D carte_e : hint_default_black, filter_linear, repeat_disable;   // R flaque · G marais · B sec · A berge
 uniform int pal_mouille;
 uniform int pal_sec;
@@ -42,7 +41,7 @@ int code_plat(int ton) { return 128 | (clamp(ton, 0, 4) << 4) | 8; }
 void sous_couches(vec4 e, float mouille, ivec2 t, inout int code, inout int pal, inout float h) {
 	if (mouille > 0.004 && (mouille >= 0.98 || mouille > h)) pal = pal_mouille;
 	if (e.b > 0.004) {
-		int cs = octet_code(texelFetch(mat_craquele, t, 0));
+		int cs = octet_code(texelFetch(tores, ivec3(t, COUCHE_CRAQUELE), 0));
 		float hs = hauteur(cs);
 		// Les FENTES d'abord, dès qu'un plot est sec ; ses plaques ne pâlissent qu'ensuite, avec
 		// la sécheresse. L'inverse (plaques d'abord) couvrait la terre de taches claires sans une

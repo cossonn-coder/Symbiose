@@ -29,12 +29,29 @@ namespace Symbiose
 			"paille", "brf", "aiguilles", "neige", "flanc", "craquele",
 		};
 
+		// Les tores, empilés dans UNE texture à étages (`Jeu.Tores`) : l'étage d'une géométrie est son
+		// rang ici, écrit à l'identique dans tapis_sol.gdshader (constantes COUCHE_…).
+		// 📖 Pourquoi : une carte graphique n'a parfois que 16 prises de texture par shader, et Godot
+		// en réserve aux dernières. Avec une prise par matériau, le tapis en prenait 13 : sur le PC de
+		// Nico, la carte des champs tombait sur une prise de Godot, était lue BLANCHE, et tout le
+		// jardin se couvrait de paille (31/12/2026). La VM a 32 prises et ne montrait rien.
+		private static readonly string[] OrdreTores =
+		{
+			"terre_fine", "sable_gravier", "herbe_rase", "feuilles_mortes", "paille", "brf",
+			"aiguilles", "neige", "craquele",
+		};
+		/// <summary>Étage d'une géométrie dans `Jeu.Tores`.</summary>
+		public static int Couche(string geometrie) => System.Array.IndexOf(OrdreTores, geometrie);
+		// Chaque géométrie reste AUSSI une texture seule (`Jeu.Tex`) : la lisière (RiviereEau) et les
+		// pots, bacs et tas (StructuresSplats) les lisent une par une.
+
 		/// <summary>Un jeu de matériaux d'un palier : textures + géométrie de la cellule
 		/// (commune à tous les tores d'un palier, vérifiée à la lecture).</summary>
 		public sealed class Jeu
 		{
 			public float Z;
 			public readonly Dictionary<string, ImageTexture> Tex = new();
+			public Texture2DArray Tores;
 			public Vector2 Cellule, Origine, Flanc;
 			public int Variantes;
 			public long Octets;
@@ -67,7 +84,10 @@ namespace Symbiose
 		public static void Pomper(float z)
 		{
 			foreach (var j in _aRendre)
+			{
 				foreach (var t in j.Tex.Values) t.Dispose();
+				j.Tores.Dispose();
+			}
 			_aRendre.Clear();
 			if (!Disponible) return;
 			if (_courant == null) { Permuter(z, Decoder(z, LireFichiers(z))); return; }
@@ -126,6 +146,15 @@ namespace Symbiose
 				j.Tex[g] = ImageTexture.CreateFromImage(img);
 				j.Octets += (long)img.GetWidth() * img.GetHeight() * 4;
 			}
+			var etages = new Godot.Collections.Array<Image>();
+			foreach (string g in OrdreTores)
+			{
+				etages.Add(images[g]);
+				j.Octets += (long)images[g].GetWidth() * images[g].GetHeight() * 4;
+			}
+			j.Tores = new Texture2DArray();
+			Error err = j.Tores.CreateFromImages(etages);
+			if (err != Error.Ok) GD.PushError($"[TapisSol] matériaux ×{z} non empilés ({err}) : planches de tailles différentes ?");
 			_courant = j;
 			Version++;
 		}

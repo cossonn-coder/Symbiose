@@ -223,11 +223,9 @@ namespace Symbiose
 			Partout("variantes", j.Variantes);
 			Partout("flanc_taille", j.Flanc);
 			Partout("lut", PaletteIndexee.Lut);
-			foreach (var (u, g) in new[] { ("mat_herbe", "herbe_rase"), ("mat_litiere", "feuilles_mortes"),
-				("mat_paille", "paille"), ("mat_brf", "brf"), ("mat_aiguilles", "aiguilles"),
-				("mat_neige", "neige"), ("mat_flanc", "flanc"), ("mat_craquele", "craquele") })
-				Partout(u, j.Tex[g]);
-			foreach (var t in _tuiles.Values) t.Mat.SetShaderParameter("mat_terre", j.Tex[GeometrieSol(t.Sol)]);
+			Partout("tores", j.Tores);
+			Partout("mat_flanc", j.Tex["flanc"]);
+			foreach (var t in _tuiles.Values) t.Mat.SetShaderParameter("couche_terre", TapisMateriaux.Couche(GeometrieSol(t.Sol)));
 		}
 
 		/// <summary>E5 : une géométrie par famille de sol, la palette fait la teinte.
