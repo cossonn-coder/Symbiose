@@ -4,7 +4,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Mandat** : autonome, depuis le 2026-12-31 (« tu es autonome jusqu'à nouvel ordre. fait au mieux dans chaque branche en attendant que je tranche »).
 
 ## §REPRISE
-Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, jamais pris à sa place. En attendant (skill §3), Nico absent jusqu’au 2027-01-01 après-midi : `sprint_recolte_gardee` relu puis lancé par `/sprint-auto`, son `00_etat.md` dit où il en est. Passage du chantier 1 fait le 2026-12-31.
+Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, jamais pris à sa place. En attendant (skill §3), Nico absent jusqu’au 2027-01-01 après-midi : `sprint_recolte_gardee` relu puis lancé par `/sprint-auto`, son `00_etat.md` dit où il en est. Au 2027-01-01 : tronçons ① à ⑤ commités, **non poussés** ; reste le ⑥ (vue Godot, clôture), puis pousser. Passage du chantier 1 fait le 2026-12-31.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -47,7 +47,9 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 **À trancher**
 1. **La brouette dans quel epic ?** L'epic « outils » porte sur nos outils de travail (automatisme, tests, journal des plantes). La brouette et le rangement des outils du jardin (D164, D191) y ont été mis le 2026-12-31 par erreur de ma part, alors qu'« un epic = un seul thème ». Conseil : les passer à l'epic Gestes, avec l'inventaire (D168). Sans réponse : posé au cadrage de l'epic outils.
 2. **D206, la mémoire du moteur** : dans l'epic outils ? Conseil : oui, un jardin éternel ne peut pas grossir sans fin.
-3. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
+3. **Cadre de l'epic outils** : d'accord ? [`01_cahier_des_charges.md`](../outillage/epic_outils/01_cahier_des_charges.md). Jamais pris à sa place.
+4. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison.
+5. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
 
 **À essayer en jeu**
 - Chantier 1 : 21 points, « Points F5 pour Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).

@@ -10,7 +10,7 @@
 | ② la réserve vit | `02_reserve.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
 | ③ l'automate sait faire | `03_automate.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
 | ④ pont, banc, calibrage | `04_pont_banc.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, pont 0.6.71, à commiter |
-| ⑤ étagères en splats | `05_etageres_splats.md` | à faire |
+| ⑤ étagères en splats | `05_etageres_splats.md` | FAIT le 2027-01-01, images seulement, aucun code du jeu, à commiter |
 | ⑥ vue Godot, F5 | `06_vue_f5.md` | à faire |
 
 Sprints suivants de D137, à figer après celui-ci : troc du village, puis coup de main (doc §4 et §5).
@@ -361,7 +361,58 @@ Les fruits mûrs du banc tombent après 3 semaines : cueillir d'abord.
 
 **Ce que le joueur perd avec le ④** : rien.
 
+## Tronçon ⑤ — fait le 2027-01-01
+**Recettes neuves** (`tools/splat/recettes/`) : `interieur_appentis_etageres.js` (tablettes, perche, table des places), `interieur_appentis_recolte.js` (fabrique) et ses 7 familles
+`interieur_appentis_recolte_<famille>.js`, formes dans `interieur_recolte_{formes,contenants,bottes}.js`. Planche : `node tools/splat/controle_perspective_recolte.js DOSSIER`.
+Images dans `assets/splats/interieur/`. Le décor et les autres objets de la pièce ne sont pas recuits. Planches jugées : `planche/recolte_familles.png`, `planche/recolte_piece.png` (×4 = l'écran).
+
+### Pour ⑥ : noms, places, règle
+| Famille (`interieur_appentis_recolte_…`) | Espèces (`notes.especes`) | Places | États |
+|---|---|---|---|
+| `cageot` | AppleTree, Tomato, Fig, Pepper | `tablette` | les cinq |
+| `panier` | Strawberry, Raspberry, CherryTree, Vaccinium | `tablette` | les cinq |
+| `caisse` | Carrot, Zucchini, Bean | `tablette` | les cinq |
+| `sac_noix` | WalnutTree, HazelTree, OakTree, BeechTree | `tablette` | frais, avance, gate |
+| `sac_grain` | Wheat, Rye | `tablette` | frais, avance, gate |
+| `tresse` | Garlic | `perche` | frais, avance, gate |
+| `botte` | `*` : toute autre espèce | `perche` | les cinq |
+
+- **Famille par `espece`, pas par `organe`** : haricot, poivron et myrtille sont des `brin` au pont, mais se posent.
+- **Pose** = `<etat>_<niveau>_z<zone>`, états et niveaux du pont mot pour mot. Zone = l'indice de `notes.zones_x_px` le plus proche du x de la place.
+- **Places** : `notes.places_px.tablette` (19) et `.perche` (20) du manifeste `interieur_appentis_etageres`, dans l'ordre de remplissage. Une place = où tombe l'attache.
+  `PlacesPiece.Poser` part de `ancre_px` de la pose : `decal` = place − `ancre_px`. Le contour s'écarte alors d'un pixel d'art au plus [5 formes pleines, 3 places extrêmes].
+- **Ordre du peintre** : mur, gauche, droite, toit, sol, billot → `etageres` (pose unique) → récoltes → osier, fagots, broyeur, hache, feuilles, bois mêlé → cadre.
+- **Couches à teindre**, absentes de `PlacesPiece` : `tablette`, `ombre` (étagères) ; `toile`, `linge`, `fruit` (= le fruit ou la feuille), `chair`, `fleur`, `queue`, `tige`, `tache`, `moisi`, `mouche`.
+  Couleurs de départ par espèce et par état dans `controle_perspective_recolte.js` (`ESPECES`, `ETAT`, `teintes`) : ce sont elles qu'on voit sur les planches. Pour un aromate sans fleur, `fleur` = un vert plus clair.
+- `InterieurSplats.Charger` recopie toute l'image à chaque pièce (`img.GetData()` dans la boucle) : sans effet jusqu'ici, à sortir de la boucle avec ces planches de 135 à 360 pièces.
+
+### Place pour tous, et regroupement
+Il en faut au plus 18 à la perche et 15 sur les tablettes [monde full, LIBRE, seeds 42 et 7, 52 semaines] ; il y en a 20 et 19. Chez un joueur qui cueille tout : 13 et 15 au plus [2 seeds, mêmes semaines, borne haute pour les tablettes].
+**Règle au-delà** (celle de la pile de fagots) : on remplit dans l'ordre du pont ; la dernière place montre son contenant, et sa bulle ajoute « — rangés derrière — » avec le `texte` des suivants.
+Ses verbes sont ceux du contenant montré ; quand il part, le suivant prend sa place. Un gâté qui serait caché passe devant : il prend la dernière place.
+
+### Comment un état se reconnaît
+frais : pièces pleines · avance : quelques taches, un moucheron · qui_seche : fruits ouverts sur une claie penchée, botte resserrée · seche : rondelles ratatinées et linge blanc ; botte nouée dans un linge ·
+gate : tas affaissé, taches, moisi pâle, moucherons.
+
+### Jugement des planches, sans complaisance
+- Se lisent bien : les familles, les trois niveaux, la claie, le linge du séché, le gâté des paniers, des caisses et de l'ail.
+- Faible : `frais` et `avance` se ressemblent, surtout à `peu` ; c'est la bulle qui tranche.
+- Faible : noix, noisettes, glands et faînes ont le même sac, seule la teinte change ; idem pour les feuilles entre elles. Conséquence de « par famille, pas par espèce ».
+- Moyen : une botte `peu` qui sèche est très mince ; un cageot gâté et plein garde beaucoup de couleur, le moisi et les mouches font la différence.
+- Les moucherons sont fixes ; les épis d'un sac de grain plein posé sur la tablette basse passent devant la tablette haute.
+
+### Vérifications
+Deux cuissons complètes donnent les mêmes octets, 16 fichiers sur 16 [8 recettes, même machine]. Aucun Python ni C# touché : golden non concerné, non relancé.
+
+### Écarts au kickoff
+- Une famille de plus que prévu pour l'ail (`tresse`), et le sac en deux : une botte de feuilles ne disait pas l'ail, des noix ne disaient pas le blé. Courgette et haricot vont en caisse, avec ce qui est long.
+- Images cuites en trois zones et non à chaque place (« un objet n'a la bonne image qu'à SA place ») : l'écart est mesuré ci-dessus.
+- La tablette haute est coupée derrière la tête de l'osier, qui la traverserait.
+
+**Ce que le joueur perd avec le ⑤** : rien. Rien n'est encore visible en jeu avant le ⑥.
+
 ## §REPRISE
-Tronçons ① à ④ faits. Prochain : `05_etageres_splats.md` (lire d'abord « Contrat du pont 0.6.71 » : 28 contenants au plus à placer).
+Tronçons ① à ⑤ faits. Prochain : `06_vue_f5.md` (lire d'abord « Contrat du pont 0.6.71 » au ④ et « Pour ⑥ : noms, places, règle » au ⑤).
 Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
 Après ce sprint : `/conception D137` pour figer le sprint 2.

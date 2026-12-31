@@ -1,0 +1,23 @@
+{
+ "recette": "interieur_appentis_etageres",
+ "format": "R = niveau kit (2 ombre, 3 base, 4 lumière) ; G = 128 | ton << 4 | orientation ; A = posé",
+ "soleil": {"fixe":[-0.39144712878957494,0.8062177826491069,0.3863703305156274],"sunK":0.6,"amb":0.4,"sky":0.22,"seuils":[0.2,0.4,0.53,0.7],"trame":0.25},
+ "vues": 1,
+ "px_par_cm_x1": 0.39,
+ "seuil_plat": 0.3,
+ "lacets": 1,
+ "inclinaisons_deg": [0],
+ "variantes": 1,
+ "vue": ["Interieur.appentis.etageres"],
+ "notes": {"attache":"centre du cadre","ancre_px":[240,135],"ordre":"billot → etageres → recoltes → osier → …","places_cm":{"perche":[[-133,177,20],[-119,177,20],[-105,177,20],[-91,177,20],[-77,177,20],[-63,177,20],[-49,177,20],[-35,177,20],[-21,177,20],[-7,177,20],[7,177,20],[21,177,20],[35,177,20],[49,177,20],[63,177,20],[77,177,20],[91,177,20],[105,177,20],[119,177,20],[133,177,20]],"tablette":[[-128.5,118,14],[-105.5,118,14],[-82.5,118,14],[-32.5,118,14],[-9.5,118,14],[13.5,118,14],[36.5,118,14],[59.5,118,14],[82.5,118,14],[105.5,118,14],[128.5,118,14],[-32.5,84,14],[-9.5,84,14],[13.5,84,14],[36.5,84,14],[59.5,84,14],[82.5,84,14],[105.5,84,14],[128.5,84,14]]},"places_px":{"perche":[[107,28],[123,28],[139,28],[154,28],[170,28],[186,28],[202,28],[218,28],[234,28],[250,28],[266,28],[282,28],[298,28],[314,28],[330,28],[346,28],[362,28],[377,28],[393,28],[409,28]],"tablette":[[114,95],[140,95],[166,95],[222,95],[248,95],[274,95],[300,95],[326,95],[352,95],[377,95],[403,95],[222,133],[248,133],[274,133],[300,133],[326,133],[352,133],[377,133],[403,133]]}},
+ "poses": {"etageres":0},
+ "couches": ["tablette","lien","ombre"],
+ "attache": "px de la pièce (coin haut-gauche = 0,0), peut sortir du rectangle",
+ "vue_orientation": 0,
+ "planches": {"x2_66":"interieur_appentis_etageres_x2_66.png"},
+ "pieces": [
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"tablette","planche":"x2_66","rect":[0,0,343,132],"attache":[154,110]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"lien","planche":"x2_66","rect":[344,0,287,19],"attache":[126,123]},
+  {"palier":2.66,"inclinaison_deg":0,"variante":0,"lacet_deg":0,"couche":"ombre","planche":"x2_66","rect":[632,0,312,48],"attache":[134,36]}
+ ]
+}

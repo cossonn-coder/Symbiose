@@ -70,3 +70,4 @@ function principal() {
 }
 
 if (require.main === module) principal();
+module.exports = { plein, mele };   // RÉCOLTE GARDÉE ⑤ : le même stock, devant les étagères (controle_perspective_recolte.js)
