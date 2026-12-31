@@ -23,6 +23,7 @@ uniform int pal_eau;
 uniform float ciel_clair = 0.5;   // 1 − nébulosité
 uniform float pluie = 0.0;        // MeteoPlantes.Pluie
 
+const float SEUIL_FENTE = 0.2;    // sous PlancherSec (TapisSol.Eau.cs) : tout plot sec est fendu
 const float RONDS_CM = 12.0;      // grille des points d'impact
 
 float hash_eau(vec2 p) {
@@ -36,14 +37,18 @@ float hauteur(int code) { return float((code >> 4) & 7) / 4.0; }
 
 int code_plat(int ton) { return 128 | (clamp(ton, 0, 4) << 4) | 8; }
 
-// Terre mouillée, craquelé, marais, berge : sous le tapis vert (seuil E6 du ③ pour le
-// craquelé, creux d'abord pour les sols mouillés ou gorgés d'eau).
+// Terre mouillée, craquelé, marais, berge : sous le tapis vert (seuil E6 du ③ pour les
+// plaques craquelées, creux d'abord pour les sols mouillés ou gorgés d'eau).
 void sous_couches(vec4 e, float mouille, ivec2 t, inout int code, inout int pal, inout float h) {
 	if (mouille > 0.004 && (mouille >= 0.98 || mouille > h)) pal = pal_mouille;
 	if (e.b > 0.004) {
 		int cs = octet_code(texelFetch(mat_craquele, t, 0));
 		float hs = hauteur(cs);
-		if (e.b >= 0.999 || e.b > 1.0 - 0.5 * (h + hs)) { code = cs; pal = pal_sec; h = hs; }
+		// Les FENTES d'abord, dès qu'un plot est sec ; ses plaques ne pâlissent qu'ensuite, avec
+		// la sécheresse. L'inverse (plaques d'abord) couvrait la terre de taches claires sans une
+		// seule fente : EX-44, « aucune terre craquelée ».
+		if (e.b > 1.0 - 0.5 * (h + hs)) pal = pal_sec;
+		if (e.b > SEUIL_FENTE) { code = cs; h = hs; }
 	}
 	if (e.g > 0.004 && (e.g >= 0.98 || e.g > h)) pal = pal_tourbe;
 	if (e.a > 0.004 && (e.a >= 0.98 || e.a > h)) pal = pal_vase;

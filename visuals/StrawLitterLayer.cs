@@ -2,7 +2,7 @@
 // Les TIGES D'HERBACÉE couchées au sol (LISIBILITÉ DU BILAN ③, conception
 // `docs/vegetal/sante/conception_lisibilite_bilan.md` §2.3). Sœur de `LeafLitterLayer`
 // (tapis de feuilles mortes) : une herbacée morte — poivron, tomate, ortie — ne laisse
-// pas des feuilles à plat mais un lit de TIGES couleur paille, qui brunissent puis
+// pas des feuilles à plat mais un lit de TIGES sèches et brunes, qui foncent puis
 // fondent dans l'humus à mesure que le moteur décompose leur masse.
 //
 // Donnée lue : bloc `litiere` du snapshot, index 9-10 (pont 0.6.23) = masse et âge
@@ -54,11 +54,12 @@ namespace Symbiose
 		private const float TigeDemiMinCm = 6f, TigeDemiSpanCm = 5f;
 		private const float TigeLargePx = 0.8f;
 
-		// Dérive vers l'humus (§2.3) : paille blonde fraîche → brun sombre désaturé. Tons
+		// Dérive vers l'humus (§2.3) : tige sèche brune → brun sombre désaturé. Brune et non blonde
+		// (DEC-65) : le jaune paille est réservé au paillis posé, seul à donner l'air paillé. Tons
 		// du semis du plus clair au plus roux (l'œil lit un mélange de brins, pas un aplat).
 		private static readonly Color[] TonsPaille =
 		{
-			new("e0c878"), new("d1b562"), new("bfa052"), new("a88a48"),
+			new("86694a"), new("7a5e40"), new("6e5539"), new("624b33"),
 		};
 		private static readonly Color Humus = new("5a4630");
 		// Âge (semaines) où la tige a pris la teinte de l'humus. Mesure ③ : à 12 semaines

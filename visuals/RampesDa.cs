@@ -93,6 +93,21 @@ namespace Symbiose
 			["gravier_riviere"] = Hex("4c4a44", "5f5c54", "77736a", "938e82", "b0ab9d"),
 			["terre_battue"] = Hex("6a5238", "806546", "977b57", "ae926c", "c4aa84"),
 			["orniere"] = Hex("533c2a", "644934", "785a40", "8d6c4e"),
+			// TERRE NUE DU JARDIN (DEC-65, recette Sous-sol : « de la terre c'est de la terre ») —
+			// non mesurées au brief. La rampe dérivée d'une teinte de sol montait au clair par pas
+			// de 0,09 : au soleil d'été la terre se couvrait de plaques rosées. Ici les trois tons
+			// du haut se touchent (grain discret) et restent bruns ; le creux reste franc (fentes).
+			// `_seche` : plaques de la terre craquelée, plus claires, fentes sombres.
+			// `_mouillee` : la même terre, nettement plus sombre.
+			["terre_nue"] = Hex("3a2516", "56391f", "694628", "75502f", "805a37"),
+			["terre_seche"] = Hex("38240f", "634526", "8b6743", "9a744e", "a68059"),
+			["terre_mouillee"] = Hex("27190f", "332114", "3e2919", "47301e", "4f3623"),
+			["argile_nue"] = Hex("432213", "61351f", "774429", "834d2f", "8d5737"),
+			["argile_seche"] = Hex("3f1f10", "714326", "966040", "a46c4a", "ad7753"),
+			["argile_mouillee"] = Hex("2b160d", "3a1f13", "472718", "512e1d", "593522"),
+			["sable_nu"] = Hex("4e3f28", "6e5b3c", "84704b", "917c55", "9c8760"),
+			["sable_sec"] = Hex("4a3b26", "7d6a4b", "9c8863", "a8946f", "b09d79"),
+			["sable_mouille"] = Hex("33291a", "433622", "50412a", "5b4b31", "645338"),
 		};
 
 		/// <summary>Trait d'un petit objet (règle 7) : le ton le plus sombre de SA rampe.</summary>

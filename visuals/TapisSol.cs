@@ -3,7 +3,8 @@
 // Le dessus des plots devient un tapis de matériaux pavables au pixel natif du palier
 // (TapisMateriaux) ; ce qui les mêle vient du snapshot, LU ici, jamais recalculé :
 //   · `couverture` + l'agrégat des petites plantes (WorldView.Tapis.cs) → tapis vert ;
-//   · `litiere` (tissu dominant, masse) → litière fine ;
+//   · `litiere` (feuilles, fruits, fleurs tombés) → litière fine ; l'herbe sèche et le bois
+//     n'y peignent RIEN (DEC-65 : la terre avait l'air paillée), leurs objets les montrent ;
 //   · `paillage` (profondeur, nature) → paillis de sa géométrie ;
 //   · `temperature[tile].snow` (un scalaire par tuile) → neige (uniform) ;
 //   · ④ eau, marais, berge, sol sec → 3ᵉ carte `carte_e` (TapisSol.Eau.cs).
@@ -43,6 +44,12 @@ namespace Symbiose
 
 		// Quantité plancher d'une présence : même une trace se lit (philo #5), sur les bosses.
 		private const float PlancherLitiere = 0.25f, PlancherPaillis = 0.3f, PlancherPetites = 0.55f;
+
+		// Feuilles mortes : masse de feuilles qui fait un tapis plein (LeafLitterLayer.MasseRef) et
+		// part du sol qu'il couvre alors ; sans plancher, trois feuilles d'été restent trois feuilles.
+		private const float MasseFeuilles = 0.20f, PartFeuilles = 0.5f;
+		// Sous cette masse, un reste de fruits ou de fleurs n'est plus qu'un souvenir : terre nue.
+		private const float MasseTrace = 0.15f;
 
 		private sealed partial class Tuile
 		{
@@ -96,10 +103,18 @@ namespace Symbiose
 
 		public void SetLitiere(GDict bloc) => Lire(bloc, t => System.Array.Clear(t.Lit), (t, i, e) =>
 		{
-			// [r, c, tissu, masse] ; saturation comme LitterLayer (MasseRef 2,5).
-			float sat = Mathf.Clamp((float)e[3].AsDouble() / 2.5f, 0f, 1f);
-			t.Lit[i] = PlancherLitiere + (1f - PlancherLitiere) * sat;
-			t.Tissu[i] = (byte)Index(Tissus, e[2].AsString());
+			// [r, c, tissu dominant, masse, …, masse de feuilles (index 8), …].
+			// DEC-65 : les tiges sèches et le bois mort, tissus dominants de presque tout le jardin
+			// en été, teintaient la terre de jaune paille ou d'ocre et noyaient les fentes. Ils
+			// gardent leurs OBJETS (StrawLitterLayer, DeadWoodLayer) ; la terre reste de la terre.
+			string tissu = e[2].AsString();
+			if (tissu is "herbace" or "bois") return;
+			float masse = (float)e[3].AsDouble();
+			if (tissu == "feuille" && e.Count > 8)
+				t.Lit[i] = PartFeuilles * Mathf.Clamp((float)e[8].AsDouble() / MasseFeuilles, 0f, 1f);
+			else if (masse >= MasseTrace)   // saturation comme LitterLayer (MasseRef 2,5)
+				t.Lit[i] = PlancherLitiere + (1f - PlancherLitiere) * Mathf.Clamp(masse / 2.5f, 0f, 1f);
+			t.Tissu[i] = (byte)Index(Tissus, tissu);
 		});
 
 		public void SetPaillage(GDict bloc) => Lire(bloc, t => System.Array.Clear(t.Pail), (t, i, e) =>
@@ -247,7 +262,7 @@ namespace Symbiose
 			foreach (var t in _tuiles.Values)
 				t.Mat.SetShaderParameter("pal_terre", t.Sol == WorldView.SolAllee
 					? PaletteIndexee.PaletteNommee("pierre")   // allées : gravier gris chaud (RETOURS F5 ③)
-					: PaletteIndexee.Palette(WorldView.CouleurSol(t.Sol).Lightened(EclatClair)));
+					: PaletteTerre(t.Sol, "nue"));
 			PoserPalettesEau();   // ④ : sol sec, tourbe, vase, eau
 		}
 

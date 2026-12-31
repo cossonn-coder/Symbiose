@@ -36,17 +36,16 @@ namespace Symbiose
 	{
 		private const float PlancherFlaque = 0.3f, PlancherMarais = 0.3f, PlancherSec = 0.35f;
 		// Tourbe : la terre MOUILLÉE de la tuile tirée vers le brun-noir du voile de marais
-		// (PuddleLayer.TourbeColor) ; sol sec : la même terre éclaircie (poussière).
+		// (PuddleLayer.TourbeColor).
 		private static readonly Color Tourbe = new("241d16");
-		private const float PartTourbe = 0.55f, EclatSec = 0.18f;
+		private const float PartTourbe = 0.55f;
 		// Terre mouillée : part de la réserve où un plot fonce, où il s'éclaircit (1 = réserve
 		// pleine). Calés sur le jeu : après une vraie pluie 0,9 à 1,05, trois semaines sèches
 		// plus tard 0,2 à 0,8 [tuile O, graine 42].
 		private const float SeuilMouille = 0.85f, SeuilRessuye = 0.7f;
-		// L'eau assombrit la terre, sa litière fine et les flancs ; la terre claire est à peine
-		// plus claire que la teinte du sol. Il faut cet écart pour que l'état se lise encore
-		// sous le voile gris de la pluie, qui éclaircit les sombres.
-		private const float OmbreMouille = 0.45f, EclatClair = 0.06f;
+		// L'eau assombrit la terre, sa litière fine et les flancs. Il faut cet écart pour que
+		// l'état se lise encore sous le voile gris de la pluie, qui éclaircit les sombres.
+		private const float OmbreMouille = 0.45f;
 
 		private bool _saleEau;
 		private float _pluie = -1f, _cielClair = -1f;
@@ -155,6 +154,18 @@ namespace Symbiose
 		private static float Presence(float v, float plancher) =>
 			plancher + (1f - plancher) * Mathf.Clamp(v, 0f, 1f);
 
+		/// <summary>Rampe EXACTE d'une terre (RampesDa) selon son état : nue, seche, mouillee.
+		/// Sol sans rampe (allées, substrats) : dérivée de sa teinte, comme avant.</summary>
+		private static int PaletteTerre(string sol, string etat)
+		{
+			if (sol is "terre" or "argile") return PaletteIndexee.PaletteNommee($"{sol}_{etat}");
+			if (sol == "sable")
+				return PaletteIndexee.PaletteNommee(etat switch { "nue" => "sable_nu", "seche" => "sable_sec", _ => "sable_mouille" });
+			Color c = WorldView.CouleurSol(sol);
+			return PaletteIndexee.Palette(etat switch
+			{ "nue" => c.Lightened(0.06f), "seche" => c.Lightened(0.18f), _ => c.Darkened(OmbreMouille) });
+		}
+
 		// Palettes de l'eau : par tuile (dérivées de son sol) et partagées (rampes exactes).
 		private void PoserPalettesEau()
 		{
@@ -165,9 +176,9 @@ namespace Symbiose
 			foreach (var t in _tuiles.Values)
 			{
 				Color sol = WorldView.CouleurSol(t.Sol), mouille = sol.Darkened(OmbreMouille);
-				t.Mat.SetShaderParameter("pal_mouille", PaletteIndexee.Palette(mouille));
+				t.Mat.SetShaderParameter("pal_mouille", PaletteTerre(t.Sol, "mouillee"));
 				t.Mat.SetShaderParameter("pal_tourbe", PaletteIndexee.Palette(mouille.Lerp(Tourbe, PartTourbe)));
-				t.Mat.SetShaderParameter("pal_sec", PaletteIndexee.Palette(sol.Lightened(EclatSec)));
+				t.Mat.SetShaderParameter("pal_sec", PaletteTerre(t.Sol, "seche"));
 			}
 		}
 
