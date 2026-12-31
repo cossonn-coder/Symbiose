@@ -7,8 +7,8 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 |---|---|---|
 | 01 | `01_carnet.md` | fait, commité le 2026-12-31 |
 | 02 | `02_encyclopedie.md` | fait, commité le 2026-12-31 |
-| 03 | `03_pont_du_trou.md` | codé le 2026-12-31, non commité |
-| 04 | `04_vue_godot_le_trou.md` | à faire |
+| 03 | `03_pont_du_trou.md` | fait, commité le 2026-12-31 |
+| 04 | `04_vue_godot_le_trou.md` | fait et commité le 2026-12-31 |
 
 ## Vérifié au code le 2026-12-23
 - **Piège** : le golden hache le journal du moteur ligne à ligne. Ajouter une ligne de journal dans le tick le fait bouger. Les premières fois se détectent donc hors du tick, là où le serveur consigne la semaine (`sim/journal.consigner`).
@@ -90,5 +90,26 @@ Dans l'epic `sprints/champs/sol/epic_sous_sol` (sprint 7 sur 7, après `sprint_r
 - Rien ne rebouche un trou dans le jeu : la marque ne s'efface pas.
 - **Suites** : 80 vertes sur 82 ; `test_infobulle_vivant` et `test_peripherie` (« toutes les autres guildes restent à 0.0 ») sont rouges, et l'étaient déjà sur le dernier commit, mêmes lignes.
 
+## Tronçon 04, codé le 2026-12-31 (golden `3dd4c060…` inchangé, pont 0.6.64 inchangé, aucun Python touché)
+- **Où** : `visuals/ParoisTrou.cs` (l'ouverture, la terre, l'eau) et `visuals/ParoisTrou.Racines.cs` (racines, fils, cordons) ; `core/CoupeTrou.cs` (la coupe relue) ; `core/SimBridge.Trou.cs` (commande `coupe`) ; `world/WorldView.Trou.cs` (quand montrer, quand redemander) ; teintes dans `visuals/Palette16.cs`.
+- **Quand** : au geste, 2,5 s au moins, puis tant que la bêche est dans la main, ou au curseur, au-dessus du trou. La coupe est redemandée quand le snapshot change, sur un autre fil et tube libre ; l'ancien dessin reste en attendant.
+- **Banc** : `tools/capture_vm.sh -b full -w 13 --trou NE,O:5:2` (été) et `-w 3 --trou E+eau,E:4:9,S:2:7` (printemps). Il creuse par un vrai clic, vérifie quand le trou se montre et se cache, puis forge les états rares : terre gorgée, parasite, herbes seules, les autres paliers, la vue tournée.
+
+### Ce qui a changé par rapport au kickoff
+- **Deux fichiers dans `visuals/`, pas un** : 300 lignes n'auraient pas suffi à la terre et aux racines ensemble.
+- **Les racines ne sont pas claires partout** : dans un sable sec, clair lui aussi, on ne les voyait pas. Elles y sont brunes.
+- **Le cordon du parasite porte un reflet** : noir pur, il se perdait dans une terre mouillée.
+- **Un filet d'eau par étage gorgé**, et une flaque au sol du trou si c'est le fond.
+- **Le survol accepte aussi le trou dessiné** : là où la terre est haute, le clic vise au niveau de base et tombe sur la parcelle de derrière. Le clic, lui, n'a pas changé.
+
+### Mesuré [VM, rendu logiciel, une partie par ligne]
+- Image à ×8, même scène : 77,8 ms sans le trou, 81,3 ms avec [60 images chacune, l'écart est dans le bruit : d'autres scènes donnent l'inverse].
+- Refaire le dessin : 7 à 19 ms à ×8, 29 à 102 ms à ×16 [le haut avec deux captures en parallèle ; une seule : 12 et 62 ms]. Une fois par coupe, palier ou vue, jamais par image ; à ×16 l’à-coup peut se sentir, à juger sur le PC de Nico.
+
+### Limites
+- Un trou creusé sous un tronc reste caché par le tronc.
+- Aux paliers ×1 et ×2, on lit les bandes, pas les racines.
+- Carnet et encyclopédie : les textes neufs passent à la ligne ; la plus longue fiche neuve (`profondeurs`, vue à l'écran) tient sans défiler. Le carnet a été vérifié au code, pas à l'écran.
+
 ## §REPRISE
-Tronçons 01, 02 et 03 relus et commités. Prochain geste : tronçon 04. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.
+Quatre tronçons relus et commités. Prochain geste : `/verifier`, par `/epic`. À trier en fin de sprint : la fiche et le carnet du cèpe promettent de l'eau à l'arbre, le moteur ne donne que du phosphore.

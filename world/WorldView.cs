@@ -186,6 +186,7 @@ namespace Symbiose
 		private bool PipeFree =>
 			_pendingStep == null && _pendingAction == null && _pendingFields == null
 			&& _pendingSonde == null    // sonde de la main (GESTES DE MAIN ③, WorldView.Main.cs)
+			&& _pendingCoupe == null    // la coupe d'un trou (WorldView.Trou.cs)
 			&& _pendingRapport == null; // Maj+C ou Z (WorldView.RapportPartie.cs)
 		private Dictionary<string, Vector2> _origins;   // origin_cm par tuile
 
@@ -448,6 +449,7 @@ namespace Symbiose
 			try { _pendingFields?.Wait(2000); } catch { /* idem */ }
 			try { _pendingSonde?.Wait(2000); } catch { /* sonde de la main (WorldView.Main.cs) */ }
 			try { _pendingRapport?.Wait(2000); } catch { /* rapport en vol (WorldView.RapportPartie.cs) */ }
+			try { _pendingCoupe?.Wait(2000); } catch { /* coupe d'un trou (WorldView.Trou.cs) */ }
 			try { _pontChargement?.Wait(2000); } catch { /* init en vol sous l'écran de chargement */ }
 			_bridge?.Quit();
 			LibererCurseur();   // rend le curseur système, libère ses textures (T1)
@@ -594,6 +596,7 @@ namespace Symbiose
 					ApplySnapshot(act.Result["snapshot"].AsGodotDictionary());
 					if (borne) ClignoterRefusBorne(res, targetNode);
 					MontrerFilsCoupes(res);     // ce que la bêche vient de trancher (WorldView.FilsReseau.cs)
+					MontrerTrouCreuse(res);     // ce que la bêche vient d'ouvrir (WorldView.Trou.cs)
 					ApresPriseOutil(applied);   // outil pris sous l'abri → son geste (finitions ②, D5)
 					// Un arbre tolère de petits écarts avant de recuire (CleStable.cs) ; pas le geste du joueur.
 					if (applied && targetNode != null && IsInstanceValid(targetNode)) targetNode.Invalidate();
@@ -626,6 +629,8 @@ namespace Symbiose
 			DrainMacro();
 			// 1c-ter) Observations par survol en attente du pipe (Observation.cs).
 			DrainObservations();
+			// 1c-quater) Le trou sous la bêche : ses parois, relues quand la terre a changé.
+			SuivreTrou();
 
 			// 1d) Consommer une réponse `fields` (t6·C) : registre (liste de
 			//     noms) ou grilles — distingués par la clé présente.

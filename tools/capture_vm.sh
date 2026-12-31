@@ -126,6 +126,10 @@
 #         dont le réseau vaut D (défaut : le plus dense). Avec `-b moutarde_ble` : les deux carrés de plantain
 #         aux semaines 59, 64 et 69. Verdicts `[BancReseaux]` (ÉCHEC → code 1), images DOSSIER/*.png ; SANS
 #         Movie Maker — RÉSEAUX FONGIQUES ⑤ (ex. -b full -w 0 -z 8 --reseaux)
+#     --trou LISTE  BANC DU TROU : chaque parcelle de LISTE est creusée par un vrai clic, vue à ×16 et ×8 la bêche
+#         dessus, puis sans elle (le trou garde son dessin d'avant) et relue une semaine plus tard. LISTE =
+#         `TUILE` (la parcelle la plus dégagée) ou `TUILE:R:C`, séparés par des virgules ; `+eau` à la fin = arrosée d'abord. Verdicts `[BancTrou]` (ÉCHEC → code 1), images
+#         DOSSIER/trou_*.png ; SANS Movie Maker — LIRE SOUS TERRE ④ (ex. -b full -w 12 --trou NE,E+eau,O,E:4:9)
 #     --rapports SEC  BANC DES RAPPORTS : appuie sur Maj+C, C puis Z, SEC s entre chaque ; textes copiés dans
 #         godot.log (`[PressePapier]`), pire image pendant l'attente (`[BancTouches]`). Maj+C écrit deux
 #         vrais fichiers : lancer avec XDG_DATA_HOME=<dossier jetable>. SANS Movie Maker — RAPPORTS COURTS ③
@@ -224,6 +228,7 @@ while [ $# -gt 0 ]; do
     --interieur) INTERIEURBANC="$2"; shift 2 ;;
     --reseaux) RESEAUXBANC=1; shift ;;
     --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
+    --trou) TROUBANC="$2"; shift 2 ;;
     --rapports) TOUCHESRAPPORT="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
@@ -336,6 +341,10 @@ if [ -n "${RESEAUXBANC:-}" ]; then
   [ -n "${RESEAUXDENSITE:-}" ] && ARGS+=(--capture-reseaux-densite="$RESEAUXDENSITE")
   FILM=()
 fi
+if [ -n "${TROUBANC:-}" ]; then
+  ARGS+=(--capture-trou="$(cd "$SORTIE" && pwd)" --capture-trou-liste="$TROUBANC")
+  FILM=()
+fi
 if [ -n "${TOUCHESRAPPORT:-}" ]; then
   ARGS+=(--capture-touches-rapport="$TOUCHESRAPPORT")
   FILM=()
@@ -385,6 +394,10 @@ fi
 if [ -n "${RESEAUXBANC:-}" ]; then
   grep '\[BancReseaux\]\|ÉCHEC' "$SORTIE/godot.log" || true
   grep -q '\[BancReseaux\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${TROUBANC:-}" ]; then
+  grep '\[BancTrou\]\|ÉCHEC' "$SORTIE/godot.log" || true
+  grep -q '\[BancTrou\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${TONNEBANC:-}" ]; then
   grep '\[BancTonne\]\|ÉCHEC' "$SORTIE/godot.log" || true

@@ -356,6 +356,7 @@ namespace Symbiose
 			LancerBancEau();         // --capture-eau : puits, rivière et niveaux de l'arrosoir (BancEauArrosoir.cs, EAU DE L'ARROSOIR ②)
 			LancerBancTonne();       // --capture-tonne : la tonne à eau, vrai pont puis états forgés (BancTonne.cs, TONNE À EAU ②)
 			LancerBancReseaux();     // --capture-reseaux : fils blancs de la bêche, moutarde ou blé (BancReseaux.cs, RÉSEAUX FONGIQUES ⑤)
+			LancerBancTrou();        // --capture-trou : les parois d'un trou creusé (BancTrou.cs, LIRE SOUS TERRE ④)
 			LancerBancGels();        // --capture-gels : gels simulés, attribution vérifiée (BancGels.cs, RAPPORT DES GELS ④)
 		}
 

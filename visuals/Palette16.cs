@@ -246,6 +246,18 @@ namespace Symbiose
 		public static readonly Color FilTerreux  = new Color("bdaa92"); // le même, pris dans la terre
 		public static readonly Color Eclaboussure = new Color("a8cfe6"); // eau 2 : goutte qui rebondit
 
+		// === LE TROU (LIRE SOUS TERRE ④) : parois SÈCHES, l'eau les assombrit (ParoisTrou.cs) ===
+		public static readonly Color ParoiTerre  = new Color("84634a"); // terre franche, brun
+		public static readonly Color ParoiArgile = new Color("b8653a"); // argile, rouille
+		public static readonly Color ParoiSable  = new Color("cbb47e"); // sable, blond
+		public static readonly Color ParoiRoche  = new Color("8a8e93"); // roche, ardoise 3
+		public static readonly Color ParoiEau    = new Color("35617f"); // eau 0 : terre qui rend son eau
+		public static readonly Color RacineBois  = new Color("d8a870"); // racine d'arbre, épaisse
+		public static readonly Color RacineHerbe = new Color("ecd9a6"); // racine d'herbe, fine et pâle
+		public static readonly Color RacineSurSable = new Color("7a4f2e"); // toute racine dans un sable sec et clair
+		public static readonly Color CordonReflet = new Color("7d5a5e"); // son dessus, qui luit
+		public static readonly Color CordonNoir  = new Color("1a1216"); // cordon du champignon parasite
+
 		// === PAILLIS par nature (D69, repris au ③) : base + éclat de chaque matériau ===
 		// Les bases sont les teintes historiques de MulchLayer (rangées ici, hex inchangés).
 		public static readonly Color PaillePaille   = new Color("cbb35a"); // chaume doré
