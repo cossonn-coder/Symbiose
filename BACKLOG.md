@@ -137,17 +137,15 @@ du sol D10, migration des arbres D91, lisibilité du décor D83…)
 
 ## Epics à venir (Nico, 2026-12-31)
 
-But rappelé par Nico : « l'idée du jeu est de simuler un hobby de jardinier et chaque détail compte ». Un epic = un seul thème. Aucun n'est cadré ni conçu ; les mots de Nico font foi, les « lié à » viennent des dettes. Ordre : à confirmer avec lui.
+But rappelé par Nico : « l'idée du jeu est de simuler un hobby de jardinier et chaque détail compte ». Un epic = un seul thème. Aucun n'est cadré ni conçu ; les mots de Nico font foi, les « lié à » viennent des dettes. **Ordre accepté par Nico le 2026-12-31** : petits correctifs (D210 a, D201 k, D209 b) → outils (D203 avec D199, puis D213) → ergonomie → génétique → arbres → équilibre → gestes → faune → champignons.
 
-- **Faune vivante** (« un énorme epic ») : « voir les animaux bouger dans le jardin à la recherche de nourriture, fuyant des prédateurs, cherchant à s'abriter, et cherchant des partenaires pour s'accoupler. Chaque animal sera une instance d'un objet de son espèce avec sa propre perception de son environnement » ; chacun a « son intention et sa mission de vie ». Rouvre le modèle du 2026-06-04 (champ de densité + sprites échantillonnés, `fields/population/`). Lié à D119, D135, D160, D162, D180, D184.
+- **Faune vivante** (« un énorme epic ») : « voir les animaux bouger dans le jardin à la recherche de nourriture, fuyant des prédateurs, cherchant à s'abriter, et cherchant des partenaires pour s'accoupler. Chaque animal sera une instance d'un objet de son espèce avec sa propre perception de son environnement » ; chacun a « son intention et sa mission de vie ». Rouvre le modèle du 2026-06-04 (champ de densité + sprites échantillonnés, `fields/population/`). **Accord de Nico** : des individus pour les animaux visibles, des densités ou des colonies pour les minuscules (vers, pucerons). Lié à D119, D135, D160, D162, D180, D184.
 - **La plante émerge de sa génétique** : « l'ensemble des comportements d'une plante émerge de sa génétique. taille des branches, des racines, couleur, quantité d'auxine, défense contre les prédateurs » ; « le catalogue génétique est trop petit ». Point de départ : 33 caractères (`GENE_NAMES`, `plants/genetics.py`). Lié à D215, D216.
-- **Les gestes et leurs mini-jeux** : « chaque geste a sa maîtrise et doit être réalisé correctement par le joueur », « autant dans la précision, le séquençage que le timing ». Étudier et décortiquer CHAQUE geste, juger s'il mérite un mini-jeu et lequel ; retravailler la palette. Exemples : bouture, semis. Lié à D152, D168, D174, D176, D189, D190, D198, D212.
+- **Les gestes et leurs mini-jeux** : « chaque geste a sa maîtrise et doit être réalisé correctement par le joueur », « autant dans la précision, le séquençage que le timing ». Étudier et décortiquer CHAQUE geste, juger s'il mérite un mini-jeu et lequel ; retravailler la palette. Exemples : bouture, semis. **Accord de Nico** : la maîtrise permet de sauter le mini-jeu, mais « c'est au joueur de décider si le geste est automatique ou non dans son menu de maîtrise ». **Granularité voulue** : « planter tomate n'est pas le même geste que planter tournesol », une maîtrise par geste, par plante et par milieu ; à reprendre avec lui en conception (aujourd'hui les paliers vont par famille botanique et par concept). Lié à D152, D168, D174, D176, D189, D190, D198, D212.
 - **Ergonomie et game feel** : passage entre les zooms, résolution d'affichage, fluidité des gestes, « qu'avec sa propre aisance il puisse agir sans frustration et de manière efficace » ; reconsidérer au besoin des choix déjà faits. Commencer par des recherches approfondies sur l'ergonomie des jeux de gestion. Lié à D54, D136 (i), D201 (k), D205.
 - **Équilibre du jardin** : D207, D214, D132, D200, D201 (h).
 - **De vrais arbres** : D216.
 - **Champignons** : D211, D197, D210 (b)(c), D142.
-
-Avant eux : petits correctifs (D210 a, D201 k, D209 b), puis outils (D203 avec D199, puis D213).
 
 ## Backlog par thème
 
