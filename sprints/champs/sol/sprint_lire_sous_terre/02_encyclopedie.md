@@ -9,6 +9,8 @@
    Lire les parts de l'ESPÈCE (`racines_possibles`, `fields/sous_sol/racines_vivantes.py`), pas celles d'une plante (`etages_de`) : depuis le sprint de la nourriture, celles-ci bougent chaque semaine et selon la lignée.
 4. Sources : celles des dossiers 04 et 05 de l'epic ; ne rien affirmer de plus.
 5. EX-42 se lit dès l'ouverture : vérifier par quelle commande du pont le testeur voit toutes les fiches sans jouer (raccourci de débogage ou réglage « encyclopédie fournie ») et l'écrire dans `00_etat.md`.
+   Relu le 2026-12-31 : « fournie » n'ouvre que les plantes, au niveau 1 ; `debug palier3` ouvre en plus la faune, les champignons du registre et les concepts de `_CONCEPTS` (`tools/simserver/debug_pont.py`), pas les fiches de réseau ni un concept neuf rangé seulement dans `CONCEPTS`. Les y ajouter.
+   L'onglet « champignon » est l'ensemble `CHAMPIGNONS` (`sim/encyclopedie_types.py`), tiré des treize espèces de `REGISTRE_FONGIQUE` : y joindre les réseaux sans les mettre dans ce registre, que le moteur lit. Clés `reseau_<nom>`.
 ## Preuve
 Golden inchangé. Toutes les espèces du catalogue ont leur phrase ; quatre fiches de réseau. `test_encyclopedie`, `test_champignon_voix`, `test_catalogue_objets` verts. Relire à voix haute dix phrases prises au hasard.
 

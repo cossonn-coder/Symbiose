@@ -530,7 +530,7 @@ Accordées par Nico le 2026-12-23. Format lu par `tools/verif/controle.py exigen
 - **Où** : `carnet`
 - **Monde** : full
 - **Graines** : 42
-- **Durée** : 40 semaines
+- **Durée** : 52 semaines (DEC-61 : le pourpre se voit nettement à partir de la 43e)
 - **Seuil** : une entrée descriptive par événement ; au palier, l'entrée dit la cause
 - **État** : à tester
 

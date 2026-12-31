@@ -63,3 +63,10 @@ La vie sous la terre se lit d'abord en surface.
 ### DEC-29 — Quand on bêche, des fils blancs se montrent un instant dans la motte retournée
 - **État** : prise le 2026-12-23
 - **Pourquoi** : on apprend ce qu'on casse au moment où on le casse.
+
+### DEC-61 — Le premier pourpre se voit trop tard pour les 40 semaines d'EX-41 : on allonge l'observation ?
+- **État** : prise le 2026-12-31
+- **Pourquoi** : EX-41 regarde le carnet pendant 40 semaines. L'écran n'y montre qu'un seul pourpre, une phacélie semaine 33, presque invisible et à un millième d'être cachée. Il se voit nettement au printemps suivant : dès la semaine 43, sur 17, 7 et 12 plantes à la fois [`full`, graines 42, 7, 2026, une partie chacune, règle de la vue rejouée en Python]. L'exigence regarde donc juste avant que l'événement arrive.
+- **Options** : A, garder 40 semaines, et juger sur un pourpre que personne ne verrait ; B, 52 semaines, une année entière ; C, comme B, et le carnet ne note que le pourpre bien visible
+- **Conseil** : B. Le seuil ne bouge pas, le jeu non plus. Ce que ça coûte : le carnet peut noter un premier pourpre très pâle quelques semaines avant qu'on le remarque. C reste possible après la recette, si cela gêne.
+- **Réponse de Nico** : pas encore vue ; conseil B suivi pendant la nuit d'autonomie qu'il a donnée (règle « mesure mal posée »), **à confirmer à la recette**.

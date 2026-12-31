@@ -11,5 +11,6 @@
 ## Preuve
 `dotnet build Symbiose.csproj` propre. Captures `tools/capture_vm.sh`, palier ×16 : une tuile de sable sèche, une d'argile mouillée, une terre mince sur roche, un trou près d'un arbre. Les montrer à un œil neuf : laquelle est sèche, laquelle a
 un fond de roche, où sont les racines ? Si la réponse n'est pas évidente, reprendre le dessin, pas ajouter un mot.
+Relu le 2026-12-31 : la bêche s'ouvre rangée à l'abri (D149). Un banc la prend par `_bridge.SaisirOutil("beche")` avant de creuser, comme `world/WorldView.BancReseaux.cs`. En graine 42 : roche au fond des tuiles O (terre) et NE (sable), argile partout en NO et E.
 ## Pour la recette
 UC-8 (creuser), UC-3, UC-4 et UC-9 pour EX-44, puis tous les autres.
