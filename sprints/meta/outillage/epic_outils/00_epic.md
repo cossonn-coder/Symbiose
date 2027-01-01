@@ -66,10 +66,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Page mise à jour** le 2027-01-01 (six sprints, récit d'une journée, résultats des essais) ; pas vue à l'écran, aucun navigateur sur la VM. Epic Sons et musique ajouté.
 **Conception accordée le 2027-01-01** : docs et kickoffs s'écrivent, un sprint après l'autre, dans l'ordre du tableau (`/conception`, « dans l'epic »). Un sprint qui n'a pas ses kickoffs dans son dossier reste à écrire. Ensuite : étape 3, ligne de base, DEC-25 d'abord.
 **Droits de la relance (DEC-26)** : A, les mêmes qu'aujourd'hui.
-**Prochain geste (fenêtre ouverte le 2027-01-01 au soir, contexte bas)** : écrire les kickoffs de `sprint_outils_preuves`, dans `sprints/meta/outillage/sprint_outils_preuves/` ; aucun n'est écrit. Puis les cinq autres sprints, dans l'ordre. Aucun agent en route.
-**Lu au code pour ce premier sprint, à ne pas refaire** :
-- Suites : celles des bancs se lancent par `tests.bancs.<nom>`, pas `bancs.<nom>`. Rouges : `test_infobulle_vivant` (le faux monde n'a pas de `seed`, puis des clés de légende à compléter), `test_peripherie` (71/72, guildes muettes), `test_acces_gestes` (« pierre » manque à l'oracle), `test_liane_relais` (`Support` n'a plus de `name`).
-- Quelques fichiers de `tests/` n'ont pas de `__main__` (`test_fongique`, `test_mycelium`, `test_parasite`, `test_substrat`, `test_bois_mort`, `test_auxiliaires`) : l'outil « toutes les suites » doit vérifier qu'ils testent vraiment quelque chose. `test_epaisseur_500ans` ne se lance JAMAIS (Nico).
-- Captures : l'écran se choisit dans `vm_xvfb` (`tools/lib_vm_godot.sh`), fixé à :97 et :96 ; l'erreur est avalée par `|| true` à la ligne de Godot de `capture_vm.sh`, et la fin n'exige qu'une image. `tools/seize_prises.c` dit en tête comment s'en servir. `dotnet` est déjà dans le chemin de `vm_build` : vérifier D199 (g) avant d'y toucher.
-- `controle.py` (`SOURCE`, `\.py\b`) bloque les tests d'outils : DEC-25, premier tronçon. `verdict.py` lance tous les `ex_*.py` sans lire `--sprint` (`rassembler`).
-- `tests/test_croissance.py` : 424 lignes de code, à scinder comme `tests/peripherie/`.
+**Kickoffs écrits** : `sprint_outils_preuves` (six tronçons), le 2027-01-01. Chaque sprint ajoute ses outils à « Interfaces des outils » de `02_exigences.md` : le testeur écrit ses tests dessus.
+**Ordre au moment de coder** : mettre le commit du moment à la ligne **Départ**, coder `sprint_outils_preuves` 01 seul (DEC-25), puis la ligne de base de l'epic, puis la suite du sprint.
+**Prochain geste** : écrire les kickoffs de `sprint_outils_mener_seul`, puis `limites`, `temps`, `journal`, `essais`. Aucun agent en route.

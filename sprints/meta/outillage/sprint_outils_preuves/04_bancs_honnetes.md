@@ -1,0 +1,15 @@
+# 04 — Des bancs qui testent ce qu'ils disent (D199 e, f, h ; D210 d ; D97)
+Lire `00_etat.md`. `tools/verif/suites.py` (tronçon 03) sert de filet : vert avant, vert après.
+
+## À faire
+1. **`sans_herbivorie`** (`data/code/bancs/base.py`) ne protège plus. Elle coupe `eco.category_density("ravageur")`, mais `sim/effects/herbivorie.py` lit chaque ravageur en direct (`_champ` : `eco.populations`, `eco.larvae`) et ne demande plus cette catégorie que pour les auxiliaires. Dix-sept bancs s'en servent.
+   Retirer les morsures sur l'`eco` du banc seul, sans rien ajouter au moteur : les champs des bêtes vivent et se dessinent toujours. Piste, à vérifier : rendre vides, pour les seuls lecteurs de morsures, les champs des noms de `RAVAGEURS`. Si c'est impossible sans toucher au moteur, mettre à zéro les ravageurs à chaque tick (patron de `tenir_faune`, juste en dessous) et le dire dans la docstring.
+   Vérifier par un test neuf et court : une plante dans un banc infesté perd du feuillage sans la protection, rien avec. Puis relancer les suites des 17 bancs : un test qui ne tenait que grâce aux morsures se corrige en le disant.
+2. **`secheresse_sable` au F5** : il ouvre en semaine 1, où le basilic gèle ; son test part en 13. Lui donner 13 dans `BANC_WEEK_DEPART` (`bancs/__init__.py`), comme les autres. `week_depart=13` du test s'enlève alors si `run_banc` lit ce registre : vérifier.
+3. **`pluie_continue`** force la pluie du tick, pas le vent ni les signes du ciel. Passer par `sim/temps_impose.py`, la porte que tous les lecteurs connaissent, avec `"pluie"` toute l'année, au lieu de `pluie_forcee`. Garder le reste de `pluie_forcee` en place s'il a d'autres lecteurs, sinon le dire sans le retirer. Ses tests (`test_climatique`, `test_profils_terrain`) restent verts. La pluie imposée n'a pas forcément la même force : noter avant et après l'eau du sol à la semaine 12.
+4. **`test_racines_vivantes`**, `_lignees` : il juge les deux lignées au fond d'un creux, où la pluie lave davantage. Les juger à mi-hauteur, comme le banc `lignees_racines`.
+5. **`bancs/test_moutarde_ble`** (D210 d) : « EX-29 : au moins 10 % de sucres en moins » reste vert quand l'effet des champignons est coupé. L'aligner sur EX-29 de l'epic Sous-sol, réécrite par DEC-64 : dix-huit plantains par carré, semaines 4 à 26 de l'an 2, au moins 100 plantains × semaines pourpres de plus après la moutarde, sur chacune des graines 42, 7, 2026. Les sucres s'impriment, sans verdict. **Preuve** : couper l'effet des champignons dans une copie, le test échoue.
+6. **`tests/test_croissance.py`** (D97), 424 lignes de code : paquet `tests/croissance/` sur le modèle de `tests/peripherie/` (un module par mécanique, `harness.py`, même ordre, même compteur). L'entrée reste `tests/test_croissance.py`. Aucun cas retiré : compter les vérifications avant et après.
+
+## Critères
+`suites.py` à 0. Golden inchangé. Rien de changé dans `plants/`, `world/`, `fields/`, `sim/`. Un commit possible par point : le dire dans le rapport, avec les fichiers de chacun.

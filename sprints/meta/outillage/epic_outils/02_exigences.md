@@ -78,6 +78,8 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : celle des suites
 - **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (relancé le 2027-01-01, une fois : 4 rouges ; `bancs` nucleation, verger_mur et touffes_allee coupées à 110 s, machine chargée, à rejouer seules ; banc de la pièce, D219 g, non relancé)
+- **Graine neuve** : non, les suites ont leurs propres graines
+- **Coupure** : non, l'exigence juge l'état des suites ; les suites réparées sont coupées une à une par le codeur
 - **État** : à tester
 
 ### EX-7 — La seconde référence, sur un jardin planté, voit un changement que l'ancienne ne voit pas
@@ -91,6 +93,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 52 semaines
 - **Seuil** : la neuve change, l'ancienne non ; la neuve dure 2 minutes au plus
+- **Graine neuve** : non, une référence n'a qu'une graine
 - **État** : à tester
 
 ### EX-8 — Deux captures lancées ensemble réussissent toutes les deux
@@ -104,6 +107,8 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 12 semaines
 - **Seuil** : toutes les images demandées, 2 sorties à 0
+- **Graine neuve** : non, `smoke` ne change pas avec la graine
+- **Coupure** : non, il faudrait copier tout le projet Godot ; la ligne de base fait foi
 - **État** : à tester
 
 ### EX-9 — Une capture incomplète le dit
@@ -117,6 +122,8 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 12 semaines
 - **Seuil** : sortie différente de 0, et le nombre d'images manquantes écrit
+- **Graine neuve** : non, `smoke` ne change pas avec la graine
+- **Coupure** : non, il faudrait copier tout le projet Godot ; la ligne de base fait foi
 - **État** : à tester
 
 ### EX-10 — Un sprint bloqué n'arrête pas ceux qui n'en dépendent pas
@@ -416,6 +423,8 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 12 semaines
 - **Seuil** : 16 avec l'option, 32 sans ; une capture sans l'option après un changement de shader le signale
+- **Graine neuve** : non, `smoke` ne change pas avec la graine
+- **Coupure** : non, il faudrait copier tout le projet Godot ; la ligne de base fait foi
 - **État** : à tester
 
 ### EX-33 — Une conception non essayée sur le jeu ne peut pas être présentée à l'accord
@@ -456,3 +465,20 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Durée** : sans objet
 - **Seuil** : on voit les plantes sous une carte ; on revient à la carte d'avant ; la température du sol est dans le même cycle ; l'info-bulle a un fond ; C copie le panneau ; onglet fermé, un signe dit que l'automate joue
 - **État** : à jouer par Nico
+
+## Interfaces des outils
+Ajouté le 2027-01-01 pour le testeur : il écrit ses tests avant le code et ne lit pas les kickoffs. Aucun seuil ne change. Les sprints suivants y ajoutent leurs outils en s'écrivant. Tout se lance depuis la racine, en `python3 -B` ; sortie 0 = bon, 1 = mauvais, 2 = impossible.
+
+**Aides pour écrire un test** (là dès la ligne de base) : `verdict.rendre(ex, verdict, mesure, graines, monde, forces)`, `verdict.graines_visees(42, 7)`, `verdict.racine_visee()`, `depot_jetable.depot_jetable(dossier, sprints, exigences, tests, coupures)` et `depot_jetable.couper_effet()` : leur docstring dit tout. Passer toujours `monde` et `forces` (« aucune » s'il n'y en a pas). Un outil se lance à partir de `racine_visee()`.
+
+| Exigence | Commande | Ce qu'on y lit |
+|---|---|---|
+| EX-3 | `tools/verif/verdict.py <epic> --sprint S --coupures` ; un patch par exigence dans `<epic>/coupures/EX-n.patch` | un tableau `Exigence, Coupure, Raison` ; `accepté` ou `refusé : …` ; sortie 1 dès un refus |
+| EX-4 | `tools/verif/verdict.py <epic>` | colonnes `Monde`, `Graines`, `Valeurs forcées` ; verdict `refusé` et sortie 1 s'il en manque une |
+| EX-5 | `tools/verif/verdict.py <epic> --sprint S` | la ligne `Fichiers lancés : a.py, b.py` |
+| EX-6 | `tools/verif/suites.py [mot]` ; `mot` ne garde que les suites dont le nom le contient | une ligne par suite, `verte`, `rouge`, `muette` ou `écartée`, avec sa durée ; dernière ligne `Bilan : N vertes, N rouges, N muettes, N écartées` ; sortie 1 dès une rouge ou une muette |
+| EX-7 | `tools/verif/references.py [--coupe FICHIER.patch]` ; coupure livrée : `tools/verif/coupures/perchoir_sous_arbre.patch` | une ligne JSON : `{"deux_tuiles": empreinte, "jardin": empreinte, "secondes_jardin": n}` ; sortie 0 si les empreintes ont pu être calculées |
+| EX-8 | `tools/capture_vm.sh --no-build -o DOSSIER -n 8`, deux fois ensemble, deux dossiers | `frame*.png` dans chaque dossier |
+| EX-9 | la même ; au départ, elle écrit `[capture] écran :N, processus P`, P étant l'écran virtuel à couper | sortie différente de 0 et `image(s) manquante(s) : N` |
+| EX-31 | `tools/verif/preparer.py <epic> <sprint>` ; puis `tools/verif/verdict.py <epic> --sprint S --graine-neuve N` | une ligne JSON : `{"depart": dossier, "commit_depart": c, "graine": n}` ; un nouveau commit change la graine, le même la garde ; une nouveauté jugée sans la graine neuve est `refusé` |
+| EX-32 | `tools/capture_vm.sh [--seize] …` ; la mémoire des shaders est le fichier `shaders.sha256` du dossier `CAPTURE_CACHE` ; y écrire autre chose revient à changer un shader | dans `godot.log`, `prises de texture : 16` ou `32` ; sans `--seize` après un changement, la sortie contient `shader changé` |
