@@ -183,6 +183,10 @@ class JardinierAutomate:
         semaine = engine.week
         cultivees = zones_cultivees(gs, player)
         effort_joueur = CPT.effort_note(gs, player)   # rendu en fin de passage (D192)
+        # En LIBRE, rien n'est payé : la Vigueur du joueur lui est rendue en fin de passage.
+        # Sans cela le solde géant, ramené au plafond par la première récolte puis dépensé,
+        # le laissait à 0 presque chaque semaine (Nico, 2027-01-01 ; D81 c).
+        vigueur_joueur = V.ensure_player(gs, player)["courante"]
 
         # Comptabilité ③ — références AVANT gestes (pour diff des conséquences).
         vivantes_avant = CPT.snapshot_vivantes(engine)
@@ -263,16 +267,12 @@ class JardinierAutomate:
         # gâté la semaine prochaine, il faut le faire sécher dans le même passage. Elle se
         # sert de la Vigueur qui reste ; aucun gating : ces gestes sont de base.
         # 📖 En mode libre, on lui prête le solde géant : tout geste qui rend de la Vigueur
-        # (`vigueur.gain`) l'a ramené au plafond normal du joueur. On rend ensuite ce solde
-        # tel quel, pour ne pas laisser au joueur une Vigueur sans fin de plus.
+        # (`vigueur.gain`) l'a ramené au plafond normal du joueur.
         if self.profil.paie_vigueur:
             tenir_reserve(gs, player, self.profil, semaine)
         else:
-            st = V.ensure_player(gs, player)
-            solde = st["courante"]
             CPT.assurer_solde_libre(gs, player)
             tenir_reserve(gs, player, self.profil, semaine)
-            st["courante"] = solde
         # Gestes CRÉATIFS COUPÉS au budget (mode payé) : la survie, mieux priorisée, a
         # consommé la Vigueur → l'advenir est REPORTÉ. Trace `geste_coupe` (cause budget)
         # pour rendre la préemption visible, ordre stable de la clé de départage.
@@ -320,3 +320,5 @@ class JardinierAutomate:
         for type_, detail in conseq:
             consigner(gs, entree_consequence(semaine, type_, detail))
         CPT.rendre_effort(gs, player, effort_joueur)
+        if not self.profil.paie_vigueur:
+            V.ensure_player(gs, player)["courante"] = vigueur_joueur

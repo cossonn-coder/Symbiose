@@ -209,15 +209,21 @@ def test_automate():
             marquer_jardin_cultive(srv.engine, J)
             automate, c = JardinierAutomate(profil), V.ensure_corps(gs, J)
             travaux.clear()
-            intact = True
+            intact, rendue = True, True
             for _ in range(6):
                 with contextlib.redirect_stdout(sys.stderr):
                     srv.engine.tick_semaine()
                 c["effort"] = 7.0      # travail du joueur avant le passage de l'automate
+                st = V.ensure_player(gs, J)
+                st["courante"] = 42.0
                 automate.jouer_tick(srv.engine)
                 intact &= c["effort"] == 7.0
+                rendue &= st["courante"] == 42.0
             check(f"profil {nom} : il a travaillé, l'effort du joueur est intact",
                   sum(travaux) > 0.0 and intact, f"{sum(travaux):.0f} de Vigueur")
+            check(f"profil {nom} : la Vigueur du joueur est "
+                  + ("dépensée" if profil.paie_vigueur else "intacte"),
+                  rendue != profil.paie_vigueur)
     finally:
         C.noter_effort = note
 

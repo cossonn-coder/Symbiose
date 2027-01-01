@@ -19,3 +19,4 @@ Dix ans, jardin `full`, sans automate, avec et sans les conflits réglés [grain
 - Le jardin est le même plante par plante, chaque année (empreintes égales).
 - An 10 : 113 Mo avec, 103 sans ; 4556 conflits gardés contre 1022.
 - De l'an 6 à l'an 10, à nombre de plantes proche : +3,2 Mo par an avec, +2,2 sans. Les conflits expliquent donc un tiers environ de la hausse ; le reste est à trouver (graines du joueur comprises).
+- Troisième partie, conflits ET graines du joueur retirés chaque année (`mesures/memoire_sans_graines.py`) : même jardin, 93 Mo à l'an 10, +0,7 Mo par an de l'an 6 à l'an 10. La hausse de 3,2 Mo par an se partage donc en 1,0 pour les conflits, 1,5 environ pour les graines, 0,7 pour le reste [graine 42, sans automate, une partie chacune].
