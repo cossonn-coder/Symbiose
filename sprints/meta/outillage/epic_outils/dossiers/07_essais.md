@@ -28,8 +28,11 @@ Des parties d'essai qui disent vrai, et un orage quand on en a besoin.
 - **État** : prise le 2027-01-01
 - **Ses mots** : « F12 = dieu de la météo, ça joue sur le jardin et ça peut faire tous les évènements climatiques qu'on souhaite pas limité au gel ». Claude conseillait une copie.
 
-### DEC-17 — F12 a-t-il aussi des curseurs, et jusqu'à quand dure le temps choisi ?
-- **État** : à prendre
-- **Pourquoi** : idée de Nico, « peut être des curseurs pour jouer avec la température l'humidité et le vent ». Le moteur calcule le temps semaine par semaine, et l'événement choisi y fixe la température, l'humidité de l'air et le vent (`sim/weather.py`).
-- **Options** : A, des boutons d'événements qui placent les curseurs, qu'on retouche ensuite (température, humidité de l'air, vent, pluie) ; le temps tient jusqu'à « rendre le temps à la nature » ; B, le même, mais une semaine seulement à chaque clic ; C, des boutons sans curseurs
-- **Conseil** : A, avec les valeurs affichées ; un outil d'essai, fermé aux joueurs de l'alpha. Chaque temps imposé est noté, pour qu'une partie se rejoue à l'identique.
+### DEC-17 — F12 a des boutons d'événements et quatre curseurs ; le temps tient jusqu'à ce qu'on le rende à la nature
+- **État** : prise le 2027-01-01
+- **Détail** : température, humidité de l'air, vent, pluie, valeurs affichées ; chaque temps imposé est noté, pour rejouer la partie à l'identique.
+
+### DEC-18 — Un joueur transcendant dans tout ce qui touche au temps pourra débloquer F12
+- **État** : prise le 2027-01-01
+- **Ses mots** : « on s'en sert pour tester mais un joueur avec une maîtrise transcendantale de tout ce qui est associé pourra le débloquer. ça a l'air très fun comme option et il faut laisser des voies aux joueurs pour s'amuser de cette façon quand ils ont suffisamment maîtrisé le jeu ».
+- **Suite** : ici, l'outil d'essai seul, fermé au joueur. Son déblocage et la forme qu'il prend en jeu se conçoivent avec l'epic « Le temps et l'eau ».

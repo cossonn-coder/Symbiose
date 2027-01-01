@@ -150,6 +150,7 @@ But rappelé par Nico : « l'idée du jeu est de simuler un hobby de jardinier e
 - **La brouette porte tout** (Nico, 2026-12-31, idée retenue, rattachée à l'epic Gestes le 2027-01-01) : « déplacer des choses lourdes et / ou encombrantes, on peut la charger comme on veut ». Détail en D164.
 - **Champignons** : D211, D197, D210 (b)(c), D142.
 - **Sortie de l'alpha** (Nico, 2027-01-01) : chantier 12 de `/direction` ; ses mots dans DEC-7 de l'epic outils.
+- **Maître du temps** (Nico, 2027-01-01) : au palier transcendant de tout ce qui touche au temps, le joueur débloque la commande de la météo ; « il faut laisser des voies aux joueurs pour s'amuser de cette façon quand ils ont suffisamment maîtrisé le jeu ». Avec « Le temps et l'eau ».
 - **Monde école et manuel du joueur** (Nico, 2027-01-01, idée « plus tard », pas dans l'alpha sauf mot de sa part) : « un monde école pour accompagner un joueur en quête de connaissances avec des missions simples du genre planter une tomate ou affûter une hache. il faudrait sûrement un manuel utilisateur pour le joueur s'il a envie d'apprendre par des leçons et pas par essai erreur et des liens dans ce manuel qui l'emmènent vers un monde tout simple pour faire un [des] travaux pratique[s] dirigé[s] ». Au choix du joueur, donc sans tutoriel imposé. Se construit sur la liste d'essais dans le jeu (DEC-5 de l'epic outils).
 
 ## Backlog par thème
