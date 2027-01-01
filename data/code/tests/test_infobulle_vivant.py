@@ -136,7 +136,7 @@ def test_legende():
 def test_observer_appris():
     print("\n[E] observer → appris (③)")
     srv = SimServer()
-    gs = {"current_player": P, "week": 1}
+    gs = {"current_player": P, "week": 1, "seed": 42}   # `observer` lit la graine du monde
     srv.engine = type("E", (), {"game_state": gs})()
     reps = []
     for semaine in (2, 15, 28):   # 3 saisons distinctes (semaine consignée = week - 1)

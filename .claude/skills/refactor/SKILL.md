@@ -88,7 +88,8 @@ Pour chaque fichier ciblé, dans l'ordre :
 1. **Scinde** selon §2 (paquet / classes).
 2. **Golden + tests.** `cd data/code && python3 -m tests.test_golden` → **doit être
    INCHANGÉ** (même hash qu'au §1.2). Lance aussi les suites ciblées touchées
-   (`python3 -m tests.test_<sujet>`) et, si du C# bouge, `dotnet build
+   (`python3 -B tools/verif/suites.py <mot>` depuis la racine : toutes celles dont
+   le nom contient ce mot ; sans mot, toutes, ~10 min) et, si du C# bouge, `dotnet build
    Symbiose.csproj` (PATH `~/.dotnet`). Re-mesure `compte_ldc.py` : chaque morceau
    doit être repassé **sous 400** (viser ≤300).
 3. **Verdict :**

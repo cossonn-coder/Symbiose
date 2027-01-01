@@ -5,7 +5,7 @@
 |---|---|---|
 | `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | fait, commité (`ababa2e2`) |
 | `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | codé, non commité ; **test d'EX-3 à reprendre** |
-| `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | à faire |
+| `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | codé, non commité ; **une suite reste rouge, défaut du jeu (jasmin)** |
 | `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | à faire |
 | `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | à faire |
 | `06_captures.md` | écran libre, échec bruyant, 16 prises, banc de la pièce, fiche F2 (EX-8, 9, 32) | à faire |
@@ -23,7 +23,8 @@ Ordre : tel quel. Le 04 et le 05 supposent le 03.
 D199 (c), la faune qui dépend de l'ordre des tuiles : défaut du moteur, reste en dette.
 
 ## Défauts du jeu trouvés
-Aucun à ce jour.
+1. **Le jasmin n'arrive pas toujours en haut de son treillis, et ne passe donc pas sur l'arbre voisin** (tronçon 03, `bancs.test_liane_relais`, laissé rouge). Banc `liane_relais`, treillis de 180 cm comme en jeu, pommier de 3,5 m à 50 cm : le jasmin s'arrête à 174 cm dès la semaine 56 environ et n'en bouge plus jusqu'à la fin des 3 ans, bloqué à son plafond de 80 segments, répartis sur une trentaine de pointes [graine 42]. Il passe sur l'arbre en graines 2026, 1, 2, 5, pas en 42, 7, 3, 4 [8 graines, 3 ans]. Le lierre passe sur les 8. Au sprint Houppier ② il montait à 274 cm [graine 42]. Bascule trouvée en rejouant les commits : `58c4c632` (2026-11-19, plante vivante ②, la vitalité vient du bilan). Le relais lui-même marche : avec un treillis de 150 cm, le jasmin passe en semaine 37 [graine 42]. Au choix de Nico : le réparer (plafond de segments, ou pointes basses élaguées d'abord), ou l'accepter et juger le test en part sur plusieurs graines.
+2. **Un cerisier de 15 ans meurt d'un coup de gel début avril** (trouvé en passant, aucune suite rouge). Banc `nucleation`, semaine 3, gelée tardive à −9,25 °C : « bourgeons et collet gelés », l'arbre entier meurt et rejette de souche. Graines 1 et 5 sur 15 essayées [graines 1 à 13, 42, 2026 ; arbre posé adulte à l'ouverture du banc]. Un vrai cerisier y perdrait ses fleurs, pas sa vie. Cause non cherchée : peut-être l'arbre posé sans endurcissement d'hiver, donc le banc et non le jeu.
 
 ## Tronçon 01 : ce qui a été codé
 `tools/verif/depot_jetable.py` (neuf), `controle.py`, `garde_testeur.py`, `verdict.py`, `.claude/agents/testeur.md`, gabarit `ex_arrosage.py`. Golden inchangé, `5c8dec87…`.
@@ -76,8 +77,44 @@ Ajouts au kickoff :
 - `preparer.py` n'a pas pu être joué sur le vrai dépôt, qui a du travail non commité : il le refuse, comme prévu. Sa copie du jeu de départ réel a été essayée seule.
 - Chaque essai d'EX-31 laisse un petit dossier `depart_<commit>` dans `/tmp/symbiose_verif`.
 
+## Tronçon 03 : ce qui a été codé
+Neuf : `tools/verif/suites.py`. Modifiés, tests seuls : `test_auxiliaires`, `test_infobulle_vivant`, `peripherie/flux`, `diag_morts_field`, et dans `bancs` `test_acces_gestes`, `test_nucleation`, `test_verger_mur` ; skills `refactor` et `audit-projet`. Aucun fichier de `plants/`, `world/`, `fields/`, `sim/`. Golden inchangé, `5c8dec87…`.
+
+`suites.py` sur tout : **229 vertes, 1 rouge (`bancs.test_liane_relais`), 0 muette, 1 écartée, 622 s** [une fois, machine partagée], donc sortie 1. Avant le tronçon, même outil : 223 vertes, 6 rouges, 1 muette, 1 écartée, 1 025 s ; `test_peripherie` y était déjà corrigée, et `test_sim_server` rouge par le seul délai.
+
+| Suite | Cause | Ce qui a changé |
+|---|---|---|
+| `test_infobulle_vivant` | faux monde sans `seed` ; la liste des clés, elle, était déjà complète | graine ajoutée, 34/34 |
+| `test_peripherie` | `mulot`, lisière 0,25, voulu à la zoochorie ⑥ (`69ea8888`) ; c'est un disperseur, pas un ravageur | ajouté à la liste, 72/72 |
+| `bancs.test_acces_gestes` | `pierre` (D185 ①) n'ouvre aucun geste ; au catalogue de ce banc sans outils-objets, absente de celui de `full` | ajoutée à l'oracle, 66/66 |
+| `bancs.test_nucleation` | graine 42 : 8 dépôts de la forêt sur 9 tombent au dernier automne, la partie finit avant leur printemps | part levée, parmi les grains qui ont eu un printemps, au moins 0,25 ; mesuré 21 sur 42, 0,50 [graines 42, 7, 2026, 1, 2, 3] |
+| `bancs.test_verger_mur` | le figuier se féconde lui-même pour 0,15 (gène `autofecondation`, D139 ①b), pollen reçu 0 : ni insecte, ni voisin | 280 figues en `self`, 42 en `insect`, 0 gène à 0 [graine 42] ; les trois sont vérifiés |
+| `test_auxiliaires` | compteur mort, et scène morte : les tomates semées le 20 mars mouraient de froid en 3 semaines [graine 42] | voir dessous |
+| `bancs.test_liane_relais` | défaut du jeu n° 1 | rien, reste rouge |
+| `diag_morts_field` | signature de `weather_state` | suit `pluie_forcee`, tourne en 3 s |
+
+**`test_auxiliaires`, à relire.** Compteur rebranché sur la scène d'origine, le total allait à l'envers : 150 de feuillage perdu côté auxiliaires contre 91 [graine 42, 5 ans, toutes plantes]. Ce n'étaient pas les tomates, mais la friche, deux fois plus fournie de ce côté. J'ai donc changé la scène (semis au 1ᵉʳ juin, succession coupée, six graines, 3 ans au lieu de 30) et la mesure (par semaine de tomate vivante), après avoir vu ces chiffres. Résultat : rapport moyen 0,954, de 0,901 à 0,999 selon la graine. L'effet en jeu est petit, environ 5 % de feuilles sauvées [six graines, 3 ans]. Relu par le chef d'orchestre, le seuil ayant été posé sur les graines du test : sur douze graines neuves (101 à 112), 12 sur 12 dans le bon sens, rapport moyen 0,926 [3 ans].
+
+Effet retiré à la main, en mémoire :
+```
+nucleation    grains de la forêt jamais levés      → échoue, part 0,00 (6/7)
+verger_mur    plus d'autofécondation partielle     → échoue, 0 figue en `insect`
+verger_mur    toute fleur noue, pollen ou non      → échoue, 280 figues gène à 0
+auxiliaires   rondelle `auxiliaire` muette         → échoue, rapport 1,003 (0,993 à 1,010)
+liane_relais  `relais_appui` sans effet            → le lierre reste au treillis, au mur comme à l'arbre : ses deux vérifications échoueraient
+```
+Essai de l'outil sur un faux dépôt, délai réduit à 3 s : la rouge, la muette (`assert` en commentaire seulement) et la trop longue sont vues, son processus enfant est tué ; une entrée qui vérifie par un module voisin est verte ; `test_epaisseur_500ans` n'est jamais lancé, même nommé.
+
+Écarts au kickoff :
+- **`test_sim_server` a 1 200 s, pas 600.** Il passe, 528/528, mais demande 530 s de calcul : à 8 de front il dépassait. Il part en premier. Il grossit à chaque sprint du pont, à scinder un jour.
+- `test_nucleation` joue 3 parties à la fois : jusqu'à 10 calculs ensemble pendant ce temps.
+- `muette` se juge sur le code, pas sur le texte : un `assert` en commentaire ne compte pas.
+- `diag_morts_field` tourne, mais sa courgette témoin meurt broutée en semaine 11 : son climat de labo ne coupe plus les ravageurs. Non corrigé, à trier.
+
 ## §REPRISE
-Tronçon 02 codé, à commiter. Puis faire reprendre le test d'EX-3 par un testeur, et lancer le 03.
+Tronçon 03 codé, à commiter. **EX-6 échouera tant que le jasmin n'est pas tranché** (défaut n° 1) : `suites.py` sort à 1 pour cette seule suite. Ensuite le 04.
+
+Tronçon 02 commité (`9a557c9e`). Le test d'EX-3 reste à reprendre par un testeur.
 
 Tronçon 01 fait et commité (`ababa2e2`). Ligne de base de l'epic faite et conforme (`../epic_outils/verif/verdicts_2027-01-01_base.md`). Kickoffs 02 à 06 relus par le scrummaster le 2027-01-01, corrigés sur le comment seulement.
 

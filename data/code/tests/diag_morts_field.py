@@ -37,7 +37,7 @@ def _make_meteo(temp):
     nébulosité claire neutre. Remplace `weather_state` (pas de pluie → pas
     d'asphyxie « parasite » ; gel uniquement si temp < 0)."""
     calme = WeatherEvent("Beau temps", 0.0, 1, "global")
-    return lambda seed, week: (calme, temp, 0.1)
+    return lambda seed, week, pluie_forcee=False: (calme, temp, 0.1)   # signature de weather_state (D111 ①)
 
 
 def _mort(plant) -> bool:

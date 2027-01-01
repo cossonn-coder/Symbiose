@@ -61,14 +61,46 @@ def test_fruits_dans_leur_fenetre():
     print({nom: (min(mur[nom]), max(porte[nom]), round(tombe[nom], 2)) for nom in FENETRES})
 
 
-def test_figuier_sans_autogamie():
-    """Constat du kickoff : sans `self`, le figuier (`nectar` 0) ne nouerait jamais."""
-    Fig.pollination_mode = "insect"
+def _figues(mode, autofecondation=None):
+    """Le plus de figues portées ensemble en un an, et le pollen reçu, sous ce mode."""
+    vrai, pollen, figues = decompo.feconder, [], 0
+
+    def feconder(plante):
+        if plante.name == "Figuier":
+            if autofecondation is not None:
+                plante.genes["autofecondation"] = autofecondation
+            pollen.append(plante.pollen_recu)
+        return vrai(plante)
+
+    mode_vrai, Fig.pollination_mode = Fig.pollination_mode, mode
+    decompo.feconder = feconder
     try:
-        _mur, porte, _tombe = _relever(52)
+        serveur = _monter()
+        for _ in range(52):
+            serveur.cmd_step_week({"cmd": "step_week"})
+            figues = max(figues, sum(f.nombre for p in serveur.engine.tiles[0].plants
+                                     if p.name == "Figuier" for f in p.fruits))
     finally:
-        Fig.pollination_mode = "self"
-    assert "Figuier" not in porte
+        decompo.feconder = vrai
+        Fig.pollination_mode = mode_vrai
+    return figues, pollen
+
+
+def test_figuier_sans_autogamie():
+    """Sans `self`, le figuier (`nectar` 0) ne noue que ce qu'il se féconde lui-même.
+
+    ATTENTE CHANGÉE au sprint OUTILS, LES PREUVES ③ (2027-01-01). Elle disait « aucune figue
+    sans `self` ». Vrai au houppier ③ ; depuis D139 ①b, toute fleur à insectes se féconde
+    elle-même pour une part, son gène `autofecondation` (0,15 ici). Mesuré : 280 figues en
+    `self`, 42 en `insect`, soit 0,15, et pollen reçu 0 [graine 42] : ni insecte ni voisin n'y
+    est pour rien. Le constat d'origine tient donc gène à 0, et c'est lui qu'on vérifie."""
+    entier, _ = _figues("self")
+    part, pollen = _figues("insect")
+    sans, _ = _figues("insect", autofecondation=0.0)
+    assert pollen and not any(pollen), f"le figuier a reçu du pollen : {pollen}"
+    assert sans == 0, f"{sans} figues sans pollen ni autofécondation"
+    assert 0 < part < entier / 2, f"{part} figues par autofécondation partielle, {entier} en `self`"
+    print(f"figues : {entier} en self, {part} en insect, {sans} sans autofécondation")
 
 
 def test_duree_par_defaut():

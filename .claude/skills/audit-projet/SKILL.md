@@ -129,7 +129,9 @@ jeu**. Audite la présence de chaque famille :
   vs **dernier consigné** (journal/dette) : divergence non annoncée = 🔴
   (re-figeage sauvage) ; conforme = 🟢.
 - **Non-régression** — les `tests/test_*.py` ciblés (génétique, croissance,
-  vigueur, population, sénescence…). Liste **vertes / rouges** ; chaque rouge =
+  vigueur, population, sénescence…) et ceux de `tests/bancs/`, d'une seule commande :
+  `python3 -B tools/verif/suites.py` depuis la racine (~10 min, en arrière-plan).
+  Liste **vertes / rouges / muettes** ; chaque rouge ou muette (elle ne vérifie rien) =
   🔴 nommée.
 - **Longue durée** — rejeu sur des centaines d'années sans crash ni dérive (cf.
   `main.py`, 500+ ans). Existe-t-il un test/banc qui le verrouille ? Absent = 🟡.

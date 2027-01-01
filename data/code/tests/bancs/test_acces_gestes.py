@@ -145,6 +145,7 @@ def main():
         "greffoir": (),                      # il lui faut encore la lettre
         "grelinette": (),                    # outils incarnés ① : son geste est déjà su
         "composteur": (), "arrosoir": (), "beche": (),   # gestes déjà sus / ouverts
+        "pierre": (),                        # affûter se fait à l'abri, sans geste à ouvrir (`sim/outils.py`)
     }
     offerts = {a["objet"] for a in p.srv.cmd_magazine({"cmd": "magazine"})["objets"]
                if a["type"] == "outil"}

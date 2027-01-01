@@ -242,7 +242,8 @@ def test_corridor():
     poids = {s.name: s.lisiere_w
              for s in build_population_specs() + build_pollinator_specs()}
     attendus = ("carabe", "merle", "herisson", "chrysope", "coccinelle", "syrphe",
-                "geai", "ecureuil")   # zoochorie ⑤ : disperseurs venus du bois
+                "geai", "ecureuil",   # zoochorie ⑤ : disperseurs venus du bois
+                "mulot")   # zoochorie ⑥ : mangeur et semeur de graines, gîte dans l'ourlet
     check("les auxiliaires liés au bord portent un poids de lisière",
           all(poids[n] > 0.0 for n in attendus),
           " · ".join(f"{n} {poids[n]}" for n in attendus))
