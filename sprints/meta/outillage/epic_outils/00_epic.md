@@ -35,7 +35,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
-| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à faire | `a05f3f60` | rien |
+| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | en cours | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
@@ -55,6 +55,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | Découverte | Où va-t-elle |
 |---|---|
 | Le test d'exemple `ex_arrosage.py` échoue sur le jeu actuel : arroser n'ajoute rien, la parcelle est déjà gorgée d'eau à l'ouverture (écart 0,000 [graines 42 et 7]) ; cause non cherchée | à trier au tri du sprint (mission 4) |
+| La garde du testeur refuse toute commande contenant « journal », même une clé du pont : gênera les tests de `sprint_outils_journal` | à trier au tri du sprint (mission 4) |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -91,6 +92,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Prochain geste** : étape 3, commencée le 2027-01-01 à 19:10.
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
-3. Arrêt quota fini à 20:42 le 2027-01-01. Scrummaster mission 3 sur `sprint_outils_preuves` 02 à 06 : faite, kickoffs corrigés. Testeur sur le seul test d'EX-34 (DEC-31) : en route depuis 20:43 ; le 02 attend sa fin et le commit de `verif/`.
-4. Noter le commit de départ du sprint, passer `en cours`, `/sprint-auto sprint_outils_preuves`, dans l'epic.
+3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
+4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; tronçon 02 lancé le 2027-01-01 à 21:02, puis 03 à 06.
 À chaque reprise, relancer l'écoute ntfy.
