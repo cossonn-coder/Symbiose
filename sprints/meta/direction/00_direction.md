@@ -24,7 +24,7 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | 9 | Gestes | `epic` | D212, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
 | 10 | Faune | `epic` | D119, D135, D160 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
-| 12 | Sortie de l'alpha | `epic` | demandé par Nico le 2027-01-01 : un installeur, une page pour télécharger, la sauvegarde (DEC-8), et l'avis des joueurs envoyé par courrier dans le jeu, rangé par le skill `/feedback` (DEC-9 ; une part peut-être dès le chantier 2, DEC-10) | `à venir` |
+| 12 | Sortie de l'alpha | `epic` | demandé par Nico le 2027-01-01 : un installeur, une page pour télécharger, la sauvegarde (DEC-8), et l'avis des joueurs envoyé par courrier dans le jeu, rangé par le skill `/feedback` (DEC-9 ; le courrier et `/feedback` naissent au chantier 2, DEC-10 ; ici, l'envoi par le public) | `à venir` |
 
 ## Ce qu'un chantier laisse à un autre
 | De | Vers | Quoi |

@@ -21,8 +21,6 @@ Manger un psilocybe ouvre un journal : qui parle, où, et ce qu'il ressent.
 - L'instantané, trié par gravité, à copier d'un clic.
 
 ## Décisions
-### DEC-11 — Que raconte le journal ?
-- **État** : à prendre
-- **Pourquoi** : le récit demande de retenir le passé de chaque plante, donc de la mémoire.
-- **Options** : A, tout le jardin cette semaine, une ligne par plante : nom, place, ressenti, depuis quand, les plus mal en point d'abord ; B, l'histoire de chaque plante sur l'année
-- **Conseil** : A, avec un bouton pour copier et un pour m'envoyer la page.
+### DEC-11 — Le journal montre tout le jardin cette semaine, une ligne par plante
+- **État** : prise le 2027-01-01
+- **Détail** : nom, place, ressenti, depuis quand ; les plus mal en point d'abord ; un bouton pour copier, un pour envoyer la page à Claude.

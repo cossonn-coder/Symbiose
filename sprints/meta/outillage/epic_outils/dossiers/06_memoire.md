@@ -27,8 +27,7 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 ### DEC-12 — Trouver une limite, quitte à repenser le moteur
 - **État** : prise le 2027-01-01
 
-### DEC-13 — Les graines du joueur vieillissent-elles ?
-- **État** : à prendre
-- **Pourquoi** : elles s'accumulent sans fin, 14 337 à l'an 31 [une partie, avec automate].
-- **Options** : A, oui, une graine trop vieille ne lève plus et quitte la réserve, plus ou moins vite selon l'espèce ; B, non, mais un nombre maximal par espèce ; C, toutes gardées, rangées de façon plus serrée
-- **Conseil** : A, comme dans un vrai sachet oublié au fond d'un tiroir.
+### DEC-13 — Les graines en réserve vieillissent, sans sévérité
+- **État** : prise le 2027-01-01
+- **Ses mots** : « oui mais tranquille pas trop sévère ».
+- **Détail proposé** : une graine se garde plusieurs années, perd sa force peu à peu, jamais d'un coup ; les dernières graines d'une espèce ne disparaissent pas sans que le joueur ait été prévenu. Durées par espèce à sourcer, puis à lui montrer avant de figer.
