@@ -45,6 +45,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## Questions à Nico
 | Sprint | Question | Conseil | Posée le | Réponse |
 |---|---|---|---|---|
+| `sprint_outils_preuves` | D226 (a) : réparer le jasmin qui n'atteint plus toujours l'arbre, ou l'accepter et juger le test en part ? | le réparer, en dernier tronçon du sprint (07) : c'est un effet déjà voulu, et EX-6 ne peut passer sans | 2027-01-01, par ntfy | |
 
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
@@ -68,6 +69,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | sprint_outils_preuves ① | 57 | 59 | 63 | 64 |
 | sprint_outils_preuves ② | 5 | 9 | 67 | 67 |
+| sprint_outils_preuves ③ | 9 | 15 | 67 | 68 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -95,6 +97,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
-4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 fait ; 03 lancé le 2027-01-01 vers 21:10, puis 04 à 06.
+4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 et 03 faits ; 04 lancé le 2027-01-01 au soir, puis 05 et 06. EX-6 reste rouge pour le seul jasmin (D226 a) : question posée à Nico par ntfy, elle n'arrête ni 04, ni 05, ni 06. Sans réponse après le 06 : suivre le conseil, écrire le kickoff 07 (réparer le jasmin, seul), noté « à trancher par Nico ».
 5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
 À chaque reprise, relancer l'écoute ntfy.
