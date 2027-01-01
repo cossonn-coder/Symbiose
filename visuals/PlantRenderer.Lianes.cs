@@ -59,6 +59,7 @@ namespace Symbiose
 			_lotPrairie ??= new LotTriangles();
 			_lotPrairie.Vider();
 			_sitesPrairie.Clear();
+			CommencerBrins();
 			_axesTige.Clear();
 			_tetesTige.Clear();
 			_feuillesPort.Clear();

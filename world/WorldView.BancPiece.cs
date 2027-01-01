@@ -67,6 +67,7 @@ namespace Symbiose
 			await BalayerClics(() => plein, "plein");
 			await BalayerClics(() => mele, "mêlé");
 			if (abri) await BancAffuter();
+			else { await BancReserveForgee(); await BancReserveReel(); }   // étagères (WorldView.BancReserve.cs)
 			await BancPieceReel();
 		}
 
@@ -188,6 +189,7 @@ namespace Symbiose
 			{
 				["outils"] = outils,
 				["materiel_possede"] = new GArray { "tuteurs", "girouette" },
+				["reserve"] = ReserveForgee(ReserveAutomate),
 				["appentis"] = new GDict
 				{
 					["fagots"] = fagots, ["bois_mele"] = "bois mort mêlé, encore solide — un panier plein",
@@ -210,6 +212,7 @@ namespace Symbiose
 				Outil("pierre", "abri", "neuf"), Outil("voile", "jardin", "neuf"),
 			},
 			["materiel_possede"] = new GArray(),
+			["reserve"] = ReserveForgee(ReserveJoueur),
 			["appentis"] = new GDict
 			{
 				["fagots"] = new GArray

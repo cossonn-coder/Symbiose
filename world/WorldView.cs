@@ -593,6 +593,7 @@ namespace Symbiose
 					bool borne = !applied && EstRefusDeBorne(res);
 					if (!borne) JouerAnimationCurseur(!applied ? AnimationGeste.Sorte.Refus
 						: _remplissage ? AnimationGeste.Sorte.Tap : AnimationGeste.Sorte.Execution);
+					ApresCueillette(applied, targetNode);   // le fruit cliqué, pas un voisin (WorldView.Recolte.cs)
 					ApplySnapshot(act.Result["snapshot"].AsGodotDictionary());
 					if (borne) ClignoterRefusBorne(res, targetNode);
 					MontrerFilsCoupes(res);     // ce que la bêche vient de trancher (WorldView.FilsReseau.cs)

@@ -1,6 +1,7 @@
 // SYMBIOSE — PlacesAppentis.cs (sprint PERSPECTIVE DES INTÉRIEURS ④, D185 §1, §3 ; ex-D166 :
 // world/PlacesAppentisFace.cs)
 // La TABLE DE PLACES de l'APPENTIS, la pièce des RESSOURCES (`player.appentis`, phrases du pont) :
+//   • étagères et perche de la RÉCOLTE GARDÉE contre le mur du fond (world/PlacesReserve.cs) ;
 //   • osier debout contre le mur, bottes de fagots EMPILÉES à gauche (une par fagot, la plus ancienne
 //     en bas), broyeur, hache au billot (silhouette si elle est ailleurs), feuilles, bois mêlé.
 // L'ordre d'écriture EST la profondeur (peintre). Les outils de jardin sont à l'abri (world/PlacesAbri.cs).
@@ -32,8 +33,9 @@ namespace Symbiose
 		private static readonly Color Vermoulu = new("4a3a2c");
 
 		private readonly PlacesPiece _p;
+		private readonly SimBridge _bridge;
 
-		public PlacesAppentis(SimBridge bridge, System.Action<string> armer) => _p = new PlacesPiece(bridge, armer, Lieu);
+		public PlacesAppentis(SimBridge bridge, System.Action<string> armer) { _bridge = bridge; _p = new PlacesPiece(bridge, armer, Lieu); }
 
 		public Vector2I Cadre => PlacesPiece.Cadre(Decor);
 
@@ -45,6 +47,7 @@ namespace Symbiose
 			var outils = PlacesPiece.ParId(pl);
 			var ap = PlacesPiece.Appentis(pl);
 			PlacesPiece.Decor(t, Decor, "mur", "gauche", "droite", "toit", "sol", "billot");
+			PlacesReserve.Poser(t, pl, objets, _bridge);   // la récolte gardée, contre le mur
 			if (ap != null) Fagots(t, ap, objets);
 			if (outils.TryGetValue("broyeur", out var b))
 				_p.Outil(t, objets, b, R + "outil_broyeur", b["lieu"].AsString() is Lieu or "abri", false, silhouette: false);

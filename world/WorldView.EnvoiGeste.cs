@@ -27,6 +27,7 @@ namespace Symbiose
 
 		private void LaunchAction(string verb, GDict target, GDict prms, PlantRenderer node)
 		{
+			RetraduireFruit(verb, target, node);   // WorldView.Recolte.cs
 			GD.Print($"[WorldView] → action {verb} "
 					 + (target != null ? Json.Stringify(target) : "(sans cible)")
 					 + (prms != null && prms.Count > 0 ? $" params {Json.Stringify(prms)}" : "") + ".");

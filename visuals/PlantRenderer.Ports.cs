@@ -128,6 +128,7 @@ namespace Symbiose
 			_lotPrairie ??= new LotTriangles();
 			_lotPrairie.Vider();
 			_sitesPrairie.Clear();
+			CommencerBrins();   // PlantRenderer.Brins.cs
 			Color col = TeintePrairie();
 			switch (f.Forme)
 			{
@@ -155,11 +156,13 @@ namespace Symbiose
 		// Masse d'un fruit nominal (FRUIT_MASSE du moteur) : le rayon de la fiche vaut à cette masse.
 		private const float FruitMasseNominale = 0.15f;
 
-		// Point d'un fruit (cm, repère de la tuile, comme FruitPoint). Index = celui du moteur,
+		// Point d'un fruit (cm, repère de la tuile, comme FruitPoint). Index = celui du moteur ; la PLACE
+		// tirée au hash est stable, elle (FruitsSuivis.cs) : une cueillette ne déplace pas les autres,
 		// donc la récolte au clic (FindFruitNear) vise ce qui est dessiné ici. Sur une canne s'il y
 		// en a, sinon au hash dans le volume que la fiche lui donne.
 		private Vector3 PointFruitPort(int i)
 		{
+			i = PlaceFruit(i);
 			FichePort f = FicheDeLaPlante;
 			var (rayon, h) = MesurePort(f);
 			if (f.Buisson is { Cannes: > 0 } b) return _structure.ColletCm + PointFruitCanne(f, b, i, rayon, h);
@@ -181,7 +184,7 @@ namespace Symbiose
 				var fruit = _structure.Fruits[i];
 				Vector3 p = PointFruitPort(i);
 				Vector2 c = Iso(p.X - collet.X, p.Y - collet.Y, p.Z);
-				PoserFruit(c, RayonFruit(fr, fruit.Masse), fr.Allonge, FruitColor(pal, fruit.Maturite), i);
+				PoserFruit(c, RayonFruit(fr, fruit.Masse), fr.Allonge, FruitColor(pal, fruit.Maturite), PlaceFruit(i));
 			}
 		}
 
@@ -242,20 +245,20 @@ namespace Symbiose
 		}
 
 		private readonly record struct ClePort(int HauteurCm, int Densite, int Floraison, int Automne,
-			int Rabattu, int Pince, int Fruits, int Etablissement, bool QuatreFeuilles, string Stade, string Organe);
+			int Rabattu, int Pince, int Fruits, int Etablissement, int Brins, bool QuatreFeuilles, string Stade, string Organe);
 		private ClePort _clePort;
 
 		private ClePort CleDuPort()
 		{
 			var s = _structure;
 			int fruits = s.Fruits.Count;
-			foreach (var fr in s.Fruits) fruits = fruits * 31 + Mathf.RoundToInt(fr.Maturite * 20f);
+			foreach (var fr in s.Fruits) fruits = (fruits * 31 + Mathf.RoundToInt(fr.Maturite * 20f)) * 31 + fr.Nombre;
 			float h = FicheDeLaPlante != null ? _hauteurLisseeCm : s.HeightCm;
 			return new ClePort(Mathf.RoundToInt(h), Mathf.RoundToInt(s.DensiteVisible * 40f),
 				Mathf.RoundToInt(s.Floraison * 20f), Mathf.RoundToInt(s.Automne * 20f),
 				Mathf.RoundToInt(s.Rabattu * 16f), Mathf.RoundToInt(s.Pince * 24f), fruits,
 				Mathf.RoundToInt((PortDeLaPlante == PortPrairie.Trefle ? EtablissementTrefle() : PartAge()) * 20f),
-				s.QuatreFeuilles, s.StageName, s.Organ);
+				s.BrinsPris, s.QuatreFeuilles, s.StageName, s.Organ);
 		}
 
 		/// <summary>Appelé par SetStructure : vrai si la plante à port a déjà une image ou une

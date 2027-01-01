@@ -176,6 +176,10 @@ namespace Symbiose
 		internal void CopyDrawStateTo(PlantRenderer brush)
 		{
 			brush._structure = _structure;
+			brush._sitesBrins = _sitesBrins;       // le pinceau y note où il pose les brins (Brins.cs)
+			brush._fruitsSuivis = _fruitsSuivis;   // places des fruits (FruitsSuivis.cs)
+			brush._fruitsOtes = _fruitsOtes;
+			brush._fruitsPosesDe = null;
 			brush._spreadCm = _spreadCm;
 			brush._heightCm = _heightCm;
 			brush._deadStade = _deadStade;

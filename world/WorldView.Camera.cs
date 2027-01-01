@@ -233,6 +233,7 @@ namespace Symbiose
 		{
 			_ground.QueueFree();
 			_objects.QueueFree();   // emporte maison, plantes, structures et fondus
+			_noeudsAvantRotation = new(_plantNodes);   // leurs fruits cueillis (FruitsSuivis.cs)
 			_plantNodes.Clear();
 			_structs.Clear();       // nœuds libérés avec _objects → ApplyStructures recrée
 			_supportNodes.Clear();  // idem → ApplySupports recrée (supports de grimpe ⑥)
@@ -250,6 +251,7 @@ namespace Symbiose
 			_objects.AddChild(new PlantShadow(_plantNodes.Values));   // ombres en lot (PERF VUE ③)
 			BuildHouse(_world);
 			ApplySnapshot(_lastSnap, fade: false);
+			_noeudsAvantRotation = null;
 			// La heatmap se re-projette au _Draw : un redraw suffit (t6·C).
 			_fieldOverlay?.QueueRedraw();
 			AppliquerMasqueCouches();   // Ground/Objects recréés → re-masquer (Couches.cs)

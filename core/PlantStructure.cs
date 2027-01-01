@@ -93,6 +93,8 @@ namespace Symbiose
 		public float Floraison;  // 0..1, scalaire moteur — pilote la densité de fleurs
 		// Pied à quatre feuilles (TRÈFLE DOMINANT ③, 0.6.5) : clé présente seulement si vraie.
 		public bool QuatreFeuilles;
+		/// <summary>Brins déjà cueillis (pont 0.6.71, `brins_pris`) : le bit n° p = la place p est vide.</summary>
+		public int BrinsPris;
 		public float Automne;    // 0..1, phénophase de coloration foliaire (caducs)
 		// Part de la couronne encore en place (AUTOMNE VISIBLE ③, pont 0.6.3) : 1 sauf
 		// débourrement, largage et hiver d'un caduc. Absent du snapshot → 1.
@@ -235,6 +237,11 @@ namespace Symbiose
 			if (LectureSnap.A(plant, "floraison"))
 				ps.Floraison = LectureSnap.F(plant, "floraison");
 			ps.QuatreFeuilles = LectureSnap.A(plant, "quatre_feuilles");
+			if (LectureSnap.A(plant, "brins_pris"))   // absente tant que rien n'est cueilli
+			{
+				using var pris = LectureSnap.Tab(plant, "brins_pris");
+				for (int i = 0; i < pris.Count; i++) ps.BrinsPris |= 1 << pris[i].AsInt32();
+			}
 			if (LectureSnap.A(plant, "automne"))
 				ps.Automne = LectureSnap.F(plant, "automne");
 			if (LectureSnap.A(plant, "feuillage"))

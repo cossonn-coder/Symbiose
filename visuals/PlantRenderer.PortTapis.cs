@@ -155,10 +155,13 @@ namespace Symbiose
 			for (int k = 0; k < n; k++)
 			{
 				float a = Mathf.Tau * Hash01(441, ig, k), d = couvert * 0.8f * Mathf.Sqrt(Hash01(443, ig, k));
-				float x = d * Mathf.Cos(a), y = d * Mathf.Sin(a);
-				Vector2 c = Iso(x, y, h * Mathf.Lerp(0.8f, 1.05f, Hash01(445, ig, k)));
+				float x = d * Mathf.Cos(a), y = d * Mathf.Sin(a), z = h * Mathf.Lerp(0.8f, 1.05f, Hash01(445, ig, k));
+				float part = Trait == TraitBrin.Tetes ? PartBrin(k, n) : 1f;
+				if (part == 0f) continue;   // fleur cueillie (PlantRenderer.Brins.cs)
+				Vector2 c = Iso(x, y, z);
 				if (AuPalier(PalierOrganesZoom)) _lotPrairie.Ligne(Iso(x, y, 0.5f), c, Ton(pal.Leaf, 1), PixelInterne);
-				PoserTete(f, c, c, tete, ig + k * 11);
+				PoserTeteEntamee(f, part, c, c, tete, ig + k * 11);
+				if (Trait == TraitBrin.Tetes) NoterBrin(new Vector3(x, y, z), k, n);
 			}
 		}
 

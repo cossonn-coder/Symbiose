@@ -211,6 +211,10 @@ namespace Symbiose
 				float a = k * 2.39996f + Mathf.Tau * Hash01(261, ig, 0);
 				var u = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
 				float l = rayon * Mathf.Lerp(1f, 0.6f, k / (float)n) * Mathf.Lerp(0.85f, 1f, Hash01(263, ig, k));
+				float reste = Trait == TraitBrin.Feuilles ? PartBrin(k, n) : 1f;
+				if (reste == 0f) continue;   // feuille cueillie (PlantRenderer.Brins.cs)
+				l *= Mathf.Sqrt(reste);
+				if (Trait == TraitBrin.Feuilles) NoterBrin(new Vector3(u.X * l * 0.6f, u.Y * l * 0.6f, 1f), k, n);
 				int ton = k < n / 3 ? 1 : k < n * 3 / 4 ? PaletteIndexee.TonBase : 3;
 				Color cf = FeuillePourpre(col, k / (float)n);   // les vieilles d'abord (Pourpre.cs)
 				if (!PoserPlantainSplat(u, l, cf, k))   // PRÉCUISSON SPLATS ④bis

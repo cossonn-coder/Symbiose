@@ -47,7 +47,14 @@ namespace Symbiose
 		internal float DistanceFruitMur(Vector2 canvasPos)
 		{
 			int i = FindFruitNear(canvasPos);
-			if (i < 0 || _structure.Fruits[i].Maturite < MaturiteMure) return float.PositiveInfinity;
+			return i < 0 || _structure.Fruits[i].Maturite < MaturiteMure ? float.PositiveInfinity : DistanceFruit(canvasPos);
+		}
+
+		/// <summary>Distance² (canvas) au fruit dessiné sous le clic, mûr ou non, l'infini sinon.</summary>
+		internal float DistanceFruit(Vector2 canvasPos)
+		{
+			int i = FindFruitNear(canvasPos);
+			if (i < 0) return float.PositiveInfinity;
 			if (FicheDeLaPlante != null || Houppier) return DistanceFruitPort(canvasPos);
 			// Herbacée ordinaire : le fruit est au bout de son segment porteur.
 			float d2 = PointFruitLocal(i).DistanceSquaredTo(ToLocal(canvasPos));

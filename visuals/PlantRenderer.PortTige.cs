@@ -52,27 +52,35 @@ namespace Symbiose
 				var u = new Vector2(Mathf.Cos(a * AngleOr + phase), Mathf.Sin(a * AngleOr + phase));
 				float d = nAxes == 1 ? 0f : rayon * t.EcartPied * Mathf.Sqrt((a + 0.5f) / nAxes);
 				float haut = h * (a == 0 ? 1f : Mathf.Lerp(0.72f, 0.95f, Hash01(363, ig, a)));
+				float pousse = Trait == TraitBrin.Pousses ? PartBrin(a, nAxes) : 1f;   // coupée au-dessus de ce qu'on a pris
+				haut *= Mathf.Lerp(MoignonPousse, 1f, pousse);
 				var pied = new Vector3(u.X * d, u.Y * d, 0f);
 				var cime = new Vector3(u.X * (d + rayon * t.Evase), u.Y * (d + rayon * t.Evase), haut);
 				_axesTige.Add((pied, cime, largeTige));
-				_tetesTige.Add((cime, u, ig + a * 11));
-				CollecterFeuillesAxe(f, pied, cime, rayon, g, dens, a * 17 + ig);
-				CollecterRameaux(f, pied, cime, u, rayon, h, g, dens, largeTige, a * 29 + ig);
+				if (Trait == TraitBrin.Pousses && pousse > 0f) { NoterBrin(cime, a, nAxes); NoterBrin(pied.Lerp(cime, 0.5f), a, nAxes); }
+				if (pousse == 1f) _tetesTige.Add((cime, u, ig + a * 11));   // le sommet part avec le brin
+				if (pousse == 0f) continue;
+				CollecterFeuillesAxe(f, pied, cime, rayon, g, dens, a * 17 + ig, a, nAxes);
+				CollecterRameaux(f, pied, cime, u, rayon, h, g, dens, largeTige, a * 29 + ig, a, nAxes);
 			}
+			RetirerFeuillesPrises();   // brins = feuilles (bourrache, moutarde) : PlantRenderer.Brins.cs
 			_feuillesPort.Sort(static (a, b) => a.Prof.CompareTo(b.Prof));
 			PeindreTige(f, col, rayon, h);
 		}
 
 		// Feuilles d'un axe, de bas en haut. La taille et la phyllotaxie viennent de la fiche.
-		private void CollecterFeuillesAxe(FichePort f, Vector3 pied, Vector3 cime, float rayon, float g, float dens, int graine)
+		private void CollecterFeuillesAxe(FichePort f, Vector3 pied, Vector3 cime, float rayon, float g, float dens, int graine, int axe, int nAxes)
 		{
 			FicheTige t = f.Tige;
 			float loin = AuPalier(PaliersHautsMinZoom) ? 1f : PartFeuillesLoinTige;
 			int n = Mathf.Max(2, Mathf.RoundToInt(f.Feuilles * Mathf.Lerp(0.5f, 1f, g) * loin));
 			float azimut = Mathf.Tau * Hash01(365, graine, 0);
+			int nr = Trait == TraitBrin.Rameaux ? NombreRameaux(t, g) : 0;
 			for (int i = 0; i < n; i++)
 			{
 				float s = (i + 0.5f) / n;
+				// Basilic : les feuilles de la tige partent avec le rameau né à leur hauteur.
+				if (nr > 0 && PartBrin(axe * nr + i * nr / n, nAxes * nr) == 0f) continue;
 				Vector3 p = pied.Lerp(cime, Mathf.Lerp(t.BasNu, 1f - t.HautNu, s));
 				float l = Mathf.Lerp(t.FeuilleBasCm, t.FeuilleHautCm, s) * Mathf.Lerp(0.4f, 1f, g);
 				float a = azimut + i * (t.Opposees ? Mathf.Pi * 0.5f : AngleOr);
@@ -87,11 +95,11 @@ namespace Symbiose
 		// (`RameauFin`). Chacun porte quelques feuilles et sa propre tête. Le pincement en ajoute :
 		// c'est ce qui rend le basilic pincé plus touffu (conception §4.4).
 		private void CollecterRameaux(FichePort f, Vector3 pied, Vector3 cime, Vector2 sens, float rayon, float h,
-			float g, float dens, float largeTige, int graine)
+			float g, float dens, float largeTige, int graine, int axe, int nAxes)
 		{
 			FicheTige t = f.Tige;
 			if (t.Rameaux == 0) return;
-			int n = Mathf.RoundToInt((t.Rameaux + 2f * _structure.Pince) * Mathf.Lerp(0.4f, 1f, g));
+			int n = NombreRameaux(t, g);
 			float azimut = Mathf.Atan2(sens.Y, sens.X);
 			for (int i = 0; i < n; i++)
 			{
@@ -101,6 +109,12 @@ namespace Symbiose
 				var u = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
 				float l = rayon * t.RameauLong * Mathf.Lerp(1f, t.RameauFin, s) * Mathf.Lerp(0.85f, 1f, Hash01(367, graine, i));
 				var bout = new Vector3(p.X + u.X * l, p.Y + u.Y * l, Mathf.Min(p.Z + l * t.RameauMonte, h));
+				if (Trait == TraitBrin.Rameaux)
+				{
+					if (PartBrin(axe * n + i, nAxes * n) == 0f) continue;   // ce rameau-là est cueilli
+					NoterBrin(bout, axe * n + i, nAxes * n);
+					NoterBrin(p.Lerp(bout, 0.5f), axe * n + i, nAxes * n);
+				}
 				_axesTige.Add((p, bout, Mathf.Max(largeTige * 0.6f, PixelInterne)));
 				_tetesTige.Add((bout, u, graine + i * 7));
 				float taille = Mathf.Lerp(t.FeuilleBasCm, t.FeuilleHautCm, s) * 0.7f * Mathf.Lerp(0.4f, 1f, g);
@@ -113,8 +127,12 @@ namespace Symbiose
 			}
 		}
 
+		private int NombreRameaux(FicheTige t, float g) =>
+			Mathf.RoundToInt((t.Rameaux + 2f * _structure.Pince) * Mathf.Lerp(0.4f, 1f, g));
+
 		private void AjouterFeuilleTige(FichePort f, Vector3 p, float a, float l, float s, float rayon, float dens, int k, float penche)
 		{
+			int rang = _rangFeuille++;   // avant la densité : une feuille tombée ne décale pas les autres
 			if (dens < 1f && Hash01(369, k, 0) > dens) return;   // défeuillé : la tige reste
 			var u = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
 			var org = new Vector2(p.X, p.Y);
@@ -122,7 +140,7 @@ namespace Symbiose
 			l = Mathf.Min(l, Mathf.Max(rayon - org.Length(), l * 0.5f));
 			// Pas de ton 1 ici : le soleil retire déjà un ton à contre-jour, le limbe tournerait au noir.
 			int ton = s < 0.6f ? PaletteIndexee.TonBase : 3;
-			var fe = new FeuillePosee(u, l, l * f.LargeurFeuille, p.Z, l * penche, 0f, ton, k, org);
+			var fe = new FeuillePosee(u, l, l * f.LargeurFeuille, p.Z, l * penche, 0f, ton, k, org, rang);
 			Vector2 ecran = WorldView.WorldToScreenOffset(org.X + u.X * l, org.Y + u.Y * l);
 			// Du fond et du bas vers l'avant et le haut : vue d'au-dessus, le haut couvre le bas.
 			_feuillesPort.Add((ecran.Y + p.Z * WorldView.PxPerCmZ * 0.5f, fe));
@@ -184,11 +202,16 @@ namespace Symbiose
 			Color tete = _structure.Floraison >= FloraisonSeuil ? pal.Flower : fruit ? pal.FruitRipe : pal.FruitUnripe;
 			// Le « pied » d'une tête allongée (épi, ombelle) : sous le sommet, dans le sens de la tige.
 			float sousTete = epiCm * WorldView.PxPerCmZ;
-			foreach (var (p, sens, graine) in _tetesTige)
+			int pas = PasDesTetes(_tetesTige.Count, tete == pal.Flower), n = _tetesTige.Count / pas;
+			for (int i = pas - 1; i < _tetesTige.Count; i += pas)
 			{
+				var (p, sens, graine) = _tetesTige[i];
+				float part = Trait == TraitBrin.Tetes ? PartBrin(i / pas, n) : 1f;
+				if (part == 0f) continue;   // tête cueillie (PlantRenderer.Brins.cs)
 				Vector2 c = Iso(p.X, p.Y, p.Z);
 				Vector2 pied = c + new Vector2(0f, Mathf.Max(sousTete, PixelInterne));
-				PoserTete(f, pied, c, tete, graine);
+				PoserTeteEntamee(f, part, pied, c, tete, graine);
+				if (Trait == TraitBrin.Tetes) NoterBrin(p, i / pas, n);
 			}
 		}
 	}

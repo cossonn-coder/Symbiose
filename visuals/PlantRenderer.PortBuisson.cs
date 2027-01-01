@@ -71,6 +71,7 @@ namespace Symbiose
 			for (int a = 0; a < n; a++)
 			{
 				int graine = ig + a * 37;
+				if (Trait == TraitBrin.Cannes && PartBrin(a, n) == 0f) continue;   // canne cueillie (PlantRenderer.Brins.cs)
 				Vector3 prec = PointCanne(b, a, n, 0f, rayon, h, ig).P;
 				for (int i = 1; i <= tronçons; i++)
 				{
@@ -80,6 +81,7 @@ namespace Symbiose
 				}
 				var (bout, ub) = PointCanne(b, a, n, 1f, rayon, h, ig);
 				_tetesTige.Add((bout, ub, graine));
+				if (Trait == TraitBrin.Cannes) { NoterBrin(bout, a, n); NoterBrin(PointCanne(b, a, n, 0.6f, rayon, h, ig).P, a, n); }
 				int nf = b.FeuillesCanne == 0 ? 0 : Mathf.Max(2, Mathf.RoundToInt(b.FeuillesCanne * Mathf.Lerp(0.5f, 1f, g) * loin));
 				for (int i = 0; i < nf; i++)
 				{
@@ -155,10 +157,12 @@ namespace Symbiose
 			for (int k = 0; k < n; k++)
 			{
 				float a = k * AngleOr + phase, s = Mathf.Sqrt((k + 0.5f) / n);
+				if (Trait == TraitBrin.Masse && PartBrin(SecteurBrin(a), PlacesBrin) == 0f) continue;   // ce côté du coussin est cueilli
 				float ux = Mathf.Cos(a), uy = Mathf.Sin(a);
 				// Sur le disque que le dôme occupe À L'ÉCRAN : posés en 3D, les grains montaient
 				// tous vers son sommet et laissaient son flanc avant nu (captures ×8).
 				Vector2 c = centre + new Vector2(ux * s * rx, uy * s * ry);
+				if (Trait == TraitBrin.Masse) NoterBrin(c, SecteurBrin(a), PlacesBrin);
 				float h1 = Hash01(467, ig, k);
 				int ton = h1 < 0.55f ? PaletteIndexee.TonBase : h1 < 0.88f ? 3 : 4;
 				Color cf = FeuillePourpre(col, AgeCoussin(uy * s, k)), teinte = Ton(cf, ton, Orientation(new Vector2(ux, uy)));
@@ -179,6 +183,7 @@ namespace Symbiose
 			for (int k = 0; k < n; k++)
 			{
 				float a = Mathf.Tau * Hash01(471, ig, k), s = Mathf.Sqrt(Hash01(473, ig, k)) * 0.9f;
+				if (Trait == TraitBrin.Masse && PartBrin(SecteurBrin(a), PlacesBrin) == 0f) continue;
 				Vector2 c = Iso(rayon * s * Mathf.Cos(a), rayon * s * Mathf.Sin(a), z * Mathf.Sqrt(1f - s * s * 0.85f));
 				PoserTete(f, c, c, pal.Flower, ig + k * 11);
 			}

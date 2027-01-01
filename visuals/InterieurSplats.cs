@@ -78,7 +78,8 @@ namespace Symbiose
 			if (!FileAccess.FileExists(chemin)) return null;
 			var man = Json.ParseString(FileAccess.GetFileAsString(chemin)).AsGodotDictionary();
 			var planches = man["planches"].AsGodotDictionary();
-			var images = new Dictionary<string, Image>();
+			// Octets de chaque planche, copiés UNE fois : GetData() recopie toute l'image à chaque appel.
+			var images = new Dictionary<string, (byte[] src, int largeur)>();
 			var nomsPose = new Dictionary<int, string>();
 			foreach (var kv in man["poses"].AsGodotDictionary()) nomsPose[kv.Value.AsInt32()] = kv.Key.AsString();
 			var rec = new Recette { Notes = man.ContainsKey("notes") ? man["notes"].AsGodotDictionary() : new GDict() };
@@ -88,15 +89,17 @@ namespace Symbiose
 				var rc = e["rect"].AsInt32Array();
 				if (rc[2] == 0 || rc[3] == 0) continue;   // couche vide pour cette pose
 				string pl = e["planche"].AsString();
-				if (!images.TryGetValue(pl, out var img))
-					images[pl] = img = SplatPlanches.LireImage(SplatRangement.Chemin(planches[pl].AsString()));
-				if (img == null) return null;
+				if (!images.TryGetValue(pl, out var im))
+				{
+					var img = SplatPlanches.LireImage(SplatRangement.Chemin(planches[pl].AsString()));
+					if (img == null) return null;
+					images[pl] = im = (img.GetData(), img.GetWidth());
+				}
 				if (!nomsPose.TryGetValue(e["variante"].AsInt32(), out string pose)) continue;
 				var a = e["attache"].AsInt32Array();
 				var pc = new Piece { Couche = e["couche"].AsString(), W = rc[2], H = rc[3], AttX = a[0], AttY = a[1] };
 				pc.Tons = new byte[pc.W * pc.H];
-				int lw = img.GetWidth();
-				byte[] src = img.GetData();
+				var (src, lw) = im;
 				for (int y = 0; y < pc.H; y++)
 					for (int x = 0; x < pc.W; x++)
 					{

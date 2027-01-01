@@ -52,7 +52,7 @@ namespace Symbiose
 		// Ce qui décrit une feuille à poser : rassemblé pour ne pas traîner 8 paramètres.
 		// `Org` : point d'attache sur le sol (rosette : le collet ; tige : le nœud de l'axe).
 		private readonly record struct FeuillePosee(Vector2 U, float Long, float Large, float BaseZ, float HautZ,
-			float Dressee, int Ton, int K, Vector2 Org = default);
+			float Dressee, int Ton, int K, Vector2 Org = default, int Rang = 0);
 		private readonly List<(float Prof, FeuillePosee F)> _feuillesPort = new();
 
 		// Sous-couche, hampe et feuilles, dans l'ordre où elles se recouvrent.
@@ -98,6 +98,10 @@ namespace Symbiose
 				float part = k / (float)n;
 				// De l'extérieur vers le cœur : les jeunes feuilles sont plus courtes.
 				float l = rayon * Mathf.Lerp(1f, 0.55f, part) * Mathf.Lerp(0.85f, 1f, Hash01(305, ig, k));
+				float reste = Trait == TraitBrin.Feuilles ? PartBrin(k, n) : 1f;
+				if (reste == 0f) continue;   // feuille cueillie (PlantRenderer.Brins.cs)
+				l *= Mathf.Sqrt(reste);
+				if (Trait == TraitBrin.Feuilles) NoterBrin(new Vector3(u.X * l * 0.6f, u.Y * l * 0.6f, 1f), k, n);
 				int ton = part < 0.33f ? 1 : part < 0.75f ? PaletteIndexee.TonBase : 3;
 				var feuille = new FeuillePosee(u, l, l * f.LargeurFeuille, 0f,
 					zf * Mathf.Lerp(0.75f, 1f, Hash01(307, ig, k)), f.Dressee, ton, k);

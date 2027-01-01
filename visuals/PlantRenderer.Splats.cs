@@ -262,7 +262,8 @@ namespace Symbiose
 			float z = WorldView.ZoomDensite;
 			Vector2 coin = ((ancre * z).Round() - (Vector2)p.Attache) / z;
 			if (_poseSoif is { } pose) DrawSetTransformMatrix(pose);
-			DrawTextureRectRegion(p.Tex, new Rect2(coin, (Vector2)p.Rect.Size / z), (Rect2)p.Rect,
+			var vu = new Rect2I(p.Rect.Position, new Vector2I(LargeurEntamee(p), p.Rect.Size.Y));   // tête en partie cueillie (Brins.cs)
+			DrawTextureRectRegion(p.Tex, new Rect2(coin, (Vector2)vu.Size / z), (Rect2)vu,
 				PaletteIndexee.ModulatePiece(palette));
 			if (_poseSoif != null) DrawSetTransformMatrix(Transform2D.Identity);
 		}

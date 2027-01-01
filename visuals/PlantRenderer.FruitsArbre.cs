@@ -50,7 +50,7 @@ namespace Symbiose
 		};
 
 		/// <summary>Un fruit dessiné : sa cohorte (index moteur, clé de `manger`), son point, son attache.</summary>
-		private readonly record struct FruitPose(int Cohorte, Vector3 P, Vector3 Attache);
+		private readonly record struct FruitPose(int Cohorte, int K, Vector3 P, Vector3 Attache);
 
 		private readonly List<FruitPose> _fruitsPoses = new();
 		private readonly Dictionary<int, List<(int Rang, Vector3 B)>> _attachesParCle = new();
@@ -88,25 +88,23 @@ namespace Symbiose
 				l.Add((e.Rang, e.B));
 			}
 			foreach (var l in _attachesParCle.Values) l.Sort(static (a, b) => a.Rang.CompareTo(b.Rang));
-			int total = 0;
-			foreach (var f in fruits) total += f.Nombre;
-			float garde = Mathf.Min(1f, FruitsArbreMax / (float)Mathf.Max(total, 1));
+			float garde = GardeFruits();
 			if (!GrappesFruits.TryGetValue(_structure.SpeciesName, out var grappe)) grappe = (1, 1f);
 			float ecartCm = Mathf.Max(FruitEcartCm, FruitEcartPart * FicheFruitArbre.RayonCm);
 
 			for (int i = 0; i < fruits.Count; i++)
 			{
-				int id = Mathf.Clamp(fruits[i].SegmentId, 0, segs.Count - 1), rang = 0;
-				for (int k = 0; k < i; k++)
-					if (Mathf.Clamp(fruits[k].SegmentId, 0, segs.Count - 1) == id) rang++;
+				int id = Mathf.Clamp(fruits[i].SegmentId, 0, segs.Count - 1), rang = PlaceFruit(i);   // stable (FruitsSuivis.cs)
 				Segment s = segs[id];
 				int cle = CleSegment(s);
 				_attachesParCle.TryGetValue(cle, out var attaches);
 				int nb = attaches?.Count ?? 0;
 				int depart = (int)(Hash01(545, cle, rang) * Mathf.Max(nb, 1)) + rang * 3;
 				int n = FruitsDessines(fruits[i].Nombre, garde);
-				for (int k = 0; k < n; k++)
+				for (int k = 0, poses = 0; poses < n; k++)
 				{
+					if (_fruitsOtes.Count > 0 && _fruitsOtes.Contains(new FruitVise(cle, rang, k))) continue;   // cueilli au clic
+					poses++;
 					int g = k / grappe.Grappe, j = k % grappe.Grappe, h = rang * 4096 + g;
 					// Grappe suivante sur la brindille suivante ; au-delà, un peu plus loin sur la même.
 					Vector3 attache = nb == 0 ? s.Base + s.Dir * s.LengthCm
@@ -114,7 +112,7 @@ namespace Symbiose
 					float a = Mathf.Tau * (j / (float)grappe.Grappe + Hash01(565, cle, h));
 					float ecart = grappe.Grappe == 1 ? 0f : ecartCm * Mathf.Lerp(0.6f, 1f, Hash01(567, cle, h * 4 + j));
 					float queue = FruitPenduCm + grappe.QueueCm * Mathf.Lerp(0.7f, 1f, Hash01(569, cle, h * 4 + j));
-					_fruitsPoses.Add(new FruitPose(i, attache + new Vector3(ecart * Mathf.Cos(a), ecart * Mathf.Sin(a), -queue), attache));
+					_fruitsPoses.Add(new FruitPose(i, k, attache + new Vector3(ecart * Mathf.Cos(a), ecart * Mathf.Sin(a), -queue), attache));
 				}
 			}
 			return _fruitsPoses;
@@ -175,6 +173,39 @@ namespace Symbiose
 				rayon = RayonFruitArbre(fr, _structure.Fruits[p.Cohorte]) * fr.Allonge;
 			}
 			return best;
+		}
+
+		// Part des fruits que l'on dessine, sous le plafond.
+		private float GardeFruits()
+		{
+			int total = 0;
+			foreach (var f in _structure.Fruits) total += f.Nombre;
+			return Mathf.Min(1f, FruitsArbreMax / (float)Mathf.Max(total, 1));
+		}
+
+		// Les fruits dessinés de la cohorte `i`, du plus proche de `v` au plus loin (`v` en tête).
+		private List<FruitVise> VoisinsFruitArbre(int i, FruitVise v)
+		{
+			var cohorte = FruitsPoses().FindAll(p => p.Cohorte == i);
+			int la = cohorte.FindIndex(p => p.K == v.K);
+			if (la < 0) return new List<FruitVise> { v };
+			Vector3 ici = cohorte[la].P;
+			cohorte.Sort((a, b) => a.P.DistanceSquaredTo(ici).CompareTo(b.P.DistanceSquaredTo(ici)));
+			return cohorte.ConvertAll(p => v with { K = p.K });
+		}
+
+		// Rang, dans sa cohorte, du fruit dessiné le plus proche de `local`.
+		private int RangFruitArbre(Vector2 local)
+		{
+			Vector3 c = _structure.ColletCm;
+			int k = 0;
+			float d2 = float.MaxValue;
+			foreach (var p in FruitsPoses())
+			{
+				float d = local.DistanceSquaredTo(Iso(p.P.X - c.X, p.P.Y - c.Y, p.P.Z));
+				if (d < d2) { d2 = d; k = p.K; }
+			}
+			return k;
 		}
 
 		/// <summary>Comme DistanceFruitPort, sur les fruits dessinés d'un arbre.</summary>

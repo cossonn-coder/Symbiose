@@ -9,9 +9,9 @@
 | ① prendre pour de vrai | `01_prendre.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
 | ② la réserve vit | `02_reserve.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
 | ③ l'automate sait faire | `03_automate.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé |
-| ④ pont, banc, calibrage | `04_pont_banc.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, pont 0.6.71, à commiter |
-| ⑤ étagères en splats | `05_etageres_splats.md` | FAIT le 2027-01-01, images seulement, aucun code du jeu, à commiter |
-| ⑥ vue Godot, F5 | `06_vue_f5.md` | à faire |
+| ④ pont, banc, calibrage | `04_pont_banc.md` | FAIT le 2026-12-31, golden `5c8dec87…` inchangé, pont 0.6.71 |
+| ⑤ étagères en splats | `05_etageres_splats.md` | FAIT le 2027-01-01, images seulement, aucun code du jeu |
+| ⑥ vue Godot, F5 | `06_vue_f5.md` | FAIT côté code le 2027-01-01, golden `5c8dec87…` inchangé, pont 0.6.71 inchangé, F5 attendu |
 
 Sprints suivants de D137, à figer après celui-ci : troc du village, puis coup de main (doc §4 et §5).
 
@@ -412,7 +412,69 @@ Deux cuissons complètes donnent les mêmes octets, 16 fichiers sur 16 [8 recett
 
 **Ce que le joueur perd avec le ⑤** : rien. Rien n'est encore visible en jeu avant le ⑥.
 
+## Tronçon ⑥ — fait côté code le 2027-01-01
+**Code** (vue seule, aucun Python touché)
+- Cueillir : `world/WorldView.Recolte.cs` (ce que le clic désigne), `visuals/PlantRenderer.FruitsSuivis.cs` (quel fruit dessiné est parti), `visuals/PlantRenderer.Brins.cs` (quel brin, quelle place du moteur) ; un branchement dans chaque port.
+- Étagères : `world/PlacesReserve.cs` (famille, place, bulle, menu), `world/TeintesReserve.cs` (couleurs). Identité d'un contenant = `espece` + `etat`, l'`id` changeant.
+- Automate : `world/PhrasesReserve.cs`, lu par l'onglet (`AutomateContent.cs`).
+- Bancs : `tools/capture_vm.sh --recolte ESPECES|tout` (`WorldView.BancRecolte.cs`), et trois réserves forgées plus les quatre verbes joués pour de vrai dans `--interieur appentis` (`WorldView.BancReserve.cs`).
+
+**Ce qu'un clic de récolte désigne, dans l'ordre** : le fruit dessiné sous la souris (mûr d'abord) ; sinon, sur une plante qui a un fruit mûr, « visez un fruit mûr, pas la plante » ; sinon le brin dessiné sous la souris ; sinon le pied.
+Le moteur répond pour tout le reste. « Manger » vise de la même façon.
+
+### Mesures
+- Fruits : pommier, tomate, fraisier, courgette, framboisier : le fruit cliqué part, aucun autre ne bouge [1 pied par espèce, 1 ou 2 clics]. Cerisier, figuier : non essayés (pas de fruit mûr aux bancs).
+- Brins : la place cliquée se vide pour les 16 espèces à brins [1 pied, 1 clic chacune, banc `planche_especes`]. Basilic et lavande cueillis jusqu'au bout : tiges nues, puis « déjà cueilli, laisse-lui le temps de repousser ».
+- Carotte et blé : le pied est parti [1 pied].
+- Pièce : 37/37, 27/27 et 28/28 objets répondent au clic [réserves forgées]. Les quatre verbes passent par le vrai moteur et leur message s'affiche en entier.
+- Automate : le panier joue sur la plante et l'onglet parle français [2 captures, LIBRE]. En turbo, des icônes sautent : six au plus à la fois.
+- **La repousse n'a pas été vue en capture** : le dessin suit `brins_pris`, que les tests du moteur couvrent. À regarder au F5 (point 3).
+
+**Rouge d'avant ce tronçon, non traité** : banc de la pièce, « réel broyeur : geste armé (aucun geste ouvert) », identique avant et après [monde full, 2 semaines].
+Sur `recolte_gardee`, « dehors : ÉCHEC » est normal : ce banc n'a pas d'outil.
+
+### Captures jugées (`planche/vue_*.png`)
+- `vue_pommier_avant_apres` : les pommes cliquées manquent, les autres n'ont pas bougé. Bon, mais discret sur un arbre qui en porte 160 [banc].
+- `vue_basilic_avant_apres` : la branche du bas est partie. Net.
+- `vue_brins_avant_apres` : lavande, bourrache, pissenlit, mâche : net. Achillée : plateau coupé d'un côté, lisible. Haricot : faible.
+- `vue_etageres`, `vue_etageres_debordent`, `vue_lot_gate_menu` : sortes et états lisibles ; la bulle couvre en partie l'étagère basse. Les textes en anglais sont ceux de la réserve forgée du banc, pas du jeu.
+- `vue_automate` : le panier cache la plante pendant qu'il joue.
+
+### Brins : où le dessin ne peut pas suivre un pour un
+Quand le port dessine moins d'unités que le moteur n'a de places, une unité porte plusieurs places et diminue à chaque prise ; elle disparaît à la dernière.
+- Concernés : basilic jeune, menthe, ortie, achillée, haricot, myrtille, parfois moutarde. **Un seul brin pris ne se voit presque pas sur la myrtille, le haricot et la menthe.**
+- Thym : la touffe perd ses rameaux par secteur, le dôme sombre reste. Rosettes (pissenlit, mâche, plantain) : plus de feuilles que de places, un brin emporte 2 ou 3 feuilles. Lavande : certains brins emportent 2 épis.
+- Aucun organe dessiné (haricot ou poivron hors saison) : pas de brin à viser, le moteur prend le premier.
+
+### Écarts au kickoff
+- La maîtrise fait prendre plusieurs pièces d'un clic (« quelques pommes ») : partent le fruit cliqué et ses plus proches voisins. Pour les brins, le moteur choisit les suivants.
+- Un arbre de plus de 500 fruits n'en dessine qu'une part : un fruit caché peut apparaître quand un autre part.
+- Le pont ne dit pas QUEL fruit est pris, seulement combien il en reste. La vue s'en souvient ; en rouvrant la partie, le nombre est juste mais pas la place. Quand l'automate cueille, le nombre baisse, sans choix du fruit.
+- Une pièce de tête n'est cuite qu'à une ou deux tailles : une tête entamée est coupée d'un côté, pas réduite.
+- L'onglet de l'automate ne reçoit que les 60 dernières lignes : en monde full, ses récoltes peuvent en sortir avant d'être montrées, icône comprise. Limite d'avant ce sprint.
+
+### À trancher par Nico (choix faits par Claude)
+- Poivron : 4 fruits dessinés au lieu de 8, pour qu'un fruit dessiné = un fruit à prendre.
+- « visez un fruit mûr, pas la plante » : seule phrase de refus écrite par la vue, gardée.
+- Menu d'un contenant : mots et ordre des verbes ; seuls les verbes du pont y sont, avec ses refus.
+- Étagères pleines : la dernière place dit « — rangés derrière — » ; un lot gâté y passe devant.
+- Phrases de l'automate : on compte des « pièces », pour ne jamais accorder un nom de plante.
+
+### Ce que le joueur perd
+- Le poivron montre deux fois moins de fruits. Rien d'autre : devoir viser un fruit mûr plutôt que le pied était déjà la règle.
+
+### Recette F5
+Les fruits mûrs du banc tombent après 3 semaines : cueillir d'abord.
+1. **Dans les Paramètres, couper « Vigueur infinie (test) »**, puis ouvrir le banc `recolte_gardee`.
+2. Cliquer une pomme mûre : elle quitte l'arbre. La même ne se cueille pas deux fois.
+3. Cliquer une branche de basilic : celle-là disparaît, pas les autres. Elle repousse en quelques semaines.
+4. Cueillir une carotte, puis du blé : la plante est partie.
+5. Ouvrir l'appentis : tout est sur les étagères, chaque sorte se reconnaît.
+6. Manger une pièce, en faire sécher un lot, prendre les graines d'une tomate, porter le lot gâté au compost.
+7. Laisser passer quelques semaines : les fraises se gâtent avant les pommes, cela se voit sans lire.
+8. Rouvrir le banc, allumer l'automate (touche A) **en LIBRE, son réglage de départ** (en BRIDE il mange tout et les étagères se vident), et laisser passer une saison : les lots gâtés partent au compost tout de suite,
+   il paille d'abord, puis cueille, et les étagères se remplissent. Première récolte vers la 9e semaine [1 partie, seed 42].
+
 ## §REPRISE
-Tronçons ① à ⑤ faits. Prochain : `06_vue_f5.md` (lire d'abord « Contrat du pont 0.6.71 » au ④ et « Pour ⑥ : noms, places, règle » au ⑤).
-Prérequis vérifié. Lire `CLAUDE.md`, le doc de conception, ce fichier et le premier kickoff « à faire ».
-Après ce sprint : `/conception D137` pour figer le sprint 2.
+**Sprint CLOS côté code le 2027-01-01**, journal 272, reliquats en D219. Attend l'essai en jeu de Nico (« Recette F5 » ci-dessus) et ses choix « à trancher ».
+Ensuite : `/conception D137` pour figer le troc du village.

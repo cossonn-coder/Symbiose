@@ -89,6 +89,7 @@ namespace Symbiose
 		public static string Cle(GDict pl) => pl == null ? "" : Json.Stringify(new GDict
 		{
 			["o"] = Lire(pl, "outils"), ["a"] = Lire(pl, "appentis"), ["m"] = Lire(pl, "materiel_possede"), ["g"] = Lire(pl, "mains"),
+			["r"] = Lire(pl, "reserve"),   // les étagères de l'appentis (world/PlacesReserve.cs)
 		});
 
 		private static Variant Lire(GDict d, string k) => d != null && d.ContainsKey(k) ? d[k] : default;

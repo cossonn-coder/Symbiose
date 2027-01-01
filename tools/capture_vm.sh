@@ -105,6 +105,9 @@
 #         chantier → bâti, heatmaps F6 lumière et humidité autour ; puis les 4 façades × 3 poses
 #         (forcées côté vue) aux 4 vues, ×4 et ×8 ; images DOSSIER/atelier_*.png ; SANS Movie
 #         Maker, le jeu quitte seul — ATELIER BÂTI ③ (ex. -b full --atelier)
+#     --recolte ESPECES  CUEILLIR AU CLIC (noms de classe séparés par des virgules, ou `tout`) : un vrai geste par fruit
+#         ou brin visé ; celui qu'on clique s'en va, les autres ne bougent pas ; avant / après en
+#         DOSSIER/recolte_*.png ; SANS Movie Maker — D137 (ex. -b recolte_gardee -w 0 --recolte tout)
 #     --interieur LIEU  BANC DE LA PIÈCE INTÉRIEURE (LIEU = abri | appentis | atelier), en perspective : 3 états
 #         (vide de départ = vrai pont ; plein ; mêlé = blocs forgés côté vue), bulle et menu, un clic
 #         simulé PAR objet, puis au vrai pont « Prendre » / « Ranger ici » pour chaque outil et le
@@ -235,6 +238,7 @@ while [ $# -gt 0 ]; do
     --tonne) TONNEBANC=1; shift ;;
     --tonne-forge) TONNEBANC=forge; shift ;;
     --interieur) INTERIEURBANC="$2"; shift 2 ;;
+    --recolte) RECOLTEBANC="$2"; shift 2 ;;
     --reseaux) RESEAUXBANC=1; shift ;;
     --reseaux-densite) RESEAUXBANC=1; RESEAUXDENSITE="$2"; shift 2 ;;
     --trou) TROUBANC="$2"; shift 2 ;;
@@ -344,6 +348,10 @@ if [ -n "${TONNEBANC:-}" ]; then
   [ "$TONNEBANC" = forge ] && ARGS+=(--capture-tonne-forge=1)
   FILM=()
 fi
+if [ -n "${RECOLTEBANC:-}" ]; then
+  ARGS+=(--capture-recolte="$(cd "$SORTIE" && pwd)" --capture-recolte-especes="$RECOLTEBANC")
+  FILM=()
+fi
 if [ -n "${INTERIEURBANC:-}" ]; then
   case "$INTERIEURBANC" in abri|appentis|atelier) ;; *) echo "--interieur : abri, appentis ou atelier" >&2; exit 2 ;; esac
   ARGS+=(--capture-interieur-lieu="$INTERIEURBANC")
@@ -438,6 +446,10 @@ fi
 if [ -n "${TONNEBANC:-}" ]; then
   grep '\[BancTonne\]\|ÉCHEC' "$SORTIE/godot.log" || true
   grep -q '\[BancTonne\] FIN' "$SORTIE/godot.log" && ! grep -q 'ÉCHEC' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${RECOLTEBANC:-}" ]; then
+  grep '\[BancRecolte\]' "$SORTIE/godot.log" || true
+  grep -q '\[BancRecolte\] FIN' "$SORTIE/godot.log" && ! grep -q '\[BancRecolte\].*ÉCHEC' "$SORTIE/godot.log"; exit
 fi
 if [ -n "${INTERIEURBANC:-}" ]; then
   grep '\[BancPiece\]' "$SORTIE/godot.log" | grep -E 'BILAN|ÉCHEC|FIN' || true

@@ -154,6 +154,7 @@ namespace Symbiose
 			_lotPrairie ??= new LotTriangles();
 			_lotPrairie.Vider();
 			_sitesPrairie.Clear();
+			CommencerBrins();
 			Color col = TeintePrairie();
 			switch (port)
 			{

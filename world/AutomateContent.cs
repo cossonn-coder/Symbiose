@@ -177,10 +177,12 @@ namespace Symbiose
 		// plat) : geste (facteur→verbe→résultat), impasse (rouge), conséquence. Catégories
 		// NEUVES (D87, charge dans `detail` dict) : plan/diagnostic/perception/geste_coupe/
 		// veille/resultat — rendu DÉRIVÉ des champs (jamais du texte libre côté Python).
-		private static string LigneTrace(GDict e)
+		internal static string LigneTrace(GDict e)
 		{
 			string cat = e.ContainsKey("categorie") ? e["categorie"].AsString() : "geste";
 			int sem = e.ContainsKey("semaine") ? e["semaine"].AsInt32() : 0;
+			if (cat == "impasse" && PhrasesReserve.Impasse(e) is string bloque)
+				return $"[color=#FF7070]s{sem} ⊘ {bloque}[/color]";
 			if (cat == "impasse")
 				return $"[color=#FF7070]s{sem} ⊘ {e["cible"].AsString()} : "
 					+ $"{e["facteur_limitant"].AsString()} → {e["cause"].AsString()}[/color]";
@@ -191,8 +193,9 @@ namespace Symbiose
 			{
 				string res = e["resultat"].AsString();
 				string c = res == "echec" ? "#FFA0A0" : res == "tronque" ? "#FFE0A0" : "#C0F0C0";
+				if (PhrasesReserve.Geste(e) is string phrase) return $"[color={c}]s{sem} {phrase}[/color]";
 				return $"[color={c}]s{sem} {e["tile_id"].AsString()} {e["cible"].AsString()} : "
-					+ $"{e["facteur_limitant"].AsString()} → {e["geste"].AsString()} ({res})[/color]";
+					+ $"{e["facteur_limitant"].AsString()} → {e["geste"].AsString()} ({res}{PhrasesReserve.Cueilli(e)})[/color]";
 			}
 			// Catégories neuves (schéma commun) : localisation + detail aplati (clés triées).
 			string coul = cat == "plan" ? "#9FE0FF" : cat == "veille" ? "#FFC98A"

@@ -25,6 +25,7 @@ namespace Symbiose
 			"construire", "commander_objet", "prendre_colis",
 			"remplir",   // EAU DE L'ARROSOIR ② (pont 0.6.48)
 			"poser_tonne", "vider_tonne",   // TONNE À EAU ② (SimBridge.Tonne.cs)
+			"reserve",   // RÉCOLTE GARDÉE ④ (pont 0.6.71)
 			"derouiller", "huiler",   // INTÉRIEUR ATELIER ④ (pont 0.6.45)
 			"poser_atelier", "demonter_atelier", "debug_atelier",   // ATELIER BÂTI ③ (SimBridge.Atelier.cs)
 		};
@@ -52,6 +53,11 @@ namespace Symbiose
 		/// 0 Vigueur (inventaire ②, protocole 0.6.36). Le moteur borne le point au monde.</summary>
 		public GDict PoserOutil(string outil, float xCm, float yCm) =>
 			Request(new GDict { ["cmd"] = "poser_outil", ["outil"] = outil, ["x_cm"] = xCm, ["y_cm"] = yCm });
+
+		/// <summary>Un geste sur un contenant de la réserve, à l'appentis (protocole 0.6.71) : `verbe` parmi
+		/// `manger`, `secher`, `graines`, `compost` ; `lot` = l'`id` du contenant dans `player.reserve`.</summary>
+		public GDict Reserve(string verbe, int lot) =>
+			Request(new GDict { ["cmd"] = "reserve", ["verbe"] = verbe, ["lot"] = lot });
 
 		/// <summary>Remplit l'arrosoir porté (il passe en main) à `source` : `puits` ou `riviere` (protocole 0.6.48).</summary>
 		public GDict Remplir(string source) => Request(new GDict { ["cmd"] = "remplir", ["source"] = source });

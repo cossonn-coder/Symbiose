@@ -426,6 +426,7 @@ namespace Symbiose
 		public void SetStructure(PlantStructure s)
 		{
 			_structure = s;
+			SuivreFruits();     // chaque fruit garde sa place dessinée (FruitsSuivis.cs)
 			NoterFloraison();   // pic de la floraison en cours : montée ou descente (FleursArbre.cs)
 			// Les index de segments changent à chaque snapshot (une coupe
 			// réindexe la structure côté moteur) : une surbrillance gardée

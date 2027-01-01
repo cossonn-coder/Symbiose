@@ -52,7 +52,7 @@ namespace Symbiose
 					// LAMES BORNÉES ③ : `couper` (LE geste de lame du joueur) vise aussi la branche.
 					if (verb == "tailler" || verb == "couper")
 						node = FindSegmentGlobal(canvasPos, out segIdx);
-					if (verb == "manger") node = FindFruitPortSous(canvasPos);
+					if (verb == "manger") node = FindFruitPortSous(canvasPos) ?? BrinDessineSous(canvasPos);
 					if (node == null)
 						node = FindPlant(canvasPos, PickRadiusCm) ?? FindPortSous(canvasPos);
 					if (node == null)
@@ -82,11 +82,8 @@ namespace Symbiose
 					// fruits, on consomme CELUI le plus proche du clic (gain ∝ sa
 					// maturité, l'organe disparaît) ; sans fruit, target.fruit reste
 					// absent → chemin générique (plante entière) côté serveur.
-					if (verb == "manger")
-					{
-						int fruitIdx = node.FindFruitNear(canvasPos);
-						if (fruitIdx >= 0) target["fruit"] = fruitIdx;
-					}
+					// Récolte gardée ⑥ : une plante à brins se mange par le brin cliqué.
+					if (verb == "manger" && !ViserFruit(node, canvasPos, target)) ViserBrin(node, canvasPos, target);
 					break;
 
 				case 'x':   // ÉCRASER, geste unifié (retour F5 Nico) : une plante

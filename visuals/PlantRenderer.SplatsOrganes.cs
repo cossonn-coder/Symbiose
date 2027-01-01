@@ -67,7 +67,9 @@ namespace Symbiose
 		private bool PoserGoussesSplat(Vector2 c, float r, Color col, int graine)
 		{
 			bool posee = false;
-			for (int k = 0; k < 2; k++)
+			int n = Mathf.CeilToInt(2f * _partTete);   // une gousse cueillie sur deux (Brins.cs)
+			_partTete = 1f;                            // la gousse restante est entière
+			for (int k = 0; k < n; k++)
 				posee |= PoserOrganeSplat("gousse", c + new Vector2(k * r * 1.6f, 0f), Vector2.Zero, col, graine * 2 + k);
 			return posee;
 		}

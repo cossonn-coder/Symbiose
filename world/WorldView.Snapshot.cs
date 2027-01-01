@@ -111,6 +111,7 @@ namespace Symbiose
 		{
 			GDict snap = e.Snap;
 			_lastSnap = snap;   // gardé pour RebuildWorld (rotation)
+			LirePlacesDeBrin(snap);   // AVANT les plantes, qui se dessinent avec (WorldView.Recolte.cs)
 
 			// Horloge (52 sem/an, saisons de 13 — data/code/calendrier.py, D122 : wiy 1 = équinoxe de printemps).
 			_year = snap["year"].AsInt32();
@@ -210,6 +211,7 @@ namespace Symbiose
 					renderer.SetMeta(LectureSnap.Meta("F"), p["F"]);
 				if (e.Fade) renderer.Modulate = new Color(1f, 1f, 1f, 0f);
 				_objects.AddChild(renderer);
+				if (_noeudsAvantRotation != null && _noeudsAvantRotation.TryGetValue(key, out var ancien)) renderer.ReprendreFruits(ancien);
 				MajPlante(renderer, l);   // squelette déjà mort au chargement (save) compris
 				if (e.Fade)
 					renderer.CreateTween()
