@@ -3,6 +3,8 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 
 **Mandat** : autonome, depuis le 2026-12-31 (« tu es autonome jusqu'à nouvel ordre. fait au mieux dans chaque branche en attendant que je tranche »).
 
+**Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Sa définition est à trancher : DEC-7 de l'epic outils.
+
 ## §REPRISE
 Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la conception ENSEMBLE, en conversation. Seul chantier qui code : `sprint_recolte_gardee`, tronçons ① à ⑤ commités, **non poussés**, ⑥ (vue Godot) lancé le 2027-01-01 à 15 h 45 ; ensuite clôture et push. Passage du chantier 1 fait le 2026-12-31.
 

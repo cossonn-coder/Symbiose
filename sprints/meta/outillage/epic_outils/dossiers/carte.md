@@ -9,18 +9,18 @@ Ici, le système n'est pas le jardin : c'est notre façon de le fabriquer. « Te
 - **Existe** : règle des 30 minutes, fenêtre `/clear`, file de Nico (`.claude/skills/epic`, `.claude/skills/direction`).
 - **Manque** : être prévenu sur son téléphone ; une recette courte.
 
-### AC-2 — Chef d'orchestre
-- **Étage** : surface
+### AC-2 — Chef d'epic
+- **Étage** : air
 - **Dessin** : objet
-- **Nature** : la session principale, qui lance les agents et parle à Nico.
-- **Existe** : `/direction`, `/epic`, `/sprint-auto`, réveil après quota (`tools/verif/quota.sh`).
+- **Nature** : il tient un epic : tous ses sprints, pensés ensemble dans une seule conception.
+- **Existe** : `/epic`, réveil après quota (`tools/verif/quota.sh`).
 - **Manque** : repérer un agent figé (`guette.sh`, essayé pendant le sous-sol, n'est pas au dépôt) ; mettre un sprint bloqué de côté ; repartir si la VM redémarre.
 
-### AC-3 — Codeur
+### AC-3 — Sprint
 - **Étage** : surface
 - **Dessin** : bois
-- **Nature** : un agent neuf par étape, qui écrit le code.
-- **Existe** : consigne de `/sprint-auto` §2a.
+- **Nature** : un ensemble de tronçons bien définis ; chaque tronçon a son codeur neuf, pour ne pas saturer le contexte.
+- **Existe** : `/sprint-auto`, sa consigne de codeur §2a.
 - **Manque** : la preuve, à chaque nouveauté, que son test échoue quand on coupe l'effet.
 
 ### AC-4 — Testeur
@@ -65,16 +65,41 @@ Ici, le système n'est pas le jardin : c'est notre façon de le fabriquer. « Te
 - **Existe** : les phrases au-dessus des plantes (`world/WorldView.Champignon.cs`).
 - **Manque** : le journal lui-même, qui nomme chacun et sa place.
 
+### AC-10 — Directeur
+- **Étage** : air
+- **Dessin** : objet
+- **Nature** : il tient une version entière (ici l'alpha) et met ses epics dans l'ordre : les premiers servent à faire les derniers.
+- **Existe** : `/direction`, l'ordre des onze chantiers, ce que l'un laisse à l'autre, la file de Nico.
+- **Manque** : le but de la version ; ce qui doit y être pour la dire finie.
+
+### AC-11 — Jeu à l'écran
+- **Étage** : surface
+- **Dessin** : plante
+- **Nature** : Godot, qui montre le jardin calculé par le moteur et reçoit les gestes de Nico.
+- **Existe** : `world/WorldView.cs`, relié au moteur par `core/SimBridge.cs`.
+- **Manque** : une liste d'essais faciles à faire, dans le jeu.
+
 ## Flux
 | De | Vers | Quoi | État |
 |---|---|---|---|
-| Nico | Chef d'orchestre | accords, décisions | existe |
-| Chef d'orchestre | Nico | une alerte sur son téléphone | manque |
-| Chef d'orchestre | Codeur | une étape à faire | existe |
-| Codeur | Chef d'orchestre | un signe de vie | manque |
+| Nico | Directeur | la version voulue, l'ordre des epics | à moitié |
+| Directeur | Chef d'epic | un epic à mener, et ce que les précédents lui laissent | existe |
+| Chef d'epic | Directeur | un epic fini, ce qu'il laisse aux suivants | existe |
+| Nico | Chef d'epic | accords, décisions | existe |
+| Sprint | Moteur | du code neuf | existe |
+| Sprint | Jeu à l'écran | du code neuf | existe |
+| Moteur | Jeu à l'écran | l'état du jardin, chaque semaine | existe |
+| Jeu à l'écran | Moteur | les gestes du joueur | existe |
+| Jeu à l'écran | Nico | ce qu'il voit du jardin | existe |
+| Nico | Jeu à l'écran | ses gestes, ses essais | existe |
+| Jeu à l'écran | Chef d'epic | le résultat des essais de Nico | manque |
+| Jeu à l'écran | Captures | des images | existe |
+| Chef d'epic | Nico | une alerte sur son téléphone | manque |
+| Chef d'epic | Sprint | une étape à faire | existe |
+| Sprint | Chef d'epic | un signe de vie | manque |
 | Testeur | Nico | les exigences essayées avant son accord | manque |
-| Testeur | Chef d'orchestre | un verdict et ses conditions | à moitié |
-| Filet de tests | Codeur | « tu as cassé ceci » | à moitié |
+| Testeur | Chef d'epic | un verdict et ses conditions | à moitié |
+| Filet de tests | Sprint | « tu as cassé ceci » | à moitié |
 | Captures | Testeur | des images à juger | à moitié |
 | Moteur | Journal des plantes | ce que vit chaque plante | à moitié |
 | Journal des plantes | Nico | un texte à lire et à copier | manque |

@@ -36,5 +36,6 @@ Aucun : ils viennent avec la conception.
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
-**Questions posées le 2027-01-01** : DEC-2, DEC-3, DEC-4 (`dossiers/01_mener_seul.md`).
-Thèmes suivants, un dossier chacun : 2 des preuves solides (D199, D218 g, D210 d, D97) ; 3 des captures fiables ; 4 le journal des plantes (D213) ; 5 la mémoire du moteur (D206), mesure liste par liste lancée le 2027-01-01, dix ans, avec et sans automate ; 6 l'automate, F12 et les petits restes de debug.
+**Décidé le 2027-01-01** : DEC-3 (sprint bloqué mis de côté, Nico prévenu), DEC-4 (pas de limite aux essais, chacun facile), DEC-6 (version > epic > sprint > tronçon).
+**Questions posées le 2027-01-01** : DEC-2 (ntfy), DEC-5 (`dossiers/01_mener_seul.md`), DEC-7 (`dossiers/02_directeur.md`).
+Thèmes suivants, un dossier chacun : 3 des preuves solides (D199, D218 g, D210 d, D97) ; 4 des captures fiables ; 5 le journal des plantes (D213) ; 6 la mémoire du moteur (D206), mesurée le 2027-01-01 : `mesures/memoire_*_automate.txt` ; 7 l'automate, F12 et les petits restes de debug.

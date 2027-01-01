@@ -1,0 +1,40 @@
+AN 1 rss 83 blocs 983853 plantes 129
+   [('gs.eco', -1, -1), ('gs.containers', -1, -1), ('gs.tiles', 0.57, 0.57), ('srv._segments_vue', 0.48, 0.48), ('srv._chronique', 0.4, 0.4), ('gs.automate_journal', 0.36, 0.36), ('srv._mesures', 0.31, 0.31), ('gs.reserve', 0.07, 0.07), ('gs.sous_sol', 0.07, 0.07), ('gs.player_seed_bank', 0.06, 0.06), ('gs.journal', 0.01, 0.01), ('gs.quetes', 0.0, 0.0)]
+   [('list', 35383), ('dict', 6961), ('tuple', 5077), ('GeneStat', 2351), ('Parcelle', 1652), ('Segment', 876), ('ConflictNotification', 356), ('Seed', 157)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 2 rss 87 blocs 1038152 plantes 192
+   [('gs.eco', -1, 0), ('gs.containers', -1, 0), ('gs.tiles', 0.76, 0.2), ('gs.automate_journal', 0.59, 0.23), ('srv._segments_vue', 0.5, 0.03), ('srv._chronique', 0.5, 0.1), ('srv._mesures', 0.31, 0.0), ('gs.player_seed_bank', 0.15, 0.1), ('gs.reserve', 0.12, 0.05), ('gs.sous_sol', 0.07, 0.01), ('gs.journal', 0.01, 0.0), ('gs.quetes', 0.0, 0.0)]
+   [('list', 39942), ('dict', 10057), ('tuple', 5441), ('GeneStat', 2544), ('Parcelle', 1873), ('Segment', 1214), ('ConflictNotification', 560), ('Seed', 389)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 3 rss 93 blocs 1113496 plantes 262
+   [('gs.tiles', 1.03, 0.27), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('gs.automate_journal', 0.91, 0.32), ('srv._chronique', 0.6, 0.11), ('srv._segments_vue', 0.52, 0.02), ('gs.player_seed_bank', 0.31, 0.16), ('srv._mesures', 0.29, -0.02), ('gs.reserve', 0.17, 0.06), ('gs.sous_sol', 0.08, 0.0), ('gs.journal', 0.01, 0.0), ('gs.quetes', 0.0, 0.0)]
+   [('list', 46354), ('dict', 14418), ('tuple', 6079), ('GeneStat', 2723), ('Parcelle', 2028), ('Segment', 1579), ('ConflictNotification', 912), ('Seed', 752)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 4 rss 102 blocs 1208120 plantes 305
+   [('gs.tiles', 1.42, 0.39), ('gs.automate_journal', 1.3, 0.39), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('srv._chronique', 0.68, 0.08), ('srv._segments_vue', 0.55, 0.03), ('gs.player_seed_bank', 0.52, 0.2), ('srv._mesures', 0.28, -0.01), ('gs.reserve', 0.21, 0.04), ('gs.sous_sol', 0.08, 0.0), ('gs.journal', 0.01, -0.0), ('gs.quetes', 0.0, 0.0)]
+   [('list', 54173), ('dict', 20259), ('tuple', 6867), ('GeneStat', 3093), ('Parcelle', 2175), ('Segment', 2157), ('ConflictNotification', 1453), ('Seed', 1196)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 5 rss 109 blocs 1302675 plantes 327
+   [('gs.tiles', 1.77, 0.35), ('gs.automate_journal', 1.69, 0.38), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('gs.player_seed_bank', 0.75, 0.24), ('srv._chronique', 0.71, 0.03), ('srv._segments_vue', 0.56, 0.01), ('srv._mesures', 0.28, 0.0), ('gs.reserve', 0.25, 0.04), ('gs.sous_sol', 0.08, 0.0), ('gs.journal', 0.01, 0.0), ('gs.quetes', 0.0, 0.0)]
+   [('list', 61178), ('dict', 25855), ('tuple', 7151), ('GeneStat', 3271), ('Segment', 2623), ('Parcelle', 2283), ('ConflictNotification', 1988), ('Seed', 1707)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 6 rss 116 blocs 1392556 plantes 309
+   [('gs.tiles', 2.18, 0.41), ('gs.automate_journal', 2.08, 0.4), ('gs.player_seed_bank', 1.0, 0.25), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('srv._chronique', 0.75, 0.03), ('srv._segments_vue', 0.6, 0.03), ('gs.reserve', 0.31, 0.05), ('srv._mesures', 0.3, 0.02), ('gs.sous_sol', 0.09, 0.0), ('gs.journal', 0.01, -0.0), ('gs.maitrise', 0.01, 0.0)]
+   [('list', 67786), ('dict', 31295), ('tuple', 7473), ('GeneStat', 3586), ('Segment', 3027), ('ConflictNotification', 2456), ('Parcelle', 2291), ('Seed', 2252)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 7 rss 121 blocs 1474732 plantes 313
+   [('gs.tiles', 2.52, 0.35), ('gs.automate_journal', 2.45, 0.36), ('gs.player_seed_bank', 1.22, 0.22), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('srv._chronique', 0.75, 0.0), ('srv._segments_vue', 0.58, -0.01), ('gs.reserve', 0.36, 0.06), ('srv._mesures', 0.29, -0.01), ('gs.sous_sol', 0.09, 0.0), ('gs.maitrise', 0.01, 0.01), ('gs.journal', 0.01, 0.0)]
+   [('list', 73866), ('dict', 36457), ('tuple', 7592), ('GeneStat', 3874), ('Segment', 3366), ('ConflictNotification', 2985), ('Seed', 2750), ('Parcelle', 2315)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 8 rss 128 blocs 1561351 plantes 303
+   [('gs.tiles', 2.85, 0.33), ('gs.automate_journal', 2.81, 0.37), ('gs.player_seed_bank', 1.46, 0.24), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('srv._chronique', 0.76, 0.01), ('srv._segments_vue', 0.62, 0.03), ('gs.reserve', 0.41, 0.04), ('srv._mesures', 0.3, 0.01), ('gs.sous_sol', 0.09, 0.0), ('gs.maitrise', 0.02, 0.01), ('gs.journal', 0.01, -0.0)]
+   [('list', 80535), ('dict', 41846), ('tuple', 7888), ('GeneStat', 4149), ('Segment', 3778), ('ConflictNotification', 3496), ('Seed', 3266), ('Parcelle', 2314)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 9 rss 133 blocs 1639898 plantes 284
+   [('gs.tiles', 3.14, 0.29), ('gs.automate_journal', 3.14, 0.33), ('gs.player_seed_bank', 1.67, 0.21), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('srv._chronique', 0.74, -0.02), ('srv._segments_vue', 0.62, 0.0), ('gs.reserve', 0.47, 0.06), ('srv._mesures', 0.31, 0.01), ('gs.sous_sol', 0.1, 0.0), ('gs.maitrise', 0.03, 0.01), ('gs.journal', 0.01, -0.0)]
+   [('list', 86172), ('dict', 46526), ('tuple', 7955), ('GeneStat', 4355), ('Segment', 4060), ('ConflictNotification', 3984), ('Seed', 3742), ('Parcelle', 2269)]
+   non picklables ['gs.eco', 'gs.containers']
+AN 10 rss 138 blocs 1717500 plantes 274
+   [('gs.automate_journal', 3.48, 0.34), ('gs.tiles', 3.43, 0.29), ('gs.player_seed_bank', 1.88, 0.2), ('gs.eco', -1, 0), ('gs.containers', -1, 0), ('srv._chronique', 0.73, -0.01), ('srv._segments_vue', 0.66, 0.04), ('gs.reserve', 0.5, 0.04), ('srv._mesures', 0.34, 0.02), ('gs.sous_sol', 0.1, 0.0), ('gs.maitrise', 0.06, 0.02), ('gs.journal', 0.01, -0.0)]
+   [('list', 92192), ('dict', 51308), ('tuple', 8187), ('GeneStat', 4595), ('Segment', 4502), ('ConflictNotification', 4500), ('Seed', 4187), ('Parcelle', 2204)]
+   non picklables ['gs.eco', 'gs.containers']
