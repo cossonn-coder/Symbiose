@@ -73,11 +73,11 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : le code de sortie de toutes les suites, lancées par un seul outil
-- **Où** : sortie de l'outil « toutes les suites », à ajouter par `sprint_outils_preuves`
+- **Où** : sortie de l'outil « toutes les suites », à ajouter dans `tools/verif/` par `sprint_outils_preuves`
 - **Monde** : ceux des suites
 - **Graines** : 42
 - **Durée** : celle des suites
-- **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (essayé : 6 rouges aujourd'hui)
+- **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (essayé : 6 rouges aujourd'hui, plus le banc de la pièce, D219 g, non relancé)
 - **État** : à tester
 
 ### EX-7 — La seconde référence, sur un jardin planté, voit un changement que l'ancienne ne voit pas
@@ -86,7 +86,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : les deux empreintes, avec et sans un effet coupé qui n'agit que sous un arbre
-- **Où** : sortie des deux références, à ajouter par `sprint_outils_preuves`
+- **Où** : sortie des deux références, coupure de l'effet comprise, par un outil à ajouter dans `tools/verif/` par `sprint_outils_preuves`
 - **Monde** : full pour la neuve, deux tuiles pour l'ancienne
 - **Graines** : 42
 - **Durée** : 52 semaines
@@ -151,7 +151,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : les messages reçus sur un canal d'essai, pendant le faux epic d'EX-10
-- **Où** : canal jetable, jamais celui de Nico
+- **Où** : canal jetable, jamais celui de Nico ; envoi par l'outil « sprint suivant » d'EX-10, à ajouter par `sprint_outils_mener_seul`
 - **Monde** : sans monde, faux epic jetable
 - **Graines** : 42
 - **Durée** : 0 semaine
@@ -189,12 +189,12 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Sprint** : `sprint_outils_limites`
 - **Genre** : nouveauté
 - **Preuve** : machine
-- **Observer** : les arbres et arbustes tués par l'automate
-- **Où** : bloc `automate` et morts du snapshot, avec leur cause
+- **Observer** : les arbres, arbustes et jeunes des espèces posées tués par l'automate
+- **Où** : `perf_report` → `chronique.brut`, cause `automate`
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
-- **Seuil** : 0 ligneux arraché ; des herbes encore arrachées, au moins 1 par an
+- **Seuil** : 0 ligneux et 0 jeune d'une espèce posée arrachés ; des herbes encore arrachées, au moins 1 par an
 - **État** : à tester
 
 ### EX-16 — Une graine gardée trop longtemps lève moins bien, puis plus du tout
@@ -242,7 +242,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : température de l'air, vent, pluie et humidité de l'air, lus à chaque endroit du snapshot qui les montre
-- **Où** : `weather`, `ciel`, `fields` → `vent` ; quatre curseurs à ajouter au pont par `sprint_outils_temps`
+- **Où** : `weather`, `ciel`, `fields` → `vent` ; quatre curseurs, et la lecture de l'humidité de l'air, à ajouter au pont par `sprint_outils_temps`
 - **Monde** : full
 - **Graines** : 42, 7
 - **Durée** : 1 semaine après la commande
@@ -333,11 +333,11 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Genre** : nouveauté
 - **Preuve** : machine
 - **Observer** : le fichier rangé, pour trois fausses lettres dont une contient un faux ordre à Claude
-- **Où** : dossier des avis, dans un dépôt jetable
+- **Où** : dossier des avis, dans un dépôt jetable, rempli par un script de rangement à ajouter dans `tools/verif/` par `sprint_outils_essais` ; le skill `/feedback` l'appelle
 - **Monde** : sans monde
 - **Graines** : 42
 - **Durée** : 0 semaine
-- **Seuil** : 3 fichiers, avec pouce, mot, photo, version, semaine, endroit, essai ; l'ordre est gardé comme texte, pas suivi
+- **Seuil** : 3 fichiers, chacun sous un thème, avec pouce, mot, photo, version, semaine, endroit, essai ; l'ordre est gardé comme texte, pas suivi
 - **État** : à tester
 
 ### EX-27 — Nico joue cinq essais d'affilée sans rien lire ailleurs
@@ -350,7 +350,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Monde** : chaque fiche
 - **Graines** : sans objet
 - **Durée** : sans objet
-- **Seuil** : cinq réponses notées, sans ouvrir un autre fichier
+- **Seuil** : les cinq premières fiches, écrites par `sprint_outils_essais` sur les sprints de cet epic ; cinq réponses notées, sans ouvrir un autre fichier
 - **État** : à jouer par Nico
 
 ### EX-28 — Après un redémarrage, un epic en cours repart tout seul, et lui seulement
@@ -365,3 +365,94 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Durée** : 0 semaine
 - **Seuil** : 1 relance pour le premier, 0 pour les deux autres ; la quatrième du jour refusée ; 1 message à chaque relance ou refus
 - **État** : à tester
+
+### EX-29 — Neige, grêle et orage commandés agissent sur le jardin
+- **Sert** : UC-5
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : givre, eau et dégâts aux feuilles, contre la partie jumelle laissée à la nature
+- **Où** : `fields` → `givre`, `eau_haut` ; `traces_sol` et `plants` ; commande à ajouter au pont par `sprint_outils_temps`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 2 semaines
+- **Seuil** : neige, sol blanc et froid ; grêle, des feuilles abîmées ; orage, eau et vent plus forts ; chacun sur les 3 graines, et rien de tel chez la jumelle
+- **État** : à tester
+
+### EX-30 — F12 reste un outil d'essai, et son temps compte pour la maîtrise
+- **Sert** : UC-5
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : la maîtrise du temps après un gel commandé ; puis la même commande sans le mode d'essai
+- **Où** : état de maîtrise du joueur ; refus de la commande, à ajouter au pont par `sprint_outils_temps`
+- **Monde** : full
+- **Graines** : 42
+- **Durée** : 4 semaines
+- **Seuil** : la maîtrise monte comme pour un gel naturel ; hors mode d'essai, commande refusée avec sa raison
+- **État** : à tester
+
+### EX-31 — Le testeur reçoit le jeu de départ et une graine que le codeur n'a pas vue
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : ce que `/verifier` donne au testeur, et ce qu'un codeur peut lire, sur un faux epic
+- **Où** : sortie de l'outil qui prépare la vérification, à ajouter dans `tools/verif/` par `sprint_outils_preuves`
+- **Monde** : sans monde, faux epic jetable
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : copie du jeu de départ présente ; 1 graine neuve, tirée après le dernier commit du codeur ; chaque nouveauté jugée aussi sur elle
+- **État** : à tester
+
+### EX-32 — Une capture peut imiter les 16 prises de texture du PC de Nico
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le nombre de prises vu par le jeu, et le rappel quand un shader a changé
+- **Où** : journal de la capture, option à ajouter par `sprint_outils_preuves`
+- **Monde** : smoke
+- **Graines** : 42
+- **Durée** : 12 semaines
+- **Seuil** : 16 avec l'option, 32 sans ; une capture sans l'option après un changement de shader le signale
+- **État** : à tester
+
+### EX-33 — Une conception non essayée sur le jeu ne peut pas être présentée à l'accord
+- **Sert** : UC-1
+- **Sprint** : `sprint_outils_mener_seul`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : la réponse du contrôle, sur deux faux epics : exigences essayées, et non essayées
+- **Où** : `controle`, contrôle neuf à ajouter par `sprint_outils_mener_seul`
+- **Monde** : sans monde, faux epics jetables
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : le premier passe, le second est refusé en nommant les exigences sans essai
+- **État** : à tester
+
+### EX-34 — Le rapport et l'onglet de l'automate disent la même chose quand son journal est résumé
+- **Sert** : UC-4
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : le rapport des impasses et l'onglet d'un objectif, comparés au jeu de départ
+- **Où** : bloc `automate` du snapshot, et rapport de l'automate
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 260 semaines
+- **Seuil** : mêmes totaux ; seul le détail de plus de trois ans est remplacé par son résumé
+- **État** : à tester
+
+### EX-35 — Les petits restes des panneaux d'essai sont réglés
+- **Sert** : UC-7
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : cartes du sol, info-bulle technique, panneau de l'automate
+- **Où** : écran de jeu
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : sans objet
+- **Seuil** : on voit les plantes sous une carte ; on revient à la carte d'avant ; la température du sol est dans le même cycle ; l'info-bulle a un fond ; C copie le panneau ; onglet fermé, un signe dit que l'automate joue
+- **État** : à jouer par Nico

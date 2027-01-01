@@ -50,6 +50,7 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 
 ### DEC-4 — Pas de limite au nombre d'essais en jeu, mais chacun doit être facile à faire
 - **État** : prise le 2027-01-01
+- **À savoir** : l'emporte sur les dix points au plus que demandait D203.
 - **Pourquoi** : « il faut tester au mieux les fonctionnalités. le risque est que s'il y en a trop je les ferai pas par flemme ».
 
 ### DEC-5 — Une liste d'essais dans le jeu : un clic, une phrase, « bon » ou « pas bon »

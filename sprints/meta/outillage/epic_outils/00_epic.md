@@ -13,6 +13,9 @@ Proposé. Relevé du 2026-12-31 : D203, D199, D206, D213 et D170 lues en entier 
 |---|---|---|
 | D203 un epic va jusqu'à la recette sans Nico | dans | le cœur |
 | D199 le filet de tests a des trous | dans | un « conforme » ne vaut que ce que valent les tests ; tous les epics suivants s'appuient dessus |
+| D199 (c) la faune dépend de l'ordre des tuiles | dehors | défaut du moteur, pas du filet ; aucun effet à graine égale |
+| D206 (d)(e) pic de mémoire faux sous Linux, parties gardées jamais vidées | dans | `sprint_outils_limites` ; on ne vide que ce qui dépasse, Nico prévenu avant |
+| D219 (c)(d)(g) tailles ratées de l'automate, onglet à 60 lignes, banc rouge | dans | (c) avec les limites, (d) avec les petits restes, (g) avec les suites rouges |
 | D213 le psilocybe ouvre un journal des plantes | dans | Nico et moi lisons enfin la même chose |
 | D218 (g) six suites rouges et un outil cassé | dans | même travail que D199 (a) |
 | D210 (d) le test de la moutarde reste vert effet coupé | dans | cas d'école : couper l'effet doit faire échouer le test |
@@ -32,10 +35,10 @@ Proposé. Golden : aucun re-figeage prévu, sauf vérification de la seconde ré
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
-| `sprint_outils_preuves` | thèmes 3 et 4 ; D199, D218 (g), D210 (d), D97 | à faire | | rien |
-| `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | rien |
-| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170 | à faire | | `sprint_outils_preuves` |
-| `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D36 (b) en mesure seule | à faire | | rien |
+| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à faire | | rien |
+| `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
+| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
+| `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
 | `sprint_outils_essais` | thème 8 | à faire | | `sprint_outils_temps`, `sprint_outils_journal` |
 
@@ -57,7 +60,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Mémoire** : hausse expliquée aux quatre cinquièmes sans automate (conflits réglés, graines) ; chiffres dans `critique.md`. Borner les deux, plus le journal de l'automate.
 **Nico ne lit plus la console, 2027-01-01 au soir, « jusqu'à nouvel ordre »** : tout lui dire par `ntfy.py dire`, questions et conseil compris, et garder une écoute en route. Les accords de conception et de recette attendent son retour à l'écran (DEC-19).
 **ntfy** : à la reprise, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan. Nico répond par là depuis le 2027-01-01 au soir.
-**Fait le 2027-01-01 au soir** : critique reportée, UC-6, `02_exigences.md` (27 exigences, format conforme), six sprints proposés, DEC-25.
+**Fait le 2027-01-01 au soir** : critique reportée, UC-6, `02_exigences.md` (35 exigences, format conforme), six sprints proposés, DEC-25.
 **DEC-26 prise** par ntfy le 2027-01-01 : Claude repart tout seul après un redémarrage. Rien posé sur la machine avant l'accord ; lui montrer alors la ligne et les droits. Plus de question ouverte.
-**En route** : `mesures/essai_limites.py` (20 ans, automate, 3 graines, avec et sans limites) : donne le seuil d'EX-13 (`SEUIL_MEMOIRE` à remplacer) et dit si épargner les arbres couvre le jardin (DEC-23). Puis scrummaster, missions 1 et 2.
+**En route** : `mesures/essai_limites.py` (20 ans, automate, 3 graines, avec et sans limites) : donne le seuil d'EX-13 (`SEUIL_MEMOIRE` à remplacer) et dit si épargner les arbres couvre le jardin (DEC-23). Scrummaster, missions 1 et 2 : fait, ses trous sont corrigés le même soir (EX-28 à EX-35, UC-7).
 **Ensuite** : corriger selon lui, page (`page/presentation.html`), récit, puis l'accord, à l'écran seulement.
