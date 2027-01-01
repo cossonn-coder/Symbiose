@@ -34,7 +34,7 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 
 ### DEC-2 — Nico est prévenu par l'application ntfy
 - **État** : prise le 2027-01-01
-- **À savoir** : ntfy est déjà sur son téléphone, pour son Proxmox. Serveur public ntfy.sh ; le nom du canal vaut mot de passe : il est sur la VM dans `~/.config/alertes/canal`, jamais dans le dépôt ni dans une conversation. Messages sans rien du projet. Premier envoi accepté par le serveur le 2027-01-01 ; notification reçue par Nico le même jour. Il demande si l'on peut répondre par ntfy : écoute en cours d'essai. Limite : qui connaît le nom du canal peut y écrire, donc jamais un accord de cadre, de conception ou de recette, ni une suppression, par ce chemin.
+- **À savoir** : ntfy est déjà sur son téléphone, pour son Proxmox. Serveur public ntfy.sh ; le nom du canal vaut mot de passe : il est sur la VM dans `~/.config/alertes/canal`, jamais dans le dépôt ni dans une conversation. Messages sans rien du projet. Premier envoi accepté par le serveur le 2027-01-01 ; notification reçue par Nico le même jour. Il peut répondre par ntfy : essai réussi le même jour, deux messages reçus, tant que Claude écoute. Limite : qui connaît le nom du canal peut y écrire, donc jamais un accord de cadre, de conception ou de recette, ni une suppression, par ce chemin.
 - **Pourquoi** : une question posée la nuit ou en ton absence peut attendre des heures.
 - **Ses mots, 2027-01-01** : « idéalement une notification de tmux sur termius sur mon telephone... quelque chose qui pop up » ; il ne garde que Signal et WhatsApp, et se méfie des messages non sollicités de Telegram.
 - **Options vues** : A, ntfy ; B, tmux et Termius ; C, un bot Telegram ; D, Signal ou WhatsApp
