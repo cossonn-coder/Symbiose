@@ -77,7 +77,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Monde** : ceux des suites
 - **Graines** : 42
 - **Durée** : celle des suites
-- **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (essayé : 6 rouges aujourd'hui, plus le banc de la pièce, D219 g, non relancé)
+- **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (relancé le 2027-01-01, une fois : 4 rouges ; `bancs` nucleation, verger_mur et touffes_allee coupées à 110 s, machine chargée, à rejouer seules ; banc de la pièce, D219 g, non relancé)
 - **État** : à tester
 
 ### EX-7 — La seconde référence, sur un jardin planté, voit un changement que l'ancienne ne voit pas
