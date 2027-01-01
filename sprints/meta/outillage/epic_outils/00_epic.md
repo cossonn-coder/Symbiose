@@ -42,5 +42,5 @@ Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a deman
 **Les sept dossiers sont écrits.** Pris par Claude, sans effet en jeu : DEC-15, DEC-16.
 DEC-14 prise : F12 agit sur le vrai jardin, tous les événements.
 DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
-**Attendu de Nico**, questions posées le 2027-01-01 : DEC-20 (texte des questions sur ntfy) et DEC-21 (durée de vie des graines). DEC-19 prise : il répond par ntfy avec « j- », écoute par `tools/verif/ntfy.py ecouter` en arrière-plan.
-**Ensuite** : critique, `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, récit, accord. Rien de cela n'attend DEC-20 ; DEC-21 ne touche que la mémoire.
+**DEC-19 à DEC-21 prises** le 2027-01-01 (réponses par ntfy, texte des questions compris ; durées des graines). Plus aucune question ouverte.
+**Ensuite** : critique, `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, récit, accord.

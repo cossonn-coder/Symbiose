@@ -33,8 +33,9 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - **Détail proposé** : une graine se garde plusieurs années, perd sa force peu à peu, jamais d'un coup ; les dernières graines d'une espèce ne disparaissent pas sans que le joueur ait été prévenu. Durées par espèce à sourcer, puis à lui montrer avant de figer.
 
 ### DEC-21 — Combien de temps se garde chaque graine, et comment elle faiblit
-- **État** : à prendre
-- **Conseil** : pleine force pendant toute la durée haute de sa source ; ensuite elle lève de plus en plus difficilement, et meurt au double de cette durée (une tomate : intacte 7 ans, morte à 14). Le semeur prend les plus vieilles d'abord, c'est déjà le cas. Le carnet prévient quand un lot commence à faiblir, donc des années avant la perte.
+- **État** : prise le 2027-01-01
+- **Ses mots, par ntfy** : « oui c'est une bonne donnée de départ ».
+- **Détail** : pleine force pendant toute la durée haute de sa source ; ensuite elle lève de plus en plus difficilement, et meurt au double de cette durée (une tomate : intacte 7 ans, morte à 14). Le semeur prend les plus vieilles d'abord, c'est déjà le cas. Le carnet prévient quand un lot commence à faiblir, donc des années avant la perte.
 - **Où ça agit** : la force multiplie l'indice de niche dans `_lever_grains_en_attente` (`sim/succession.py`) ; une graine affaiblie attend plus longtemps en terre, sans règle à part.
 - **Durées hautes, en années** [stockage frais et sec, moyennes de semenciers] : tomate 7 ; courgette 6 ; poivron, basilic, trèfle, tournesol, achillée, fraisier, blé, armoise 5 [armoise : genre Artemisia] ; haricot, carotte, moutarde, lavande, thym, bourrache 4 ; menthe 4 [menthe des montagnes, plante voisine] ; seigle 3 ; violette 2 [pensée, même genre] : Johnny's Selected Seeds. Mâche 5 et phacélie 4 : Jardins de l'écoumène [lues dans un extrait de recherche, tableau non ouvert].
 - **Chanvre** : 3 proposé ; 46 % de levée après 3 ans à température ambiante, contre 96 % au départ [étude slovène de 2004, lue dans un extrait de recherche].

@@ -60,7 +60,7 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **Fait** : `tools/verif/ntfy.py` (`dire`, `ecouter`), essayé le 2027-01-01 sur un canal jetable. Un message sans « j- » est ignoré. Limite : il faut une session ouverte qui écoute ; le serveur garde les messages 12 h.
 - **Toujours dans la conversation** : les trois grands accords et les suppressions, tant que Nico n'a pas dit le contraire.
 
-### DEC-20 — Le texte des questions part-il sur ntfy, ou seulement « une question t'attend » ?
-- **État** : à prendre
-- **Pourquoi** : sans le texte, répondre depuis le téléphone oblige à ouvrir la conversation ; avec, il passe par un serveur public.
-- **Conseil** : l'envoyer, sans nom du projet ni information personnelle.
+### DEC-20 — Le texte des questions part sur ntfy
+- **État** : prise le 2027-01-01
+- **Ses mots, par ntfy** : « oui mais ne dit pas qu'il faut commencer le message par j- de toute évidence ».
+- **Détail** : ni nom du projet, ni information personnelle, ni le signe « j- » : `ntfy.py dire` refuse un message qui le contient.

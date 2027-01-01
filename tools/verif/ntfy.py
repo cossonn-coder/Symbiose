@@ -28,8 +28,8 @@ def url():
 
 
 def dire(message):
-    if PREFIXE.match(message):
-        sys.exit("Un message envoyé ne commence pas par « j- » : il serait pris pour une réponse.")
+    if re.search(r"\bj\s*[-–—]", message, re.IGNORECASE):    # secret : ne jamais le rappeler (Nico)
+        sys.exit("Ne pas écrire « j- » dans une notification : c'est le signe secret des réponses.")
     with urllib.request.urlopen(urllib.request.Request(url(), message.encode()), timeout=20):
         print("envoyé")
 
