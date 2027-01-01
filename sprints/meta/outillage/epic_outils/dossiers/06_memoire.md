@@ -2,7 +2,7 @@
 Un jardin éternel doit oublier ce qui ne sert plus.
 
 ## La nature
-- Une graine gardée perd peu à peu son pouvoir de lever. Durée par espèce : à sourcer avant de figer.
+- Une graine gardée perd peu à peu son pouvoir de lever : d'abord elle lève moins bien, puis plus du tout. Durées par espèce sous DEC-21.
 
 ## Le jeu aujourd'hui
 - La mémoire monte de 4 Mo par an sans automate, 6 avec [VM, dix ans, graine 42, une partie chacune].
@@ -31,3 +31,14 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - **État** : prise le 2027-01-01
 - **Ses mots** : « oui mais tranquille pas trop sévère ».
 - **Détail proposé** : une graine se garde plusieurs années, perd sa force peu à peu, jamais d'un coup ; les dernières graines d'une espèce ne disparaissent pas sans que le joueur ait été prévenu. Durées par espèce à sourcer, puis à lui montrer avant de figer.
+
+### DEC-21 — Combien de temps se garde chaque graine, et comment elle faiblit
+- **État** : à prendre
+- **Conseil** : pleine force pendant toute la durée haute de sa source ; ensuite elle lève de plus en plus difficilement, et meurt au double de cette durée (une tomate : intacte 7 ans, morte à 14). Le semeur prend les plus vieilles d'abord, c'est déjà le cas. Le carnet prévient quand un lot commence à faiblir, donc des années avant la perte.
+- **Où ça agit** : la force multiplie l'indice de niche dans `_lever_grains_en_attente` (`sim/succession.py`) ; une graine affaiblie attend plus longtemps en terre, sans règle à part.
+- **Durées hautes, en années** [stockage frais et sec, moyennes de semenciers] : tomate 7 ; courgette 6 ; poivron, basilic, trèfle, tournesol, achillée, fraisier, blé, armoise 5 [armoise : genre Artemisia] ; haricot, carotte, moutarde, lavande, thym, bourrache 4 ; menthe 4 [menthe des montagnes, plante voisine] ; seigle 3 ; violette 2 [pensée, même genre] : Johnny's Selected Seeds. Mâche 5 et phacélie 4 : Jardins de l'écoumène [lues dans un extrait de recherche, tableau non ouvert].
+- **Chanvre** : 3 proposé ; 46 % de levée après 3 ans à température ambiante, contre 96 % au départ [étude slovène de 2004, lue dans un extrait de recherche].
+- **Sans source trouvée** : consoude, ail, ortie, myrtille, framboisier, les sauvages, le lierre, le jasmin, le bambou. Proposé : 4 ans, valeur courante du tableau ; l'ail 1 an, car on replante un caïeu et non une graine [de mémoire, à sourcer].
+- **Arbres** : laissés à l'epic Arbres, on ne peut pas encore en semer.
+- **Limite obtenue** : le stock d'une espèce ne dépasse plus ce qu'on récolte en deux fois sa durée. Effet sur la mémoire non mesuré.
+- **Sources** : https://www.johnnyseeds.com/growers-library/tools-supplies/harvesting-handling-storage/seed-storage-guide.html ; https://bm.ecoumene.com/wp-content/uploads/2019/06/Tableau_de_conservation_semences.pdf ; https://agris.fao.org/search/en/records/6472413ee17b74d2224f0e0a

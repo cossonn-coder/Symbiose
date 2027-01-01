@@ -71,3 +71,6 @@ Liste vide → s'arrêter et le dire. Ne pas inventer de travail.
 Une seule liste pour toute la suite, dans `00_direction.md` : **à trancher** (la question, le conseil, ce qui se passe sans réponse) et **à essayer en jeu** (un lien vers la liste du
 chantier). Dans un message : 3 questions au plus, les plus bloquantes d'abord, lisibles sans rien ouvrir. Une réponse sort de la file aussitôt écrite là où elle fait foi.
 Trop d'essais en retard le bloquent (sa remarque du 2026-10-14) : au-delà de deux chantiers à essayer, le lui dire en tête, sans en ajouter d'office.
+
+**Par téléphone** (Nico, 2027-01-01) : il peut répondre aux questions de conception par ntfy, message commençant par « j- ». À chaque question posée, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan, une seule
+écoute à la fois ; `… dire "<message>"` le prévient, sans le nom du projet. Sa réponse s'écrit comme une réponse de la conversation. Jamais par ce chemin : les deux accords d'un epic, la validation d'une recette, une suppression.

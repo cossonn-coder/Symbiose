@@ -34,7 +34,7 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 
 ### DEC-2 — Nico est prévenu par l'application ntfy
 - **État** : prise le 2027-01-01
-- **À savoir** : ntfy est déjà sur son téléphone, pour son Proxmox. Serveur public ntfy.sh ; le nom du canal vaut mot de passe : il est sur la VM dans `~/.config/alertes/canal`, jamais dans le dépôt ni dans une conversation. Messages sans rien du projet. Premier envoi accepté par le serveur le 2027-01-01 ; notification reçue par Nico le même jour. Il peut répondre par ntfy : essai réussi le même jour, deux messages reçus, tant que Claude écoute. Limite : qui connaît le nom du canal peut y écrire, donc jamais un accord de cadre, de conception ou de recette, ni une suppression, par ce chemin.
+- **À savoir** : ntfy est déjà sur son téléphone, pour son Proxmox. Serveur public ntfy.sh ; le nom du canal vaut mot de passe : il est sur la VM dans `~/.config/alertes/canal`, jamais dans le dépôt ni dans une conversation. Messages sans rien du projet. Premier envoi accepté par le serveur le 2027-01-01 ; notification reçue par Nico le même jour. Il peut répondre par ntfy : essai réussi le même jour, deux messages reçus, tant que Claude écoute. Limite, précisée par DEC-19 : jamais un accord de cadre, de conception ou de recette, ni une suppression, par ce chemin.
 - **Pourquoi** : une question posée la nuit ou en ton absence peut attendre des heures.
 - **Ses mots, 2027-01-01** : « idéalement une notification de tmux sur termius sur mon telephone... quelque chose qui pop up » ; il ne garde que Signal et WhatsApp, et se méfie des messages non sollicités de Telegram.
 - **Options vues** : A, ntfy ; B, tmux et Termius ; C, un bot Telegram ; D, Signal ou WhatsApp
@@ -53,3 +53,14 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **Ses mots** : « oui c'est idéal. ces essais faciles peuvent devenir une sorte de tutoriel plus tard ». À construire de sorte que le monde école puisse s'en resservir.
 - **Pourquoi** : aujourd'hui il faut lire une liste à part, ouvrir le bon banc, préparer la scène et recopier le résultat.
 - **Détail retenu** : une liste d'essais dans le jeu, où un clic ouvre la scène prête, une phrase dit quoi faire et quoi regarder, et deux boutons « bon » et « pas bon » notent la réponse ; une photo prise à chaque « pas bon ». On s'arrête et on reprend quand on veut.
+
+### DEC-19 — Nico répond aux questions de conception par ntfy, en commençant par « j- »
+- **État** : prise le 2027-01-01
+- **Ses mots** : « j'aimerai pouvoir répondre aux questions de conception sur ntfy ça me parait vraiment pratique et personne d'autre n'aura l'adresse. comme sécurité en plus je devrai commencer le message par j- pour que ça soit pris en compte ».
+- **Fait** : `tools/verif/ntfy.py` (`dire`, `ecouter`), essayé le 2027-01-01 sur un canal jetable. Un message sans « j- » est ignoré. Limite : il faut une session ouverte qui écoute ; le serveur garde les messages 12 h.
+- **Toujours dans la conversation** : les trois grands accords et les suppressions, tant que Nico n'a pas dit le contraire.
+
+### DEC-20 — Le texte des questions part-il sur ntfy, ou seulement « une question t'attend » ?
+- **État** : à prendre
+- **Pourquoi** : sans le texte, répondre depuis le téléphone oblige à ouvrir la conversation ; avec, il passe par un serveur public.
+- **Conseil** : l'envoyer, sans nom du projet ni information personnelle.
