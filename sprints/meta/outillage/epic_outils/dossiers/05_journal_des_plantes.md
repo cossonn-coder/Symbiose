@@ -31,3 +31,7 @@ Manger un psilocybe ouvre un journal : qui parle, où, et ce qu'il ressent.
 ### DEC-29 — Choix technique pris par Claude : « depuis quand » se note chaque semaine, sans chercher le coupable
 - **État** : prise le 2027-01-01
 - **Pourquoi** : faire parler tout le jardin coûte 31 à 41 ms pour une semaine de 505 à 525 ms [157, 160 et 155 plantes, graines 42, 7, 2026, une partie chacune, VM]. On note donc les seuls besoins ; le nom du voisin en cause se cherche à l'ouverture du journal. Si c'est encore trop, une plante sur quatre par semaine, et le journal écrit « depuis environ ».
+
+### DEC-30 — Choix technique pris par Claude : une plante est « flétrie » dès que la vue le dessine
+- **État** : prise le 2027-01-01
+- **Pourquoi** : le signe `secheresse` change l'image dès 0,01 (`SeuilTeinte`, `visuals/PlantRenderer.cs`) [VM, n=1 plante témoin]. Le test compte déjà toute plante qui porte ce signe : c'est le choix le plus exigeant, aucun seuil n'est baissé. Un seuil plus haut (0,3) laisserait des plantes dessinées assoiffées sans le dire : 247 sur 593 [n=3 graines].

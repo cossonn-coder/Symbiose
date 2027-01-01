@@ -305,7 +305,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 52 semaines
-- **Seuil** : 0 bête « nourriture rare » qui dit se plaire ; 0 plante flétrie de soif qui ne dit pas « soif » la même semaine ; 0 nom sans article
+- **Seuil** : 0 bête « nourriture rare » qui dit se plaire ; 0 plante flétrie de soif (signe `secheresse` ≥ 0,01, ce que la vue dessine, DEC-30) qui ne dit pas « soif » la même semaine ; 0 nom sans article
 - **État** : à tester
 
 ### EX-24 — Nico copie le journal, Claude le lit sans copie
@@ -445,7 +445,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Sprint** : `sprint_outils_limites`
 - **Genre** : non-régression
 - **Preuve** : machine
-- **Observer** : le rapport des impasses et l'onglet d'un objectif, comparés au jeu de départ
+- **Observer** : le rapport des impasses et l'onglet d'un objectif, comparés à ce que la même partie a montré semaine après semaine (DEC-31)
 - **Où** : bloc `automate` du snapshot, et rapport de l'automate
 - **Monde** : full
 - **Graines** : 42, 7
@@ -489,7 +489,7 @@ Ajouté le 2027-01-01 pour le testeur : il écrit ses tests avant le code et ne 
 | EX-33 | `tools/verif/controle.py essais <epic>` ; champ `- **Essayé** : …` dans l'exigence | sortie 0, ou 1 avec une ligne par exigence fautive, qui la nomme |
 | EX-13 | `init` `full`, puis `automate` `{"op": "on"}` ; mémoire lue de dehors, `VmRSS` du processus du pont, ou `perf_report` → `memoire.actuelle_mo` | moyennes des ans 11-12 et 19-20, écart divisé par 8 |
 | EX-16, EX-17 | option d'`init` `vieillir_graines: ANNÉES` (entier) : toute la réserve de graines du joueur prend cet âge ; mal écrite, `ok: false` | graines restantes et faibles dans le bloc du joueur ; semer une espèce sans graine est refusé |
-| EX-34 | bloc `automate` du snapshot ; le reste (rapport des impasses, onglet d'un objectif) n'est servi par le pont que si `sprint_outils_limites` l'y ajoute : commande `automate` `{"op": "rapport"}` → `{"impasses": [{cause, facteur, tuile, nombre}], "objectifs": {id: {gestes, resume}}}` | mêmes nombres d'impasses, et pour chaque objectif gestes + résumé = gestes du jeu de départ |
+| EX-34 | bloc `automate` du snapshot ; le reste (rapport des impasses, onglet d'un objectif) n'est servi par le pont que si `sprint_outils_limites` l'y ajoute : commande `automate` `{"op": "rapport"}` → `{"impasses": [{cause, facteur, tuile, nombre}], "objectifs": {id: {gestes, resume}}}` | mêmes nombres d'impasses, et pour chaque objectif gestes + résumé = gestes montrés par la même partie, semaine après semaine (DEC-31) |
 | EX-18 à EX-20, EX-29, EX-30 | option d'`init` `essai_temps: true`, puis `temps` `{"op": "commander", "evenement": G, "curseurs": {…}}`, l'un des deux suffit. G : `beau`, `sec`, `canicule`, `pluie`, `orage`, `grele`, `vent`, `neige`, `gel`, `redoux`. Curseurs, tous facultatifs : `air_c` (−25 à 45), `humidite` (0 à 1), `vent` (0 à 1,5), `pluie_mm` (0 à 120, pour la semaine). `{"op": "rendre"}` ; `{"op": "lire"}`. Prend effet à la prochaine semaine simulée | `commander` : `{"ok": true, "commande", "weather", "ciel"}`, les deux derniers au format du snapshot ; sans `essai_temps`, ou mal écrite : `ok: false` et `error`. `lire` : `{"commandes": [{de, a, evenement, curseurs}]}` |
 | EX-19 | snapshot | `weather` → `t_air`, `wind.force`, `humidite_air`, `pluie_mm` (les deux derniers neufs) ; `ciel` → `evenement_courant` ; clé `temps_commande` tant qu'une commande dure |
 | EX-20 | option d'`init` `temps_commandes` : la liste rendue par `lire`, avec `essai_temps: true` | la même partie |

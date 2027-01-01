@@ -49,6 +49,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
 |---|---|---|---|---|
+| 1 | 2027-01-01 20:22 | 20 min | quota : 75 % des 5 h | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -58,6 +59,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
 |---|---|---|
+| UC-4 | DEC-31, à confirmer : le rapport de l'automate est comparé à sa propre partie, plus au jeu de départ | ligne de base |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -88,6 +90,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Essayé avant d'écrire les trois derniers** : neige, orage et grêle commandés (EX-29 lit maintenant le manteau, pas le givre, qui reste à zéro ; seuil inchangé) ; aucune plante flétrie ne dit « soif » (4, 13 et 19 plantes [graines 2026, 42, 7, une partie chacune]). DEC-27 à DEC-29, techniques, prises par Claude.
 **Prochain geste** : étape 3, commencée le 2027-01-01 à 19:10.
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
-2. Ligne de base de l'epic, `/verifier outils` : testeur en route. `verif/` inachevé = un testeur neuf le complète.
-3. Scrummaster mission 3 sur les tronçons 02 à 06, puis les coder, puis les autres sprints.
+2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
+3. Arrêt quota jusqu'à 20:42 le 2027-01-01. Ensuite : testeur, reprendre le seul test d'EX-34 (DEC-31) ; scrummaster mission 3 sur `sprint_outils_preuves` 02 à 06.
+4. Noter le commit de départ du sprint, passer `en cours`, `/sprint-auto sprint_outils_preuves`, dans l'epic.
 À chaque reprise, relancer l'écoute ntfy.

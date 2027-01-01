@@ -23,3 +23,5 @@ Vérifier aussi `game_state["log"]`, lu par `onglet` : le pont le vide-t-il ? S'
 
 ## Critères
 Golden et seconde référence inchangés. EX-14, EX-34. Sur un test à journal factice de six ans : totaux égaux avant et après le résumé. `suites.py` à 0.
+
+DEC-31 : à ce tronçon, l'automate joue encore comme au jeu de départ ; ses totaux doivent donc y être identiques. Le chef d'orchestre le rejoue avant de commiter.
