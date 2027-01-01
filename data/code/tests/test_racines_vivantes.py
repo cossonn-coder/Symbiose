@@ -20,6 +20,7 @@ import sys
 import sim.engine.prelevement as PR
 from bancs.base import build_banc_tile
 from bancs.sous_sol import _installee
+from fields.ecofields.constants import ALT_BASE
 from fields.sous_sol import DOSE_MM, etages_de, glisser, ouvrir_haut, racines_possibles, verser
 from fields.sous_sol.racines_vivantes import PAS, POIDS_MAX, POIDS_MIN
 from plants import AppleTree, Clover, PlantInstance, Tomato
@@ -199,13 +200,14 @@ def test_pots():
 PLANTAINS = [(r, c) for r in (1, 4, 6) for c in (1, 4, 7)]
 
 
-def _banc(tuiles, graine, semaine, temps):
+def _banc(tuiles, graine, semaine, temps, altitude=0.5):
     """`tuiles` = [(nom, sol, valeurs d'ouverture, [(place, gène)])], plantains d'un an, sans
-    herbes sauvages, terrain plat, haut plein."""
+    herbes sauvages, terrain plat, haut plein. `altitude` en cm : 0,5 est le fond d'un creux,
+    où l'averse se ramasse ; `ALT_BASE`, la mi-hauteur du jardin."""
     tiles, ecos = [], {}
     for i, (nom, sol, valeurs, plants) in enumerate(tuiles):
         tile, eco = build_banc_tile(nom, sol, 8, 10, 200.0 + i * 550.0, 1550.0,
-                                    humidite=1.2, altitude=0.5, **valeurs)
+                                    humidite=1.2, altitude=altitude, **valeurs)
         ouvrir_haut(eco)
         for place, h in plants:
             plante = _installee(tile, PlantainLanceole, place, 1.0)
@@ -241,12 +243,13 @@ def test_ex22():
 
 
 def _lignees(graine, ete):
-    """Deux lignées en damier sur les mêmes tuiles, sable et terre, de mars à fin août.
+    """Deux lignées en damier sur les mêmes tuiles, sable et terre, de mars à fin août,
+    à mi-hauteur comme au banc `lignees_racines` : au creux, la pluie lave davantage (D199).
     {(sol, gène): (survivantes, sucres gagnés l'été par pied planté)}."""
     damier = [((r, c), (0.7, 1.3)[(r // 2 + c // 2) % 2]) for r in (0, 2, 4, 6)
               for c in (1, 3, 5, 7)]
     eng = _banc([(sol, sol, valeurs, damier) for sol, valeurs in JARDIN.items()], graine, 1,
-                dict.fromkeys(range(14, 27), ete))
+                dict.fromkeys(range(14, 27), ete), altitude=ALT_BASE)
     suivi = {(t.tile_id, h): [p for p in t.plants if p.genes["profondeur_racines"] == h]
              for t in eng.tiles for h in (0.7, 1.3)}
     gains = dict.fromkeys(suivi, 0.0)
