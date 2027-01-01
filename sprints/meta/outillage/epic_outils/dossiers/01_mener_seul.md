@@ -32,12 +32,13 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 ### DEC-1 — La conception de cet epic se fait avec Nico, en conversation
 - **État** : prise le 2027-01-01
 
-### DEC-2 — Comment te prévenir quand ta réponse manque vraiment ?
-- **État** : à prendre
+### DEC-2 — Nico est prévenu par l'application ntfy
+- **État** : prise le 2027-01-01
+- **À savoir** : ntfy est déjà sur son téléphone, pour son Proxmox. Adresse du serveur et nom du canal : hors du dépôt, à lui demander.
 - **Pourquoi** : une question posée la nuit ou en ton absence peut attendre des heures.
 - **Ses mots, 2027-01-01** : « idéalement une notification de tmux sur termius sur mon telephone... quelque chose qui pop up » ; il ne garde que Signal et WhatsApp, et se méfie des messages non sollicités de Telegram.
-- **Options** : A, l'application ntfy, abonnée à un seul canal au nom secret ; B, tmux et Termius ; C, un bot Telegram ; D, Signal ou WhatsApp
-- **Conseil** : A. B ne marche pas téléphone en veille, la liaison SSH est alors coupée. D demande un second numéro. Le message ne dirait rien du projet : il passe par un serveur extérieur.
+- **Options vues** : A, ntfy ; B, tmux et Termius ; C, un bot Telegram ; D, Signal ou WhatsApp
+- **Écarté** : B ne marche pas téléphone en veille, la liaison SSH est alors coupée. D demande un second numéro. Le message ne dirait rien du projet : il passe par un serveur extérieur.
 
 ### DEC-3 — Un sprint bloqué est mis de côté, ceux qui n'en dépendent pas continuent ; Nico est prévenu dès le blocage
 - **État** : prise le 2027-01-01
@@ -47,8 +48,8 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **État** : prise le 2027-01-01
 - **Pourquoi** : « il faut tester au mieux les fonctionnalités. le risque est que s'il y en a trop je les ferai pas par flemme ».
 
-### DEC-5 — Comment rendre chaque essai facile ?
-- **État** : à prendre
+### DEC-5 — Une liste d'essais dans le jeu : un clic, une phrase, « bon » ou « pas bon »
+- **État** : prise le 2027-01-01
+- **Ses mots** : « oui c'est idéal. ces essais faciles peuvent devenir une sorte de tutoriel plus tard ». À construire de sorte que le monde école puisse s'en resservir.
 - **Pourquoi** : aujourd'hui il faut lire une liste à part, ouvrir le bon banc, préparer la scène et recopier le résultat.
-- **Options** : A, une liste d'essais dans le jeu, où un clic ouvre la scène prête, une phrase dit quoi faire et quoi regarder, et deux boutons « bon » et « pas bon » notent la réponse ; B, une page web à cocher ; C, la liste écrite d'aujourd'hui, mieux rédigée
-- **Conseil** : A, avec une photo prise à chaque « pas bon ». On s'arrête et on reprend quand on veut.
+- **Détail retenu** : une liste d'essais dans le jeu, où un clic ouvre la scène prête, une phrase dit quoi faire et quoi regarder, et deux boutons « bon » et « pas bon » notent la réponse ; une photo prise à chaque « pas bon ». On s'arrête et on reprend quand on veut.

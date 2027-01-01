@@ -9,17 +9,17 @@ Ici, le système n'est pas le jardin : c'est notre façon de le fabriquer. « Te
 - **Existe** : règle des 30 minutes, fenêtre `/clear`, file de Nico (`.claude/skills/epic`, `.claude/skills/direction`).
 - **Manque** : être prévenu sur son téléphone ; une recette courte.
 
-### AC-2 — Chef d'epic
+### AC-2 — Scrummaster
 - **Étage** : air
 - **Dessin** : objet
 - **Nature** : il tient un epic : tous ses sprints, pensés ensemble dans une seule conception.
 - **Existe** : `/epic`, réveil après quota (`tools/verif/quota.sh`).
 - **Manque** : repérer un agent figé (`guette.sh`, essayé pendant le sous-sol, n'est pas au dépôt) ; mettre un sprint bloqué de côté ; repartir si la VM redémarre.
 
-### AC-3 — Sprint
+### AC-3 — Codeur
 - **Étage** : surface
 - **Dessin** : bois
-- **Nature** : un ensemble de tronçons bien définis ; chaque tronçon a son codeur neuf, pour ne pas saturer le contexte.
+- **Nature** : un agent neuf pour chaque tronçon d'un sprint, pour ne pas saturer le contexte.
 - **Existe** : `/sprint-auto`, sa consigne de codeur §2a.
 - **Manque** : la preuve, à chaque nouveauté, que son test échoue quand on coupe l'effet.
 
@@ -83,23 +83,24 @@ Ici, le système n'est pas le jardin : c'est notre façon de le fabriquer. « Te
 | De | Vers | Quoi | État |
 |---|---|---|---|
 | Nico | Directeur | la version voulue, l'ordre des epics | à moitié |
-| Directeur | Chef d'epic | un epic à mener, et ce que les précédents lui laissent | existe |
-| Chef d'epic | Directeur | un epic fini, ce qu'il laisse aux suivants | existe |
-| Nico | Chef d'epic | accords, décisions | existe |
-| Sprint | Moteur | du code neuf | existe |
-| Sprint | Jeu à l'écran | du code neuf | existe |
+| Directeur | Scrummaster | un epic à mener, et ce que les précédents lui laissent | existe |
+| Scrummaster | Directeur | un epic fini, ce qu'il laisse aux suivants | existe |
+| Nico | Scrummaster | accords, décisions | existe |
+| Codeur | Moteur | du code neuf | existe |
+| Codeur | Jeu à l'écran | du code neuf | existe |
 | Moteur | Jeu à l'écran | l'état du jardin, chaque semaine | existe |
 | Jeu à l'écran | Moteur | les gestes du joueur | existe |
 | Jeu à l'écran | Nico | ce qu'il voit du jardin | existe |
 | Nico | Jeu à l'écran | ses gestes, ses essais | existe |
-| Jeu à l'écran | Chef d'epic | le résultat des essais de Nico | manque |
+| Jeu à l'écran | Scrummaster | le résultat des essais de Nico | manque |
 | Jeu à l'écran | Captures | des images | existe |
-| Chef d'epic | Nico | une alerte sur son téléphone | manque |
-| Chef d'epic | Sprint | une étape à faire | existe |
-| Sprint | Chef d'epic | un signe de vie | manque |
+| Codeur | Filet de tests | du code neuf à contrôler | existe |
+| Scrummaster | Nico | une alerte sur son téléphone | manque |
+| Scrummaster | Codeur | une étape à faire | existe |
+| Codeur | Scrummaster | un signe de vie | manque |
 | Testeur | Nico | les exigences essayées avant son accord | manque |
-| Testeur | Chef d'epic | un verdict et ses conditions | à moitié |
-| Filet de tests | Sprint | « tu as cassé ceci » | à moitié |
+| Testeur | Scrummaster | un verdict et ses conditions | à moitié |
+| Filet de tests | Codeur | « tu as cassé ceci » | à moitié |
 | Captures | Testeur | des images à juger | à moitié |
 | Moteur | Journal des plantes | ce que vit chaque plante | à moitié |
 | Journal des plantes | Nico | un texte à lire et à copier | manque |

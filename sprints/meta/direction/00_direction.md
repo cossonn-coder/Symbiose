@@ -3,7 +3,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 
 **Mandat** : autonome, depuis le 2026-12-31 (« tu es autonome jusqu'à nouvel ordre. fait au mieux dans chaque branche en attendant que je tranche »).
 
-**Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Sa définition est à trancher : DEC-7 de l'epic outils.
+**Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Elle est finie quand tous les chantiers ci-dessous le sont, le 12 compris (DEC-7 de l'epic outils).
 
 ## §REPRISE
 Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la conception ENSEMBLE, en conversation. Seul chantier qui code : `sprint_recolte_gardee`, tronçons ① à ⑤ commités, **non poussés**, ⑥ (vue Godot) lancé le 2027-01-01 à 15 h 45 ; ensuite clôture et push. Passage du chantier 1 fait le 2026-12-31.
@@ -24,6 +24,7 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | 9 | Gestes | `epic` | D212, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
 | 10 | Faune | `epic` | D119, D135, D160 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
+| 12 | Sortie de l'alpha | `epic` | demandé par Nico le 2027-01-01 : un installeur, une page pour télécharger, des retours de joueurs (sur la page ou envoyés par le jeu). Sauvegarde : à trancher, DEC-8 | `à venir` |
 
 ## Ce qu'un chantier laisse à un autre
 | De | Vers | Quoi |

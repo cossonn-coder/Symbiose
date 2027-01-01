@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Epic Outils</title>
+<meta name="claude:search" content="Schéma qui explique comment le jeu Symbiose est fabriqué : qui décide, qui code, qui vérifie, qui joue. Une boucle de onze rôles illustrés, les quatre niveaux version, epic, sprint et tronçon, puis les douze chantiers qui mènent à l'alpha.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15170f);--ink:light-dark(#1d2413,#f3f1e2);--mute:light-dark(#566046,#b9bda4);--line:light-dark(#1d2413,#e9e6cf);
+--decide:#f4b53f;--ecrit:#e8694a;--verifie:#5aa7d6;--jeu:#7cbb4b;--nico:#fff3cf;--on:#1d2413;--soft:light-dark(#eef4dd,#232819)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+section,header{max-width:1240px;margin:auto;padding:28px 20px}
+h1,h2{line-height:1.05;margin:0 0 10px;font-weight:900;letter-spacing:-.02em}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,4vw,38px)}
+p{margin:0 0 12px;max-width:68ch}h3{margin:0;font-size:18px;line-height:1.25}
+header{padding-bottom:0}
+#boucle{display:block;width:100%;height:auto}
+#boucle text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink)}#boucle .card text{fill:var(--on)}
+.card{cursor:pointer;outline:none}.card rect{stroke:transparent;stroke-width:4}.card:focus-visible rect,.card.on rect{stroke:var(--line)}
+.fl path{fill:none;stroke:var(--line);stroke-width:3}.neuf path{stroke-dasharray:9 7}
+.fl text{font-size:16px;font-weight:600}.num circle{fill:var(--line)}#boucle .num text{fill:var(--bg);font-size:15px;font-weight:700}
+.choix .fl,.choix .card{opacity:.16}.choix .on{opacity:1}
+#boucle,#boucle g{transition:opacity .15s}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#dit{min-height:58px;background:var(--soft);padding:14px 18px;border-radius:10px;margin:0;max-width:none}
+#etapes{display:none;list-style:none;margin:0;padding:0}
+#etapes li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:12px;border-radius:12px;color:var(--on);margin-bottom:26px;position:relative}
+#etapes li:not(:last-child)::after{content:"↓ " attr(data-f);position:absolute;left:22px;top:100%;font-weight:600;font-size:15px;color:var(--ink);line-height:26px}
+#etapes svg{width:76px;height:76px}
+@media(max-width:899px){#boucle,#dit,.grand{display:none}#etapes{display:block}}
+.niv{border-radius:18px;padding:18px;color:var(--on)}.tete{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin-bottom:14px}.tete:last-child{margin:0}
+.niv svg{width:72px;height:72px}.niv p{margin:2px 0 0;font-size:16px}
+.route{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.route li{background:var(--soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}.route svg{width:60px;height:60px}.route small{font-size:14px;color:var(--mute);line-height:1.35}
+.route .fait{background:var(--jeu);color:var(--on)}.route .cours{background:var(--decide);color:var(--on)}.route .but{background:var(--ecrit);color:var(--on)}.route .fait small,.route .cours small,.route .but small{color:var(--on)}
+@media(min-width:900px){.route{grid-template-columns:repeat(6,1fr)}}
+.gains{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 34px}.gains li{display:grid;grid-template-columns:54px 1fr;gap:14px}.gains svg{width:54px;height:54px}.gains p{margin:3px 0 0;font-size:16px}
+</style></head><body>
+<header><h1>Comment Symbiose se fabrique</h1>
+<p>Symbiose est un jeu de jardin. Nico le conçoit et y joue ; des agents Claude l'organisent, le codent et le vérifient. Le travail tourne en boucle, du 1 au 7.</p></header>
+<section><svg id="boucle" viewBox="0 0 1200 850" role="group" aria-label="Boucle de fabrication du jeu"></svg>
+<p id="dit" aria-live="polite">Clique sur un rôle : ses liens restent allumés et son travail s'affiche ici. En pointillés, ce que l'epic Outils doit construire.</p>
+<ol id="etapes"></ol></section>
+<section><h2>Quatre niveaux, emboîtés</h2><p>Chaque niveau a un seul responsable. Plus on descend, plus la tâche est petite et précise.</p><div id="niveaux"></div></section>
+<section><h2>Le chemin jusqu'à l'alpha</h2><p>Le directeur les prend dans l'ordre : les premiers servent à faire les derniers. L'alpha est finie quand les douze le sont.</p><ol class="route" id="route"></ol></section>
+<section><h2>Ce que l'epic Outils apporte</h2><p>Une fois la conception accordée, Nico n'a plus rien à faire avant d'essayer, et ce qu'on lui annonce «&nbsp;bon&nbsp;» l'est vraiment.</p><ul class="gains" id="gains"></ul></section>
+<script>{
+// Une icône par idée, jamais deux fois la même (boîte de 64).
+const K='#1d2413',W='#fff',t=(d,w=4,f='none',c=K)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,o=(x,y,r,f,s=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="${s}"/>`;
+const I={
+nico:o(32,32,12,'#f2c197')+t('M8 27Q32 18 56 27Q32 33 8 27z',3,'#e2b13c')+t('M20 24Q20 8 32 8T44 24',3,'#e2b13c')+t('M12 60Q14 46 32 46T52 60z',3,'#3f7fae')+t('M27 36Q32 40 37 36',2.5),
+directeur:t('M6 16L24 10L42 16L58 10V50L42 56L24 50L6 56z',3,W)+t('M24 10V50M42 16V56',2)+t('M13 44Q20 30 32 38T50 24',3,'none','#c8331f')+t('M50 24V12L60 16L50 19',2.5,'#c8331f'),
+scrum:t('M6 10H58V54H6z',3,W)+t('M23 10V54M41 10V54M6 20H58',2.5)+t('M10 25H19V33H10zM10 38H19V46H10zM27 25H37V33H27z',2,'#ffd76b')+t('M45 30L49 34L55 26',3.5,'none','#2f7d32'),
+codeur:t('M10 10H54V44H10z',3,'#22301b')+t('M4 52H60L56 44H8z',3,'#d9d6c5')+t('M24 20L17 27L24 34M40 20L47 27L40 34M35 18L29 36',3.5,'none','#9fe07a'),
+filet:t('M8 8V58M56 8V58',5)+t('M8 16H56M8 27H56M8 38H56M8 49H56M20 12V52M32 12V52M44 12V52',2.5,'none',W)+o(32,32,8,'#ffd76b'),
+testeur:o(26,26,18,'#e6f6ff',4)+t('M40 40L57 57',8)+t('M17 27L24 33L36 19',4.5,'none','#2f7d32'),
+captures:t('M6 20H18L23 12H41L46 20H58V52H6z',3,W)+o(32,35,11,'#31566e')+o(32,35,4,'#bfe6fa',0)+t('M50 27H51',5,'none','#c8331f'),
+jeu:t('M5 8H59V46H5z',3,'#bfe6fa')+t('M5 36Q20 28 34 36T59 34V46H5z',2.5,'#8a5a36')+t('M32 35V20M32 26Q21 26 20 17Q31 16 32 26Q33 14 45 14Q45 24 32 24',2.5,'#4f8a35')+t('M22 57H42M32 46V57',4),
+moteur:t('M28 5H36L38 13L45 16L52 12L57 18L52 25L55 31L60 33V39L52 41L49 48L53 54L47 59L40 55L33 58L31 62H25L23 55L15 52L9 55L5 48L10 42L7 35L3 32L4 25L12 23L15 17L12 10L18 6L25 11z',3,'#d9d6c5')+t('M20 42Q18 22 42 22Q44 44 20 42zM20 42L34 30',3,'#7cbb4b'),
+journal:t('M32 16Q20 8 5 12V52Q20 48 32 56Q44 48 59 52V12Q44 8 32 16zM32 16V56',3,W)+t('M11 22Q18 20 26 24M11 31Q18 29 26 33M11 40Q18 38 26 42',2.5)+t('M45 44V32M36 31Q37 20 46 20T55 31z',2.5,'#b57be0'),
+automate:t('M14 24H50V50H14z',3,'#b9c3c9')+o(25,35,5,'#ffd76b')+o(39,35,5,'#ffd76b')+t('M25 44H39M32 24V14M20 50V59M44 50V59M14 36H6V46M50 36H58',3.5)+t('M20 14H44L39 6H25z',2.5,'#e2b13c'),
+version:t('M14 60V6',5)+t('M14 8H54L45 20L54 32H14z',3,'#c8331f'),
+epic:t('M28 60V36H36V60z',3,'#8a5a36')+t('M32 4Q48 4 48 17Q60 21 55 32Q50 41 32 40Q14 41 9 32Q4 21 16 17Q16 4 32 4z',3,'#4f8a35'),
+sprint:t('M6 52Q28 44 58 12',5,'none','#8a5a36')+t('M24 43Q18 26 30 20Q38 34 24 43zM36 33Q52 42 56 30Q46 22 36 33z',2.5,'#a9d86e'),
+troncon:t('M32 60V34',5,'none','#8a5a36')+t('M32 38Q14 24 32 5Q50 24 32 38z',3,'#a9d86e')+t('M32 34V18',2.5),
+pansement:t('M10 38L38 10Q46 4 53 11T54 26L26 54Q18 60 11 53T10 38z',3,'#f2c197')+t('M27 32H28M32 27H33M32 37H33M37 32H38',5),
+cle:t('M42 6Q28 6 28 20L7 43Q4 52 12 57Q18 59 22 54L43 35Q58 35 58 20L48 26L39 24L38 15z',3,'#b9c3c9'),
+panier:t('M6 30H58L51 57H13z',3,'#c98d4b')+t('M14 30Q16 6 32 6T50 30',4)+o(24,26,7,'#d8472f')+o(39,25,7,'#e2b13c')+t('M11 40H53M14 49H50',2),
+souris:t('M16 6L16 48L26 39L34 57L42 53L34 36H48z',3,W),
+adn:t('M18 4Q18 18 32 32T46 60M46 4Q46 18 32 32T18 60',4.5,'none','#7b3fa0')+t('M20 12H44M26 24H38M26 41H38M20 52H44',3),
+sapin:t('M32 4L50 26H42L56 46H8L22 26H14z',3,'#2f6b3a')+t('M32 46V60',7,'none','#8a5a36'),
+pluie:t('M16 32Q4 32 6 21Q8 13 17 14Q22 3 34 6Q44 8 45 17Q58 17 57 26Q56 32 48 32z',3,W)+t('M18 41L14 50M32 41L28 55M46 41L42 50',5,'none','#1f78b4'),
+balance:t('M32 8V56M18 57H46M10 18L54 14',4)+t('M2 38H20L11 18zM44 34H62L53 14z',3,'#ffd76b'),
+main:t('M20 60V46L8 32Q8 25 15 28L22 34V11Q25 5 29 11V27V7Q33 2 37 7V27V11Q41 7 44 12V30V20Q48 16 51 21V42Q50 52 46 60z',3,'#f2c197'),
+oiseau:t('M8 30Q20 10 38 20Q46 8 54 20L62 25L54 29Q50 50 28 48L10 56L16 44Q8 40 8 30z',3,'#f08a3c')+t('M20 32Q32 42 42 30',3)+o(48,20,2,K,0),
+champi:t('M25 34Q28 48 23 58H41Q36 48 39 34z',3,W)+t('M5 34Q7 8 32 6T59 34Q32 40 5 34z',3,'#c8331f')+o(20,23,4,W,0)+o(36,16,4,W,0)+o(47,27,3.500,W,0),
+colis:t('M6 20L32 8L58 20V48L32 60L6 48z',3,'#c98d4b')+t('M6 20L32 32L58 20M32 32V60M19 14L45 26V37',3),
+cloche:t('M12 46Q18 40 18 26Q18 11 32 11T46 26Q46 40 52 46z',3,'#ffd76b')+t('M26 52Q32 60 38 52M32 11V5',4),
+bouclier:t('M32 4L56 13Q57 44 32 60Q7 44 8 13z',3,'#5aa7d6')+t('M20 31L29 40L45 22',5,'none',W),
+image:t('M6 10H58V54H6z',3,W)+t('M6 46L23 28L35 40L44 32L58 46V54H6z',2.5,'#7cbb4b')+o(44,21,5,'#ffd76b'),
+bulle:t('M6 8H58V42H32L18 56V42H6z',3,W)+t('M32 35Q20 27 24 20Q29 15 32 21Q35 15 40 20Q44 27 32 35z',2.5,'#7cbb4b'),
+puce:t('M14 14H50V50H14z',3,'#4f8a35')+t('M24 24H40V40H24z',3,W)+t('M22 14V5M32 14V5M42 14V5M22 59V50M32 59V50M42 59V50M14 22H5M14 32H5M14 42H5M59 22H50M59 32H50M59 42H50',3),
+eclair:t('M36 3L12 36H29L24 61L52 26H35z',3,'#ffd76b'),
+liste:t('M12 8H52V60H12z',3,W)+t('M24 4H40V13H24z',3,'#b9c3c9')+t('M19 24L22 27L27 21M19 37L22 40L27 34M19 50L22 53L27 47',3,'none','#2f7d32')+t('M33 24H45M33 37H45M33 50H45',3)};
+const ic=(n,a='')=>`<svg viewBox="0 0 64 64" aria-hidden="true" ${a}>${I[n]}</svg>`,$=i=>document.getElementById(i);
+const N=[ // clé, nom, rôle court, x, y, couleur, explication
+['nico','Nico','conçoit et joue',150,160,'nico','Il donne la vision, accorde chaque conception, puis essaie le résultat dans le jeu.'],
+['directeur','Directeur','tient la version',450,160,'decide','Il met les epics de l’alpha dans le bon ordre et transmet à chacun ce que les précédents ont appris.'],
+['scrum','Scrummaster','tient un epic',750,160,'decide','Il pense tous les sprints d’un epic ensemble, dans une seule conception faite avec Nico, puis les lance un par un.'],
+['codeur','Codeur','écrit un tronçon',1050,160,'ecrit','Un agent neuf pour chaque tronçon : il ne lit que ce qu’il lui faut, sa mémoire ne sature pas.'],
+['jeu','Jeu à l’écran','montre le jardin',150,430,'jeu','Il dessine le jardin calculé par le moteur et transmet les gestes du joueur. Construit avec Godot.'],
+['captures','Captures','photographient le jeu',450,430,'verifie','Des photos du jeu, prises sans écran, pour que le testeur juge ce que Nico verra.'],
+['testeur','Testeur','juge de l’extérieur',750,430,'verifie','Il compare le jeu à ce qui a été demandé, sans lire le code. Son verdict va au scrummaster.'],
+['filet','Filet de tests','repère la casse',1050,430,'verifie','Des centaines de contrôles automatiques : si le code neuf casse autre chose, il repart chez le codeur.'],
+['journal','Journal des plantes','les fait parler',150,690,'jeu','À construire : ce que ressent chaque plante, avec son nom et sa place, lisible par Nico et par les agents.'],
+['moteur','Moteur','fait vivre le jardin',450,690,'jeu','Il calcule l’eau, la terre, les plantes et les animaux, semaine après semaine. Écrit en Python.'],
+['automate','Automate','jardine tout seul',750,690,'verifie','Un jardinier automatique qui joue des années entières, pour voir ce que devient un jardin.']];
+const P=Object.fromEntries(N.map(n=>[n[0],n]));
+// de, vers, tracé, étiquette, x, y, numéro, double sens, à construire
+const F=[['nico','directeur','M248 160H342','sa vision',295,126,1],['directeur','scrum','M548 160H642','un epic',595,126,2],['scrum','codeur','M848 160H942','un tronçon',895,126,3],
+['codeur','filet','M1080 228V352','code neuf',1146,296,4],['filet','codeur','M1020 362V238','cassé !',972,296],
+['filet','moteur','M1050 498V806H450V768','le code accepté entre dans le jeu',760,832,5],
+['testeur','scrum','M750 362V238','verdict',800,296,6],['nico','jeu','M150 238V352','il essaie',206,296,7,1],
+['jeu','captures','M248 430H342','images',295,416],['captures','testeur','M548 430H642','à juger',595,416],
+['moteur','testeur','M490 622V570H750V508','mesures',620,560],['moteur','jeu','M410 612V570H200V508','jardin et gestes',306,560,0,1],
+['moteur','journal','M352 690H258','le vécu',305,676,0,0,1],['journal','jeu','M110 622V508','à lire',70,566,0,0,1],['automate','moteur','M652 690H558','il y joue',605,676],
+['scrum','nico','M750 92V40H150V82','alerte sur son téléphone',450,28,0,0,1]];
+$('boucle').innerHTML='<defs><marker id="p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>'+
+F.map(([a,b,d,l,x,y,n,dd,nf])=>`<g class="fl${nf?' neuf':''}" data-a="${a}" data-b="${b}"><path d="${d}" marker-end="url(#p)" ${dd?'marker-start="url(#p)"':''}/><text x="${x}" y="${y}" text-anchor="middle">${l}</text>${n?`<g class="num"><circle cx="${n==5?620:x}" cy="${n==5?827:n<4?y+15:y-27}" r="12"/><text x="${n==5?620:x}" y="${n==5?832:n<4?y+20:y-22}" text-anchor="middle">${n}</text></g>`:''}</g>`).join('')+
+N.map(([k,n,r,x,y,c])=>`<g class="card" data-k="${k}" tabindex="0" role="button" aria-label="${n}, ${r}"><rect x="${x-96}" y="${y-66}" width="192" height="132" rx="14" fill="var(--${c})" ${k=='journal'?'stroke-dasharray="9 7" style="stroke:var(--line)"':''}/><svg x="${x-33}" y="${y-60}" width="66" height="66" viewBox="0 0 64 64">${I[k]}</svg><text x="${x}" y="${y+28}" text-anchor="middle" font-size="19" font-weight="700">${n}</text><text x="${x}" y="${y+50}" text-anchor="middle" font-size="15">${r}</text></g>`).join('');
+const S=$('boucle'),repos=$('dit').textContent;let choisi='';
+const montre=k=>{choisi=choisi==k?'':k;S.classList.toggle('choix',!!choisi);const v=new Set([choisi]);
+S.querySelectorAll('.fl').forEach(f=>{const m=f.dataset.a==choisi||f.dataset.b==choisi;f.classList.toggle('on',m);if(m){v.add(f.dataset.a);v.add(f.dataset.b)}});
+S.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',!!choisi&&v.has(c.dataset.k)));$('dit').textContent=choisi?P[choisi][1]+'. '+P[choisi][6]:repos};
+S.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)montre(c.dataset.k)});
+S.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();montre(c.dataset.k)}});
+// Petit écran : la même boucle, en colonne.
+$('etapes').innerHTML=[['nico','sa vision'],['directeur','un epic'],['scrum','un tronçon'],['codeur','code neuf'],['filet','code accepté'],['automate','années d’essai'],['moteur','le jardin calculé'],['journal','à lire'],['jeu','images'],['captures','à juger'],['testeur','verdict au scrummaster, puis Nico essaie le jeu']].map(([k,f])=>`<li data-f="${f}" style="background:var(--${P[k][5]})">${ic(k)}<div><h3>${P[k][1]}</h3>${P[k][6]}</div></li>`).join('');
+$('niveaux').innerHTML=[['version','Une version','nico','Le directeur','Exemple : l’alpha, la première version donnée à des joueurs. Elle réunit douze chantiers, des epics pour la plupart.'],['epic','Un epic','decide','Le scrummaster','Exemple : le sous-sol, terminé. Un seul thème, sept sprints pensés ensemble.'],['sprint','Un sprint','verifie','La boucle automatique','Exemple : l’eau sur trois profondeurs. Six tronçons, codés l’un après l’autre.'],['troncon','Un tronçon','jeu','Un codeur neuf','Exemple : la soif des plantes. Une tâche bien définie, assez petite pour tenir en tête.']]
+.reduceRight((d,[i,n,c,r,x])=>`<div class="niv" style="background:var(--${c})"><div class="tete">${ic(i)}<div><h3>${n} · ${r}</h3><p>${x}</p></div></div>${d}</div>`,'');
+$('route').innerHTML=[['pansement','Petits correctifs','à essayer','fait'],['cle','Outils','en conception','cours'],['panier','Récolte gardée','en cours','cours'],['souris','Ergonomie','voir et agir sans effort'],['adn','Génétique','la plante naît de ses gènes'],['sapin','Arbres','les semer, les voir grandir'],['pluie','Le temps et l’eau','canicule, neige, mare'],['balance','Équilibre','un jardin qui dure'],['main','Gestes','chacun a son savoir-faire'],['oiseau','Faune','chaque animal a sa vie'],['champi','Champignons','le réseau sous la terre'],['colis','Sortie de l’alpha','installer, télécharger, donner son avis','but']].map(([i,n,x,c])=>`<li class="${c||''}">${ic(i)}<h3>${n}</h3><small>${x}</small></li>`).join('');
+$('gains').innerHTML=[['cloche','Avancer sans Nico','Un sprint bloqué n’arrête pas les autres, et son téléphone le prévient.'],['liste','Des essais faciles','Dans le jeu : un clic ouvre la scène prête, une phrase dit quoi regarder.'],['bouclier','Des preuves solides','On coupe chaque nouveauté une fois : son test doit alors échouer.'],['image','Des photos fiables','Plusieurs à la fois, et une alerte s’il en manque une.'],['bulle','Des plantes qui parlent','Un journal dit qui a soif, qui a froid, et où.'],['puce','Une mémoire bornée','Un jardin éternel ne doit pas ralentir au fil des ans.'],['eclair','Un temps à la demande','Essayer un orage ou un gel que le jardin vit pour de vrai.']].map(([i,n,x])=>`<li>${ic(i)}<div><h3>${n}</h3><p>${x}</p></div></li>`).join('');
+}</script></body></html>
