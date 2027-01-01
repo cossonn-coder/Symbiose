@@ -3,10 +3,13 @@ SYMBIOSE — tests/test_banc_plante_vivante.py
 Oracle du banc `plante_vivante` (D140 G, sprint plante vivante ⑥), lancé À LA DEMANDE.
 
 Monte le banc par le SERVEUR (même chemin que la vue au F5 : seed 42, semaine de
-départ du banc), simule 8 semaines (s12 → s20) et vérifie que chaque scène montre ce
+départ du banc), simule 9 semaines (s12 → s20) et vérifie que chaque scène montre ce
 qu'elle promet (s12 → s20) :
   (a) limaces : le semis de chêne meurt, le chêne de 25 ans garde ses feuilles ;
-  (b) ombre : les trois poivrons au pied du mur nord meurent de faim ;
+  (b) ombre : les trois poivrons au pied du mur nord meurent de faim, le dernier en s20
+      (s19 tant que les ravageurs le mordaient en cachette, D199 e : 8 semaines suffisaient).
+      Vrai sur la graine 42, celle de la vue : la canicule de s16 les met à bout. Ailleurs
+      ils vivent souvent encore vingt semaines plus tard [6 graines sur 8 essayées] ;
   (c) refeuillaison : la consoude broutée à réserves basses (③) refait ses feuilles
       plus lentement que celle à réserves pleines (mesure en s16) ; à la fin, les deux
       broutées (0,2) ont refait leurs feuilles ;
@@ -23,7 +26,7 @@ from tools.sim_server import SimServer
 from sim.souche import N_REJETS_MAX
 from bancs.plante_vivante import AGE_CHENE_COUPE
 
-SEMAINES = 8
+SEMAINES = 9
 MI_PARCOURS = 4      # s16 : la broutée à bout est en retard sur la broutée riche
 
 

@@ -286,8 +286,8 @@ def germination_multifacteur():
 # ─────────────────────── pluie chaque semaine (D111 ①e) ───────────────────────
 # Banc de TEST SEULEMENT (D-pluie, Nico : « jamais de pluie chaque semaine en jeu »).
 # Le MÊME monde que `full` (8 tuiles terre/sable/argile, relief, plantations) — aucun
-# réglage ad hoc : seule la météo est forcée en pluie chaque semaine, via le flag
-# `pluie_forcee` posé par le hook post-init (la fabrique ne rend que le monde). Il
+# réglage ad hoc : seule la météo est forcée en pluie chaque semaine, par le temps imposé
+# (`sim/temps_impose.py`) que pose le hook post-init (la fabrique ne rend que le monde). Il
 # doit faire émerger TOUTE la chaîne aval : sol au plafond, flaques (`eau_surface`),
 # marécage des creux (`marais_memory`), asphyxie sur argile, recul de l'acclimatation
 # à la sécheresse (puis carpophores, tronçon ③). Vérification :
@@ -301,5 +301,8 @@ def pluie_continue():
 
 
 def pluie_continue_post_init(game_state, _player) -> None:
-    """Hook post-init : force la pluie chaque semaine (lu par la boucle + le pont)."""
-    game_state["pluie_forcee"] = True
+    """Hook post-init : impose la pluie toute l'année, tous les ans. Par `temps_impose`, que
+    lisent aussi le vent et les signes du ciel ; `pluie_forcee`, avant, ne changeait que le
+    tick (D199 h). Ce qu'impose l'`init` passe devant."""
+    game_state["temps_impose"] = {**dict.fromkeys(range(1, 53), "pluie"),
+                                  **game_state.get("temps_impose", {})}

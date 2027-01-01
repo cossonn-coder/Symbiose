@@ -7,7 +7,12 @@ Usage (depuis data/code/) : python3 -m tests.bancs.test_climatique
 """
 from .oracle import (run_banc, run_banc_trace, premiere_plante, signes_du_plot,
                      champs_climat, SEED)
-from sim.weather import weather_at
+from bancs.climatique import pluie_continue_post_init
+from sim.ciel import ciel_semaine
+from sim.temps_impose import GENRES, annonce, temps_force, temps_impose
+from sim.weather import weather_at, weather_state
+from sim.wind import wind_at
+from tools.simserver import SimServer
 import plants
 
 # Signes de DÉGÂT (souffrance ACTUELLE) — par opposition à `acclimatation`, qui est
@@ -41,6 +46,48 @@ def test_secheresse_sable():
     check("plante vivante", plante.is_alive, f"alive={plante.is_alive}")
     check("signe `secheresse` présent", "secheresse" in signes,
           f"signes={sorted(signes)}")
+
+
+def test_secheresse_sable_au_f5():
+    """Ce que Nico voit en ouvrant le banc, sans rien régler : le registre choisit la semaine
+    et l'attente (D199 f). Le basilic vit et a soif à l'ouverture, et une semaine après."""
+    srv = SimServer()
+    rep = srv.cmd_init({"config": "secheresse_sable"})
+    vu = []
+    for _ in range(rep.get("warmup", 12)):          # 12 : le défaut de la vue
+        srv.cmd_step_week({})
+    for _ in range(2):
+        snap = srv.cmd_snapshot({})["snapshot"]
+        vu += [(snap["week"], not p["dead"], [s["cause"] for s in p["leaf_symptoms"]])
+               for p in snap["plants"] if p["species"] == "Basil"]
+        srv.cmd_step_week({})
+    check("au F5, le banc s'ouvre sur un basilic vivant qui a soif",
+          len(vu) == 2 and all(vivant and "secheresse" in signes for _, vivant, signes in vu), vu)
+
+
+def test_pluie_continue():
+    """La pluie imposée l'est pour tous les lecteurs (D199 h) : le tick, le vent, le ciel et
+    les semaines annoncées. Aucune partie jouée : la météo se recalcule, semaine par semaine.
+    (L'eau du sol n'a pas changé au passage : 1,131 en haut à la semaine 12, graine 42, et
+    1,133, graine 7, avant comme après [une partie chacune].)"""
+    for graine in (42, 7, 2026):
+        gs = {"seed": graine}
+        pluie_continue_post_init(gs, "joueur_1")
+        muets = {"tick": 0, "vent": 0, "ciel": 0, "annonces": 0}
+        nature = 0
+        for semaine in range(1, 105):
+            evenement, _, nuages = weather_state(graine, semaine, temps_force(gs, semaine))
+            ciel = ciel_semaine(graine, semaine, impose=annonce(gs))
+            muets["tick"] += evenement.kind != "Pluie prolongée"
+            # Le vent d'une semaine de pluie, pas celui de la tempête que la graine prévoyait.
+            muets["vent"] += (wind_at(graine, semaine, temps_impose(gs, semaine))
+                              != wind_at(graine, semaine, GENRES["pluie"]))
+            muets["ciel"] += (ciel.evenement_courant != "Pluie prolongée"
+                              or ciel.nebulosite != nuages)
+            muets["annonces"] += ([s.kind for s in ciel.signes] != ["Pluie prolongée"] * 2)
+            nature += weather_at(graine, semaine).kind != "Pluie prolongée"
+        check(f"pluie continue, graine {graine} : tick, vent, ciel et annonces disent la pluie",
+              not any(muets.values()) and nature > 50, f"{muets}, {nature} semaines changées")
 
 
 def test_acclimatation():
@@ -188,10 +235,12 @@ if __name__ == "__main__":
     print("SYMBIOSE — Oracles bancs climatiques (tronçons ①③⑥)")
     print("=" * 60)
     test_secheresse_sable()
+    test_secheresse_sable_au_f5()
     test_acclimatation()
     test_ombre_dense()
     test_pluie_thermique()
     test_germination_multifacteur()
+    test_pluie_continue()
     print("\n" + "=" * 60)
     passed = sum(1 for _, ok in _results if ok)
     total = len(_results)

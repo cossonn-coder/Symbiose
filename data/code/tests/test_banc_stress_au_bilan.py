@@ -3,7 +3,7 @@ SYMBIOSE — tests/test_banc_stress_au_bilan.py
 Oracle du banc `stress_au_bilan` (D140 G, sprint stress au bilan ⑤), lancé À LA DEMANDE.
 
 Monte le banc par le SERVEUR (chemin de la vue au F5 : seed 42, s12, sans warmup),
-simule 8 semaines (s12 → s20) et vérifie qu'une plante meurt de chaque cause, par
+simule 9 semaines (s12 → s20) et vérifie qu'une plante meurt de chaque cause, par
 son mécanisme, et que le carnet le DIT (cause amont d'une famine, ⑤) :
   destruction  — le jeune chêne « meurt annelé » (carnet : herbivorie) ;
   hydraulique  — le chêne sensible « meurt de dessèchement », réserves encore hautes ;
@@ -11,8 +11,9 @@ son mécanisme, et que le carnet le DIT (cause amont d'une famine, ⑤) :
   racines      — le pommier noyé meurt de faim, carnet : asphyxie ;
   fin de cycle — la phacélie ; vieillesse — la consoude « meurt de sénescence » ;
   famine       — le poivron à l'ombre, carnet : ombre (et non « famine »).
-Mesuré [seed 42, n=1] : morts en s12, s14, s14, s15, s17, s19 (le chêne sur un
-sable sec aux trois étages, sprint trois profondeurs ③).
+Mesuré [seed 42, n=1] : morts en s12, s14, s14, s15, s17, s20 (le chêne sur un
+sable sec aux trois étages, sprint trois profondeurs ③ ; le poivron en s19 tant que les
+ravageurs le mordaient en cachette, D199 e).
 
 Lancement (depuis data/code/) : python3 -m tests.test_banc_stress_au_bilan
 """
@@ -22,7 +23,7 @@ import sys
 from tools.sim_server import SimServer
 from bancs.stress_au_bilan import SENSIBLE, TOLERANT
 
-SEMAINES = 8
+SEMAINES = 9
 
 
 def _tuile(gs, nom):

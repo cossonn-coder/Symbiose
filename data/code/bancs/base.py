@@ -23,6 +23,8 @@ from __future__ import annotations
 
 from world import Tile, House
 from fields import init_eco
+from fields.population.field import PopulationField
+from sim.effects.herbivorie import RAVAGEURS
 from sim.seeds import PlayerSeedBank, Seed
 from sim.precroissance import pre_croitre
 
@@ -75,13 +77,47 @@ def secher_dessous(eco, milieu: float = 0.0, fond: float = 0.0) -> None:
             ligne[:] = [mm * part for mm in ligne]
 
 
+_MORDEURS = frozenset(rav.nom for rav in RAVAGEURS)
+
+
+class _Immangeable(PopulationField):
+    """Un champ de ravageur que les morsures lisent vide. Il partage l'état du vrai champ
+    (`sans_herbivorie`) : sa densité, `data`, reste vivante pour qui la regarde."""
+
+    def at_plot(self, r: int, c: int) -> float:
+        return 0.0
+
+
+class _SansMorsures(dict):
+    """Les populations d'un banc protégé. `.get(nom)`, par où passe l'herbivorie, rend un
+    `_Immangeable` ; `[nom]`, `.values()` et `.items()` rendent le vrai champ."""
+
+    def get(self, nom, defaut=None):
+        champ = super().get(nom, defaut)
+        if nom not in _MORDEURS or champ is None:
+            return champ
+        vue = object.__new__(_Immangeable)
+        vue.__dict__ = champ.__dict__            # le même état, pas une copie
+        return vue
+
+
 def sans_herbivorie(eco) -> None:
-    """Banc d'observation : les ravageurs ne mordent plus. Seule la lecture par
-    `category_density` est coupée, le champ continue de vivre et de se dessiner. Patron de
+    """Banc d'observation : les ravageurs ne mordent plus, et les feuilles n'en portent plus le
+    signe. Leurs champs continuent de vivre et de se dessiner. Patron de
     `germination_candidates` coupé sur le banc isolé : l'instrument montre autre chose.
-    La mort d'un pied sain à faible densité reste à comprendre, cf. D127."""
+    La mort d'un pied sain à faible densité reste à comprendre, cf. D127.
+
+    📖 Deux portes à fermer. Le signe passe par `category_density`. Les morsures, elles, lisent
+    chaque bête à part (`sim/effects/herbivorie._champ`, D140 G ③), et la première porte ne les
+    arrêtait plus : `.get(nom)` puis `at_plot`. On ferme cette seconde porte sur l'`eco` du banc
+    seul, le moteur n'en sait rien. La chenille n'est qu'un champ de larves, jamais dessiné :
+    son `at_plot`, lu par la morsure et par le signe, suffit.
+    Si l'herbivorie change de porte, `tests/bancs/test_sans_herbivorie.py` rougit."""
     densite = eco.category_density
     eco.category_density = lambda cat, r, c: 0.0 if cat == "ravageur" else densite(cat, r, c)
+    eco.populations = _SansMorsures(eco.populations)
+    for nom in _MORDEURS & set(eco.larvae):
+        eco.larvae[nom].at_plot = lambda r, c: 0.0
 
 
 def banque_de(*especes, par_espece: int = 5) -> PlayerSeedBank:

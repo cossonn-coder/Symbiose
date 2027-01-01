@@ -16,7 +16,8 @@ d'info-bulle :
   (b) OMBRE (au pied du mur nord de la maison) — trois poivrons repiqués, héliophiles,
       dans l'ombre portée : leur bilan glisse sous zéro (facteur limitant `ombre`), ils
       puisent dans leurs réserves, ternissent (« à bout de forces » en s17) et meurent
-      de faim en s17-s19 [seed 42, n=1] ; le même poivron au soleil tient (bilan +1,5
+      de faim en s18-s20, après la canicule de s16 [seed 42, n=1 ; ailleurs, ils
+      vivent souvent encore vingt semaines plus tard, 6 graines sur 8 essayées] ; le même poivron au soleil tient (bilan +1,5
       à +2 sem/sem). Leur nécromasse reste au pied du mur : un tas de tiges paille
       (~1,9-2,2 de litière `herbace` par plot, ~0,6 après 12 semaines [seed 42, n=1])
       que le geste `composter` ramasse vers un bac posé sur la tuile.

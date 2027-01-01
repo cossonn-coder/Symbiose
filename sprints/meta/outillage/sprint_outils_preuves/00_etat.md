@@ -6,7 +6,7 @@
 | `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | fait, commité (`ababa2e2`) |
 | `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | codé, non commité ; **test d'EX-3 à reprendre** |
 | `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | codé, non commité ; **une suite reste rouge, défaut du jeu (jasmin)** |
-| `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | à faire |
+| `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | codé, non commité |
 | `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | à faire |
 | `06_captures.md` | écran libre, échec bruyant, 16 prises, banc de la pièce, fiche F2 (EX-8, 9, 32) | à faire |
 
@@ -25,6 +25,8 @@ D199 (c), la faune qui dépend de l'ordre des tuiles : défaut du moteur, reste 
 ## Défauts du jeu trouvés
 1. **Le jasmin n'arrive pas toujours en haut de son treillis, et ne passe donc pas sur l'arbre voisin** (tronçon 03, `bancs.test_liane_relais`, laissé rouge). Banc `liane_relais`, treillis de 180 cm comme en jeu, pommier de 3,5 m à 50 cm : le jasmin s'arrête à 174 cm dès la semaine 56 environ et n'en bouge plus jusqu'à la fin des 3 ans, bloqué à son plafond de 80 segments, répartis sur une trentaine de pointes [graine 42]. Il passe sur l'arbre en graines 2026, 1, 2, 5, pas en 42, 7, 3, 4 [8 graines, 3 ans]. Le lierre passe sur les 8. Au sprint Houppier ② il montait à 274 cm [graine 42]. Bascule trouvée en rejouant les commits : `58c4c632` (2026-11-19, plante vivante ②, la vitalité vient du bilan). Le relais lui-même marche : avec un treillis de 150 cm, le jasmin passe en semaine 37 [graine 42]. Au choix de Nico : le réparer (plafond de segments, ou pointes basses élaguées d'abord), ou l'accepter et juger le test en part sur plusieurs graines.
 2. **Un cerisier de 15 ans meurt d'un coup de gel début avril** (trouvé en passant, aucune suite rouge). Banc `nucleation`, semaine 3, gelée tardive à −9,25 °C : « bourgeons et collet gelés », l'arbre entier meurt et rejette de souche. Graines 1 et 5 sur 15 essayées [graines 1 à 13, 42, 2026 ; arbre posé adulte à l'ouverture du banc]. Un vrai cerisier y perdrait ses fleurs, pas sa vie. Cause non cherchée : peut-être l'arbre posé sans endurcissement d'hiver, donc le banc et non le jeu.
+
+3. **L'ombre seule ne tue pas le poivron, il lui faut une canicule** (tronçon 04, les morsures enfin coupées dans le banc). Banc `plante_vivante`, trois poivrons au pied du mur nord, départ semaine 12, 20 semaines : ils meurent de faim graine 42 (canicule en semaine 16) et 101 (canicule en semaine 14), et vivent encore sur les six autres, 7, 2026, 102 à 105, bilan proche de zéro [graine 7, seule lue] ; aucun n'est mort sans canicule, mais 104 et 105 en ont eu et ont survécu [8 graines, une partie chacune]. Même compte au banc `stress_au_bilan`. Avant la réparation, 3 graines sur 8 : la 104 tenait aux morsures. Le banc et le carnet, eux, promettent une mort d'ombre. Au choix de Nico : l'accepter (un poivron à l'ombre végète), ou revoir le poids de l'ombre.
 
 ## Tronçon 01 : ce qui a été codé
 `tools/verif/depot_jetable.py` (neuf), `controle.py`, `garde_testeur.py`, `verdict.py`, `.claude/agents/testeur.md`, gabarit `ex_arrosage.py`. Golden inchangé, `5c8dec87…`.
@@ -111,8 +113,42 @@ Essai de l'outil sur un faux dépôt, délai réduit à 3 s : la rouge, la muett
 - `muette` se juge sur le code, pas sur le texte : un `assert` en commentaire ne compte pas.
 - `diag_morts_field` tourne, mais sa courgette témoin meurt broutée en semaine 11 : son climat de labo ne coupe plus les ravageurs. Non corrigé, à trier.
 
+## Tronçon 04 : ce qui a été codé
+Rien dans `plants/`, `world/`, `fields/`, `sim/`. Golden inchangé, `5c8dec87…`. Aucune exigence livrée, donc aucun patch ; les quatre patches présents s'appliquent encore. `suites.py` : 230 vertes, 1 rouges, 0 muettes, 1 écartées, 644 s [une fois] ; la rouge est `bancs.test_liane_relais`, défaut n° 1
+
+| Point | Fichiers | Ce qui a changé |
+|---|---|---|
+| 1. `sans_herbivorie` (D199 e) | `bancs/base.py`, `tests/bancs/test_sans_herbivorie.py` (neuf) | la seconde porte des morsures est fermée sur l'`eco` du banc : `.get(nom)` rend le champ vivant, mais son `at_plot` dit 0. Neuf mâches infestées à 0,6 : protégées, elles étaient toutes mangées avant, aucune morsure maintenant [graines 42, 7, 2026, 8 semaines]. 18/18 |
+| 2. `secheresse_sable` (D199 f) | `bancs/__init__.py`, `tests/bancs/test_climatique.py` | départ 13, attente 0 ; vérifié par le pont : basilic vivant et signe `secheresse` aux semaines 13 et 14 [graine de l'oracle ; aussi 42, 7, 2026 à la main] |
+| 3. `pluie_continue` (D199 h) | `bancs/climatique.py`, un commentaire de `bancs/__init__.py`, `tests/bancs/test_climatique.py` | `temps_impose` toute l'année ; tick, vent, ciel et annonces contrôlés sur 104 semaines. Avec l'ancien drapeau, le contrôle échoue : vent faux 5, 9 et 10 semaines, ciel 85 à 94 [graines 42, 7, 2026]. Eau du haut à la semaine 12 : 1,1313 et 1,1327, avant comme après [graines 42 et 7, une partie chacune] |
+| 4. `_lignees` (D199) | `tests/test_racines_vivantes.py` | à 20 cm (`ALT_BASE`) au lieu de 0,5, l'arrosage (EX-22) reste au creux ; 38/38 |
+| 5. `test_moutarde_ble` (D210 d) | `tests/bancs/test_moutarde_ble.py` | EX-29 sur son vrai semis, 100 pourpres de plus ; sucres imprimés sans verdict ; 56/56 |
+| 6. `test_croissance` (D97) | `tests/test_croissance.py`, `tests/croissance/` (neuf) | entrée et cinq modules ; 134 vérifications avant, 134 après, sortie identique à la lettre |
+
+**Deux suites ne tenaient que grâce aux morsures** : `test_banc_plante_vivante` et `test_banc_stress_au_bilan`. Le poivron à l'ombre mourait en semaine 19, mordu en cachette ; il meurt en semaine 20, de faim seule [graine 42]. Elles jouent 9 semaines au lieu de 8 et le disent. Ce n'est vrai que sur la graine de la vue : voir « Défauts du jeu trouvés », n° 3. Fichiers du point 1 en plus : ces deux tests, `bancs/plante_vivante.py`, `tests/simserver/tiges.py` et un commentaire de `bancs/__init__.py` (textes seuls).
+
+Les points 1, 2 et 3 touchent `bancs/__init__.py`. Les points 2 et 3 partagent `bancs/__init__.py` et `test_climatique.py` : un seul commit pour 1, 2 et 3, un pour chacun des trois autres.
+
+**Preuve du point 5**, `FAMILLES_SANS_MYCORHIZE` vidé dans une copie : EX-29 échoue sur les trois graines. Pourpres de plus après la moutarde, semis d'EX-29 [une partie par graine] :
+```
+                 42     7    2026   |  graines neuves 101 à 106
+jeu livré      +221  +212  +228   |  +164 +202 +215 +192 +210 +215
+effet coupé     +17    +7    +32   |   +7    0   +9    0  +23  +16
+```
+Le seuil de 100 vient de l'exigence, il n'a pas été réglé ici. « Plus de plantains pourpres » (neuf pieds, serrés) reste vert effet coupé : c'est un contrôle de sens, la preuve est EX-29 et EX-28.
+
+**Point 4, à savoir : le seuil de 5 % en terre arrosée est au bord.** La courte gagne 11 à 12 % de plus sur 42, 7, 2026. Sur huit graines neuves (101 à 108), elle gagne toujours plus, mais deux sont sous les 5 % : 1,046 en 107 et en 108 [une partie chacune]. Au creux, c'était pire : 1,022 en 105, 1,008 en 108, et la profonde gagnait en 107, 0,947. Sur le sable sec, 8 graines neuves sur 8 passent. Seuil laissé tel quel.
+
+À savoir :
+- Première idée écartée au point 1 : rendre `at_plot` nul sur le vrai champ. `peindre_presence` le lit aussi, les bêtes disparaissaient de l'écran.
+- Dans les dix-huit bancs protégés, les plantes gardent maintenant leurs feuilles : au F5, ils ne ressemblent plus tout à fait à ce qu'ils étaient.
+- Commentaires périmés laissés, le tronçon ne touche pas à `sim/` : `sim/weather.py`, `sim/temps_impose.py` et `sim/engine/boucle.py` disent encore que `pluie_continue` pose `pluie_forcee`. Plus aucun banc ne pose ce drapeau ; seul `test_temps_impose` s'en sert.
+- La docstring de `bancs/reseaux.py` dit encore de juger EX-29 à neuf plantains et sur les sucres. À aligner.
+
 ## §REPRISE
-Tronçon 03 codé, à commiter. **EX-6 échouera tant que le jasmin n'est pas tranché** (défaut n° 1) : `suites.py` sort à 1 pour cette seule suite. Ensuite le 04.
+Tronçon 04 codé, à commiter. Ensuite le 05.
+
+Tronçon 03 commité (`9f11b801`). **EX-6 échouera tant que le jasmin n'est pas tranché** (défaut n° 1) : `suites.py` sort à 1 pour cette seule suite. Ensuite le 04.
 
 Tronçon 02 commité (`9a557c9e`). Le test d'EX-3 reste à reprendre par un testeur.
 

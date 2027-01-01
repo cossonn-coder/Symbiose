@@ -33,7 +33,7 @@ def test_tiges_herbace():
     snap = s.send(cmd="snapshot")["snapshot"]
     check("au départ : trois poivrons vivants à l'ombre", len(_poivrons(snap)) == 3,
           len(_poivrons(snap)))
-    for _ in range(20):                    # mort mesurée en s17-s19 (départ s12) [seed 42]
+    for _ in range(20):                    # mort mesurée en s18-s20 (départ s12) [seed 42]
         snap = s.send(cmd="step_week")["snapshot"]
         if not _poivrons(snap):
             break

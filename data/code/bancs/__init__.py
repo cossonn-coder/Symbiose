@@ -162,7 +162,7 @@ BANC_POST_INIT = {"palette_gestes": _palette_gestes.post_init,
                   "chemin_falaise": _franchissements.post_init_falaise,
                   # `rivieres_confluence` (D157 ⑤) : rivières nord + est, forêt, friche.
                   "rivieres_confluence": _confluence.post_init,
-                  # `pluie_continue` (D111 ①e) : pose `pluie_forcee` → pluie chaque
+                  # `pluie_continue` (D111 ①e) : impose la pluie (`temps_impose`) chaque
                   # semaine (banc de TEST ; jamais en jeu, D-pluie).
                   "pluie_continue": pluie_continue_post_init,
                   # `nucleation` (zoochorie ⑦) : pose une hêtraie au nord (apport geai).
@@ -241,6 +241,9 @@ BANC_SEED = {"effondrement": 12345}
 # pour lire chaque PORT habillé (le banc n'observe PAS le rythme phénologique).
 BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
                     "foret_ports": 20,
+                    # `secheresse_sable` (D199 f) : début d'été, comme son oracle ; semaine 1,
+                    # le basilic gèle avant d'avoir soif.
+                    "secheresse_sable": 13,
                     # `lignees` (D139 ④) : fin de printemps (≈ fin mai) ; avec les 12
                     # semaines de warmup du F5, on arrive en fin d'été (S22), pieds en
                     # fleurs et en fruits : hauteurs et floraisons se comparent.
@@ -280,7 +283,7 @@ BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
                     "caracteres_vivants": 10,
                     # `plante_vivante` (D140 G ⑥) : début juin, végétation pleine ; sans
                     # warmup (③) la vue ouvre en s12 — consoudes broutées à 0,2, poivrons
-                    # à l'ombre morts en s17-s19 [seed 42, n=1].
+                    # à l'ombre morts en s18-s20 [seed 42, n=1].
                     "plante_vivante": 12,
                     # `stress_au_bilan` (D140 G ⑤) : même départ que `plante_vivante`
                     # (début juin, le poivron à l'ombre y meurt de faim), sans warmup.
@@ -307,6 +310,9 @@ BANC_WEEK_DEPART = {"grimpantes": 9, "luxuriance": 9, "diversite_fondatrice": 9,
 # posé par la fabrique (consoudes broutées à 0,2 de feuillage) ; une semaine de warmup
 # les montrait déjà refaites à 0,35 (refeuillaison ≤ 0,15/sem, `sim/bilan.py`).
 BANC_WARMUP = {"niche_thermique": 2, "plante_vivante": 0, "stress_au_bilan": 0,
+               # `secheresse_sable` (D199 f) : la soif se voit à l'ouverture ; douze semaines
+               # plus tard, la pluie l'a effacée.
+               "secheresse_sable": 0,
                # `depart_jardin` (⑥) : la vue ouvre AVANT la gelée — on voit geler.
                "depart_jardin": 0,
                # sous-sol commun ⑤ : on épand avant que rien ne bouge, on voit lever.
