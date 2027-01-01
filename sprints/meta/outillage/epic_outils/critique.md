@@ -1,0 +1,18 @@
+# Critique des conceptions (2027-01-01)
+Faite en comparant les dossiers au code. « → » dit ce qu'on en fait.
+
+1. **Mémoire : la hausse inexpliquée a une cause trouvée.** `detect_conflicts` (`world/tile.py`) ajoute des conflits entre plantes, `sim/engine/mortalite.py` les marque `resolved` « pour qu'ils soient élaguables », mais rien ne les élague. Chacun retient ses plantes, mortes comprises. Chiffres : plus bas. → les retirer une fois réglés.
+2. **Le journal de l'automate est relu** par son rapport (les impasses) et par l'onglet des objectifs : le couper net fausserait ces deux écrans. → garder un résumé par année des entrées retirées, et vérifier que les deux écrans ne changent pas.
+3. **F12 : la porte existante ne suffit pas.** `sim/temps_impose.py` connaît six temps, choisis pour toute l'année à l'ouverture. Il manque neige, grêle et orage, l'intensité, un changement en cours de partie, et les quatre curseurs : température, air, vent, pluie sont calculés à des endroits différents (`sim/weather.py`, `sim/wind.py`). → un tronçon à part, avec un test qui vérifie que TOUS les lecteurs voient le temps commandé.
+4. **F12 : l'effet n'est pas immédiat.** Le moteur avance d'une semaine à la fois : le ciel change tout de suite, la terre à la semaine suivante. → le dire à l'écran, et l'écrire dans UC-5.
+5. **F12 et la maîtrise** : DEC-24.
+6. **Essais, courrier et `/feedback` n'avaient pas de dossier**, alors que DEC-5, DEC-9 et DEC-10 les mettent dans l'epic. → dossier 08, DEC-22, et un use case à ajouter.
+7. **Automate : épargner les arbres change le jeu de Nico**, pas seulement les essais, car il joue avec. → DEC-23.
+8. **Le journal des plantes hériterait de deux défauts** vus par Nico (D213) : une bête « nourriture rare » qui dit se plaire ; « Chêne me prend la lumière » sans « Le ». Et `besoins_plante` dit « soif » trop tard (D201 c). → les corriger avec le journal, sinon il ment.
+9. **Mener seul : ce thème ne se teste pas dans le jeu.** Le testeur ne peut pas juger un skill. → exigences jouées sur de faux epics jetables : un sprint bloqué, un agent figé, une VM redémarrée.
+10. **Redémarrage de la VM** (D203 b) : rien ne relance l'epic, aucune option écrite. → au minimum prévenir par ntfy ; la relance automatique est à chiffrer.
+11. **Sans dossier, à rattacher** : D97 et D210 (d) aux preuves ; D36 (b) aux essais, mesure seule.
+12. **Graines** : rien à redire sur la nature. Une graine affaiblie attend en terre au lieu de mourir aussitôt : c'est voulu, une graine plantée ne se périme pas aujourd'hui.
+
+## Mémoire : mesure
+En cours : dix ans, jardin `full`, graine 42, sans automate, avec et sans les conflits réglés.

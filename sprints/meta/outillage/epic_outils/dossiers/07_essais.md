@@ -36,3 +36,13 @@ Des parties d'essai qui disent vrai, et un orage quand on en a besoin.
 - **État** : prise le 2027-01-01
 - **Ses mots** : « on s'en sert pour tester mais un joueur avec une maîtrise transcendantale de tout ce qui est associé pourra le débloquer. ça a l'air très fun comme option et il faut laisser des voies aux joueurs pour s'amuser de cette façon quand ils ont suffisamment maîtrisé le jeu ».
 - **Suite** : ici, l'outil d'essai seul, fermé au joueur. Son déblocage et la forme qu'il prend en jeu se conçoivent avec l'epic « Le temps et l'eau ».
+
+### DEC-23 — L'automate laisse vivre les jeunes arbres venus seuls
+- **État** : à prendre
+- **Pourquoi** : aujourd'hui il arrache tout ce qui n'a pas été planté. S'il épargne les arbres, les parties avec automate en auront plus, et leur ombre gagnera sur les cultures.
+- **Conseil** : épargner tous les ligneux et les jeunes des espèces posées, arracher encore les herbes. Si les arbres deviennent trop nombreux, l'epic Équilibre le verra enfin (D207).
+
+### DEC-24 — Un temps commandé par F12 ne fait pas monter la maîtrise
+- **État** : à prendre
+- **Pourquoi** : sinon vingt orages commandés donneraient la maîtrise du temps, qui est justement ce qui débloque F12 (DEC-18).
+- **Conseil** : le jardin vit ce temps pour de vrai, le carnet le note « temps commandé », mais la maîtrise liée au temps n'en gagne rien.

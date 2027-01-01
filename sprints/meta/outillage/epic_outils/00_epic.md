@@ -42,5 +42,8 @@ Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a deman
 **Les sept dossiers sont écrits.** Pris par Claude, sans effet en jeu : DEC-15, DEC-16.
 DEC-14 prise : F12 agit sur le vrai jardin, tous les événements.
 DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
-**DEC-19 à DEC-21 prises** le 2027-01-01 (réponses par ntfy, texte des questions compris ; durées des graines). Plus aucune question ouverte.
-**Ensuite** : critique, `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, récit, accord.
+**DEC-19 à DEC-21 prises** le 2027-01-01 (réponses par ntfy, texte des questions compris ; durées des graines).
+**Critique faite** : `critique.md`, douze points ; dossier 08 ajouté (essais et courrier, sans dossier jusque-là).
+**Attendu de Nico**, posé le 2027-01-01 dans la conversation et par ntfy : DEC-22 (courrier), DEC-23 (jeunes arbres et automate), DEC-24 (F12 et maîtrise).
+**En route** : mesure de la mémoire sur dix ans, avec et sans les conflits réglés ; résultat à écrire dans `critique.md` et `dossiers/06_memoire.md`.
+**Ensuite** : reporter les points de la critique dans les dossiers et les use cases (un de plus, essais et courrier), `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, page à republier (`page/presentation.html`), récit, accord.
