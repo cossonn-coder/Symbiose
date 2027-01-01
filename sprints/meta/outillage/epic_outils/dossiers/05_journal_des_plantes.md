@@ -27,3 +27,7 @@ Manger un psilocybe ouvre un journal : qui parle, où, et ce qu'il ressent.
 ### DEC-11 — Le journal montre tout le jardin cette semaine, une ligne par plante
 - **État** : prise le 2027-01-01
 - **Détail** : nom, place, ressenti, depuis quand ; les plus mal en point d'abord ; un bouton pour copier, un pour envoyer la page à Claude.
+
+### DEC-29 — Choix technique pris par Claude : « depuis quand » se note chaque semaine, sans chercher le coupable
+- **État** : prise le 2027-01-01
+- **Pourquoi** : faire parler tout le jardin coûte 31 à 41 ms pour une semaine de 505 à 525 ms [157, 160 et 155 plantes, graines 42, 7, 2026, une partie chacune, VM]. On note donc les seuls besoins ; le nom du voisin en cause se cherche à l'ouverture du journal. Si c'est encore trop, une plante sur quatre par semaine, et le journal écrit « depuis environ ».

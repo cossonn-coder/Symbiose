@@ -54,3 +54,11 @@ Des parties d'essai qui disent vrai, et un orage quand on en a besoin.
 - **Ses mots** : « ça permetterait de tester les maitrises qui sont difficiles à tester quand meme. comme outil de testeur oui ».
 - **Écarté** : ne rien compter, le conseil de Claude.
 - **Suite** : quand F12 deviendra un pouvoir du joueur (DEC-18), la question se repose dans l'epic « Le temps et l'eau » : il ne doit pas servir à gagner la maîtrise qui le débloque.
+
+### DEC-27 — Choix technique pris par Claude : F12 commande le temps seulement si la partie est ouverte en mode d'essai
+- **État** : prise le 2027-01-01
+- **Détail** : un réglage « Commander le temps (essai) », à côté de « Vigueur infinie (test) », allumé pour l'instant, à éteindre avant la sortie de l'alpha. L'ancien défilé passe sur Maj+F12.
+
+### DEC-28 — Choix technique pris par Claude : une neige commandée amène le froid
+- **État** : prise le 2027-01-01
+- **Pourquoi** : essayée en juin, la neige blanchit le sol avec un air à 15,6 °C [graine 2026, une partie ; 15,7 pour 42 et 7]. Sans curseur de température, l'air descend donc à −3 °C au plus. Un curseur réglé à la main prime.

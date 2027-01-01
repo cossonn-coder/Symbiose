@@ -82,7 +82,7 @@ dans la carte : leur nom est déductible du dossier.
 | `amorce/` | `amorce_conception_automate.md`, `audit_champs.md`, `brief_champs_conception.md`, `brief_claude.md`, `brief_claude_web.md` |
 | `calibrage/` | `conception_bugs_emergence.md`, `conception_calibration_realiste.md`, `conception_completude_ecosysteme.md` |
 | `agent/` | `deepseek_protocol.md` *(protocole de délégation, tronçon ⑥ — pointeur en tête de `CLAUDE.md`)*, `note_test_delegation_20260722.md` *(1ᵉʳ test grandeur nature du protocole)* |
-| `outillage/` | `conception_rapport_perf.md` *(D147 : rapport perf recentré + planche ancien ↔ splats)* · `conception_rapport_gels.md` *(D154 : attribuer les gels du rapport C)* · `conception_epic_scrummaster.md` *(D196 : epic, scrummaster, vérification indépendante)* |
+| `outillage/` | `conception_rapport_perf.md` *(D147 : rapport perf recentré + planche ancien ↔ splats)* · `conception_rapport_gels.md` *(D154 : attribuer les gels du rapport C)* · `conception_epic_scrummaster.md` *(D196 : epic, scrummaster, vérification indépendante)* · `conception_essais_courrier.md` *(essais en jeu, lettres, `/feedback`)* |
 
 ### `champs/` — champs de simulation
 
@@ -91,7 +91,7 @@ dans la carte : leur nom est déductible du dossier.
 | `sol/` | `conception_decomposition_compost.md`, `conception_epaisseur_sol.md`, `conception_sol_nutriments_npk.md`, `conception_sol_ph.md`, `conception_sol_structure.md`, `etude_sol_vivant.md`, `etude_physicochimie_sol.md`, `etude_sous_sol_racines_mycelium.md` ; epic Sous-sol : `conception_sous_sol_commun.md`, `conception_trois_profondeurs.md`, `conception_nourriture_racines.md`, `conception_reseaux_fongiques.md`, `conception_lire_sous_terre.md` ; `conception_trou_de_beche.md` |
 | `lumiere/` | `conception_eclairement.md` *(extrait au ④ — cf. §5.3)*, `conception_maison_ombre.md` |
 | `eau/` | `conception_hydrologie_marecage.md`, `conception_eau_du_sol.md` |
-| `climat/` | `conception_calendrier_unique.md`, `conception_meteo.md`, `conception_meteo_champs.md`, `conception_thermique_microclimat.md`, `conception_vent_evapotranspiration.md` |
+| `climat/` | `conception_calendrier_unique.md`, `conception_temps_commande.md` *(F12)*, `conception_meteo.md`, `conception_meteo_champs.md`, `conception_thermique_microclimat.md`, `conception_vent_evapotranspiration.md` |
 | `peripherie/` | `conception_peripherie.md` |
 | `topologie/` | `etude_geologie_erosion.md` *(D158 : relief, géologie et érosion depuis la graine)* |
 
@@ -132,7 +132,7 @@ dans la carte : leur nom est déductible du dossier.
 
 | Thème | Documents |
 |---|---|
-| `voix/` | `conception_voix_narratives.md`, `conception_voix_narratives_ui.md` |
+| `voix/` | `conception_voix_narratives.md`, `conception_voix_narratives_ui.md`, `conception_journal_plantes.md` *(psilocybe)* |
 | `semiologie/` | `conception_semiologie_foliaire.md`, `conception_semiologie_visuelle.md` |
 | `ledger/` | *(vide — se remplit au fil de l'eau)* |
 

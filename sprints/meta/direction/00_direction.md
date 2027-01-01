@@ -6,7 +6,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Elle est finie quand tous les chantiers ci-dessous le sont, le 12 compris (DEC-7 de l'epic outils).
 
 ## §REPRISE
-Epic outils : conception accordée par Nico le 2027-01-01 ; kickoffs écrits pour trois sprints sur six. Aucun codeur en route. Prochain geste : son §REPRISE ; garder une écoute ntfy.
+Epic outils : conception accordée par Nico le 2027-01-01 ; les six sprints sont écrits, rien n'est codé. Aucun codeur en route. Prochain geste : son §REPRISE ; garder une écoute ntfy.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -40,6 +40,7 @@ Epic outils : conception accordée par Nico le 2027-01-01 ; kickoffs écrits pou
 | 3 | 5 Génétique | Le moteur sait combien de fruits et quels brins restent ; rendement et repousse peuvent y lire les gènes. |
 | 2 | 7 Temps et eau | F12 commande le temps du vrai jardin (essai), et y fait monter la maîtrise : à revoir quand le joueur pourra l'avoir (DEC-24). À concevoir là : un joueur transcendant dans tout ce qui touche au temps le débloque, sous une forme qui tienne dans le jeu (DEC-18 de l'epic outils). |
 | 2 | tous | D203 change la façon de mener un epic : le finir avant d'en ouvrir un autre. |
+| 2 | 12 Sortie de l'alpha | Éteindre les réglages d'essai « Commander le temps » et « Vigueur infinie ». Garder dans la sauvegarde la liste des temps commandés. |
 | 2 | 8 Équilibre | L'automate arrache les jeunes arbres (D170) : à corriger avant, sinon ses parties d'essai mentent. |
 | 5 | 6 Arbres | La taille des branches doit venir des gènes : ne pas figer deux fois la forme d'un arbre. |
 | étude du 2027-01-01 (demande de Nico) | 10 Faune, et les autres | [`mecaniques_atlas.md`](mecaniques_atlas.md) : capacité d'un habitat (le besoin le plus rare limite, chaque bête a son territoire) et 17 idées rangées par epic. Propositions. **Dit par Nico le 2027-01-01** : « c'est ok de voir moins de bêtes à l'écran surtout que l'animation prendra des ressources ». Le reste se tranche à l'ouverture de l'epic. |
