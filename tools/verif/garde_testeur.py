@@ -16,7 +16,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 PONT = r"data/code/tools/(sim_server|simserver/version)\.py"
 # Dans le dépôt, le testeur ne lit que cela…
-LISIBLE = re.compile(rf"^({PONT}|CLAUDE\.md|tools/verif/.*|tools/capture_vm\.sh"
+LISIBLE = re.compile(rf"^({PONT}|CLAUDE\.md|tools/verif/.*|tools/(capture_vm|perf_vm|lib_vm_godot)\.sh"
                      r"|\.claude/skills/(epic/gabarits|verifier)/.*"
                      r"|(.*/)?epic_\w+/(01_cahier_des_charges\.md|02_exigences\.md|verif(/.*)?))$")
 # … et n'écrit que là.

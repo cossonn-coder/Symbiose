@@ -32,14 +32,30 @@ def moteur_vise():
     return p.parse_args().moteur
 
 
-def rendre(ex, verdict, mesure, graines):
-    """Un verdict, avec sa mesure et ses graines : jamais « passe » sans mesure."""
+def racine_visee():
+    """La racine du dépôt visé : un test y trouve l'outil à lancer,
+    `racine_visee() / "tools/verif/verdict.py"`."""
+    return Path(moteur_vise()).resolve().parents[1]
+
+
+def graines_visees(*graines):
+    """Les graines de l'exigence, plus la graine neuve de la vérification s'il y en a une."""
+    neuve = os.environ.get("SYMBIOSE_GRAINE_NEUVE")
+    return graines + (int(neuve),) if neuve and int(neuve) not in graines else graines
+
+
+def rendre(ex, verdict, mesure, graines, monde=None, forces=None):
+    """Un verdict, avec sa mesure et ses graines : jamais « passe » sans mesure.
+
+    `monde` : le monde joué (« full », « sans monde »…). `forces` : les valeurs que le test a
+    imposées au jeu, « aucune » sinon. Toujours passer les deux."""
     if verdict not in VERDICTS:
         raise ValueError(f"{ex} : verdict inconnu {verdict!r}, attendu {VERDICTS}")
     if not str(mesure).strip() or not list(graines):
         raise ValueError(f"{ex} : verdict sans mesure ou sans graine")
     print(json.dumps({"ex": ex, "verdict": verdict, "mesure": str(mesure),
-                      "graines": list(graines)}, ensure_ascii=False), flush=True)
+                      "graines": list(graines), "monde": monde, "forces": forces},
+                     ensure_ascii=False), flush=True)
 
 
 def _lancer(test, moteur):

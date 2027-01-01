@@ -7,6 +7,7 @@ from client_pont import jouer_graines, relire
 from verdict import moteur_vise, rendre
 
 GRAINES = (42, 7)
+MONDE = "full"
 SEMAINES = 4
 TUILE, X_CM, Y_CM = "E", 275, 375
 GESTES = {0: [{"cmd": "saisir_outil", "outil": "arrosoir"},
@@ -14,7 +15,7 @@ GESTES = {0: [{"cmd": "saisir_outil", "outil": "arrosoir"},
                "target": {"tile": TUILE, "x_cm": X_CM, "y_cm": Y_CM}}]}
 
 moteur = moteur_vise()
-commun = dict(semaines=SEMAINES, champs=("humidite",), moteur=moteur)
+commun = dict(semaines=SEMAINES, monde=MONDE, champs=("humidite",), moteur=moteur)
 temoins = jouer_graines(GRAINES, **commun)
 arroses = jouer_graines(GRAINES, gestes=GESTES, **commun)
 
@@ -35,10 +36,11 @@ for g in GRAINES:
 
 if refus:   # le geste n'a pas eu lieu : on n'a rien mesuré, on ne conclut pas
     for ex in ("EX-1", "EX-2"):
-        rendre(ex, "non observable", f"geste refusé : {refus[0]}", GRAINES)
+        rendre(ex, "non observable", f"geste refusé : {refus[0]}", GRAINES, MONDE, "aucune")
 else:
     rendre("EX-1", "passe" if min(vises) >= 0.4 and max(ailleurs) < 0.001 else "échoue",
            f"écart le plus faible {min(vises):.3f} [n=2 graines], "
-           f"ailleurs au plus {max(ailleurs):.4f} [n=2 graines]", GRAINES)
+           f"ailleurs au plus {max(ailleurs):.4f} [n=2 graines]", GRAINES, MONDE, "aucune")
     rendre("EX-2", "passe" if min(restes) >= 0.2 else "échoue",
-           f"écart restant le plus faible {min(restes):.3f} [n=2 graines], seuil 0,2", GRAINES)
+           f"écart restant le plus faible {min(restes):.3f} [n=2 graines], seuil 0,2", GRAINES,
+           MONDE, "aucune")

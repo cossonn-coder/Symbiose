@@ -53,6 +53,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
 |---|---|
+| Le test d'exemple `ex_arrosage.py` échoue sur le jeu actuel : arroser n'ajoute rien, la parcelle est déjà gorgée d'eau à l'ouverture (écart 0,000 [graines 42 et 7]) ; cause non cherchée | à trier au tri du sprint (mission 4) |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -61,7 +62,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
 |---|---|---|---|---|
-| sprint_outils_preuves ① | 57 | | 63 | |
+| sprint_outils_preuves ① | 57 | 59 | 63 | 64 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -86,7 +87,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Kickoffs écrits, tous, le 2027-01-01** : six sprints, vingt-sept tronçons. Chaque sprint a ses outils dans « Interfaces des outils » de `02_exigences.md` : le testeur écrit ses tests dessus.
 **Essayé avant d'écrire les trois derniers** : neige, orage et grêle commandés (EX-29 lit maintenant le manteau, pas le givre, qui reste à zéro ; seuil inchangé) ; aucune plante flétrie ne dit « soif » (4, 13 et 19 plantes [graines 2026, 42, 7, une partie chacune]). DEC-27 à DEC-29, techniques, prises par Claude.
 **Prochain geste** : étape 3, commencée le 2027-01-01 à 19:10.
-1. `sprint_outils_preuves` 01 SEUL (DEC-25) : codeur en route. Arbre sale ici = son travail, à faire finir par un codeur neuf.
-2. Ligne de base de l'epic : `/verifier outils`.
+1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
+2. Ligne de base de l'epic, `/verifier outils` : testeur en route. `verif/` inachevé = un testeur neuf le complète.
 3. Scrummaster mission 3 sur les tronçons 02 à 06, puis les coder, puis les autres sprints.
 À chaque reprise, relancer l'écoute ntfy.

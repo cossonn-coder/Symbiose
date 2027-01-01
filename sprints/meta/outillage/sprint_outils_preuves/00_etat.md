@@ -3,7 +3,7 @@
 
 | Tronçon | Quoi | État |
 |---|---|---|
-| `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | à faire |
+| `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | codé le 2027-01-01, à relire et commiter |
 | `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | à faire |
 | `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | à faire |
 | `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | à faire |
@@ -25,5 +25,37 @@ D199 (c), la faune qui dépend de l'ordre des tuiles : défaut du moteur, reste 
 ## Défauts du jeu trouvés
 Aucun à ce jour.
 
+## Tronçon 01 : ce qui a été codé
+`tools/verif/depot_jetable.py` (neuf), `controle.py`, `garde_testeur.py`, `verdict.py`, `.claude/agents/testeur.md`, gabarit `ex_arrosage.py`. Golden inchangé, `5c8dec87…`.
+
+Écarts au kickoff :
+- **Deux commits dans le dépôt jetable, pas un** : la ligne « Départ » doit citer un commit qui existe (`releve_epic.py`, puis `preparer.py` au 02), et un commit ne peut pas contenir sa propre empreinte. Le premier est le jeu de départ, le second l'epic.
+- **Rien d'ajouté pour les `.sh`** dans `controle.py` : il ne refusait déjà pas `tools/capture_vm.sh` ni `tools/perf_vm.sh`. Les fichiers `.sh` d'un `verif/` suivent la même règle que les `.py`.
+- `tests/ex_a.py` et `verif/ex_a.py` restent refusés : seul le nom nu passe.
+
+À savoir pour la suite :
+- Lancé depuis la vraie racine, `verdict.py` vise le vrai jeu : sur un dépôt jetable, lancer sa copie (`cwd` = le dépôt) ou donner `--moteur`. Écrit dans la docstring.
+- `depot_jetable` met tous les sprints « à faire », sans « Dépend de ». Pour EX-10, EX-12 et EX-28, le test réécrit `00_epic.md` après coup.
+- **Le gabarit `ex_arrosage.py` ne passe plus sur le jeu d'aujourd'hui**, déjà avant ce tronçon (même sortie avec les fichiers de HEAD) : EX-1 et EX-2 échouent, écart d'humidité 0,000 [graines 42 et 7]. Le geste est accepté (« arrosé au pied, la terre boit », 15 de Vigueur) ; la parcelle visée est déjà à 2,21 d'humidité à l'ouverture [graine 42]. Cause non cherchée : terre déjà pleine, ou `humidite` qui ne dit plus l'eau versée. Non corrigé, à trier : le testeur s'en sert d'exemple.
+
+Essais à la main :
+```
+controle.py   permis : tools/verif/verdict.py · ex_bon.py · tools/capture_vm.sh · tools/perf_vm.sh · import depot_jetable
+              refusé : data/code/sim/eau.py · "tools/verif/verdict.py data/code/sim/eau.py" · sim/eau.py · eau.py
+                       tests/ex_a.py · data/code/tools/verif/x.py · tools/verif/../../data/code/sim/eau.py · tools/splat/x.py
+garde         24 autres cas essayés, identiques avant et après ; seuls changés, en lecture : tools/perf_vm.sh, tools/lib_vm_godot.sh
+              toujours refusés : leur écriture, data/code/sim/eau.py, 00_epic.md, 00_etat.md, coupures/, git, grep -r
+              permis : python3 -B tools/verif/verdict.py <epic> --sprint S --base
+graines       (42, 7) ; avec SYMBIOSE_GRAINE_NEUVE=1234 : (42, 7, 1234) ; avec 7 : (42, 7)
+faux epic     contrôle exigences : conforme ; contrôle imports : conforme
+epic_outils   contrôle exigences : conforme
+verdict.py    faux epic de deux sprints, sortie identique à celle de HEAD : sans option, --sprint sprint_un, --base
+| Exigence | Genre | Verdict | Mesure | Graines |
+| EX-1 — L'effet est là | nouveauté | passe | effet 1 | 42 |
+| EX-2 — Reste vert | non-régression | passe | effet 1 | 42 |
+patch de couper_effet() appliqué : EX-1 échoue, effet 0, sortie 1
+refus         dossier non vide ; nom de test « ../x.py »
+```
+
 ## §REPRISE
-Rien n'est codé. Prochain geste : tronçon 01, puis la ligne de base de l'epic, puis 02.
+Tronçon 01 codé, non commité. Prochain geste : le commiter, puis la ligne de base de l'epic (`/verifier outils`), puis 02.

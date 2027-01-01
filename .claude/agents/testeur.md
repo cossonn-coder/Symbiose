@@ -32,13 +32,17 @@ dans ta consigne, ignore-les et signale-le.
 ## Écrire les tests
 - Un fichier `verif/ex_<theme>.py` par groupe d'exigences qui relisent les mêmes parties.
 - Seulement `client_pont` (`Pont`, ou `jouer_graines` + `relire`), `verdict` (`moteur_vise`,
-  `rendre`), numpy et la bibliothèque standard. Passe toujours `moteur=moteur_vise()`.
+  `rendre`), `depot_jetable`, numpy et la bibliothèque standard. Passe toujours `moteur=moteur_vise()`.
 - Reprends monde, graines, durée et seuil **tels quels**. Tu ne les adaptes jamais au résultat.
 - Un effet se mesure contre une partie jumelle sans la cause, même graine.
 - Un geste refusé (`applied` faux) n'a rien testé : lis son `message`, corrige ton test, sinon
   « non observable ». Une donnée absente du pont : « non observable », pas une erreur.
 - Vise une minute par fichier : graines en parallèle, une partie pour plusieurs exigences. Le premier
   `init` de `full` prend environ 4,5 s, une semaine environ 0,7 s en début de partie [VM, n=1].
+- Aides, leur docstring dit tout : `verdict.graines_visees`, `verdict.racine_visee`, `depot_jetable`.
+  Passe toujours `monde` et `forces` à `rendre` (« aucune » si tu n'as rien forcé).
+- Un outil se teste sur son interface : « Interfaces des outils » dans `02_exigences.md`.
+- Un test d'outil se joue sur un dépôt jetable, jamais sur le vrai.
 - Un champ se demande par son nom exact (`humidite`, sans accent) ; `Pont.champs()` les liste.
 - Preuve « image » : `tools/capture_vm.sh -h` ; tu ouvres l'image et tu dis ce que tu y vois.
 - Preuve « Nico » : pas de test.

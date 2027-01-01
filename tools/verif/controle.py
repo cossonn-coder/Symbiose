@@ -23,12 +23,20 @@ from exigences import ids, lire_epic   # noqa: E402
 # On liste ce qui est PERMIS plutôt que ce qui est interdit : un nouveau paquet du moteur
 # est ainsi refusé sans qu'on ait à penser à l'ajouter ici.
 PERMIS = (set(sys.stdlib_module_names) - {"importlib", "runpy", "inspect", "pkgutil"}
-          | {"client_pont", "verdict", "exigences", "numpy", "PIL"})
+          | {"client_pont", "verdict", "depot_jetable", "exigences", "numpy", "PIL"})
 MOTEUR = {"plants", "world", "fields", "sim", "bancs", "tests", "simserver"}
 APPELS_INTERDITS = {"exec", "eval", "__import__"}
 # Un chemin de source. « fields » ou « plants » SEULS restent permis : ce sont aussi une
 # commande et une clé du pont.
 SOURCE = re.compile(rf"\b({'|'.join(sorted(MOTEUR))})/|data/code/|\.py\b")
+# Sauf nos outils, qu'un test a le droit de LANCER (DEC-25), et un nom de test seul. Les
+# `.sh` de `tools/` ne sont pas dans SOURCE : rien à permettre pour eux.
+OUTIL = re.compile(r"(?<![\w.-])tools/verif/\w+\.py\b|(?<![\w./-])ex_\w+\.py\b")
+
+
+def _chemin_de_source(texte):
+    """On retire d'abord les chemins permis : ils ne cachent pas un interdit à côté."""
+    return SOURCE.search(OUTIL.sub(" ", texte))
 
 
 def _docstrings(arbre):
@@ -52,7 +60,7 @@ def fautes_python(source, voisins=frozenset()):
         if isinstance(n, ast.Call) and getattr(n.func, "id", None) in APPELS_INTERDITS:
             fautes.append(f"ligne {n.lineno} : appel interdit « {n.func.id} »")
         if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs \
-                and SOURCE.search(n.value):
+                and _chemin_de_source(n.value):
             fautes.append(f"ligne {n.lineno} : chemin de source « {n.value[:80]} »")
     return fautes
 
@@ -68,7 +76,7 @@ def controle_imports(epic):
             fautes += [f"{rel}, {x}" for x in fautes_python(f.read_text("utf-8"), voisins)]
         elif f.suffix == ".sh":
             fautes += [f"{rel}, ligne {i} : chemin de source" for i, li in
-                       enumerate(f.read_text("utf-8").splitlines(), 1) if SOURCE.search(li)]
+                       enumerate(f.read_text("utf-8").splitlines(), 1) if _chemin_de_source(li)]
     return fautes
 
 
