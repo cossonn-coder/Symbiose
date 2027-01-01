@@ -15,7 +15,7 @@ Jardin `full` ouvert par le pont, 52 semaines, puis `final_digest` de `tests/tes
 34 s de calcul. Le premier effet est donc l'exemple d'EX-7.
 
 ## À faire
-1. **`data/code/tests/test_golden_jardin.py`**, référence dans `golden_jardin_hash.txt`, `--capture` comme l'ancien. Monde par `SimServer` (`init` `full`, graine 42), 52 `step_week` ; empreinte : le journal de chaque semaine, puis `final_digest`, importé, pas recopié. Vérifier que le journal est lisible par ce chemin ; sinon l'état final de quatre semaines (13, 26, 39, 52). Aucun `id()`, aucune durée ni mesure de mémoire dans l'empreinte : lancer deux fois, en deux processus.
+1. **`data/code/tests/test_golden_jardin.py`**, référence dans `golden_jardin_hash.txt`, `--capture` comme l'ancien. Monde par `SimServer` (`init` `full`, graine 42), 52 `step_week` ; empreinte : `final_digest`, importé, pas recopié, aux semaines 13, 26, 39 et 52. Le journal de chaque semaine n'est pas lisible par ce chemin (vérifié) : `cmd_step_week` vide `game_state["log"]` avant de répondre. L'empreinte `93ce1a67…` du tableau, prise à la seule semaine 52, ne sera donc pas celle du fichier. Aucun `id()`, aucune durée ni mesure de mémoire dans l'empreinte : lancer deux fois, en deux processus.
 2. **`tools/verif/references.py`** : les deux empreintes d'un coup, sur le jeu ou sur une copie coupée. Réutiliser la copie et l'application de patch du tronçon 02 (`coupure.py`). Coupure livrée : `tools/verif/coupures/perchoir_sous_arbre.patch`.
 3. **Règle d'usage**, dans `CLAUDE.md` « Source de vérité », `/sprint-auto` §2a et `/refactor` :
    - l'ancienne reste seule soumise à « re-figeage annoncé » ;

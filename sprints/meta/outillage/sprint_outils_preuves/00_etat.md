@@ -3,7 +3,7 @@
 
 | Tronçon | Quoi | État |
 |---|---|---|
-| `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | codé le 2027-01-01, à relire et commiter |
+| `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | fait, commité (`ababa2e2`) |
 | `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | à faire |
 | `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | à faire |
 | `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | à faire |
@@ -58,4 +58,6 @@ refus         dossier non vide ; nom de test « ../x.py »
 ```
 
 ## §REPRISE
-Tronçon 01 codé, non commité. Prochain geste : le commiter, puis la ligne de base de l'epic (`/verifier outils`), puis 02.
+Tronçon 01 fait et commité (`ababa2e2`). Ligne de base de l'epic faite et conforme (`../epic_outils/verif/verdicts_2027-01-01_base.md`). Kickoffs 02 à 06 relus par le scrummaster le 2027-01-01, corrigés sur le comment seulement. Prochain geste : 02.
+
+À savoir, de la ligne de base : deux captures lancées à la même seconde réussissent déjà toutes les deux ; la faute d'EX-8 se voit quand l'une finit avant l'autre (7 images sur 40, sortie 0) [n=1]. Essayer le 06 ainsi.

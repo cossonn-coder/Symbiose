@@ -3,7 +3,7 @@ Lire `00_etat.md` et « Interfaces des outils » dans `epic_outils/02_exigences.
 
 ## 1. L'outil `tools/verif/suites.py`
 - Il trouve `data/code/tests/test_*.py` et `tests/bancs/test_*.py`, et lance chacun en `python3 -B -m tests.<nom>` ou `tests.bancs.<nom>`, depuis `data/code`, 8 à la fois. Jamais `test_epaisseur_500ans` : il le liste comme « écarté (Nico) », sans option pour le lancer.
-- Rouge : sortie différente de 0, délai dépassé (600 s), ou suite muette, c'est-à-dire sans `assert`, `check(`, `raise` ni `sys.exit` dans son fichier et ses modules voisins (`tests/peripherie/` et pareils sont appelés par leur entrée).
+- Rouge : sortie différente de 0 ou délai dépassé (600 s). Muette, comptée à part et aussi grave : sans `assert`, `check(`, `raise` ni `sys.exit` dans son fichier et ses modules voisins (`tests/peripherie/` et pareils sont appelés par leur entrée).
 - Six fichiers n'ont pas de `__main__` : ils s'exécutent à l'import et cinq vérifient vraiment (`test_fongique`, `test_mycelium`, `test_parasite`, `test_substrat`, `test_bois_mort`). Vérifié : rien à y changer. Le sixième, `test_auxiliaires`, imprime des dégâts et ne vérifie rien.
 
 ## 2. Les rouges connues (relancées le 2027-01-01, une fois)
@@ -15,8 +15,8 @@ Lire `00_etat.md` et « Interfaces des outils » dans `epic_outils/02_exigences.
 | `bancs.test_liane_relais` | le jasmin attendu sur le pommier tient à un `Support` posé (`.support[0]` n'a pas de `name`) | regarder lequel et pourquoi ; un support posé par le banc plus près que l'arbre → corriger le test ou la scène ; sinon défaut du jeu |
 | `bancs.test_nucleation` | 6/7, aucun chêne ni hêtre de la forêt ne lève [graine 42] | juger en part, sur plusieurs graines (règle de Nico : pas de nombre fixe) ; mesuré avant : 22 levées sur six graines |
 | `bancs.test_verger_mur` | le figuier noue sans se féconder lui-même, le test attend l'inverse | trouver qui le féconde ; un autre figuier ou un insecte plausible → le test a tort, le dire dans son texte ; sinon défaut du jeu |
-| `test_auxiliaires` | muette | la comparaison avec et sans auxiliaires devient une vérification ; si l'écart n'a pas le sens attendu, défaut du jeu |
-| `diag_morts_field` (un outil, pas une suite) | plante : `weather_state` prend un troisième argument (`force`) | suivre la signature de `sim/weather.py` |
+| `test_auxiliaires` | muette, et son compteur est mort : 0 dégât des deux côtés [3 ans, une partie]. Il enveloppe `effects.herbivory_pressure` et compte des `ReduceHealth` ; le tick appelle `herbivorie_atteinte`, qui rend des `PerteTissus` | d'abord rebrancher le compteur : envelopper `herbivorie_atteinte` là où le tick la lit (`sim/effects/perturbations.py`), compter le feuillage perdu, vérifier qu'il n'est pas nul. Ensuite la comparaison avec et sans auxiliaires devient une vérification ; si l'écart n'a pas le sens attendu, défaut du jeu |
+| `diag_morts_field` (un outil, pas une suite) | plante : la fausse météo (`_make_meteo`) n'accepte pas le troisième argument de `weather_state`, `pluie_forcee` | suivre la signature de `sim/weather.py`, comme `_meteo_labo` de `tests/test_senescence.py` |
 
 `touffes_allee` passe, 82 s seule : elle n'était que lente. Toute autre rouge trouvée par l'outil se traite pareil.
 
@@ -28,4 +28,4 @@ Lire `00_etat.md` et « Interfaces des outils » dans `epic_outils/02_exigences.
 - Golden inchangé ; aucun fichier de `plants/`, `world/`, `fields/` ni `sim/` touché.
 
 ## Ensuite
-`.claude/skills/refactor`, `/sprint-auto` §3 et `/audit-projet` : citer `suites.py` là où ils lancent des suites à la main.
+`.claude/skills/refactor` (§ vérification) et `/audit-projet` : citer `suites.py` là où ils lancent des suites à la main. `/sprint-auto` §3 n'en lance pas lui-même, il passe par `/refactor` : rien à y changer.

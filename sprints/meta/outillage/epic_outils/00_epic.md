@@ -1,5 +1,5 @@
 # EPIC OUTILS — état
-**Étape** : 3. Dérouler : rien de codé, ligne de base à faire
+**Étape** : 3. Dérouler : `sprint_outils_preuves`, 01 codé, ligne de base conforme
 **Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : **oui, le 2027-01-01**, dans la conversation (« oui on fige ») ; recette : en attente.
 **Page** : https://claude.ai/artifact/TP5kDA5NJuut9MNeW7KUog, slug `d5a2e46e-2305-42d7-8ec1-9aa50418f96f`, privée
 **Départ** : `a05f3f60`
@@ -91,6 +91,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Prochain geste** : étape 3, commencée le 2027-01-01 à 19:10.
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
-3. Arrêt quota jusqu'à 20:42 le 2027-01-01. Ensuite : testeur, reprendre le seul test d'EX-34 (DEC-31) ; scrummaster mission 3 sur `sprint_outils_preuves` 02 à 06.
+3. Arrêt quota fini à 20:42 le 2027-01-01. Scrummaster mission 3 sur `sprint_outils_preuves` 02 à 06 : faite, kickoffs corrigés. Testeur sur le seul test d'EX-34 (DEC-31) : en route depuis 20:43 ; le 02 attend sa fin et le commit de `verif/`.
 4. Noter le commit de départ du sprint, passer `en cours`, `/sprint-auto sprint_outils_preuves`, dans l'epic.
 À chaque reprise, relancer l'écoute ntfy.
