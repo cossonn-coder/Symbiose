@@ -21,9 +21,10 @@ Epic outils : conception prête à présenter, l'accord se donne à l'écran (Ni
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
 | 7 | Le temps et l'eau | `epic` | D107, D94, D202, D44, D183 | `à venir` |
 | 8 | Équilibre | `epic` | D207, D214, D132, D200 | `à venir` |
-| 9 | Gestes | `epic` | D224 (un son par geste : Nico, 2027-01-01), D212, D220, D221, D223, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
-| 10 | Faune | `epic` | D224 (un son par animal, musique de fond : Nico, 2027-01-01), D119, D135, D160, D221 (bêtes du compost), D222 ; nids (D177, figé) | `à venir` |
+| 9 | Gestes | `epic` | D212, D220, D221, D223, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
+| 10 | Faune | `epic` | D119, D135, D160, D221 (bêtes du compost), D222 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
+| 11 bis | Sons et musique | `epic` | D224 ; demandé par Nico le 2027-01-01 (« on fera un epic de sons et musique »). Place proposée par Claude : après les gestes, la faune et les champignons, pour donner leur son à des choses finies | `à venir`, place à confirmer |
 | 12 | Sortie de l'alpha | `epic` | demandé par Nico le 2027-01-01 : un installeur, une page pour télécharger, la sauvegarde (DEC-8), et l'avis des joueurs envoyé par courrier dans le jeu, rangé par le skill `/feedback` (DEC-9 ; le courrier et `/feedback` naissent au chantier 2, DEC-10 ; ici, l'envoi par le public) | `à venir` |
 
 ## Ce qu'un chantier laisse à un autre
@@ -42,6 +43,7 @@ Epic outils : conception prête à présenter, l'accord se donne à l'écran (Ni
 | 2 | 8 Équilibre | L'automate arrache les jeunes arbres (D170) : à corriger avant, sinon ses parties d'essai mentent. |
 | 5 | 6 Arbres | La taille des branches doit venir des gènes : ne pas figer deux fois la forme d'un arbre. |
 | étude du 2027-01-01 (demande de Nico) | 10 Faune, et les autres | [`mecaniques_atlas.md`](mecaniques_atlas.md) : capacité d'un habitat (le besoin le plus rare limite, chaque bête a son territoire) et 17 idées rangées par epic. Propositions. **Dit par Nico le 2027-01-01** : « c'est ok de voir moins de bêtes à l'écran surtout que l'animation prendra des ressources ». Le reste se tranche à l'ouverture de l'epic. |
+| 9, 10, 11 | 11 bis Sons et musique | La liste des gestes et des animaux, avec le moment où chacun fait du bruit (pas, repas, chasse, reproduction, mort) : chaque epic la laisse à jour. |
 | 10 | 11 Champignons | D182 suppose les tiges sèches des nids (D177). |
 
 ## En attendant
@@ -55,7 +57,8 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 ## File de Nico
 **À trancher**
 1. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison ; (d) choix de la vue : poivron à 4 fruits, mots du menu, « rangés derrière ».
-2. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
+2. **Place de l'epic Sons et musique** : juste avant la sortie de l'alpha ? Conseil : oui. Sans réponse : il y reste.
+3. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
 
 **À essayer en jeu**
 - Chantier 3 : 8 points, « Recette F5 », [`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md).

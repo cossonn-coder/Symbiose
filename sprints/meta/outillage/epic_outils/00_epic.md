@@ -63,5 +63,5 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Fait le 2027-01-01 au soir** : critique reportée, UC-6, `02_exigences.md` (35 exigences, format conforme), six sprints proposés, DEC-25.
 **DEC-26 prise** par ntfy le 2027-01-01 : Claude repart tout seul après un redémarrage. Rien posé sur la machine avant l'accord ; lui montrer alors la ligne et les droits. Plus de question ouverte.
 **Essai des limites fini** (`mesures/essai_limites.txt`) : EX-13 a son seuil ; les arbres épargnés sont 1,7 à 2,7 fois plus nombreux à l'an 20 [3 graines, une partie chacune], Nico garde (ntfy, 2027-01-01, DEC-23). Scrummaster, missions 1 et 2 : fait, ses trous sont corrigés le même soir (EX-28 à EX-35, UC-7).
-**Page mise à jour** le 2027-01-01 (six sprints, récit d'une journée, résultats des essais) ; pas vue à l'écran, aucun navigateur sur la VM.
+**Page mise à jour** le 2027-01-01 (six sprints, récit d'une journée, résultats des essais) ; pas vue à l'écran, aucun navigateur sur la VM. À y ajouter avant l'accord : l'epic Sons et musique, treizième chantier.
 **Ensuite** : quand Nico est de retour à l'écran : récit, sprints, golden, ligne de démarrage et droits (DEC-26), et « d'accord pour tout figer ? ».
