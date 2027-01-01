@@ -59,6 +59,8 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | La garde du testeur refuse toute commande contenant « journal », même une clé du pont : gênera les tests de `sprint_outils_journal` | à trier au tri du sprint (mission 4) |
 | Poivron à l'ombre : végète au lieu de mourir, 6 graines sur 8 [20 semaines] | D226 (c), epic Équilibre |
 | EX-22 du Sous-sol en terre arrosée (`test_racines_vivantes`) : 2 graines neuves sur 8 sous le seuil de 5 % [une partie chacune] ; textes périmés sur `pluie_forcee` dans `sim/` et sur EX-29 dans `bancs/reseaux.py` | à trier au tri du sprint (mission 4) |
+| `/curator` : `ablate.py` saute sans le dire une dizaine de phases, méthodes d'`Engine` ; son `impact` explose quand la référence vaut zéro | à trier au tri du sprint (mission 4) |
+| `data/code/perf_dumps/` : plus de 27 000 fichiers, ignorés par git | `sprint_outils_limites` ; on ne vide rien sans prévenir Nico |
 | Relancés aujourd'hui, les tests de l'epic Sous-sol (clos) seraient `refusé` : ils ne disent ni monde ni valeurs forcées | à trier au tri du sprint (mission 4) |
 
 ## À regarder à la recette
@@ -73,6 +75,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_preuves ② | 5 | 9 | 67 | 67 |
 | sprint_outils_preuves ③ | 9 | 15 | 67 | 68 |
 | sprint_outils_preuves ④ | 15 | 24 | 68 | 69 |
+| sprint_outils_preuves ⑤ | 24 | 27 | 69 | 69 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -100,6 +103,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
-4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02, 03 et 04 faits ; 05 lancé le 2027-01-01 vers 22:40, puis 06, puis 07. EX-6 reste rouge pour le seul jasmin (D226 a) : Nico a dit A, le réparer (ntfy, 2027-01-01 22:20) : écrire le kickoff 07 (réparer le jasmin, seul) et le coder après le 06.
+4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 à 05 faits ; 06 lancé le 2027-01-01 au soir, puis 07. EX-6 reste rouge pour le seul jasmin (D226 a) : Nico a dit A, le réparer (ntfy, 2027-01-01 22:20) : écrire le kickoff 07 (réparer le jasmin, seul) et le coder après le 06.
 5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
 À chaque reprise, relancer l'écoute ntfy.
