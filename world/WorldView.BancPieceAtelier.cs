@@ -26,6 +26,10 @@ namespace Symbiose
 			var site = SiteAtelier();
 			if (site == null) { GD.Print("[BancPiece] ÉCHEC : aucun site accepté pour l'atelier"); return; }
 			var (tile, x, y) = site.Value;
+			// L'arrosoir passe le chantier dehors : il rouille pour de vrai, EntretienReel aura de quoi brosser. (Au
+			// départ du jeu, les outils dorment à l'abri depuis D149 : sans cela il reste comme neuf.)
+			ReponseOutilDepuisPanneau(_bridge.SaisirOutil("arrosoir"));
+			ReponseOutilDepuisPanneau(_bridge.PoserOutil("arrosoir", BancPoseCm.X, BancPoseCm.Y));
 			ReponseOutilDepuisPanneau(_bridge.PoserAtelier(tile, x, y, 0));
 			OuvrirConsultation("Atelier");
 			await Images(3);

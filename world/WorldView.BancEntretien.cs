@@ -142,7 +142,7 @@ namespace Symbiose
 		}
 
 		/// <summary>Joue le jeu ouvert comme `m`, jusqu'à la réponse du moteur (ou `secondes`, clic encore tenu). La souris suit
-		/// l'horloge : la VM ne peint que quelques images par seconde. Clichés `{photos}_geste.png` (au tiers) et `{photos}_fin.png`.</summary>
+		/// l'horloge du jeu (`_tempsBanc`) : la VM ne peint que quelques images par seconde. Clichés `{photos}_geste.png` (au tiers) et `{photos}_fin.png`.</summary>
 		private async Task JouerEntretien(PieceInterieure p, MainPlate m, string photos, double secondes = 90)
 		{
 			var j = p.JeuOuvert;
@@ -152,8 +152,8 @@ namespace Symbiose
 			Vector2 Ici(double t) => j.VersEcran(Balayer(t, m, d != null ? 240 : 90, zone, d != null ? 11 : 8));
 			bool Fini() => d != null ? d.Geste.Usure >= 1 || d.Geste.Efface >= 0.95 : h.Geste.Reste <= 0 || h.Geste.Couverture >= 0.96;
 			SourisJeu(Ici(0), true, bouton: true);
-			ulong t0 = Time.GetTicksMsec();
-			double T() => (Time.GetTicksMsec() - t0) / 1000.0;
+			double t0 = _tempsBanc;
+			double T() => _tempsBanc - t0;
 			Image cliche = null;
 			while (p.JeuOuvert == j && !Fini() && T() < secondes)
 			{

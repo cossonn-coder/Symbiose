@@ -58,6 +58,8 @@
 #   Exemple : tools/perf_vm.sh -z 0.5 -x Ground
 #   Exemple : tools/perf_vm.sh -E 20 -z 4 -x MacroLife -O
 #   Journal complet : /tmp/perf_symbiose/godot.log
+#   Deux perf_vm.sh lancés ensemble passent l'un après l'autre (même dossier, et deux mesures se
+#   fausseraient). Écran virtuel libre choisi tout seul ; PERF_DISPLAY=N pour en imposer un.
 set -euo pipefail
 
 . "$(dirname "${BASH_SOURCE[0]}")/lib_vm_godot.sh"   # DEPOT GODOT XROOT + vm_*
@@ -89,12 +91,16 @@ while [ $# -gt 0 ]; do
     -C) CHARGEMENT=1; shift ;;
     -M) MESURE_RENDU="$2"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
-    -h|--help) sed -n '2,59p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,/^set -euo/{/^set -euo/!p}' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
 # -P implique le banc 3 phases (durées par défaut si -3 absent).
 if [ -n "$PARTAGE" ] && [ -z "$TROIS" ]; then TROIS=25,25,20; BANC_E=25; fi
+
+# Un seul dossier de sortie, et une mesure à la fois : la seconde attend la fin de la première.
+SORTIE=/tmp/perf_symbiose
+vm_verrou "$SORTIE" attendre
 
 # 0. Charge de la VM d'abord : une mesure sous charge ne vaut rien. Un run
 #    llvmpipe pousse lui-même la charge à ~10-15 (16 cœurs, rendu multi-fil) :
@@ -110,10 +116,11 @@ awk -v c="$(charge)" 'BEGIN { exit !(c > 4) }' && echo "⚠️  charge VM $(char
 [ -z "$ZOOM" ] && [ -z "$BANC_E" ] && ZOOM=0.5   # banc E : ×4 du scénario par défaut
 vm_verifier
 if [ "$BUILD" = 1 ]; then vm_build; fi
-vm_xvfb ":${PERF_DISPLAY:-96}"
+vm_xvfb "${PERF_DISPLAY:-}"   # écran libre, ou celui de PERF_DISPLAY
+echo "[perf_vm] écran $ECRAN, processus $XPID"
 
 # 1. Godot temps réel en arrière-plan ; on lit son journal jusqu'à SAUT+N relevés.
-SORTIE=/tmp/perf_symbiose; rm -rf "$SORTIE"; mkdir -p "$SORTIE"; LOG="$SORTIE/godot.log"
+rm -rf "$SORTIE"; mkdir -p "$SORTIE"; LOG="$SORTIE/godot.log"
 ARGS=(--capture-banc="$BANC")
 # Banc E : zoom/centre ne valent qu'au CADRAGE (l'avance turbo reste à ×0,5, comme au F5).
 if [ -n "$BANC_E" ]; then Z=banc-zoom C=banc-centre; else Z=zoom C=centre; fi
@@ -138,7 +145,7 @@ if [ -n "$BANC_E" ]; then Z=banc-zoom C=banc-centre; else Z=zoom C=centre; fi
 [ -n "${MESURE_RENDU:-}" ] && ARGS+=(--capture-rendu-mesure="$MESURE_RENDU")
 DISPLAY="$ECRAN" LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path "$DEPOT" \
   --rendering-driver opengl3 --resolution 1920x1080 --print-fps \
-  -- "${ARGS[@]}" >"$LOG" 2>&1 &
+  -- "${ARGS[@]}" >"$LOG" 2>&1 9>&- &
 GPID=$!
 trap 'kill $GPID 2>/dev/null || true; kill $XPID 2>/dev/null || true' EXIT
 

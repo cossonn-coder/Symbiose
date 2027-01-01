@@ -8,7 +8,8 @@
 | `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | codé, non commité ; **une suite reste rouge, défaut du jeu (jasmin)** |
 | `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | codé, non commité |
 | `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | codé, non commité |
-| `06_captures.md` | écran libre, échec bruyant, 16 prises, banc de la pièce, fiche F2 (EX-8, 9, 32) | à faire |
+| `06_captures.md` | écran libre, échec bruyant, 16 prises, banc de la pièce, fiche F2 (EX-8, 9, 32) | fait |
+| `07_jasmin.md` | le jasmin rejoint l'arbre (D226 a ; EX-6), ajouté le 2027-01-01 avec l'accord de Nico ; seul tronçon qui touche au moteur | à faire |
 
 Ordre : tel quel. Le 04 et le 05 supposent le 03.
 
@@ -27,6 +28,9 @@ D199 (c), la faune qui dépend de l'ordre des tuiles : défaut du moteur, reste 
 2. **Un cerisier de 15 ans meurt d'un coup de gel début avril** (trouvé en passant, aucune suite rouge). Banc `nucleation`, semaine 3, gelée tardive à −9,25 °C : « bourgeons et collet gelés », l'arbre entier meurt et rejette de souche. Graines 1 et 5 sur 15 essayées [graines 1 à 13, 42, 2026 ; arbre posé adulte à l'ouverture du banc]. Un vrai cerisier y perdrait ses fleurs, pas sa vie. Cause non cherchée : peut-être l'arbre posé sans endurcissement d'hiver, donc le banc et non le jeu.
 
 3. **L'ombre seule ne tue pas le poivron, il lui faut une canicule** (tronçon 04, les morsures enfin coupées dans le banc). Banc `plante_vivante`, trois poivrons au pied du mur nord, départ semaine 12, 20 semaines : ils meurent de faim graine 42 (canicule en semaine 16) et 101 (canicule en semaine 14), et vivent encore sur les six autres, 7, 2026, 102 à 105, bilan proche de zéro [graine 7, seule lue] ; aucun n'est mort sans canicule, mais 104 et 105 en ont eu et ont survécu [8 graines, une partie chacune]. Même compte au banc `stress_au_bilan`. Avant la réparation, 3 graines sur 8 : la 104 tenait aux morsures. Le banc et le carnet, eux, promettent une mort d'ombre. Au choix de Nico : l'accepter (un poivron à l'ombre végète), ou revoir le poids de l'ombre.
+
+4. **La lettre qui apprend à tresser l'osier peut ne jamais venir** (tronçon 06, banc de l'atelier). Le courrier tient six lettres ouvertes au plus (`PLAFOND_QUETES_ACTIVES`). En `full`, les six sont prises dès la semaine 24 : bac à compost, cageot de tomates, essaim, kiwi, pots, tournesol. Le tournesol se libère en semaine 30, la lettre du ciel prend la place. De l'osier à l'appentis à partir de la semaine 29, aucune lettre de vannerie en 8 semaines ; trois cueillettes de basilic, qui finissent la lettre des pots, et elle arrive la semaine d'après [graine 42, une partie par cas, sans autre geste]. En attendant, l'établi répond « tu ne sais pas encore tresser l'osier ». Le kiwi n'est pas au catalogue : sa lettre garde une place pour toujours. Au choix de Nico : ne plus compter le kiwi, ou faire passer devant les lettres nées d'un geste du joueur.
+5. **La fiche F2 déborde de son cadre** (tronçon 06, vu à l'image) : la liste des gènes sort du fond sombre puis du bas de l'écran [poivron, 1920 × 1080]. Écran de débogage seulement.
 
 ## Tronçon 01 : ce qui a été codé
 `tools/verif/depot_jetable.py` (neuf), `controle.py`, `garde_testeur.py`, `verdict.py`, `.claude/agents/testeur.md`, gabarit `ex_arrosage.py`. Golden inchangé, `5c8dec87…`.
@@ -172,7 +176,35 @@ Vrai `verdict.py --coupures`, epic réduit à deux fichiers de test, copié hors
 - La neuve passe par le pont, qui peut écrire un dump de tick lent dans `data/code/perf_dumps/` (ignoré par git, plus de 27 000 fichiers déjà là). Un lancer sur deux en a ajouté un [n=2].
 - La coupure du perchoir change aussi `sim/caches.py`, qui importe la même constante : les repères du geai disparaissent avec les perchoirs du merle.
 
+## Tronçon 06 : ce qui a été codé
+Neuf : `world/WorldView.BancFiche.cs`. Modifiés : `tools/capture_vm.sh`, `lib_vm_godot.sh`, `perf_vm.sh`, `seize_prises.c`, une ligne de `/sprint-auto` §2a, et côté C# des bancs seulement : `WorldView.Capture.cs`, `BancPiece`, `BancPieceReel`, `BancPieceAtelier`, `BancAffuter`, `BancEmmancher`, `BancEntretien`, `BancConstruireReel`. Rien du jeu, aucun shader. Références inchangées, `5c8dec87…` et `db4b0294…`.
+
+`verif/ex_captures.py`, lancé tel quel : EX-8, EX-9 et EX-32 passent [n=1].
+
+| Point | Ce qui a changé |
+|---|---|
+| 1. Écran | `-displayfd` partout, même avec un numéro imposé : un écran déjà pris est une erreur, plus un faux départ. Verrou `DOSSIER.verrou`, à côté du dossier |
+| 2. Échec | code de Godot gardé ; 0 sur toutes les captures saines, 1 quand l'écran est coupé. `-C` et `-Y` quittent avant `-n` images : jugés sur leur verdict, `-Y` exige `OK` |
+| 3. `--seize` | préchargé aussi sans l'option ; mêmes images avec, sans et à 16 prises, à l'heure affichée près [`smoke`, 2 images sur 8 comparées] |
+| 4. Banc de la pièce | voir dessous |
+| 5. `--fiche` | fiche ouverte sur un poivron, ligne lue à l'image : « racines : haut 64 % · milieu 36 % · fond 0 % » |
+
+Écarts au kickoff :
+- **Le second `perf_vm.sh` attend son tour au lieu de refuser** : le critère veut que les deux finissent, et deux mesures ensemble se fausseraient.
+- Sans mémoire des shaders, une capture dit qu'aucune `--seize` n'a été faite, sans dire « shader changé ». La mémoire de cette machine est posée : `full`, ×0,5, 16 prises, image regardée, terre brune, pas de blanc.
+- D199 (g) est bien réglée : `vm_build` passe avec `env -i HOME=$HOME PATH=/usr/bin:/bin`.
+
+**Banc de la pièce : quatre causes, toutes dans le banc, pas une.** Lancé avant le tronçon, l'abri et l'appentis étaient rouges, et l'atelier n'avait pas fini en 570 s.
+- Broyeur : depuis la brouette (D153), il est trop lourd à porter. Le refus en mots est maintenant ce que le banc attend ; le broyeur poussé est jugé par `--brouette`.
+- Affûter à la souris, `q` 0,03 à 0,08 : la main du banc suivait la montre, or sous 7,5 images par seconde le temps reçu par les mini-jeux est plafonné. Elle suit le temps du jeu (`_tempsBanc`) ; `q` = 1,000, trois bancs ensemble.
+- Dérouiller : l'arrosoir ne rouille plus depuis que les outils partent à l'abri (D149). Le banc le laisse dehors pendant le chantier.
+- Panier : le banc moyennait la grosseur du brin par la longueur, le moteur par la masse, et son « osier » devenait un fagot trop gros ; plus le courrier plein, défaut du jeu n° 4, contourné en finissant la lettre du basilic.
+
+Résultat, aucun ÉCHEC, sortie 0 [n=1 par pièce] : abri 5 min 4 s, appentis 4 min 45 s, atelier 19 min 22 s. L'atelier est le long : ses mini-jeux se jouent image par image. Avant ses deux derniers correctifs, il avait tourné avec les deux autres ; il est passé au vert lancé à part, avec deux `perf_vm.sh` et une capture à côté, tous finis.
+
 ## §REPRISE
+Tronçon 06 codé, à commiter. Ensuite le 07 (jasmin).
+
 Tronçon 05 codé, à commiter. Ensuite le 06.
 
 Tronçon 04 commité (`ccb471ef`, `f2f528b2`, `0eb3e2f7`, `d7e784ef`).

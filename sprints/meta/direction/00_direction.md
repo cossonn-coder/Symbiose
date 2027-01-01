@@ -61,6 +61,7 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 **À trancher**
 1. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison ; (d) choix de la vue : poivron à 4 fruits, mots du menu, « rangés derrière ».
 2. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
+3. **Courrier plein** (D227 a) : la lettre qui apprend à tresser l'osier peut ne jamais arriver, et celle du kiwi, absent du catalogue, garde une place pour toujours. Conseil : ne plus compter une lettre impossible à finir, et faire passer devant celles qui naissent d'un geste. Sans réponse : rien ne change, à reprendre à l'epic Gestes.
 
 **À essayer en jeu**
 - Chantier 3 : 8 points, « Recette F5 », [`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md).

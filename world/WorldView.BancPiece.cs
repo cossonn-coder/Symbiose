@@ -150,9 +150,17 @@ namespace Symbiose
 			await Images(2);
 		}
 
+		// Horloge des parties jouées : le temps de JEU, celui que reçoivent les mini-jeux. Sous la barre des
+		// 7,5 images/s, Godot plafonne ce temps à 0,133 s par image : une main réglée sur la montre y paraît trop vive.
+		private double _tempsBanc;
+
 		private async Task Images(int n)
 		{
-			for (int i = 0; i < n; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+			for (int i = 0; i < n; i++)
+			{
+				await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+				_tempsBanc += GetProcessDeltaTime();
+			}
 		}
 
 		private async Task ClichePieceImage(string nom)

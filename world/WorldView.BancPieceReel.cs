@@ -4,7 +4,8 @@
 //  1. l'avatar commande tout le catalogue, une semaine passe, il prend ses colis et range tout ;
 //  2. les ACCÈS : clic sur le bâtiment au jardin (vue où sa façade est visible) et onglet du hub ;
 //  3. pour CHAQUE outil dessiné dans la pièce : clic sur l'outil, clic sur « Prendre » → l'outil est en
-//     main au moteur, la pièce est fermée, son geste armé ; puis « Ranger ici » sur sa silhouette ;
+//     main au moteur, la pièce est fermée, son geste armé ; puis « Ranger ici » sur sa silhouette (le
+//     broyeur, lui, est refusé sans brouette) ;
 //  4. le bâtiment vu DEHORS, tout étant rangé : `piece_{lieu}_dehors.png` (aucun outil devant).
 // Le monde du banc est modifié (commandes réelles) : c'est un banc, jamais un chemin de jeu.
 
@@ -37,7 +38,7 @@ namespace Symbiose
 				n++;
 				if (await PrendreEtRanger(id)) bons++;
 			}
-			GD.Print($"[BancPiece] BILAN réel : {bons}/{n} outils pris dans la pièce puis rangés.");
+			GD.Print($"[BancPiece] BILAN réel : {bons}/{n} outils : pris puis rangés, ou refusé comme il se doit.");
 			if (BancLieu == "abri") { await GesteSurReel(); await AffuterReel(); await OutilPoseAuJardin(); }
 			if (BancLieu == "atelier") await VerbesAtelierReels();
 			await ClicheDehors();
@@ -144,6 +145,7 @@ namespace Symbiose
 		{
 			string nom = NomObjet(id) + " —";
 			DesarmerGeste();
+			if (id == "broyeur") return await RefusSansBrouette(nom);
 			bool pris = await VerbeReel(nom, "Prendre") && _piece == null && _outils[id].Lieu == "main";
 			string geste = _gesteIndex >= 0 ? Gestes[_gesteIndex].Verb : null;
 			bool sert = geste != null && _gestesOutil.TryGetValue(geste, out string o) && o == id;
@@ -168,6 +170,19 @@ namespace Symbiose
 			bool ok = pris && arme && range;
 			GD.Print($"[BancPiece] réel {id} : {(ok ? "ok" : "ÉCHEC")} — en main {pris}, geste armé {geste ?? "(aucun geste ouvert)"}, "
 				+ $"rangé {(silhouette ? "par la silhouette" : BancLieu == "atelier" ? "par l'établi" : "par le pont (sans silhouette)")} {range}");
+			return ok;
+		}
+
+		// Le broyeur est trop lourd à porter (sprint BROUETTE ①) : sans brouette, « Prendre » est refusé et la pièce dit
+		// pourquoi. Le broyeur poussé est jugé par WorldView.BancBrouette.cs.
+		private async Task<bool> RefusSansBrouette(string nom)
+		{
+			await VerbeReel(nom, "Prendre");
+			string dit = IsInstanceValid(_piece) ? _piece.MessageAffiche : "(pièce fermée)", lieu = _outils["broyeur"].Lieu;
+			bool ok = dit.Contains("trop lourd") && lieu == "abri" && _gesteIndex < 0;
+			if (IsInstanceValid(_piece)) _piece.Fermer();
+			await Images(2);
+			GD.Print($"[BancPiece] réel broyeur, sans brouette : {(ok ? "ok" : "ÉCHEC")} — « {dit} », resté à l'{lieu}");
 			return ok;
 		}
 

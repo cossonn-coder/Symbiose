@@ -139,14 +139,14 @@ namespace Symbiose
 		}
 
 		/// <summary>Joue la partie comme `m` jusqu'à la réponse du moteur, ou jusqu'au milieu du temps `jusque`. La souris
-		/// suit l'horloge : la VM ne peint que quelques images par seconde. `photos` = nom des clichés, gardés en mémoire et
+		/// suit l'horloge du jeu (`_tempsBanc`) : la VM ne peint que quelques images par seconde. `photos` = nom des clichés, gardés en mémoire et
 		/// écrits à la fin (écrire un PNG en plein geste fausserait la levée du maillet).</summary>
 		private async Task JouerEmmancher(PieceInterieure p, MiniJeuEmmancher j, Main4 m, string photos, int jusque = 9)
 		{
 			var g = j.Geste;
 			var cliches = new Dictionary<string, Image>();
 			bool tenu = false;
-			ulong debut = Time.GetTicksMsec(), t0 = debut;
+			double debut = _tempsBanc, t0 = debut;
 			int temps = 0;
 			void Main(Vector2 art, bool appui)
 			{
@@ -176,16 +176,16 @@ namespace Symbiose
 				}
 				else Main(MiniJeuEmmancher.PointCheville(t < 0.6 ? 14 : m.Ecart), t > 1.0);
 			}
-			while (p.JeuOuvert == j && !g.Cheville.Posee && Time.GetTicksMsec() - debut < 90000)
+			while (p.JeuOuvert == j && !g.Cheville.Posee && _tempsBanc - debut < 90)
 			{
-				if (g.Temps != temps || g.EnPause) { temps = g.Temps; t0 = Time.GetTicksMsec(); }
-				double t = (Time.GetTicksMsec() - t0) / 1000.0;
+				if (g.Temps != temps || g.EnPause) { temps = g.Temps; t0 = _tempsBanc; }
+				double t = _tempsBanc - t0;
 				Jouer(t);
 				await Images(1);
-				if (g.Temps == jusque && !g.EnPause && (Time.GetTicksMsec() - t0) > 700) return;
+				if (g.Temps == jusque && !g.EnPause && _tempsBanc - t0 > 0.7) return;
 				if (photos != null && Moment(g) is string s && cliches.TryAdd(s, null))
 				{
-					if (g.Temps == 1) Jouer((Time.GetTicksMsec() - t0) / 1000.0);   // la plane en mouvement à l'image prise
+					if (g.Temps == 1) Jouer(_tempsBanc - t0);   // la plane en mouvement à l'image prise
 					await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
 					cliches[s] = GetViewport().GetTexture().GetImage();
 				}

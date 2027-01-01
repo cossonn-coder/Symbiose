@@ -83,6 +83,8 @@
 //                            ou d'un carpophore (INFO-BULLE ③, WorldView.BancVivant.cs)
 //   --capture-portraits=encyclo:<clé>|magazine:<clé>  fiche ouverte et ses portraits
 //                            (PRÉCUISSON SPLATS ⑦, WorldView.BancPortraits.cs)
+//   --capture-fiche=1        fiche F2 de la plante la plus proche du point visé
+//                            (OUTILS LES PREUVES ⑥, WorldView.BancFiche.cs)
 //   --capture-vent-rampe=<R> banc du vent : marches et rampes de force (R s par rampe),
 //                            sauts / plantes figées au journal `[BancVent]` (WorldView.BancVent.cs)
 //   --capture-instruments=<dir> banc girouette + anémomètre : 4 vents × 2 forces × 4 vues, planche
@@ -338,6 +340,7 @@ namespace Symbiose
 			LancerTesteurCapture();   // mode testeur : plan de test du banc (WorldView.Testeur.cs, ⑤)
 			LancerBancClicMur();      // D118 (c) : le bois devant la maison est-il vu par le clic ? (WorldView.BancClicMur.cs)
 			LancerBancPortraits();    // fiche encyclopédie / magazine et ses portraits (WorldView.BancPortraits.cs, splats ⑦)
+			LancerBancFiche();        // fiche F2 de la plante visée (WorldView.BancFiche.cs)
 			if (!float.IsNaN(CaptureDecorF10))   // F10 ×2 programmé (FLUIDITÉ PC ②)
 				GetTree().CreateTimer(CaptureDecorF10).Timeout += () =>
 				{ _decorLayer?.ToggleBanc(); _decorLayer?.ToggleBanc(); };

@@ -152,10 +152,22 @@
 #         (ex. tools/capture_vm.sh -b smoke --gels)
 #     --tair  T  température de l'air imposée (°C) dans le bloc `weather` reçu par la vue (la
 #         simulation n'en sait rien) : glace de bord de la rivière — RIVIÈRE EN SPLATS ③
+#     --fiche  la FICHE de la plante la plus proche de -c (touche F2 puis clic, 1 s après le montage) :
+#         sa ligne « racines », ses stress ; fiche pas ouverte → code 1 — D199 h (-c et -n ≥ 15 à 10 i/s ;
+#         ex. -b full -w 12 -z 4 -c 315,815 --fiche -n 20)
+#     --seize  le jeu ne voit que 16 prises de texture par shader, comme sur le PC de Nico (la VM en a 32) :
+#         un shader qui en demande trop y lit du blanc. À faire, et à REGARDER, dès qu'un shader change.
+#         Une capture --seize réussie retient l'empreinte des shaders ; les suivantes, sans l'option,
+#         préviennent (« shader changé ») si elle n'est plus la même. Mémoire : CAPTURE_CACHE, un dossier
+#         (défaut ~/.cache/symbiose) — D199 j
 #     -n  nombre d'images              (défaut 3)
 #     -f  images/s simulées            (défaut 10 → 3 images = 0,3 s de jeu)
 #   Sortie : DOSSIER/frame00000000.png, frame00000001.png, … (1920×1080).
 #   Exemple : tools/capture_vm.sh -b smoke -z 8 -c 600,600 -n 3
+#   Code de sortie : 0 si tout y est. Sinon 1, avec la raison : images manquantes, banc sans sa ligne de fin,
+#   Godot arrêté sur une erreur, dossier de sortie déjà pris par une autre capture (en choisir un avec -o).
+#   Plusieurs captures à la fois : oui, chacune prend un écran virtuel libre (CAPTURE_DISPLAY=N pour
+#   l'imposer) et le dit au départ : `[capture] écran :N, processus P`.
 #
 # MESURES (2026-10-15, VM, llvmpipe) : ~10-20 s pour 3 images du smoke
 #   (amorçage Godot + pont Python + warmup inclus) ; rendu ~12 % du temps réel
@@ -173,7 +185,7 @@
 set -euo pipefail
 
 . "$(dirname "${BASH_SOURCE[0]}")/lib_vm_godot.sh"   # DEPOT GODOT XROOT + vm_* (D106 T1)
-SORTIE=/tmp/capture_symbiose BANC=smoke ZOOM="" CENTRE="" SOURIS="" GESTE="" VENT="" METEO="" SEMAINES="" DEFILE="" GRAINE="" ORIENT="" CACHER="" TURBO="" PAN="" PLANCHE="" AIDE="" KIT="" PAL3="" TECH="" DECORF10="" DECORBANC="" FAUNE="" PALETTE="" CUEILLETTE="" ACCES="" TIROIR="" CLICMUR="" OMBRES="" MAISON="" ARBRES="" F6="" HEURE="" SANSLUT="" FRAMES=3 FPS=10 BUILD=1
+SORTIE=/tmp/capture_symbiose BANC=smoke ZOOM="" CENTRE="" SOURIS="" GESTE="" VENT="" METEO="" SEMAINES="" DEFILE="" GRAINE="" ORIENT="" CACHER="" TURBO="" PAN="" PLANCHE="" AIDE="" KIT="" PAL3="" TECH="" DECORF10="" DECORBANC="" FAUNE="" PALETTE="" CUEILLETTE="" ACCES="" TIROIR="" CLICMUR="" OMBRES="" MAISON="" ARBRES="" F6="" HEURE="" SANSLUT="" FICHE="" SEIZE="" FRAMES=3 FPS=10 BUILD=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -250,18 +262,63 @@ while [ $# -gt 0 ]; do
     --rapports) TOUCHESRAPPORT="$2"; shift 2 ;;
     --gels) GELS=1; shift ;;
     --tair) TAIR="$2"; shift 2 ;;
-    -h|--help) sed -n '2,134p' "$0"; exit 0 ;;
+    --fiche) FICHE=1; shift ;;
+    --seize) SEIZE=1; shift ;;
+    -h|--help) sed -n '2,/^set -euo/{/^set -euo/!p}' "$0"; exit 0 ;;
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
 
+if [ -n "$FICHE" ] && [ -z "$CENTRE" ]; then echo "--fiche : dire quelle plante viser, avec -c X,Y" >&2; exit 2; fi
+
 vm_verifier
+SORTIE="$(realpath -m "$SORTIE")"
+vm_verrou "$SORTIE"
 
 # 1. Build C# (filet de compilation) — le Movie Maker lance les DLL compilées.
 if [ "$BUILD" = 1 ]; then vm_build; fi
 
+# Les 16 prises de texture (EX-32) : petite bibliothèque, compilée ici si sa source a changé.
+CAPTURE_CACHE="${CAPTURE_CACHE:-$HOME/.cache/symbiose}"
+PRISES="$CAPTURE_CACHE/seize_prises.so" MEMOIRE="$CAPTURE_CACHE/shaders.sha256"
+mkdir -p "$CAPTURE_CACHE"
+if [ ! "$PRISES" -nt "$DEPOT/tools/seize_prises.c" ]; then
+  gcc -shared -fPIC -o "$PRISES.$$" "$DEPOT/tools/seize_prises.c" -ldl
+  mv "$PRISES.$$" "$PRISES"   # d'un coup : deux captures peuvent la compiler ensemble
+fi
+
+# Empreinte des shaders : les fichiers, leurs inclus, et les .cs qui en écrivent un en texte.
+empreinte_shaders() {
+  (cd "$DEPOT" && {
+    find . \( -name '.?*' -o -name bin -o -name obj \) -prune -o -type f \( -name '*.gdshader' -o -name '*.gdshaderinc' \) -print
+    grep -rl --include='*.cs' --exclude-dir='.?*' --exclude-dir=bin --exclude-dir=obj shader_type .
+  } | LC_ALL=C sort | tr '\n' '\0' | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+}
+EMPREINTE="$(empreinte_shaders)"
+
 # 2. Xvfb sur un écran virtuel libre (démarré ici, tué en sortie).
-vm_xvfb ":${CAPTURE_DISPLAY:-97}"
+vm_xvfb "${CAPTURE_DISPLAY:-}"
+echo "[capture] écran $ECRAN, processus $XPID"
+
+# Toutes les sorties passent ici ($1 = code du verdict) : Godot en erreur, les 16 prises, les shaders.
+CODE_GODOT=0
+fin() {
+  local code=$1
+  kill "$XPID" 2>/dev/null || true
+  if [ "$CODE_GODOT" -ne 0 ]; then
+    echo "Godot s'est arrêté sur une erreur, code $CODE_GODOT (cf. $SORTIE/godot.log)" >&2; code=1
+  fi
+  if [ -n "$SEIZE" ]; then
+    grep -q 'prises de texture : 16' "$SORTIE/godot.log" || { echo "--seize : le jeu n'a pas vu 16 prises" >&2; code=1; }
+    [ "$code" -ne 0 ] || echo "$EMPREINTE" >"$MEMOIRE"
+  elif [ ! -f "$MEMOIRE" ]; then
+    echo "⚠️  aucune capture --seize en mémoire : les shaders n'ont pas été vus avec 16 prises." >&2
+  elif [ "$(cat "$MEMOIRE")" != "$EMPREINTE" ]; then
+    echo "⚠️  shader changé depuis la dernière capture --seize : en refaire une, et la regarder." >&2
+  fi
+  exit "$code"
+}
+trap 'fin $?' EXIT
 
 # 3. Godot en rendu logiciel + Movie Maker → PNG.
 rm -rf "$SORTIE"; mkdir -p "$SORTIE"
@@ -308,6 +365,7 @@ ARGS=(--capture-banc="$BANC")
 [ -n "${AUTOMATE:-}" ] && ARGS+=(--capture-banc-automate="$AUTOMATE")
 [ -n "${PORTRAITS:-}" ] && ARGS+=(--capture-portraits="$PORTRAITS")
 [ -n "${RAPPORT:-}" ] && ARGS+=(--capture-rapport="$RAPPORT")
+[ -n "$FICHE" ] && ARGS+=(--capture-fiche=1)
 [ -n "${TAIR:-}" ] && ARGS+=(--capture-tair="$TAIR")
 # Planche ancien ↔ splats (RAPPORT PERF ③) : pas de Movie Maker, Godot écrit ses PNG et quitte.
 FILM=(--write-movie "$SORTIE/frame.png" --fixed-fps "$FPS" --quit-after "$FRAMES")
@@ -393,9 +451,9 @@ if [ -n "${COMPARAISON:-}" ]; then
   ARGS+=(--capture-comparaison="$COMPARAISON" --capture-comparaison-dir="$(cd "$SORTIE" && pwd)")
   FILM=()
 fi
-DISPLAY="$ECRAN" LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path "$DEPOT" \
+DISPLAY="$ECRAN" LIBGL_ALWAYS_SOFTWARE=1 LD_PRELOAD="$PRISES" SYMBIOSE_PRISES="${SEIZE:+16}" "$GODOT" --path "$DEPOT" \
   --rendering-driver opengl3 --resolution 1920x1080 "${FILM[@]}" \
-  -- "${ARGS[@]}" >"$SORTIE/godot.log" 2>&1 || true
+  -- "${ARGS[@]}" >"$SORTIE/godot.log" 2>&1 9>&- || CODE_GODOT=$?
 rm -f "$SORTIE/frame.wav"
 
 # Planche (D106 T7) : le jeu journalise « [Planche] fin ×N — frame F » ; F compte
@@ -480,6 +538,19 @@ fi
 if [ -n "${PARCOURS:-}" ]; then
   grep -q '\[/RapportC\]' "$SORTIE/godot.log" && echo "rapport C dans $SORTIE/godot.log"; exit
 fi
-N=$(ls "$SORTIE"/frame*.png 2>/dev/null | wc -l)
+N=$(find "$SORTIE" -maxdepth 1 -name 'frame*.png' | wc -l)
 echo "$N image(s) dans $SORTIE (journal : $SORTIE/godot.log)"
-[ "$N" -gt 0 ]
+# Ces deux bancs quittent seuls, avant les -n images : c'est leur verdict qui dit s'ils ont fini.
+if [ -n "$CUEILLETTE" ]; then
+  grep '\[Cueillette\]' "$SORTIE/godot.log" || true
+  grep -q '\[Cueillette\] position → index' "$SORTIE/godot.log"; exit
+fi
+if [ -n "${CLESTABLE:-}" ]; then
+  grep '\[CleStable\]' "$SORTIE/godot.log" || true
+  grep -q '\[CleStable\].* OK$' "$SORTIE/godot.log"; exit
+fi
+if [ "$N" -lt "$FRAMES" ]; then echo "image(s) manquante(s) : $((FRAMES - N))" >&2; exit 1; fi
+if [ -n "$FICHE" ]; then
+  grep '\[Fiche\]' "$SORTIE/godot.log" || true
+  grep -q '\[Fiche\] ouverte' "$SORTIE/godot.log" || { echo "fiche pas ouverte (augmenter -n ?)" >&2; exit 1; }
+fi

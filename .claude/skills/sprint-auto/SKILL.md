@@ -129,6 +129,8 @@ Prompt autosuffisant (le sous-agent démarre à froid, il ne sait rien) :
 >   dans le même commit.
 > - Si tu touches du C# : `dotnet build Symbiose.csproj` (filet de compilation ;
 >   le F5 visuel reste à Nico). Note vert/rouge.
+> - Si tu touches à un shader : `tools/capture_vm.sh --seize …` (les 16 prises de texture du PC
+>   de Nico) sur un cadre où il se voit, et regarde l'image (Read).
 > - Mets à jour `<sprint>/00_etat.md` (avancement du tronçon + §REPRISE).
 > - **NE COMMIT PAS, ne push pas.** Laisse les changements en place, je commit.
 >

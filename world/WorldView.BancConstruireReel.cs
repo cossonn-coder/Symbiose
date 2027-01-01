@@ -29,6 +29,7 @@ namespace Symbiose
 			else await RefusDirect("sans osier", Tresser, "tresser|osier");
 
 			for (int i = 0; i < 2; i++) await CouperBrin("osier", (e, d, _, masse, _) => e == "Willow" && d <= 1.5f && masse >= 3f);
+			FinirLaLettreDuBasilic();
 			for (int s = 0; s < 3; s++) if (_bridge.StepWeek() is GDict snap) ApplySnapshot(snap, fade: false);   // la lettre, puis le savoir
 			foreach (var (m, mot) in new[] { (new MainFine(Faux: 3), "un peu lâche"), (new MainFine(), "serré") })
 			{
@@ -96,6 +97,17 @@ namespace Symbiose
 			await Images(2);
 		}
 
+		// Le courrier tient six lettres ouvertes, pas plus, et il est plein depuis la semaine 24 : celle de la vannerie
+		// n'arriverait pas. On finit celle d'Amélie (trois cueillettes de basilic) pour lui faire une place.
+		private void FinirLaLettreDuBasilic()
+		{
+			var basilic = _plantNodes.Values.FirstOrDefault(n => IsInstanceValid(n) && n.Espece == "Basil");
+			for (int i = 0; i < 3 && basilic != null; i++)
+				_bridge.Action("recolter", new GDict { ["tile"] = basilic.GetMeta("tile"), ["x_cm"] = basilic.GetMeta("lx"), ["y_cm"] = basilic.GetMeta("ly") });
+			foreach (var l in _bridge.Courrier().Select(l => l.AsGodotDictionary()).Where(l => l["id"].AsString() == "lettre_pots_amelie"))
+				GD.Print($"[BancPiece] construire, lettre du basilic finie : {(l["accomplie"].AsBool() ? "ok" : "ÉCHEC")}");
+		}
+
 		private List<int> LotsATuteurs() => AppentisLu(JoueurAffiche())["fagots"].AsGodotArray().Select(f => f.AsGodotDictionary())
 			.Where(f => f["recettes"].AsGodotArray().Contains("tuteurs")).Select(f => f["id"].AsInt32()).ToList();
 
@@ -111,7 +123,11 @@ namespace Symbiose
 				{
 					var dedans = new HashSet<int> { i };
 					for (int k = i + 1; k < segs.Count; k++) if (dedans.Contains(segs[k].Parent)) dedans.Add(k);
-					float cm = dedans.Sum(k => segs[k].LengthCm), diam = dedans.Sum(k => segs[k].LengthCm * segs[k].ThicknessCm) / cm;
+					float cm = dedans.Sum(k => segs[k].LengthCm);
+					// Diamètre moyen pesé par la masse de bois, comme le fagot au moteur (`diam_pondere`) : sinon un brin
+					// d'« osier » arrive à l'appentis en fagot de saule trop gros pour tresser.
+					float masseBois = dedans.Sum(k => segs[k].LengthCm * segs[k].ThicknessCm * segs[k].ThicknessCm);
+					float diam = dedans.Sum(k => segs[k].LengthCm * segs[k].ThicknessCm * segs[k].ThicknessCm * segs[k].ThicknessCm) / masseBois;
 					float longueur = dedans.Max(k => (segs[k].Base + segs[k].Dir * segs[k].LengthCm - segs[i].Base).Length());
 					if (!plait(n.Espece, diam, longueur, cm / 30f, dedans.All(k => segs[k].Dir.Z >= 0.87f))) continue;
 					var resp = _bridge.Action("couper", new GDict { ["tile"] = n.GetMeta("tile"), ["x_cm"] = n.GetMeta("lx"), ["y_cm"] = n.GetMeta("ly"), ["segment"] = i },

@@ -129,23 +129,23 @@ namespace Symbiose
 			var g = j.Geste;
 			Vector2 Ici(double t) => j.VersEcran(MiniJeuAffuter.PointPour(-0.1 + 1.2 * (1.0 - System.Math.Abs(t * vitesse / 1.2 % 2.0 - 1.0)), angle));
 			SourisJeu(Ici(0), true, bouton: true);
-			ulong t0 = Time.GetTicksMsec();
+			double t0 = _tempsBanc;
 			bool fini = false;
 			int images = 0;
-			while (!fini && Time.GetTicksMsec() - t0 < 40000)
+			while (!fini && _tempsBanc - t0 < 40)
 			{
-				SourisJeu(Ici((Time.GetTicksMsec() - t0) / 1000.0), true, bouton: false);
+				SourisJeu(Ici(_tempsBanc - t0), true, bouton: false);
 				await Images(1);
 				images++;
 				fini = arreter != null ? arreter(g) : g.Usure >= 1.0 || System.Array.TrueForAll(g.Fil, c => c >= 0.9);
 				if (image == null || g.Usure < 0.2 || !g.Contact || (arreter == null && !g.Mord)) continue;
-				SourisJeu(Ici((Time.GetTicksMsec() - t0) / 1000.0), true, bouton: false);   // en mouvement à l'image prise
+				SourisJeu(Ici(_tempsBanc - t0), true, bouton: false);   // en mouvement à l'image prise
 				await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
 				var img = GetViewport().GetTexture().GetImage();
 				GD.Print($"[BancPiece] {image} ({img.SavePng(CaptureInterieur.PathJoin(image))})");
 				image = null;
 			}
-			GD.Print($"[BancPiece] glissé : {images} images en {(Time.GetTicksMsec() - t0) / 1000.0:0.0} s");
+			GD.Print($"[BancPiece] glissé : {images} images en {_tempsBanc - t0:0.0} s de jeu");
 			if (image != null) VerdictAffuter(image, false, "image jamais prise");
 			if (arreter == null) SourisJeu(Ici(0), false, bouton: true);
 		}
