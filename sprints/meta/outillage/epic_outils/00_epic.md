@@ -35,7 +35,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
-| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | en cours | `23d976a7` | rien |
+| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à vérifier | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
@@ -51,6 +51,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
 |---|---|---|---|---|
 | 1 | 2027-01-01 20:22 | 20 min | quota : 75 % des 5 h | non |
+| 2 | 2027-01-02 00:45 | 30 min au plus | fenêtre `/clear`, contexte bas | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -78,6 +79,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_preuves ④ | 15 | 24 | 68 | 69 |
 | sprint_outils_preuves ⑤ | 24 | 27 | 69 | 69 |
 | sprint_outils_preuves ⑥ | 27 | 46 | 69 | 72 |
+| sprint_outils_preuves ⑦ | 46 | 54 | 72 | 73 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -105,6 +107,8 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
-4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 à 06 faits ; 07 lancé le 2027-01-02 à 0:05. Ensuite : passe `/refactor` et clôture de `/sprint-auto` §3, puis `/verifier`. EX-6 reste rouge pour le seul jasmin (D226 a) : Nico a dit A, le réparer (ntfy, 2027-01-01 22:20) : kickoff `07_jasmin.md` écrit et essayé (plafond de segments 80 → 110 : il passe sur 5 graines de 5) ; codé après le 06.
+4. `sprint_outils_preuves` : sept tronçons codés, commités, poussés ; clôture faite. **Prochain geste : `/verifier outils sprint_outils_preuves`** (commit de départ dans le tableau ; `preparer.py` donne la graine neuve et le jeu de départ). Puis mission 4, « rien ne disparaît en silence », la page (pas mise à jour depuis la ligne de base), et le sprint suivant, `sprint_outils_mener_seul`.
 5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
+6. **Contexte bas, fenêtre `/clear` ouverte le 2027-01-02 à 00:45**, aucun agent en route, arbre propre. Sans réponse de Nico en 30 minutes : continuer.
+7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
