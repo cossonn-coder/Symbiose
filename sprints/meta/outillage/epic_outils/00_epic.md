@@ -2,7 +2,7 @@
 **Étape** : 3. Dérouler : rien de codé, ligne de base à faire
 **Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : **oui, le 2027-01-01**, dans la conversation (« oui on fige ») ; recette : en attente.
 **Page** : https://claude.ai/artifact/TP5kDA5NJuut9MNeW7KUog, slug `d5a2e46e-2305-42d7-8ec1-9aa50418f96f`, privée
-**Départ** : pas encore codé
+**Départ** : a05f3f60
 
 « Outils » = NOS outils de travail (automatisme, tests, mesures, debug), pas ceux du jardinier. Mots de Nico : « l'outillage prime » (2026-12-03), D203, D213.
 
@@ -35,7 +35,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
-| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à faire | | rien |
+| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à faire | a05f3f60 | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
@@ -72,9 +72,8 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Droits de la relance (DEC-26)** : A, les mêmes qu'aujourd'hui.
 **Kickoffs écrits, tous, le 2027-01-01** : six sprints, vingt-sept tronçons. Chaque sprint a ses outils dans « Interfaces des outils » de `02_exigences.md` : le testeur écrit ses tests dessus.
 **Essayé avant d'écrire les trois derniers** : neige, orage et grêle commandés (EX-29 lit maintenant le manteau, pas le givre, qui reste à zéro ; seuil inchangé) ; aucune plante flétrie ne dit « soif » (4, 13 et 19 plantes [graines 2026, 42, 7, une partie chacune]). DEC-27 à DEC-29, techniques, prises par Claude.
-**Prochain geste** : étape 3.
-1. Mettre le commit du moment à la ligne **Départ**.
-2. Coder `sprint_outils_preuves` 01 SEUL (DEC-25) : sans lui, les tests ne peuvent pas lancer nos outils.
-3. Ligne de base de l'epic : `/verifier outils`.
-4. La suite du sprint, tronçons 02 à 06, puis les autres sprints.
-Aucun agent en route. Relancer l’écoute ntfy. Fenêtre ouverte à 19:03 le 2027-01-01.
+**Prochain geste** : étape 3, commencée le 2027-01-01 à 19:10.
+1. `sprint_outils_preuves` 01 SEUL (DEC-25) : codeur en route. Arbre sale ici = son travail, à faire finir par un codeur neuf.
+2. Ligne de base de l'epic : `/verifier outils`.
+3. Scrummaster mission 3 sur les tronçons 02 à 06, puis les coder, puis les autres sprints.
+À chaque reprise, relancer l'écoute ntfy.
