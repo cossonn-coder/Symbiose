@@ -314,6 +314,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2026-12-31 — epic **SOUS-SOL CLOS**, validé par Nico : 7 sprints, 50 exigences tenues, dettes D115, D187, D195, D196 et D204 closes ; golden `3dd4c060…`, pont 0.6.65](journal/269_2026-12-31_epic-sous-sol-CLOS.md)
 - [2026-12-31 — conception **PETITS CORRECTIFS FIGÉE** : 6 tronçons (moustiques et tourbe, maîtrise des fruitiers, jeune arbre au magazine, trou de bêche, clic) ; golden re-figé au 01, annoncé](journal/270_2026-12-31_conception-petits-correctifs-FIGEE.md)
 - [2026-12-31 — sprint **PETITS CORRECTIFS CLOS côté code** : 9 tronçons (moustiques et tourbe, maîtrise des fruitiers, jeune arbre, trou de bêche, mare qui s'agrandit, terre et brouette, clic) ; golden re-figé `5c8dec87…`, annoncé ; pont 0.6.70](journal/271_2026-12-31_sprint-petits-correctifs-CODE.md)
+- [2027-01-01 — sprint **RÉCOLTE GARDÉE CLOS côté code** : 6 tronçons (cueillir de vrais fruits, réserve qui sèche et se gâte, automate, étagères de l'appentis) ; golden intact, pont 0.6.71 ; alpha définie le même jour](journal/272_2027-01-01_sprint-recolte-gardee-CODE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

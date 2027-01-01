@@ -6,7 +6,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Elle est finie quand tous les chantiers ci-dessous le sont, le 12 compris (DEC-7 de l'epic outils).
 
 ## §REPRISE
-Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la conception ENSEMBLE, en conversation. Seul chantier qui code : `sprint_recolte_gardee`, tronçons ① à ⑤ commités, **non poussés**, ⑥ (vue Godot) lancé le 2027-01-01 à 15 h 45 ; ensuite clôture et push. Passage du chantier 1 fait le 2026-12-31.
+Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la conception ENSEMBLE, en conversation. `sprint_recolte_gardee` clos côté code et poussé le 2027-01-01, passage fait. Aucun codeur en route. Prochain geste : suivre la conception de l'epic outils avec Nico, son §REPRISE dit les questions posées.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -14,8 +14,8 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | N° | Chantier | Voie | Dettes principales | État |
 |---|---|---|---|---|
 | 1 | Petits correctifs | `sprint-auto`, [`sprint_petits_correctifs`](../sprint_petits_correctifs/00_etat.md) | D210 a, D201 k, D209 b | `fini` côté code, passage fait le 2026-12-31 ; à essayer |
-| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213, D206 | `en cours` : conception avec Nico, rien ne se code avant la fin du chantier 3 |
-| 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `en cours`, tronçon ⑥ |
+| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213, D206 | `en cours` : conception avec Nico, rien ne se code avant son accord |
+| 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `fini` côté code pour le premier sprint, passage fait le 2027-01-01 ; à essayer. Troc et coup de main : à figer, avant la fin de l'alpha |
 | 4 | Ergonomie | `epic` | D54, D136 i, D205, D169, D175 | `à venir` |
 | 5 | Génétique | `epic` | D215 | `à venir` |
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
@@ -35,6 +35,8 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | 1 | 7 Temps et eau | La mare d'ouverture s'agrandit des trous du joueur (`sim/mare_agrandie.py`) ; la tourbe naît plus lentement. À relire avant de toucher à D202. |
 | 1 | 9 Gestes | `creuser` et `porter_terre` existent en deux clics : la base de D212. Maîtrise d'un fruitier = mener sa graine au fruit, à garder quand la maîtrise sera refaite. |
 | 1 | 9 Gestes | Avec la brouette à dix places, on porte tous les outils : D168 et D164 ne peuvent plus compter sur le manque de place. |
+| 3 | 9 Gestes | Cueillir vise un fruit ou un brin précis ; la maîtrise de `récolte` donne plus de fruits par clic, pas un effort moindre. |
+| 3 | 5 Génétique | Le moteur sait combien de fruits et quels brins restent ; rendement et repousse peuvent y lire les gènes. |
 | 2 | tous | D203 change la façon de mener un epic : le finir avant d'en ouvrir un autre. |
 | 2 | 8 Équilibre | L'automate arrache les jeunes arbres (D170) : à corriger avant, sinon ses parties d'essai mentent. |
 | 5 | 6 Arbres | La taille des branches doit venir des gènes : ne pas figer deux fois la forme d'un arbre. |
@@ -42,7 +44,7 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 
 ## En attendant
 Travail possible sans Nico, un à la fois.
-- **Figés** : `sprint_recolte_gardee` (chantier 3).
+- **Figés** : aucun ; pergola, vannerie, frêne et nids attendent leur epic.
 - **Petits correctifs sans thème** : D201 (a)(c)(e), D142 (d), D134 (myrtille), D193, D194 ; détail dans la répartition, « Petits correctifs orphelins ».
 
 ## Sans thème
@@ -50,8 +52,9 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 
 ## File de Nico
 **À trancher**
-1. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison.
+1. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison ; (d) choix de la vue : poivron à 4 fruits, mots du menu, « rangés derrière ».
 2. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
 
 **À essayer en jeu**
+- Chantier 3 : 8 points, « Recette F5 », [`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md).
 - Chantier 1 : 21 points, « Points F5 pour Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
