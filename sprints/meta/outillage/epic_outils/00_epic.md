@@ -46,5 +46,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Critique faite** : `critique.md`, douze points ; dossier 08 ajouté (essais et courrier, sans dossier jusque-là).
 **DEC-22 à DEC-24 prises** le 2027-01-01 (courrier ; automate qui épargne les jeunes arbres ; F12 compte pour la maîtrise, comme outil d'essai). Plus aucune question ouverte.
 **Mémoire** : hausse expliquée aux quatre cinquièmes sans automate (conflits réglés, graines) ; chiffres dans `critique.md`. Borner les deux, plus le journal de l'automate.
-**ntfy** : aucune écoute en route ; à la reprise, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan. Nico répond par là depuis le 2027-01-01 au soir.
+**Nico ne lit plus la console, 2027-01-01 au soir, « jusqu'à nouvel ordre »** : tout lui dire par `ntfy.py dire`, questions et conseil compris, et garder une écoute en route. Les accords de conception et de recette attendent son retour à l'écran (DEC-19).
+**ntfy** : à la reprise, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan. Nico répond par là depuis le 2027-01-01 au soir.
 **Ensuite** : reporter les points de la critique dans les dossiers et les use cases (un de plus, essais et courrier), `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, page à republier (`page/presentation.html`), récit, accord.
