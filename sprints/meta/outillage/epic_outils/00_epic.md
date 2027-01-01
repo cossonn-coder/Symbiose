@@ -66,6 +66,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
 |---|---|---|
+| hors use case | Le jasmin palissé passe du treillis à l'arbre voisin, un peu plus fourni qu'avant (D226 a) | `sprint_outils_preuves` 07 |
 | UC-4 | DEC-31, à confirmer : le rapport de l'automate est comparé à sa propre partie, plus au jeu de départ | ligne de base |
 
 ## Quota mesuré
@@ -103,6 +104,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
-4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 à 05 faits ; 06 lancé le 2027-01-01 au soir, puis 07. EX-6 reste rouge pour le seul jasmin (D226 a) : Nico a dit A, le réparer (ntfy, 2027-01-01 22:20) : écrire le kickoff 07 (réparer le jasmin, seul) et le coder après le 06.
+4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 à 05 faits ; 06 lancé le 2027-01-01 au soir, puis 07. EX-6 reste rouge pour le seul jasmin (D226 a) : Nico a dit A, le réparer (ntfy, 2027-01-01 22:20) : kickoff `07_jasmin.md` écrit et essayé (plafond de segments 80 → 110 : il passe sur 5 graines de 5) ; le coder après le 06. À ce moment-là, l'ajouter au tableau du `00_etat.md` du sprint.
 5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
 À chaque reprise, relancer l'écoute ntfy.
