@@ -42,6 +42,10 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
 | `sprint_outils_essais` | thème 8 | à faire | | `sprint_outils_temps`, `sprint_outils_journal` |
 
+## Questions à Nico
+| Sprint | Question | Conseil | Posée le | Réponse |
+|---|---|---|---|---|
+
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
 |---|---|---|---|---|
@@ -66,6 +70,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Page mise à jour** le 2027-01-01 (six sprints, récit d'une journée, résultats des essais) ; pas vue à l'écran, aucun navigateur sur la VM. Epic Sons et musique ajouté.
 **Conception accordée le 2027-01-01** : docs et kickoffs s'écrivent, un sprint après l'autre, dans l'ordre du tableau (`/conception`, « dans l'epic »). Un sprint qui n'a pas ses kickoffs dans son dossier reste à écrire. Ensuite : étape 3, ligne de base, DEC-25 d'abord.
 **Droits de la relance (DEC-26)** : A, les mêmes qu'aujourd'hui.
-**Kickoffs écrits** : `sprint_outils_preuves` (six tronçons), le 2027-01-01. Chaque sprint ajoute ses outils à « Interfaces des outils » de `02_exigences.md` : le testeur écrit ses tests dessus.
+**Kickoffs écrits** : `sprint_outils_preuves` (six tronçons) et `sprint_outils_mener_seul` (cinq), le 2027-01-01. Chaque sprint ajoute ses outils à « Interfaces des outils » de `02_exigences.md` : le testeur écrit ses tests dessus.
 **Ordre au moment de coder** : mettre le commit du moment à la ligne **Départ**, coder `sprint_outils_preuves` 01 seul (DEC-25), puis la ligne de base de l'epic, puis la suite du sprint.
-**Prochain geste** : écrire les kickoffs de `sprint_outils_mener_seul`, puis `limites`, `temps`, `journal`, `essais`. Aucun agent en route.
+**Prochain geste** : écrire les kickoffs de `sprint_outils_limites`, puis `temps`, `journal`, `essais`. Aucun agent en route.
