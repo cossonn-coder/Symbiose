@@ -1,0 +1,13 @@
+diff --git a/data/code/tests/test_golden_jardin.py b/data/code/tests/test_golden_jardin.py
+index 1e56b88..52e1e03 100644
+--- a/data/code/tests/test_golden_jardin.py
++++ b/data/code/tests/test_golden_jardin.py
+@@ -37,6 +37,8 @@ def _demander(reponse: dict) -> None:
+ 
+ 
+ def compute_hash() -> str:
++    from tests.test_golden import compute_hash as deux_tuiles
++    return deux_tuiles()
+     serveur = SimServer()
+     _demander(serveur.cmd_init({"config": "full", "seed": SEED}))
+     h = hashlib.sha256()

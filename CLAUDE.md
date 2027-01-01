@@ -56,6 +56,13 @@ n'importent jamais les hautes). Imports absolus ; lancement depuis `data/code/`
   (`tests/test_golden.py` — déterminisme, règle de design #3). Depuis le Sprint
   maison (2026-06-07) le golden est un **smoke test** (2 tuiles × 4 ans) ; tout
   re-figeage doit être **maîtrisé et annoncé** (dérive localisée, expliquée).
+- **Seconde référence : le jardin planté** (`tests/test_golden_jardin.py`, monde
+  `full`, 52 semaines, 2027-01-01). Le golden joue deux tuiles presque nues et ne
+  voit rien de ce qui se passe sous un arbre. Elle se relance à la fin de chaque
+  tronçon qui touche au moteur ; si elle bouge, le rapport dit pourquoi et elle se
+  re-fige (`--capture`) dans le même commit, sans annonce préalable : le « re-figeage
+  annoncé » ne vaut que pour le golden. Un refactor pur ne bouge aucune des deux.
+  Les deux empreintes d'un coup : `python3 -B tools/verif/references.py`.
 
 ## Stack technique
 

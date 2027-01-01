@@ -122,13 +122,18 @@ Prompt autosuffisant (le sous-agent démarre à froid, il ne sait rien) :
 >   est **inchangé** ou **re-figé** (et dans ce cas le nouveau hash + la raison).
 >   Un re-figeage n'est légitime QUE s'il est **explicitement prévu par le
 >   kickoff** ; sinon c'est une régression à corriger, pas à figer.
+> - Si tu touches au moteur, lance la seconde référence, le jardin planté :
+>   `cd data/code && python3 -m tests.test_golden_jardin`. Elle a le droit de
+>   bouger sans que le kickoff le prévoie, mais tu dis **pourquoi** dans ton rapport ;
+>   sans explication, c'est une régression. Expliquée, re-fige-la (`--capture`) : elle part
+>   dans le même commit.
 > - Si tu touches du C# : `dotnet build Symbiose.csproj` (filet de compilation ;
 >   le F5 visuel reste à Nico). Note vert/rouge.
 > - Mets à jour `<sprint>/00_etat.md` (avancement du tronçon + §REPRISE).
 > - **NE COMMIT PAS, ne push pas.** Laisse les changements en place, je commit.
 >
 > Rends un rapport en **moins de 200 mots** : (1) ce que tu as fait, (2) golden
-> inchangé / re-figé+hash+raison, (3) build C# vert/rouge/non concerné,
+> inchangé / re-figé+hash+raison, et pareil pour le jardin planté, (3) build C# vert/rouge/non concerné,
 > (4) fichiers touchés, (5) points qui exigent une validation **F5** de Nico,
 > (6) tout blocage ou décision de design imprévue rencontrée.
 
@@ -140,7 +145,8 @@ est sur le disque.
 
 ### c. Décide
 
-- **Sain** (golden inchangé OU re-figeage prévu par le kickoff ; build vert ou
+- **Sain** (golden inchangé OU re-figeage prévu par le kickoff ; jardin planté inchangé
+  OU re-figé avec sa raison ; build vert ou
   non concerné ; pas de blocage) → **commit** (message style projet, HEREDOC,
   terminé par la ligne d'attribution que donne la session), puis
   tronçon suivant.

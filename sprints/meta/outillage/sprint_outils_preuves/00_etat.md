@@ -7,7 +7,7 @@
 | `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | codé, non commité ; **test d'EX-3 à reprendre** |
 | `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | codé, non commité ; **une suite reste rouge, défaut du jeu (jasmin)** |
 | `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | codé, non commité |
-| `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | à faire |
+| `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | codé, non commité |
 | `06_captures.md` | écran libre, échec bruyant, 16 prises, banc de la pièce, fiche F2 (EX-8, 9, 32) | à faire |
 
 Ordre : tel quel. Le 04 et le 05 supposent le 03.
@@ -145,8 +145,37 @@ Le seuil de 100 vient de l'exigence, il n'a pas été réglé ici. « Plus de pl
 - Commentaires périmés laissés, le tronçon ne touche pas à `sim/` : `sim/weather.py`, `sim/temps_impose.py` et `sim/engine/boucle.py` disent encore que `pluie_continue` pose `pluie_forcee`. Plus aucun banc ne pose ce drapeau ; seul `test_temps_impose` s'en sert.
 - La docstring de `bancs/reseaux.py` dit encore de juger EX-29 à neuf plantains et sur les sucres. À aligner.
 
+## Tronçon 05 : ce qui a été codé
+Neufs : `tests/test_golden_jardin.py`, `golden_jardin_hash.txt`, `tools/verif/references.py`, `tools/verif/coupures/perchoir_sous_arbre.patch`, `epic_outils/coupures/EX-7.patch`. Modifiés : `coupure.py` (`copie_coupee` sortie de `_couper`, pour que les deux outils s'en servent), `EX-3.patch` refait en conséquence, `CLAUDE.md`, skills `sprint-auto` et `refactor`. Rien dans `plants/`, `world/`, `fields/`, `sim/`. Golden inchangé, `5c8dec87…`.
+
+Seconde référence : **`db4b0294…`**, la même dans quatre processus lancés à la main, dont un avec `PYTHONHASHSEED=7`.
+
+| `references.py` | ancienne | neuve |
+|---|---|---|
+| jeu entier | `5c8dec87…` | `db4b0294…` |
+| `--coupe` perchoir sous un arbre | inchangée | `5879b260…` |
+| `--coupe` `EX-7.patch` | inchangée | `5c8dec87…`, celle des deux tuiles |
+
+Durée : 34 s [n=1, lancée seule, machine peu chargée], 51 à 71 s [quatre autres lancers, machine partagée].
+
+Vrai `verdict.py --coupures`, epic réduit à deux fichiers de test, copié hors dépôt : EX-7 passe, sa coupure est acceptée ; celles d'EX-4, 5 et 31 aussi, avec `coupure.py` modifié. EX-3 échoue pour la raison déjà connue, son test. `suites.py golden` ramasse la neuve sans réglage, verte ; `suites.py` entier n'a pas été relancé.
+
+**`/curator`, hors dépôt** (`~/.claude/skills/curator/`) : `profile_cost.py` et `ablate.py` traversent les deux passes ; les scripts d'avant sont à côté, `profile_cost.py.avant` et `ablate.py.avant`. Une phrase de son `SKILL.md` corrigée, sans copie. Sur un an [monde golden] : 113 phases au lieu de 43, et 24 phases coupées une à une au lieu de 2.
+
+Écarts au kickoff :
+- Le critère « plus de dix phases » était déjà tenu avant, 43. Ce qui clochait : deux d'entre elles étaient les passes, 78 % du temps à elles deux. Elles n'apparaissent plus.
+- Référence absente : la neuve plante, l'ancienne la capture toute seule et passe au vert. Voulu, un fichier perdu ne doit pas se refaire en silence.
+
+À savoir :
+- `ablate.py` saute toujours sans le dire les phases qui sont des méthodes d'`Engine` : `_prelever`, `_update_physiology`, `_avancer_reseaux`, `_effets_hebdo`, `_tick_butineurs`, `_sortir_champignons` et quatre plus petites. Le kickoff ne les demandait pas. Une ligne dans `_resoudre` suffirait sans doute.
+- Son `impact` est un écart relatif : un champ à zéro dans la partie de référence le fait exploser, `tick_thermique` y vaut 8,8 milliards sur `T1.n_alive`. À lire avec l'effet, pas seul. Déjà là avant.
+- La neuve passe par le pont, qui peut écrire un dump de tick lent dans `data/code/perf_dumps/` (ignoré par git, plus de 27 000 fichiers déjà là). Un lancer sur deux en a ajouté un [n=2].
+- La coupure du perchoir change aussi `sim/caches.py`, qui importe la même constante : les repères du geai disparaissent avec les perchoirs du merle.
+
 ## §REPRISE
-Tronçon 04 codé, à commiter. Ensuite le 05.
+Tronçon 05 codé, à commiter. Ensuite le 06.
+
+Tronçon 04 commité (`ccb471ef`, `f2f528b2`, `0eb3e2f7`, `d7e784ef`).
 
 Tronçon 03 commité (`9f11b801`). **EX-6 échouera tant que le jasmin n'est pas tranché** (défaut n° 1) : `suites.py` sort à 1 pour cette seule suite. Ensuite le 04.
 

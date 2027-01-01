@@ -54,6 +54,7 @@ Si une seule échoue : **stop net**, explique, ne touche à rien.
 2. **Golden vert et noté.** `cd data/code && python3 -m tests.test_golden` : capte
    le hash **AVANT** tout changement. C'est ta référence d'invariance pour toute la
    session. S'il est déjà rouge, **stop** (on ne refactore pas sur une base cassée).
+   Pareil pour la seconde référence, le jardin planté : `python3 -m tests.test_golden_jardin`.
 3. **Le fichier dépasse vraiment.** Re-mesure au `compte_ldc.py` ; un fichier en
    zone verte ne se scinde pas « pour faire joli ».
 
@@ -87,19 +88,20 @@ Pour chaque fichier ciblé, dans l'ordre :
 
 1. **Scinde** selon §2 (paquet / classes).
 2. **Golden + tests.** `cd data/code && python3 -m tests.test_golden` → **doit être
-   INCHANGÉ** (même hash qu'au §1.2). Lance aussi les suites ciblées touchées
+   INCHANGÉ** (même hash qu'au §1.2), et `python3 -m tests.test_golden_jardin` aussi :
+   un refactor pur ne bouge aucune des deux références. Lance aussi les suites ciblées touchées
    (`python3 -B tools/verif/suites.py <mot>` depuis la racine : toutes celles dont
    le nom contient ce mot ; sans mot, toutes, ~10 min) et, si du C# bouge, `dotnet build
    Symbiose.csproj` (PATH `~/.dotnet`). Re-mesure `compte_ldc.py` : chaque morceau
    doit être repassé **sous 400** (viser ≤300).
 3. **Verdict :**
-   - **Golden inchangé + tests verts + build vert** → **commit** ce seul fichier
+   - **Les deux références inchangées + tests verts + build vert** → **commit** ce seul fichier
      scindé (message style projet, HEREDOC terminé par
      la ligne d'attribution que donne la session ; ajoute les
      fichiers nommément, jamais `git add -A`). Fichier suivant.
-   - **Golden bougé OU test rouge OU build rouge** → **le découpage a cassé qqch.**
+   - **Une référence bougée OU test rouge OU build rouge** → **le découpage a cassé qqch.**
      Annule (`git checkout`/restaure l'état pré-scission), **ne commit pas**, et
-     **ne re-fige surtout pas** le golden. Diagnostique ou remonte à Nico. Un
+     **ne re-fige surtout pas**, ni le golden ni le jardin planté. Diagnostique ou remonte à Nico. Un
      refactor pur ne change pas le golden : un golden qui bouge = un import oublié,
      un ordre d'init modifié, un état partagé scindé à tort.
 
@@ -126,7 +128,7 @@ comme dette à traiter en mode ciblé, ne casse pas la clôture du sprint.
 
 - **Changer le comportement** — pas de fix de bug, pas de renommage, pas d'optim
   « au passage ». Refactor pur, golden inchangé. Un bug vu se **signale**.
-- **Re-figer le golden** — contrairement à `/sprint-auto`, aucun re-figeage n'est
+- **Re-figer le golden ou le jardin planté** — contrairement à `/sprint-auto`, aucun re-figeage n'est
   jamais légitime ici (un split qui bouge le golden est un bug, pas une dérive
   maîtrisée).
 - **Jeter du code** — on déplace, on ne supprime pas ; le code mort se signale.

@@ -30,13 +30,19 @@ def _appliquer(patch, copie):
     return "" if r.returncode == 0 else " / ".join(r.stderr.splitlines()).replace("|", "¦")
 
 
+def copie_coupee(patch, racine, dossier):
+    """(copie du jeu et des outils rangée dans `dossier`, patch appliqué ; raison d'un refus ou "")."""
+    copie = Path(dossier).resolve() / "copie"
+    for d in COPIES:
+        shutil.copytree(racine / d, copie / d, ignore=SANS)
+    return copie, _appliquer(patch, copie)
+
+
 def _couper(ex, test, patch, racine, lancer):
     """(coupure, raison) d'une exigence dont le test passe sur le jeu entier."""
     with tempfile.TemporaryDirectory(prefix="coupure_") as d:
-        copie = Path(d).resolve() / "copie"
-        for dossier in COPIES:
-            shutil.copytree(racine / dossier, copie / dossier, ignore=SANS)
-        if erreur := _appliquer(patch, copie):
+        copie, erreur = copie_coupee(patch, racine, d)
+        if erreur:
             return "refusé : le patch ne s'applique plus", erreur[:300]
         rendus, panne = lancer(test, copie / "data/code")
     v = next((v for v in rendus if v["ex"] == ex), None)

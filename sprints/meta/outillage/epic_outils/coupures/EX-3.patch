@@ -1,8 +1,8 @@
 diff --git a/tools/verif/coupure.py b/tools/verif/coupure.py
-index 07f9f91..b15c300 100644
+index 9cb63c6..8bc635f 100644
 --- a/tools/verif/coupure.py
 +++ b/tools/verif/coupure.py
-@@ -44,7 +44,7 @@ def _couper(ex, test, patch, racine, lancer):
+@@ -50,7 +50,7 @@ def _couper(ex, test, patch, racine, lancer):
          # Un test qui casse n'a pas VU la coupure : il serait rouge pour n'importe quelle panne.
          raison = "test planté" if panne else v["mesure"] if v else "aucun verdict rendu"
          return "refusé : la coupure casse le test", f"{test.name}, {raison}"

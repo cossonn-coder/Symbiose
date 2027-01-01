@@ -1,0 +1,13 @@
+diff --git a/data/code/sim/zoochorie.py b/data/code/sim/zoochorie.py
+index d778b3e..92fa9ce 100644
+--- a/data/code/sim/zoochorie.py
++++ b/data/code/sim/zoochorie.py
+@@ -65,7 +65,7 @@ MUR = 1.0 - 1e-9
+ POIDS_SUPPORT = 4.0
+ RAYON_SUPPORT = 1
+ # Hauteur minimale d'un ligneux vivant pour servir de perchoir (cm).
+-HAUTEUR_PERCHOIR_CM = 150.0
++HAUTEUR_PERCHOIR_CM = float("inf")
+ # Clé du tampon monde dans `game_state` (créée au besoin, retirée par `merle_seme`
+ # → aucune trace persistante, ni au save ni au golden).
+ TAMPON = "zoochorie_tampon"
