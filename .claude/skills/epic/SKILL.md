@@ -63,7 +63,7 @@ Dans cet ordre, tout écrit au fil de l'eau dans `dossiers/` :
 question qui surgit ici se pose à Nico : la conception n'était pas finie. Tout écrit et commité → étape 3, sans redemander.
 
 **Les deux accords** (cadre, conception) sont des « oui » explicites à ces deux questions. Une réponse à une question de détail, un
-silence, un « intéressant » n'en sont pas. Date notée sur la ligne « Accords de Nico ». Sans les deux, jamais d'étape 3.
+silence, un « intéressant » n'en sont pas. Date notée sur la ligne « Accords de Nico ». Celui de la conception vaut aussi par ntfy (Nico, 2027-01-01). Sans les deux, jamais d'étape 3.
 
 ## La page
 Vue d'ensemble pour l'écran d'ordinateur de Nico (dit le 2026-12-23), encore lisible sur téléphone : carte, thèmes, décisions, suivi. Il la lit sur son PC, il répond dans la

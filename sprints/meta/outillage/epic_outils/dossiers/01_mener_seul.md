@@ -63,7 +63,7 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **État** : prise le 2027-01-01
 - **Ses mots** : « j'aimerai pouvoir répondre aux questions de conception sur ntfy ça me parait vraiment pratique et personne d'autre n'aura l'adresse. comme sécurité en plus je devrai commencer le message par j- pour que ça soit pris en compte ».
 - **Fait** : `tools/verif/ntfy.py` (`dire`, `ecouter`), essayé le 2027-01-01 sur un canal jetable. Un message sans « j- » est ignoré. Limite : il faut une session ouverte qui écoute ; le serveur garde les messages 12 h.
-- **Toujours dans la conversation** : les trois grands accords et les suppressions, tant que Nico n'a pas dit le contraire.
+- **Complété le 2027-01-01, dans la conversation** : « à l'avenir je veux pouvoir le faire depuis ntfy ». L'accord qui fige une conception vaut donc par ntfy. Restent dans la conversation : le cadre, la recette et les suppressions.
 
 ### DEC-20 — Le texte des questions part sur ntfy
 - **État** : prise le 2027-01-01
@@ -79,4 +79,4 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **Ses mots, par ntfy** : « b »
 - **Écarté** : un simple message, conseil de Claude ; rien, comme aujourd'hui.
 - **Détail proposé** : au démarrage, seulement si un epic est en cours de déroulement, une session s'ouvre dans `tmux` et reprend avec `/direction` ; un message le dit à Nico. Une seule relance par démarrage, et pas plus de trois par jour, sinon elle s'arrête et prévient. Rien ne repart pendant une conception ou en attente d'un accord.
-- **À montrer à Nico avant l'accord** : la ligne exacte ajoutée au démarrage, et les droits de cette session sans personne devant.
+- **Droits** : les mêmes qu'aujourd'hui, sans demande de permission (Nico, 2027-01-01, dans la conversation : « c'est très bien jusqu'à preuve du contraire »). À revoir au premier ennui.

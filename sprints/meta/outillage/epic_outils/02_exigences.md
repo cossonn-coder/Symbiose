@@ -1,5 +1,5 @@
 # Exigences — epic OUTILS
-Proposé, pas encore accordé. Format lu par `tools/verif/controle.py exigences`. Chaque seuil dit « essayé » a été mesuré sur le jeu du 2027-01-01 (`mesures/`).
+Accordées par Nico le 2027-01-01. Format lu par `tools/verif/controle.py exigences`. Chaque seuil dit « essayé » a été mesuré sur le jeu du 2027-01-01 (`mesures/`).
 Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un faux dépôt jetables, jamais sur un vrai (critique, point 9).
 
 ### EX-1 — La même graine de monde donne deux fois le même jardin

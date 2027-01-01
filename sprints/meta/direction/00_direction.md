@@ -6,7 +6,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Elle est finie quand tous les chantiers ci-dessous le sont, le 12 compris (DEC-7 de l'epic outils).
 
 ## §REPRISE
-Epic outils : conception prête à présenter, l'accord se donne à l'écran (Nico ne lit que ntfy depuis le 2027-01-01 au soir). Aucun codeur en route. Prochain geste : son §REPRISE ; garder une écoute ntfy.
+Epic outils : conception accordée par Nico le 2027-01-01, les kickoffs s'écrivent. Aucun codeur en route. Prochain geste : son §REPRISE ; garder une écoute ntfy.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -14,7 +14,7 @@ Epic outils : conception prête à présenter, l'accord se donne à l'écran (Ni
 | N° | Chantier | Voie | Dettes principales | État |
 |---|---|---|---|---|
 | 1 | Petits correctifs | `sprint-auto`, [`sprint_petits_correctifs`](../sprint_petits_correctifs/00_etat.md) | D210 a, D201 k, D209 b | `fini` côté code, passage fait le 2026-12-31 ; à essayer |
-| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213, D206 | `en cours` : conception avec Nico, rien ne se code avant son accord |
+| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213, D206 | `en cours` : conception accordée le 2027-01-01 |
 | 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `fini` côté code pour le premier sprint, passage fait le 2027-01-01 ; à essayer. Troc et coup de main : à figer, avant la fin de l'alpha |
 | 4 | Ergonomie | `epic` | D54, D136 i, D205, D169, D175 | `à venir` |
 | 5 | Génétique | `epic` | D215 | `à venir` |

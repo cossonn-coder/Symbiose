@@ -1,6 +1,6 @@
 # EPIC OUTILS — état
-**Étape** : 2. Concevoir, AVEC Nico
-**Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : en attente ; dit par ntfy le 2027-01-01 à 18:29 (« tu as mon accord sur la conception des outils. récapitule l'epic »), à redire dans la conversation (DEC-19) ; recette : en attente.
+**Étape** : 2. Figer : écrire docs et kickoffs
+**Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : **oui, le 2027-01-01**, dans la conversation (« oui on fige ») ; recette : en attente.
 **Page** : https://claude.ai/artifact/TP5kDA5NJuut9MNeW7KUog, slug `d5a2e46e-2305-42d7-8ec1-9aa50418f96f`, privée
 **Départ** : pas encore codé
 
@@ -31,7 +31,7 @@ Proposé. Relevé du 2026-12-31 : D203, D199, D206, D213 et D170 lues en entier 
 | D100, D101, D102 mesures de la faune et du phosphore | dehors | elles suivent les epics Faune et Champignons, qui changent ces parties |
 
 ## Sprints, dans l'ordre
-Proposé. Golden : aucun re-figeage prévu, sauf vérification de la seconde référence, neuve.
+Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de la seconde référence, neuve.
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
@@ -64,5 +64,5 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **DEC-26 prise** par ntfy le 2027-01-01 : Claude repart tout seul après un redémarrage. Rien posé sur la machine avant l'accord ; lui montrer alors la ligne et les droits. Plus de question ouverte.
 **Essai des limites fini** (`mesures/essai_limites.txt`) : EX-13 a son seuil ; les arbres épargnés sont 1,7 à 2,7 fois plus nombreux à l'an 20 [3 graines, une partie chacune], Nico garde (ntfy, 2027-01-01, DEC-23). Scrummaster, missions 1 et 2 : fait, ses trous sont corrigés le même soir (EX-28 à EX-35, UC-7).
 **Page mise à jour** le 2027-01-01 (six sprints, récit d'une journée, résultats des essais) ; pas vue à l'écran, aucun navigateur sur la VM. Epic Sons et musique ajouté.
-**Accord reçu par ntfy, pas encore valable** : récapitulatif envoyé le 2027-01-01. Dès son oui dans la conversation : dater l'accord, puis « Figer ». Rien à refaire d'autre.
-**À lui montrer à ce moment-là (DEC-26, proposé, rien d'installé)** : la ligne `@reboot` de son `crontab`, qui lance un script du dépôt ; celui-ci vérifie qu'un epic accordé est en déroulement, ouvre `tmux`, y lance `claude "/direction"` et prévient par ntfy. Droits : pour avancer sans personne, cette session devrait tourner comme celle d'aujourd'hui, sans demander de permission ; c'est à lui de le dire.
+**Conception accordée le 2027-01-01** : docs et kickoffs s'écrivent, un sprint après l'autre, dans l'ordre du tableau (`/conception`, « dans l'epic »). Un sprint qui n'a pas ses kickoffs dans son dossier reste à écrire. Ensuite : étape 3, ligne de base, DEC-25 d'abord.
+**Droits de la relance (DEC-26)** : A, les mêmes qu'aujourd'hui.
