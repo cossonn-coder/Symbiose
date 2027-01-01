@@ -6,7 +6,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Elle est finie quand tous les chantiers ci-dessous le sont, le 12 compris (DEC-7 de l'epic outils).
 
 ## §REPRISE
-Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la conception ENSEMBLE, en conversation. `sprint_recolte_gardee` clos côté code et poussé le 2027-01-01, passage fait. Aucun codeur en route. Prochain geste : suivre la conception de l'epic outils avec Nico, son §REPRISE dit les questions posées.
+Epic outils : conception prête à présenter, l'accord se donne à l'écran (Nico ne lit que ntfy depuis le 2027-01-01 au soir). Aucun codeur en route. Prochain geste : son §REPRISE ; garder une écoute ntfy.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -41,6 +41,7 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | 2 | tous | D203 change la façon de mener un epic : le finir avant d'en ouvrir un autre. |
 | 2 | 8 Équilibre | L'automate arrache les jeunes arbres (D170) : à corriger avant, sinon ses parties d'essai mentent. |
 | 5 | 6 Arbres | La taille des branches doit venir des gènes : ne pas figer deux fois la forme d'un arbre. |
+| étude du 2027-01-01 (demande de Nico) | 10 Faune, et les autres | [`mecaniques_atlas.md`](mecaniques_atlas.md) : capacité d'un habitat (le besoin le plus rare limite, chaque bête a son territoire) et 17 idées rangées par epic. Propositions, rien de décidé ; ses deux questions sur la faune se posent à l'ouverture de l'epic. |
 | 10 | 11 Champignons | D182 suppose les tiges sèches des nids (D177). |
 
 ## En attendant
@@ -54,7 +55,9 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 ## File de Nico
 **À trancher**
 1. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison ; (d) choix de la vue : poivron à 4 fruits, mots du menu, « rangés derrière ».
-2. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
+2. **Le son** : le jeu n'en a aucun, et aucun epic n'en parle (étude du 2027-01-01). Conseil : commencer par les chants d'oiseaux dans l'epic Faune. Sans réponse : rien ne change.
+3. **Outils, DEC-23** : garder l'automate qui épargne tous les jeunes arbres (A) ou en limiter le nombre (B) ? Conseil : A. Sans réponse : A, déjà décidé.
+4. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
 
 **À essayer en jeu**
 - Chantier 3 : 8 points, « Recette F5 », [`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md).
