@@ -40,5 +40,6 @@ Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a deman
 **Page** : refaite à la main à la demande de Nico, pour des gens qui découvrent la conception : `page/presentation.html`, publiée comme `index.html`. Ne PAS publier la sortie de `page_epic.py` à sa place. Il compte l'affiner en plusieurs tours : schéma hiérarchisé, une icône différente par idée, peu de texte.
 **Décidé ensuite, même jour** : DEC-10 (courrier et `/feedback` dans cet epic), DEC-11 (journal : la semaine, une ligne par plante), DEC-13 (graines qui vieillissent, « pas trop sévère »).
 **Les sept dossiers sont écrits.** Pris par Claude, sans effet en jeu : DEC-15, DEC-16.
-**Attendu de Nico** : DEC-14 (F12 sur une copie du jardin ?, `dossiers/07_essais.md`) ; ntfy : rien reçu, le serveur garde pourtant les deux essais, donc vérifier son abonnement.
+DEC-14 prise : F12 agit sur le vrai jardin, tous les événements.
+**Attendu de Nico** : DEC-17 (curseurs et durée, `dossiers/07_essais.md`) ; ntfy : il lit les deux premiers essais dans l'application, troisième envoyé à 16:42 pour voir s'il s'affiche tout seul.
 **Ensuite** : sourcer la durée de vie des graines et la montrer à Nico, critique, `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, récit, accord.
