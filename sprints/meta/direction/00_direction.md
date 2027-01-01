@@ -21,7 +21,7 @@ Epic outils : conception accordée par Nico le 2027-01-01, les kickoffs s'écriv
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
 | 7 | Le temps et l'eau | `epic` | D107, D94, D202, D44, D183 | `à venir` |
 | 8 | Équilibre | `epic` | D207, D214, D132, D200 | `à venir` |
-| 9 | Gestes | `epic` | D212, D220, D221, D223, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
+| 9 | Gestes | `epic` | D212, D220, D221, D223, D225 (ortie et bambou en ressources), D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
 | 10 | Faune | `epic` | D119, D135, D160, D221 (bêtes du compost), D222 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
 | 11 bis | Sons et musique | `epic` | D224 ; demandé par Nico le 2027-01-01 (« on fera un epic de sons et musique »). Placé par lui « juste avant la sortie de l'alpha » (ntfy, 2027-01-01) : on donne leur son à des choses finies | `à venir` |
@@ -44,6 +44,7 @@ Epic outils : conception accordée par Nico le 2027-01-01, les kickoffs s'écriv
 | 5 | 6 Arbres | La taille des branches doit venir des gènes : ne pas figer deux fois la forme d'un arbre. |
 | étude du 2027-01-01 (demande de Nico) | 10 Faune, et les autres | [`mecaniques_atlas.md`](mecaniques_atlas.md) : capacité d'un habitat (le besoin le plus rare limite, chaque bête a son territoire) et 17 idées rangées par epic. Propositions. **Dit par Nico le 2027-01-01** : « c'est ok de voir moins de bêtes à l'écran surtout que l'animation prendra des ressources ». Le reste se tranche à l'ouverture de l'epic. |
 | 9, 10, 11 | 11 bis Sons et musique | La liste des gestes et des animaux, avec le moment où chacun fait du bruit (pas, repas, chasse, reproduction, mort) : chaque epic la laisse à jour. |
+| 9 | 8 Équilibre | D225 : récolter l'ortie et le bambou freinera un peu l'envahissement (D214). L'Équilibre passe avant : régler la pousse elle-même, ne pas compter sur la récolte, et laisser assez de touffes à couper. |
 | 10 | 11 Champignons | D182 suppose les tiges sèches des nids (D177). |
 
 ## En attendant
