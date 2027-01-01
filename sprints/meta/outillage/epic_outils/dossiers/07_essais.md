@@ -46,7 +46,7 @@ Des parties d'essai qui disent vrai, et un orage quand on en a besoin.
 - **État** : prise le 2027-01-01
 - **Ses mots** : « oui mais j'ai du mal à décider je te fais confiance ». À relire avec lui si ses parties se couvrent trop d'arbres.
 - **Pourquoi** : aujourd'hui il arrache tout ce qui n'a pas été planté. S'il épargne les arbres, les parties avec automate en auront plus, et leur ombre gagnera sur les cultures.
-- **Essayé, vingt ans** : à l'an 20, 90, 68 et 55 arbres et arbustes au lieu de 33, 41 et 28 ; leur feuillage couvre 66, 37 et 17 % de parcelles en plus, superpositions comptées [graines 42, 7, 2026, une partie chacune ; les limites de mémoire étaient posées aussi]. Autant de plantes en tout sur deux graines sur trois, à 5 % près, 16 % de plus sur la troisième. L'effet sur les récoltes n'est pas mesuré.
+- **Essayé, vingt ans** : à l'an 20, 90, 68 et 55 arbres et arbustes au lieu de 33, 41 et 28 ; leur feuillage couvre 65, 37 et 17 % de parcelles en plus, superpositions comptées [graines 42, 7, 2026, une partie chacune ; les limites de mémoire étaient posées aussi]. En tout, 4 % de plantes en moins, 16 % en plus, 11 % en moins [mêmes parties, dans le même ordre]. L'effet sur les récoltes n'est pas mesuré.
 - **Détail** : épargner tous les ligneux et les jeunes des espèces posées, arracher encore les herbes. Si les arbres deviennent trop nombreux, l'epic Équilibre le verra enfin (D207).
 
 ### DEC-24 — Un temps commandé par F12 fait monter la maîtrise, tant que F12 est un outil d'essai
