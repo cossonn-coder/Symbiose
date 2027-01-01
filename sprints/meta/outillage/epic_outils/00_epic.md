@@ -1,7 +1,7 @@
 # EPIC OUTILS — état
 **Étape** : 2. Concevoir, AVEC Nico
 **Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : en attente ; recette : en attente.
-**Page** : pas encore publiée
+**Page** : https://claude.ai/artifact/TP5kDA5NJuut9MNeW7KUog, slug `d5a2e46e-2305-42d7-8ec1-9aa50418f96f`, privée
 **Départ** : pas encore codé
 
 « Outils » = NOS outils de travail (automatisme, tests, mesures, debug), pas ceux du jardinier. Mots de Nico : « l'outillage prime » (2026-12-03), D203, D213.
@@ -35,4 +35,6 @@ Aucun : ils viennent avec la conception.
 |---|---|---|---|---|
 
 ## §REPRISE
-Cadre accordé le 2027-01-01. Étape 2 : écrire `dossiers/carte.md`, puis concevoir EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
+Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
+**Questions posées le 2027-01-01** : DEC-2, DEC-3, DEC-4 (`dossiers/01_mener_seul.md`).
+Thèmes suivants, un dossier chacun : 2 des preuves solides (D199, D218 g, D210 d, D97) ; 3 des captures fiables ; 4 le journal des plantes (D213) ; 5 la mémoire du moteur (D206), mesure liste par liste lancée le 2027-01-01, dix ans, avec et sans automate ; 6 l'automate, F12 et les petits restes de debug.
