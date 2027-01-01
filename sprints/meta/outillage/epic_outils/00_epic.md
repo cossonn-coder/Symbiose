@@ -56,6 +56,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|
 | Le test d'exemple `ex_arrosage.py` échoue sur le jeu actuel : arroser n'ajoute rien, la parcelle est déjà gorgée d'eau à l'ouverture (écart 0,000 [graines 42 et 7]) ; cause non cherchée | à trier au tri du sprint (mission 4) |
 | La garde du testeur refuse toute commande contenant « journal », même une clé du pont : gênera les tests de `sprint_outils_journal` | à trier au tri du sprint (mission 4) |
+| Relancés aujourd'hui, les tests de l'epic Sous-sol (clos) seraient `refusé` : ils ne disent ni monde ni valeurs forcées | à trier au tri du sprint (mission 4) |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -66,6 +67,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
 |---|---|---|---|---|
 | sprint_outils_preuves ① | 57 | 59 | 63 | 64 |
+| sprint_outils_preuves ② | 5 | 9 | 67 | 67 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -93,5 +95,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
-4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; tronçon 02 lancé le 2027-01-01 à 21:02, puis 03 à 06.
+4. `sprint_outils_preuves` en cours : `/sprint-auto`, dans l'epic ; 02 fait ; 03 lancé le 2027-01-01 vers 21:10, puis 04 à 06.
+5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
 À chaque reprise, relancer l'écoute ntfy.
