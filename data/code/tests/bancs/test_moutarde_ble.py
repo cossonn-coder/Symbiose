@@ -6,7 +6,9 @@ EX-29 et EX-30), joués par le pont, gestes compris.
   A. la mise en scène : deux terres jumelles, une seule différence, et aucune gelée tardive ;
   B. après la moutarde, le réseau des racines est bien plus faible qu'après le blé, et le
      plantain d'après rougit plus, qu'on en plante neuf ou qu'on en serre dix-huit, et sous un
-     ciel qui gèle en mars ; à neuf pieds, il gagne aussi moins de sucres ;
+     ciel qui gèle en mars. EX-29 se juge sur la couleur (DEC-64) et sur son seul semis, dix-huit
+     pieds en trois rangs à un mètre : au moins 100 plantains × semaines pourpres de plus. Les
+     sucres s'impriment, sans verdict : ils baissent autant quand les champignons n'y sont pour rien ;
   C. la moutarde semée en septembre garde l'azote que l'hiver laverait ;
   D. `moutarde_puis_plantain` s'ouvre sur la leçon déjà visible, et pour plusieurs semaines.
 
@@ -39,7 +41,11 @@ from sim.weather import weather_at, weather_state
 from tools.simserver import SimServer
 
 DU, AU = 56, 78                    # EX-29 : semaines 4 à 26 de l'an 2
-SEUIL_EX28, SEUIL_EX29, SEUIL_EX30 = 0.5, 0.9, 0.8
+SEUIL_EX28, SEUIL_EX29, SEUIL_EX30 = 0.5, 100, 0.8
+# Le semis d'EX-29 : six pieds par rang, un rang par mètre. Son seuil ne vaut que pour lui : à neuf
+# pieds le jeu est au bord (+99 graine 7) ; serrés, il passe même sans l'effet des champignons
+# (+129 graine 42) [audit du 2026-12-31].
+RANGS = [(r, c) for r in range(6) for c in (1, 3, 5)]
 # Toutes les graines de la banque, coude à coude : le pire des douze semis essayés. Le réseau
 # livrait alors du phosphore même aux plantes rassasiées ; serrés, les plantains d'après blé
 # vidaient le haut dans l'été, et l'écart de sucres se refermait : sous 10 % à 10 graines sur 17,
@@ -172,7 +178,8 @@ def dire_couvert(lu) -> str:
 
 
 def test_rotation(graine, semis=PLANTAINS):
-    print(f"\n[B] EX-28 et EX-29, graine {graine}, {len(semis)} plantains par carré")
+    print(f"\n[B] EX-28 et EX-29, graine {graine}, {len(semis)} plantains par carré"
+          + (" en trois rangs" if semis is RANGS else " serrés" if semis is SERRES else ""))
     lu = rotation(graine, semis)
     m, b = lu["MOUTARDE"], lu["BLE"]
     check("les gestes passent, et rien ne vivait plus des deux cultures",
@@ -181,16 +188,16 @@ def test_rotation(graine, semis=PLANTAINS):
           lu["reseau"]["MOUTARDE"] <= SEUIL_EX28 * lu["reseau"]["BLE"], dire_rotation(lu))
     if semis is PLANTAINS:                       # serrés, un pied ou deux manquent parfois
         check("autant de plantains des deux côtés", m["pieds"] == b["pieds"])
-    # L'exigence porte sur neuf pieds espacés. Serrés, les sucres ne sont plus que dits (DEC-55) :
-    # l'écart y tenait par les chenilles que la moutarde attire, et qui ne mangent plus guère de
-    # plantain. Il peut s'inverser : graine 11, +5 %, des pieds meurent côté blé. Le réseau et la
-    # couleur, eux, tiennent partout, et restent vérifiés.
-    # Pour mémoire, le même contrôle valait pour les deux semis.
-    if semis is PLANTAINS:
-        check("EX-29 : au moins 10 % de sucres en moins", m["sucres"] <= SEUIL_EX29 * b["sucres"])
-    else:
-        print(f"  (dit, non vérifié) sucres {100 * (m['sucres'] / b['sucres'] - 1):+.0f} %")
-    check("… et plus de plantains pourpres, sans que tous le soient après le blé",
+    # Les sucres ne sont que dits (DEC-55, puis DEC-64 pour tous les semis). Serrés, l'écart tenait
+    # par les chenilles que la moutarde attire, et qui ne mangent plus guère de plantain ; espacés,
+    # il vient de la paille du blé, et reste le même quand la moutarde nourrit les champignons.
+    # Avant DEC-64, à neuf pieds : « EX-29 : au moins 10 % de sucres en moins ».
+    print(f"  (dit, non vérifié) sucres {100 * (m['sucres'] / b['sucres'] - 1):+.0f} %")
+    if semis is RANGS:
+        check(f"EX-29 : au moins {SEUIL_EX29} plantains × semaines pourpres de plus",
+              m["pourpres"] >= b["pourpres"] + SEUIL_EX29, f"{m['pourpres'] - b['pourpres']:+d}")
+    # Contrôle de sens, trop large pour prouver : il reste vert sans l'effet des champignons.
+    check("plus de plantains pourpres, sans que tous le soient après le blé",
           m["pourpres"] > b["pourpres"] and b["pourpres"] < b["pieds"])
 
 
@@ -238,6 +245,7 @@ def main(args) -> int:
     test_mise_en_scene()
     for graine in graines:
         test_rotation(graine)
+        test_rotation(graine, RANGS)
         test_rotation(graine, SERRES)
         test_couvert(graine)
         test_lecon(graine)
