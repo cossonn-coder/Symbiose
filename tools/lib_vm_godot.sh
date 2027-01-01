@@ -15,8 +15,9 @@ vm_verifier() {
 }
 
 # Build C# (filet de compilation) — Godot lance les DLL compilées.
+# Descripteur 9 fermé : le serveur de compilation survit au script et garderait le verrou (vm_verrou).
 vm_build() {
-  PATH="$HOME/.dotnet:$PATH" dotnet build "$DEPOT/Symbiose.csproj" -nologo -v q >/dev/null
+  PATH="$HOME/.dotnet:$PATH" dotnet build "$DEPOT/Symbiose.csproj" -nologo -v q >/dev/null 9>&-
 }
 
 # Verrou du dossier de sortie $1 : deux bancs n'écrivent jamais dans le même. Il est posé À CÔTÉ

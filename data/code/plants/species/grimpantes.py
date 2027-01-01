@@ -170,13 +170,19 @@ class Jasmine(PlantBase):
     # et montent une fois palissés. Plafonds relevés au sprint HOUPPIER ①.
     procedural_growth = True
     port_archetype    = "fleche"           # sarment chercheur (descriptif)
-    max_height_cm     = 2000.0           # plus un plafond d'espèce : c'est l'appui et le cap 80 qui bornent
-    max_extent_cm     = 2000.0           # idem ; le sarment non palissé s'étale, le cap 80 le borne
+    max_height_cm     = 2000.0           # plus un plafond d'espèce : c'est l'appui et le cap 110 qui bornent
+    max_extent_cm     = 2000.0           # idem ; le sarment non palissé s'étale, le cap 110 le borne
     # 📖 Tenue (sprint HOUPPIER ①) : une liane est une longue tige qui se renouvelle.
     # Avec 40 segments de 8 cm, elle plafonnait à 320 cm de bois : chaque semaine
     # l'élagage rognait ce qu'elle venait de pousser, et elle régressait sans raison.
     emit_length_cm    = 20.0             # segment émis plus long : même budget, 2,5 × plus de bois
-    max_segments      = 80               # 80 × 20 = 1 600 cm au mieux, ensuite plateau : elle se renouvelle sans s'allonger
+    # 📖 110 et pas 80 comme le lierre (D226 a) : le jasmin se ramifie en une trentaine de
+    # pointes. À 80, une partie sur deux, il butait sur le plafond à 174 cm, sous le haut du
+    # treillis (180 cm) : l'élagage rognait chaque semaine ce qui poussait, aucune pointe ne
+    # dépassait l'appui et `relais_appui` ne cherchait jamais l'arbre voisin.
+    # Mesuré au banc `liane_relais` : avec 110 il passe sur le pommier en semaine 57, sur les
+    # 13 graines ; avec 80, sur 7 [graines 42, 7, 3, 4, 2026, 101 à 108, 3 ans, une partie par graine].
+    max_segments      = 110              # 110 × 20 = 2 200 cm au mieux, ensuite plateau : elle se renouvelle sans s'allonger
     wood_persistence  = 4000             # le vieux bois sans apex reste en place (~77 ans) : la liane garde sa charpente
     fragilite_bois    = 0.3              # sarment souple qui plie : la tempête et la neige cassent moins (défaut 1,0)
     girth_max_cm      = 6.0              # tige âgée qui grossit encore (défaut 1,5 : tige d'herbacée)

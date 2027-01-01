@@ -4,12 +4,12 @@
 | Tronçon | Quoi | État |
 |---|---|---|
 | `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | fait, commité (`ababa2e2`) |
-| `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | codé, non commité ; **test d'EX-3 à reprendre** |
-| `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | codé, non commité ; **une suite reste rouge, défaut du jeu (jasmin)** |
-| `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | codé, non commité |
-| `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | codé, non commité |
+| `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | fait ; **test d'EX-3 à reprendre** |
+| `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | fait |
+| `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | fait |
+| `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | fait |
 | `06_captures.md` | écran libre, échec bruyant, 16 prises, banc de la pièce, fiche F2 (EX-8, 9, 32) | fait |
-| `07_jasmin.md` | le jasmin rejoint l'arbre (D226 a ; EX-6), ajouté le 2027-01-01 avec l'accord de Nico ; seul tronçon qui touche au moteur | à faire |
+| `07_jasmin.md` | le jasmin rejoint l'arbre (D226 a ; EX-6), ajouté le 2027-01-01 avec l'accord de Nico ; seul tronçon qui touche au moteur | fait |
 
 Ordre : tel quel. Le 04 et le 05 supposent le 03.
 
@@ -24,7 +24,7 @@ Ordre : tel quel. Le 04 et le 05 supposent le 03.
 D199 (c), la faune qui dépend de l'ordre des tuiles : défaut du moteur, reste en dette.
 
 ## Défauts du jeu trouvés
-1. **Le jasmin n'arrive pas toujours en haut de son treillis, et ne passe donc pas sur l'arbre voisin** (tronçon 03, `bancs.test_liane_relais`, laissé rouge). Banc `liane_relais`, treillis de 180 cm comme en jeu, pommier de 3,5 m à 50 cm : le jasmin s'arrête à 174 cm dès la semaine 56 environ et n'en bouge plus jusqu'à la fin des 3 ans, bloqué à son plafond de 80 segments, répartis sur une trentaine de pointes [graine 42]. Il passe sur l'arbre en graines 2026, 1, 2, 5, pas en 42, 7, 3, 4 [8 graines, 3 ans]. Le lierre passe sur les 8. Au sprint Houppier ② il montait à 274 cm [graine 42]. Bascule trouvée en rejouant les commits : `58c4c632` (2026-11-19, plante vivante ②, la vitalité vient du bilan). Le relais lui-même marche : avec un treillis de 150 cm, le jasmin passe en semaine 37 [graine 42]. Au choix de Nico : le réparer (plafond de segments, ou pointes basses élaguées d'abord), ou l'accepter et juger le test en part sur plusieurs graines.
+1. **Réparé au tronçon 07.** **Le jasmin n'arrive pas toujours en haut de son treillis, et ne passe donc pas sur l'arbre voisin** (tronçon 03, `bancs.test_liane_relais`, laissé rouge). Banc `liane_relais`, treillis de 180 cm comme en jeu, pommier de 3,5 m à 50 cm : le jasmin s'arrête à 174 cm dès la semaine 56 environ et n'en bouge plus jusqu'à la fin des 3 ans, bloqué à son plafond de 80 segments, répartis sur une trentaine de pointes [graine 42]. Il passe sur l'arbre en graines 2026, 1, 2, 5, pas en 42, 7, 3, 4 [8 graines, 3 ans]. Le lierre passe sur les 8. Au sprint Houppier ② il montait à 274 cm [graine 42]. Bascule trouvée en rejouant les commits : `58c4c632` (2026-11-19, plante vivante ②, la vitalité vient du bilan). Le relais lui-même marche : avec un treillis de 150 cm, le jasmin passe en semaine 37 [graine 42]. Au choix de Nico : le réparer (plafond de segments, ou pointes basses élaguées d'abord), ou l'accepter et juger le test en part sur plusieurs graines.
 2. **Un cerisier de 15 ans meurt d'un coup de gel début avril** (trouvé en passant, aucune suite rouge). Banc `nucleation`, semaine 3, gelée tardive à −9,25 °C : « bourgeons et collet gelés », l'arbre entier meurt et rejette de souche. Graines 1 et 5 sur 15 essayées [graines 1 à 13, 42, 2026 ; arbre posé adulte à l'ouverture du banc]. Un vrai cerisier y perdrait ses fleurs, pas sa vie. Cause non cherchée : peut-être l'arbre posé sans endurcissement d'hiver, donc le banc et non le jeu.
 
 3. **L'ombre seule ne tue pas le poivron, il lui faut une canicule** (tronçon 04, les morsures enfin coupées dans le banc). Banc `plante_vivante`, trois poivrons au pied du mur nord, départ semaine 12, 20 semaines : ils meurent de faim graine 42 (canicule en semaine 16) et 101 (canicule en semaine 14), et vivent encore sur les six autres, 7, 2026, 102 à 105, bilan proche de zéro [graine 7, seule lue] ; aucun n'est mort sans canicule, mais 104 et 105 en ont eu et ont survécu [8 graines, une partie chacune]. Même compte au banc `stress_au_bilan`. Avant la réparation, 3 graines sur 8 : la 104 tenait aux morsures. Le banc et le carnet, eux, promettent une mort d'ombre. Au choix de Nico : l'accepter (un poivron à l'ombre végète), ou revoir le poids de l'ombre.
@@ -152,7 +152,7 @@ Le seuil de 100 vient de l'exigence, il n'a pas été réglé ici. « Plus de pl
 ## Tronçon 05 : ce qui a été codé
 Neufs : `tests/test_golden_jardin.py`, `golden_jardin_hash.txt`, `tools/verif/references.py`, `tools/verif/coupures/perchoir_sous_arbre.patch`, `epic_outils/coupures/EX-7.patch`. Modifiés : `coupure.py` (`copie_coupee` sortie de `_couper`, pour que les deux outils s'en servent), `EX-3.patch` refait en conséquence, `CLAUDE.md`, skills `sprint-auto` et `refactor`. Rien dans `plants/`, `world/`, `fields/`, `sim/`. Golden inchangé, `5c8dec87…`.
 
-Seconde référence : **`db4b0294…`**, la même dans quatre processus lancés à la main, dont un avec `PYTHONHASHSEED=7`.
+Seconde référence : **`db4b0294…`** (re-figée au 07, `79a8238d…`), la même dans quatre processus lancés à la main, dont un avec `PYTHONHASHSEED=7`.
 
 | `references.py` | ancienne | neuve |
 |---|---|---|
@@ -202,14 +202,40 @@ Neuf : `world/WorldView.BancFiche.cs`. Modifiés : `tools/capture_vm.sh`, `lib_v
 
 Résultat, aucun ÉCHEC, sortie 0 [n=1 par pièce] : abri 5 min 4 s, appentis 4 min 45 s, atelier 19 min 22 s. L'atelier est le long : ses mini-jeux se jouent image par image. Avant ses deux derniers correctifs, il avait tourné avec les deux autres ; il est passé au vert lancé à part, avec deux `perf_vm.sh` et une capture à côté, tous finis.
 
+## Tronçon 07 : ce qui a été codé
+Modifiés : `plants/species/grimpantes.py` (`Jasmine.max_segments` 80 → 110 et ses commentaires), `tests/golden_jardin_hash.txt`. Rien d'autre : le lierre garde 80, `test_liane_relais` n'a pas une ligne changée. Le défaut n° 1 est réparé.
+
+Jasmin palissé du banc `liane_relais`, au pied du pommier [3 ans, une partie par graine] :
+| | 80, avant | 110, maintenant |
+|---|---|---|
+| passe sur le pommier, graines 42, 7, 3, 4, 2026 | 1 sur 5 | 5 sur 5 |
+| passe sur le pommier, graines neuves 101 à 108 | 6 sur 8 | **8 sur 8** |
+| semaine du passage, quand il passe | 57 | 57 |
+| hauteur à trois ans [13 graines] | 174 à 191 cm | 210 à 302 cm |
+| jasmin sans appui, plus haut en trois ans [13 graines] | 127 à 146 cm | 127 à 146 cm |
+
+**Références.** Golden `5c8dec87…` inchangé. Jardin planté re-figé, `db4b0294…` → **`79a8238d…`**. Raison, vérifiée semaine par semaine sur les deux versions : `full` a un jasmin au sud (375, 525), posé sans appui. En semaine 26, il est la seule plante qui diffère (68 segments au lieu de 67) ; en semaine 29 un fraisier voisin suit, puis un autre et une lavande ; 34 plantes sur 139 en semaine 52 [graine 42].
+
+**Coût** d'une semaine de `full`, temps processeur du pont, avant et après avancés tour à tour, machine au calme [156 semaines, une partie par graine] : 682 → 665 ms (42), 804 → 779 (7), 653 → 646 (2026), rapport moyen 0,977. Pas plus cher ; l'écart est du même ordre que le bruit : 0,990 sur 20 semaines où les deux parties sont encore identiques [graine 42].
+
+**Images** [banc `liane_relais`, graine 42, 156 semaines, ×2 et ×4, même cadre, regardées]. Avant : une touffe basse à gauche du tronc, une seule tige fine au-dessus du treillis. Après : le haut du treillis est garni, des rameaux vont au tronc et dans le bas du houppier. Le jasmin près du mur est plus haut et plus touffu en tête. Le jasmin du treillis isolé est un peu plus étalé. Pas de changement de dessin : seules les plantes ont poussé autrement.
+
+À savoir :
+- Dans `full`, le jasmin n'a pas d'appui : le joueur ne verra le passage à l'arbre que s'il le palisse près d'un arbre plus haut que le treillis.
+- **Outil, défaut du tronçon 06, réparé le 2027-01-02** (`9>&-` à la compilation ; deux captures de suite dans le même dossier, compilation comprise : sortie 0) : après une capture qui compile, le serveur de compilation `dotnet` reste vivant et garde le verrou du dossier de sortie (descripteur 9). Relancer aussitôt `capture_vm.sh` sur le même `-o` est refusé, « pris par une autre capture », alors qu'aucune ne tourne [n=1]. Contourner : un autre `-o`. Réparer : fermer le descripteur 9 pour `dotnet build`, comme c'est fait pour Xvfb et Godot.
+
+`suites.py` entier : **232 vertes, 0 rouge, 0 muette, 1 écartée, sortie 0**, 610 s [une fois]. Les patches de `epic_outils/coupures/` s’appliquent tous.
+
 ## §REPRISE
-Tronçon 06 codé, à commiter. Ensuite le 07 (jasmin).
+**Sprint clos côté code le 2027-01-02.** `/refactor` : rien au-dessus de 400. Prochain geste : `/verifier`. Le test d'EX-3 reste à reprendre par un testeur.
+
+Tronçon 06 commité (`8da761ea`).
 
 Tronçon 05 codé, à commiter. Ensuite le 06.
 
 Tronçon 04 commité (`ccb471ef`, `f2f528b2`, `0eb3e2f7`, `d7e784ef`).
 
-Tronçon 03 commité (`9f11b801`). **EX-6 échouera tant que le jasmin n'est pas tranché** (défaut n° 1) : `suites.py` sort à 1 pour cette seule suite. Ensuite le 04.
+Tronçon 03 commité (`9f11b801`). EX-6 attendait le jasmin (défaut n° 1), réparé au 07.
 
 Tronçon 02 commité (`9a557c9e`). Le test d'EX-3 reste à reprendre par un testeur.
 
