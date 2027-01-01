@@ -20,6 +20,9 @@ Manger un psilocybe ouvre un journal : qui parle, où, et ce qu'il ressent.
 ## Le conseil
 - L'instantané, trié par gravité, à copier d'un clic.
 
+## Après la critique
+- Corrigé avec le journal, sinon il ment : la bête « nourriture rare » qui dit se plaire, « Chêne me prend la lumière » sans « Le », la « soif » dite trop tard (D213, D201 c).
+
 ## Décisions
 ### DEC-11 — Le journal montre tout le jardin cette semaine, une ligne par plante
 - **État** : prise le 2027-01-01

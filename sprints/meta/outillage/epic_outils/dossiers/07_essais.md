@@ -23,6 +23,11 @@ Des parties d'essai qui disent vrai, et un orage quand on en a besoin.
 ## Le conseil
 - Tout prendre ; F12 a son propre tronçon.
 
+## Après la critique
+- F12 : il manque au moteur la neige, la grêle, l'orage, l'intensité, le changement en cours de partie et les quatre curseurs. Un tronçon à part.
+- Le moteur avance d'une semaine à la fois : le ciel change tout de suite, la terre à la semaine suivante ; l'écran le dit.
+- Jouer plusieurs semaines d'un coup (D36 b) : on mesure le gain, on ne code pas.
+
 ## Décisions
 ### DEC-14 — F12, « dieu de la météo » : il joue sur le vrai jardin, avec tous les événements
 - **État** : prise le 2027-01-01

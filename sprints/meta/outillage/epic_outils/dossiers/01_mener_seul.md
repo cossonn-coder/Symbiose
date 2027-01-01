@@ -28,6 +28,10 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 ## Le conseil
 - Tout prendre ; seuls l'alerte et les essais changent quelque chose pour Nico.
 
+## Après la critique
+- Ce thème se juge sur de faux epics jetables : un sprint bloqué, un agent figé. Le testeur ne peut pas juger un skill.
+- Si la VM redémarre, rien ne relance l'epic : DEC-26.
+
 ## Décisions
 ### DEC-1 — La conception de cet epic se fait avec Nico, en conversation
 - **État** : prise le 2027-01-01
@@ -64,3 +68,12 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **État** : prise le 2027-01-01
 - **Ses mots, par ntfy** : « oui mais ne dit pas qu'il faut commencer le message par j- de toute évidence ».
 - **Détail** : ni nom du projet, ni information personnelle, ni le signe « j- » : `ntfy.py dire` refuse un message qui le contient.
+
+### DEC-25 — Choix technique pris par Claude : les tests d'exigences peuvent lancer nos outils
+- **État** : prise le 2027-01-01
+- **Détail** : aujourd'hui `controle.py imports` refuse tout nom de fichier en `.py`, donc un test ne peut pas lancer `verdict.py`. On ouvrira `tools/verif/` et les scripts de capture, rien d'autre : le moteur reste fermé au testeur. À faire avant la ligne de base.
+
+### DEC-26 — Si l'ordinateur redémarre pendant un epic, un message part sur le téléphone de Nico
+- **État** : à prendre
+- **Options** : A, un message, et c'est lui qui relance ; B, Claude repart tout seul ; C, rien, comme aujourd'hui
+- **Conseil** : A. B ferait tourner Claude sans personne dès l'allumage. A demande une ligne au démarrage de la machine : pas posée sans son oui.

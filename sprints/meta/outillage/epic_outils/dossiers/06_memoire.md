@@ -24,6 +24,10 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 ## Le conseil
 - Faire vieillir les graines : la limite vient alors de la nature, pas d'un chiffre arbitraire.
 
+## Après la critique
+- Trois limites : conflits réglés jetés, graines qui vieillissent, journal de l'automate gardé trois ans puis résumé par année.
+- Le rapport de l'automate et l'onglet des objectifs relisent son journal : ils doivent afficher la même chose avant et après.
+
 ## Décisions
 ### DEC-12 — Trouver une limite, quitte à repenser le moteur
 - **État** : prise le 2027-01-01

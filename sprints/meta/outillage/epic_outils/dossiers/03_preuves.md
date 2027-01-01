@@ -24,6 +24,9 @@ Quand on dit « bon », on sait dire pourquoi, et dans quelles conditions.
 ## Le conseil
 - Tout prendre. Rien ne se voit en jeu ; une suite rouge qui cache un vrai défaut du jeu sera dite à Nico.
 
+## Après la critique
+- D97 (fichier de tests trop long) et D210 (d) (le test de la moutarde) se font ici.
+
 ## Décisions
 ### DEC-15 — Choix techniques pris par Claude : coupure d'essai obligatoire, seconde référence sur jardin planté, graine cachée, jeu de départ fourni au testeur
 - **État** : prise le 2027-01-01

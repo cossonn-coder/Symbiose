@@ -1,0 +1,354 @@
+# Exigences — epic OUTILS
+Proposé, pas encore accordé. Format lu par `tools/verif/controle.py exigences`. Chaque seuil dit « essayé » a été mesuré sur le jeu du 2027-01-01 (`mesures/`).
+Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un faux dépôt jetables, jamais sur un vrai (critique, point 9).
+
+### EX-1 — La même graine de monde donne deux fois le même jardin
+- **Sert** : règle : golden
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : le snapshot complet de deux parties identiques, automate en marche
+- **Où** : `step_week` → `snapshot`, moins `perf`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 30 semaines
+- **Seuil** : aucune différence
+- **État** : à tester
+
+### EX-2 — Une semaine du jeu ne coûte pas plus de 5 % de plus qu'avant l'epic
+- **Sert** : règle : budget de tick
+- **Sprint** : `sprint_outils_essais`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : temps processeur du serveur, rapporté à la même partie sur le commit de départ, les deux lancées ensemble
+- **Où** : temps processeur du sous-processus du pont, automate éteint, journal fermé
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 156 semaines
+- **Seuil** : moyenne des trois rapports ≤ 1,05
+- **État** : à tester
+
+### EX-3 — Un test qui reste vert quand on coupe la nouveauté est refusé
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le verdict rendu sur deux faux tests : l'un échoue quand l'effet est coupé, l'autre non
+- **Où** : sortie de `verdict`, option de coupure, sur un faux epic
+- **Monde** : sans monde, faux epic jetable
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : 1 accepté, 1 refusé avec sa raison
+- **État** : à tester
+
+### EX-4 — Chaque verdict dit à quelles conditions il est vrai
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le tableau des verdicts
+- **Où** : sortie de `verdict`, colonnes monde, graines, valeurs forcées
+- **Monde** : sans monde, faux epic jetable
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : 100 % des lignes ont les trois ; un verdict sans elles est refusé
+- **État** : à tester
+
+### EX-5 — Juger un sprint ne lance que les tests dont il a besoin
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les fichiers de test lancés, sur un faux epic de deux sprints, un fichier chacun
+- **Où** : sortie de `verdict` avec l'option du premier sprint
+- **Monde** : sans monde, faux epic jetable
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : 1 fichier lancé, pas 2
+- **État** : à tester
+
+### EX-6 — Plus aucune suite rouge sans explication
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le code de sortie de toutes les suites, lancées par un seul outil
+- **Où** : sortie de l'outil « toutes les suites », à ajouter par `sprint_outils_preuves`
+- **Monde** : ceux des suites
+- **Graines** : 42
+- **Durée** : celle des suites
+- **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (essayé : 6 rouges aujourd'hui)
+- **État** : à tester
+
+### EX-7 — La seconde référence, sur un jardin planté, voit un changement que l'ancienne ne voit pas
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les deux empreintes, avec et sans un effet coupé qui n'agit que sous un arbre
+- **Où** : sortie des deux références, à ajouter par `sprint_outils_preuves`
+- **Monde** : full pour la neuve, deux tuiles pour l'ancienne
+- **Graines** : 42
+- **Durée** : 52 semaines
+- **Seuil** : la neuve change, l'ancienne non ; la neuve dure 2 minutes au plus
+- **État** : à tester
+
+### EX-8 — Deux captures lancées ensemble réussissent toutes les deux
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le nombre d'images et le code de sortie de deux captures simultanées
+- **Où** : les deux dossiers de sortie
+- **Monde** : smoke
+- **Graines** : 42
+- **Durée** : 12 semaines
+- **Seuil** : toutes les images demandées, 2 sorties à 0
+- **État** : à tester
+
+### EX-9 — Une capture incomplète le dit
+- **Sert** : UC-2
+- **Sprint** : `sprint_outils_preuves`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le code de sortie d'une capture dont on coupe l'écran virtuel en route
+- **Où** : sortie de la capture
+- **Monde** : smoke
+- **Graines** : 42
+- **Durée** : 12 semaines
+- **Seuil** : sortie différente de 0, et le nombre d'images manquantes écrit
+- **État** : à tester
+
+### EX-10 — Un sprint bloqué n'arrête pas ceux qui n'en dépendent pas
+- **Sert** : UC-1
+- **Sprint** : `sprint_outils_mener_seul`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le sprint choisi ensuite, sur un faux epic de trois sprints : le 1 bloqué, le 2 en dépend, le 3 non
+- **Où** : sortie de l'outil « sprint suivant », à ajouter par `sprint_outils_mener_seul`
+- **Monde** : sans monde, faux epic jetable
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : il rend le 3 ; puis, le 3 fini, « rien à faire, Nico nécessaire »
+- **État** : à tester
+
+### EX-11 — Un agent figé est signalé en moins de 25 minutes
+- **Sert** : UC-1
+- **Sprint** : `sprint_outils_mener_seul`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : la sortie de la surveillance sur un faux journal d'agent muet, puis sur un journal qui avance
+- **Où** : sortie de l'outil de surveillance, délai réduit pour l'essai
+- **Monde** : sans monde, faux journaux jetables
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : le muet est signalé au délai fixé, 20 minutes en service, plus 5 au plus ; l'autre jamais
+- **État** : à tester
+
+### EX-12 — Un blocage prévient Nico une fois, avec la question et le conseil
+- **Sert** : UC-1
+- **Sprint** : `sprint_outils_mener_seul`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les messages reçus sur un canal d'essai, pendant le faux epic d'EX-10
+- **Où** : canal jetable, jamais celui de Nico
+- **Monde** : sans monde, faux epic jetable
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : 1 message par blocage, avec question et conseil ; 0 nom du projet, 0 signe secret
+- **État** : à tester
+
+### EX-13 — Un vieux jardin ne fait plus gonfler le moteur
+- **Sert** : UC-4
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : mémoire du processus du serveur, moyenne des ans 11-12 et 19-20
+- **Où** : mémoire résidente du sous-processus du pont, automate en marche
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 1040 semaines
+- **Seuil** : SEUIL_MEMOIRE
+- **État** : à tester
+
+### EX-14 — Oublier ne change pas le jardin
+- **Sert** : UC-4
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : non-régression
+- **Preuve** : machine
+- **Observer** : espèce, place et stade de chaque plante, comparés au jeu de départ
+- **Où** : snapshot → `plants`, automate éteint
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 156 semaines
+- **Seuil** : aucune différence
+- **État** : à tester
+
+### EX-15 — L'automate n'arrache plus un arbre venu seul
+- **Sert** : UC-4
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les arbres et arbustes tués par l'automate
+- **Où** : bloc `automate` et morts du snapshot, avec leur cause
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 520 semaines
+- **Seuil** : 0 ligneux arraché ; des herbes encore arrachées, au moins 1 par an
+- **État** : à tester
+
+### EX-16 — Une graine gardée trop longtemps lève moins bien, puis plus du tout
+- **Sert** : UC-4
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : levées de tomates semées à trois âges, dans la même terre la même semaine
+- **Où** : âge des lots de graines, et option d'ouverture qui vieillit la réserve, à ajouter au pont par `sprint_outils_limites`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 12 semaines
+- **Seuil** : à 7 ans, autant de levées qu'à 0 an ; à 11 ans, moins ou plus tard ; à 14 ans, 0
+- **État** : à tester
+
+### EX-17 — Le carnet prévient avant qu'un lot soit perdu
+- **Sert** : UC-4
+- **Sprint** : `sprint_outils_limites`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les lignes du carnet pour un lot de tomates vieilli à 7 ans
+- **Où** : `carnet`, avec l'option de vieillissement à ajouter au pont par `sprint_outils_limites`
+- **Monde** : full
+- **Graines** : 42
+- **Durée** : 52 semaines
+- **Seuil** : 1 avertissement, qui nomme l'espèce, au moins 5 ans avant la perte
+- **État** : à tester
+
+### EX-18 — Un temps commandé mouille, sèche ou gèle vraiment la terre
+- **Sert** : UC-5
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : eau du haut et température de la terre, moyenne du jardin, contre la partie jumelle laissée à la nature
+- **Où** : `fields` → `eau_haut`, `temperature_sol` ; commande en cours de partie, à ajouter au pont par `sprint_outils_temps`
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 4 semaines commandées, lues semaine 17
+- **Seuil** : pluie, eau ≥ nature + 0,4 ; sec, eau ≤ nature × 0,8 ; gel, terre ≥ 8 °C plus froide (essayé avec l'option d'ouverture : + 0,77 au moins ; × 0,60 au plus ; 13,8 °C au moins)
+- **État** : à tester
+
+### EX-19 — Tout le jeu voit le même temps commandé
+- **Sert** : UC-5
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : température de l'air, vent, pluie et humidité de l'air, lus à chaque endroit du snapshot qui les montre
+- **Où** : `weather`, `ciel`, `fields` → `vent` ; quatre curseurs à ajouter au pont par `sprint_outils_temps`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 1 semaine après la commande
+- **Seuil** : chaque lecture suit le curseur ; 0 endroit resté à l'ancien temps
+- **État** : à tester
+
+### EX-20 — Rendu à la nature, le ciel reprend son cours, et la partie se rejoue
+- **Sert** : UC-5
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le temps des semaines suivantes contre la partie jumelle ; puis deux parties avec les mêmes commandes
+- **Où** : `weather` ; commande à ajouter au pont par `sprint_outils_temps`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 12 semaines
+- **Seuil** : même temps que la jumelle dès la semaine rendue ; deux parties identiques
+- **État** : à tester
+
+### EX-21 — F12 : Nico commande un orage et le voit agir
+- **Sert** : UC-5
+- **Sprint** : `sprint_outils_temps`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : le ciel tout de suite, la terre à la semaine suivante ; l'écran le dit
+- **Où** : écran de jeu, panneau F12
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : 2 semaines
+- **Seuil** : Nico trouve ses boutons sans aide et voit la terre changer
+- **État** : à jouer par Nico
+
+### EX-22 — Le journal nomme chaque plante, sa place et ce qu'elle ressent
+- **Sert** : UC-3
+- **Sprint** : `sprint_outils_journal`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : les lignes du journal après un psilocybe, contre les plantes du snapshot
+- **Où** : commande du journal, à ajouter au pont par `sprint_outils_journal`
+- **Monde** : full
+- **Graines** : 42, 7
+- **Durée** : 30 semaines
+- **Seuil** : 1 ligne par plante vivante, avec nom français, place, ressenti, depuis quand ; les plus mal en point d'abord ; vide sans psilocybe
+- **État** : à tester
+
+### EX-23 — Le journal ne se contredit pas
+- **Sert** : UC-3
+- **Sprint** : `sprint_outils_journal`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : pour chaque être, ses phrases et son état lu ailleurs dans le jeu
+- **Où** : `parler`, et `plants` et `sprites` du snapshot
+- **Monde** : full
+- **Graines** : 42, 7, 2026
+- **Durée** : 52 semaines
+- **Seuil** : 0 bête « nourriture rare » qui dit se plaire ; 0 plante flétrie de soif qui ne dit pas « soif » la même semaine ; 0 nom sans article
+- **État** : à tester
+
+### EX-24 — Nico copie le journal, Claude le lit sans copie
+- **Sert** : UC-3
+- **Sprint** : `sprint_outils_journal`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : le texte collé, et la page envoyée retrouvée par Claude
+- **Où** : écran de jeu, boutons du journal
+- **Monde** : full
+- **Graines** : sans objet
+- **Durée** : 1 semaine
+- **Seuil** : un clic pour chaque ; Nico lit sans effort
+- **État** : à jouer par Nico
+
+### EX-25 — Un essai s'ouvre prêt à jouer
+- **Sert** : UC-6
+- **Sprint** : `sprint_outils_essais`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : monde, graine, semaine et temps obtenus, contre ceux de la fiche
+- **Où** : liste et ouverture des essais, à ajouter au pont par `sprint_outils_essais`
+- **Monde** : chaque fiche
+- **Graines** : 42
+- **Durée** : celle de la fiche
+- **Seuil** : 100 % des fiches s'ouvrent comme écrit
+- **État** : à tester
+
+### EX-26 — Une lettre de Nico arrive rangée, sans rien perdre
+- **Sert** : UC-6
+- **Sprint** : `sprint_outils_essais`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : le fichier rangé, pour trois fausses lettres dont une contient un faux ordre à Claude
+- **Où** : dossier des avis, dans un dépôt jetable
+- **Monde** : sans monde
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : 3 fichiers, avec pouce, mot, photo, version, semaine, endroit, essai ; l'ordre est gardé comme texte, pas suivi
+- **État** : à tester
+
+### EX-27 — Nico joue cinq essais d'affilée sans rien lire ailleurs
+- **Sert** : UC-6
+- **Sprint** : `sprint_outils_essais`
+- **Genre** : nouveauté
+- **Preuve** : Nico
+- **Observer** : la liste, la phrase, « bon » ou « pas bon »
+- **Où** : écran de jeu
+- **Monde** : chaque fiche
+- **Graines** : sans objet
+- **Durée** : sans objet
+- **Seuil** : cinq réponses notées, sans ouvrir un autre fichier
+- **État** : à jouer par Nico
