@@ -62,5 +62,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **ntfy** : à la reprise, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan. Nico répond par là depuis le 2027-01-01 au soir.
 **Fait le 2027-01-01 au soir** : critique reportée, UC-6, `02_exigences.md` (35 exigences, format conforme), six sprints proposés, DEC-25.
 **DEC-26 prise** par ntfy le 2027-01-01 : Claude repart tout seul après un redémarrage. Rien posé sur la machine avant l'accord ; lui montrer alors la ligne et les droits. Plus de question ouverte.
-**En route** : `mesures/essai_limites.py` (20 ans, automate, 3 graines, avec et sans limites) : donne le seuil d'EX-13 (`SEUIL_MEMOIRE` à remplacer) et dit si épargner les arbres couvre le jardin (DEC-23). Scrummaster, missions 1 et 2 : fait, ses trous sont corrigés le même soir (EX-28 à EX-35, UC-7).
+**Essai des limites fini** (`mesures/essai_limites.txt`) : EX-13 a son seuil ; les arbres épargnés sont deux à trois fois plus nombreux à l'an 20 (1,7 à 2,7 fois), question posée à Nico par ntfy le 2027-01-01 (DEC-23, conseil : garder).
+**En route, hors epic** : un agent étudie mechanicsatlas.app pour l'epic Faune puis tous les autres (demande de Nico par ntfy), livrable `sprints/meta/direction/mecaniques_atlas.md`. Scrummaster, missions 1 et 2 : fait, ses trous sont corrigés le même soir (EX-28 à EX-35, UC-7).
 **Ensuite** : corriger selon lui, page (`page/presentation.html`), récit, puis l'accord, à l'écran seulement.

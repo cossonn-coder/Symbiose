@@ -28,6 +28,11 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - Trois limites : conflits réglés jetés, graines qui vieillissent, journal de l'automate gardé trois ans puis résumé par année.
 - Le rapport de l'automate et l'onglet des objectifs relisent son journal : ils doivent afficher la même chose avant et après.
 
+## Essai des limites, vingt ans avec automate
+- De l'an 12 à l'an 20, la mémoire monte de 0,1 à 0,2 Mo par an avec les limites, de 3,9 à 4,1 sans [VM, graines 42, 7, 2026, une partie chacune ; `mesures/essai_limites.py`].
+- À l'an 20 : 103 à 108 Mo avec, 166 à 172 sans [mêmes parties].
+- Essai approché : toutes les graines y meurent à dix ans, alors que DEC-21 va de 2 à 14 ans selon l'espèce.
+
 ## Décisions
 ### DEC-12 — Trouver une limite, quitte à repenser le moteur
 - **État** : prise le 2027-01-01
