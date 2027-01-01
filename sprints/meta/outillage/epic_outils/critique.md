@@ -1,7 +1,7 @@
 # Critique des conceptions (2027-01-01)
 Faite en comparant les dossiers au code. « → » dit ce qu'on en fait.
 
-1. **Mémoire : la hausse inexpliquée a une cause trouvée.** `detect_conflicts` (`world/tile.py`) ajoute des conflits entre plantes, `sim/engine/mortalite.py` les marque `resolved` « pour qu'ils soient élaguables », mais rien ne les élague. Chacun retient ses plantes, mortes comprises. Chiffres : plus bas. → les retirer une fois réglés.
+1. **Mémoire : une cause de plus, pas la seule.** `detect_conflicts` (`world/tile.py`) ajoute des conflits entre plantes, `sim/engine/mortalite.py` les marque `resolved` « pour qu'ils soient élaguables », mais rien ne les élague. Chacun retient ses plantes, mortes comprises. Chiffres : plus bas. → les retirer une fois réglés.
 2. **Le journal de l'automate est relu** par son rapport (les impasses) et par l'onglet des objectifs : le couper net fausserait ces deux écrans. → garder un résumé par année des entrées retirées, et vérifier que les deux écrans ne changent pas.
 3. **F12 : la porte existante ne suffit pas.** `sim/temps_impose.py` connaît six temps, choisis pour toute l'année à l'ouverture. Il manque neige, grêle et orage, l'intensité, un changement en cours de partie, et les quatre curseurs : température, air, vent, pluie sont calculés à des endroits différents (`sim/weather.py`, `sim/wind.py`). → un tronçon à part, avec un test qui vérifie que TOUS les lecteurs voient le temps commandé.
 4. **F12 : l'effet n'est pas immédiat.** Le moteur avance d'une semaine à la fois : le ciel change tout de suite, la terre à la semaine suivante. → le dire à l'écran, et l'écrire dans UC-5.
@@ -15,4 +15,7 @@ Faite en comparant les dossiers au code. « → » dit ce qu'on en fait.
 12. **Graines** : rien à redire sur la nature. Une graine affaiblie attend en terre au lieu de mourir aussitôt : c'est voulu, une graine plantée ne se périme pas aujourd'hui.
 
 ## Mémoire : mesure
-En cours : dix ans, jardin `full`, graine 42, sans automate, avec et sans les conflits réglés.
+Dix ans, jardin `full`, sans automate, avec et sans les conflits réglés [graine 42, une partie chacune ; `mesures/memoire_conflits*`].
+- Le jardin est le même plante par plante, chaque année (empreintes égales).
+- An 10 : 113 Mo avec, 103 sans ; 4556 conflits gardés contre 1022.
+- De l'an 6 à l'an 10, à nombre de plantes proche : +3,2 Mo par an avec, +2,2 sans. Les conflits expliquent donc un tiers environ de la hausse ; le reste est à trouver (graines du joueur comprises).

@@ -1,0 +1,10 @@
+an 1 rss 78.5 blocs 937911 plantes 139 en memoire 79 conflits 133 empreinte bb4ce059 36s
+an 2 rss 81.2 blocs 973209 plantes 224 en memoire 172 conflits 230 empreinte ab697bc9 80s
+an 3 rss 85.1 blocs 1030142 plantes 341 en memoire 294 conflits 508 empreinte 379d7dcd 131s
+an 4 rss 88.3 blocs 1076305 plantes 379 en memoire 339 conflits 594 empreinte c5080c4b 192s
+an 5 rss 91.2 blocs 1121891 plantes 388 en memoire 350 conflits 629 empreinte 63f3ce25 278s
+an 6 rss 94.6 blocs 1176964 plantes 433 en memoire 398 conflits 825 empreinte 4be675b8 347s
+an 7 rss 97.6 blocs 1218097 plantes 427 en memoire 394 conflits 818 empreinte 32270a08 400s
+an 8 rss 99.6 blocs 1257544 plantes 422 en memoire 390 conflits 841 empreinte 64f35ae3 454s
+an 9 rss 100.7 blocs 1287775 plantes 417 en memoire 389 conflits 877 empreinte 30f2e77b 503s
+an 10 rss 103.3 blocs 1330714 plantes 439 en memoire 411 conflits 1022 empreinte 0816ddd9 567s

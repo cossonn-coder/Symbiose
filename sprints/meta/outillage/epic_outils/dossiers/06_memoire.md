@@ -8,6 +8,7 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - La mémoire monte de 4 Mo par an sans automate, 6 avec [VM, dix ans, graine 42, une partie chacune].
 - Ce qui grossit le plus : le journal de l'automate, 3,5 Mo, et les graines du joueur, 2,2 Mo [an 10, taille une fois rangée, même mesure].
 - Le journal de l'automate n'est jamais vidé ; les graines ne vieillissent jamais.
+- Les conflits entre plantes ne sont jamais jetés une fois réglés, et retiennent des plantes mortes : environ un tiers de la hausse sans automate [dix ans, graine 42, une partie]. Les retirer ne change pas le jardin.
 - Le reste de la hausse suit en partie le nombre de plantes ; pas encore expliqué en entier.
 
 ## Les options
