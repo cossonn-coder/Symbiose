@@ -4,7 +4,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Mandat** : autonome, depuis le 2026-12-31 (« tu es autonome jusqu'à nouvel ordre. fait au mieux dans chaque branche en attendant que je tranche »).
 
 ## §REPRISE
-Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, jamais pris à sa place. En attendant (skill §3), Nico absent jusqu’au 2027-01-01 après-midi : `sprint_recolte_gardee` relu puis lancé par `/sprint-auto`, son `00_etat.md` dit où il en est. Au 2027-01-01 : tronçons ① à ⑤ commités, **non poussés** ; reste le ⑥ (vue Godot, clôture), puis pousser. Passage du chantier 1 fait le 2026-12-31.
+Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la conception ENSEMBLE, en conversation. Seul chantier qui code : `sprint_recolte_gardee`, tronçons ① à ⑤ commités, **non poussés**, ⑥ (vue Godot) lancé le 2027-01-01 à 15 h 45 ; ensuite clôture et push. Passage du chantier 1 fait le 2026-12-31.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).
@@ -12,14 +12,14 @@ Epic outils cadré, « proposé » le 2026-12-31 : attend l’accord de Nico, ja
 | N° | Chantier | Voie | Dettes principales | État |
 |---|---|---|---|---|
 | 1 | Petits correctifs | `sprint-auto`, [`sprint_petits_correctifs`](../sprint_petits_correctifs/00_etat.md) | D210 a, D201 k, D209 b | `fini` côté code, passage fait le 2026-12-31 ; à essayer |
-| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213 ; brouette D164 (question 1) | `attend Nico` : accord sur le cadre |
-| 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `en cours`, en attendant l’accord du chantier 2 |
+| 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213, D206 | `en cours` : conception avec Nico, rien ne se code avant la fin du chantier 3 |
+| 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `en cours`, tronçon ⑥ |
 | 4 | Ergonomie | `epic` | D54, D136 i, D205, D169, D175 | `à venir` |
 | 5 | Génétique | `epic` | D215 | `à venir` |
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
 | 7 | Le temps et l'eau | `epic` | D107, D94, D202, D44, D183 | `à venir` |
 | 8 | Équilibre | `epic` | D207, D214, D132, D200 | `à venir` |
-| 9 | Gestes | `epic` | D212, D168, D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
+| 9 | Gestes | `epic` | D212, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
 | 10 | Faune | `epic` | D119, D135, D160 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
 
@@ -41,15 +41,12 @@ Travail possible sans Nico, un à la fois.
 - **Petits correctifs sans thème** : D201 (a)(c)(e), D142 (d), D134 (myrtille), D193, D194 ; détail dans la répartition, « Petits correctifs orphelins ».
 
 ## Sans thème
-D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le reste attend un lot de petits correctifs. Quarante-sept morceaux de dettes au tri du 2026-12-31, listés avec une proposition dans la répartition ; huit ont pris place depuis (« Le temps et l'eau »), ainsi que D137 et D153. La mémoire du moteur qui grossit sans fin (D206) est proposée pour le chantier 2.
+D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le reste attend un lot de petits correctifs. Quarante-sept morceaux de dettes au tri du 2026-12-31, listés avec une proposition dans la répartition ; huit ont pris place depuis (« Le temps et l'eau »), ainsi que D137 et D153. La mémoire du moteur (D206) va au chantier 2 (Nico, 2027-01-01).
 
 ## File de Nico
 **À trancher**
-1. **La brouette dans quel epic ?** L'epic « outils » porte sur nos outils de travail (automatisme, tests, journal des plantes). La brouette et le rangement des outils du jardin (D164, D191) y ont été mis le 2026-12-31 par erreur de ma part, alors qu'« un epic = un seul thème ». Conseil : les passer à l'epic Gestes, avec l'inventaire (D168). Sans réponse : posé au cadrage de l'epic outils.
-2. **D206, la mémoire du moteur** : dans l'epic outils ? Conseil : oui, un jardin éternel ne peut pas grossir sans fin.
-3. **Cadre de l'epic outils** : d'accord ? [`01_cahier_des_charges.md`](../outillage/epic_outils/01_cahier_des_charges.md). Jamais pris à sa place.
-4. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison.
-5. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
+1. **Récolte gardée** ([`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md)) : (a) garder les lots tels quels et ne compter que les contenants vus, 28 au plus ? Conseil : oui (519 lots en LIBRE pour moins de 100 voulus, 68 pour un joueur [2 seeds, 1 an]) ; (b) cueillir tout sans sécher ne perd que 41 à 46 % de la nourriture au lieu de plus de la moitié [2 seeds, 1 an], et la myrtille de mauvaise terre nourrit moins que son effort : accepter ? ; (c) fraises, framboises et brins se gâtent dès la semaine suivante ; sécher un fruit fatigué le revalorise ; carotte et ail ne se cueillent qu'une fois la racine formée, les fleurs en floraison.
+2. Onze choix du chantier 1 encore ouverts (trois tranchés le 2026-12-31 : trous sur une bosse, feuilles, prix de la brouette), tous réversibles et déjà codés : « À trancher par Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
 
 **À essayer en jeu**
 - Chantier 1 : 21 points, « Points F5 pour Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).

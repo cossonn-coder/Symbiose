@@ -1,5 +1,5 @@
 # Cahier des charges — epic OUTILS
-**Proposé le 2026-12-31. Pas encore accordé par Nico.**
+**Cadre accordé par Nico le 2027-01-01** (« oui et on fera la conception ensemble »).
 
 ## But
 Une fois une conception accordée, Nico n'a plus rien à faire avant l'essai final ; et ce qu'on lui annonce « bon » l'est vraiment. Neuf epics suivent celui-ci : tout ce qu'on gagne ici se gagne neuf fois.
@@ -10,7 +10,7 @@ Une fois une conception accordée, Nico n'a plus rien à faire avant l'essai fin
 - **Des captures fiables** : plusieurs à la fois sans s'éteindre entre elles, une erreur dite quand il manque une image, les limites de la carte graphique de Nico imitées.
 - **Voir ce que vivent les plantes** : le journal du psilocybe, qui nomme chacun et sa place.
 - **Des parties d'essai honnêtes** : l'automate n'arrache plus les jeunes arbres ; F12 fait vivre le temps au jardin.
-- **La mémoire** : trouver ce qui grossit, le borner.
+- **La mémoire** : trouver ce qui grossit, le borner, quitte à repenser le moteur (Nico, 2027-01-01 : « il faut trouver une limite qui[tte] à repenser le moteur s'il le faut »).
 - **Un lot de petits restes** des panneaux de debug.
 
 ## Dehors
