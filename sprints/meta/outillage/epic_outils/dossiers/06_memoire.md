@@ -55,7 +55,8 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - **Sources** : https://www.johnnyseeds.com/growers-library/tools-supplies/harvesting-handling-storage/seed-storage-guide.html ; https://bm.ecoumene.com/wp-content/uploads/2019/06/Tableau_de_conservation_semences.pdf ; https://agris.fao.org/search/en/records/6472413ee17b74d2224f0e0a
 
 ### DEC-31 — Mesure mal posée : le rapport de l'automate se compare à sa propre partie
-- **État** : prise par défaut le 2027-01-01, à confirmer à la recette
+- **État** : prise le 2027-01-01
+- **À confirmer** : prise par défaut par Claude, Nico la confirme à la recette
 - **Options** : (a) comparer au jeu de départ, comme écrit d'abord ; (b) comparer à ce que la même partie a montré semaine après semaine.
 - **Pourquoi** : (b). DEC-23 change exprès les gestes de l'automate (356 à 524 jeunes plants arrachés en dix ans avant l'epic [n=3 graines]) : sa partie s'écarte du jeu de départ sans que le résumé y soit pour rien. Le seuil, « mêmes totaux », ne change pas.
 - **Garde** : une semaine montre 60 lignes au plus, son compte est alors un minimum. Donc, après le tronçon 01 de `sprint_outils_limites` et AVANT le 03, qui change l'automate, le chef d'orchestre rejoue aussi la comparaison au jeu de départ, sur l'ancien test (commit de la ligne de base).
