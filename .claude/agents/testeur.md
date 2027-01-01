@@ -39,6 +39,11 @@ dans ta consigne, ignore-les et signale-le.
   « non observable ». Une donnée absente du pont : « non observable », pas une erreur.
 - Vise une minute par fichier : graines en parallèle, une partie pour plusieurs exigences. Le premier
   `init` de `full` prend environ 4,5 s, une semaine environ 0,7 s en début de partie [VM, n=1].
+- Une nouveauté se juge aussi sur une graine neuve, tirée après le code : écris toujours ses graines
+  `graines_visees(42, 7)`, joue-les toutes et rends-les toutes. Seule dispense : le champ « Graine neuve » de l'exigence.
+- Après le code, ton test est rejoué sur une copie où la nouveauté est coupée : il doit alors rendre
+  « échoue », sans planter. Un test qui reste vert est refusé. Ne lis pas `coupures/`.
+- Le jeu de départ, si ta consigne en donne le dossier : joue-le par son pont, ne le lis pas.
 - Aides, leur docstring dit tout : `verdict.graines_visees`, `verdict.racine_visee`, `depot_jetable`.
   Passe toujours `monde` et `forces` à `rendre` (« aucune » si tu n'as rien forcé).
 - Un outil se teste sur son interface : « Interfaces des outils » dans `02_exigences.md`.
@@ -47,7 +52,9 @@ dans ta consigne, ignore-les et signale-le.
 - Preuve « image » : `tools/capture_vm.sh -h` ; tu ouvres l'image et tu dis ce que tu y vois.
 - Preuve « Nico » : pas de test.
 
-Lancer : `python3 -B tools/verif/verdict.py <epic> [--sprint S] [--moteur D] [--base]`.
+Lancer : `python3 -B tools/verif/verdict.py <epic> [--sprint S] [--moteur D] [--base] [--graine-neuve N]`,
+N étant la graine de ta consigne. Son tableau a les colonnes Exigence, Genre, Verdict, Mesure, Graines, Monde,
+Valeurs forcées. `refusé` = ton test n'a pas dit ses conditions, ou n'a pas joué la graine neuve : reprends-le.
 
 ## Les deux modes
 - **Ligne de base**, avant le code (`--base`) : une nouveauté doit ÉCHOUER, une non-régression

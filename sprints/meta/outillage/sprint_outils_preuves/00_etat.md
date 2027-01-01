@@ -4,7 +4,7 @@
 | Tronçon | Quoi | État |
 |---|---|---|
 | `01_socle_du_testeur.md` | DEC-25 : les tests peuvent lancer nos outils. **Codé AVANT la ligne de base de l'epic** | fait, commité (`ababa2e2`) |
-| `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | à faire |
+| `02_verdicts.md` | coupure d'essai, conditions, tri par sprint, graine neuve, jeu de départ (EX-3, 4, 5, 31) | codé, non commité ; **test d'EX-3 à reprendre** |
 | `03_toutes_les_suites.md` | un outil, puis zéro suite rouge (EX-6) | à faire |
 | `04_bancs_honnetes.md` | bancs qui ne testent pas ce qu'ils disent ; `test_croissance` scindé | à faire |
 | `05_seconde_reference.md` | le jardin planté (EX-7), `/curator` réparé | à faire |
@@ -57,7 +57,28 @@ patch de couper_effet() appliqué : EX-1 échoue, effet 0, sortie 1
 refus         dossier non vide ; nom de test « ../x.py »
 ```
 
+## Tronçon 02 : ce qui a été codé
+Neufs : `tools/verif/coupure.py`, `tools/verif/preparer.py`, `epic_outils/coupures/EX-3, 4, 5, 31.patch`. Modifiés : `verdict.py`, `controle.py`, `exigences.py` (`dispense`), `garde_testeur.py`, skills `verifier` et `sprint-auto`, `testeur.md`, gabarit `02_exigences.md` (les deux champs facultatifs). Golden inchangé, `5c8dec87…`.
+
+**Test d'EX-3 à reprendre par un testeur.** `verif/ex_verdicts.py`, `ligne(s, ex)` rend la première ligne de la sortie qui cite l'exigence : c'est celle du tableau des verdicts, alors que « accepté / refusé » est dans le tableau `Exigence, Coupure, Raison`, imprimé ensuite. Il échoue donc, 3/5 points, sur un outil qui répond juste. L'interface ne dit pas l'ordre des deux tableaux, le kickoff dit « second ». L'outil n'a pas été plié au test. Sur une copie hors dépôt où ce seul point est corrigé (lire la ligne du bon tableau) : 5/5, et la coupure d'EX-3 est acceptée.
+
+Résultats, vrai `verdict.py --sprint sprint_outils_preuves --graine-neuve 4321 --coupures`, epic réduit à `ex_verdicts.py` [graines 42 et 4321] : EX-4, EX-5, EX-31 passent avec le test tel quel, leurs trois coupures acceptées. Essayés en plus sur dépôt jetable : patch périmé ou absent, test planté, « non observable », aucun verdict sous coupure, dispense avec et sans raison, graine héritée sans l'option (rien n'est refusé), TMPDIR rangé dans un dépôt git. `_empreinte` : copie = original, copie coupée différente.
+
+Ajouts au kickoff :
+- Une exigence qui ne passe déjà pas sur le jeu entier a sa coupure refusée (« ne passe pas sur le jeu entier ») : sinon un test toujours rouge serait « accepté ».
+- `--coupures` sans `--sprint`, ou avec `--base` : refusé, sortie 2.
+- Les colonnes neuves sont à la fin du tableau : `page_epic.py` lit les cinq premières par leur rang.
+
+À savoir :
+- Les patches d'EX-3, 4, 5 et 31 visent `verdict.py`, `coupure.py` et `preparer.py` : un tronçon suivant qui touche ces lignes doit les refaire. Les relire avant la vérification du sprint.
+- `_empreinte` ne hache que les `.py` : une coupure qui ne toucherait qu'un autre fichier relirait l'ancienne partie. Aucun fichier de données suivi par git n'est lu par le moteur aujourd'hui (relevé au `grep`, non exhaustif).
+- Les tests de l'epic Sous-sol, clos, ne disent ni monde ni valeurs forcées : relancés, ils seraient `refusé`.
+- `preparer.py` n'a pas pu être joué sur le vrai dépôt, qui a du travail non commité : il le refuse, comme prévu. Sa copie du jeu de départ réel a été essayée seule.
+- Chaque essai d'EX-31 laisse un petit dossier `depart_<commit>` dans `/tmp/symbiose_verif`.
+
 ## §REPRISE
-Tronçon 01 fait et commité (`ababa2e2`). Ligne de base de l'epic faite et conforme (`../epic_outils/verif/verdicts_2027-01-01_base.md`). Kickoffs 02 à 06 relus par le scrummaster le 2027-01-01, corrigés sur le comment seulement. Prochain geste : 02.
+Tronçon 02 codé, à commiter. Puis faire reprendre le test d'EX-3 par un testeur, et lancer le 03.
+
+Tronçon 01 fait et commité (`ababa2e2`). Ligne de base de l'epic faite et conforme (`../epic_outils/verif/verdicts_2027-01-01_base.md`). Kickoffs 02 à 06 relus par le scrummaster le 2027-01-01, corrigés sur le comment seulement.
 
 À savoir, de la ligne de base : deux captures lancées à la même seconde réussissent déjà toutes les deux ; la faute d'EX-8 se voit quand l'une finit avant l'autre (7 images sur 40, sortie 0) [n=1]. Essayer le 06 ainsi.

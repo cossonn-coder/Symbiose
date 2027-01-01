@@ -6,6 +6,7 @@ Lu par script : un titre « ### EX-n — phrase vérifiable », puis TOUS ces ch
 - Genre : nouveauté | non-régression            - Preuve : machine | image | Nico
 - Où : la donnée du pont. Absente aujourd'hui : écrire « à ajouter au pont par `sprint_x` » ; la ligne de base admet alors « non observable ».
 - État : à tester | passe | échoue | non observable | à jouer par Nico (seul champ modifiable une fois figé)
+- Facultatifs, « non, <raison> » : Coupure (pas de preuve par coupure), Graine neuve (pas jugée sur une graine tirée après le code)
 « sans objet » n'est admis que si la preuve est Nico. -->
 
 ### EX-1 — Arroser au pied mouille aussitôt la parcelle visée, et elle seule

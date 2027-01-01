@@ -53,6 +53,12 @@ def ids(texte, prefixe):
     return re.findall(rf"\b{prefixe}-\d+\b", texte)
 
 
+def dispense(exigence, champ):
+    """La raison d'une dispense écrite « non, <raison> » (champs Coupure, Graine neuve), ou None."""
+    m = re.match(r"non, (.*\w.*)$", exigence["champs"].get(champ, ""))
+    return m[1] if m else None
+
+
 def jusqu_a(exigences, sprints, sprint):
     """Exigences dues une fois `sprint` fini : les siennes et toutes les précédentes."""
     if sprint not in sprints:

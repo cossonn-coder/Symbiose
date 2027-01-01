@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from exigences import ids, lire_epic   # noqa: E402
+from exigences import dispense, ids, lire_epic   # noqa: E402
 
 # ── (a) boîte noire ────────────────────────────────────────────────────────
 # On liste ce qui est PERMIS plutôt que ce qui est interdit : un nouveau paquet du moteur
@@ -85,6 +85,7 @@ PROTOCOLE = ("Observer", "Où", "Monde", "Graines", "Durée", "Seuil")
 VALEURS = {"Genre": ("nouveauté", "non-régression"),
            "Preuve": ("machine", "image", "Nico"),
            "État": ("à tester", "passe", "échoue", "non observable", "à jouer par Nico")}
+DISPENSES = ("Coupure", "Graine neuve")   # facultatifs
 CREUX = re.compile(r"^(|[-?.…\s]+|(à (définir|préciser|voir)|todo|tbd|sans objet)\b.*)$", re.I)
 
 
@@ -107,6 +108,9 @@ def controle_exigences(epic):
         for nom, permis in VALEURS.items():
             if champs.get(nom) not in permis:
                 fautes.append(f"{ex} : {nom} = {champs.get(nom)!r}, attendu {permis}")
+        for nom in DISPENSES:
+            if nom in champs and CREUX.match(dispense(e, nom) or ""):
+                fautes.append(f"{ex} : {nom} = {champs[nom]!r}, attendu « non, <raison> »")
         if champs.get("Sprint", "").strip("`") not in sprints:
             fautes.append(f"{ex} : sprint absent de 00_epic.md ({champs.get('Sprint')!r})")
         sert = champs.get("Sert", "")

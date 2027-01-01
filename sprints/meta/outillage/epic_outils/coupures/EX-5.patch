@@ -1,0 +1,13 @@
+diff --git a/tools/verif/verdict.py b/tools/verif/verdict.py
+index cb014b9..1f4ba13 100644
+--- a/tools/verif/verdict.py
++++ b/tools/verif/verdict.py
+@@ -111,7 +111,7 @@ def rassembler(epic, moteur, sprint=None, base=False, graine=None):
+         cites = _cites(t)
+         if not cites:
+             alertes.append(f"{t.name} : aucune exigence lisible, lancé au cas où")
+-        if not cites or cites & dues:
++        if True:
+             tests.append(t)
+     with ThreadPoolExecutor() as fils:
+         for t, (lignes, panne) in zip(tests, fils.map(lambda t: _lancer(t, moteur), tests)):

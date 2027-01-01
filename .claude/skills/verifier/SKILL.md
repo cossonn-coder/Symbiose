@@ -28,21 +28,26 @@ Toutes les commandes partent de la racine, en `python3 -B`.
    tests. Montrer le diff ; ne pas restaurer soi-même.
    Sortie 2 parce que `verif/` n'a encore jamais été commité (epic sans ligne de base) : rien à comparer, continuer en le disant.
    Ce contrôle passe AVANT le testeur, qui, lui, a le droit de modifier `verif/`.
+3. Vérification seulement, sur le vrai dépôt : `tools/verif/preparer.py <epic> <sprint>`. Il rend le dossier du jeu
+   de départ (`depart`) et une graine neuve (`graine`), que le codeur n'a pas pu voir. Sortie 2 → arrêt, avec sa raison :
+   le plus souvent, du code non commité. Un commit change la graine : garder celle-ci jusqu'au bout de la passe.
 
 ## 2. Lancer l'agent `testeur`
 Un agent neuf (`subagent_type: testeur`), attendu jusqu'au bout. Sa consigne contient **seulement** :
-le dossier de l'epic, le mode, le sprint, le dossier moteur s'il n'est pas `data/code`, et, en cas de
-désaccord, l'exigence contestée. Jamais ce que le codeur a fait, ni où regarder dans le code.
+le dossier de l'epic, le mode, le sprint, le dossier moteur s'il n'est pas `data/code`, le dossier de
+départ et la graine neuve du §1, et, en cas de désaccord, l'exigence contestée. Jamais ce que le codeur a fait, ni où regarder dans le code.
 S'il n'existe pas dans la session : le dire et s'arrêter, ne pas faire son travail à sa place.
 
 ## 3. Contrôler soi-même
 1. `tools/verif/controle.py imports <epic>`. Une faute → le testeur reprend son test.
-2. `tools/verif/verdict.py <epic> [--sprint S] [--base]` : ce tableau fait foi, pas le récit de l'agent.
+2. `tools/verif/verdict.py <epic>`, puis `--base` en ligne de base, ou `--sprint S --graine-neuve N --coupures` en
+   vérification : ces tableaux font foi, pas le récit de l'agent. `--coupures` rejoue chaque nouveauté du sprint sans son
+   effet, d'après `<epic>/coupures/` : le test doit alors échouer.
    Les parties sont déjà enregistrées : la relecture est rapide, et refaite d'office si le code a changé.
 3. `git status --short` : l'agent n'a écrit que dans `verif/` de l'epic.
 
 ## 4. Écrire
-- `verif/verdicts_<AAAA-MM-JJ>_<etape>.md` : date, commit testé, mode ; le tableau **collé tel quel** ; les
+- `verif/verdicts_<AAAA-MM-JJ>_<etape>.md` : date, commit testé, mode, graine neuve ; les tableaux **collés tels quels** ; les
   verdicts sur image du testeur, avec le chemin de l'image ; ce qui est à reprendre ; les désaccords.
   Le même jour, une nouvelle passe ajoute `_2`, `_3` : un verdict passé ne se réécrit pas.
 - `02_exigences.md` : le champ **État** des exigences vérifiées, et rien d'autre. En ligne de base, il
@@ -53,8 +58,10 @@ S'il n'existe pas dans la session : le dire et s'arrêter, ne pas faire son trav
 Un résumé de moins de 150 mots : combien passent, échouent, sont non observables, attendent Nico ; pour
 chaque écart, l'exigence, la mesure et les graines ; puis **une** conclusion :
 - **conforme** ;
-- **à corriger** : le verdict part au codeur, sans conseil de code ;
-- **test à reprendre** : un nouveau testeur, avec l'exigence concernée ;
+- **à corriger** : le verdict part au codeur, sans conseil de code. Aussi quand une coupure est refusée à cause du
+  patch (absent, ne s'applique plus, casse le test, dispense sans raison) ;
+- **test à reprendre** : un nouveau testeur, avec l'exigence concernée. Aussi quand une coupure est refusée à cause du
+  test (reste vert quand on coupe), ou un verdict `refusé` (conditions absentes, graine neuve pas jouée) ;
 - **exigence en cause** : arrêt, question précise à Nico (ce qui bloque, les options, le conseil).
 
 ## Interdits

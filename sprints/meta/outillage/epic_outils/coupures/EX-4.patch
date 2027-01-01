@@ -1,0 +1,13 @@
+diff --git a/tools/verif/verdict.py b/tools/verif/verdict.py
+index cb014b9..24d6d58 100644
+--- a/tools/verif/verdict.py
++++ b/tools/verif/verdict.py
+@@ -91,7 +91,7 @@ def _cites(test):
+ def _refus(e, v, graine):
+     """Pourquoi ce verdict de machine ne vaut rien tel quel, ou None."""
+     for nom, cle in (("monde", "monde"), ("valeurs forcées", "forces")):
+-        if not v[cle] or not str(v[cle]).strip():
++        if False:
+             return f"sans {nom}"
+     if graine is not None and e["champs"].get("Genre") == "nouveauté" \
+             and e["champs"].get("Preuve") == "machine" and graine not in v["graines"] \

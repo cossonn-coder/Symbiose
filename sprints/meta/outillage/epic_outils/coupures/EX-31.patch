@@ -1,0 +1,13 @@
+diff --git a/tools/verif/preparer.py b/tools/verif/preparer.py
+index 5deb2c2..62b4f7f 100644
+--- a/tools/verif/preparer.py
++++ b/tools/verif/preparer.py
+@@ -48,7 +48,7 @@ def copie_de_depart(commit):
+ 
+ def graine_neuve(sprint):
+     tirage = hashlib.sha256(f"{git('rev-parse', 'HEAD').strip()} {sprint}".encode()).hexdigest()
+-    return 1000 + int(tirage, 16) % 999_000   # de 1000 à 999999
++    return 1000
+ 
+ 
+ def preparer(epic, sprint):

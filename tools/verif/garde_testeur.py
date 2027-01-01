@@ -31,6 +31,7 @@ BASH = [
      "kickoffs, états ou rapports du codeur"),
     (re.compile(r"(^|[\s;&|(])(git|rg|find)\s|\bgrep\s+(-\w*[rR]|--recursive)"),
      "git et recherche dans tout le dépôt"),
+    (re.compile(r"epic_\w+/coupures"), "coupures du codeur"),
 ]
 
 
