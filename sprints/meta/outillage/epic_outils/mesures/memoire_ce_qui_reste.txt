@@ -1,0 +1,37 @@
+an 1 rss 78.5 blocs 932672 plantes 139 en memoire 79 conflits 133 empreinte bb4ce059 31s
+an 2 rss 80.9 blocs 958337 plantes 224 en memoire 172 conflits 230 empreinte ab697bc9 83s
+an 3 rss 84.4 blocs 997009 plantes 341 en memoire 294 conflits 508 empreinte 379d7dcd 150s
+an 4 rss 86.5 blocs 1020221 plantes 379 en memoire 339 conflits 594 empreinte c5080c4b 207s
+an 5 rss 88.1 blocs 1041608 plantes 388 en memoire 350 conflits 629 empreinte 63f3ce25 256s
+an 6 rss 90.6 blocs 1070216 plantes 433 en memoire 398 conflits 825 empreinte 4be675b8 317s
+an 7 rss 91.1 blocs 1084172 plantes 427 en memoire 394 conflits 818 empreinte 32270a08 386s
+an 8 rss 92.2 blocs 1098052 plantes 422 en memoire 390 conflits 841 empreinte 64f35ae3 447s
+an 9 rss 92.4 blocs 1104330 plantes 417 en memoire 389 conflits 877 empreinte 30f2e77b 504s
+an 10 rss 93.2 blocs 1122069 plantes 439 en memoire 411 conflits 1022 empreinte 0816ddd9 577s
+total Mo 2.711147
+0.21 2023 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:117
+0.21 6424 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:114
+0.21 6424 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:112
+0.18 1606 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:111
+0.16 1004 /home/nico/Nextcloud/projects/symbiose/data/code/sim/growth/phases.py:223
+0.11 1212 /home/nico/Nextcloud/projects/symbiose/data/code/fields/population/registry.py:457
+0.11 3148 /home/nico/Nextcloud/projects/symbiose/data/code/sim/growth/geometrie.py:38
+0.09 2008 /home/nico/Nextcloud/projects/symbiose/data/code/sim/growth/geometrie.py:20
+0.08 1298 /home/nico/Nextcloud/projects/symbiose/data/code/plants/base/empreintes.py:39
+0.08 3212 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:116
+0.06 1037 <string>:12
+0.06 978 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/sous_sol_mesures.py:140
+0.05 68 <string>:32
+0.05 888 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/sous_sol_mesures.py:227
+0.05 216 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/sous_sol_mesures.py:211
+0.04 100 /home/nico/Nextcloud/projects/symbiose/data/code/sim/clonal.py:160
+0.04 936 /home/nico/Nextcloud/projects/symbiose/data/code/fields/sous_sol/cellules.py:382
+0.04 1606 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:115
+0.04 1606 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/segments_pont.py:113
+0.03 146 /home/nico/Nextcloud/projects/symbiose/data/code/fields/sous_sol/cellules.py:182
+0.03 80 /home/nico/Nextcloud/projects/symbiose/data/code/fields/ombre_plantes.py:125
+0.03 1282 /home/nico/Nextcloud/projects/symbiose/data/code/sim/growth/geometrie.py:299
+0.03 960 /home/nico/Nextcloud/projects/symbiose/data/code/tools/simserver/sous_sol_mesures.py:88
+0.03 1230 /home/nico/Nextcloud/projects/symbiose/data/code/fields/seedbank.py:292
+0.03 1230 /home/nico/Nextcloud/projects/symbiose/data/code/fields/seedbank.py:290
+--- piles
