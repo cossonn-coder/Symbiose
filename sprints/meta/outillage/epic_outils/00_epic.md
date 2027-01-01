@@ -41,5 +41,5 @@ Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a deman
 **Décidé ensuite, même jour** : DEC-10 (courrier et `/feedback` dans cet epic), DEC-11 (journal : la semaine, une ligne par plante), DEC-13 (graines qui vieillissent, « pas trop sévère »).
 **Les sept dossiers sont écrits.** Pris par Claude, sans effet en jeu : DEC-15, DEC-16.
 DEC-14 prise : F12 agit sur le vrai jardin, tous les événements.
-**Attendu de Nico** : DEC-17 (curseurs et durée, `dossiers/07_essais.md`) ; ntfy : il lit les deux premiers essais dans l'application, troisième envoyé à 16:42 pour voir s'il s'affiche tout seul.
+**Attendu de Nico** : DEC-17 (curseurs et durée, `dossiers/07_essais.md`). ntfy marche, notification reçue le 2027-01-01 ; essai de réponse par le même canal en cours.
 **Ensuite** : sourcer la durée de vie des graines et la montrer à Nico, critique, `02_exigences.md` (essayées sur le jeu AVANT l'accord, c'est la leçon du sous-sol), tableau des sprints, scrummaster, récit, accord.
