@@ -24,11 +24,13 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | 9 | Gestes | `epic` | D212, D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
 | 10 | Faune | `epic` | D119, D135, D160 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
-| 12 | Sortie de l'alpha | `epic` | demandé par Nico le 2027-01-01 : un installeur, une page pour télécharger, des retours de joueurs (sur la page ou envoyés par le jeu). Sauvegarde : à trancher, DEC-8 | `à venir` |
+| 12 | Sortie de l'alpha | `epic` | demandé par Nico le 2027-01-01 : un installeur, une page pour télécharger, la sauvegarde (DEC-8), et l'avis des joueurs envoyé par courrier dans le jeu, rangé par le skill `/feedback` (DEC-9 ; une part peut-être dès le chantier 2, DEC-10) | `à venir` |
 
 ## Ce qu'un chantier laisse à un autre
 | De | Vers | Quoi |
 |---|---|---|
+| chacun | 12 Sortie de l'alpha | Ce qu'une sauvegarde devra garder de ce qu'il ajoute : une ligne ici au passage. |
+| 3 | 12 Sortie de l'alpha | Sauvegarde : la réserve (`sim/reserve.py`, ses lots) et les places de brins pris sur les plantes. |
 | 1 | 6 Arbres | Planter en automne est puni (D216). Six fruitiers restent au palier 2 tant qu'on ne peut pas semer un arbre. |
 | 1 | 7 Temps et eau | La mare d'ouverture s'agrandit des trous du joueur (`sim/mare_agrandie.py`) ; la tourbe naît plus lentement. À relire avant de toucher à D202. |
 | 1 | 9 Gestes | `creuser` et `porter_terre` existent en deux clics : la base de D212. Maîtrise d'un fruitier = mener sa graine au fruit, à garder quand la maîtrise sera refaite. |

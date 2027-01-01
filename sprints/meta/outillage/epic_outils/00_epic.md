@@ -36,7 +36,7 @@ Aucun : ils viennent avec la conception.
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
-**Décidé le 2027-01-01** : DEC-2 (ntfy), DEC-3, DEC-4, DEC-5 (liste d'essais dans le jeu), DEC-6, DEC-7 (l'alpha).
+**Décidé le 2027-01-01** : DEC-2 (ntfy), DEC-3, DEC-4, DEC-5 (liste d'essais dans le jeu), DEC-6, DEC-7 (l'alpha), DEC-8 (sauvegarde au chantier 12), DEC-9 (courrier et `/feedback`), DEC-12.
 **Page** : refaite à la main à la demande de Nico, pour des gens qui découvrent la conception : `page/presentation.html`, publiée comme `index.html`. Ne PAS publier la sortie de `page_epic.py` à sa place. Il compte l'affiner en plusieurs tours : schéma hiérarchisé, une icône différente par idée, peu de texte.
-**Questions posées le 2027-01-01** : DEC-8 (sauvegarde, `dossiers/02_directeur.md`) ; adresse de son serveur ntfy, pour un essai ; place des retours de joueurs (chantier 12).
-Thèmes suivants, un dossier chacun : 3 des preuves solides (D199, D218 g, D210 d, D97) ; 4 des captures fiables ; 5 le journal des plantes (D213) ; 6 la mémoire du moteur (D206), mesurée le 2027-01-01 : `mesures/memoire_*_automate.txt` ; 7 l'automate, F12 et les petits restes de debug.
+**Questions posées le 2027-01-01** : DEC-10 (`dossiers/02_directeur.md`), DEC-11 (`05_journal_des_plantes.md`), DEC-13 (`06_memoire.md`). Attendu aussi : l'essai ntfy est-il arrivé sur son téléphone ?
+Restent à écrire : 3 des preuves solides (D199, D218 g, D210 d, D97) ; 4 des captures fiables ; 7 l'automate, F12 et les petits restes de debug. Page jugée « très bien, claire » par Nico.
