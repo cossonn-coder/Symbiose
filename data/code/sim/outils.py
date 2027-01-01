@@ -178,8 +178,8 @@ OUTILS: dict[str, dict] = {
     # (`sim/outils_objets.init_outils_depart`). Leurs marqueurs ne sont lus par aucune table :
     # ils ne servent qu'à dire « possédé » de la même façon que les autres.
     # La grelinette et le composteur se COMMANDENT au catalogue (④). Le composteur
-    # est l'objet qui sert `poser_bac` (geste inchangé : il reste ouvert par la
-    # maîtrise du compostage) ; il n'est pas tenu en main.
+    # est l'objet qui sert `poser_bac` : le recevoir fait découvrir le compostage
+    # (`PORTES_TECHNIQUE`), comme les pots ; il n'est pas tenu en main.
     "arrosoir": {
         "marqueur": "posseder_arrosoir",
         "cout_vigueur": 25.0,   # au départ ; prix du RACHAT s'il est percé (④), placeholder F5

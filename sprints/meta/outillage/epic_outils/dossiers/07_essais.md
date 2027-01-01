@@ -38,11 +38,13 @@ Des parties d'essai qui disent vrai, et un orage quand on en a besoin.
 - **Suite** : ici, l'outil d'essai seul, fermé au joueur. Son déblocage et la forme qu'il prend en jeu se conçoivent avec l'epic « Le temps et l'eau ».
 
 ### DEC-23 — L'automate laisse vivre les jeunes arbres venus seuls
-- **État** : à prendre
+- **État** : prise le 2027-01-01
+- **Ses mots** : « oui mais j'ai du mal à décider je te fais confiance ». À relire avec lui si ses parties se couvrent trop d'arbres.
 - **Pourquoi** : aujourd'hui il arrache tout ce qui n'a pas été planté. S'il épargne les arbres, les parties avec automate en auront plus, et leur ombre gagnera sur les cultures.
-- **Conseil** : épargner tous les ligneux et les jeunes des espèces posées, arracher encore les herbes. Si les arbres deviennent trop nombreux, l'epic Équilibre le verra enfin (D207).
+- **Détail** : épargner tous les ligneux et les jeunes des espèces posées, arracher encore les herbes. Si les arbres deviennent trop nombreux, l'epic Équilibre le verra enfin (D207).
 
-### DEC-24 — Un temps commandé par F12 ne fait pas monter la maîtrise
-- **État** : à prendre
-- **Pourquoi** : sinon vingt orages commandés donneraient la maîtrise du temps, qui est justement ce qui débloque F12 (DEC-18).
-- **Conseil** : le jardin vit ce temps pour de vrai, le carnet le note « temps commandé », mais la maîtrise liée au temps n'en gagne rien.
+### DEC-24 — Un temps commandé par F12 fait monter la maîtrise, tant que F12 est un outil d'essai
+- **État** : prise le 2027-01-01
+- **Ses mots** : « ça permetterait de tester les maitrises qui sont difficiles à tester quand meme. comme outil de testeur oui ».
+- **Écarté** : ne rien compter, le conseil de Claude.
+- **Suite** : quand F12 deviendra un pouvoir du joueur (DEC-18), la question se repose dans l'epic « Le temps et l'eau » : il ne doit pas servir à gagner la maîtrise qui le débloque.

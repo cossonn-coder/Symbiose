@@ -180,8 +180,10 @@ GESTE_UNLOCK: dict[str, list] = {
 PORTES_TECHNIQUE: dict[str, list] = {
     # Trois glanages : on a un tas de feuilles, l'idée du compost vient seule. Ou bien
     # on POSSÈDE un bac (celui qu'offre Odette pose le marqueur `poser_bac` au ② :
-    # « posséder vaut avoir posé »).
-    "compostage": [("compte", "glaner", 3), ("action", "poser_bac")],
+    # « posséder vaut avoir posé »), ou celui reçu du catalogue (Nico, 2027-01-01 :
+    # commandé, il ne pouvait pas se poser).
+    "compostage": [("compte", "glaner", 3), ("action", "poser_bac"),
+                   ("action", "posseder_composteur")],
     # On a de quoi pailler (feuilles glanées, ou botte de paille de l'Atelier).
     "paillage": [("stock", "feuilles", PAILLAGE_DOSE),
                  ("stock", "paille", PAILLAGE_DOSE)],

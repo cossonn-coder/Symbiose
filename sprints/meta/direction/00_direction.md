@@ -37,7 +37,7 @@ Cadre de l'epic outils accordé par Nico le 2027-01-01 ; il veut en faire la con
 | 1 | 9 Gestes | Avec la brouette à dix places, on porte tous les outils : D168 et D164 ne peuvent plus compter sur le manque de place. |
 | 3 | 9 Gestes | Cueillir vise un fruit ou un brin précis ; la maîtrise de `récolte` donne plus de fruits par clic, pas un effort moindre. |
 | 3 | 5 Génétique | Le moteur sait combien de fruits et quels brins restent ; rendement et repousse peuvent y lire les gènes. |
-| 2 | 7 Temps et eau | F12 commande le temps du vrai jardin (essai). À concevoir là : un joueur transcendant dans tout ce qui touche au temps le débloque, sous une forme qui tienne dans le jeu (DEC-18 de l'epic outils). |
+| 2 | 7 Temps et eau | F12 commande le temps du vrai jardin (essai), et y fait monter la maîtrise : à revoir quand le joueur pourra l'avoir (DEC-24). À concevoir là : un joueur transcendant dans tout ce qui touche au temps le débloque, sous une forme qui tienne dans le jeu (DEC-18 de l'epic outils). |
 | 2 | tous | D203 change la façon de mener un epic : le finir avant d'en ouvrir un autre. |
 | 2 | 8 Équilibre | L'automate arrache les jeunes arbres (D170) : à corriger avant, sinon ses parties d'essai mentent. |
 | 5 | 6 Arbres | La taille des branches doit venir des gènes : ne pas figer deux fois la forme d'un arbre. |

@@ -152,6 +152,16 @@ def test_materiau():
     check("une botte se recommande", "botte_paille" in _offerts(gs))
 
 
+def test_composteur():
+    print("\n[6 bis] le composteur reçu se pose (Nico, 2027-01-01)")
+    gs = _gs(100.0)
+    CA.commander(gs, J, "composteur")
+    check("poser un bac : fermé avant le colis", not D.est_debloque(gs, J, "poser_bac"))
+    CA.livrer_colis(gs)
+    CA.prendre_colis(gs, J)
+    check("poser un bac : ouvert à la prise du colis", D.est_debloque(gs, J, "poser_bac"))
+
+
 def test_sans_outils_incarnes():
     print("\n[7] monde sans outils incarnés (bancs)")
     gs = _gs(100.0, outils=False)
@@ -214,6 +224,7 @@ if __name__ == "__main__":
     test_drapeau_lettre()
     test_rachat()
     test_materiau()
+    test_composteur()
     test_sans_outils_incarnes()
     test_pont()
     ok = sum(1 for _, r in _results if r)

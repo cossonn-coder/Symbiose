@@ -5,7 +5,7 @@ Faite en comparant les dossiers au code. « → » dit ce qu'on en fait.
 2. **Le journal de l'automate est relu** par son rapport (les impasses) et par l'onglet des objectifs : le couper net fausserait ces deux écrans. → garder un résumé par année des entrées retirées, et vérifier que les deux écrans ne changent pas.
 3. **F12 : la porte existante ne suffit pas.** `sim/temps_impose.py` connaît six temps, choisis pour toute l'année à l'ouverture. Il manque neige, grêle et orage, l'intensité, un changement en cours de partie, et les quatre curseurs : température, air, vent, pluie sont calculés à des endroits différents (`sim/weather.py`, `sim/wind.py`). → un tronçon à part, avec un test qui vérifie que TOUS les lecteurs voient le temps commandé.
 4. **F12 : l'effet n'est pas immédiat.** Le moteur avance d'une semaine à la fois : le ciel change tout de suite, la terre à la semaine suivante. → le dire à l'écran, et l'écrire dans UC-5.
-5. **F12 et la maîtrise** : DEC-24.
+5. **F12 et la maîtrise** : DEC-24, un temps commandé compte, comme outil d'essai.
 6. **Essais, courrier et `/feedback` n'avaient pas de dossier**, alors que DEC-5, DEC-9 et DEC-10 les mettent dans l'epic. → dossier 08, DEC-22, et un use case à ajouter.
 7. **Automate : épargner les arbres change le jeu de Nico**, pas seulement les essais, car il joue avec. → DEC-23.
 8. **Le journal des plantes hériterait de deux défauts** vus par Nico (D213) : une bête « nourriture rare » qui dit se plaire ; « Chêne me prend la lumière » sans « Le ». Et `besoins_plante` dit « soif » trop tard (D201 c). → les corriger avec le journal, sinon il ment.
