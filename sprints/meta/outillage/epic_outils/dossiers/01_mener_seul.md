@@ -73,7 +73,9 @@ Tu dis oui, tu t'en vas, et le travail arrive jusqu'à l'essai final.
 - **État** : prise le 2027-01-01
 - **Détail** : aujourd'hui `controle.py imports` refuse tout nom de fichier en `.py`, donc un test ne peut pas lancer `verdict.py`. On ouvrira `tools/verif/` et les scripts de capture, rien d'autre : le moteur reste fermé au testeur. À faire avant la ligne de base.
 
-### DEC-26 — Si l'ordinateur redémarre pendant un epic, un message part sur le téléphone de Nico
-- **État** : à prendre
-- **Options** : A, un message, et c'est lui qui relance ; B, Claude repart tout seul ; C, rien, comme aujourd'hui
-- **Conseil** : A. B ferait tourner Claude sans personne dès l'allumage. A demande une ligne au démarrage de la machine : pas posée sans son oui.
+### DEC-26 — Si l'ordinateur redémarre pendant un epic, Claude repart tout seul
+- **État** : prise le 2027-01-01
+- **Ses mots, par ntfy** : « b »
+- **Écarté** : un simple message, conseil de Claude ; rien, comme aujourd'hui.
+- **Détail proposé** : au démarrage, seulement si un epic est en cours de déroulement, une session s'ouvre dans `tmux` et reprend avec `/direction` ; un message le dit à Nico. Une seule relance par démarrage, et pas plus de trois par jour, sinon elle s'arrête et prévient. Rien ne repart pendant une conception ou en attente d'un accord.
+- **À montrer à Nico avant l'accord** : la ligne exacte ajoutée au démarrage, et les droits de cette session sans personne devant.

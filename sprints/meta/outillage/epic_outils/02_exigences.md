@@ -352,3 +352,16 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Durée** : sans objet
 - **Seuil** : cinq réponses notées, sans ouvrir un autre fichier
 - **État** : à jouer par Nico
+
+### EX-28 — Après un redémarrage, un epic en cours repart tout seul, et lui seulement
+- **Sert** : UC-1
+- **Sprint** : `sprint_outils_mener_seul`
+- **Genre** : nouveauté
+- **Preuve** : machine
+- **Observer** : ce que lance le script de démarrage, sur trois faux epics : en déroulement, en conception, en attente d'un accord ; puis quatre démarrages le même jour
+- **Où** : sortie du script en essai à blanc, à ajouter par `sprint_outils_mener_seul` ; la machine n'est pas redémarrée
+- **Monde** : sans monde, faux epics jetables
+- **Graines** : 42
+- **Durée** : 0 semaine
+- **Seuil** : 1 relance pour le premier, 0 pour les deux autres ; la quatrième du jour refusée ; 1 message à chaque relance ou refus
+- **État** : à tester

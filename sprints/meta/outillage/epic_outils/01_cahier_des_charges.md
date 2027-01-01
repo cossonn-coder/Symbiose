@@ -24,7 +24,7 @@ Une fois une conception accordée, Nico n'a plus rien à faire avant l'essai fin
 - **Situation** : un epic conçu, Nico dit oui, puis s'absente une journée.
 - **Nico fait** : rien.
 - **Nico voit** : à son retour, l'epic a avancé jusqu'à la recette ; un sprint bloqué n'a pas arrêté les autres ; un message l'a prévenu sur son téléphone seulement si sa réponse manquait.
-- **Exigences** : EX-10, EX-11, EX-12
+- **Exigences** : EX-10, EX-11, EX-12, EX-28
 
 ### UC-2 — On me dit que c'est bon
 - **Situation** : fin d'un sprint.

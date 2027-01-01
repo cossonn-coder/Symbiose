@@ -58,6 +58,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 **Nico ne lit plus la console, 2027-01-01 au soir, « jusqu'à nouvel ordre »** : tout lui dire par `ntfy.py dire`, questions et conseil compris, et garder une écoute en route. Les accords de conception et de recette attendent son retour à l'écran (DEC-19).
 **ntfy** : à la reprise, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan. Nico répond par là depuis le 2027-01-01 au soir.
 **Fait le 2027-01-01 au soir** : critique reportée, UC-6, `02_exigences.md` (27 exigences, format conforme), six sprints proposés, DEC-25.
-**Question en attente** (ntfy, 2027-01-01) : DEC-26, redémarrage de la machine ; conseil A, un message. Ne bloque que ce point.
+**DEC-26 prise** par ntfy le 2027-01-01 : Claude repart tout seul après un redémarrage. Rien posé sur la machine avant l'accord ; lui montrer alors la ligne et les droits. Plus de question ouverte.
 **En route** : `mesures/essai_limites.py` (20 ans, automate, 3 graines, avec et sans limites) : donne le seuil d'EX-13 (`SEUIL_MEMOIRE` à remplacer) et dit si épargner les arbres couvre le jardin (DEC-23). Puis scrummaster, missions 1 et 2.
 **Ensuite** : corriger selon lui, page (`page/presentation.html`), récit, puis l'accord, à l'écran seulement.
