@@ -2,7 +2,7 @@
 **Étape** : 3. Dérouler : rien de codé, ligne de base à faire
 **Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : **oui, le 2027-01-01**, dans la conversation (« oui on fige ») ; recette : en attente.
 **Page** : https://claude.ai/artifact/TP5kDA5NJuut9MNeW7KUog, slug `d5a2e46e-2305-42d7-8ec1-9aa50418f96f`, privée
-**Départ** : a05f3f60
+**Départ** : `a05f3f60`
 
 « Outils » = NOS outils de travail (automatisme, tests, mesures, debug), pas ceux du jardinier. Mots de Nico : « l'outillage prime » (2026-12-03), D203, D213.
 
@@ -35,7 +35,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
-| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à faire | a05f3f60 | rien |
+| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à faire | `a05f3f60` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
@@ -49,6 +49,19 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
 |---|---|---|---|---|
+
+## Découvertes triées
+| Découverte | Où va-t-elle |
+|---|---|
+
+## À regarder à la recette
+| Use case | À regarder | Vient de |
+|---|---|---|
+
+## Quota mesuré
+| Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
+|---|---|---|---|---|
+| sprint_outils_preuves ① | 57 | | 63 | |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
