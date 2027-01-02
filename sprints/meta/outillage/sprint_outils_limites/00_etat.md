@@ -4,8 +4,8 @@
 | Tronçon | Quoi | Golden | État |
 |---|---|---|---|
 | `01_conflits_et_journal.md` | conflits réglés retirés, journal de l'automate résumé (EX-14, EX-34) | inchangé | fait |
-| `02_graines_qui_vieillissent.md` | âge, force, perte, carnet (EX-16, EX-17) | inchangé : le golden n'a pas de banque de graines | codé, à commiter |
-| `03_automate.md` | arbres épargnés, Vigueur sans fin en LIBRE (EX-15) | inchangé | à faire |
+| `02_graines_qui_vieillissent.md` | âge, force, perte, carnet (EX-16, EX-17) | inchangé : le golden n'a pas de banque de graines | fait |
+| `03_automate.md` | arbres épargnés, Vigueur sans fin en LIBRE (EX-15) | inchangé | codé, à commiter |
 | `04_mesures_et_vue.md` | pic de mémoire juste, parties gardées, vue, vingt ans (EX-1, EX-13) | inchangé | à faire |
 
 Relu contre le code le 2027-01-02 (scrummaster).
@@ -67,5 +67,29 @@ timeout 540 tail --pid=$(cat /tmp/symbiose_limites/g42.pid) -f /dev/null
 - **Suite neuve** : `tests/test_graines_vieillissent.py`. Patches : `EX-16.patch` (la force ne compte plus à la levée), `EX-17.patch` (plus d'avertissement).
 - **Pour une future sauvegarde** : `Seed.semaine` (déjà écrite et relue), `GrainEnAttente.force`, et `graines_prevenues` dans la tranche `journal` du joueur, sans quoi chaque espèce faible serait signalée une seconde fois.
 
+## Compte rendu du 03 (2027-01-02)
+- **Écart au kickoff, à confirmer par Nico** : il voulait épargner les espèces posées à TOUT âge. Or l'ouverture de `full` pose les 53 espèces du catalogue : l'automate n'aurait plus rien arraché, contre DEC-23 (« arracher encore les herbes ») et EX-15. Retenu, à la lettre de DEC-23 : tous les ligneux, et les JEUNES (moins d'un an, le seuil de la chronique) des espèces posées. Une herbe venue seule est donc arrachée à un an, vivace plantée par le joueur comprise (menthe, fraisier, consoude).
+- **Dans `full`, la liste des espèces posées ne change donc rien aujourd'hui** : toutes y sont. Elle compte en `smoke`, dans les bancs, et dans un futur départ plus pauvre (friche).
+- **Code** : `a_arracher` et `relever_especes_posees` (`tools/jardinier_auto/tutelle.py`) ; liste dans `game_state["especes_posees"]`, hors de la tranche maîtrise, qu'un relevé à l'ouverture aurait ouverte trop tôt (`tests/bancs/test_acces_gestes.py` vérifie qu'elle est absente).
+- **Vigueur en LIBRE** : solde remis avant chaque geste ; la réserve garde son seul appel, aucun de ses gestes en LIBRE ne rend de Vigueur. 60 semaines : 0 taille ratée au lieu de 426, 603 et 515 [graines 42, 7, 2026, une partie chacune] ; aucun geste à court de Vigueur ; celle du joueur inchangée à chaque passage, sur dix ans aussi. « pailler échec » reste fréquent : plus de paillis, pas un manque de Vigueur.
+- **Dix ans, avant → après** [une partie par graine, les deux changements ensemble] :
+
+| | graine 42 [n=1] | graine 7 [n=1] | graine 2026 [n=1] |
+|---|---|---|---|
+| ligneux arrachés, thym et lianes compris | 44 → 0 | 26 → 0 | 28 → 0 |
+| plantes de moins d'un an arrachées | 597 → 0 | 447 → 0 | 411 → 0 |
+| arrachées par an, en tout | 68 → 27 | 50 → 21 | 48 → 19 |
+| tailles réussies | 2778 → 8433 | 2663 → 7303 | 2884 → 7062 |
+| pièces récoltées | 4066 → 3854 | 3512 → 3772 | 4457 → 4613 |
+| ligneux à l'an 10 | 46 → 74 | 49 → 68 | 45 → 61 |
+| plantes à l'an 10 | 282 → 440 | 267 → 362 | 296 → 369 |
+
+- **Récoltes** : −5 %, +7 %, +3 % [une partie par graine] : pas d'effet net.
+- **Pour le 04** : un quart à moitié plus de plantes à l'an 10 [trois parties], alors que l'essai des limites, qui épargnait les seuls ligneux, n'en annonçait pas autant. Mémoire et temps de calcul suivent le nombre de plantes : EX-13 et le coût d'une semaine sont à remesurer. Pas mesurés ici.
+- **Vérifié** : références inchangées ; `suites.py` 235 vertes, 0 rouge ; aucune attente de `test_automate_*` changée. Suite neuve : `tests/test_automate_releve.py`. EX-15 n'a pas été jouée avec le test du testeur, mais avec le même compte (chronique, cause `automate`) sur les mêmes graines et dix ans.
+- **Patch** : `coupures/EX-15.patch` remet `est_ferale` dans `_ferale_cible`.
+- **Dettes à fermer au tri** : D219 (c), D81 (c), D170 (désherbage).
+- **Pour une future sauvegarde** : `especes_posees`, un ensemble par joueur, à écrire en liste triée.
+
 ## §REPRISE
-Tronçon 02 codé, pas commité. Ensuite : tronçon 03. EX-13 se juge au 04, avec le nombre de graines d'arbre à l'an 20, qui ne vieillissent pas.
+Tronçon 03 codé, pas commité. Ensuite : tronçon 04. EX-13 s'y juge, avec plus de plantes qu'avant le 03 et le nombre de graines d'arbre à l'an 20, qui ne vieillissent pas.

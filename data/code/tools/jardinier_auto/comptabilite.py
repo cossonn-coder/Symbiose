@@ -16,7 +16,7 @@
 # les gestes `sim.actions` appellent `vigueur.spend` en interne et REFUSENT quand
 # le solde ne couvre pas — au ① cela noyait le journal LIBRE d'`arroser echec`.
 # Plutôt que de re-créditer après coup (gain plafonné → fragile), on INITIALISE le
-# solde à une sentinelle géante avant les gestes : `spend` draine `min(cost, solde)`
+# solde à une sentinelle géante avant chaque geste : `spend` draine `min(cost, solde)`
 # et ne tombe jamais à sec dans un tick. On n'écrit que `game_state["vigueur"]`
 # (état joueur, opt-in) via l'API publique `ensure_player` — le moteur reste intact.
 #
@@ -35,10 +35,9 @@ SOLDE_LIBRE = 1e9
 
 
 def assurer_solde_libre(game_state: dict, player: str) -> None:
-    """Mode `paie_vigueur=False` : garantit un solde de Vigueur non borné avant les
-    gestes du tick (voir en-tête). Idempotent, appelé une fois par tick — la régen
-    passive et le refill de saison peuvent avoir rogné `courante` entre deux passes,
-    d'où le rehaussement systématique plutôt qu'une seule fois."""
+    """Mode `paie_vigueur=False` : garantit un solde de Vigueur non borné (voir en-tête).
+    Idempotent, appelé avant CHAQUE geste : un geste qui rend de la Vigueur
+    (`vigueur.gain`) ramène `courante` au plafond du joueur."""
     st = V.ensure_player(game_state, player)
     if st["courante"] < SOLDE_LIBRE:
         st["courante"] = SOLDE_LIBRE

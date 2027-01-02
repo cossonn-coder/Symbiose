@@ -66,6 +66,7 @@ from .chronique_resume import resumer      # la même, en une page (rapports cou
 from .lancement import LANCEMENT           # commit et date de lancement (rapports courts ①)
 from .sous_sol_mesures import MesuresSousSol   # relève, eau, champignons… (rapports courts ②)
 from .sous_sol_page import page as page_sous_sol
+from tools.jardinier_auto.tutelle import relever_especes_posees   # la relève épargnée (DEC-23)
 
 # Kit de démarrage déposé dans la banque-joueur, UNIQUEMENT en config "full" (le
 # monde de jeu réel, celui du F5) : une graine de chaque, pour tester `planter`
@@ -358,8 +359,10 @@ class CommandsMixin:
         encyclo = msg.get("encyclo_demarrage")
         if encyclo:
             _amorcer_encyclo(game_state, game_state["current_player"], encyclo)
-        # Le jardin est tel que le joueur le trouve : les mesures retiennent qui est là.
+        # Le jardin est tel que le joueur le trouve : les mesures retiennent qui est là, et le
+        # désherbage de l'automate quelles espèces y sont posées (DEC-23).
         self._mesures = MesuresSousSol(self.engine, config)
+        relever_especes_posees(self.engine, game_state["current_player"])
         # Monde monté : on le fige hors du ramasse-miettes (PARTAGE ①, cf. gc_pont).
         regler_gc()
         rep = {"ok": True, "engine_version": ENGINE_VERSION,

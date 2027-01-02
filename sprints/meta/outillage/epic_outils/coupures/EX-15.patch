@@ -1,0 +1,21 @@
+diff --git a/data/code/tools/jardinier_auto/perception.py b/data/code/tools/jardinier_auto/perception.py
+--- a/data/code/tools/jardinier_auto/perception.py
++++ b/data/code/tools/jardinier_auto/perception.py
+@@ -22,7 +22,7 @@
+ from sim.semiologie import leaf_symptoms
+ from sim.actions.recolte import disponible   # « y a-t-il quelque chose à prendre ? » (D137)
+ from sim.actions.paillage import TISSUS_GLANABLES   # tissus glanables → mulch (③, canal 1)
+-from .tutelle import a_arracher
++from .tutelle import est_ferale
+ 
+ 
+ def _litiere_tendre_at(eco, r: int, c: int) -> float:
+@@ -84,7 +84,7 @@
+     empreinte = set(plant.root_plots)
+     empreinte.add(plant.position)
+     ferales = [v for v in voisins
+-               if v is not plant and a_arracher(v, tile_id, cultivees, posees)
++               if v is not plant and est_ferale(v, tile_id, cultivees)
+                and v.position in empreinte]
+     if len(ferales) < seuil:
+         return None

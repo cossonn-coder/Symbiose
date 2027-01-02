@@ -517,7 +517,7 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
         if grain.expression:                   # priming hérité (④) : la graine naît pré-armée
             new_plant.expression.update(grain.expression)
         if grain.cultive:
-            marquer_replante(game_state, grain.player, tile.tile_id, r, c)
+            marquer_replante(game_state, grain.player, tile.tile_id, r, c, new_plant)
         if grain.origine == ORIGINE_MERE:      # vivace qui s'est ressemée
             log.append(ligne_de_levee(new_plant, grain.F, niche))
             continue

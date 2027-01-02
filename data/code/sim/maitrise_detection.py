@@ -140,12 +140,27 @@ def noter_geste(game_state: dict, player: str, semaine: int, zone,
     _elaguer(det, semaine)
 
 
-def marquer_replante(game_state: dict, player: str, tile_id: str, r: int, c: int) -> None:
+def especes_posees(game_state: dict, player: str) -> set | None:
+    """Les espèces (clés du catalogue) que l'ouverture ou le joueur ont plantées, même mortes
+    depuis. None si personne ne les a relevées. Lue par le désherbage de l'automate seul :
+    rangée hors de la tranche maîtrise, que ce relevé ne doit pas ouvrir."""
+    return game_state.get("especes_posees", {}).get(player)
+
+
+def noter_especes_posees(game_state: dict, player: str, especes) -> None:
+    """Ajoute des espèces (clés du catalogue) à celles déjà posées."""
+    game_state.setdefault("especes_posees", {}).setdefault(player, set()).update(especes)
+
+
+def marquer_replante(game_state: dict, player: str, tile_id: str, r: int, c: int,
+                     plante=None) -> None:
     """Marque une zone comme PLANTÉE PAR LE JOUEUR (§9.6(i)) — l'inverse de féral.
     Hook pour le futur geste `planter` (pas encore codé) : d'ici là toute plante
     établie par le tick reste férale (correct pour §9.4(b)). Additif, jamais
-    appelé par le golden."""
+    appelé par le golden. `plante` : celle qu'on y met, dont l'espèce est alors posée."""
     _detection(game_state, player)["replante"].add((tile_id, r, c))
+    if plante is not None:
+        noter_especes_posees(game_state, player, [_CLE_DE_CLASSE[plante.plant_class]])
 
 
 def _elaguer(det: dict, semaine: int) -> None:

@@ -22,7 +22,7 @@ from sim.vigueur_plante import qi_local
 from sim.semiologie import leaf_symptoms
 from sim.actions.recolte import disponible   # « y a-t-il quelque chose à prendre ? » (D137)
 from sim.actions.paillage import TISSUS_GLANABLES   # tissus glanables → mulch (③, canal 1)
-from .tutelle import est_ferale
+from .tutelle import a_arracher
 
 
 def _litiere_tendre_at(eco, r: int, c: int) -> float:
@@ -74,9 +74,9 @@ class PerceptionSemio:
     voisin_ombrageant: object   # voisin dominant visible | None
 
 
-def _ferale_cible(plant, voisins, tile_id, cultivees, seuil):
-    """La férale à arracher, ou None. Compte les férales VIVANTES dont le plot-foyer
-    tombe dans l'empreinte racinaire de la cultivée ; si leur nombre atteint `seuil`
+def _ferale_cible(plant, voisins, tile_id, cultivees, posees, seuil):
+    """La férale à arracher, ou None. Compte les férales À ARRACHER (`a_arracher`) dont le
+    plot-foyer tombe dans l'empreinte racinaire de la cultivée ; si leur nombre atteint `seuil`
     (mode `desherbage`, §4), renvoie la « pire » (départage stable `(y_cm, x_cm)`).
     `seuil is None` (mode `aucun`) → jamais de cible."""
     if seuil is None:
@@ -84,7 +84,7 @@ def _ferale_cible(plant, voisins, tile_id, cultivees, seuil):
     empreinte = set(plant.root_plots)
     empreinte.add(plant.position)
     ferales = [v for v in voisins
-               if v is not plant and est_ferale(v, tile_id, cultivees)
+               if v is not plant and a_arracher(v, tile_id, cultivees, posees)
                and v.position in empreinte]
     if len(ferales) < seuil:
         return None
@@ -106,7 +106,8 @@ def _voisin_ombrageant(plant, voisins):
     return max(candidats, key=lambda v: (v.current_height, -v.y_cm, -v.x_cm))
 
 
-def _percevoir_semio(plant, eco, voisins, tile_id, cultivees, seuil, saison, semaine):
+def _percevoir_semio(plant, eco, voisins, tile_id, cultivees, posees, seuil, saison,
+                     semaine):
     """Perception SÉMIOLOGIQUE (§9) : ne lit QUE les signes visibles. Les symptômes
     foliaires passent par `sim.semiologie.leaf_symptoms` — EXACTEMENT la liste que la
     vue Godot affiche sur le feuillage (ombre/secheresse/asphyxie…). On n'en garde
@@ -121,19 +122,19 @@ def _percevoir_semio(plant, eco, voisins, tile_id, cultivees, seuil, saison, sem
         etat=plant.etat,
         signes=signes,
         a_cueillir=disponible(plant, semaine)[0] > 0,
-        ferale_cible=_ferale_cible(plant, voisins, tile_id, cultivees, seuil),
+        ferale_cible=_ferale_cible(plant, voisins, tile_id, cultivees, posees, seuil),
         voisin_ombrageant=_voisin_ombrageant(plant, voisins),
     )
 
 
-def percevoir(plant, eco, profil, voisins, tile_id, cultivees, semaine):
+def percevoir(plant, eco, profil, voisins, tile_id, cultivees, semaine, posees):
     """Construit la perception d'une `plant` cultivée selon le `profil`, en incluant
     son voisinage (`voisins` = plantes de la même tuile, `cultivees` = zones
     cultivées). `omniscient` : lecture directe des champs continus. `semiologique`
     (⑦) : ne lit que les signes visibles. `semaine` : absolue, pour la saison des signes
-    et les brins qui repoussent."""
+    et les brins qui repoussent. `posees` : espèces dont le désherbage épargne les jeunes."""
     if profil.perception == "semiologique":
-        return _percevoir_semio(plant, eco, voisins, tile_id, cultivees,
+        return _percevoir_semio(plant, eco, voisins, tile_id, cultivees, posees,
                                 profil.seuil_concurrence(), saison_de(wiy_de(semaine)), semaine)
     r, c = plant.position
     return Perception(
@@ -146,7 +147,7 @@ def percevoir(plant, eco, profil, voisins, tile_id, cultivees, semaine):
         paillage=eco.paillage.at_plot(r, c),
         structure=eco.structure_sol.at_plot(r, c),
         litiere_tendre=_litiere_tendre_at(eco, r, c),
-        ferale_cible=_ferale_cible(plant, voisins, tile_id, cultivees,
+        ferale_cible=_ferale_cible(plant, voisins, tile_id, cultivees, posees,
                                    profil.seuil_concurrence()),
         voisin_ombrageant=_voisin_ombrageant(plant, voisins),
     )

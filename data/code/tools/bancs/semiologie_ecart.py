@@ -23,7 +23,7 @@ from tools.jardinier_auto import LIBRE, marquer_jardin_cultive
 from tools.jardinier_auto.profil import ProfilAutomate
 from tools.jardinier_auto.perception import percevoir
 from tools.jardinier_auto.diagnostic import facteur_limitant
-from tools.jardinier_auto.tutelle import zones_cultivees, sous_tutelle
+from tools.jardinier_auto.tutelle import especes_posees, zones_cultivees, sous_tutelle
 from tools.jardinier_auto.impasses import FACTEURS_INVISIBLES
 
 # Profils : deux perceptions, tout le reste identique (mesure PURE de la perception).
@@ -61,6 +61,7 @@ def _confusion(engine, player, weeks):
     for _ in range(weeks):
         engine.tick_semaine()
         cultivees = zones_cultivees(engine.game_state, player)
+        posees = especes_posees(engine.game_state, player)
         for tile in engine.tiles:
             eco = engine._eco(tile)
             voisins = tile.plants
@@ -68,9 +69,9 @@ def _confusion(engine, player, weeks):
                 if not sous_tutelle(plant, tile.tile_id, cultivees):
                     continue
                 p_omni = percevoir(plant, eco, OMNI, voisins, tile.tile_id, cultivees,
-                                   engine.week)
+                                   engine.week, posees)
                 p_semio = percevoir(plant, eco, SEMIO, voisins, tile.tile_id,
-                                    cultivees, engine.week)
+                                    cultivees, engine.week, posees)
                 cle = (facteur_limitant(p_omni), facteur_limitant(p_semio))
                 conf[cle] = conf.get(cle, 0) + 1
     return conf

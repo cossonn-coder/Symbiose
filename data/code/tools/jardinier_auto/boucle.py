@@ -33,7 +33,7 @@ from .execution import executer, point_vise
 from .resume import resumer
 from .trace import (consigner, entree, entree_impasse, entree_consequence,
                     entree_geste_coupe, entree_veille)
-from .tutelle import zones_cultivees, sous_tutelle
+from .tutelle import especes_posees, zones_cultivees, sous_tutelle
 from .planification import avancer_plans, marquer_veille_signalee
 from .operateurs import FACTEUR_ADVENIR
 from .repiquage import proposer_repiquages
@@ -86,6 +86,7 @@ class JardinierAutomate:
           - impasses: `(cle_tri, tile_id, Impasse)` — trous de gameplay (§7)."""
         plans, impasses = [], []
         gs = engine.game_state
+        posees = especes_posees(gs, gs["current_player"])
         for tile in engine.tiles:
             eco = engine._eco(tile)
             voisins = tile.plants                      # voisinage LOCAL (même tuile)
@@ -93,7 +94,7 @@ class JardinierAutomate:
                 if not sous_tutelle(plant, tile.tile_id, cultivees):
                     continue
                 percept = percevoir(plant, eco, self.profil, voisins,
-                                    tile.tile_id, cultivees, engine.week)
+                                    tile.tile_id, cultivees, engine.week, posees)
                 facteur = facteur_limitant(percept)
                 if facteur is None:
                     continue
@@ -223,8 +224,7 @@ class JardinierAutomate:
         # Étape 4bis — comptabilité (§4). Mode payé : écarter les gestes RÉACTIFS
         # VERROUILLÉS (→ impasses) AVANT la fusion (les créatifs planter/favoriser sont
         # de BASE, acheter a sa propre porte magazine → pas de gating `gestes_debloques`),
-        # puis couper au budget de Vigueur sur la liste TRIÉE commune. Mode libre :
-        # garantir un solde non borné pour ne pas noyer le journal d'échecs.
+        # puis couper au budget de Vigueur sur la liste TRIÉE commune.
         verrous = []
         if self.profil.paie_vigueur:
             plans, verrous = CPT.separer_verrouilles(gs, player, plans)
@@ -236,8 +236,6 @@ class JardinierAutomate:
             ids_retenus = {id(p) for p in retenus}
             coupes = [p for p in plans if id(p) not in ids_retenus]
             plans = retenus
-        else:
-            CPT.assurer_solde_libre(gs, player)
 
         # Étape 5 — exécuter + consigner les gestes. Un geste RÉACTIF servant un objectif
         # porte son `objectif_id` et, s'il RÉUSSIT, incrémente la progression des
@@ -246,6 +244,11 @@ class JardinierAutomate:
         self.cueillies = []
         cles_cueillies = set()
         for _cle, tile, eco, plant, plan in plans:
+            # Mode libre : solde sans fin AVANT CHAQUE geste. Un geste qui rend de la Vigueur
+            # (`tailler`, par `vigueur.gain`) le rabat au plafond du joueur, et les tailles
+            # suivantes rataient (D219 c).
+            if not self.profil.paie_vigueur:
+                CPT.assurer_solde_libre(gs, player)
             if plan.facteur == FACTEUR_ADVENIR:
                 self._executer_creatif(gs, player, semaine, eco, plan, actifs)
                 continue
@@ -267,8 +270,7 @@ class JardinierAutomate:
         # La RÉSERVE (D137), une fois la cueillette rentrée : un brin cueilli aujourd'hui est
         # gâté la semaine prochaine, il faut le faire sécher dans le même passage. Elle se
         # sert de la Vigueur qui reste ; aucun gating : ces gestes sont de base.
-        # 📖 En mode libre, on lui prête le solde géant : tout geste qui rend de la Vigueur
-        # (`vigueur.gain`) l'a ramené au plafond normal du joueur.
+        # 📖 En mode libre, on lui prête le même solde géant qu'aux gestes.
         if self.profil.paie_vigueur:
             tenir_reserve(gs, player, self.profil, semaine)
         else:

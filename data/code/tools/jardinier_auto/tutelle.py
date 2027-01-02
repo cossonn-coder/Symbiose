@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from sim import maitrise_detection as MD
 
+JEUNE_ANS = 1.0   # en dessous, une plante est « jeune » : le même seuil que la chronique
+
 
 def zones_cultivees(game_state: dict, player: str) -> set:
     """L'ensemble des zones `(tile_id, r, c)` déclarées CULTIVÉES par le joueur.
@@ -43,14 +45,46 @@ def est_ferale(plant, tile_id: str, cultivees: set) -> bool:
     return (tile_id, r, c) not in cultivees
 
 
+def a_arracher(plant, tile_id: str, cultivees: set, posees: set) -> bool:
+    """Le désherbage laisse vivre la relève (DEC-23) : une férale s'arrache, sauf un ligneux
+    (arbre, mais aussi thym, lavande, lierre…) et sauf le JEUNE, moins d'un an, d'une espèce
+    posée au jardin. Passé un an, une herbe venue seule redevient une mauvaise herbe : à
+    l'ouverture du monde `full`, tout le catalogue est posé, épargner ces espèces à tout âge
+    ne laisserait rien à désherber."""
+    if not est_ferale(plant, tile_id, cultivees):
+        return False
+    if getattr(plant.plant_class, "ligneux", False):
+        return False
+    return (plant.age_years >= JEUNE_ANS
+            or MD._CLE_DE_CLASSE.get(plant.plant_class) not in posees)
+
+
+def especes_posees(game_state: dict, player: str) -> set:
+    """Les espèces posées au jardin (clés du catalogue) ; vide si rien n'a été relevé."""
+    return MD.especes_posees(game_state, player) or set()
+
+
+def relever_especes_posees(engine, player: str) -> None:
+    """Retient les espèces du jardin à l'OUVERTURE : plantes vivantes et graines plantées.
+    Plus tard, des herbes venues seules s'y mêleraient."""
+    for tile in engine.tiles:
+        MD.noter_especes_posees(engine.game_state, player, (
+            MD._CLE_DE_CLASSE[p.plant_class] for p in tile.plants if p.is_alive))
+        MD.noter_especes_posees(engine.game_state, player, (
+            g.species for grains in tile.grains_en_attente.values() for g in grains if g.cultive))
+
+
 def marquer_jardin_cultive(engine, player: str) -> int:
     """DÉCLARE toutes les plantes vivantes courantes comme cultivées (setup de banc
     /serveur, HORS TICK). Au montage d'un monde `full`, les plantes initiales sont
     les SECTORS plantées — le jardin du joueur ; les férales n'arrivent qu'ensuite
     par succession et resteront hors du set. Déterministe (itération sur listes).
     Renvoie le nombre de zones marquées. Réservé aux appelants (banc, sim_server) —
-    l'automate lui-même ne marque jamais."""
+    l'automate lui-même ne marque jamais. Un banc sans pont n'a pas relevé ses espèces
+    posées à l'ouverture : on le fait ici."""
     gs = engine.game_state
+    if MD.especes_posees(gs, player) is None:
+        relever_especes_posees(engine, player)
     n = 0
     for tile in engine.tiles:
         for plant in tile.plants:
