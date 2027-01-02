@@ -1,5 +1,5 @@
 # EPIC OUTILS — état
-**Étape** : 3. Dérouler : `sprint_outils_preuves`, 01 codé, ligne de base conforme
+**Étape** : 3. Dérouler : `sprint_outils_preuves` conforme, `sprint_outils_mener_seul` ensuite
 **Accords de Nico** : cadre : **oui, le 2027-01-01** (« oui et on fera la conception ensemble ») ; conception : **oui, le 2027-01-01**, dans la conversation (« oui on fige ») ; recette : en attente.
 **Page** : https://claude.ai/artifact/TP5kDA5NJuut9MNeW7KUog, slug `d5a2e46e-2305-42d7-8ec1-9aa50418f96f`, privée
 **Départ** : `a05f3f60`
@@ -35,7 +35,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
-| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | à trier | `23d976a7` | rien |
+| `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
@@ -52,17 +52,24 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | 1 | 2027-01-01 20:22 | 20 min | quota : 75 % des 5 h | non |
 | 2 | 2027-01-02 00:45 | 30 min au plus | fenêtre `/clear`, contexte bas | non |
+| 3 | 2027-01-02 01:50 | 30 min au plus | fenêtre avant `sprint_outils_mener_seul` | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
 |---|---|
-| Le test d'exemple `ex_arrosage.py` échoue sur le jeu actuel : arroser n'ajoute rien, la parcelle est déjà gorgée d'eau à l'ouverture (écart 0,000 [graines 42 et 7]) ; cause non cherchée | à trier au tri du sprint (mission 4) |
-| La garde du testeur refuse toute commande contenant « journal », même une clé du pont : gênera les tests de `sprint_outils_journal` | à trier au tri du sprint (mission 4) |
+| Le test d'exemple `ex_arrosage.py` échoue sur le jeu actuel : arroser n'ajoute rien, la parcelle est déjà gorgée d'eau à l'ouverture (écart 0,000 [graines 42 et 7]) ; cause non cherchée | `DETTE.md`, D228 (a) |
+| La garde du testeur refuse toute commande contenant « journal », même une clé du pont : gênera les tests de `sprint_outils_journal` | dans l'epic, EX-22 : `sprint_outils_journal` 02, point 7 |
 | Poivron à l'ombre : végète au lieu de mourir, 6 graines sur 8 [20 semaines] | D226 (c), epic Équilibre |
-| EX-22 du Sous-sol en terre arrosée (`test_racines_vivantes`) : 2 graines neuves sur 8 sous le seuil de 5 % [une partie chacune] ; textes périmés sur `pluie_forcee` dans `sim/` et sur EX-29 dans `bancs/reseaux.py` | à trier au tri du sprint (mission 4) |
-| `/curator` : `ablate.py` saute sans le dire une dizaine de phases, méthodes d'`Engine` ; son `impact` explose quand la référence vaut zéro | à trier au tri du sprint (mission 4) |
-| `data/code/perf_dumps/` : plus de 27 000 fichiers, ignorés par git | `sprint_outils_limites` ; on ne vide rien sans prévenir Nico |
-| Relancés aujourd'hui, les tests de l'epic Sous-sol (clos) seraient `refusé` : ils ne disent ni monde ni valeurs forcées | à trier au tri du sprint (mission 4) |
+| EX-22 du Sous-sol en terre arrosée (`test_racines_vivantes`) : 2 graines neuves sur 8 sous le seuil de 5 % [une partie chacune] ; textes périmés sur `pluie_forcee` dans `sim/` et sur EX-29 dans `bancs/reseaux.py` | `DETTE.md`, D228 (d) et (e) |
+| `/curator` : `ablate.py` saute sans le dire une dizaine de phases, méthodes d'`Engine` ; son `impact` explose quand la référence vaut zéro | `DETTE.md`, D228 (c) |
+| `data/code/perf_dumps/` : plus de 27 000 fichiers, ignorés par git | `DETTE.md`, D206 (f) : aucune exigence ne le demande, aucun kickoff de `sprint_outils_limites` n'en parlait ; on ne vide rien sans prévenir Nico |
+| Relancés aujourd'hui, les tests de l'epic Sous-sol (clos) seraient `refusé` : ils ne disent ni monde ni valeurs forcées | `DETTE.md`, D228 (b) |
+| `test_sim_server` demande 530 s [une fois] ; la courgette témoin de `diag_morts_field` meurt broutée | `DETTE.md`, D228 (f) et (g) |
+| Trois petits défauts des outils du testeur : empreinte des seuls `.py`, `ex_mener_seul.py` lancé pour rien, dossiers laissés dans `/tmp` | `DETTE.md`, D228 (h) |
+| Les plantes à auxiliaires n'épargnent qu'environ 5 % des feuilles de tomate [six graines, 3 ans] | `DETTE.md`, D228 (i), epic Faune |
+| Courrier plein qui bloque des lettres ; fiche F2 qui déborde | `DETTE.md`, D227 |
+| Un cerisier de 15 ans tué par un gel d'avril, 2 graines sur 15 [banc `nucleation`] | `DETTE.md`, D226 (b), epic Arbres |
+| Conflits et graines bornés, la mémoire monte encore d'environ 1 Mo par an de l'an 5 à l'an 10 [graine 42, sans automate, une partie] | dans l'epic, EX-13 : déjà dans les règles communes de `sprint_outils_limites`, à juger à son tronçon 04 |
 
 ## À regarder à la recette
 | Use case | À regarder | Vient de |
@@ -107,8 +114,8 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 1. `sprint_outils_preuves` 01 : fait, vérifié, commité.
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
-4. `sprint_outils_preuves` : sept tronçons codés, commités, poussés ; clôture faite. **Prochain geste : `/verifier outils sprint_outils_preuves`** (commit de départ dans le tableau ; `preparer.py` donne la graine neuve et le jeu de départ). Puis mission 4, « rien ne disparaît en silence », la page (pas mise à jour depuis la ligne de base), et le sprint suivant, `sprint_outils_mener_seul`.
-5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
-6. Fenêtre `/clear` du 2027-01-02 à 00:45 passée sans réponse. **Testeur lancé à 01:12** sur `sprint_outils_preuves`, graine neuve 397296 (à garder pour toute la passe), jeu de départ `/tmp/symbiose_verif/depart_a05f3f60`. Après lui : `/verifier` §3 à §5.
+4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
+5. **Prochain geste : `sprint_outils_mener_seul`**, état `à faire` : quota, scrummaster mission 3, commit de départ, puis `/sprint-auto` dans l'epic. Il touche aux skills et au démarrage de la machine : la ligne et les droits de DEC-26 se montrent à Nico avant d'être posés.
+6. **Fenêtre ouverte le 2027-01-02 à 01:50** (`/clear` puis `/direction`), contexte bas, aucun agent en route, arbre propre. Sans réponse en 30 minutes : continuer.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
