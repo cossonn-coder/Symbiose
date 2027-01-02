@@ -44,8 +44,8 @@ def ex13():
         return sum(v) / len(v)
     hausses = [(moyenne(p["memoire"], 19, 20) - moyenne(p["memoire"], 11, 12)) / 8
                for p in PARTIES.values()]
-    return max(hausses) <= 0.5, (", ".join(f"{h:.2f}" for h in hausses)
-                                 + " Mo par an [n=1 partie par graine], seuil 0,5")
+    return max(hausses) <= 1.5, (", ".join(f"{h:.2f}" for h in hausses)
+                                 + " Mo par an [n=1 partie par graine], seuil 1,5")
 
 
 def ex15():

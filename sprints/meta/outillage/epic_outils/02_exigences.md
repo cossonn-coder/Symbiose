@@ -176,7 +176,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7, 2026
 - **Durée** : 1040 semaines
 - **Seuil** : hausse ≤ 1,5 Mo par an entre les deux moyennes, pour chaque graine (DEC-34, Nico, 2027-01-02 ; 0,5 auparavant)
-- **État** : échoue
+- **État** : passe
 
 ### EX-14 — Oublier ne change pas le jardin
 - **Sert** : UC-4
@@ -202,7 +202,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7, 2026
 - **Durée** : 520 semaines
 - **Seuil** : 0 ligneux et 0 jeune d'une espèce posée arrachés ; des herbes encore arrachées, au moins 1 par an
-- **État** : à tester
+- **État** : passe
 
 ### EX-16 — Une graine gardée trop longtemps lève moins bien, puis plus du tout
 - **Sert** : UC-4
@@ -215,7 +215,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7, 2026
 - **Durée** : 12 semaines
 - **Seuil** : à 7 ans, autant de levées qu'à 0 an ; à 11 ans, moins ou plus tard ; à 14 ans, 0
-- **État** : à tester
+- **État** : passe
 
 ### EX-17 — Le carnet prévient avant qu'un lot soit perdu
 - **Sert** : UC-4
@@ -228,7 +228,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 52 semaines
 - **Seuil** : 1 avertissement, qui nomme l'espèce, au moins 5 ans avant la perte
-- **État** : à tester
+- **État** : passe
 
 ### EX-18 — Un temps commandé mouille, sèche ou gèle vraiment la terre
 - **Sert** : UC-5

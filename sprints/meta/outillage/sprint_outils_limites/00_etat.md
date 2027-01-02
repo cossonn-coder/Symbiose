@@ -162,4 +162,4 @@ timeout 540 tail --pid=$(cat /tmp/symbiose_limites/g42.pid) -f /dev/null
 - À trancher : EX-13, un plafond au lieu d'une pente ? (options dans le compte rendu de la correction 1)
 
 ## §REPRISE
-Les quatre tronçons sont commités. **Correction 1 commitée** : DEC-33 et relevés comprimés. EX-13 échoue encore sur trois graines sur quatre [une partie chacune], sans fuite : **question à Nico**, options dans le compte rendu de la correction 1. Ne pas relancer de correction avant sa réponse. Ensuite : nouvelle vérification, avec `--coupures`.
+**Sprint conforme le 2027-01-02**, après une correction ([verdicts](../epic_outils/verif/verdicts_2027-01-02_sprint_outils_limites_2.md)) ; limite d'EX-13 relevée à 1,5 Mo par an par Nico (DEC-34). Reste le tri de ses découvertes.
