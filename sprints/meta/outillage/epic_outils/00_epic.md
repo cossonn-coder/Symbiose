@@ -151,7 +151,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
    - chercher d'abord la hausse inexpliquée (jusqu'à 0,6 Mo par an [graine 2026, une partie]) : compte rendu du 04 et D206 (g). Le jardin qui grandit en explique une part. Ne pas baisser le seuil ; s'il reste hors d'atteinte pour une raison d'écologie, question à Nico ;
    - calculs longs : recette du `00_etat.md` du sprint. Jamais de `rm` avec une variable ou un `*`.
    À la vérification suivante : `--coupures`, et jouer EX-6 et EX-7 sans rien d'autre en même temps (rouges sous la charge, verts seuls). Puis tri.
-   **Session neuve en place à 12:43**, sur « clear » de Nico par ntfy (premier essai, réussi) : fenêtre refermée, écoute ntfy relancée, codeur de la correction 1 lancé. Session coupée : « Reprise après une coupure ».
+   **Session neuve en place à 12:43**, sur « clear » de Nico par ntfy (premier essai, réussi) : fenêtre refermée, écoute ntfy relancée, codeur de la correction 1 lancé. Session lancée par `claude --bg` : elle ne peut pas modifier le dossier principal, tout le travail est donc dans `.claude/worktrees/limites-correction-1`, branche `worktree-limites-correction-1`, **à fusionner dans `main`** (accord de Nico demandé). Session coupée : « Reprise après une coupure ».
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
