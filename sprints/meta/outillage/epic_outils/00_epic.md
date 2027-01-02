@@ -59,7 +59,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | 5 | 2027-01-02 05:04 | 21 min | deuxième codeur du 04 figé, vu par `guette.py`. Cause probable [2 cas sur 2, commande jamais démarrée, pas vue à l'écran] : un `rm` avec variable ou `*` demande une confirmation, même avec tous les droits, et sans limite de temps pour un agent en arrière-plan | non |
 | 6 | 2027-01-02 06:12 | 30 min | fenêtre avant `sprint_outils_limites` | non |
 | 7 | 2027-01-02 10:15 | 30 min au plus | contexte bas, fenêtre avant la vérification de `sprint_outils_limites` ; question sur les récoltes gâtées | non |
-| 8 | 2027-01-02 12:30 | 30 min au plus | contexte bas, fenêtre avant la correction 1 de `sprint_outils_limites` | non |
+| 8 | 2027-01-02 12:22 | 20 min | contexte bas, fenêtre avant la correction 1 de `sprint_outils_limites` | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -151,7 +151,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
    - chercher d'abord la hausse inexpliquée (jusqu'à 0,6 Mo par an [graine 2026, une partie]) : compte rendu du 04 et D206 (g). Le jardin qui grandit en explique une part. Ne pas baisser le seuil ; s'il reste hors d'atteinte pour une raison d'écologie, question à Nico ;
    - calculs longs : recette du `00_etat.md` du sprint. Jamais de `rm` avec une variable ou un `*`.
    À la vérification suivante : `--coupures`, et jouer EX-6 et EX-7 sans rien d'autre en même temps (rouges sous la charge, verts seuls). Puis tri.
-   **Fenêtre ouverte le 2027-01-02 à 12:30**, arbre propre, aucun agent en route. Sans réponse en 30 minutes : continuer.
+   **Session neuve lancée à 12:42**, sur « clear » de Nico par ntfy : fenêtre refermée, la session neuve enchaîne tout de suite sur la correction 1. L'ancienne ne fait plus rien ; l'écoute ntfy est à relancer par la neuve.
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
