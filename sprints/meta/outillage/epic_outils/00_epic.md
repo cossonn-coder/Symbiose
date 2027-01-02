@@ -88,6 +88,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | UC-4 | DEC-31, à confirmer : le rapport de l'automate est comparé à sa propre partie, plus au jeu de départ | ligne de base |
 | UC-4 | DEC-32, à confirmer : « oublier ne change pas le jardin » se compare au jeu d'avant ce sprint, où le jasmin est déjà réparé | `sprint_outils_limites` 01 |
 | UC-4 | La note du carnet sur les graines qui faiblissent : ton, place, et elle reste même quand les graines sont semées ou perdues. À l'essai : ouverture avec `vieillir_graines` | `sprint_outils_limites` 02 |
+| UC-4 | Automate allumé : jardin plus dense à l'an 10, 56, 36 et 25 % de plantes en plus [graines 42, 7, 2026, une partie chacune] ; il épargne les herbes des espèces posées jusqu'à un an, seuil choisi par Claude. Trop touffu ? | `sprint_outils_limites` 03 |
 | UC-4 | Une vieille graine semée en pot lève comme une neuve : seul le semis en pleine terre est freiné. À freiner aussi ? | `sprint_outils_limites`, relecture |
 
 ## Quota mesuré
@@ -107,6 +108,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_mener_seul ⑤ | 19 | 24 | 76 | 77 |
 | sprint_outils_limites ① | 31 | remise | 78 | 79 |
 | sprint_outils_limites ② | 3 | 18 | 79 | 81 |
+| sprint_outils_limites ③ | 18 | 24 | 81 | 81 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -136,7 +138,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
-   **`sprint_outils_limites` en cours** : kickoffs relus, 01 et 02 faits, 03 lancé le 2027-01-02 vers 8:35, puis 04 (qui scinde aussi `serialize.py`, 397 lignes de code). Calculs longs : recette du `00_etat.md` du sprint. Ancien test d'EX-34 rejoué après le 01 (garde de DEC-31) : passe. Au prochain `/verifier` : le test d'EX-14 change de jeu de comparaison (DEC-32).
+   **`sprint_outils_limites` en cours** : kickoffs relus, 01 à 03 faits, 04 (dernier) lancé le 2027-01-02 vers 9:00 (il scinde aussi `serialize.py`, 397 lignes de code). Calculs longs : recette du `00_etat.md` du sprint. Ancien test d'EX-34 rejoué après le 01 (garde de DEC-31) : passe. Au prochain `/verifier` : le test d'EX-14 change de jeu de comparaison (DEC-32).
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
