@@ -1,0 +1,18 @@
+# Modèle pour ~/.config/systemd/user/relance_epic.service. Ne s'installe qu'après l'accord de Nico
+# (sprint_outils_mener_seul, 04). Au démarrage de la machine, rouvre la session de l'epic en cours.
+[Unit]
+Description=Reprendre l'epic en cours après un redémarrage
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Arrêter le service ne ferme pas la session tmux qu'il a ouverte.
+KillMode=process
+# Un service ne lit pas ~/.bashrc : mêmes chemins que le terminal de Nico (claude, dotnet).
+Environment=PATH=%h/.dotnet:%h/.npm-global/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=DOTNET_ROOT=%h/.dotnet
+Environment=DOTNET_CLI_TELEMETRY_OPTOUT=1
+ExecStart=/usr/bin/python3 -B %h/Nextcloud/projects/symbiose/tools/verif/relance.py
+
+[Install]
+WantedBy=default.target

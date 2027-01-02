@@ -1,0 +1,13 @@
+diff --git a/tools/verif/relance.py b/tools/verif/relance.py
+index 32018df..1df1f27 100644
+--- a/tools/verif/relance.py
++++ b/tools/verif/relance.py
+@@ -53,8 +53,6 @@ def a_reprendre(epic):
+     texte = (epic / "00_epic.md").read_text("utf-8")
+     if not re.search(r"^\*\*Étape\*\* : 3\b", texte, re.M):
+         return False
+-    if not (accorde(texte, "cadre") and accorde(texte, "conception")):
+-        return False
+     try:
+         sprints = lire_sprints(epic)
+         controler(sprints)
