@@ -10,6 +10,7 @@
 | `05_skills.md` | brancher le tout dans `/epic`, `/direction`, `/verifier`, et les leçons des audits | à faire |
 
 ## Règles communes
+- **Jamais de `rm` avec une variable ou un `*`** (`rm -rf $T`, `rm -rf "$D"/*`, `rm *.log`) chez un agent. Claude Code demande alors confirmation, même avec tous les droits, et l'attend sans limite pour un agent en arrière-plan (documentation « permission-modes », lue le 2027-01-02). Deux codeurs du 04 s'y sont sans doute figés. Effacer par Python (`tempfile.TemporaryDirectory`, `shutil.rmtree`), ou par un chemin écrit en entier. Ne pas désactiver ce garde-fou. **À porter par le 05** dans les consignes de tous les agents (`/sprint-auto`, `/epic`, `/verifier`, `testeur`, `scrummaster`, `auditeur`).
 - Interfaces : « Interfaces des outils » de `epic_outils/02_exigences.md`. Options, clés et codes de sortie ne changent pas.
 - **Jamais un vrai message à Nico pendant un essai.** Essais sur un serveur local, par `ALERTES_DOSSIER` et `NTFY_SERVEUR`. Ne jamais afficher le contenu de `~/.config/alertes/canal`.
 - Essais sur faux epics jetables (`tools/verif/depot_jetable.py`, sprint des preuves 01), jamais sur un vrai.

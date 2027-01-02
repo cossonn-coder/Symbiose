@@ -53,7 +53,8 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | 1 | 2027-01-01 20:22 | 20 min | quota : 75 % des 5 h | non |
 | 2 | 2027-01-02 00:45 | 30 min au plus | fenêtre `/clear`, contexte bas | non |
 | 3 | 2027-01-02 01:40 | 30 min | fenêtre avant `sprint_outils_mener_seul` | non |
-| 4 | 2027-01-02 02:29 | 2 h 34 | codeur du tronçon 04 figé sur une commande, vu à 5:03 seulement parce que Nico a demandé où on en était ; cause non trouvée | non |
+| 4 | 2027-01-02 02:29 | 2 h 34 | codeur du tronçon 04 figé sur une commande, vu à 5:03 seulement parce que Nico a demandé où on en était ; cause probable : voir la ligne 5 | non |
+| 5 | 2027-01-02 05:04 | 21 min | deuxième codeur du 04 figé, vu par `guette.py`. Cause probable [2 cas sur 2, commande jamais démarrée, pas vue à l'écran] : un `rm` avec variable ou `*` demande une confirmation, même avec tous les droits, et sans limite de temps pour un agent en arrière-plan | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -119,7 +120,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
-5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, 01 à 03 faits, 04 repris à 5:06 par un codeur neuf (le premier s'est figé à 2:29 ; son travail, `relance.py`, `relance_epic.service` et `EX-28.patch`, est dans l'arbre, non commité), puis 05. Chaque agent se lance maintenant avec `tools/verif/guette.py --agent <numéro>` en arrière-plan (`/sprint-auto`, dans l'epic).
+5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, 01 à 03 faits, 04 repris vers 5:30 par un troisième codeur (les deux premiers se sont figés à 2:29 et 5:04 ; leur travail, `relance.py`, `relance_epic.service` et `EX-28.patch`, est dans l'arbre, non commité), puis 05. Chaque agent se lance maintenant avec `tools/verif/guette.py --agent <numéro>` en arrière-plan (`/sprint-auto`, dans l'epic).
 6. Le 04 prépare la reprise au démarrage sans rien poser sur la machine : montrer à Nico, dans la conversation, la ligne exacte, les droits et l'annulation, et attendre son oui. Un silence n'en est pas un. Le reste du sprint se juge sans.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
