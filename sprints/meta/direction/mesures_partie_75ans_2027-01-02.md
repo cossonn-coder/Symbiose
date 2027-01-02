@@ -1,5 +1,5 @@
 # Partie de Nico, 75 ans, 2027-01-02
-Extrait de ses rapports C, Maj+C et Z, collés dans la conversation. **Une seule partie** : graine 42, monde `full`, commit `8a106ad5` (pont 0.6.73, limites de mémoire 01 à 04 comprises, sans la correction 1), automate branché 3861 semaines sur 3874. La partie entière est sur son PC (`partie_2027-01-02_14h41m08`, `.txt` et `.json`). Elle visait cent ans.
+Extrait de ses rapports C, Maj+C et Z, collés dans la conversation. **Une seule partie** : graine 42, monde `full`, commit `8a106ad5` (pont 0.6.73, limites de mémoire 01 à 04 comprises, sans la correction 1), automate branché 3861 semaines sur 3874. La partie entière est sur son PC (`partie_2027-01-02_14h41m08`, `.txt` et `.json`). Elle visait cent ans ; arrêtée par Nico vers l'an 75.
 
 ## Le jardin [graine 42, une partie]
 | Année | plantes | espèces | arbres | trois premières |
