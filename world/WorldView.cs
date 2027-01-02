@@ -306,7 +306,8 @@ namespace Symbiose
 			// transmises au montage du monde (encyclopédie de départ + carnet anticipé).
 			_configLancee = config;   // rapport perf : quel monde (WorldView.Etalonnage.cs)
 			var world = _bridge.Init(Seed, config, _encycloDemarrage, _carnetAnticipe,
-									 _vigueurInfinie, _panierOffert, TempsImposeCapture());
+									 _vigueurInfinie, _panierOffert, TempsImposeCapture(),
+									 ArgCapture("vieillir-graines")?.ToInt() ?? 0);
 			if (world == null) { _bridge.Quit(); return (null, null); }
 			GD.Print($"[WorldView] {_bridge.Version} — pont {_bridge.EngineVersion}");
 

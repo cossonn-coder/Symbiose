@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import gc
 import json
+import subprocess
+import sys
 import time
 
 from sim.engine import Engine
@@ -105,6 +107,27 @@ def test_rss():
     check("RSS relevé sur la VM", rss_mo() is not None)
 
 
+# Un pont lancé par un processus qui a d'abord occupé 400 Mo, comme Godot lance le sien.
+_GROS_PARENT = '''
+import subprocess, sys
+lest = bytearray(b"x") * (400 * 2**20)
+del lest
+sys.stdout.write(subprocess.run([sys.executable, "-B", "tools/sim_server.py"], text=True,
+                                input=sys.argv[1], stdout=subprocess.PIPE).stdout)
+'''
+
+
+def test_pic_pas_herite():
+    demandes = "".join(json.dumps(m) + "\n" for m in (
+        {"cmd": "init", "config": "smoke", "seed": 42},
+        {"cmd": "perf_report", "sans_chronique": True}))
+    r = subprocess.run([sys.executable, "-B", "-c", _GROS_PARENT, demandes], text=True,
+                       stdout=subprocess.PIPE, check=True)
+    m = json.loads(r.stdout.splitlines()[-1])["memoire"]
+    check("pic de mémoire à soi, pas celui du processus qui a lancé le pont (D206 d)",
+          m["actuelle_mo"] - 5 < m["pic_mo"] < 200, m)   # 5 Mo : deux lectures, pas au même instant
+
+
 if __name__ == "__main__":
     test_calcul_et_phase()
     test_phase_a_travers_les_passes()
@@ -112,4 +135,5 @@ if __name__ == "__main__":
     test_ramasse_miettes()
     test_rapport_serveur()
     test_rss()
+    test_pic_pas_herite()
     print("tout vert")

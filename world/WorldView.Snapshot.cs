@@ -502,6 +502,8 @@ namespace Symbiose
 				// Nom d'espèce de chaque graine (0.6.13) — AVANT ApplySeeds, qui redessine.
 				ApplyGrainesEspece(pl.ContainsKey("graines_espece")
 					? pl["graines_espece"].AsGodotDictionary() : null);
+				ApplyGrainesFaibles(pl.ContainsKey("seeds_faibles")
+					? pl["seeds_faibles"].AsGodotDictionary() : null);
 				if (pl.ContainsKey("seeds"))
 					ApplySeeds(pl["seeds"].AsGodotDictionary());
 				// Gestes débloqués (palette ④, 0.5.23) : liste des verbes OUVERTS

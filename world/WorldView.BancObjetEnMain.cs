@@ -50,6 +50,8 @@ namespace Symbiose
 		private void BancCatalogue(string point)
 		{
 			GD.Print($"[ObjetEnMain] catalogue ouvert : {_reglagesPastilles.Count} graines · {string.Join(",", _seeds.ConvertAll(s => s.Key))}");
+			foreach (var p in _reglagesPastilles)
+				if (p.TooltipText.Contains("vieille")) GD.Print($"[ObjetEnMain] info-bulle : {p.TooltipText}");
 			GetTree().CreateTimer(2f).Timeout += () =>
 			{
 				if (_reglagesPastilles.Count > 2) _reglagesPastilles[2].EmitSignal(BaseButton.SignalName.Pressed);

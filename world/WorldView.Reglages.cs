@@ -30,6 +30,9 @@ namespace Symbiose
 		// pont 0.6.13). null = clé absente (ancien serveur) → on n'estompe rien.
 		private HashSet<string> _paillisDispo;
 		private readonly Dictionary<string, string> _grainesEspece = new();
+		// Clés de graine dont une part a commencé à faiblir (`player.seeds_faibles`, pont 0.6.73).
+		// On sème toujours la plus vieille d'abord : c'est bien la prochaine semée qui est faible.
+		private readonly HashSet<string> _grainesFaibles = new();
 		// CATALOGUE DES GRAINES (GESTES LISIBLES ④) : ouvert à l'armement de `planter`, il
 		// montre toute la banque ; il se REFERME au choix d'une graine et ne garde que la
 		// graine choisie (un clic dessus le rouvre).
@@ -76,6 +79,14 @@ namespace Symbiose
 		{
 			if (noms == null) return;
 			foreach (var k in noms.Keys) _grainesEspece[k.AsString()] = noms[k].AsString();
+		}
+
+		// null = aucune graine faible (la clé est alors absente), ou pont plus ancien.
+		private void ApplyGrainesFaibles(Godot.Collections.Dictionary faibles)
+		{
+			_grainesFaibles.Clear();
+			if (faibles == null) return;
+			foreach (var k in faibles.Keys) _grainesFaibles.Add(k.AsString());
 		}
 
 		private void ApplyPaillisDispo(Godot.Collections.Array dispo)
@@ -137,7 +148,7 @@ namespace Symbiose
 			{
 				case Reglage.Graine:
 					var cles = new List<string>(_seeds.Count);
-					foreach (var (cle, _) in _seeds) cles.Add(cle);
+					foreach (var (cle, _) in _seeds) cles.Add(_grainesFaibles.Contains(cle) ? cle + "*" : cle);
 					return (_catalogueOuvert ? "g+:" : $"g-{_seedIndex}:") + string.Join(",", cles);
 				case Reglage.Paillis:
 					return "p:" + (_paillisDispo == null ? "*" : string.Join(",", Sorted(_paillisDispo)));
@@ -175,9 +186,10 @@ namespace Symbiose
 						int idx = i;                         // capture par valeur
 						var (feuille, _, fruit) = PlantRenderer.TeintesEspece(
 							_grainesEspece.TryGetValue(_seeds[i].Key, out var nom) ? nom : null);
-						AjouterPastille(ReglagePastille.Forme.Graine, NomGraine(_seeds[i].Key), feuille, fruit,
+						var p = AjouterPastille(ReglagePastille.Forme.Graine, NomGraine(_seeds[i].Key), feuille, fruit,
 										_catalogueOuvert ? () => { _seedIndex = idx; _catalogueOuvert = false; }
 														 : () => { _catalogueOuvert = true; });
+						if (_grainesFaibles.Contains(_seeds[i].Key)) p.Vieillir();
 						if (!_catalogueOuvert) break;
 					}
 					break;

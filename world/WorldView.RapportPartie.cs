@@ -23,23 +23,32 @@ namespace Symbiose
 		// Demande de rapport en vol (Maj+C ou Z), ou null. Comptée dans PipeFree.
 		private Task _pendingRapport;
 
+		// Trop de parties gardées (core/MenageParties.cs) : jusqu'à cette heure (ms), un second Maj+C
+		// retire les plus vieilles au lieu de refaire un rapport. 0 = rien de proposé.
+		private const ulong DelaiMenageMs = 10_000;
+		private ulong _menageJusqua;
+		private bool MenagePropose => Time.GetTicksMsec() < _menageJusqua;
+
 		private async void CopierPartie()
 		{
 			if (_bridge == null || _pendingRapport != null) return;
+			if (MenagePropose) { RetirerVieillesParties(); return; }
 			var bridge = _bridge;
 			string dossier = ProjectSettings.GlobalizePath(DossierParties);
 			DireAction("rapport de la partie en préparation");
 			string texte, message;
+			double gardeesMo = 0.0;
 			try
 			{
 				var vol = Task.Run(() =>
 				{
 					var partie = bridge.LirePartie();
-					return partie == null ? ("(partie illisible : le moteur ne répond pas)", false)
+					var (t, ecrit) = partie == null ? ("(partie illisible : le moteur ne répond pas)", false)
 						: FichiersPartie.Ranger(partie, bridge.Version, dossier);
+					return (t, ecrit, MenageParties.Peser(dossier).Mo);
 				});
 				_pendingRapport = vol;
-				(texte, bool toutEcrit) = await vol;
+				(texte, bool toutEcrit, gardeesMo) = await vol;
 				message = toutEcrit ? "partie copiée (presse-papier), détail dans deux fichiers"
 					: "partie copiée (presse-papier), MAIS un fichier manque : voir le texte";
 			}
@@ -50,7 +59,31 @@ namespace Symbiose
 			}
 			if (!IsInstanceValid(this)) return;   // retour au menu pendant l'attente
 			_pendingRapport = null;
+			if (gardeesMo > MenageParties.LimiteMo)
+			{
+				_menageJusqua = Time.GetTicksMsec() + DelaiMenageMs;
+				message += $" · {gardeesMo:F0} Mo de parties gardées, Maj+C encore pour retirer les plus vieilles";
+			}
 			CopierRapport(texte, message);
+		}
+
+		// Second Maj+C : l'accord du joueur. Le presse-papier garde le rapport qu'on vient d'y mettre.
+		private async void RetirerVieillesParties()
+		{
+			_menageJusqua = 0;
+			string dossier = ProjectSettings.GlobalizePath(DossierParties), message;
+			try
+			{
+				var vol = Task.Run(() => MenageParties.Retirer(dossier));
+				_pendingRapport = vol;
+				var (retirees, resteMo) = await vol;
+				message = $"{retirees} vieille(s) partie(s) retirée(s), {resteMo:F0} Mo gardés";
+			}
+			catch (System.Exception e) { message = $"ménage des parties arrêté : {e.Message}"; }
+			if (!IsInstanceValid(this)) return;
+			_pendingRapport = null;
+			GD.Print($"[WorldView] {message}.");
+			DireAction(message);
 		}
 
 		/// <summary>Z : le journal des à-coups de zoom. La mémoire se demande au moteur hors du fil
@@ -95,7 +128,7 @@ namespace Symbiose
 		private static string Mo(Variant v) => v.VariantType == Variant.Type.Nil ? "—" : $"{v.AsDouble():F0} Mo";
 
 		// --capture-touches-rapport=<s> (banc VM) : appuie sur Maj+C, C puis Z, <s> secondes entre
-		// chaque, comme un vrai clavier, puis quitte. En capture, CopierRapport écrit au journal le
+		// chaque, comme un vrai clavier, puis quitte. Maj+C deux fois si le premier propose le ménage. En capture, CopierRapport écrit au journal le
 		// texte copié : Xvfb n'a pas de presse-papier.
 		private static readonly float CaptureTouchesRapport = ParseFloat(ArgCapture("touches-rapport"));
 
@@ -117,6 +150,11 @@ namespace Symbiose
 					avant = ici;
 				} while (_pendingRapport != null || Time.GetTicksMsec() - t0 < 1000);
 				GD.Print($"[BancTouches] {(maj ? "Maj+" : "")}{touche} : pire image {pire} ms.");
+				if (maj && MenagePropose)
+				{
+					CopierPartie();
+					while (_pendingRapport != null) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+				}
 			}
 			GD.Print("[BancTouches] FIN");
 			GetTree().Quit();

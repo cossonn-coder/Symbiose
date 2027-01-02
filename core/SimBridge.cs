@@ -227,7 +227,7 @@ namespace Symbiose
 		public GDict Init(int seed, string config = "smoke",
 						  string encycloDemarrage = null, bool? carnetAnticipe = null,
 						  bool? vigueurInfinie = null, bool panierOffert = false,
-						  GDict tempsImpose = null)
+						  GDict tempsImpose = null, int vieillirGraines = 0)
 		{
 			// `sous_sol` (pont 0.6.51) : les parcelles racinaires de chaque plante au snapshot,
 			// lues par F6 « racines ». Se donne à l'init, donc avant que F6 soit ouvert.
@@ -238,6 +238,7 @@ namespace Symbiose
 			if (vigueurInfinie.HasValue) msg["vigueur_infinie"] = vigueurInfinie.Value;
 			if (panierOffert) msg["panier_offert"] = true;   // absent sinon (moteur inchangé)
 			if (tempsImpose != null) msg["temps_impose"] = tempsImpose;   // banc de capture seulement (pont 0.6.52)
+			if (vieillirGraines > 0) msg["vieillir_graines"] = vieillirGraines;   // idem (pont 0.6.73)
 			_delta.Oublier();   // nouveau monde : le 1er snapshot delta sera complet
 			var resp = Request(msg);
 			if (resp == null) return null;

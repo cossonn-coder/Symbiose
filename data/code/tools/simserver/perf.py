@@ -27,7 +27,7 @@ from sim.weather import weather_state
 
 # `resource` est POSIX-only. La VM (Debian) et la cible de jeu (le F5 de Nico)
 # l'ont ; on blinde tout de même l'import pour ne jamais casser le snapshot si un
-# jour le serveur tourne sur une plateforme sans (RSS devient simplement None).
+# jour le serveur tourne sur une plateforme sans (`defauts_de_page` lit alors Windows).
 try:
     import resource
 except ImportError:            # pragma: no cover — plateforme non-POSIX
@@ -76,35 +76,36 @@ def defauts_de_page() -> int | None:
     return None if c is None else c.PageFaultCount
 
 
-def rss_mo() -> float | None:
-    """Mémoire résidente (RSS) du process serveur, en méga-octets — ou None si
-    la plateforme ne l'expose pas.
+def _statut_mo(ligne: str) -> float | None:
+    """Une ligne de `/proc/self/status` (écrite en Ko), en méga-octets ; None hors Linux."""
+    try:
+        with open("/proc/self/status", encoding="ascii") as f:
+            ko = next(l.split()[1] for l in f if l.startswith(ligne + ":"))
+        return round(int(ko) / 1024.0, 1)
+    except (OSError, StopIteration, ValueError):
+        return None
 
-    `ru_maxrss` est le PIC de RSS depuis le lancement (choix assumé, cf. le
-    profileur ① `tools/profile_memoire.py` qui utilise la même source) : sur
-    Linux il est en KILO-octets → /1024 pour des Mo. C'est l'observable qui doit
-    se STABILISER une fois N borné (③). Elle ne se stabilise PAS : +5,5 Mo par an
-    [une partie de 162 ans au PC, automate allumé, pic], à nombre de plantes égal.
-    Un pic ne redescend jamais : pour chercher la fuite, lire `memoire()`."""
-    if resource is None:
-        c = _memoire_windows()   # même sens que `ru_maxrss` : le pic
-        return None if c is None else round(c.PeakWorkingSetSize / (1024.0 * 1024.0), 1)
-    kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return round(kb / 1024.0, 1)
+
+def rss_mo() -> float | None:
+    """PIC de mémoire résidente (RSS) du process serveur depuis son lancement, en
+    méga-octets — ou None si la plateforme ne l'expose pas.
+
+    Linux : `VmHWM`, et non `ru_maxrss`, que le noyau fait HÉRITER du processus qui a
+    lancé le pont (D206 d : 402 Mo annoncés pour 34 du moment [`smoke`, n=1]).
+    Un pic ne redescend jamais : pour chercher une fuite, lire `memoire()`."""
+    c = _memoire_windows()
+    if c is not None:
+        return round(c.PeakWorkingSetSize / (1024.0 * 1024.0), 1)
+    return _statut_mo("VmHWM")
 
 
 def rss_actuel_mo() -> float | None:
     """Mémoire résidente du MOMENT, en méga-octets, là où `rss_mo` rend le pic. None si
-    la plateforme ne l'expose pas. Linux : ligne `VmRSS` de `/proc/self/status`, en Ko."""
+    la plateforme ne l'expose pas. Linux : ligne `VmRSS`."""
     c = _memoire_windows()
     if c is not None:
         return round(c.WorkingSetSize / (1024.0 * 1024.0), 1)
-    try:
-        with open("/proc/self/status", encoding="ascii") as f:
-            ko = next(l.split()[1] for l in f if l.startswith("VmRSS:"))
-        return round(int(ko) / 1024.0, 1)
-    except (OSError, StopIteration, ValueError):
-        return None
+    return _statut_mo("VmRSS")
 
 
 def memoire(game_state: dict) -> dict:

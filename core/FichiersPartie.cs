@@ -35,8 +35,18 @@ namespace Symbiose
 				+ $"\n\n{p.SousSol}\n"
 				+ (echecJson == null ? $"Données de la partie, à comparer :\n{json}"
 					: $"Données de la partie : fichier NON écrit ({echecJson}).")
+				+ LigneGardees(dossier)
 				+ (echecTxt == null ? "" : $"\n\n{detail}");
 			return (texte, echecTxt == null && echecJson == null);
+		}
+
+		// Ce que pèsent les parties gardées, dit seulement quand il y en a trop (D206 e).
+		private static string LigneGardees(string dossier)
+		{
+			var (mo, nombre) = MenageParties.Peser(dossier);
+			return mo <= MenageParties.LimiteMo ? ""
+				: $"\nParties gardées : {mo:F0} Mo, {nombre} parties. Maj+C une seconde fois, dans les dix "
+					+ $"secondes, retire les plus vieilles jusqu'à {MenageParties.LimiteMo:F0} Mo.";
 		}
 
 		/// <summary>null si le fichier est écrit, sinon la raison. UTF-8 sans BOM (défaut .NET) :

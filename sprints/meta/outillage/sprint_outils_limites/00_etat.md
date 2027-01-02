@@ -5,8 +5,8 @@
 |---|---|---|---|
 | `01_conflits_et_journal.md` | conflits réglés retirés, journal de l'automate résumé (EX-14, EX-34) | inchangé | fait |
 | `02_graines_qui_vieillissent.md` | âge, force, perte, carnet (EX-16, EX-17) | inchangé : le golden n'a pas de banque de graines | fait |
-| `03_automate.md` | arbres épargnés, Vigueur sans fin en LIBRE (EX-15) | inchangé | codé, à commiter |
-| `04_mesures_et_vue.md` | pic de mémoire juste, parties gardées, vue, vingt ans (EX-1, EX-13) | inchangé | à faire |
+| `03_automate.md` | arbres épargnés, Vigueur sans fin en LIBRE (EX-15) | inchangé | fait |
+| `04_mesures_et_vue.md` | pic de mémoire juste, parties gardées, vue, vingt ans (EX-1, EX-13) | inchangé | codé, à commiter ; **EX-13 ne tient pas** |
 
 Relu contre le code le 2027-01-02 (scrummaster).
 
@@ -91,5 +91,42 @@ timeout 540 tail --pid=$(cat /tmp/symbiose_limites/g42.pid) -f /dev/null
 - **Dettes à fermer au tri** : D219 (c), D81 (c), D170 (désherbage).
 - **Pour une future sauvegarde** : `especes_posees`, un ensemble par joueur, à écrire en liste triée.
 
+## Compte rendu du 04 (2027-01-02)
+- **EX-13 ne tient pas sur deux graines sur trois.** Joué par le pont, mémoire lue de dehors chaque semaine, comme le test du testeur :
+
+| Mo par an, des ans 11-12 aux ans 19-20, 0,5 permis | graine 42 [n=1] | graine 7 [n=1] | graine 2026 [n=1] |
+|---|---|---|---|
+| avant le sprint [essai dans le moteur, sans pont, de l'an 12 à l'an 20] | 4,1 | 4,1 | 3,9 |
+| **après** | **0,41** | **0,71** | **1,17** |
+| avec `EX-13.patch` (conflits réglés gardés) | 1,92 | 2,92 | 2,58 |
+| sans les lots gâtés de plus d'un an [essai dans le moteur, sans pont] | 0,40 | 0,78 | 0,81 |
+| mémoire moyenne, ans 11-12 → 19-20, Mo | 122,7 → 126,0 | 118,0 → 123,7 | 114,9 → 124,3 |
+| plantes, an 12 → an 20 | 397 → 376 | 353 → 396 | 401 → 437 |
+| ligneux, an 12 → an 20 | 74 → 99 | 65 → 76 | 70 → 104 |
+| graines en banque, an 12 → an 20 | 5568 → 5194 | 4783 → 5229 | 4620 → 5082 |
+| dont graines d'arbres, an 20 | 0 | 0 | 0 |
+
+- **Cause, liste par liste** (taille des objets, Mo par an de l'an 12 à l'an 20, graines 42 / 7 / 2026 [une partie chacune]) :
+  - sans limite : réserve du joueur 0,14 / 0,11 / 0,21 ; relevés de saison du rapport (`MesuresSousSol._releves`) 0,09 / 0,10 / 0,09 ; chronique 0,01 partout ;
+  - le jardin qui grandit encore : graines −0,09 / 0,12 / 0,12 ; ligneux 0,05 / 0,04 / 0,06 ; segments gardés pour la vue 0,07 / 0,13 / 0,04 ; champs du sol 0,08 / 0,07 / 0,10, pas détaillés ;
+  - en tout 0,20 / 0,62 / 0,58 ; le reste de la hausse, jusqu'à 0,6, n'est dans aucune liste : pas expliqué, peut-être de la mémoire morcelée.
+- **La réserve** : un lot gâté n'en sort que porté au compost. L'automate essaie, mais sans bac il ne peut pas ; il le note une fois (`SANS_BAC`) et les lots restent. C'est aussi vrai pour un joueur sans bac. Les retirer ne suffit pas à tenir EX-13 (ligne d'essai ci-dessus). **Rien n'a été changé** : quoi faire d'un fruit gâté est une règle du jeu, à trancher par Nico.
+- **Pourquoi l'essai d'avant accord disait 0,1 à 0,2** : il tuait toutes les graines à dix ans et laissait arracher les jeunes, donc 204 à 258 plantes à l'an 20 [ses trois parties] au lieu de 376 à 437.
+- **EX-1** : deux parties identiques, graines 42 et 7, 30 semaines, automate en marche. **EX-15 sur vingt ans** : 0 ligneux, 0 jeune d'une espèce posée, 632, 628 et 513 herbes arrachés [graines 42, 7, 2026, une partie chacune].
+- **`EX-13.patch`** : il fait bien monter la mémoire, 2,2 à 4,7 fois plus vite [trois graines, une partie chacune]. Mais tant qu'EX-13 échoue sans lui, la coupure ne prouve rien, sauf sur la graine 42.
+- **Pic de mémoire** : `rss_mo` lit `VmHWM`. Pont lancé par un processus qui a occupé 400 Mo : 31,9 Mo lus au lieu de 411,0 [`smoke`, un essai chacun] ; `tests/test_perf_sonde.py` rougit sur l'ancien code. Windows inchangé.
+- **Parties gardées** : module neuf `core/MenageParties.cs`. Au-delà de 200 Mo, une ligne dans le rapport et un mot à l'écran ; un second Maj+C dans les dix secondes retire les plus vieilles, sans refaire de rapport. Essayé au banc `--rapports`, dossier jetable, faux fichiers : 250 → 170 Mo, une partie retirée avec ses deux fichiers, `notes.txt` et `partie_perso.txt` intacts [un essai]. La partie la plus récente reste toujours.
+- **Signe des vieilles graines** : trois rides sur la pastille, et l'info-bulle le dit, dès qu'UNE graine de l'espèce faiblit, puisqu'on sème la plus vieille d'abord. Vu à l'image, réserve vieillie de cinq ans : seul le chanvre est ridé. Option de banc neuve : `capture_vm.sh --vieillir-graines ANS` avec `-E planter`. Avec l'automate, presque toutes les espèces auront leurs rides au bout de quelques années [attendu, pas vu].
+- **`serialize.py` pas touché**, donc pas scindé ; numéro du pont inchangé, 0.6.73.
+- **Vérifié** : références inchangées ; `suites.py` 235 vertes, 0 rouge ; build C# sans erreur ni avertissement ; tous les patches s'appliquent.
+- **Parties et recensements** : `/tmp/symbiose_limites/t04/`, `nu*` et `coupe*` (par le pont), `rec*` (taille des listes), `con*` (sans les lots gâtés).
+
+## Points pour la recette
+- Plus d'arbres dans les parties avec automate, et moins de place dégagée pour les cultures.
+- Les graines gardées finissent par se perdre ; la note du carnet prévient.
+- Le signe des vieilles graines : trois rides sur la pastille de `planter`.
+- Le second Maj+C, au-delà de 200 Mo de parties gardées.
+- À trancher : que devient un fruit gâté que personne ne porte au compost ? Et le seuil d'EX-13, essayé sur un jardin de 204 à 258 plantes [trois parties], vaut-il pour 376 à 437 ?
+
 ## §REPRISE
-Tronçon 03 codé, pas commité. Ensuite : tronçon 04. EX-13 s'y juge, avec plus de plantes qu'avant le 03 et le nombre de graines d'arbre à l'an 20, qui ne vieillissent pas.
+**Sprint CLOS côté code**, tronçon 04 à commiter. EX-13 ne tient pas (0,41, 0,71 et 1,17 Mo par an [graines 42, 7, 2026, une partie chacune], 0,5 permis) : D206 (g), décision à prendre avant de dire le sprint conforme. Ensuite : vérification par le testeur.

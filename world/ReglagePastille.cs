@@ -28,10 +28,13 @@ namespace Symbiose
 
 		public const int Taille = 32;      // côté (px écran) — plus petit qu'une case de geste
 
+		private static readonly Color Ride = new(0.10f, 0.07f, 0.04f, 0.9f);
+
 		private Forme _forme;
 		private Color _fond, _accent;
 		private bool _courant;
 		private bool _estompe;
+		private bool _vieille;
 
 		/// <summary>Choix courant → cadre clair (comme le geste actif de la barre).</summary>
 		public bool Courant
@@ -46,6 +49,15 @@ namespace Symbiose
 		{
 			get => _estompe;
 			set { if (_estompe == value) return; _estompe = value; QueueRedraw(); }
+		}
+
+		/// <summary>Une part des graines a commencé à faiblir : la graine dessinée est ridée, et
+		/// l'info-bulle le dit en mots. Ni chiffre ni barre (philo #5).</summary>
+		public void Vieillir()
+		{
+			_vieille = true;
+			TooltipText += " : une partie de ces graines est vieille, elles lèveront moins bien";
+			QueueRedraw();
 		}
 
 		public void Init(Forme forme, string nom, Color fond, Color accent)
@@ -73,6 +85,13 @@ namespace Symbiose
 				case Forme.Graine:
 					DrawCircle(new Vector2(mid, mid), 10f, fond);
 					DrawCircle(new Vector2(mid + 3f, mid - 3f), 4f, accent);
+					if (_vieille)   // trois rides en travers de la peau
+						for (int i = 0; i < 3; i++)
+						{
+							float y = mid - 1f + i * 4f, large = 8f - i * 1.5f;
+							DrawPolyline(new[] { new Vector2(mid - large, y), new Vector2(mid - large / 3f, y + 2f),
+								new Vector2(mid + large / 3f, y), new Vector2(mid + large, y + 2f) }, Ride, 1.5f);
+						}
 					break;
 				case Forme.Substrat:
 					DrawRect(new Rect2(7f, 7f, t - 14f, t - 14f), fond);
