@@ -1,0 +1,13 @@
+diff --git a/tools/verif/guette.py b/tools/verif/guette.py
+index 83e8a62..fb91789 100644
+--- a/tools/verif/guette.py
++++ b/tools/verif/guette.py
+@@ -43,7 +43,7 @@ def fini(journal):
+ def silence(journal, debut):
+     """Secondes depuis la dernière ligne ; depuis `debut` si le journal n'existe pas encore."""
+     existe = journal is not None and journal.exists()
+-    return time.time() - (journal.stat().st_mtime if existe else debut)
++    return 0
+ 
+ 
+ def guetter(journaux, agents, seuil, duree):

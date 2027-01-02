@@ -4,7 +4,7 @@
 | Tronçon | Quoi | État |
 |---|---|---|
 | `01_sprint_suivant_et_alerte.md` | choisir le sprint suivant, prévenir une fois (EX-10, EX-12) | codé le 2027-01-02, pas encore jugé par le testeur |
-| `02_surveillance.md` | repérer un agent figé (EX-11) | à faire |
+| `02_surveillance.md` | repérer un agent figé (EX-11) | codé le 2027-01-02, pas encore jugé par le testeur |
 | `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | à faire |
 | `04_reprise_au_demarrage.md` | repartir après un redémarrage (EX-28) ; **l'installation attend l'accord de Nico**, le reste non | à faire |
 | `05_skills.md` | brancher le tout dans `/epic`, `/direction`, `/verifier`, et les leçons des audits | à faire |
@@ -21,6 +21,11 @@
 - (01) « docs/meta » s'écrit comme « oui/non » : `dire` y voit un chemin si le dossier existe à la racine du dépôt. Un chemin de deux mots, sans extension ni `_`, qui part d'ailleurs, passe encore. Les liens web passent.
 - (01) `suivant.py` refuse (sortie 2) un état hors de la liste du gabarit ; « Dépend de » vide vaut « tous ceux d'avant », comme la colonne absente.
 - (01) Un sprint `bloqué` sans ligne dans « Questions à Nico » n'envoie aucun message : au 05, `/epic` doit écrire la question en même temps que l'état.
+- (02) Claude Code ajoute parfois des lignes de service après le dernier échange [3 des 400 derniers journaux, 2027-01-02] : `guette.py` juge la fin sur la dernière ligne `user` ou `assistant`, pas sur la dernière ligne tout court.
+- (02) Un agent coupé par la limite d'usage (`stop_sequence`, erreur `rate_limit`) [3 cas sur 400 journaux] n'est pas « fini » : il est signalé muet, et c'est voulu. Au 05 : regarder si la limite est levée avant de lancer un remplaçant.
+- (02) Pour le 05 : un agent fini puis relancé par message garde son ancien `end_turn` tant qu'il n'a rien écrit ; surveillé seul à cet instant, il passe pour fini. Lancer `guette.py` une fois sa première ligne écrite. Après une alerte, relancer la surveillance sans l'agent signalé, sinon elle le redit aussitôt.
 
 ## §REPRISE
-Tronçon 01 codé et essayé sur faux epics et serveur local : `tools/verif/suivant.py`, `exigences.lire_sprints` et `questions_en_attente`, `ntfy.py` (`ALERTES_DOSSIER`, `NTFY_SERVEUR`, refus), gabarit `00_epic.md`, patches EX-10 et EX-12. Golden `5c8dec87…` inchangé. `relance.py` (04) attrape les mêmes erreurs d'envoi que `suivant.prevenir`, sans citer leur texte : il contiendrait le nom du canal. Prochain geste : tronçon 02.
+Tronçon 01 codé et essayé sur faux epics et serveur local : `tools/verif/suivant.py`, `exigences.lire_sprints` et `questions_en_attente`, `ntfy.py` (`ALERTES_DOSSIER`, `NTFY_SERVEUR`, refus), gabarit `00_epic.md`, patches EX-10 et EX-12. Golden `5c8dec87…` inchangé. `relance.py` (04) attrape les mêmes erreurs d'envoi que `suivant.prevenir`, sans citer leur texte : il contiendrait le nom du canal.
+
+Tronçon 02 codé et essayé sur faux journaux : `tools/verif/guette.py` (journaux ou `--agent ID`), patch EX-11. Golden inchangé, tous les patches s'appliquent. Prochain geste : tronçon 03.
