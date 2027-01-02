@@ -109,6 +109,6 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : sept tronçons codés, commités, poussés ; clôture faite. **Prochain geste : `/verifier outils sprint_outils_preuves`** (commit de départ dans le tableau ; `preparer.py` donne la graine neuve et le jeu de départ). Puis mission 4, « rien ne disparaît en silence », la page (pas mise à jour depuis la ligne de base), et le sprint suivant, `sprint_outils_mener_seul`.
 5. À la vérification de ce sprint, EX-3 est un test à reprendre, à dire au testeur : `ligne()` de `verif/ex_verdicts.py` lit le tableau des verdicts au lieu du tableau `Exigence, Coupure, Raison` (vérifié par le chef d'orchestre ; ce n'est pas une correction du code).
-6. **Contexte bas, fenêtre `/clear` ouverte le 2027-01-02 à 00:45**, aucun agent en route, arbre propre. Sans réponse de Nico en 30 minutes : continuer.
+6. Fenêtre `/clear` du 2027-01-02 à 00:45 passée sans réponse. **Testeur lancé à 01:12** sur `sprint_outils_preuves`, graine neuve 397296 (à garder pour toute la passe), jeu de départ `/tmp/symbiose_verif/depart_a05f3f60`. Après lui : `/verifier` §3 à §5.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
