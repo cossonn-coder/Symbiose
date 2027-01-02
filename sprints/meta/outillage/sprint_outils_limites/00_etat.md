@@ -121,12 +121,45 @@ timeout 540 tail --pid=$(cat /tmp/symbiose_limites/g42.pid) -f /dev/null
 - **Vérifié** : références inchangées ; `suites.py` 235 vertes, 0 rouge ; build C# sans erreur ni avertissement ; tous les patches s'appliquent.
 - **Parties et recensements** : `/tmp/symbiose_limites/t04/`, `nu*` et `coupe*` (par le pont), `rec*` (taille des listes), `con*` (sans les lots gâtés).
 
+## Compte rendu de la correction 1 (2027-01-02)
+**EX-13 ne tient toujours pas, sauf sur la graine 42. Ce qui reste n'est pas une fuite, c'est le jardin qui grandit** : la question va à Nico.
+
+| Mo par an, des ans 11-12 aux ans 19-20, 0,5 permis, par le pont | graine 42 [n=1] | graine 7 [n=1] | graine 2026 [n=1] | graine 568108 [n=1] |
+|---|---|---|---|---|
+| avant (verdict du testeur) | 0,57 | 0,84 | 1,04 | 1,57 |
+| **après** | **0,22** | **0,86** | **0,78** | **1,19** |
+| avant, dans le moteur, sans pont | 0,46 | 1,15 | 0,99 | 1,65 |
+| après, dans le moteur, sans pont | 0,21 | 0,64 | 0,72 | 1,04 |
+| mémoire vraiment occupée, avant | 0,40 | 0,71 | 0,82 | 1,36 |
+| mémoire vraiment occupée, après | 0,14 | 0,45 | 0,50 | 0,99 |
+| plantes, an 12 → an 20 | 397 → 376 | 353 → 396 | 401 → 437 | 519 → 643 |
+| graines en banque, an 12 → an 20 | 5568 → 5194 | 4783 → 5229 | 4620 → 5082 | 6685 → 7599 |
+
+- **Le bruit de la mesure** : la même graine, le même jeu, donne 0,71, 0,84 et 1,15 [graine 7, trois parties, dont une sans pont]. Un écart de 0,3 entre deux parties ne dit donc rien ; le gain de la graine 7 ne se voit pas par le pont.
+- **DEC-33** : un lot gâté disparaît au bout de 52 semaines (`sim/reserve.py`) ; rien au sol ni au bac. La chair d'un fruit ouvert sans bac a son année entière, comptée du jour où on l'ouvre. Bulle : « des tomates, en train de pourrir et de se changer en compost ». La caisse désigne d'abord le lot le plus vieux. Réserve à l'an 20 : 116 à 875 lots [quatre graines, une partie chacune], au lieu de 7636 [graine 2026, une partie]. Suite neuve : `tests/test_recolte_pourrie.py` ; une attente de `test_reserve.py` changée (le gâté restait pour toujours). Pont 0.6.74.
+- **Relevés de saison** : comprimés sans rien perdre, 5 Ko par an au lieu de 170 [an 20, graine 2026, une partie], soit 103 Ko pour vingt ans. **Pas de plafond** : `comparer_parties` peut demander n'importe quelle année commune à deux parties, en jeter aurait faussé le rapport.
+- **La hausse inexpliquée, trois hypothèses essayées** :
+  1. *La réponse précédente du pont reste tenue pendant qu'on bâtit la suivante.* Vrai, et cela coûte 5 à 8 Mo, mais en niveau : la pente reste la même sans elle, 1,14 contre 0,99 et 1,62 contre 1,65 [graines 2026 et 568108, une partie chacune]. Démentie ; **pas corrigée ici**, ce n'est pas le sujet.
+  2. *Des déchets ou des plantes mortes retenues.* Aucun déchet rendu par le ramasse-miettes, 1 ou 2 plantes hors du jardin [graine 568108, ans 10 et 12]. Démentie.
+  3. *Une liste oubliée.* Ce que Python occupe, moins la somme de tout ce qu'on atteint : 25,0 Mo à l'an 12, 24,6, 24,5, 24,6, puis 24,8 à l'an 20 [graine 568108, une partie]. L'écart ne bouge pas : **tout ce qui monte est dans les listes**. Le tronçon 04 les sous-estimait : il ne comptait pas l'arrondi de chaque petit objet (un nombre pèse 32 octets, pas 24). Outil : `epic_outils/mesures/memoire_vivante_et_listes.py`.
+- **Ce qui monte encore** (taille des objets sans l'arrondi, Mo par an de l'an 12 à l'an 20, graines 7 / 2026 / 568108 [une partie chacune]) : graines en banque 0,12 / 0,12 / 0,24 ; plantes et leurs segments gardés pour la vue 0,23 / 0,10 / 0,23 ; terre, lumière et graines du sol 0,06 / 0,09 / 0,16 ; journal de l'automate −0,02 / −0,06 / 0,04 ; chronique 0,01 partout. Le reste est l'arrondi, et de la place perdue entre les objets, environ 0,05 à 0,4 [différence entre les deux mesures, très bruitée].
+- **Le jardin se remplit, puis ralentit** : graine 2026, 111 Mo à l'an 11, 118,2 à l'an 16, 118,4 à l'an 20 ; graine 42, 119 puis 122 [moyennes annuelles, une partie chacune]. Dans la partie de 75 ans de Nico, avant cette correction, le pic reste à 153 Mo de l'an 35 à l'an 63, puis remonte avec les plantes, 165 à l'an 75 [graine 42, une partie, pic et non mémoire du moment, `sprints/meta/direction/mesures_partie_75ans_2027-01-02.md`].
+- **Options pour Nico** :
+  - **A, conseillée** : juger EX-13 sur un plafond au lieu d'une pente, par exemple 150 Mo de moyenne à l'an 20 [aujourd'hui 118 à 140, quatre graines, une partie chacune], et garder à part « aucune liste sans limite ». Aucun effet sur le jeu. Avec `EX-13.patch` le plafond doit encore être dépassé : à essayer avant de l'écrire.
+  - **A bis, conseil du chef d'orchestre, à la place de A** : garder la pente, à 1,5 Mo par an. Un plafond de 150 Mo sépare mal : avec les conflits réglés gardés, les mêmes parties font 146,9 à 154,3 Mo à l'an 20 [graines 42, 7, 2026, une partie chacune, avant la correction 1]. La pente sépare mieux : 1,92 à 2,92 avec ce défaut [mêmes parties], 0,22 à 1,19 sans [quatre graines, une partie chacune], bruit de 0,3 [trois parties].
+  - **B** : ranger les gènes des graines plus serré. Rien ne change en jeu, mais au mieux 0,1 à 0,25 Mo par an de moins [estimé, pas essayé] : 568108 resterait au-dessus.
+  - **C** : limiter les graines gardées ou le nombre de plantes. Cela touche au jeu, déconseillé.
+- **Parties et mesures** : `/tmp/symbiose_limites/c1/`, `p*` (pont, après), `d*` et `f*` (moteur, avant et après), `e*` et `arr` (listes).
+- **Vérifié** : golden `5c8dec87…` et jardin planté `79a8238d…` inchangés ; `suites.py` 236 vertes, 0 rouge, seul sur la machine ; patches : tous s'appliquent. Aucun C# touché, donc pas de build.
+- **Pour une future sauvegarde** : rien de neuf, `depuis` est déjà dans le lot.
+
 ## Points pour la recette
 - Plus d'arbres dans les parties avec automate, et moins de place dégagée pour les cultures.
 - Les graines gardées finissent par se perdre ; la note du carnet prévient.
 - Le signe des vieilles graines : trois rides sur la pastille de `planter`.
 - Le second Maj+C, au-delà de 200 Mo de parties gardées.
-- À trancher : que devient un fruit gâté que personne ne porte au compost ? Et le seuil d'EX-13, essayé sur un jardin de 204 à 258 plantes [trois parties], vaut-il pour 376 à 437 ?
+- La bulle d'une récolte gâtée, sur l'étagère de l'appentis ; sans bac, elle disparaît au bout d'un an. Confirmer la lecture de DEC-33 (un an, rien versé au sol).
+- À trancher : EX-13, un plafond au lieu d'une pente ? (options dans le compte rendu de la correction 1)
 
 ## §REPRISE
-**Sprint CLOS côté code**, tronçon 04 à commiter. EX-13 ne tient pas (0,41, 0,71 et 1,17 Mo par an [graines 42, 7, 2026, une partie chacune], 0,5 permis) : D206 (g), décision à prendre avant de dire le sprint conforme. Ensuite : vérification par le testeur.
+Les quatre tronçons sont commités. **Correction 1 commitée** : DEC-33 et relevés comprimés. EX-13 échoue encore sur trois graines sur quatre [une partie chacune], sans fuite : **question à Nico**, options dans le compte rendu de la correction 1. Ne pas relancer de correction avant sa réponse. Ensuite : nouvelle vérification, avec `--coupures`.

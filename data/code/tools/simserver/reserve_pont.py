@@ -11,7 +11,7 @@ chacun a son âge, sa valeur et ses graines. Le joueur, lui, voit une caisse de 
 pont réunit donc les lots de même espèce et de même état À L'AFFICHAGE, sans rien fondre au
 moteur : cinq cents lots tiennent en quelques dizaines de contenants.
 
-`id` est celui du lot du contenant qui se gâtera le premier ; la vue le renvoie comme `lot`.
+`id` est celui du lot du contenant qui se gâtera (ou, gâté, disparaîtra) le premier ; la vue le renvoie comme `lot`.
   - `manger` et `graines` prennent UNE pièce de ce lot-là ;
   - `secher` et `compost` vident tout le contenant, un lot après l'autre, chacun à son prix,
     et s'arrêtent quand la Vigueur manque.
@@ -35,7 +35,7 @@ AVANCE = "avance"
 # Dans l'ordre de l'étagère. Mots sans accord : « une pomme » comme « des paniers de noix ».
 _ETATS = {reserve.FRAIS: "en pleine fraîcheur", AVANCE: "à manger sans tarder",
           reserve.QUI_SECHE: "en train de sécher", reserve.SECHE: "au sec pour longtemps",
-          reserve.GATE: "à porter au compost"}
+          reserve.GATE: "en train de pourrir et de se changer en compost"}
 _RANG = {etat: k for k, etat in enumerate(_ETATS)}
 
 
@@ -51,8 +51,7 @@ def _contenants(gs: dict, player: str) -> dict:
         cle = (lot["espece"], _RANG[_etat_vu(lot, semaine)])
         groupes.setdefault(cle, []).append(lot)
     for lots in groupes.values():
-        if lots[0]["etat"] != reserve.GATE:      # rien ne presse plus pour un gâté
-            lots.sort(key=lambda l: (reserve.reste(l, semaine), l["id"]))
+        lots.sort(key=lambda l: (reserve.reste(l, semaine), l["id"]))
     return groupes
 
 

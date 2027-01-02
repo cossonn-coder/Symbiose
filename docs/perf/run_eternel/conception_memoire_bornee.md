@@ -7,6 +7,8 @@ Figée le 2027-01-01 avec l'[epic Outils](../../../sprints/meta/outillage/epic_o
 | Conflits entre plantes déjà réglés (ils retiennent des plantes mortes) | retirés aussitôt : personne ne les relit |
 | Graines du joueur | elles vieillissent, comme dans la nature (DEC-21) |
 | Journal de l'automate | trois ans de détail, puis un résumé par année |
+| Récoltes gâtées | un an sur l'étagère, puis elles ont pourri et disparaissent (DEC-33) |
+| Relevés de saison du rapport | gardés entiers, mais comprimés : 5 Ko par an au lieu de 170 [an 20, graine 2026, une partie] ; pas de plafond |
 
 Essayé sur vingt ans, automate en marche : de l'an 12 à l'an 20, la mémoire monte de 0,1 à 0,2 Mo par an avec les limites, de 3,9 à 4,1 sans [VM, graines 42, 7, 2026, une partie chacune ; graines toutes mortes à dix ans dans cet essai].
 

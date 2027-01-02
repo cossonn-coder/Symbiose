@@ -25,6 +25,8 @@ LE TEMPS QUI PASSE (②), une fois par semaine, à la fin du tick :
     frais ──(garde de l'espèce)──► gâté          qui sèche ──(3 semaines)──► séché
                                     ▲                                          │
                                     └────────────────(40 semaines)─────────────┘
+Un gâté qu'on ne porte pas au compost pourrit sur place, puis disparaît au bout d'un an
+(DEC-33). Rien n'est versé au sol : seul le bac à compost rend cette matière au jardin.
 📖 Seul le changement d'état est écrit. L'âge et la fraîcheur se LISENT (semaine − `depuis`) :
 rien à tenir à jour sur chaque lot, et rien qui puisse se décaler.
 Les gestes du joueur sur ses lots vivent dans `sim/actions/reserve_gestes.py`.
@@ -44,6 +46,7 @@ SECHAGE_SEMAINES = 3          # d'un organe frais à un organe sec
 GARDE_SECHE = 40              # semaines qu'un organe sec se garde
 NOURRIT_SECHE = 0.8           # ce qu'il nourrit encore, en part du frais
 FRAICHEUR_FIN = 0.5           # fraîcheur au bout de la garde
+POURRI_SEMAINES = 52          # un gâté disparaît après un an sur l'étagère (DEC-33)
 
 _IDENTITE = ("espece", "organe", "etat", "pied", "semaine")
 
@@ -70,6 +73,7 @@ def ajouter(game_state: dict, player: str, neuf: dict) -> dict:
             for champ in ("nourrit", "masse"):
                 lot[champ] = (lot[champ] * lot["nombre"] + neuf[champ] * neuf["nombre"]) / total
             lot["nombre"] = total
+            lot["depuis"] = max(lot["depuis"], neuf["depuis"])   # le dernier venu a son temps
             return lot
     lot = {"id": res["prochain_id"], **neuf}
     res["prochain_id"] += 1
@@ -98,15 +102,15 @@ def provenance(lot: dict) -> tuple:
 
 
 # --- Le temps qui passe ---------------------------------------------------------------
-def duree(lot: dict) -> int | None:
-    """Semaines que le lot peut passer dans son état ; None pour un gâté, qui n'en sort plus."""
+def duree(lot: dict) -> int:
+    """Semaines que le lot peut passer dans son état."""
     if lot["etat"] == FRAIS:
         return FICHES[lot["espece"]].garde
-    return {QUI_SECHE: SECHAGE_SEMAINES, SECHE: GARDE_SECHE}.get(lot["etat"])
+    return {QUI_SECHE: SECHAGE_SEMAINES, SECHE: GARDE_SECHE, GATE: POURRI_SEMAINES}[lot["etat"]]
 
 
 def reste(lot: dict, semaine: int) -> int:
-    """Semaines avant que le lot change d'état. Pas pour un gâté, qui n'en change plus."""
+    """Semaines avant que le lot change d'état, ou disparaisse s'il est gâté."""
     return duree(lot) - (semaine - lot["depuis"])
 
 
@@ -134,9 +138,11 @@ def tick_reserve(game_state: dict) -> list[str]:
     semaine avance : on juge l'âge qu'auront les lots quand le joueur les reverra."""
     lignes, semaine = [], game_state["week"] + 1
     for player in sorted(game_state[CLE]):
-        for lot in lots(game_state, player):
-            limite = duree(lot)
-            if limite is None or semaine - lot["depuis"] < limite:
+        for lot in list(lots(game_state, player)):       # un lot pourri quitte la liste
+            if semaine - lot["depuis"] < duree(lot):
+                continue
+            if lot["etat"] == GATE:
+                retirer(game_state, player, lot, lot["nombre"])
                 continue
             if lot["etat"] == QUI_SECHE:
                 lot["etat"] = SECHE

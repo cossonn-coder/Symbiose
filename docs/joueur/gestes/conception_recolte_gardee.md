@@ -44,7 +44,7 @@ au moment de la cueillette, le goût, la masse de matière et, pour un fruit, se
 - **Garde** en semaines : fraise, framboise 1 · brins 1 · cerise, figue 2 · tomate, poivron, haricot, myrtille 3 · courgette 4 · carotte 12 ·
   pomme 20 · ail 26 · noix, noisette, gland, faîne 40 · grains 52.
 - **Fraîcheur** = 1 pendant la première moitié de la garde, puis baisse jusqu'à 0,5 ; elle multiplie ce que la pièce nourrit.
-- **Gâté** au bout de la garde : le lot reste sur l'étagère, ne se mange plus ; un clic le porte dans un bac à compost. Sans bac, on le dit.
+- **Gâté** au bout de la garde : le lot reste sur l'étagère, ne se mange plus ; un clic le porte dans un bac à compost. Sans bac, on le dit. Un an plus tard, il a pourri sur place et disparaît, sans rien rendre au sol (DEC-33, 2027-01-02).
 - **Sécher** (à l'appentis) : fruits charnus, brins. 3 semaines, puis garde 40 et nourrit × 0,8. Un lot gâté ne sèche pas.
 - **Manger** depuis la réserve : même faim, mêmes fiches, même goût que sur la plante, × fraîcheur.
 - **Extraire les graines** d'un fruit choisi : une pièce donne 2 graines à la banque, puis sa chair part au compost comme un gâté. Les graines

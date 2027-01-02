@@ -228,6 +228,12 @@ def test_jamais_en_panne():
     check("cinq relevés, le dernier en cours", [r.get("en_cours", False) for r in
           rep["sous_sol"]["brut"]["releves"]] == [False] * 4 + [True])
     check("rapport sérialisable", json.loads(json.dumps(rep["sous_sol"])) is not None)
+    gardees = srv._mesures._releves
+    check("les saisons finies sont gardées serrées, et rendues entières (D206 g)",
+          len(gardees) == 4 and sum(map(len, gardees)) < 4096
+          and all(list(r) == list(rep["sous_sol"]["brut"]["releves"][-1])[:-1]
+                  for r in rep["sous_sol"]["brut"]["releves"][:4]),
+          [len(r) for r in gardees])
     texte = _serveur("tourbiere", 2).cmd_perf_report({})["sous_sol"]["texte"]
     check("banc sans plante : des tirets",
           any(l.strip().startswith("- | ont soif") for l in texte.splitlines()), texte)

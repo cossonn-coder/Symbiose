@@ -22,6 +22,8 @@ Hors serveur ou sans relevé, rien ne tourne : golden neutre. Les pots ne sont p
 """
 from __future__ import annotations
 
+import json
+import zlib
 from collections import Counter
 from math import fsum
 
@@ -142,6 +144,17 @@ def _arbre(tuile: str, plant, eco) -> list:
             manque, manque and round(parts["NPK".index(manque)], 3)]
 
 
+def _serrer(releve: dict) -> bytes:
+    """Une saison finie ne sert plus qu'au rapport : on la garde en JSON comprimé, sans rien en
+    perdre (`comparer_parties` peut demander n'importe quelle année). En dictionnaires, elle
+    pesait bien plus lourd et la mémoire montait d'année en année (D206 g)."""
+    return zlib.compress(json.dumps(releve, separators=(",", ":")).encode())
+
+
+def _desserrer(releve: bytes) -> dict:
+    return json.loads(zlib.decompress(releve))
+
+
 class MesuresSousSol:
     """Une partie, saison par saison. Bâtie à l'ouverture (elle retient qui était là),
     nourrie par `apres_tick`, rendue par `brut`."""
@@ -154,7 +167,7 @@ class MesuresSousSol:
             "graine": gs["seed"], "monde": monde, **LANCEMENT,
             "semaine_depart": gs["week"], "semaines": 0, "semaines_automate": 0,
             "posees": dict(sorted(Counter(map(_cle, self._posees)).items()))}
-        self._releves: list[dict] = []
+        self._releves: list[bytes] = []        # saisons finies, serrées (`_serrer`)
         self._ouvrir_saison()
 
     def _ouvrir_saison(self) -> None:
@@ -171,7 +184,7 @@ class MesuresSousSol:
         self._conditions["semaines_automate"] += automate
         self._compter(gs)
         if est_fin_saison(wiy_de(semaine)):
-            self._releves.append(self._relever(gs))
+            self._releves.append(_serrer(self._relever(gs)))
             debout = {id(p) for _, p in _vivants(gs)}      # les mortes ne sont plus tenues
             self._posees = [p for p in self._posees if id(p) in debout]
             self._ouvrir_saison()
@@ -237,4 +250,4 @@ class MesuresSousSol:
                         "parcelles": eco.rows * eco.cols} for nom, eco in gs["eco"].items()}
         entamee = [{**self._relever(gs), "en_cours": True}] if self._semaines else []
         return {"conditions": {**self._conditions, "tuiles": terres},
-                "colonnes": COLONNES, "releves": self._releves + entamee}
+                "colonnes": COLONNES, "releves": [*map(_desserrer, self._releves), *entamee]}

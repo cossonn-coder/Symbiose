@@ -1313,7 +1313,11 @@ from __future__ import annotations
 #       banque du joueur prend cet âge à l'ouverture, et ce qui en meurt n'y est plus. Un outil
 #       d'essai. Absente, null ou 0 : rien ne change. Autre chose, `true` compris → `ok: false`.
 #       Golden neutre.
-ENGINE_VERSION = "0.6.73"
+# 0.6.74 (OUTILS, LES LIMITES, correction 1, DEC-33) : un gâté que personne ne porte au compost
+#       quitte `player.reserve` au bout d'un an. D'ici là, son `texte` dit qu'il pourrit et se
+#       change en compost, et `id` désigne le plus vieux du contenant. Aucune clé n'a bougé.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.74"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

@@ -137,7 +137,8 @@ def extraire_graines(game_state: dict, player: str, lot_id: int) -> Geste:
     if lieu:
         _au_bac(*lieu, lot, 1)
     else:
-        chair = {**lot, "etat": reserve.GATE, "nombre": 1, "graines": []}
+        chair = {**lot, "etat": reserve.GATE, "nombre": 1, "graines": [],
+                 "depuis": game_state.get("week", 0)}
         del chair["id"]
         reserve.ajouter(game_state, player, chair)
     reserve.retirer(game_state, player, lot, 1)

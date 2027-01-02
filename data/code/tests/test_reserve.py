@@ -104,9 +104,9 @@ def test_garde():
     check("fraîche la première moitié, puis en baisse, jamais sous la moitié",
           vues[:11] == [1.0] * 11 and all(a > b > 0.5 for a, b in zip(vues[10:], vues[11:])))
     check("à mi-pente", proche(vues[15], 0.75), vues[15])
-    _semaines(gs, 100)
-    check("un lot gâté reste sur l'étagère", reserve.lots(gs, J) == [lot]
-          and lot["etat"] == reserve.GATE)
+    _semaines(gs, 51)
+    check("un lot gâté reste un an sur l'étagère (la suite : test_recolte_pourrie)",
+          reserve.lots(gs, J) == [lot] and lot["etat"] == reserve.GATE)
     gs, lot = _garni("tomate")                       # garde 3
     frais = lot["nourrit"]
     A.secher(gs, J, lot["id"])
