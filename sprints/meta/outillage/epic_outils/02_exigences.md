@@ -183,7 +183,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Sprint** : `sprint_outils_limites`
 - **Genre** : non-régression
 - **Preuve** : machine
-- **Observer** : espèce, place et stade de chaque plante, comparés au jeu de départ
+- **Observer** : espèce, place et stade de chaque plante, comparés au jeu d'avant ce sprint, commit `f4d7df07` (DEC-32)
 - **Où** : snapshot → `plants`, automate éteint
 - **Monde** : full
 - **Graines** : 42, 7

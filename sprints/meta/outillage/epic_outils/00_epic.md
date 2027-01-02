@@ -86,6 +86,8 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|
 | hors use case | Le jasmin palissé passe du treillis à l'arbre voisin, un peu plus fourni qu'avant (D226 a) | `sprint_outils_preuves` 07 |
 | UC-4 | DEC-31, à confirmer : le rapport de l'automate est comparé à sa propre partie, plus au jeu de départ | ligne de base |
+| UC-4 | DEC-32, à confirmer : « oublier ne change pas le jardin » se compare au jeu d'avant ce sprint, où le jasmin est déjà réparé | `sprint_outils_limites` 01 |
+| UC-4 | Une vieille graine semée en pot lève comme une neuve : seul le semis en pleine terre est freiné. À freiner aussi ? | `sprint_outils_limites`, relecture |
 
 ## Quota mesuré
 | Tronçon | 5 h avant | 5 h après | 7 j avant | 7 j après |
@@ -102,6 +104,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_mener_seul ③ | 7 | 9 | 75 | 75 |
 | sprint_outils_mener_seul ④ (trois codeurs) | 9 | 19 | 75 | 76 |
 | sprint_outils_mener_seul ⑤ | 19 | 24 | 76 | 77 |
+| sprint_outils_limites ① | 31 | remise | 78 | 79 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -131,7 +134,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
-   **`sprint_outils_limites` en cours** : kickoffs relus, tronçon 01 lancé le 2027-01-02 vers 6:50, puis 02 à 04. Calculs longs : recette du `00_etat.md` du sprint. Avant de commiter le 01 : rejouer l'ancien test d'EX-34 (commit `c7bd9104`, DEC-31).
+   **`sprint_outils_limites` en cours** : kickoffs relus, 01 fait, 02 lancé le 2027-01-02 vers 7:35, puis 03 et 04. Calculs longs : recette du `00_etat.md` du sprint. Ancien test d'EX-34 rejoué après le 01 (garde de DEC-31) : passe. Au prochain `/verifier` : le test d'EX-14 change de jeu de comparaison (DEC-32).
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.

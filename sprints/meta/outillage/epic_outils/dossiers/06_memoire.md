@@ -60,3 +60,9 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - **Options** : (a) comparer au jeu de départ, comme écrit d'abord ; (b) comparer à ce que la même partie a montré semaine après semaine.
 - **Pourquoi** : (b). DEC-23 change exprès les gestes de l'automate (356 à 524 jeunes plants arrachés en dix ans avant l'epic [n=3 graines]) : sa partie s'écarte du jeu de départ sans que le résumé y soit pour rien. Le seuil, « mêmes totaux », ne change pas.
 - **Garde** : une semaine montre 60 lignes au plus, son compte est alors un minimum. Donc, après le tronçon 01 de `sprint_outils_limites` et AVANT le 03, qui change l'automate, le chef d'orchestre rejoue aussi la comparaison au jeu de départ, sur l'ancien test (commit de la ligne de base).
+
+### DEC-32 — Mesure mal posée : oublier se compare au jeu d'avant ce sprint, pas d'avant l'epic
+- **État** : prise le 2027-01-02
+- **À confirmer** : prise par défaut par Claude, Nico la confirme à la recette
+- **Options** : (a) EX-14 comparée au jeu de départ de l'epic, comme écrit d'abord ; (b) comparée au commit de départ de `sprint_outils_limites`.
+- **Pourquoi** : (b). Nico a fait réparer le jasmin entre les deux (`2e0484c3`, seul changement du moteur) : son jardin s'écarte du jeu de départ dès la semaine 73 [graine 42] sans que l'oubli y soit pour rien. Contre le commit d'avant le tronçon 01 : aucune différence sur 156 semaines [graines 42 et 7]. Le seuil, « aucune différence », ne change pas.
