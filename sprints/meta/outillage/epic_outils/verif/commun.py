@@ -16,14 +16,14 @@ from verdict import racine_visee, rendre
 DEPART = "ababa2e2"   # jeu d'avant l'epic : le commit qu'annonçait `init` à la ligne de base
 
 
-def jeu_de_depart():
-    """Copie du moteur d'avant l'epic, hors du dépôt. On la JOUE par son pont, on ne la lit pas."""
+def jeu_de_depart(commit=DEPART):
+    """Copie du moteur d'avant l'epic (ou de `commit`), hors du dépôt. On la JOUE par son pont, on ne la lit pas."""
     DOSSIER_RUNS.mkdir(exist_ok=True)
-    cible = DOSSIER_RUNS / f"depart_{DEPART}"
+    cible = DOSSIER_RUNS / f"depart_{commit}"
     if not cible.exists():
         provisoire = Path(tempfile.mkdtemp(dir=DOSSIER_RUNS))
         r = subprocess.run(["git", "-C", str(RACINE), "archive", "-o", str(provisoire / "jeu.tar"),
-                            DEPART, "data/code"], capture_output=True, text=True)
+                            commit, "data/code"], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(f"jeu de départ introuvable : {r.stderr.strip()}")
         with tarfile.open(provisoire / "jeu.tar") as t:

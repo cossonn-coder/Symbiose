@@ -1,7 +1,8 @@
 """EX-1, EX-2, EX-14 : le même jardin, au même coût, que le jeu de départ.
 
-EX-2 et EX-14 relisent les mêmes paires de parties : pour chaque graine, le jeu visé et le jeu
-de départ partent à la même seconde, pour subir la même charge de machine.
+EX-2 : pour chaque graine, le jeu visé et le jeu de départ partent à la même seconde, pour subir
+la même charge de machine. EX-14 reprend le jardin du jeu visé et le compare au jeu d'avant le
+sprint des limites, joué ensuite, quand les mesures de temps sont finies.
 """
 import hashlib
 import json
@@ -14,6 +15,7 @@ from commun import jeu_de_depart, juger, memo, sans_perf
 from verdict import graines_visees, moteur_vise
 
 MOTEUR, DEPART = moteur_vise(), jeu_de_depart()
+AVANT = jeu_de_depart("f4d7df07")    # le jeu d'avant le sprint des limites (DEC-32)
 TIC = os.sysconf("SC_CLK_TCK")
 
 
@@ -65,28 +67,31 @@ GRAINES_2 = graines_visees(42, 7, 2026)
 GRAINES_14 = graines_visees(42, 7)
 
 
+def partie(moteur, g, depart):
+    with Pont(moteur) as p:
+        p.init("full", g)
+        depart.wait()
+        debut, semaines = processeur(p), []
+        for _ in range(156):
+            s = p.semaine()
+            semaines.append((len(s["plants"]), empreinte(
+                sorted([a["species"], a["tile"], a["x_cm"], a["y_cm"], a["stage"], a["dead"]]
+                       for a in s["plants"]))))
+        return processeur(p) - debut, semaines
+
+
 def paire(g):
     depart = threading.Barrier(2)
-
-    def partie(moteur):
-        with Pont(moteur) as p:
-            p.init("full", g)
-            depart.wait()
-            debut, semaines = processeur(p), []
-            for _ in range(156):
-                s = p.semaine()
-                semaines.append((len(s["plants"]), empreinte(
-                    sorted([a["species"], a["tile"], a["x_cm"], a["y_cm"], a["stage"], a["dead"]]
-                           for a in s["plants"]))))
-            return processeur(p) - debut, semaines
-
     with ThreadPoolExecutor(2) as f:
-        return list(f.map(partie, (MOTEUR, DEPART)))
+        return list(f.map(lambda m: partie(m, g, depart), (MOTEUR, DEPART)))
 
 
 with ThreadPoolExecutor() as fils:
     PAIRES = dict(zip(GRAINES_2, fils.map(
         lambda g: memo(MOTEUR, ["paire", g], lambda: paire(g)), GRAINES_2)))
+    JARDINS_AVANT = dict(zip(GRAINES_14, fils.map(
+        lambda g: memo(AVANT, ["avant", g], lambda: partie(AVANT, g, threading.Barrier(1))[1]),
+        GRAINES_14)))
 
 
 def ex2():
@@ -98,7 +103,7 @@ def ex2():
 
 def ex14():
     ecarts = [f"graine {g}, semaine {i + 1} : {x[0]} plantes contre {y[0]}"
-              for g in GRAINES_14 for i, (x, y) in enumerate(zip(PAIRES[g][0][1], PAIRES[g][1][1]))
+              for g in GRAINES_14 for i, (x, y) in enumerate(zip(PAIRES[g][0][1], JARDINS_AVANT[g]))
               if x != y]
     return not ecarts, (ecarts[0] if ecarts else "aucune différence sur 156 semaines, "
                         f"{[PAIRES[g][0][1][-1][0] for g in GRAINES_14]} plantes à la fin "

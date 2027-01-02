@@ -13,7 +13,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7
 - **Durée** : 30 semaines
 - **Seuil** : aucune différence
-- **État** : à tester
+- **État** : passe
 
 ### EX-2 — Une semaine du jeu ne coûte pas plus de 5 % de plus qu'avant l'epic
 - **Sert** : règle : budget de tick
@@ -176,7 +176,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7, 2026
 - **Durée** : 1040 semaines
 - **Seuil** : hausse ≤ 0,5 Mo par an entre les deux moyennes, pour chaque graine (essayé : 0,1 à 0,2 de l'an 12 à l'an 20 avec les limites, 3,9 à 4,1 sans)
-- **État** : à tester
+- **État** : échoue
 
 ### EX-14 — Oublier ne change pas le jardin
 - **Sert** : UC-4
@@ -189,7 +189,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7
 - **Durée** : 156 semaines
 - **Seuil** : aucune différence
-- **État** : à tester
+- **État** : passe
 
 ### EX-15 — L'automate n'arrache plus un arbre venu seul
 - **Sert** : UC-4
@@ -451,7 +451,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42, 7
 - **Durée** : 260 semaines
 - **Seuil** : mêmes totaux ; seul le détail de plus de trois ans est remplacé par son résumé
-- **État** : à tester
+- **État** : passe
 
 ### EX-35 — Les petits restes des panneaux d'essai sont réglés
 - **Sert** : UC-7
