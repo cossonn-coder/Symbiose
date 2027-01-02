@@ -70,5 +70,5 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 ### DEC-33 — Une récolte gâtée que personne ne porte au compost pourrit sur place, puis disparaît
 - **État** : prise le 2027-01-02
 - **Ses mots, par ntfy, 11:03** : « une récolte gâchée que personne ne porte au compost pourri et se composte sur place. puis disparaît. »
-- **Lecture de Claude, dite à Nico, à confirmer à la recette** : le lot gâté reste un an sur l'étagère, la bulle dit qu'il pourrit et se change en compost, puis il s'en va. D'ici là on peut encore le porter au bac. Sa matière n'est pas versée au sol.
+- **Lecture de Claude, dite à Nico, à confirmer à la recette** : le lot gâté reste un an sur l'étagère, la bulle dit qu'il pourrit et se change en compost, puis il s'en va. D'ici là on peut encore le porter au bac. Sa matière n'est pas versée au sol. Les mouches et les autres signes d'odeur (Nico, 11:04) : D229, pas dans ce sprint.
 - **Pourquoi** : sans bac, ni l'automate ni le joueur ne peuvent le porter, et la réserve grossit de 190 à 310 lots par an [an 12 à 20, trois parties].
