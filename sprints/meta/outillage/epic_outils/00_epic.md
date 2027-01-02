@@ -145,13 +145,13 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
-   **Nico est devant l'écran depuis le 2027-01-02, 11:10 environ** : lui parler dans la conversation ; il veut une alerte ntfy à chaque fois qu'un `/clear` est utile (sa demande, 11:28), et pouvoir le lancer en répondant « clear » par ntfy : règle dans `/epic` §3 h, jamais encore essayée.
-   **Prochain geste : `sprint_outils_limites`, `correction 1`, aucun codeur lancé.** Verdicts : `verif/verdicts_2027-01-02_sprint_outils_limites.md`. Seul échec, EX-13 : 0,57, 0,84, 1,04 et 1,57 Mo par an [graines 42, 7, 2026, 568108, une partie chacune, machine calme] pour 0,5 permis ; environ 4 avant. Donner au codeur :
+   **Nico est devant l'écran depuis le 2027-01-02, 11:10 environ** : lui parler dans la conversation ; il veut une alerte ntfy à chaque fois qu'un `/clear` est utile (sa demande, 11:28), et pouvoir le lancer en répondant « clear » par ntfy : règle dans `/epic` §3 h, essayée une fois.
+   **Prochain geste : `sprint_outils_limites`, `correction 1`, codeur lancé à 12:45.** Verdicts : `verif/verdicts_2027-01-02_sprint_outils_limites.md`. Seul échec, EX-13 : 0,57, 0,84, 1,04 et 1,57 Mo par an [graines 42, 7, 2026, 568108, une partie chacune, machine calme] pour 0,5 permis ; environ 4 avant. Donner au codeur :
    - DEC-33 (récoltes gâtées : un an sur l'étagère, la bulle le dit, puis disparues) ; borner les relevés de saison (`MesuresSousSol._releves`) ;
    - chercher d'abord la hausse inexpliquée (jusqu'à 0,6 Mo par an [graine 2026, une partie]) : compte rendu du 04 et D206 (g). Le jardin qui grandit en explique une part. Ne pas baisser le seuil ; s'il reste hors d'atteinte pour une raison d'écologie, question à Nico ;
    - calculs longs : recette du `00_etat.md` du sprint. Jamais de `rm` avec une variable ou un `*`.
    À la vérification suivante : `--coupures`, et jouer EX-6 et EX-7 sans rien d'autre en même temps (rouges sous la charge, verts seuls). Puis tri.
-   **Session neuve lancée à 12:42**, sur « clear » de Nico par ntfy : fenêtre refermée, la session neuve enchaîne tout de suite sur la correction 1. L'ancienne ne fait plus rien ; l'écoute ntfy est à relancer par la neuve.
+   **Session neuve en place à 12:43**, sur « clear » de Nico par ntfy (premier essai, réussi) : fenêtre refermée, écoute ntfy relancée, codeur de la correction 1 lancé. Session coupée : « Reprise après une coupure ».
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
