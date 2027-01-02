@@ -37,7 +37,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | conforme | `acc9a030` | `sprint_outils_preuves` |
-| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
+| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | en cours | `f4d7df07` | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
 | `sprint_outils_essais` | thème 8 | à faire | | `sprint_outils_temps`, `sprint_outils_journal` |
@@ -56,7 +56,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | 3 | 2027-01-02 01:40 | 30 min | fenêtre avant `sprint_outils_mener_seul` | non |
 | 4 | 2027-01-02 02:29 | 2 h 34 | codeur du tronçon 04 figé sur une commande, vu à 5:03 seulement parce que Nico a demandé où on en était ; cause probable : voir la ligne 5 | non |
 | 5 | 2027-01-02 05:04 | 21 min | deuxième codeur du 04 figé, vu par `guette.py`. Cause probable [2 cas sur 2, commande jamais démarrée, pas vue à l'écran] : un `rm` avec variable ou `*` demande une confirmation, même avec tous les droits, et sans limite de temps pour un agent en arrière-plan | non |
-| 6 | 2027-01-02 06:12 | 30 min au plus | fenêtre avant `sprint_outils_limites` | non |
+| 6 | 2027-01-02 06:12 | 30 min | fenêtre avant `sprint_outils_limites` | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -131,8 +131,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
-   **Prochain geste : `sprint_outils_limites`**, état `à faire` : quota, scrummaster mission 3, commit de départ, `/sprint-auto`. Ses parties de vingt ans durent 25 minutes [VM, six à la fois] : `guette.py` croit fini un agent qui attend sa tâche de fond (D203 p), donc mettre aussi un réveil.
-   **Fenêtre ouverte le 2027-01-02 à 06:12** (`/clear` puis `/direction`), aucun agent en route, arbre propre. Sans réponse en 30 minutes : continuer.
+   **`sprint_outils_limites` en cours** : kickoffs relus, tronçon 01 lancé le 2027-01-02 vers 6:50, puis 02 à 04. Calculs longs : recette du `00_etat.md` du sprint. Avant de commiter le 01 : rejouer l'ancien test d'EX-34 (commit `c7bd9104`, DEC-31).
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
