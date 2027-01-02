@@ -36,7 +36,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
 | `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
-| `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à faire | | `sprint_outils_preuves` |
+| `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | en cours | `acc9a030` | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
@@ -52,7 +52,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | 1 | 2027-01-01 20:22 | 20 min | quota : 75 % des 5 h | non |
 | 2 | 2027-01-02 00:45 | 30 min au plus | fenêtre `/clear`, contexte bas | non |
-| 3 | 2027-01-02 01:50 | 30 min au plus | fenêtre avant `sprint_outils_mener_seul` | non |
+| 3 | 2027-01-02 01:40 | 30 min | fenêtre avant `sprint_outils_mener_seul` | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -115,7 +115,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
-5. **Prochain geste : `sprint_outils_mener_seul`**, état `à faire` : quota, scrummaster mission 3, commit de départ, puis `/sprint-auto` dans l'epic. Il touche aux skills et au démarrage de la machine : la ligne et les droits de DEC-26 se montrent à Nico avant d'être posés.
-6. **Fenêtre ouverte le 2027-01-02 à 01:50** (`/clear` puis `/direction`), contexte bas, aucun agent en route, arbre propre. Sans réponse en 30 minutes : continuer.
+5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, tronçon 01 lancé le 2027-01-02 vers 2:15, puis 02 à 05 (`/sprint-auto`, dans l'epic).
+6. Le 04 prépare la reprise au démarrage sans rien poser sur la machine : montrer à Nico, dans la conversation, la ligne exacte, les droits et l'annulation, et attendre son oui. Un silence n'en est pas un. Le reste du sprint se juge sans.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
