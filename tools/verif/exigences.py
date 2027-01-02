@@ -38,14 +38,46 @@ def lire_blocs(fichier):
     return blocs
 
 
+def _tableau(epic, debut):
+    """[{titre de colonne: cellule}] du premier tableau de la section de `00_epic.md` dont le titre
+    commence par `debut`. Colonnes prises par leur titre : leur rang change d'un epic à l'autre."""
+    texte = (Path(epic) / "00_epic.md").read_text(encoding="utf-8")
+    texte = re.sub(r"<!--.*?-->", "", texte, flags=re.S)
+    section = re.search(rf"^## {debut}.*?(?=^## |\Z)", texte, re.M | re.S)
+    tableau = section and re.search(r"(?:^\|.*\n?)+", section[0], re.M)
+    if not tableau:
+        return []
+    lignes = [[c.strip() for c in re.split(r"(?<!\\)\|", ligne)[1:]]   # « \| » : un trait dans le texte
+              for ligne in tableau[0].splitlines()]
+    return [dict(zip(lignes[0], cellules)) for cellules in lignes[2:]]
+
+
+def lire_sprints(epic):
+    """[{nom, etat, depend}] dans l'ordre du tableau « Sprints ». `depend` : les noms écrits dans
+    « Dépend de » ; cellule vide ou colonne absente (vieux epics), tous les sprints qui précèdent."""
+    sprints = []
+    for ligne in _tableau(epic, "Sprints"):
+        nom = ligne.get("Sprint", "").strip("`")
+        if not re.fullmatch(r"sprint_\w+", nom):
+            continue
+        depend = [d.strip(" `") for d in ligne.get("Dépend de", "").split(",") if d.strip(" `")]
+        sprints.append({"nom": nom, "etat": ligne.get("État", ""),
+                        "depend": [d for d in depend if d != "rien"] if depend
+                        else [s["nom"] for s in sprints]})
+    return sprints
+
+
+def questions_en_attente(epic):
+    """Lignes sans réponse de « Questions à Nico » : {Sprint, Question, Conseil, Posée le, Réponse}."""
+    return [q for q in _tableau(epic, "Questions à Nico")
+            if q.get("Question") and not re.search(r"\w", q.get("Réponse", ""))]
+
+
 def lire_epic(epic):
     """(use cases, exigences, sprints dans l'ordre) d'un dossier d'epic."""
     epic = Path(epic)
-    etat = (epic / "00_epic.md").read_text(encoding="utf-8")
-    # L'ordre des sprints = la première cellule des lignes du tableau « Sprints ».
-    sprints = re.findall(r"^\|\s*`(sprint_\w+)`", etat, re.M)
-    return (lire_blocs(epic / "01_cahier_des_charges.md"),
-            lire_blocs(epic / "02_exigences.md"), sprints)
+    return (lire_blocs(epic / "01_cahier_des_charges.md"), lire_blocs(epic / "02_exigences.md"),
+            [s["nom"] for s in lire_sprints(epic)])
 
 
 def ids(texte, prefixe):

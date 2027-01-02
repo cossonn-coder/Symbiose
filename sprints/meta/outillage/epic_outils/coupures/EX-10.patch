@@ -1,0 +1,13 @@
+diff --git a/tools/verif/suivant.py b/tools/verif/suivant.py
+index 2f8aebb..80228df 100644
+--- a/tools/verif/suivant.py
++++ b/tools/verif/suivant.py
+@@ -51,7 +51,7 @@ def choisir(sprints):
+         return {"action": "fini", "raison": "tous les sprints sont conformes"}
+     prets = [s for s in sprints
+              if not s["etat"].startswith(("conforme", "bloqué"))
+-             and conformes.issuperset(s["depend"])]
++             ]
+     if prets:   # `min` garde l'ordre du tableau entre deux sprints du même rang
+         return {"action": "lancer",
+                 "sprint": min(prets, key=lambda s: not s["etat"].startswith(ENTAMES))["nom"]}

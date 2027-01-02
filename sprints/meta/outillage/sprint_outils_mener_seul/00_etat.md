@@ -3,7 +3,7 @@
 
 | Tronçon | Quoi | État |
 |---|---|---|
-| `01_sprint_suivant_et_alerte.md` | choisir le sprint suivant, prévenir une fois (EX-10, EX-12) | à faire |
+| `01_sprint_suivant_et_alerte.md` | choisir le sprint suivant, prévenir une fois (EX-10, EX-12) | codé le 2027-01-02, pas encore jugé par le testeur |
 | `02_surveillance.md` | repérer un agent figé (EX-11) | à faire |
 | `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | à faire |
 | `04_reprise_au_demarrage.md` | repartir après un redémarrage (EX-28) ; **l'installation attend l'accord de Nico**, le reste non | à faire |
@@ -16,5 +16,11 @@
 - Chaque exigence a son patch dans `epic_outils/coupures/` (sprint des preuves 02). Un tronçon qui retouche les mêmes lignes refait le patch ; au 05, vérifier que les cinq s'appliquent encore.
 - **Rien ne se pose sur la machine hors du dépôt** (`~/.config`, service, démarrage) sans que Nico ait vu la ligne exacte et les droits, et dit oui. Son silence n'est pas un oui. Aucune exigence n'en a besoin : EX-28 se juge en `--essai`.
 
+## Découvertes
+- (01) Le nom du projet est celui du dossier du dépôt : `ntfy.py` lancé depuis une copie nommée autrement ne reconnaît plus « symbiose ». Sans effet depuis le vrai dépôt.
+- (01) « docs/meta » s'écrit comme « oui/non » : `dire` y voit un chemin si le dossier existe à la racine du dépôt. Un chemin de deux mots, sans extension ni `_`, qui part d'ailleurs, passe encore. Les liens web passent.
+- (01) `suivant.py` refuse (sortie 2) un état hors de la liste du gabarit ; « Dépend de » vide vaut « tous ceux d'avant », comme la colonne absente.
+- (01) Un sprint `bloqué` sans ligne dans « Questions à Nico » n'envoie aucun message : au 05, `/epic` doit écrire la question en même temps que l'état.
+
 ## §REPRISE
-Rien n'est codé. Kickoffs relus contre le code le 2027-01-02 (scrummaster, mission 3). Prochain geste : tronçon 01.
+Tronçon 01 codé et essayé sur faux epics et serveur local : `tools/verif/suivant.py`, `exigences.lire_sprints` et `questions_en_attente`, `ntfy.py` (`ALERTES_DOSSIER`, `NTFY_SERVEUR`, refus), gabarit `00_epic.md`, patches EX-10 et EX-12. Golden `5c8dec87…` inchangé. `relance.py` (04) attrape les mêmes erreurs d'envoi que `suivant.prevenir`, sans citer leur texte : il contiendrait le nom du canal. Prochain geste : tronçon 02.

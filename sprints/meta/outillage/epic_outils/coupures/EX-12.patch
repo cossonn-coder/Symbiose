@@ -1,0 +1,13 @@
+diff --git a/tools/verif/suivant.py b/tools/verif/suivant.py
+index 2f8aebb..be884e3 100644
+--- a/tools/verif/suivant.py
++++ b/tools/verif/suivant.py
+@@ -76,7 +76,7 @@ def prevenir(epic):
+     for q in questions_en_attente(epic):
+         cle = "\n".join((Path(epic).resolve().name, q.get("Sprint", "").strip("`"), q["Question"]))
+         empreinte = hashlib.sha256(cle.encode()).hexdigest()
+-        if empreinte in envoyes:
++        if False:
+             continue
+         try:
+             with contextlib.redirect_stdout(sys.stderr):   # la sortie reste une seule ligne JSON

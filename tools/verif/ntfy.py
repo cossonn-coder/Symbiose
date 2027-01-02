@@ -9,8 +9,14 @@ Rien ne se perd entre deux écoutes : le serveur garde les messages 12 h, et on 
 
 Le nom du canal vaut mot de passe : il est lu dans ~/.config/alertes/canal, jamais affiché,
 jamais mis dans une ligne de commande (que tout programme de la machine peut lire).
+
+`dire` refuse un message qui contient le signe des réponses, le nom du projet, un chemin ou une
+adresse de courrier : tout passe par un serveur extérieur.
+Pour un essai sans vrai envoi : ALERTES_DOSSIER remplace ~/.config/alertes, NTFY_SERVEUR
+remplace https://ntfy.sh.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -18,18 +24,36 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DOSSIER = Path.home() / ".config/alertes"
+DOSSIER = Path(os.environ.get("ALERTES_DOSSIER") or Path.home() / ".config/alertes")
+SERVEUR = (os.environ.get("NTFY_SERVEUR") or "https://ntfy.sh").rstrip("/")
+RACINE = Path(__file__).resolve().parents[2]
+PROJET = re.compile(re.escape(RACINE.name), re.IGNORECASE)   # le nom du dossier du dépôt
 LU = DOSSIER / "lu.json"            # dernier message lu : son heure, et les numéros lus à cette heure
 PREFIXE = re.compile(r"^\s*j\s*[-–—]\s*", re.IGNORECASE)   # le clavier du téléphone met des majuscules
+COURRIER = re.compile(r"[\w.+-]+@[\w-]+\.\w+")
+# Ce qui ne peut être qu'un chemin : ~/x, /a/b, C:\x, a/b.py, a_b/c, a/b_c. « oui/non », « /clear » passent.
+CHEMIN = re.compile(r"~/|(?<![\w/])/[\w.-]+/|\b[A-Z]:\\|\w/[\w./-]*\.[a-z]|\w_\w*/\w|\w/\w*_\w")
 
 
 def url():
-    return "https://ntfy.sh/" + (DOSSIER / "canal").read_text().strip()
+    return f"{SERVEUR}/" + (DOSSIER / "canal").read_text().strip()
+
+
+def est_un_chemin(message):
+    message = re.sub(r"https?://\S+", "", message)       # un lien n'est pas un chemin
+    # « docs/meta » s'écrit comme « oui/non » : c'est un chemin si le dépôt a un dossier « docs ».
+    return bool(CHEMIN.search(message)) or any(
+        (RACINE / debut).is_dir() for debut in re.findall(r"([\w.-]+)/", message))
 
 
 def dire(message):
     if re.search(r"\bj\s*[-–—]", message, re.IGNORECASE):    # secret : ne jamais le rappeler (Nico)
         sys.exit("Ne pas écrire « j- » dans une notification : c'est le signe secret des réponses.")
+    for quoi, trouve in (("le nom du projet", PROJET.search(message)),
+                         ("une adresse de courrier", COURRIER.search(message)),
+                         ("un chemin", est_un_chemin(message))):
+        if trouve:
+            sys.exit(f"Notification refusée : elle contient {quoi}.")
     with urllib.request.urlopen(urllib.request.Request(url(), message.encode()), timeout=20):
         print("envoyé")
 

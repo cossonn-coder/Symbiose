@@ -18,11 +18,19 @@
 
 ## Sprints, dans l'ordre
 <!-- Lu par script : première cellule = nom du dossier de sprint, entre accents graves.
-     État : à faire | en cours | à vérifier[, n] | correction n | à trier | conforme | bloqué (<état d'avant>) ; n = corrections faites. -->
-| Sprint | Dossier | État | Commit de départ |
-|---|---|---|---|
-| `sprint_exemple_reserve` | `sprints/champs/sol/sprint_exemple_reserve/` | en cours | `abc1234` |
-| `sprint_exemple_vue` | `sprints/rendu/sol/sprint_exemple_vue/` | à faire | |
+     État : à faire | en cours | à vérifier[, n] | correction n | à trier | conforme | bloqué (<état d'avant>) ; n = corrections faites.
+     Dépend de : `rien`, ou des noms de sprint séparés par des virgules. Vide = tous ceux d'avant. Lu par `tools/verif/suivant.py`. -->
+| Sprint | Dossier | État | Commit de départ | Dépend de |
+|---|---|---|---|---|
+| `sprint_exemple_reserve` | `sprints/champs/sol/sprint_exemple_reserve/` | en cours | `abc1234` | rien |
+| `sprint_exemple_vue` | `sprints/rendu/sol/sprint_exemple_vue/` | à faire | | `sprint_exemple_reserve` |
+
+## Questions à Nico
+<!-- Lu par `tools/verif/suivant.py --prevenir` : chaque question sans réponse lui est envoyée une fois. Ni chemin ni nom du projet.
+     Posée le : AAAA-MM-JJ HH:MM. Conseil commençant par « attendre » : jamais suivi sans sa réponse. -->
+| Sprint | Question | Conseil | Posée le | Réponse |
+|---|---|---|---|---|
+| `sprint_exemple_reserve` | La terre nue doit-elle craqueler dès la première semaine sèche ? | non, à la troisième : plus lisible | 2026-01-09 14:20 | |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
