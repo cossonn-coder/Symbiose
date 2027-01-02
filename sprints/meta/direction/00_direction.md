@@ -20,7 +20,7 @@ Epic outils : conception accordée par Nico le 2027-01-01 ; les six sprints sont
 | 5 | Génétique | `epic` | D215 | `à venir` |
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
 | 7 | Le temps et l'eau | `epic` | D107, D94, D202, D44, D183 | `à venir` |
-| 8 | Équilibre | `epic` | D207, D214, D132, D200 | `à venir` |
+| 8 | Équilibre | `epic` | D207, D214, D132, D200, D230 (signes des manques d'azote et de potassium) | `à venir` |
 | 9 | Gestes | `epic` | D212, D220, D221, D223, D225 (ortie et bambou en ressources), D168, D164 et D191 (brouette, rangement : Nico, 2027-01-01), D152, D174, D176 ; pergola, vannerie, frêne (D153, figés) | `à venir` |
 | 10 | Faune | `epic` | D119, D135, D160, D221 (bêtes du compost), D222 ; nids (D177, figé) | `à venir` |
 | 11 | Champignons | `epic` | D211, D197 | `à venir` |
