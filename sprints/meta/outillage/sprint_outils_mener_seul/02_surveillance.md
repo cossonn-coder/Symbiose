@@ -16,7 +16,7 @@ Un agent écrit une ligne dans son journal à chaque échange. Une commande au p
 ## À faire
 **`tools/verif/guette.py`** : reprend ce script.
 - Il prend des chemins de journaux, ou `--agent ID`, cherché sous `~/.claude/projects/*/*/subagents/agent-ID.jsonl`.
-- Un agent FINI n'est pas figé : sa dernière ligne est un message `assistant` avec `stop_reason` à `end_turn` [vu sur un journal]. Ne lire que la fin du fichier, jamais le reste : il peut peser plusieurs mégaoctets.
+- Un agent FINI n'est pas figé : sa dernière ligne est un message `assistant` avec `stop_reason` à `end_turn` [59 des 60 derniers journaux, 2027-01-02 ; le dernier était encore en route]. Ne lire que la fin du fichier, jamais le reste : il peut peser plusieurs mégaoctets.
 - Un journal qui n'existe pas encore : compter le silence depuis le lancement de la surveillance.
 - Il s'arrête au premier muet, quand tous ont fini, ou à la durée maximale (3 h).
 - Seuil par `--seuil` en secondes, 1200 par défaut ; il regarde toutes les 60 s, ou tous les dixièmes du seuil si c'est plus court, pour que l'essai tienne en quelques secondes.
