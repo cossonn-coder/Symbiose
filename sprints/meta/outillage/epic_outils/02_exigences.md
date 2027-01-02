@@ -175,7 +175,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Monde** : full
 - **Graines** : 42, 7, 2026
 - **Durée** : 1040 semaines
-- **Seuil** : hausse ≤ 0,5 Mo par an entre les deux moyennes, pour chaque graine (essayé : 0,1 à 0,2 de l'an 12 à l'an 20 avec les limites, 3,9 à 4,1 sans)
+- **Seuil** : hausse ≤ 1,5 Mo par an entre les deux moyennes, pour chaque graine (DEC-34, Nico, 2027-01-02 ; 0,5 auparavant)
 - **État** : échoue
 
 ### EX-14 — Oublier ne change pas le jardin

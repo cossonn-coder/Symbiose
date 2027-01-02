@@ -6,7 +6,7 @@ Tenu par le skill `/direction` (créé le 2026-12-31 à la demande de Nico : « 
 **Version visée : l'alpha** (Nico, 2027-01-01 : « le directeur qui englobe et séquence tous les epics d'une version, les premiers permettant de développer les derniers, ici on essaie de faire l'alpha »). Elle est finie quand tous les chantiers ci-dessous le sont, le 12 compris (DEC-7 de l'epic outils).
 
 ## §REPRISE
-Epic outils : conception accordée par Nico le 2027-01-01 ; les six sprints sont écrits ; `sprint_outils_preuves` et `sprint_outils_mener_seul` sont conformes ; `sprint_outils_limites` : correction 1 codée sur la branche `worktree-limites-correction-1`, à vérifier puis à fusionner (accord de Nico) ; question ouverte sur la limite d'EX-13. **Arrêt quota jusqu'au 06/01 à 11:02.** Prochain geste : son §REPRISE ; garder une écoute ntfy.
+Epic outils : conception accordée par Nico le 2027-01-01 ; les six sprints sont écrits ; `sprint_outils_preuves` et `sprint_outils_mener_seul` sont conformes ; `sprint_outils_limites` : correction 1 codée sur la branche `worktree-limites-correction-1`, en vérification, puis à fusionner (accord de Nico). Prochain geste : son §REPRISE ; garder une écoute ntfy.
 
 ## Les chantiers, dans l'ordre (accepté par Nico, 2026-12-31)
 États : `à venir`, `en cours`, `attend Nico`, `fini` (avec « passage fait le … » une fois le §2 du skill déroulé).

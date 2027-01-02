@@ -37,7 +37,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | conforme | `acc9a030` | `sprint_outils_preuves` |
-| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | bloqué (à vérifier, 1) | `f4d7df07`, `22f3739c` | `sprint_outils_preuves` |
+| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à vérifier, 1 | `f4d7df07`, `22f3739c` | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
 | `sprint_outils_essais` | thème 8 | à faire | | `sprint_outils_temps`, `sprint_outils_journal` |
@@ -48,7 +48,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | `sprint_outils_preuves` | D226 (a) : réparer le jasmin qui n'atteint plus toujours l'arbre, ou l'accepter et juger le test en part ? | le réparer, en dernier tronçon du sprint (07) : c'est un effet déjà voulu, et EX-6 ne peut passer sans | 2027-01-01, par ntfy | **A, le réparer** (Nico, ntfy, 2027-01-01 22:20) |
 | `sprint_outils_mener_seul` | Installer la reprise automatique du travail après un redémarrage de la machine ? La ligne exacte et ses droits sont à l'écran. | attendre ton oui : rien ne s'installe sans lui | 2027-01-02 05:30, conversation et ntfy | **oui** (Nico, ntfy, 2027-01-02 05:39) ; installée et activée aussitôt, pas démarrée |
 | `sprint_outils_limites` | Que devient une récolte gâtée que personne ne porte au compost ? Aujourd'hui elle reste pour toujours dans la réserve et alourdit les longues parties. | la laisser disparaître un an après qu'elle s'est gâtée : il reste un an pour la composter, et rien d'utile ne se perd | 2027-01-02 10:10 | **« une récolte gâchée que personne ne porte au compost pourri et se composte sur place. puis disparaît. »** (Nico, ntfy, 2027-01-02 11:03, DEC-33 ; remplace le conseil) |
-| `sprint_outils_limites` | EX-13 : la mémoire d'un vieux jardin monte encore de 0,22 à 1,19 Mo par an [quatre graines, une partie chacune] pour 0,5 permis, sans fuite : c'est le jardin qui se remplit. Relever la limite, ou limiter le jardin ? | relever la limite à 1,5 Mo par an : elle attrape encore le défaut réparé (1,92 au moins [trois graines, une partie chacune]), et rien ne change en jeu. Se défait en réécrivant un chiffre | 2027-01-02 15:21, conversation et ntfy |  |
+| `sprint_outils_limites` | EX-13 : la mémoire d'un vieux jardin monte encore de 0,22 à 1,19 Mo par an [quatre graines, une partie chacune] pour 0,5 permis, sans fuite : c'est le jardin qui se remplit. Relever la limite, ou limiter le jardin ? | relever la limite à 1,5 Mo par an : elle attrape encore le défaut réparé (1,92 au moins [trois graines, une partie chacune]), et rien ne change en jeu. Se défait en réécrivant un chiffre | 2027-01-02 15:21, conversation et ntfy | **A, relever à 1,5** (Nico, ntfy, 2027-01-02 15:23, DEC-34) |
 
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
@@ -62,7 +62,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | 7 | 2027-01-02 10:15 | 30 min au plus | contexte bas, fenêtre avant la vérification de `sprint_outils_limites` ; question sur les récoltes gâtées | non |
 | 8 | 2027-01-02 12:22 | 20 min | contexte bas, fenêtre avant la correction 1 de `sprint_outils_limites` | non |
 | 9 | 2027-01-02 15:21 | 30 min au plus | limite d'EX-13 hors d'atteinte sans fuite : question à Nico, seul à pouvoir baisser une exigence | oui |
-| 10 | 2027-01-02 15:22 | jusqu'au 06/01 11:02 | quota : 90 % des 7 jours | non, mais il peut dire de continuer |
+| 10 | 2027-01-02 15:22 | 1 min | quota : 90 % des 7 jours ; Nico a dit de continuer pour la vérification | oui |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -150,8 +150,8 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
    **Nico répond par ntfy depuis le 2027-01-02, 14:55 environ** : tout lui dire par `ntfy.py dire`, questions et conseil compris, écoute toujours en route ; l'alerter à chaque `/clear` utile. Sa réponse « clear » lance la session neuve (`/epic` §3 h, essayé une fois).
-   **Prochain geste : réponse de Nico sur EX-13** (« Questions à Nico »), ou le conseil au bout de 30 minutes. Puis : décision dans `dossiers/06_memoire.md` (DEC-34), seuil dans `02_exigences.md`, état `à vérifier, 1`, et `/verifier` avec `--coupures`, EX-6 et EX-7 joués sans rien d'autre en même temps. Ensuite tri, fusion dans `main`, push.
-   **Arrêt quota (arrêt 4), 2027-01-02 15:22 : reprise le 06/01 à 11:02**, sauf si Nico dit de continuer. 90 % des 7 jours ; la ligne de la correction 1 compte aussi trois heures de conversation, elle gonfle donc la marge (12 % au lieu de 6). Aucun agent en route, tout est commité et poussé sur la branche. Sa réponse sur EX-13 s'écrit dès qu'elle arrive ; aucun agent avant la reprise.
+   **Prochain geste** : DEC-34 prise, seuil écrit ; `/verifier` en route, avec `--coupures`, EX-6 et EX-7 joués sans rien d'autre en même temps. Ensuite tri, fusion dans `main`, push.
+   **Quota dépassé en connaissance de cause** : Nico a répondu « 2.b » par ntfy à 15:23, lancer la vérification malgré les 90 % de la semaine. Cela vaut pour cette vérification, pas pour la suite : ensuite `quota.sh` refait foi, remise à zéro le 06/01 à 11:00. Session coupée : un testeur neuf.
    Correction 1 commitée sur la branche (compte rendu du `00_etat.md` du sprint) : DEC-33 et relevés comprimés faits. **Pas de `/clear` avant la fusion** : une session neuve partirait de `main`, sans ce travail.
    **Session neuve en place à 12:43**, sur « clear » de Nico par ntfy (premier essai, réussi) : fenêtre refermée, écoute ntfy relancée, codeur de la correction 1 lancé. Session lancée par `claude --bg` : elle ne peut pas modifier le dossier principal, tout le travail est donc dans `.claude/worktrees/limites-correction-1`, branche `worktree-limites-correction-1`, **à fusionner dans `main` et à pousser par Claude une fois la correction vérifiée** (« oui » de Nico, conversation, 2027-01-02). Le 2027-01-02, à sa demande, `.claude/settings.json` créé dans le dossier principal (`worktree.bgIsolation: none`) : les prochaines sessions de fond y écriront directement. Fichier pas encore commité : à ajouter sur `main` après la fusion. Session coupée : « Reprise après une coupure ».
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.

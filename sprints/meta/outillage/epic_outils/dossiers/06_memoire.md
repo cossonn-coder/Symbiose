@@ -72,3 +72,9 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - **Ses mots, par ntfy, 11:03** : « une récolte gâchée que personne ne porte au compost pourri et se composte sur place. puis disparaît. »
 - **Lecture de Claude, dite à Nico, à confirmer à la recette** : le lot gâté reste un an sur l'étagère, la bulle dit qu'il pourrit et se change en compost, puis il s'en va. D'ici là on peut encore le porter au bac. Sa matière n'est pas versée au sol. Les mouches et les autres signes d'odeur (Nico, 11:04) : D229, pas dans ce sprint.
 - **Pourquoi** : sans bac, ni l'automate ni le joueur ne peuvent le porter, et la réserve grossit de 190 à 310 lots par an [an 12 à 20, trois parties].
+
+### DEC-34 — La mémoire d'un vieux jardin peut monter de 1,5 Mo par an, pas plus
+- **État** : prise le 2027-01-02
+- **Sa réponse, par ntfy, 15:23** : « 1.a »
+- **Options** : (a) relever la limite d'EX-13 de 0,5 à 1,5 Mo par an, conseillé ; (b) garder 0,5 et limiter les plantes ou les graines du jardin.
+- **Pourquoi** : aucune fuite trouvée, c'est le jardin qui se remplit, 0,22 à 1,19 Mo par an [quatre graines, une partie chacune]. La limite attrape encore le défaut réparé, 1,92 à 2,92 avec les conflits réglés gardés [trois graines, une partie chacune, avant la correction 1]. L'essai d'avant accord (0,1 à 0,2) portait sur un jardin de 204 à 258 plantes [trois parties], contre 376 à 643 aujourd'hui [quatre parties].
