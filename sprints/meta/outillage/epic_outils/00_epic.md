@@ -47,7 +47,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | `sprint_outils_preuves` | D226 (a) : réparer le jasmin qui n'atteint plus toujours l'arbre, ou l'accepter et juger le test en part ? | le réparer, en dernier tronçon du sprint (07) : c'est un effet déjà voulu, et EX-6 ne peut passer sans | 2027-01-01, par ntfy | **A, le réparer** (Nico, ntfy, 2027-01-01 22:20) |
 | `sprint_outils_mener_seul` | Installer la reprise automatique du travail après un redémarrage de la machine ? La ligne exacte et ses droits sont à l'écran. | attendre ton oui : rien ne s'installe sans lui | 2027-01-02 05:30, conversation et ntfy | **oui** (Nico, ntfy, 2027-01-02 05:39) ; installée et activée aussitôt, pas démarrée |
-| `sprint_outils_limites` | Que devient une récolte gâtée que personne ne porte au compost ? Aujourd'hui elle reste pour toujours dans la réserve et alourdit les longues parties. | la laisser disparaître un an après qu'elle s'est gâtée : il reste un an pour la composter, et rien d'utile ne se perd | 2027-01-02 10:10 | conseil suivi le 2027-01-02, à confirmer à la recette (DEC-33) |
+| `sprint_outils_limites` | Que devient une récolte gâtée que personne ne porte au compost ? Aujourd'hui elle reste pour toujours dans la réserve et alourdit les longues parties. | la laisser disparaître un an après qu'elle s'est gâtée : il reste un an pour la composter, et rien d'utile ne se perd | 2027-01-02 10:10 | **« une récolte gâchée que personne ne porte au compost pourri et se composte sur place. puis disparaît. »** (Nico, ntfy, 2027-01-02 11:03, DEC-33 ; remplace le conseil) |
 
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
@@ -93,7 +93,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | UC-4 | Automate allumé : jardin plus dense à l'an 10, 56, 36 et 25 % de plantes en plus [graines 42, 7, 2026, une partie chacune] ; il épargne les herbes des espèces posées jusqu'à un an, seuil choisi par Claude. Trop touffu ? | `sprint_outils_limites` 03 |
 | UC-4 | Les rides sur la pastille d'une vieille graine, dans `planter` : se voient-elles, se comprennent-elles ? | `sprint_outils_limites` 04 |
 | hors use case | Un second Maj+C dans les dix secondes retire les plus vieilles parties gardées, au-delà de 200 Mo seulement | `sprint_outils_limites` 04 |
-| UC-4 | DEC-33, à confirmer : une récolte gâtée que personne ne composte disparaît au bout d'un an | `sprint_outils_limites`, correction 1 |
+| UC-4 | DEC-33, lecture à confirmer : une récolte gâtée pourrit un an sur l'étagère, puis disparaît, sans rien donner au sol | `sprint_outils_limites`, correction 1 |
 | UC-4 | Une vieille graine semée en pot lève comme une neuve : seul le semis en pleine terre est freiné. À freiner aussi ? | `sprint_outils_limites`, relecture |
 
 ## Quota mesuré

@@ -67,8 +67,8 @@ Un jardin éternel doit oublier ce qui ne sert plus.
 - **Options** : (a) EX-14 comparée au jeu de départ de l'epic, comme écrit d'abord ; (b) comparée au commit de départ de `sprint_outils_limites`.
 - **Pourquoi** : (b). Nico a fait réparer le jasmin entre les deux (`2e0484c3`, seul changement du moteur) : son jardin s'écarte du jeu de départ dès la semaine 73 [graine 42] sans que l'oubli y soit pour rien. Contre le commit d'avant le tronçon 01 : aucune différence sur 156 semaines [graines 42 et 7]. Le seuil, « aucune différence », ne change pas.
 
-### DEC-33 — Une récolte gâtée que personne ne composte disparaît au bout d'un an
+### DEC-33 — Une récolte gâtée que personne ne porte au compost pourrit sur place, puis disparaît
 - **État** : prise le 2027-01-02
-- **À confirmer** : conseil suivi sans réponse de Nico au bout de 30 minutes, à confirmer à la recette
-- **Options** : (a) la garder pour toujours, comme aujourd'hui ; (b) la retirer un an après qu'elle s'est gâtée ; (c) la verser toute seule au sol ou au compost.
-- **Pourquoi** : (b). Sans bac, ni l'automate ni le joueur ne peuvent la porter, et la réserve grossit de 190 à 310 lots par an [an 12 à 20, trois parties]. (c) ferait un geste à la place du joueur. Il reste un an pour la composter.
+- **Ses mots, par ntfy, 11:03** : « une récolte gâchée que personne ne porte au compost pourri et se composte sur place. puis disparaît. »
+- **Lecture de Claude, dite à Nico, à confirmer à la recette** : le lot gâté reste un an sur l'étagère, la bulle dit qu'il pourrit et se change en compost, puis il s'en va. D'ici là on peut encore le porter au bac. Sa matière n'est pas versée au sol.
+- **Pourquoi** : sans bac, ni l'automate ni le joueur ne peuvent le porter, et la réserve grossit de 190 à 310 lots par an [an 12 à 20, trois parties].
