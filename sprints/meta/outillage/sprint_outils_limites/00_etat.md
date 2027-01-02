@@ -3,7 +3,7 @@
 
 | Tronçon | Quoi | Golden | État |
 |---|---|---|---|
-| `01_conflits_et_journal.md` | conflits réglés retirés, journal de l'automate résumé (EX-14, EX-34) | inchangé | à faire |
+| `01_conflits_et_journal.md` | conflits réglés retirés, journal de l'automate résumé (EX-14, EX-34) | inchangé | codé, à commiter |
 | `02_graines_qui_vieillissent.md` | âge, force, perte, carnet (EX-16, EX-17) | inchangé : le golden n'a pas de banque de graines | à faire |
 | `03_automate.md` | arbres épargnés, Vigueur sans fin en LIBRE (EX-15) | inchangé | à faire |
 | `04_mesures_et_vue.md` | pic de mémoire juste, parties gardées, vue, vingt ans (EX-1, EX-13) | inchangé | à faire |
@@ -39,5 +39,18 @@ timeout 540 tail --pid=$(cat /tmp/symbiose_limites/g42.pid) -f /dev/null
 - Ne pas changer le moteur pendant qu'une partie démarre, et ne pas mesurer de temps en même temps.
 - `suites.py` en entier dure environ 610 s [VM, une fois] : même méthode, son bilan est la dernière ligne et sa sortie se lit dans le fichier.
 
+## Compte rendu du 01 (2027-01-02)
+- **Conflits** : retirés en fin de `_resoudre_conflits` ; `detect_conflicts` ne lisait déjà que les non réglés.
+- **Journal** : module neuf `tools/jardinier_auto/resume.py`, appelé en fin de `jouer_tick`. Il agit aux semaines multiples de 52 : les années sortent entières. Dix années séparées, les plus vieilles fondues dans `avant`.
+- **Pont 0.6.72** : `automate` `{"op": "rapport"}`. À côté de `resume` : `resume_premiere`, `resume_derniere`, `resume_autres`.
+- **Suite neuve** : `tests/test_automate_resume.py` (six et vingt ans factices, pont, conflits) ; elle rougit si on garde les conflits réglés.
+- **Perdu sans compte**, comme le veut le kickoff : au-delà de trois ans, les gestes de l'automate SANS objectif et les conséquences (morts, paliers). « Remplacé par des comptes » ne vaut que pour les impasses et les gestes d'objectif.
+- **Bancs** : `automate_demo.py` le dit quand il ne compte que trois ans ; `culture_depuis_rien.py` (deux ans par défaut) tronquerait son récit dès `annees=4`, laissé tel quel.
+- **EX-14 échoue tel qu'écrit, et pas à cause du 01** : `ex_sans_regression.py` compare au jeu `ababa2e2` ; graine 42, le jardin en diffère dès la semaine 73. Cause : le jasmin réparé (`2e0484c3`, accordé par Nico). Prouvé sur 156 semaines, graines 42 et 7 : HEAD et le 01 donnent le même jardin chaque semaine ; le 01 avec le jasmin d'avant donne celui de `ababa2e2`. Le test est à reprendre (comparer au commit d'avant ce sprint, `9d6e7e52`) : au testeur, pas au codeur.
+- **À surveiller** : `LightField.received` est rangé par `id(plante)`. Une plante morte étant maintenant vraiment libérée, son `id` peut resservir plus souvent. Aucun effet vu [156 semaines, graines 42 et 7].
+- EX-34 passe ; EX-1 et EX-2 aussi ; `suites.py` : 233 vertes, 0 rouge.
+- **`coupures/EX-13.patch`** écrit ici : il garde les conflits réglés. EX-13 se juge au 04 ; que ce patch la fasse échouer n'est pas encore vérifié.
+- **Pour une future sauvegarde** : `automate_resume` ; ses impasses ont pour clé un triplet (cause, facteur, tuile), à écrire en liste pour du JSON.
+
 ## §REPRISE
-Rien n'est codé. Prochain geste : tronçon 01.
+Tronçon 01 codé, pas commité. Avant de commiter : l'ancien test d'EX-34 (DEC-31, fin du kickoff 01), et décider du jeu de comparaison d'EX-14 (compte rendu ci-dessus). Ensuite : tronçon 02.

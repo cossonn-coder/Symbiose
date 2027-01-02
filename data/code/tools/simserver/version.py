@@ -1299,7 +1299,13 @@ from __future__ import annotations
 #       `player.places_de_brin` = {nom de classe: nombre de places}, constant. `recolter` et
 #       `manger` acceptent `target.brin` depuis le ①, `target.fruit` aussi.
 #       Journal de l'automate : ligne `geste` avec `nombre` (③). Golden neutre.
-ENGINE_VERSION = "0.6.71"
+# 0.6.72 (OUTILS, LES LIMITES ①) : commande `automate {op: rapport}`, automate en marche ou non →
+#       {impasses: [{cause, facteur, tuile, nombre}], objectifs: {id: {gestes, resume,
+#       resume_premiere, resume_derniere, resume_autres}}}. `gestes` = lignes `geste` des trois
+#       dernières années ; `resume` = {"<geste> <résultat>": nombre} pour les plus vieilles ;
+#       les deux s'additionnent. Semaines null sans vieux geste ; `resume_autres` =
+#       {catégorie: nombre}. Snapshot inchangé. Golden neutre.
+ENGINE_VERSION = "0.6.72"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

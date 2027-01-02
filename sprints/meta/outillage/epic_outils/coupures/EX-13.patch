@@ -1,0 +1,11 @@
+diff --git a/data/code/sim/engine/mortalite.py b/data/code/sim/engine/mortalite.py
+--- a/data/code/sim/engine/mortalite.py
++++ b/data/code/sim/engine/mortalite.py
+@@ -396,7 +396,6 @@
+             c.tick()
+             if self._conflit_perime(tile, c):
+                 c.resolved = True
+-        tile.conflicts[:] = [c for c in tile.conflicts if not c.resolved]
+         # Pas de mortalité, pas de retrait : la mort du dominé émerge du stress/
+         # sénescence (_tick_senescence_health + voies continues).
+         return log

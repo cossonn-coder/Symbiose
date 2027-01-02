@@ -3,7 +3,8 @@
 # log moteur, filtrée sur un objectif. AUCUNE machinerie neuve — on ne fait que
 # relire deux structures déjà écrites :
 #   - `game_state["automate_journal"]` : les gestes de l'automate portent `objectif_id`
-#     (renseigné par la boucle quand le geste sert un objectif) → filtre direct ;
+#     (renseigné par la boucle quand le geste sert un objectif) → filtre direct. Il ne
+#     garde que trois ans ; le reste est compté dans la clé `resume` (resume.py) ;
 #   - `game_state["log"]` : les événements du monde, une liste PLATE de lignes ; chaque
 #     tick y ouvre un bloc dont la 2ᵉ ligne est un en-tête `S{wiy}/Y{annee}`. On
 #     reconstruit la semaine absolue de chaque bloc et on ne garde que ceux de la
@@ -22,6 +23,7 @@ from __future__ import annotations
 import re
 
 from .objectifs import CLE_OBJECTIFS
+from .resume import compte_objectif
 from .trace import CLE_JOURNAL
 
 # En-tête de bloc de tick, ex. "S07/Y2 — ÉTÉ" → (week_in_year, annee).
@@ -47,7 +49,8 @@ def onglet(game_state: dict, obj_id: str) -> dict:
     aplatis en champs simples). `obj_id` inconnu → dict avec `objectif=None`."""
     rec = game_state.get(CLE_OBJECTIFS, {}).get(obj_id)
     if rec is None:
-        return {"objectif": None, "obj_id": obj_id, "gestes": [], "evenements": []}
+        return {"objectif": None, "obj_id": obj_id, "gestes": [], "resume": None,
+                "evenements": []}
     obj = rec["objectif"]
 
     gestes = [e for e in game_state.get(CLE_JOURNAL, [])
@@ -70,5 +73,6 @@ def onglet(game_state: dict, obj_id: str) -> dict:
         "semaine_debut": debut,
         "semaine_fin": rec["semaine_fin"],
         "gestes": gestes,
+        "resume": compte_objectif(game_state, obj_id),
         "evenements": evenements,
     }

@@ -21,7 +21,8 @@ from __future__ import annotations
 
 from tools.jardinier_auto import (JardinierAutomate, ProfilAutomate, LIBRE,
                                    marquer_jardin_cultive, Objectif,
-                                   ajouter_objectif)
+                                   ajouter_objectif, onglet)
+from tools.jardinier_auto.rapport import agreger_impasses
 from tools.jardinier_auto.trace import CLE_JOURNAL
 from tools.jardinier_auto.objectifs import CLE_OBJECTIFS
 from bancs import BANC_PLAN_TEST
@@ -65,6 +66,8 @@ class AutomateCmdMixin:
       - `objectif`: pousse un objectif `(geste, quantite, cible, id)` en phase de
                    planification (temps figé). Injectable à tout moment.
       - `status` : état courant (actif + profil) sans rien muter.
+      - `rapport`: les impasses et les gestes par objectif, depuis le début de la partie
+                   (répond aussi automate éteint, sans rien muter).
     """
 
     def cmd_automate(self, msg: dict) -> dict:
@@ -94,7 +97,26 @@ class AutomateCmdMixin:
             profil = getattr(self, "_automate_profil", None)
             return {"ok": True, "op": op, "actif": actif,
                     "profil": _profil_dict(profil) if profil else None}
+        if op == "rapport":
+            return {"ok": True, "op": op, **self._rapport_automate()}
         return {"ok": False, "error": f"op automate inconnue : {op!r}"}
+
+    def _rapport_automate(self) -> dict:
+        """`gestes` = le détail des trois dernières années, `resume` = le compte des plus
+        vieux : les deux s'additionnent. Le reste du résumé va dans des clés à côté."""
+        gs = self.engine.game_state
+        objectifs = {}
+        for oid in sorted(gs.get(CLE_OBJECTIFS, {})):
+            vue = onglet(gs, oid)
+            vieux = vue["resume"]
+            objectifs[oid] = {
+                "gestes": [e for e in vue["gestes"] if e["categorie"] == "geste"],
+                "resume": vieux["gestes"],
+                "resume_premiere": vieux["premiere"], "resume_derniere": vieux["derniere"],
+                "resume_autres": vieux["autres"]}
+        impasses = [{"cause": c, "facteur": f, "tuile": t, "nombre": n}
+                    for (c, f, t), n in sorted(agreger_impasses(gs).items())]
+        return {"impasses": impasses, "objectifs": objectifs}
 
     # ---------------------------------------------------------------- snapshot
     def automate_block(self, gs: dict) -> dict:

@@ -380,8 +380,9 @@ class MortaliteMixin:
         racinaire partagée, sénescence) — usure progressive, pas punition (philo #6).
 
         Seule tâche restante : borner la liste `tile.conflicts` en marquant
-        `resolved` les conflits PÉRIMÉS (une plante morte, ou chevauchement disparu)
-        pour qu'ils soient élaguables. `resolved` ne scelle plus aucune mort — il
+        `resolved` les conflits PÉRIMÉS (une plante morte, ou chevauchement disparu),
+        puis en les retirant : gardés, ils retenaient aussi les plantes mortes en
+        mémoire, sans fin. `resolved` ne scelle plus aucune mort — il
         signale juste un conflit caduc. Le pruning ne touche QUE `conflicts`, jamais
         l'état des plantes (golden re-figé = suppression des morts par conflit, rien
         d'autre ne bouge).
@@ -395,6 +396,7 @@ class MortaliteMixin:
             c.tick()
             if self._conflit_perime(tile, c):
                 c.resolved = True
+        tile.conflicts[:] = [c for c in tile.conflicts if not c.resolved]
         # Pas de mortalité, pas de retrait : la mort du dominé émerge du stress/
         # sénescence (_tick_senescence_health + voies continues).
         return log

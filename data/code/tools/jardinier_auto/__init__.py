@@ -15,6 +15,7 @@
 #   - regles       : table facteur→geste priorisée
 #   - execution    : traduction geste → appel sim.actions
 #   - trace        : journal déterministe structuré (game_state["automate_journal"])
+#   - resume       : le journal de plus de trois ans, réduit à des comptes
 #   - filtre       : vues LECTURE SEULE du journal (filtrer/trier/rendre, D87 ①)
 #   - objectifs    : objectifs (geste, quantité, cible) + biais/comptage (④)
 #   - operateurs   : catalogue des 3 opérateurs créatifs (pré/post sondées, D87 ②)

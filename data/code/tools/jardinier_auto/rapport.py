@@ -3,13 +3,15 @@
 # Le détecteur d'impasses (impasses.py) consigne, tick par tick, chaque facteur
 # limitant diagnostiqué SANS geste-réponse applicable. Ce module ne fait AUCUNE
 # mesure neuve : il RELIT le journal (`automate_journal`) et agrège les entrées de
-# catégorie `impasse` par (cause, facteur, tuile) en un résumé texte.
+# catégorie `impasse` par (cause, facteur, tuile) en un résumé texte. Les impasses de
+# plus de trois ans ont quitté le journal : leur compte vient de `resume.py`.
 #
 # Fonction PURE (lecture seule du game_state) → aucun effet moteur, golden intact.
 # Déterministe : tri stable sur des clés totales (philo #3), zéro RNG.
 
 from __future__ import annotations
 
+from . import resume
 from .trace import journal
 
 # Libellés lisibles des causes d'impasse (impasses.py) pour le rapport humain.
@@ -27,10 +29,11 @@ def _impasses(game_state: dict) -> list:
 
 
 def agreger_impasses(game_state: dict) -> dict:
-    """Agrège les impasses par clé `(cause, facteur_limitant, tile_id)` → compte.
+    """Agrège les impasses par clé `(cause, facteur_limitant, tile_id)` → compte, depuis
+    le début de la partie (résumé compris).
     Renvoie un dict ordinaire (comptage) ; la mise en forme est déléguée à
     `rapport_impasses`. Séparé pour être testable sans parser du texte."""
-    compte: dict[tuple, int] = {}
+    compte: dict[tuple, int] = resume.total(game_state)["impasses"]
     for e in _impasses(game_state):
         cle = (e["cause"], e["facteur_limitant"], e["tile_id"])
         compte[cle] = compte.get(cle, 0) + 1

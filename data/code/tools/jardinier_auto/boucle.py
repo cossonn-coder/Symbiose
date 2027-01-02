@@ -30,6 +30,7 @@ from .diagnostic import facteur_limitant
 from .proposition import proposer
 from .impasses import Impasse, GESTE_VERROUILLE, OBJECTIF_INATTEIGNABLE
 from .execution import executer, point_vise
+from .resume import resumer
 from .trace import (consigner, entree, entree_impasse, entree_consequence,
                     entree_geste_coupe, entree_veille)
 from .tutelle import zones_cultivees, sous_tutelle
@@ -322,3 +323,4 @@ class JardinierAutomate:
         CPT.rendre_effort(gs, player, effort_joueur)
         if not self.profil.paie_vigueur:
             V.ensure_player(gs, player)["courante"] = vigueur_joueur
+        resumer(gs, semaine)   # une fois par an : le journal ne garde que trois ans

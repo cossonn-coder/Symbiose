@@ -27,7 +27,7 @@
 # Le journal vit sous `game_state["automate_journal"]` (liste, opt-in). Il n'est
 # JAMAIS lu par le tick → golden intact (H2). Chaque entrée est un dict de types
 # simples → sérialisable JSON tel quel. Append déterministe (aucun horodatage
-# horloge, aucun id non déterministe).
+# horloge, aucun id non déterministe). Il garde trois ans ; le reste est compté (resume.py).
 
 from __future__ import annotations
 

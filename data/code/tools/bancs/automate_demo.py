@@ -25,6 +25,7 @@ from dataclasses import replace
 
 from tools.jardinier_auto import (JardinierAutomate, LIBRE, marquer_jardin_cultive,
                                   Objectif, ajouter_objectif, onglet)
+from tools.jardinier_auto.resume import CLE_RESUME
 from tools.jardinier_auto.trace import journal
 
 
@@ -102,7 +103,8 @@ def main() -> int:
     jr = journal(engine.game_state)
     gestes = [e for e in jr if e["categorie"] == "geste"]
     impasses = [e for e in jr if e["categorie"] == "impasse"]
-    print(f"  {len(gestes)} gestes + {len(impasses)} impasses sur {args.weeks} semaines.")
+    print(f"  {len(gestes)} gestes + {len(impasses)} impasses sur {args.weeks} semaines"
+          + (" [trois dernières années seules]." if CLE_RESUME in engine.game_state else "."))
     # Répartition des GESTES par (geste, résultat) — vue synthétique déterministe.
     compo: dict[tuple, int] = {}
     for e in gestes:
