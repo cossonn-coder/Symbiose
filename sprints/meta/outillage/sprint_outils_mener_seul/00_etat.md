@@ -4,10 +4,10 @@
 
 | Tronçon | Quoi | État |
 |---|---|---|
-| `01_sprint_suivant_et_alerte.md` | choisir le sprint suivant, prévenir une fois (EX-10, EX-12) | codé le 2027-01-02, pas encore jugé par le testeur |
-| `02_surveillance.md` | repérer un agent figé (EX-11) | codé le 2027-01-02, pas encore jugé par le testeur |
-| `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | codé le 2027-01-02, pas encore jugé par le testeur |
-| `04_reprise_au_demarrage.md` | repartir après un redémarrage (EX-28) ; **l'installation attend l'accord de Nico**, le reste non | codé le 2027-01-02, pas encore jugé par le testeur ; rien d'installé |
+| `01_sprint_suivant_et_alerte.md` | choisir le sprint suivant, prévenir une fois (EX-10, EX-12) | fait, vérifié le 2027-01-02 |
+| `02_surveillance.md` | repérer un agent figé (EX-11) | fait, vérifié le 2027-01-02 |
+| `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | fait, vérifié le 2027-01-02 |
+| `04_reprise_au_demarrage.md` | repartir après un redémarrage (EX-28) ; installation accordée par Nico | fait, vérifié ; installé le 2027-01-02 |
 | `05_skills.md` | brancher le tout dans `/epic`, `/direction`, `/verifier`, et les leçons des audits | fait le 2027-01-02, textes seulement |
 
 ## Règles communes
@@ -103,11 +103,11 @@ Tronçon 02 codé et essayé sur faux journaux : `tools/verif/guette.py` (journa
 
 Tronçon 03 codé et essayé sur faux epics : `controle.py essais`, gabarit `02_exigences.md` (champ « Essayé »), patch EX-33. Golden inchangé, tous les patches s'appliquent.
 
-Tronçon 04 codé et essayé : `tools/verif/relance.py`, modèle `tools/verif/relance_epic.service`, patch EX-28 (sans les accords, les epics en attente repartent aussi). Golden `5c8dec87…` inchangé, tous les patches s'appliquent. **Rien d'installé.** « À montrer à Nico » a été montré dans la conversation (§REPRISE de l'epic) ; attendre son oui.
+Tronçon 04 codé et essayé : `tools/verif/relance.py`, modèle `tools/verif/relance_epic.service`, patch EX-28 (sans les accords, les epics en attente repartent aussi). Golden `5c8dec87…` inchangé, tous les patches s'appliquent. Installé après le oui de Nico.
 
 Tronçon 05 fait : `/epic`, `/direction`, `/verifier`, `/sprint-auto`, `/audit-epic`, les trois agents, gabarit `00_epic.md`. D203 fermée sauf (b) et deux épreuves faibles du Sous-sol. Golden `5c8dec87…` inchangé, tous les patches s'appliquent.
 
-**Prochain geste** : `/verifier` l'epic sur ce sprint (EX-10, 11, 12, 28, 33).
+**Sprint conforme**, rien à reprendre. Suite : §REPRISE de l'epic.
 
 ## Vu pendant la vérification (à trier)
 - `guette.py` croit fini un agent qui attend sa propre tâche de fond : son dernier message rend la main (testeur du 2027-01-02, 05:39). Il n'est plus surveillé ensuite.
