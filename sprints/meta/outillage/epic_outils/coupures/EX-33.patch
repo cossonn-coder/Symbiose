@@ -1,0 +1,13 @@
+diff --git a/tools/verif/controle.py b/tools/verif/controle.py
+index eefe00a7..c5ad8cfc 100644
+--- a/tools/verif/controle.py
++++ b/tools/verif/controle.py
+@@ -196,7 +196,7 @@ def avertissements(exigences):
+ def controle_essais(epic):
+     _, exigences, _ = lire_epic(epic)
+     fautes = [] if exigences else ["aucune exigence lisible"]
+-    a_essayer = [e for e in exigences if e["champs"].get("Preuve") != "Nico"]
++    a_essayer = []
+     for e in a_essayer:
+         if faute := faute_essai(e["champs"].get("Essayé", "")):
+             fautes.append(f"{e['id']} : {faute}")

@@ -5,7 +5,7 @@
 |---|---|---|
 | `01_sprint_suivant_et_alerte.md` | choisir le sprint suivant, prévenir une fois (EX-10, EX-12) | codé le 2027-01-02, pas encore jugé par le testeur |
 | `02_surveillance.md` | repérer un agent figé (EX-11) | codé le 2027-01-02, pas encore jugé par le testeur |
-| `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | à faire |
+| `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | codé le 2027-01-02, pas encore jugé par le testeur |
 | `04_reprise_au_demarrage.md` | repartir après un redémarrage (EX-28) ; **l'installation attend l'accord de Nico**, le reste non | à faire |
 | `05_skills.md` | brancher le tout dans `/epic`, `/direction`, `/verifier`, et les leçons des audits | à faire |
 
@@ -24,8 +24,14 @@
 - (02) Claude Code ajoute parfois des lignes de service après le dernier échange [3 des 400 derniers journaux, 2027-01-02] : `guette.py` juge la fin sur la dernière ligne `user` ou `assistant`, pas sur la dernière ligne tout court.
 - (02) Un agent coupé par la limite d'usage (`stop_sequence`, erreur `rate_limit`) [3 cas sur 400 journaux] n'est pas « fini » : il est signalé muet, et c'est voulu. Au 05 : regarder si la limite est levée avant de lancer un remplaçant.
 - (02) Pour le 05 : un agent fini puis relancé par message garde son ancien `end_turn` tant qu'il n'a rien écrit ; surveillé seul à cet instant, il passe pour fini. Lancer `guette.py` une fois sa première ligne écrite. Après une alerte, relancer la surveillance sans l'agent signalé, sinon elle le redit aussitôt.
+- (03) Une jumelle se déclare en citant l'autre exigence (« jumelle : EX-n »), dans un champ de l'une ou de l'autre ; elle se joue dans `full` ou `propre`, sans temps imposé. Écrit dans le gabarit.
+- (03) Les avertissements lisent des mots : une plante citée par son nom (« 5 % des plantains ») ou un temps forcé écrit autrement leur échappe. Essayés sur l'epic Sous-sol, clos : EX-48 est bien signalée (part sans minimum), EX-46 et EX-47 aussi (temps imposé).
+- (03) Une date ou un identifiant seuls ne comptent pas comme une mesure. Le tiers se compte sur les nouveautés de preuve machine ou image ; celles que Nico juge n'ont pas le champ.
+- (03) Pour le 05 : `/epic` §2 doit lancer `controle.py essais` avant de demander l'accord ; rien ne l'appelle encore. `/verifier` ne doit pas le lancer sur un epic accordé avant.
 
 ## §REPRISE
 Tronçon 01 codé et essayé sur faux epics et serveur local : `tools/verif/suivant.py`, `exigences.lire_sprints` et `questions_en_attente`, `ntfy.py` (`ALERTES_DOSSIER`, `NTFY_SERVEUR`, refus), gabarit `00_epic.md`, patches EX-10 et EX-12. Golden `5c8dec87…` inchangé. `relance.py` (04) attrape les mêmes erreurs d'envoi que `suivant.prevenir`, sans citer leur texte : il contiendrait le nom du canal.
 
-Tronçon 02 codé et essayé sur faux journaux : `tools/verif/guette.py` (journaux ou `--agent ID`), patch EX-11. Golden inchangé, tous les patches s'appliquent. Prochain geste : tronçon 03.
+Tronçon 02 codé et essayé sur faux journaux : `tools/verif/guette.py` (journaux ou `--agent ID`), patch EX-11. Golden inchangé, tous les patches s'appliquent.
+
+Tronçon 03 codé et essayé sur faux epics : `controle.py essais`, gabarit `02_exigences.md` (champ « Essayé »), patch EX-33. Golden inchangé, tous les patches s'appliquent. Prochain geste : tronçon 04.

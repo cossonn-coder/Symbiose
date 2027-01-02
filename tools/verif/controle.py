@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""controle — les trois contrôles mécaniques de la vérification indépendante (D196).
+"""controle — les contrôles mécaniques de la vérification indépendante (D196).
 
     python3 tools/verif/controle.py imports   <dossier-epic>
     python3 tools/verif/controle.py exigences <dossier-epic>
     python3 tools/verif/controle.py inchange  <dossier-epic> <commit>
+    python3 tools/verif/controle.py essais    <dossier-epic>
 
   imports    les tests ne connaissent pas l'intérieur du moteur (boîte noire) ;
   exigences  chacune est recevable, et tout use case est servi ;
-  inchange   personne n'a touché à `verif/` depuis ce commit (le codeur, surtout).
+  inchange   personne n'a touché à `verif/` depuis ce commit (le codeur, surtout) ;
+  essais     chaque exigence a été jouée AVANT de demander l'accord de Nico (EX-33). L'epic Outils
+             et ceux d'avant, accordés sans le champ « Essayé », n'ont pas à y passer.
 Sortie 0 = conforme, 1 = fautes (une par ligne), 2 = contrôle impossible.
 """
 import ast
@@ -133,7 +136,79 @@ def controle_exigences(epic):
     return fautes
 
 
-# ── (c) verif/ inchangé ────────────────────────────────────────────────────
+# ── (c) exigences essayées avant l'accord ──────────────────────────────────
+AVIS = "avertissement : "   # se lit, ne refuse pas
+IMPOSSIBLE = re.compile(r"impossible avant le code\s*[,:]\s*(.*)$", re.I)
+REPERE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b(?:EX|DEC|UC)-\d+\b")   # des chiffres, pas une mesure
+
+BANC = re.compile(r"\bbanc\b|tuile d'essai", re.I)
+IMPOSE = re.compile(r"temps_impose|\b(?:impos|command)ée?s?\b", re.I)
+JARDIN = re.compile(r"\b(?:full|propre)\b")
+PLANTE = r"(?:plante|pied|arbre|arbuste|vivace|herbacée|levée)s?\b"
+PART = re.compile(rf"(?:\b(?:part|proportion|moitié|tiers|quart)|%)\s+des?\s+(?:\w+\s+)?{PLANTE}", re.I)
+# « au moins 20 plantes », « 20 jeunes plantes au moins » ; « au moins 20 % des plantes » n'en est pas un.
+MINIMUM = re.compile(rf"(?:au moins|minimum|≥)\W*\d+ (?:[^\W\d]+ )?{PLANTE}"
+                     rf"|\d+ (?:[^\W\d]+ )?{PLANTE} au (?:moins|minimum)", re.I)
+
+
+def _protocole(e):
+    return " ; ".join(e["champs"].get(nom, "") for nom in PROTOCOLE)
+
+
+def faute_essai(valeur):
+    """Ce qui manque au champ « Essayé », ou None s'il est recevable."""
+    if CREUX.match(valeur):
+        return "pas d'essai, « Essayé » absent ou vide"
+    if valeur.lower().startswith("impossible"):
+        raison = IMPOSSIBLE.match(valeur)
+        if not raison or CREUX.match(raison[1]):
+            return "« impossible » sans raison, attendu « impossible avant le code, <raison> »"
+    elif not re.search(r"\d", REPERE.sub("", valeur)):
+        return "« Essayé » sans mesure chiffrée"
+    return None
+
+
+def avertissements(exigences):
+    """Deux leçons d'audit : une preuve vraie au banc seulement, une part comptée sur trop peu."""
+    def artificielle(e):
+        return BANC.search(e["champs"].get("Monde", "")) or IMPOSE.search(_protocole(e))
+
+    def ordinaire(e):
+        return JARDIN.search(e["champs"].get("Monde", "")) and not artificielle(e)
+
+    def liees(a, b):   # une jumelle se déclare en citant l'autre, dans un champ quelconque
+        return (b["id"] in ids(" ".join(a["champs"].values()), "EX")
+                or a["id"] in ids(" ".join(b["champs"].values()), "EX"))
+
+    avis = []
+    for e in exigences:
+        champs, protocole = e["champs"], _protocole(e)
+        if champs.get("Preuve") == "Nico" or champs.get("Monde", "").startswith("sans monde"):
+            continue
+        if champs.get("Genre") == "nouveauté" and artificielle(e) \
+                and not any(ordinaire(j) and liees(e, j) for j in exigences):
+            avis.append(f"{AVIS}{e['id']} : banc ou temps imposé, sans jumelle dans un jardin ordinaire")
+        if PART.search(protocole) and not MINIMUM.search(protocole):
+            avis.append(f"{AVIS}{e['id']} : part comptée sur des plantes, sans nombre minimal écrit")
+    return avis
+
+
+def controle_essais(epic):
+    _, exigences, _ = lire_epic(epic)
+    fautes = [] if exigences else ["aucune exigence lisible"]
+    a_essayer = [e for e in exigences if e["champs"].get("Preuve") != "Nico"]
+    for e in a_essayer:
+        if faute := faute_essai(e["champs"].get("Essayé", "")):
+            fautes.append(f"{e['id']} : {faute}")
+    nouveautes = [e for e in a_essayer if e["champs"].get("Genre") == "nouveauté"]
+    impossibles = [e["id"] for e in nouveautes if IMPOSSIBLE.match(e["champs"].get("Essayé", ""))]
+    if 3 * len(impossibles) > len(nouveautes):   # seuil choisi le 2027-01-01, à revoir après deux epics
+        fautes += [f"{ex} : « impossible avant le code », comme {len(impossibles)} nouveautés sur "
+                   f"{len(nouveautes)} ; un tiers au plus" for ex in impossibles]
+    return fautes + avertissements(exigences)
+
+
+# ── (d) verif/ inchangé ────────────────────────────────────────────────────
 def controle_inchange(epic, commit):
     """Compare le DISQUE au commit : attrape le modifié, le commité depuis, le nouveau."""
     dossier = Path(epic).resolve()
@@ -153,7 +228,7 @@ def controle_inchange(epic, commit):
 
 
 CONTROLES = {"imports": (controle_imports, 1), "exigences": (controle_exigences, 1),
-             "inchange": (controle_inchange, 2)}
+             "inchange": (controle_inchange, 2), "essais": (controle_essais, 1)}
 
 
 def main(argv):
@@ -161,11 +236,12 @@ def main(argv):
         print(__doc__)
         return 2
     try:
-        fautes = CONTROLES[argv[0]][0](*argv[1:])
+        lignes = CONTROLES[argv[0]][0](*argv[1:])
     except (OSError, ValueError, SyntaxError) as e:
         print(f"contrôle {argv[0]} impossible : {e}")
         return 2
-    print("\n".join(fautes) or f"contrôle {argv[0]} : conforme")
+    fautes = [li for li in lignes if not li.startswith(AVIS)]
+    print("\n".join(lignes + ([] if fautes else [f"contrôle {argv[0]} : conforme"])))
     return 1 if fautes else 0
 
 
