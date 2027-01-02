@@ -87,6 +87,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_preuves ⑤ | 24 | 27 | 69 | 69 |
 | sprint_outils_preuves ⑥ | 27 | 46 | 69 | 72 |
 | sprint_outils_preuves ⑦ | 46 | 54 | 72 | 73 |
+| sprint_outils_mener_seul ① | 2 | 5 | 74 | 74 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -115,7 +116,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
-5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, tronçon 01 lancé le 2027-01-02 vers 2:15, puis 02 à 05 (`/sprint-auto`, dans l'epic).
+5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, 01 fait, 02 lancé le 2027-01-02 vers 2:20, puis 03 à 05 (`/sprint-auto`, dans l'epic).
 6. Le 04 prépare la reprise au démarrage sans rien poser sur la machine : montrer à Nico, dans la conversation, la ligne exacte, les droits et l'annulation, et attendre son oui. Un silence n'en est pas un. Le reste du sprint se juge sans.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
