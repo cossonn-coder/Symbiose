@@ -64,5 +64,6 @@ D218, les restes des petits correctifs : (g) les tests vont au chantier 2, le re
 3. **Courrier plein** (D227 a) : la lettre qui apprend à tresser l'osier peut ne jamais arriver, et celle du kiwi, absent du catalogue, garde une place pour toujours. Conseil : ne plus compter une lettre impossible à finir, et faire passer devant celles qui naissent d'un geste. Sans réponse : rien ne change, à reprendre à l'epic Gestes.
 
 **À essayer en jeu**
+- **Liste unique, donnée à Nico le 2027-01-02** : [`essais_nico_2027-01-02.md`](essais_nico_2027-01-02.md), 26 points numérotés A à D. Il répond par numéro, par ntfy ou dans la conversation.
 - Chantier 3 : 8 points, « Recette F5 », [`00_etat.md`](../../joueur/gestes/sprint_recolte_gardee/00_etat.md).
 - Chantier 1 : 21 points, « Points F5 pour Nico », [`00_etat.md`](../sprint_petits_correctifs/00_etat.md).
