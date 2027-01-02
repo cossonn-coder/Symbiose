@@ -19,7 +19,8 @@
 ## Sprints, dans l'ordre
 <!-- Lu par script : première cellule = nom du dossier de sprint, entre accents graves.
      État : à faire | en cours | à vérifier[, n] | correction n | à trier | conforme | bloqué (<état d'avant>) ; n = corrections faites.
-     Dépend de : `rien`, ou des noms de sprint séparés par des virgules. Vide = tous ceux d'avant. Lu par `tools/verif/suivant.py`. -->
+     Dépend de : `rien`, ou des noms de sprint séparés par des virgules. Vide = tous ceux d'avant. Lu par `tools/verif/suivant.py`.
+     Commit de départ : le premier reste ; les suivants s'ajoutent (« `abc1234`, `def5678` »), le dernier sert au contrôle de `verif/`. -->
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
 | `sprint_exemple_reserve` | `sprints/champs/sol/sprint_exemple_reserve/` | en cours | `abc1234` | rien |
@@ -31,6 +32,12 @@
 | Sprint | Question | Conseil | Posée le | Réponse |
 |---|---|---|---|---|
 | `sprint_exemple_reserve` | La terre nue doit-elle craqueler dès la première semaine sèche ? | non, à la troisième : plus lisible | 2026-01-09 14:20 | |
+
+## Arrêts de l'epic
+<!-- Chaque fois que le travail s'est arrêté : question, quota, fenêtre, agent figé. Lu par l'audit. -->
+| N° | Quand | Durée | Raison | Nico nécessaire ? |
+|---|---|---|---|---|
+| 1 | 2026-01-08 20:22 | 20 min | quota | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |

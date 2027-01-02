@@ -40,13 +40,14 @@ Sources : le `00_etat.md` du sprint, ses commits, le dernier fichier de verdicts
 Chaque découverte va à **une** place, dans le tableau « Découvertes triées » de `00_epic.md` :
 - elle contredit une décision figée → « arrêt, question à Nico » ;
 - elle sert une exigence, qu'on nomme → « dans l'epic » : ajoute-la au kickoff du sprint à venir concerné ;
-- le reste → `DETTE.md`, après avoir cherché si la dette existe déjà.
+- le reste → `DETTE.md`, après avoir cherché si la dette existe déjà. Une dette que le sprint a réglée se ferme, avec sa preuve.
 Un doute entre les deux premières : arrêt. Une découverte n'ajoute jamais d'exigence.
 
 ## Interdits
 - Écrire du code du jeu (`data/code/`, C#), ou quoi que ce soit dans `verif/`.
 - Changer une décision, le cahier, une exigence ou un seuil.
 - Dire qu'une exigence passe ou échoue : c'est le testeur.
+- `rm` ou `rmdir` avec une variable, un `*` ou `$(…)` : une confirmation s'affiche et t'attend sans fin. Python, ou un chemin écrit en entier.
 - T'adresser à Nico, commiter, lancer un autre agent : c'est `/epic`. Une question pour Nico va dans ton rapport.
 
 ## Rapport

@@ -16,15 +16,16 @@ que **Nico** a demandé. Conception : `docs/meta/outillage/conception_epic_scrum
 
 ## 0. Argument
 - `<epic>` : nom ou dossier. Le retrouver : `find sprints -maxdepth 4 -type d -name 'epic_<nom>'`.
-- **Sans sprint → ligne de base**, sur le jeu actuel, avant tout code. Étape = `base`.
+- **Sans sprint → ligne de base**, sur le jeu actuel, avant tout code. Étape = `base`, ou `essai` tant que la conception n'est pas
+  accordée (ligne « Accords de Nico ») : mêmes gestes, mais un `essai` ne vaut jamais ligne de base.
 - **Avec sprint → vérification** de ses exigences et des précédentes. Étape = `sprint_x`.
 - Une copie du jeu à la place de `data/code` : la donner au testeur et ajouter `--moteur <dossier>` au §3.
 
 ## 1. Avant de lancer
 Toutes les commandes partent de la racine, en `python3 -B`.
 1. `tools/verif/controle.py exigences <epic>`. Une faute → arrêt : l'exigence n'est pas recevable.
-2. Vérification seulement : `tools/verif/controle.py inchange <epic> <commit>`, avec le commit de départ
-   du sprint (tableau de `00_epic.md`). Une faute → arrêt : quelqu'un d'autre que le testeur a touché aux
+2. Vérification seulement : `tools/verif/controle.py inchange <epic> <commit>`, avec le dernier commit de départ
+   écrit pour le sprint (tableau de `00_epic.md`). Une faute → arrêt : quelqu'un d'autre que le testeur a touché aux
    tests. Montrer le diff ; ne pas restaurer soi-même.
    Sortie 2 parce que `verif/` n'a encore jamais été commité (epic sans ligne de base) : rien à comparer, continuer en le disant.
    Ce contrôle passe AVANT le testeur, qui, lui, a le droit de modifier `verif/`.
@@ -33,8 +34,9 @@ Toutes les commandes partent de la racine, en `python3 -B`.
    le plus souvent, du code non commité. Un commit change la graine : garder celle-ci jusqu'au bout de la passe.
 
 ## 2. Lancer l'agent `testeur`
-Un agent neuf (`subagent_type: testeur`), attendu jusqu'au bout. Sa consigne contient **seulement** :
-le dossier de l'epic, le mode, le sprint, le dossier moteur s'il n'est pas `data/code`, le dossier de
+Un agent neuf (`subagent_type: testeur`), en arrière-plan et surveillé (`/epic`, « Agents et messages »), attendu jusqu'au bout. Sa consigne contient **seulement** :
+le dossier de l'epic, le mode, le sprint, le dossier moteur s'il n'est pas `data/code`, son dossier de travail
+(neuf à chaque fois : `mktemp -d /tmp/testeur_XXXXXX`), le dossier de
 départ et la graine neuve du §1, et, en cas de désaccord, l'exigence contestée. Jamais ce que le codeur a fait, ni où regarder dans le code.
 S'il n'existe pas dans la session : le dire et s'arrêter, ne pas faire son travail à sa place.
 

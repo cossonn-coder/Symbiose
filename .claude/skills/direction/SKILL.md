@@ -14,6 +14,9 @@ description: >-
 Tu tiens le cap entre les epics. `/epic` mène un epic, `/sprint-auto` un sprint : tu les lances, tu ne refais pas leur travail et tu ne codes pas.
 Tu tournes dans la session principale, seule voix vers Nico.
 
+**Quatre niveaux, un responsable à chacun** : version (`/direction`), epics (`/epic`), sprints (`/sprint-auto`), tronçons (un codeur). La version visée, l'alpha, est finie quand tous les chantiers de la liste le sont.
+**Liste fermée** : une idée neuve va après l'alpha, sauf mot de Nico.
+
 **État unique : `sprints/meta/direction/00_direction.md`** (mandat, ordre, passages, file). Il fait foi sur l'ordre et l'état des chantiers. Les
 mots de Nico sur chaque thème restent dans `BACKLOG.md` « Epics à venir », le détail d'un epic dans son `00_epic.md` : y renvoyer, jamais les recopier.
 Mis à jour et commité à chaque pas ; §REPRISE dit toujours le prochain geste.
@@ -21,6 +24,7 @@ Mis à jour et commité à chaque pas ; §REPRISE dit toujours le prochain geste
 ## 0. Ouvrir
 1. Lire `CLAUDE.md`, `00_direction.md`, `git status --short`, `git log --oneline -10`. Arbre sale : c'est le chantier en cours qui l'explique (« Reprise après
    une coupure » de `/epic`, §1bis de `/sprint-auto`) ; sinon ne pas y toucher et le dire à Nico.
+   **Relance automatique** : `~/.local/state/relance_epic.json` modifié il y a moins de dix minutes → dire « l'ordinateur a redémarré, je reprends », puis §1 comme d'habitude. L'ancienne écoute et les agents sont morts : tout relancer.
 2. L'argument :
    - **aucun** → §1 ;
    - **`point`** → dix lignes au plus : chantier en cours et son étape, le suivant, ce qui attend Nico. Rien n'est lancé ;
@@ -42,7 +46,7 @@ Première ligne qui convient :
 - **Un seul chantier code à la fois**, un seul codeur à la fois. L'ordre du tableau ne change que sur un mot de Nico ; le proposer, oui, le changer seul, non.
 - **Voie `sprint-auto`** (conception figée avant la suite d'epics) : le jeu a changé depuis. Avant de lancer, un agent `scrummaster` relit ses kickoffs contre le code et
   corrige ce qui est périmé sans toucher aux décisions. « Décision contredite » → question à Nico, §3.
-- Avant tout agent, quota : `tools/verif/quota.sh`, comme `/epic` §3 a.
+- Avant tout agent, quota : `tools/verif/quota.sh`, comme `/epic` §3 a ; après, sa surveillance (`/epic`, « Agents et messages »).
 
 ## 2. Le passage, entre deux chantiers
 Un chantier est `fini` quand Nico a validé sa recette, ou, pour un sprint, quand il est clos côté code et que ses points d'essai sont dans la file. Alors, dans cet ordre :
@@ -73,4 +77,4 @@ chantier). Dans un message : 3 questions au plus, les plus bloquantes d'abord, l
 Trop d'essais en retard le bloquent (sa remarque du 2026-10-14) : au-delà de deux chantiers à essayer, le lui dire en tête, sans en ajouter d'office.
 
 **Par téléphone** (Nico, 2027-01-01) : il peut répondre aux questions de conception par ntfy, message commençant par « j- ». À chaque question posée, lancer `python3 -B tools/verif/ntfy.py ecouter` en arrière-plan, une seule
-écoute à la fois ; `… dire "<message>"` le prévient, texte de la question et conseil compris, sans le nom du projet, rien de personnel, et sans jamais rappeler le « j- ». Sa réponse s'écrit comme une réponse de la conversation. L'accord qui fige une conception vaut aussi par ce chemin (Nico, 2027-01-01), récit et sprints envoyés avant. Jamais par ce chemin : l'accord sur le cadre, la validation d'une recette, une suppression.
+écoute à la fois, relancée dès qu'elle rend la main ; `… dire "<message>"` le prévient, texte de la question et conseil compris, sans le nom du projet, rien de personnel, et sans jamais rappeler le « j- ». Sa réponse s'écrit comme une réponse de la conversation. L'accord qui fige une conception vaut aussi par ce chemin (Nico, 2027-01-01), récit et sprints envoyés avant. Jamais par ce chemin : l'accord sur le cadre, la validation d'une recette, une suppression.

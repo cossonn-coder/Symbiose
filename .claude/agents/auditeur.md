@@ -41,7 +41,8 @@ français, simplement : Nico te lit. Ta consigne nomme l'epic, **une** mission e
 
 ## Interdits
 Corriger quoi que ce soit ; écrire ailleurs que le fichier de rapport nommé par ta consigne et ton dossier temporaire ; commiter ; lancer un autre agent ;
-`ask-deepseek` ; `test_epaisseur_500ans` ; `ps aux`, `pgrep -f` ou toute lecture des lignes de commande ; `sudo` ; lire un transcript `.jsonl` en entier.
+`ask-deepseek` ; `test_epaisseur_500ans` ; `ps aux`, `pgrep -f` ou toute lecture des lignes de commande ; `sudo` ; lire un transcript `.jsonl` en entier ;
+`rm` ou `rmdir` avec une variable, un `*` ou `$(…)` (une confirmation s'affiche et t'attend sans fin : Python, ou un chemin écrit en entier).
 
 ## Rapport
 Dans le fichier nommé, au format du gabarit donné par ta consigne. Réponse finale : moins de 150 mots, les rouges d'abord.

@@ -1,4 +1,5 @@
 # Sprint OUTILS, MENER SEUL
+**CLOS côté code le 2027-01-02**, pas encore jugé par le testeur. L'installation du 04 attend le oui de Nico.
 **Figé le 2027-01-01** avec l'[epic Outils](../epic_outils/00_epic.md). Conception : [`conception_mener_seul.md`](../../../../docs/meta/outillage/conception_mener_seul.md). Exigences : EX-10, EX-11, EX-12, EX-28, EX-33. Dette : D203. Outillage seul : golden et pont intouchés, rien à essayer en jeu, pas de tronçon vue.
 
 | Tronçon | Quoi | État |
@@ -7,7 +8,7 @@
 | `02_surveillance.md` | repérer un agent figé (EX-11) | codé le 2027-01-02, pas encore jugé par le testeur |
 | `03_essais_avant_accord.md` | refuser une conception non essayée (EX-33) | codé le 2027-01-02, pas encore jugé par le testeur |
 | `04_reprise_au_demarrage.md` | repartir après un redémarrage (EX-28) ; **l'installation attend l'accord de Nico**, le reste non | codé le 2027-01-02, pas encore jugé par le testeur ; rien d'installé |
-| `05_skills.md` | brancher le tout dans `/epic`, `/direction`, `/verifier`, et les leçons des audits | à faire |
+| `05_skills.md` | brancher le tout dans `/epic`, `/direction`, `/verifier`, et les leçons des audits | fait le 2027-01-02, textes seulement |
 
 ## Règles communes
 - **Jamais de `rm` avec une variable ou un `*`** (`rm -rf $T`, `rm -rf "$D"/*`, `rm *.log`) chez un agent. Claude Code demande alors confirmation, même avec tous les droits, et l'attend sans limite pour un agent en arrière-plan (documentation « permission-modes », lue le 2027-01-02). Deux codeurs du 04 s'y sont sans doute figés. Effacer par Python (`tempfile.TemporaryDirectory`, `shutil.rmtree`), ou par un chemin écrit en entier. Ne pas désactiver ce garde-fou. **À porter par le 05** dans les consignes de tous les agents (`/sprint-auto`, `/epic`, `/verifier`, `testeur`, `scrummaster`, `auditeur`).
@@ -33,6 +34,13 @@
 - (04) `--essai` ne regarde pas tmux : une session `direction` ouverte sur la machine fausserait le jugement d'EX-28.
 - (04) Un epic au tableau illisible est écarté avec une ligne d'erreur, sans message à Nico ; les autres repartent.
 - (04) Confirmations encore possibles malgré tous les droits (documentation « permission-modes », lue en partie le 2027-01-02, non essayées) : effacement jugé dangereux ; question posée par l'outil prévu pour cela ; fichier de réglages illisible ; proposition unique de passer en mode automatique. Connexion expirée et limite d'usage : rien trouvé dans les pages lues. Dans la session principale, celle de l'effacement peut être refusée d'office après deux minutes ; chez un agent en arrière-plan, elle attend sans limite.
+
+- (05) Aucun réglage par agent ne cache les titres des commits : seul `includeGitInstructions` les retire, pour toute la session (documentation « sub-agents », lue le 2027-01-02). Écrit dans la consigne du testeur de les ignorer ; il les voit toujours.
+- (05) `verdict.py --sprint` juge tous les sprints placés AVANT dans le tableau, même bloqués ou à faire. D'où la règle neuve de `/epic` : au lancement, la ligne du sprint monte juste après le dernier `conforme`.
+- (05) « Commit de départ » garde le premier et ajoute les suivants : le contrôle de `verif/` lit le dernier, l'audit retrouve le vrai début.
+- (05) Exigence en cause dès la ligne de base : son sprint passe `bloqué (à faire)`, les autres partent. L'ancien texte arrêtait tout.
+- (05) Longueur en mots, avant → après : epic 2919 → 3612, direction 1179 → 1274, verifier 803 → 855, sprint-auto 1938 → 2012, audit-epic 607 → 614, testeur 811 → 901, scrummaster 654 → 692, auditeur 681 → 707.
+- (05) Les six cas lus par un agent neuf : bon geste dans les six [un agent, une lecture]. Ses ambiguïtés corrigées ensuite, sans nouvelle lecture : quelle question règle le réveil, conseil qui ne change rien après deux corrections, place du remplaçant d'un agent figé, travail inexpliqué, suppression par ntfy.
 
 ## À montrer à Nico
 *(Dans la conversation, pas par ntfy. Conseil : attendre ton oui. Ton silence n'en est pas un.)*
@@ -95,4 +103,8 @@ Tronçon 02 codé et essayé sur faux journaux : `tools/verif/guette.py` (journa
 
 Tronçon 03 codé et essayé sur faux epics : `controle.py essais`, gabarit `02_exigences.md` (champ « Essayé »), patch EX-33. Golden inchangé, tous les patches s'appliquent.
 
-Tronçon 04 codé et essayé : `tools/verif/relance.py`, modèle `tools/verif/relance_epic.service`, patch EX-28 (sans les accords, les epics en attente repartent aussi). Golden `5c8dec87…` inchangé, tous les patches s'appliquent. **Rien d'installé.** Prochains gestes : le chef d'orchestre montre « À montrer à Nico » dans la conversation et inscrit la question dans `00_epic.md`, conseil commençant par « attendre » ; puis tronçon 05, sans attendre la réponse.
+Tronçon 04 codé et essayé : `tools/verif/relance.py`, modèle `tools/verif/relance_epic.service`, patch EX-28 (sans les accords, les epics en attente repartent aussi). Golden `5c8dec87…` inchangé, tous les patches s'appliquent. **Rien d'installé.** « À montrer à Nico » a été montré dans la conversation (§REPRISE de l'epic) ; attendre son oui.
+
+Tronçon 05 fait : `/epic`, `/direction`, `/verifier`, `/sprint-auto`, `/audit-epic`, les trois agents, gabarit `00_epic.md`. D203 fermée sauf (b) et deux épreuves faibles du Sous-sol. Golden `5c8dec87…` inchangé, tous les patches s'appliquent.
+
+**Prochain geste** : `/verifier` l'epic sur ce sprint (EX-10, 11, 12, 28, 33).

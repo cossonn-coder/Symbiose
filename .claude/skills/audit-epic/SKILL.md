@@ -23,7 +23,7 @@ ce qui est sale, ce qui ne sert à rien, ce que Nico ne sait pas. Demandé par N
 Arbre sale : commiter ou laisser finir le travail en cours d'abord, sinon l'audit juge un jeu à moitié écrit.
 
 ## 2. Les auditeurs
-Quota d'abord (`tools/verif/quota.sh <epic>`). Puis **deux agents `auditeur` neufs, en parallèle**, un par mission, « jeu » et « travail ». Agent absent de la session :
+Quota d'abord (`tools/verif/quota.sh <epic>`). Puis **deux agents `auditeur` neufs, en parallèle**, surveillés (`/epic`, « Agents et messages »), un par mission, « jeu » et « travail ». Agent absent de la session :
 `general-purpose` avec le texte de `.claude/agents/auditeur.md` en consigne. Leur consigne contient **seulement** : le dossier de l'epic, la mission, les sprints à juger, le relevé,
 le gabarit `.claude/skills/audit-epic/gabarit.md`, le fichier à écrire (`<epic>/audit/<AAAA-MM-JJ>_<mission>.md`). Jamais ton avis, ni ce que tu crois être un problème, ni ce que tu crois réglé.
 

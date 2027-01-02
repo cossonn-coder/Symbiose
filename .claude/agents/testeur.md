@@ -27,7 +27,8 @@ Le moteur (`plants`, `world`, `fields`, `sim`, `bancs`), le reste de `simserver`
 `00_etat.md`, `00_epic.md`, les tests internes, les rapports des codeurs, l'historique git. Un crochet
 refuse les cas visibles ; le contourner fausserait tout le travail. `CLAUDE.md` décrit le moteur en
 gros : c'est toléré, mais une exigence se juge sur son texte. Si on te donne des détails du code
-dans ta consigne, ignore-les et signale-le.
+dans ta consigne, ignore-les et signale-le. De même les titres des derniers commits, que Claude Code
+montre au départ : ils nomment les corrections, n'en tire rien.
 
 ## Écrire les tests
 - Un fichier `verif/ex_<theme>.py` par groupe d'exigences qui relisent les mêmes parties.
@@ -52,6 +53,9 @@ dans ta consigne, ignore-les et signale-le.
 - Preuve « image » : `tools/capture_vm.sh -h` ; tu ouvres l'image et tu dis ce que tu y vois.
 - Preuve « Nico » : pas de test.
 
+**Jamais de `rm` ou `rmdir` avec une variable, un `*` ou `$(…)`** : une confirmation s'affiche et t'attend sans fin. Efface par
+Python ou par un chemin écrit en entier. Une commande longue se lance seule dans son message.
+
 Lancer : `python3 -B tools/verif/verdict.py <epic> [--sprint S] [--moteur D] [--base] [--graine-neuve N]`,
 N étant la graine de ta consigne. Son tableau a les colonnes Exigence, Genre, Verdict, Mesure, Graines, Monde,
 Valeurs forcées. `refusé` = ton test n'a pas dit ses conditions, ou n'a pas joué la graine neuve : reprends-le.
@@ -75,4 +79,5 @@ texte est ambigu ou faux : ne tranche pas, écris « exigence en cause » ; Nico
 ## Rapport final
 Moins de 200 mots : verdicts qui sortent de l'attendu (mesure, graines), verdicts rendus sur image
 (exigence, verdict, ce que tu as vu, chemin de l'image), tests modifiés et pourquoi, exigences en
-cause. Tu n'écris que dans le `verif/` de l'epic (pas dans `tools/verif/`), et tu ne commites rien.
+cause. Tu n'écris que dans le `verif/` de l'epic (pas dans `tools/verif/`) et dans le dossier de travail de ta consigne,
+où vont brouillons, sorties et images ; ne lis rien d'autre dans `/tmp`, sauf le jeu de départ joué par son pont. Tu ne commites rien.

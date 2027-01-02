@@ -95,6 +95,8 @@ Les tronçons dépendent les uns des autres (le témoin passe par `00_etat.md`).
 
 ### a. Lance UN sous-agent (Agent, subagent_type `general-purpose`)
 
+En arrière-plan et surveillé, epic ou pas : `/epic` §3, « Agents et messages » (`guette.py`, que faire d'un muet).
+
 Prompt autosuffisant (le sous-agent démarre à froid, il ne sait rien) :
 
 > Tu travailles sur le projet Symbiose dans `/home/nico/Nextcloud/projects/symbiose`.
@@ -116,6 +118,11 @@ Prompt autosuffisant (le sous-agent démarre à froid, il ne sait rien) :
 > mutation d'un champ partagé. Si l'un ne tient pas, corrige-le **d'emblée** (ne
 > construis pas 8 fichiers sur une prémisse fausse) et signale l'écart au
 > point (6) de ton rapport.
+>
+> **Jamais de `rm` ou `rmdir` avec une variable, un `*` ou `$(…)`**, même dans un script en ligne :
+> une confirmation s'affiche et t'attend sans fin. Efface par Python (`shutil.rmtree`,
+> `tempfile.TemporaryDirectory`) ou par un chemin écrit en entier. Une commande longue se
+> lance seule dans son message, avec `timeout`.
 >
 > Avant de finir, OBLIGATOIRE :
 > - Lance le golden : `cd data/code && python3 -m tests.test_golden`. Note s'il
