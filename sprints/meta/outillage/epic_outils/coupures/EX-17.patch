@@ -1,0 +1,11 @@
+diff --git a/data/code/sim/conservation.py b/data/code/sim/conservation.py
+--- a/data/code/sim/conservation.py
++++ b/data/code/sim/conservation.py
+@@ -101,7 +101,6 @@
+             prevenues.pop(espece, None)
+         elif espece not in prevenues:
+             prevenues[espece] = semaine - 1
+-            lignes.append(ligne_faibles(espece))
+     return lignes
+ 
+ 

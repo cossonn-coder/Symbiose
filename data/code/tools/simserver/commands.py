@@ -54,6 +54,7 @@ from .gc_pont import regler_gc       # ramasse-miettes du serveur (PARTAGE ①)
 from .maitrise_pont import (arbres_venus_seuls,    # preuve « succession » (petits correctifs ②)
                             observer_apres_tick)   # chaîne de maîtrise après tick (voix ①)
 from sim.vision import clore_si_echue as clore_vision   # fin de vision (sol qui respire ⑥)
+from sim import conservation   # les graines gardées vieillissent (DEC-21)
 from sim.fanaison import noter_fanaisons   # fleurs fanées sans graines → carnet (D139 caractères ⑤)
 from .premieres_pont import premieres_de_la_semaine   # première soif, premier pourpre (EX-41)
 from . import perf   # capture des pires ticks + dump diagnostique (demande Nico 2026-07-05)
@@ -142,6 +143,7 @@ class CommandsMixin:
         if not isinstance(seed, int):
             return {"ok": False, "error": f"seed doit être un entier (reçu {seed!r})"}
         temps = lire_temps_impose(msg.get("temps_impose"))   # mal écrit → `ok: false`, rien ne bouge
+        age_graines = conservation.lire_option(msg.get("vieillir_graines"))   # idem
         sans_riviere = msg.get("sans_riviere")               # idem
         sans_abri = msg.get("sans_abri")                     # idem
         for nom, option in (("sans_riviere", sans_riviere), ("sans_abri", sans_abri)):
@@ -344,6 +346,11 @@ class CommandsMixin:
         # effets et la carte `vent` ne changent pas. Absente ou fausse → aucune clé.
         if sans_abri:
             game_state["sans_abri"] = True
+        # Option d'init « vieillir_graines » (outils, les limites ②, 0.6.73) : même genre
+        # d'instrument, la banque du joueur prend cet âge en années. APRÈS le hook, qui peut
+        # la remplir. Absente ou 0 → rien ne change.
+        if age_graines:
+            conservation.vieillir(game_state["player_seed_bank"], age_graines, start_week)
         # Option d'init « encyclopédie de démarrage » (T2). APRÈS l'opt-in Vigueur
         # et le hook de banc, comme `BANC_POST_INIT` : l'état maîtrise est prêt.
         # Champ OPTIONNEL : absent → pas d'amorçage (encyclo vierge, comportement
@@ -420,6 +427,9 @@ class CommandsMixin:
         gs["log"].extend(noter_fanaisons(gs, self._fanaisons))
         premieres_de_la_semaine(gs)
         arbres_venus_seuls(gs, gs["current_player"])
+        gs["log"].extend(conservation.passer_semaine(   # DEC-21 ; les prévenues suivent le journal
+            gs.get("player_seed_bank"), gs["week"],
+            J.ensure_player(gs, gs["current_player"]).setdefault("graines_prevenues", {})))
         # Stress au bilan ⑤ : une mort de famine est consignée sous la cause qui a
         # miné la plante (gel, grêle, maladie…) — morts du tick tenues par la chronique.
         morts = self._chronique.morts_du_tick()

@@ -314,6 +314,7 @@ class SweetViolet(Violaceae):
     """
     genus = "Viola"
     name = "Violette odorante"
+    conservation_ans = 2  # graine gardée (DEC-21) : Johnny's Selected Seeds (pensée, même genre)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 15.0, 28.0, 42.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
@@ -384,6 +385,7 @@ class Mugwort(Asteraceae):
     """
     genus = "Artemisia"
     name = "Armoise"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds (genre Artemisia)
     genetique = {"appetence_feuille": {"neutre": -0.5}}  # goût (D139 ②, conception §2.2)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 20.0, 35.0, 48.0

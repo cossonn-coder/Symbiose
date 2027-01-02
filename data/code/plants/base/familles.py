@@ -345,6 +345,13 @@ class PlantBase(ABC):
     # sèche ou pourrit en un hiver). Rubus/Fragaria font une banque persistante (plus
     # long). N'affecte PAS les graines plantées par le joueur. Littéral seul.
     graine_viabilite_ans: float = 1.0
+    # CONSERVATION D'UNE GRAINE EN BANQUE (DEC-21) — années de pleine force, au sec et au frais,
+    # dans la réserve du joueur ; la graine faiblit ensuite et disparaît au double
+    # (`sim/conservation.py`). Rien à voir avec la ligne du dessus, qui parle de la terre.
+    # Les fiches disent leur source : moyennes de semenciers, adresses dans DEC-21
+    # (`epic_outils/dossiers/06_memoire.md`). Défaut 4, la valeur courante de ces tableaux :
+    # supposé pour toute espèce qui ne dit rien. None = ne vieillit pas (arbres).
+    conservation_ans: int | None = 4
     # GLANDÉE (masting, zoochorie ②, D42) — période moyenne (ans) entre deux années de
     # forte fructification, SYNCHRONE pour tous les pieds de l'espèce
     # (`sim.reproduction.facteur_glandee`). None = pas de masting (nouaison inchangée).

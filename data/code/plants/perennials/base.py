@@ -32,6 +32,7 @@ class PerennialWoody(PlantBase):
     root_loss_tolerance_base = 1.3
     age_curve: list[tuple] = []   # [(age_years, height_cm, canopy_radius_cm), ...]
     ligneux = True                # D111 ②bis : bois mort (squelette + branches qui tombent)
+    conservation_ans = None       # graines d'arbre : pas de vieillissement, laissé à l'epic Arbres (DEC-21)
 
     # --- Défauts procéduraux communs aux ligneux migrés (D91, §4 mutualisation) ---
     # Profil d'ÉCHELLE ARBRE répliqué du pommier (perennials.py AppleTree) : flèche en

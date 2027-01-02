@@ -35,7 +35,7 @@ from sim.signes_corpus import SIGNES
 from sim.champignon_encyclo import FICHES_CHAMPIGNON
 from sim.premieres_fois import PREMIERES
 from sim.arbre_venu_seul import CARNET as VENU_SEUL, CONCEPT as SUCCESSION, KIND as KIND_VENU_SEUL
-from sim import trous
+from sim import conservation, trous
 
 # --- Calibrage (PLACEHOLDER NOMMÉ, à régler post-test D12.4) ------------------
 # Palier du CONCEPT à partir duquel la note bascule en interprétatif (décision B
@@ -482,6 +482,11 @@ for _reg, _gabarit in VENU_SEUL.items():
 CONCEPT_DE[(trous.KIND, None)] = trous.CONCEPT
 for _reg, _gabarit in trous.CARNET.items():
     GABARIT[(trous.KIND, None, _reg)] = _gabarit
+
+# GRAINES QUI FAIBLISSENT (outils, les limites ②, `sim/conservation.py`) : même versement.
+CONCEPT_DE[(conservation.KIND, None)] = conservation.CONCEPT
+for _reg, _gabarit in conservation.CARNET.items():
+    GABARIT[(conservation.KIND, None, _reg)] = _gabarit
 
 # Gabarit générique quand la paire (kind, cause) n'a pas de texte dédié (§5.0 ne
 # tabule pas tous les croisements possibles). Jamais un crash, jamais une chaîne

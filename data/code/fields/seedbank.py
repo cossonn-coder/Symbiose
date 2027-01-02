@@ -212,6 +212,8 @@ class GrainEnAttente:
     levee_des: int = 0          # semaine ABSOLUE minimale de levée (dormance)
     perime_a: int | None = None # semaine ABSOLUE où le grain meurt sans lever (None = jamais)
     F: float = 0.0              # consanguinité portée par la graine (D139 ②)
+    force: float = 1.0          # ce que l'âge lui a laissé le jour du semis (`sim/conservation.py`) ;
+                                # en terre, elle ne vieillit plus. Grain sauvage : 1.0
 
 
 # Plafond de grains SAUVAGES par plot (zoochorie ①) : borne la mémoire et le coût

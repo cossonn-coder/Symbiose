@@ -32,6 +32,7 @@ class Wheat(Poaceae):
     """
     genus = "Triticum"
     name = "Blé"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 12.0, 32.0, 44.0
     # AUTOGAME (D139 ②) : anémophile au catalogue, mais s'autoféconde
@@ -109,6 +110,7 @@ class Rye(Poaceae):
     """
     genus = "Secale"
     name = "Seigle"
+    conservation_ans = 3  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 17.0, 30.0, 44.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
@@ -199,6 +201,7 @@ class Hemp(PlantBase):
     family = "Cannabaceae"
     genus = "Cannabis"
     name = "Chanvre"
+    conservation_ans = 3  # graine gardée (DEC-21) : supposé ; étude slovène de 2004, 46 % de levée après 3 ans [extrait]
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -3.0, 1.0, 35.0, 47.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce

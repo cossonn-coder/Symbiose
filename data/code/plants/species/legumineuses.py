@@ -14,6 +14,7 @@ from plants.caracteres import SIGMA_GEL_TENDRE
 class Bean(Fabaceae):
     genus = "Phaseolus"
     name = "Haricot"
+    conservation_ans = 4  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = 8.0, -1.0, 0.0, 32.0, 45.0
     # AUTOGAME (D139 ②) : pollinisée par insecte au catalogue, mais s'autoféconde
@@ -78,6 +79,7 @@ class Bean(Fabaceae):
 class Clover(Fabaceae):
     genus = "Trifolium"
     name = "Trèfle"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 10.0, 30.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce

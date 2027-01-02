@@ -1305,7 +1305,15 @@ from __future__ import annotations
 #       dernières années ; `resume` = {"<geste> <résultat>": nombre} pour les plus vieilles ;
 #       les deux s'additionnent. Semaines null sans vieux geste ; `resume_autres` =
 #       {catégorie: nombre}. Snapshot inchangé. Golden neutre.
-ENGINE_VERSION = "0.6.72"
+# 0.6.73 (OUTILS, LES LIMITES ②) : les graines gardées vieillissent. Snapshot : clé
+#       `player.seeds_faibles` = {clé de graine: nombre}, celles de `seeds` qui ont commencé à
+#       faiblir ; absente s'il n'y en a aucune. `seeds` n'a pas bougé, mais une graine trop
+#       vieille le quitte. Carnet : une note par espèce quand ses graines commencent à faiblir.
+#       Option d'init NEUVE `vieillir_graines` = nombre entier d'années, 0 ou plus : toute la
+#       banque du joueur prend cet âge à l'ouverture, et ce qui en meurt n'y est plus. Un outil
+#       d'essai. Absente, null ou 0 : rien ne change. Autre chose, `true` compris → `ok: false`.
+#       Golden neutre.
+ENGINE_VERSION = "0.6.73"
 
 # Repli pour une espèce absente de REPRO_BY_SEASON (kickoff t6 : « fleur au
 # printemps, fruit mûr en été/automne, rien l'hiver ») — raisonnable pour les

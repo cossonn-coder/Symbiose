@@ -45,6 +45,7 @@ from sim.fanaison import lire_fanaison   # fleurs fanées sans graines (D139 car
 from sim.premieres_fois import lire_premiere   # première soif, pourpre, réseau cassé (EX-41)
 from sim.arbre_venu_seul import KIND as VENU_SEUL, lire_venu_seul   # petits correctifs ②
 from sim.trous import KIND as TROU_REFERME, lire_referme   # petits correctifs ④
+from sim.conservation import KIND as GRAINES_FAIBLES, lire_faibles   # outils, les limites ②
 
 # --- Type partagé (doc §1.2) -------------------------------------------------
 # Un événement typé issu d'UNE ligne de log. `pos` = (r, c) plot-foyer ou None ;
@@ -343,6 +344,12 @@ def _lire(log: tuple) -> list[Evenement]:
         referme = lire_referme(line)
         if referme:
             out.append(Evenement(TROU_REFERME, *referme, None, None))
+            continue
+
+        # GRAINES QUI FAIBLISSENT (`sim/conservation.py`) : en banque, donc sans lieu.
+        vieilles = lire_faibles(line)
+        if vieilles:
+            out.append(Evenement(GRAINES_FAIBLES, None, None, vieilles, None))
             continue
 
         # Ravageur de saison : header global, SANS @pos ni espèce (aléa) — §5.0.

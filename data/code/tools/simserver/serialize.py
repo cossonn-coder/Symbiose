@@ -71,6 +71,7 @@ from sim.engine.posture_thermique import etat_thermique, limites
 # Légende des signes (PLANTE ASSEMBLÉE ⑥, 0.5.46) : ce que le joueur a APPRIS
 # (signes, bêtes), lecture pure → l'info-bulle à deux niveaux de la vue (⑦).
 from sim.signes import appris as signes_appris
+from sim import conservation                       # graines qui faiblissent (0.6.73)
 # Déblocage des gestes (palette de gestes ①) : expo au snapshot des gestes ouverts
 # pour l'avatar courant. Lecture pure d'un état joueur (opt-in) → golden NEUTRE.
 from sim.actions import deblocage as DEBL
@@ -576,6 +577,7 @@ class SerializeMixin:
         bank = gs.get("player_seed_bank")
         seeds = {sp: len(lot) for sp, lot in bank.lots.items()
                  if lot} if bank is not None else {}
+        vieilles = conservation.faibles(bank, week) if bank is not None else {}   # 0.6.73
         # Palette de gestes ① (0.5.23) : la liste TRIÉE des gestes OUVERTS pour
         # l'avatar courant (BASE ∪ débloqués) — la palette Godot n'affiche QUE
         # l'ouvert (colonne gauche, D11). `debloques_recents` = verbes ouverts au
@@ -613,6 +615,7 @@ class SerializeMixin:
                            "vigueur_max": V.vigueur_max(gs, player),
                            "corps": bloc_corps(gs, player),   # en mots (0.6.50)
                            "seeds": seeds,
+                           **({"seeds_faibles": vieilles} if vieilles else {}),
                            # LAMES BORNÉES ② (0.6.39) : verbes INTERNES (`tailler`)
                            # retirés des 4 listes joueur — il n'a plus que `couper`.
                            # GESTES DE MAIN ② (0.6.40) : idem `arracher`/`deraciner`,

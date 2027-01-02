@@ -16,6 +16,7 @@ from plants.caracteres import SIGMA_GEL_TENDRE
 class Tomato(Solanaceae):
     genus = "Solanum"
     name = "Tomate"
+    conservation_ans = 7  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = 10.0, -1.0, 0.0, 32.0, 45.0
     # AUTOGAME (D139 ②) : pollinisée par insecte au catalogue, mais s'autoféconde
@@ -108,6 +109,7 @@ class Tomato(Solanaceae):
 class Pepper(Solanaceae):
     genus = "Capsicum"
     name = "Poivron"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     genetique = {"appetence_feuille": {"neutre": -0.4}, "appetence_fruit": {"neutre": 0.6},  # goût (D139 ②, conception §2.2)
                  "rusticite_froid": {"sigma_a": SIGMA_GEL_TENDRE}}  # tendre : point de gel peu variable (D140 C.6)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
@@ -164,6 +166,7 @@ class Pepper(Solanaceae):
 class Sunflower(Asteraceae):
     genus = "Helianthus"
     name = "Tournesol"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     # D140 C.6 : PAS sensible au froid sans gel (`t_froid_lesion` None, avant 5 °C) —
     # le tournesol germe dès 5-8 °C et sa plantule tient une petite gelée ; seul le
@@ -270,6 +273,7 @@ class Sunflower(Asteraceae):
 class Basil(Lamiaceae):
     genus = "Ocimum"
     name = "Basilic"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     genetique = {"appetence_feuille": {"neutre": 0.6},  # goût (D139 ②, conception §2.2)
                  "rusticite_froid": {"sigma_a": SIGMA_GEL_TENDRE}}  # tendre : point de gel peu variable (D140 C.6)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)

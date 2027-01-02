@@ -33,16 +33,21 @@ le détail ancien non (« je me souviens *qu'il a souvent fait sec ici*, plus du
 détail de chaque semaine »).
 Exception : les PREMIÈRES FOIS (`sim/premieres_fois.py`, une poignée par joueur) ne se
 replient jamais. On les comprend des années après, au palier : il faut qu'elles y soient encore.
+Les GRAINES QUI FAIBLISSENT (`sim/conservation.py`) non plus : elles préviennent des années
+d'avance, et une note ordinaire tient deux mois [monde full, graine 42]. Une seule par espèce :
+la nouvelle remplace l'ancienne, leur nombre est donc borné par le catalogue.
 """
 from __future__ import annotations
 
 from sim.evenements import evenements
-from sim.premieres_fois import KINDS as DURABLES   # notes qui échappent au repli
+from sim.conservation import KIND as GRAINES_FAIBLES
+from sim.premieres_fois import KINDS as PREMIERES_FOIS
 
 # --- Calibrage (PLACEHOLDER NOMMÉ, à régler post-test D12.4) ------------------
 # Nombre maximal d'entrées détaillées conservées par joueur. Au-delà, la plus
 # ancienne se replie dans `resume`. 200 = valeur proposée par le doc §1.3.
 JOURNAL_MAX = 200
+DURABLES = PREMIERES_FOIS | {GRAINES_FAIBLES}      # notes qui échappent au repli
 
 
 # --- État joueur (miroir de maitrise.ensure_player_maitrise) -----------------
@@ -101,6 +106,9 @@ def _appender(st: dict, entree: dict) -> None:
     récent reste consultable. Bornage par la TÊTE (FIFO) : on perd le vieux, on
     garde le frais. Une note DURABLE est sautée et garde sa place dans l'ordre."""
     entries = st["entries"]
+    if entree["kind"] == GRAINES_FAIBLES:
+        entries[:] = [e for e in entries
+                      if (e["kind"], e["espece"]) != (GRAINES_FAIBLES, entree["espece"])]
     entries.append(entree)
     while len(entries) > JOURNAL_MAX:
         vieux = entries.pop(next(i for i, e in enumerate(entries)

@@ -40,6 +40,7 @@ class Carrot(PlantBase):
     family = "Apiaceae"
     genus = "Daucus"
     name = "Carotte"
+    conservation_ans = 4  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -5.0, 5.0, 30.0, 44.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
@@ -111,6 +112,7 @@ class Zucchini(PlantBase):
     family = "Cucurbitaceae"
     genus = "Cucurbita"
     name = "Courgette"
+    conservation_ans = 6  # graine gardée (DEC-21) : Johnny's Selected Seeds
     genetique = {"appetence_feuille": {"neutre": -0.2}, "appetence_fruit": {"neutre": 0.5},  # goût (D139 ②, conception §2.2)
                  "rusticite_froid": {"sigma_a": SIGMA_GEL_TENDRE}}  # tendre : point de gel peu variable (D140 C.6)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
@@ -191,6 +193,7 @@ class Strawberry(PlantBase):
     family = "Rosaceae"
     genus = "Fragaria"
     name = "Fraisier"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     genetique = {"appetence_fruit": {"neutre": 0.8}}  # goût (D139 ②, conception §2.2)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 12.0, 30.0, 44.0
@@ -269,6 +272,7 @@ class CornSalad(PlantBase):
     family = "Caprifoliaceae"
     genus = "Valerianella"
     name = "Mâche"
+    conservation_ans = 5  # graine gardée (DEC-21) : Jardins de l'écoumène [extrait, tableau non ouvert]
     genetique = {"appetence_feuille": {"neutre": 0.7}}  # goût (D139 ②, conception §2.2)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -10.0, 10.0, 25.0, 42.0

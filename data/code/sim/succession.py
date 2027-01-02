@@ -435,6 +435,7 @@ def _lever_grains_en_attente(game_state: dict, tile, eco, week: int, seed: int,
         niche = eco.seed_bank.niche_index(
             r, c, light, tapis, disturbance, soil_deep
         ) * niche_mult
+        niche *= grain.force    # graine gardée trop longtemps : elle attend plus (DEC-21)
 
         # Escompte la lumière requise par la tolérance à l'ombre du grain (Q6,
         # même frein que la succession) : base d'espèce × gène propre du grain.

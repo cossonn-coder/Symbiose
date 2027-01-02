@@ -40,6 +40,7 @@ class Seed:
     genes: dict = field(default_factory=dict)
     expression: dict = field(default_factory=dict)
     F: float = 0.0                     # consanguinité de la graine (D139 ②)
+    semaine: int | None = None         # entrée en banque ; None = pas encore datée (`sim/conservation.py`)
 
     @property
     def plant_class(self):
@@ -85,6 +86,8 @@ class PlayerSeedBank:
                 d["expression"] = s.expression
             if s.F:                          # omis si non consanguine (save lisible)
                 d["F"] = s.F
+            if s.semaine is not None:        # omise si pas encore datée
+                d["semaine"] = s.semaine
             return d
         return {sp: [_seed(s) for s in lot]
                 for sp, lot in self.lots.items() if lot}
@@ -98,7 +101,8 @@ class PlayerSeedBank:
         for sp, lot in d.items():
             bank.lots[sp] = [Seed(species=s["species"], genes=dict(s["genes"]),
                                   expression=dict(s.get("expression", {})),
-                                  F=s.get("F", 0.0))     # save d'avant D139 ② → 0
+                                  F=s.get("F", 0.0),     # save d'avant D139 ② → 0
+                                  semaine=s.get("semaine"))   # vieille save → datée au passage suivant
                              for s in lot]
         return bank
 

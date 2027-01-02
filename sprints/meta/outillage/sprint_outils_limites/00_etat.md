@@ -3,8 +3,8 @@
 
 | Tronçon | Quoi | Golden | État |
 |---|---|---|---|
-| `01_conflits_et_journal.md` | conflits réglés retirés, journal de l'automate résumé (EX-14, EX-34) | inchangé | codé, à commiter |
-| `02_graines_qui_vieillissent.md` | âge, force, perte, carnet (EX-16, EX-17) | inchangé : le golden n'a pas de banque de graines | à faire |
+| `01_conflits_et_journal.md` | conflits réglés retirés, journal de l'automate résumé (EX-14, EX-34) | inchangé | fait |
+| `02_graines_qui_vieillissent.md` | âge, force, perte, carnet (EX-16, EX-17) | inchangé : le golden n'a pas de banque de graines | codé, à commiter |
 | `03_automate.md` | arbres épargnés, Vigueur sans fin en LIBRE (EX-15) | inchangé | à faire |
 | `04_mesures_et_vue.md` | pic de mémoire juste, parties gardées, vue, vingt ans (EX-1, EX-13) | inchangé | à faire |
 
@@ -52,5 +52,20 @@ timeout 540 tail --pid=$(cat /tmp/symbiose_limites/g42.pid) -f /dev/null
 - **`coupures/EX-13.patch`** écrit ici : il garde les conflits réglés. EX-13 se juge au 04 ; que ce patch la fasse échouer n'est pas encore vérifié.
 - **Pour une future sauvegarde** : `automate_resume` ; ses impasses ont pour clé un triplet (cause, facteur, tuile), à écrire en liste pour du JSON.
 
+## Compte rendu du 02 (2027-01-02)
+- **Règle** : module neuf `sim/conservation.py`, appelé par `cmd_step_week` après le tick. Durées : `conservation_ans` sur chaque fiche d'espèce, avec sa source ; 4 par défaut, supposé ; `None` pour les arbres.
+- **Jugé sur la semaine qui s'ouvre** (`week`), et non sur la semaine jouée comme l'écrivait le kickoff : sinon le joueur pouvait semer une graine de force nulle, qui serait restée en terre sans jamais lever. L'entrée en banque, elle, est bien datée de la semaine jouée.
+- **La note du carnet ne se replie pas** (ajout, `sim/journal.py`) : le carnet garde 200 notes, et dans le monde `full` celle des graines en sortait au bout de huit semaines [graine 42, une partie], des années avant la perte. Une par espèce au plus : la nouvelle remplace l'ancienne. Elle reste donc lisible même une fois les graines semées ou perdues. À confirmer par Nico.
+- **Elle nomme l'espèce par sa clé** (« ble », « tomate »), comme tout le carnet : défaut d'avant, pas touché.
+- **Semer en pot ou en godet** : la plante naît aussitôt, il n'y a pas de levée à freiner. Une graine faible y prend donc comme une neuve, tant qu'elle n'est pas morte. Aucune règle inventée.
+- **En terre, une graine très faible bloque les suivantes** semées sur la même parcelle : on lève la plus ancienne d'abord. Déjà vrai avant pour toute graine semée au mauvais endroit.
+- **Pont 0.6.73** : `player.seeds_faibles` = {espèce: nombre}, ABSENTE s'il n'y en a aucune (la vue du 04 doit l'accepter) ; option d'ouverture `vieillir_graines`. À 7 ans, le chanvre de départ (3 ans) a déjà disparu : c'est la règle.
+- **Coût** : 0,08 à 0,09 ms par semaine pour 20000 graines au départ, toutes les espèces faibles [VM au repos] ; 0,2 ms [VM chargée, 8 suites à la fois]. La suite compte donc les graines relues (197 par semaine sur 14463 [même banque]) et affiche seulement le temps.
+- **Vérifié** : EX-16 passe, 15, 15, 8 et 0 levées à 0, 7, 11 et 14 ans [48 semis, 4 graines de monde] ; EX-17 passe, 7 ans avant la perte [graines 42 et 90210] ; chaque patch fait échouer la sienne et elle seule. `suites.py` : 234 vertes, 0 rouge.
+- **Numéro du pont** : cinq fichiers de `tests/simserver/` le comparent en dur ; tout nouveau numéro les met à jour.
+- **Tailles** : `serialize.py` est à 397 lignes de code, tout près des 400 : le tronçon 04 devra le scinder s'il y ajoute. `commands.py` 307, `evenements.py` 305, `succession.py` 303 passent juste au-dessus de 300.
+- **Suite neuve** : `tests/test_graines_vieillissent.py`. Patches : `EX-16.patch` (la force ne compte plus à la levée), `EX-17.patch` (plus d'avertissement).
+- **Pour une future sauvegarde** : `Seed.semaine` (déjà écrite et relue), `GrainEnAttente.force`, et `graines_prevenues` dans la tranche `journal` du joueur, sans quoi chaque espèce faible serait signalée une seconde fois.
+
 ## §REPRISE
-Tronçon 01 codé, pas commité. Avant de commiter : l'ancien test d'EX-34 (DEC-31, fin du kickoff 01), et décider du jeu de comparaison d'EX-14 (compte rendu ci-dessus). Ensuite : tronçon 02.
+Tronçon 02 codé, pas commité. Ensuite : tronçon 03. EX-13 se juge au 04, avec le nombre de graines d'arbre à l'an 20, qui ne vieillissent pas.

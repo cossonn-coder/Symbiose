@@ -42,6 +42,7 @@ from fields.ecofields import DRAINER_ASSECHE   # terrassement joueur (hydrologie
 from fields.population import DENSITE_PAR_SPRITE   # « un geste = un individu = un quantum » (D31.3 §5)
 from fields.alarme import declencher_alarme, ALARME_DEPOT   # phéromone d'alarme apienne (⑦ §J)
 from fields.seedbank import GrainEnAttente          # dépôt de `planter` (germination différée, distinct de la banque-sol)
+from sim.conservation import force   # ce que l'âge laisse à une graine gardée (DEC-21)
 from sim.coup_de_beche import deplacer_terre, refus_de_creuser   # la terre, ses plantes et ses graines vont à côté
 from .bouchee import HARVEST_GAIN_FULL, avaler   # goût, faim et carnet d'une bouchée (D137)
 from .couts import cout_action, _objets_action, OBJETS_TOUCHES, URGENCE_MULT
@@ -191,6 +192,7 @@ def planter(game_state: dict, player: str, tile, eco, species: str,
         GrainEnAttente(species=species, genes=dict(seed.genes),
                        expression=dict(seed.expression),   # priming porté par la graine (④)
                        F=seed.F,                           # consanguinité (D139 ②)
+                       force=force(seed, game_state.get("week", 0)),   # son âge (DEC-21)
                        cultive=True, player=player,
                        semaine_depot=game_state.get("week", 0),
                        x_cm=x_cm, y_cm=y_cm)   # pixel cliqué exact (① placement sous-plot)

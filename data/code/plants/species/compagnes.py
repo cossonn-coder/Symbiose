@@ -27,6 +27,7 @@ class Yarrow(Asteraceae):
     """
     genus = "Achillea"
     name = "Achillée millefeuille"
+    conservation_ans = 5  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 20.0, 35.0, 48.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
@@ -82,6 +83,7 @@ class Phacelia(PlantBase):
     family = "Boraginaceae"
     genus = "Phacelia"
     name = "Phacélie"
+    conservation_ans = 4  # graine gardée (DEC-21) : Jardins de l'écoumène [extrait, tableau non ouvert]
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 2.0, 32.0, 45.0
     feuillage = "fin"  # transpiration (D111 ①) : type de feuillage d'espèce
@@ -151,6 +153,7 @@ class Borage(PlantBase):
     family = "Boraginaceae"
     genus = "Borago"
     name = "Bourrache"
+    conservation_ans = 4  # graine gardée (DEC-21) : Johnny's Selected Seeds
     genetique = {"appetence_feuille": {"neutre": 0.2}}  # goût (D139 ②, conception §2.2)
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -4.0, 3.0, 32.0, 45.0
@@ -280,6 +283,7 @@ class Mustard(PlantBase):
     family = "Brassicaceae"
     genus = "Sinapis"
     name = "Moutarde"
+    conservation_ans = 4  # graine gardée (DEC-21) : Johnny's Selected Seeds
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -6.0, 4.0, 30.0, 44.0
     feuillage = "moyen"  # transpiration (D111 ①) : type de feuillage d'espèce
@@ -348,6 +352,7 @@ class Garlic(Amaryllidaceae):
     """
     genus = "Allium"
     name = "Ail"
+    conservation_ans = 1  # graine gardée (DEC-21) : supposé, on replante un caïeu, pas une graine
     # Niche thermique (D139 §7) : froid_lésion, gel tendre, endurcissement, chaud, brûlure (°C)
     t_froid_lesion, t_gel_tendre, endurcissement_max, t_chaud_stress, t_brulure = None, -8.0, 10.0, 30.0, 44.0
     feuillage = "cireux"  # transpiration (D111 ①) : type de feuillage d'espèce
