@@ -317,6 +317,7 @@ pointeur ci-dessous. Ne plus écrire le contenu des entrées ici.
 - [2027-01-01 — sprint **RÉCOLTE GARDÉE CLOS côté code** : 6 tronçons (cueillir de vrais fruits, réserve qui sèche et se gâte, automate, étagères de l'appentis) ; golden intact, pont 0.6.71 ; alpha définie le même jour](journal/272_2027-01-01_sprint-recolte-gardee-CODE.md)
 - [2027-01-02 — sprint **OUTILS, LES PREUVES CLOS côté code** : 7 tronçons (coupure d'essai, toutes les suites, seconde référence, captures fiables, jasmin réparé) ; golden intact](journal/273_2027-01-02_sprint-outils-preuves-CODE.md)
 - [2027-01-02 — sprint **OUTILS, MENER SEUL CLOS côté code** : 5 tronçons (sprint suivant, agent figé, essai avant accord, reprise au démarrage non installée, skills) ; golden intact](journal/274_2027-01-02_sprint-outils-mener-seul-CODE.md)
+- [2027-01-02 — sprint **OUTILS, LES LIMITES CLOS côté code** : 4 tronçons (mémoire bornée, graines qui vieillissent, automate qui épargne la relève, mesures) ; golden intact ; EX-13 ne tient pas encore](journal/275_2027-01-02_sprint-outils-limites-CODE.md)
 
 > Tout le contenu détaillé est dans les fichiers liés ci-dessus
 > (`journal/` et `journal_archive/`). La dette est dans [`DETTE.md`](DETTE.md).

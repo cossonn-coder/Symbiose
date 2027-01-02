@@ -37,7 +37,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | conforme | `acc9a030` | `sprint_outils_preuves` |
-| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | en cours | `f4d7df07` | `sprint_outils_preuves` |
+| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à vérifier | `f4d7df07` | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
 | `sprint_outils_essais` | thème 8 | à faire | | `sprint_outils_temps`, `sprint_outils_journal` |
@@ -47,6 +47,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | `sprint_outils_preuves` | D226 (a) : réparer le jasmin qui n'atteint plus toujours l'arbre, ou l'accepter et juger le test en part ? | le réparer, en dernier tronçon du sprint (07) : c'est un effet déjà voulu, et EX-6 ne peut passer sans | 2027-01-01, par ntfy | **A, le réparer** (Nico, ntfy, 2027-01-01 22:20) |
 | `sprint_outils_mener_seul` | Installer la reprise automatique du travail après un redémarrage de la machine ? La ligne exacte et ses droits sont à l'écran. | attendre ton oui : rien ne s'installe sans lui | 2027-01-02 05:30, conversation et ntfy | **oui** (Nico, ntfy, 2027-01-02 05:39) ; installée et activée aussitôt, pas démarrée |
+| `sprint_outils_limites` | Que devient une récolte gâtée que personne ne porte au compost ? Aujourd'hui elle reste pour toujours dans la réserve et alourdit les longues parties. | la laisser disparaître un an après qu'elle s'est gâtée : il reste un an pour la composter, et rien d'utile ne se perd | 2027-01-02 10:10 | |
 
 ## Arrêts de l'epic
 | N° | Quand | Durée | Raison | Nico nécessaire ? |
@@ -89,6 +90,8 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | UC-4 | DEC-32, à confirmer : « oublier ne change pas le jardin » se compare au jeu d'avant ce sprint, où le jasmin est déjà réparé | `sprint_outils_limites` 01 |
 | UC-4 | La note du carnet sur les graines qui faiblissent : ton, place, et elle reste même quand les graines sont semées ou perdues. À l'essai : ouverture avec `vieillir_graines` | `sprint_outils_limites` 02 |
 | UC-4 | Automate allumé : jardin plus dense à l'an 10, 56, 36 et 25 % de plantes en plus [graines 42, 7, 2026, une partie chacune] ; il épargne les herbes des espèces posées jusqu'à un an, seuil choisi par Claude. Trop touffu ? | `sprint_outils_limites` 03 |
+| UC-4 | Les rides sur la pastille d'une vieille graine, dans `planter` : se voient-elles, se comprennent-elles ? | `sprint_outils_limites` 04 |
+| hors use case | Un second Maj+C dans les dix secondes retire les plus vieilles parties gardées, au-delà de 200 Mo seulement | `sprint_outils_limites` 04 |
 | UC-4 | Une vieille graine semée en pot lève comme une neuve : seul le semis en pleine terre est freiné. À freiner aussi ? | `sprint_outils_limites`, relecture |
 
 ## Quota mesuré
@@ -109,6 +112,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_limites ① | 31 | remise | 78 | 79 |
 | sprint_outils_limites ② | 3 | 18 | 79 | 81 |
 | sprint_outils_limites ③ | 18 | 24 | 81 | 81 |
+| sprint_outils_limites ④ | 24 | 36 | 81 | 83 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -138,7 +142,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
-   **`sprint_outils_limites` en cours** : kickoffs relus, 01 à 03 faits, 04 (dernier) lancé le 2027-01-02 vers 9:00 (il scinde aussi `serialize.py`, 397 lignes de code). Calculs longs : recette du `00_etat.md` du sprint. Ancien test d'EX-34 rejoué après le 01 (garde de DEC-31) : passe. Au prochain `/verifier` : le test d'EX-14 change de jeu de comparaison (DEC-32).
+   **`sprint_outils_limites` en cours** : kickoffs relus, clos côté code ; EX-13 ne tient pas (D206 g). `/verifier` lancé le 2027-01-02 vers 10:10 ; ensuite correction 1 : borner lots gâtés (réponse de Nico ou conseil à 10:40) et relevés de saison, chercher la hausse inexpliquée. Ne pas baisser le seuil. Calculs longs : recette du `00_etat.md` du sprint. Ancien test d'EX-34 rejoué après le 01 (garde de DEC-31) : passe. Au prochain `/verifier` : le test d'EX-14 change de jeu de comparaison (DEC-32).
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
