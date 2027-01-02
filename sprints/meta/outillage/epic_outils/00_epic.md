@@ -118,6 +118,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_limites ② | 3 | 18 | 79 | 81 |
 | sprint_outils_limites ③ | 18 | 24 | 81 | 81 |
 | sprint_outils_limites ④ | 24 | 36 | 81 | 83 |
+| sprint_outils_limites, correction 1 [conversation avec Nico comprise] | 1 | 40 | 84 | 90 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
