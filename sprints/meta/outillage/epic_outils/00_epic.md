@@ -37,7 +37,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 |---|---|---|---|---|
 | `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
 | `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | conforme | `acc9a030` | `sprint_outils_preuves` |
-| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à vérifier | `f4d7df07` | `sprint_outils_preuves` |
+| `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | correction 1 | `f4d7df07`, `22f3739c` | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
 | `sprint_outils_essais` | thème 8 | à faire | | `sprint_outils_temps`, `sprint_outils_journal` |
@@ -59,6 +59,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | 5 | 2027-01-02 05:04 | 21 min | deuxième codeur du 04 figé, vu par `guette.py`. Cause probable [2 cas sur 2, commande jamais démarrée, pas vue à l'écran] : un `rm` avec variable ou `*` demande une confirmation, même avec tous les droits, et sans limite de temps pour un agent en arrière-plan | non |
 | 6 | 2027-01-02 06:12 | 30 min | fenêtre avant `sprint_outils_limites` | non |
 | 7 | 2027-01-02 10:15 | 30 min au plus | contexte bas, fenêtre avant la vérification de `sprint_outils_limites` ; question sur les récoltes gâtées | non |
+| 8 | 2027-01-02 12:30 | 30 min au plus | contexte bas, fenêtre avant la correction 1 de `sprint_outils_limites` | non |
 
 ## Découvertes triées
 | Découverte | Où va-t-elle |
@@ -145,7 +146,12 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
 5. `sprint_outils_mener_seul` : **conforme**, 14 exigences sur 14 (`verif/verdicts_2027-01-02_sprint_outils_mener_seul.md`), découvertes triées, rien de débranché en jeu.
    **Nico est devant l'écran depuis le 2027-01-02, 11:10 environ** : lui parler dans la conversation ; il veut une alerte ntfy à chaque fois qu'un `/clear` est utile (sa demande, 11:28), et pouvoir le lancer en répondant « clear » par ntfy : règle dans `/epic` §3 h, jamais encore essayée.
-   **`sprint_outils_limites` en cours** : kickoffs relus, clos côté code ; EX-13 ne tient pas (D206 g). `/verifier` lancé le 2027-01-02 vers 10:45 ; les tests du testeur doivent suivre DEC-32 pour EX-14 ; ensuite correction 1 : borner lots gâtés (DEC-33) et relevés de saison, chercher la hausse inexpliquée. Ne pas baisser le seuil. Calculs longs : recette du `00_etat.md` du sprint. Ancien test d'EX-34 rejoué après le 01 (garde de DEC-31) : passe. Au prochain `/verifier` : le test d'EX-14 change de jeu de comparaison (DEC-32).
+   **Prochain geste : `sprint_outils_limites`, `correction 1`, aucun codeur lancé.** Verdicts : `verif/verdicts_2027-01-02_sprint_outils_limites.md`. Seul échec, EX-13 : 0,57, 0,84, 1,04 et 1,57 Mo par an [graines 42, 7, 2026, 568108, une partie chacune, machine calme] pour 0,5 permis ; environ 4 avant. Donner au codeur :
+   - DEC-33 (récoltes gâtées : un an sur l'étagère, la bulle le dit, puis disparues) ; borner les relevés de saison (`MesuresSousSol._releves`) ;
+   - chercher d'abord la hausse inexpliquée (jusqu'à 0,6 Mo par an [graine 2026, une partie]) : compte rendu du 04 et D206 (g). Le jardin qui grandit en explique une part. Ne pas baisser le seuil ; s'il reste hors d'atteinte pour une raison d'écologie, question à Nico ;
+   - calculs longs : recette du `00_etat.md` du sprint. Jamais de `rm` avec une variable ou un `*`.
+   À la vérification suivante : `--coupures`, et jouer EX-6 et EX-7 sans rien d'autre en même temps (rouges sous la charge, verts seuls). Puis tri.
+   **Fenêtre ouverte le 2027-01-02 à 12:30**, arbre propre, aucun agent en route. Sans réponse en 30 minutes : continuer.
 6. Reprise au démarrage **installée le 2027-01-02** après le oui de Nico (`~/.config/systemd/user/relance_epic.service`, activée, jamais démarrée). Première vraie reprise : au prochain redémarrage. Annulation : « À montrer à Nico » du `00_etat.md` du sprint.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
