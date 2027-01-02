@@ -16,7 +16,7 @@ Epic outils : conception accordée par Nico le 2027-01-01 ; les six sprints sont
 | 1 | Petits correctifs | `sprint-auto`, [`sprint_petits_correctifs`](../sprint_petits_correctifs/00_etat.md) | D210 a, D201 k, D209 b | `fini` côté code, passage fait le 2026-12-31 ; à essayer |
 | 2 | Outils | `epic`, [`epic_outils`](../outillage/epic_outils/00_epic.md) | D203 avec D199, puis D213, D206 | `en cours` : conception accordée le 2027-01-01 |
 | 3 | Récolte gardée | `sprint-auto`, `sprint_recolte_gardee` (figé le 2026-12-22) | D137 ; troc et coup de main à figer ensuite | `fini` côté code pour le premier sprint, passage fait le 2027-01-01 ; à essayer. Troc et coup de main : à figer, avant la fin de l'alpha |
-| 4 | Ergonomie | `epic` | D54, D136 i, D205, D169, D175 | `à venir` |
+| 4 | Ergonomie | `epic` | D54, D136 i, D205, D231 (regarder une plante de près), D169, D175 | `à venir` |
 | 5 | Génétique | `epic` | D215 | `à venir` |
 | 6 | Arbres | `epic` | D216, D131, D23 ; semer des arbres | `à venir` |
 | 7 | Le temps et l'eau | `epic` | D107, D94, D202, D44, D183 | `à venir` |
