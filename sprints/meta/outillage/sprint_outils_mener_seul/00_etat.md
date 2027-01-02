@@ -1,5 +1,5 @@
 # Sprint OUTILS, MENER SEUL
-**CLOS côté code le 2027-01-02**, pas encore jugé par le testeur. L'installation du 04 attend le oui de Nico.
+**CLOS côté code le 2027-01-02**, vérifié le même jour, conforme. La reprise au démarrage est installée depuis le oui de Nico.
 **Figé le 2027-01-01** avec l'[epic Outils](../epic_outils/00_epic.md). Conception : [`conception_mener_seul.md`](../../../../docs/meta/outillage/conception_mener_seul.md). Exigences : EX-10, EX-11, EX-12, EX-28, EX-33. Dette : D203. Outillage seul : golden et pont intouchés, rien à essayer en jeu, pas de tronçon vue.
 
 | Tronçon | Quoi | État |
@@ -43,7 +43,7 @@
 - (05) Les six cas lus par un agent neuf : bon geste dans les six [un agent, une lecture]. Ses ambiguïtés corrigées ensuite, sans nouvelle lecture : quelle question règle le réveil, conseil qui ne change rien après deux corrections, place du remplaçant d'un agent figé, travail inexpliqué, suppression par ntfy.
 
 ## À montrer à Nico
-*(Dans la conversation, pas par ntfy. Conseil : attendre ton oui. Ton silence n'en est pas un.)*
+**Accordé par Nico le 2027-01-02 à 05:39 (« oui », ntfy), installé et activé aussitôt, pas démarré.**
 
 **Ce que ça fait.** Après un redémarrage de la machine, si un epic se déroulait et qu'il reste un sprint à mener sans toi, une session Claude se rouvre seule et reprend. Tu reçois un message à chaque fois. Trois relances par jour au plus ; ensuite, un message et rien d'autre.
 
@@ -108,3 +108,8 @@ Tronçon 04 codé et essayé : `tools/verif/relance.py`, modèle `tools/verif/re
 Tronçon 05 fait : `/epic`, `/direction`, `/verifier`, `/sprint-auto`, `/audit-epic`, les trois agents, gabarit `00_epic.md`. D203 fermée sauf (b) et deux épreuves faibles du Sous-sol. Golden `5c8dec87…` inchangé, tous les patches s'appliquent.
 
 **Prochain geste** : `/verifier` l'epic sur ce sprint (EX-10, 11, 12, 28, 33).
+
+## Vu pendant la vérification (à trier)
+- `guette.py` croit fini un agent qui attend sa propre tâche de fond : son dernier message rend la main (testeur du 2027-01-02, 05:39). Il n'est plus surveillé ensuite.
+- `ntfy.py` reconnaît le nom du projet au nom du dossier du dépôt : une copie nommée autrement laisserait passer le nom.
+- `EX-12` ne teste pas une question qui contient le nom du projet.

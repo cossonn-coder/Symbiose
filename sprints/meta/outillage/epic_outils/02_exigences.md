@@ -137,7 +137,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : il rend le 3 ; puis, le 3 fini, « rien à faire, Nico nécessaire »
-- **État** : à tester
+- **État** : passe
 
 ### EX-11 — Un agent figé est signalé en moins de 25 minutes
 - **Sert** : UC-1
@@ -150,7 +150,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : le muet est signalé au délai fixé, 20 minutes en service, plus 5 au plus ; l'autre jamais
-- **État** : à tester
+- **État** : passe
 
 ### EX-12 — Un blocage prévient Nico une fois, avec la question et le conseil
 - **Sert** : UC-1
@@ -163,7 +163,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : 1 message par blocage, avec question et conseil ; 0 nom du projet, 0 signe secret
-- **État** : à tester
+- **État** : passe
 
 ### EX-13 — Un vieux jardin ne fait plus gonfler le moteur
 - **Sert** : UC-4
@@ -371,7 +371,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : 1 relance pour le premier, 0 pour les deux autres ; la quatrième du jour refusée ; 1 message à chaque relance ou refus
-- **État** : à tester
+- **État** : passe
 
 ### EX-29 — Neige, grêle et orage commandés agissent sur le jardin
 - **Sert** : UC-5
@@ -438,7 +438,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : le premier passe, le second est refusé en nommant les exigences sans essai
-- **État** : à tester
+- **État** : passe
 
 ### EX-34 — Le rapport et l'onglet de l'automate disent la même chose quand son journal est résumé
 - **Sert** : UC-4
