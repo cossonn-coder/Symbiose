@@ -39,7 +39,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : 1 accepté, 1 refusé avec sa raison
-- **État** : à tester
+- **État** : passe
 
 ### EX-4 — Chaque verdict dit à quelles conditions il est vrai
 - **Sert** : UC-2
@@ -52,7 +52,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : 100 % des lignes ont les trois ; un verdict sans elles est refusé
-- **État** : à tester
+- **État** : passe
 
 ### EX-5 — Juger un sprint ne lance que les tests dont il a besoin
 - **Sert** : UC-2
@@ -65,7 +65,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : 1 fichier lancé, pas 2
-- **État** : à tester
+- **État** : passe
 
 ### EX-6 — Plus aucune suite rouge sans explication
 - **Sert** : UC-2
@@ -80,7 +80,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Seuil** : 0 rouge ; un vrai défaut du jeu trouvé là est une dette dite à Nico, jamais un test adouci (relancé le 2027-01-01, une fois : 4 rouges ; `bancs` nucleation, verger_mur et touffes_allee coupées à 110 s, machine chargée, à rejouer seules ; banc de la pièce, D219 g, non relancé)
 - **Graine neuve** : non, les suites ont leurs propres graines
 - **Coupure** : non, l'exigence juge l'état des suites ; les suites réparées sont coupées une à une par le codeur
-- **État** : à tester
+- **État** : passe
 
 ### EX-7 — La seconde référence, sur un jardin planté, voit un changement que l'ancienne ne voit pas
 - **Sert** : UC-2
@@ -94,7 +94,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Durée** : 52 semaines
 - **Seuil** : la neuve change, l'ancienne non ; la neuve dure 2 minutes au plus
 - **Graine neuve** : non, une référence n'a qu'une graine
-- **État** : à tester
+- **État** : passe
 
 ### EX-8 — Deux captures lancées ensemble réussissent toutes les deux
 - **Sert** : UC-2
@@ -109,7 +109,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Seuil** : toutes les images demandées, 2 sorties à 0
 - **Graine neuve** : non, `smoke` ne change pas avec la graine
 - **Coupure** : non, il faudrait copier tout le projet Godot ; la ligne de base fait foi
-- **État** : à tester
+- **État** : passe
 
 ### EX-9 — Une capture incomplète le dit
 - **Sert** : UC-2
@@ -124,7 +124,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Seuil** : sortie différente de 0, et le nombre d'images manquantes écrit
 - **Graine neuve** : non, `smoke` ne change pas avec la graine
 - **Coupure** : non, il faudrait copier tout le projet Godot ; la ligne de base fait foi
-- **État** : à tester
+- **État** : passe
 
 ### EX-10 — Un sprint bloqué n'arrête pas ceux qui n'en dépendent pas
 - **Sert** : UC-1
@@ -410,7 +410,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Graines** : 42
 - **Durée** : 0 semaine
 - **Seuil** : copie du jeu de départ présente ; 1 graine neuve, tirée après le dernier commit du codeur ; chaque nouveauté jugée aussi sur elle
-- **État** : à tester
+- **État** : passe
 
 ### EX-32 — Une capture peut imiter les 16 prises de texture du PC de Nico
 - **Sert** : UC-2
@@ -425,7 +425,7 @@ Les exigences sur nos outils (EX-3 à EX-12) se jouent sur un faux epic et un fa
 - **Seuil** : 16 avec l'option, 32 sans ; une capture sans l'option après un changement de shader le signale
 - **Graine neuve** : non, `smoke` ne change pas avec la graine
 - **Coupure** : non, il faudrait copier tout le projet Godot ; la ligne de base fait foi
-- **État** : à tester
+- **État** : passe
 
 ### EX-33 — Une conception non essayée sur le jeu ne peut pas être présentée à l'accord
 - **Sert** : UC-1

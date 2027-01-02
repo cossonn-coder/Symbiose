@@ -42,6 +42,14 @@ def ligne(sortie, ex):
                  if re.match(rf"{ex}\b", li.get("Exigence", ""))), {})
 
 
+def coupure(sortie, ex):
+    """Ce que dit de cette exigence le tableau `Exigence, Coupure, Raison` (interface d'EX-3),
+    sans la colonne Exigence : sa phrase passerait pour une raison."""
+    li = next((li for li in tableau(sortie) if {"Coupure", "Raison"} <= set(li)
+               and re.match(rf"{ex}\b", li.get("Exigence", ""))), {})
+    return f"{li.get('Coupure', '')} {li.get('Raison', '')}"
+
+
 def texte(li):
     return " ".join(li.values())
 
@@ -65,7 +73,7 @@ def ex3(depot, d, n):
                           "ex_sourd.py": faux_test(d, AVEUGLE, sourd)},
                          {bon: couper_effet(), sourd: couper_effet()})
     code, s = outil(VERDICT, epic, "--sprint", "sprint_un", "--coupures", racine=depot)
-    b, m = texte(ligne(s, bon)), texte(ligne(s, sourd))
+    b, m = coupure(s, bon), coupure(s, sourd)
     ok, mesure = bilan({
         "sortie 1": code == 1,
         "le test qui voit la coupure est accepté": "accepté" in b and "refusé" not in b,
