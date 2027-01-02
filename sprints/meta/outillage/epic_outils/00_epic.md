@@ -36,7 +36,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | Sprint | Dossier | État | Commit de départ | Dépend de |
 |---|---|---|---|---|
 | `sprint_outils_preuves` | DEC-25 en premier ; thèmes 3 et 4 ; D199 sauf (c), D219 (g), D218 (g), D210 (d), D97 | conforme | `23d976a7` | rien |
-| `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | en cours | `acc9a030` | `sprint_outils_preuves` |
+| `sprint_outils_mener_seul` | thèmes 1 et 2 ; D203 | à vérifier | `acc9a030` | `sprint_outils_preuves` |
 | `sprint_outils_limites` | thème 6, et l'automate du thème 7 ; D206, D170, D219 (c) | à faire | | `sprint_outils_preuves` |
 | `sprint_outils_temps` | thème 7 ; D138 (a), D45, D80 (a), D81, D201 (i)(l), D219 (d), D36 (b) en mesure seule | à faire | | rien |
 | `sprint_outils_journal` | thème 5 ; D213, D201 (c) | à faire | | rien |
@@ -94,6 +94,7 @@ Accordé le 2027-01-01. Golden : aucun re-figeage prévu, sauf vérification de 
 | sprint_outils_mener_seul ② | 5 | 7 | 74 | 75 |
 | sprint_outils_mener_seul ③ | 7 | 9 | 75 | 75 |
 | sprint_outils_mener_seul ④ (trois codeurs) | 9 | 19 | 75 | 76 |
+| sprint_outils_mener_seul ⑤ | 19 | 24 | 76 | 77 |
 
 ## §REPRISE
 Cadre accordé le 2027-01-01. Étape 2, EN CONVERSATION avec Nico, qui l'a demandé : pas de conception menée seul puis présentée finie, malgré le mandat autonome, et pas de délai de 30 minutes. Carte écrite. Coder attend son accord sur la conception et la clôture de « Récolte gardée ».
@@ -122,7 +123,7 @@ DEC-17 et DEC-18 prises (curseurs, durée, déblocage au palier transcendant).
 2. Ligne de base : faite, conforme (`verif/verdicts_2027-01-01_base.md`). DEC-30 et DEC-31 prises.
 3. Scrummaster mission 3 et test d'EX-34 repris : faits (`verif/verdicts_2027-01-01_base_2.md`).
 4. `sprint_outils_preuves` : **conforme**, 9 exigences sur 9 (`verif/verdicts_2027-01-02_sprint_outils_preuves.md`), découvertes triées, dettes D97 et D199 fermées sauf (c), rien de débranché en jeu.
-5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, 01 à 04 faits, 05 (dernier) lancé le 2027-01-02 vers 5:40, ensuite `à vérifier` Chaque agent se lance maintenant avec `tools/verif/guette.py --agent <numéro>` en arrière-plan (`/sprint-auto`, dans l'epic).
+5. **`sprint_outils_mener_seul` en cours** : kickoffs relus, clos côté code, `/verifier` lancé le 2027-01-02 vers 5:50 Chaque agent se lance maintenant avec `tools/verif/guette.py --agent <numéro>` en arrière-plan (`/sprint-auto`, dans l'epic).
 6. Le 04 prépare la reprise au démarrage sans rien poser sur la machine : montré à Nico dans la conversation le 2027-01-02 vers 5:40 (texte : « À montrer à Nico » du `00_etat.md` du sprint) ; attendre son oui, puis l'installer. Un silence n'en est pas un. Le reste du sprint se juge sans.
 7. Défauts du jeu trouvés par ce sprint, déjà dits à Nico dans la conversation : jasmin (réparé), cerisier et poivron (D226 b, c), courrier plein et fiche F2 (D227).
 À chaque reprise, relancer l'écoute ntfy.
